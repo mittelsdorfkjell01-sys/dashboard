@@ -552,6 +552,9 @@ export default function PublicMap({ embedded }: {
       <div
         ref={groundRef}
         className="swd-pm-ground"
+        // A named surface needs a role, also before (or without) WebGL —
+        // axe flagged the bare labelled div in Firefox (2026-11-28).
+        role="region"
         aria-label={mode === "spots" ? "Surfspot-Karte" : mode === "waves" ? "Wellenkarte" : "Windkarte"}
         aria-describedby="public-map-help"
       />

@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import zlib from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import { gzipSync } from "node:zlib";
 import type { CommunityImage } from "../src/lib/api";
@@ -283,8 +284,35 @@ test("Galeriebilder werden vor dem Öffnen geladen und liegen im ersten Overlay-
 
 // The spot map draws OpenFreeMap vector tiles. An empty protobuf is a valid,
 // empty tile (and an empty glyph range), so the map settles without network.
+/** A flat terrarium height tile (every pixel 0 m), built once. Since
+ *  2026-11-28 the spot map shades relief and sea depth from height tiles; the
+ *  real ones came from the network and slowed the map enough under CI load
+ *  that zoom steps stalled. */
+let flatHeightTile: Buffer | null = null;
+function flatHeightPng(): Buffer {
+  if (flatHeightTile) return flatHeightTile;
+  const size = 256;
+  const row = Buffer.alloc(1 + size * 3);
+  for (let x = 0; x < size; x += 1) row[1 + x * 3] = 128;
+  const raw = Buffer.concat(Array.from({ length: size }, () => row));
+  const chunk = (type: string, data: Buffer) => {
+    const length = Buffer.alloc(4); length.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type, "ascii"), data]);
+    const crc = Buffer.alloc(4); crc.writeUInt32BE(zlib.crc32(body) >>> 0);
+    return Buffer.concat([length, body, crc]);
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(size, 0); header.writeUInt32BE(size, 4); header[8] = 8; header[9] = 2;
+  flatHeightTile = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk("IHDR", header), chunk("IDAT", zlib.deflateSync(raw)), chunk("IEND", Buffer.alloc(0)),
+  ]);
+  return flatHeightTile;
+}
+
 async function mockMapTiles(page: Page, options: { failTiles?: () => boolean } = {}) {
   const counts = { tilejson: 0, tiles: 0, glyphs: 0 };
+  await page.route(/elevation-tiles-prod\/terrarium\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
   await page.route(/https:\/\/tiles\.openfreemap\.org\/.*/, async (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/planet") {
@@ -374,6 +402,9 @@ test("Spot-Karte zeigt die Standardkarte mit bloßen Glyphen als Bedienelementen
 });
 
 test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Details", async ({ page }) => {
+  // Many single zoom steps on a map that shades relief: ~13 s alone, past the
+  // 30 s default under parallel CI load (2026-11-28).
+  test.slow();
   await mockMapTiles(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   // Wednesday 11:00 in Berlin (the spot's zone in the mock): the café is open.
