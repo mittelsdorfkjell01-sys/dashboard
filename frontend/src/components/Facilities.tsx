@@ -1,12 +1,22 @@
 import type { Facility, FacilityKind } from "../lib/types";
-import { ParkingIcon, SchoolIcon, ShowerIcon, FoodIcon, CampingIcon } from "../lib/icons";
+import {
+  ChangingRoomIcon,
+  CheckCircleIcon,
+  CloseIcon,
+  FoodIcon,
+  ParkingIcon,
+  ShowerIcon,
+  SurfSchoolIcon,
+  ToiletIcon,
+} from "../lib/icons";
 
 const facilityIcon: Record<FacilityKind, (p: { width?: number; height?: number; className?: string }) => JSX.Element> = {
   parking: ParkingIcon,
-  school: SchoolIcon,
+  school: SurfSchoolIcon,
   shower: ShowerIcon,
+  toilet: ToiletIcon,
+  changing: ChangingRoomIcon,
   food: FoodIcon,
-  camping: CampingIcon,
 };
 
 /** "Facilities" panel — icon + title + one-line note per amenity. Headless:
@@ -16,20 +26,92 @@ const facilityIcon: Record<FacilityKind, (p: { width?: number; height?: number; 
  *  never conflate them:
  *   - available: true  → icon full, normal title/note
  *   - available: false → icon muted + title struck through (demonstrably absent)
- *   - available: null  → icon at 30% opacity, no strikethrough, "Keine Angabe"
+ *   - available: null  → icon at 30% opacity, no strikethrough, "Unbekannt"
  *
- *  `variant="grid"` (default) is the icon-tile grid; `variant="rail"` is the
+ *  `variant="grid"` (default) is the icon-tile grid; `variant="table"` is the
+ *  hairline spec sheet that forms the foot of the Info tab's profile card —
+ *  one row per amenity. Present and absent are glyphs (✓ / ✗); the third
+ *  state is the word "Unbekannt", because "nobody has checked" is a claim a
+ *  reader has to be told, not a quieter version of "no"; `variant="rail"` is the
  *  hairline-table look for the sticky spec rail next to the lede; `variant="list"`
- *  is the calm, divider-free facts list for the Info page's narrow side column.
+ *  is the calm facts list and `variant="compact"` is its denser profile-panel
+ *  counterpart.
  */
 export default function Facilities({
   items,
   variant = "grid",
 }: {
   items: Facility[];
-  variant?: "grid" | "rail" | "list" | "icons";
+  variant?: "grid" | "rail" | "list" | "compact" | "icons" | "table";
 }) {
   if (items.length === 0) return null;
+
+  if (variant === "table") {
+    return (
+      <table className="w-full" aria-label="Ausstattung am Spot">
+        <thead className="sr-only">
+          <tr>
+            <th scope="col">Ausstattung</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+        {/* Spacing, not rules: six rows of the same kind read as a list on
+            their own (DESIGN.md, The Earned Line Rule). */}
+        <tbody className="flex flex-col gap-1.5">
+          {items.map((f) => {
+            const Icon = facilityIcon[f.kind];
+            const absent = f.available === false;
+            const unknown = f.available === null;
+            const status = f.available === true ? "Vorhanden" : absent ? "Nicht vorhanden" : "Unbekannt";
+            return (
+              <tr key={f.kind} className="flex min-w-0 items-center justify-between gap-3">
+                <th scope="row" className="min-w-0 text-left font-normal">
+                  <span className="flex min-w-0 items-center gap-2.5">
+                    <Icon
+                      width={16}
+                      height={16}
+                      className={`shrink-0 ${absent ? "text-muted opacity-50" : unknown ? "text-muted opacity-40" : "text-ink-soft"}`}
+                    />
+                    <span
+                      className={`break-words text-caption font-medium leading-tight ${absent ? "text-muted" : unknown ? "text-muted" : "text-ink"}`}
+                    >
+                      {f.title}
+                    </span>
+                  </span>
+                </th>
+                <td className="text-right">
+                  {/* "Nobody has checked" is spelled out rather than drawn.
+                      A dash left the third state looking like a quieter "no",
+                      and the word was only ever in the `aria-label` — so the
+                      page said one thing to a screen reader and something else
+                      to everyone else. Present and absent keep their glyphs:
+                      the eye scans those, and the exception is the one that
+                      has to be read. */}
+                  {unknown ? (
+                    <span className="whitespace-nowrap text-caption leading-tight text-muted">
+                      {status}
+                    </span>
+                  ) : (
+                    <span
+                      className={`inline-grid h-5 w-5 place-items-center ${f.available === true ? "text-ink" : "text-muted"}`}
+                      aria-label={status}
+                      title={status}
+                    >
+                      {f.available === true ? (
+                        <CheckCircleIcon checkOnly width={14} height={14} aria-hidden />
+                      ) : (
+                        <CloseIcon width={14} height={14} aria-hidden />
+                      )}
+                    </span>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    );
+  }
 
   if (variant === "icons") {
     return (
@@ -41,7 +123,7 @@ export default function Facilities({
           return (
             <div key={f.kind} className="flex flex-col items-center gap-1.5">
               <div
-                className={`flex h-8 w-8 items-center justify-center rounded-[14px] bg-band ${
+                className={`flex h-8 w-8 items-center justify-center rounded-card bg-band ${
                   absent ? "opacity-40" : unknown ? "opacity-30" : ""
                 }`}
               >
@@ -57,25 +139,26 @@ export default function Facilities({
     );
   }
 
-  if (variant === "list") {
+  if (variant === "list" || variant === "compact") {
+    const compact = variant === "compact";
     return (
-      <ul className="grid grid-cols-2 gap-x-5 gap-y-6 lg:grid-cols-1 lg:gap-5">
+      <ul className={`grid grid-cols-2 gap-x-5 ${compact ? "gap-y-3.5" : "gap-y-5"}`}>
         {items.map((f) => {
           const absent = f.available === false;
           const unknown = f.available === null;
           const Icon = facilityIcon[f.kind];
           return (
-            <li key={f.kind} className="grid min-w-0 grid-cols-[24px_minmax(0,1fr)] items-start gap-x-3">
+            <li key={f.kind} className={`grid min-w-0 items-start ${compact ? "grid-cols-[20px_minmax(0,1fr)] gap-x-2.5" : "grid-cols-[24px_minmax(0,1fr)] gap-x-3"}`}>
               <Icon
-                width={22}
-                height={22}
+                width={compact ? 19 : 22}
+                height={compact ? 19 : 22}
                 className={`mt-0.5 shrink-0 ${absent ? "text-muted opacity-40" : unknown ? "text-muted opacity-30" : "text-ink"}`}
               />
               <div className="min-w-0">
-                <p className={`text-ui font-medium leading-snug ${absent ? "text-muted line-through" : "text-ink"}`}>
+                <p className={`${compact ? "text-caption" : "text-ui"} font-medium leading-snug ${absent ? "text-muted line-through" : "text-ink"}`}>
                   {f.title}
                 </p>
-                <p className={`mt-1 text-caption leading-snug ${absent || unknown ? "text-muted" : "text-ink-soft"}`}>
+                <p className={`${compact ? "mt-0.5" : "mt-1"} text-caption leading-snug ${absent || unknown ? "text-muted" : "text-ink-soft"}`}>
                   {absent ? "Nicht vorhanden" : f.note}
                 </p>
               </div>
@@ -125,7 +208,7 @@ export default function Facilities({
         return (
           <div key={f.kind}>
             <span
-              className={`grid h-11 w-11 place-items-center rounded-[14px] bg-ink/[0.04] text-ink ${
+              className={`grid h-11 w-11 place-items-center rounded-card bg-ink/[0.04] text-ink ${
                 absent ? "opacity-40" : unknown ? "opacity-30" : ""
               }`}
             >

@@ -17,14 +17,19 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 import math
+import time
+import uuid
 from zoneinfo import ZoneInfo
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session, load_only, selectinload
 
 from app.config import get_settings
-from app.live.cache import Cache, cache_key, default_cache
+from app.live.cache import Cache, cache_key, default_cache, record_provider_fetch
 from app.live.client import MAX_FORECAST_DAYS, OpenMeteoClient, default_client
+from app.live.live_wind import (
+    build_live_wind_baseline,
+)
 from app.live.consensus import (
     CONFIDENCE_HIGH,
     CONFIDENCE_LOW,
@@ -33,6 +38,7 @@ from app.live.consensus import (
 )
 from app.live.models import consensus_models, select_model
 from app.models import (
+    Region,
     Spot,
     SpotWeatherProfile,
     SpotWeatherSector,
@@ -49,7 +55,6 @@ from app.weather.vectors import uv_to_wind, wind_to_uv
 from app.weather.profiles import resolve_weather_profile
 from app.weather.verification import lead_bucket, load_calibrations, store_forecast_samples
 from app.weather.shadow import physics_shadow
-from app.weather.observations import public_measurement
 from app.live.weather_contract import (
     Availability, FORECAST_PRODUCT_VERSION, MODEL_NOWCAST_STALE_SECONDS,
     WEATHER_CONTRACT_VERSION,
@@ -104,7 +109,14 @@ def _load_spot(db: Session, spot_id) -> Spot:
             select(Spot)
             .where(Spot.id == spot_id)
             .options(
-                load_only(Spot.id, Spot.location, Spot.model_pref, Spot.water_type),
+                load_only(
+                    Spot.id,
+                    Spot.region_id,
+                    Spot.location,
+                    Spot.model_pref,
+                    Spot.water_type,
+                ),
+                selectinload(Spot.region).load_only(Region.slug),
                 selectinload(Spot.weather_profile).options(
                     load_only(
                         SpotWeatherProfile.active,
@@ -192,6 +204,75 @@ def _model_set(lat: float, lon: float, pref: str | None) -> tuple[str, list[str]
 
 # --- cached fetches --------------------------------------------------------
 
+_PROVIDER_LOCK_TTL_SECONDS = 20
+_PROVIDER_LOCK_WAIT_SECONDS = 1.0
+
+
+def _cached_provider_payload(
+    key: str,
+    *,
+    cache: Cache,
+    ttl: int,
+    fetch,
+) -> dict:
+    """Fetch one provider payload with bounded cross-request single-flight."""
+    hit = cache.get(key)
+    if hit is not None:
+        return hit
+
+    token = uuid.uuid4().hex
+    lock_key = f"lock:provider:{key}"
+    acquire = getattr(cache, "acquire_lock", None)
+    acquired = bool(acquire and acquire(lock_key, token, _PROVIDER_LOCK_TTL_SECONDS))
+
+    def fetch_fresh() -> dict:
+        started = time.perf_counter()
+        try:
+            value = fetch()
+        except Exception:
+            record_provider_fetch(
+                key,
+                elapsed_seconds=time.perf_counter() - started,
+                success=False,
+            )
+            raise
+        record_provider_fetch(
+            key,
+            elapsed_seconds=time.perf_counter() - started,
+            success=True,
+        )
+        return value
+
+    if acquired:
+        try:
+            # Another request may have populated the value between our first
+            # miss and lock acquisition.
+            hit = cache.get(key)
+            if hit is not None:
+                return hit
+            data = fetch_fresh()
+            data = {
+                **data,
+                "_cache_captured_at": datetime.now(timezone.utc).isoformat(),
+            }
+            cache.set(key, data, ttl)
+            return data
+        finally:
+            cache.release_lock(lock_key, token)
+
+    # The lock holder normally finishes quickly. Wait briefly for its value;
+    # provider availability still wins after the bounded wait expires.
+    deadline = time.monotonic() + _PROVIDER_LOCK_WAIT_SECONDS
+    while time.monotonic() < deadline:
+        time.sleep(0.025)
+        hit = cache.get(key)
+        if hit is not None:
+            return hit
+    data = fetch_fresh()
+    data = {**data, "_cache_captured_at": datetime.now(timezone.utc).isoformat()}
+    cache.set(key, data, ttl)
+    return data
+
 def _cached_forecast(
     lat: float,
     lon: float,
@@ -204,53 +285,59 @@ def _cached_forecast(
     # `forecast_multi` namespaces the multi-model payload away from any legacy
     # single-model `forecast` entries. One request covers every model in the set.
     key = cache_key(models_csv, lat, lon, f"forecast_multi_{MAX_FORECAST_DAYS}d_v2")
-    hit = cache.get(key)
-    if hit is not None:
-        return hit
-    data = client.fetch_forecast(lat, lon, models_csv, MAX_FORECAST_DAYS)
-    data = {**data, "_cache_captured_at": datetime.now(timezone.utc).isoformat()}
-    cache.set(key, data, get_settings().weather_forecast_cache_ttl)
-    return data
+    return _cached_provider_payload(
+        key,
+        cache=cache,
+        ttl=get_settings().weather_forecast_cache_ttl,
+        fetch=lambda: client.fetch_forecast(
+            lat, lon, models_csv, MAX_FORECAST_DAYS
+        ),
+    )
 
 
 def _cached_nowcast(lat, lon, models_csv, *, client, cache) -> dict:
     key = cache_key(models_csv, lat, lon, "atmosphere_nowcast_v1")
-    hit = cache.get(key)
-    if hit is not None:
-        return hit
     fetch = getattr(client, "fetch_nowcast", None)
-    data = fetch(lat, lon, models_csv) if fetch else client.fetch_forecast(lat, lon, models_csv, 1)
-    data = {**data, "_cache_captured_at": datetime.now(timezone.utc).isoformat()}
-    cache.set(key, data, get_settings().weather_nowcast_cache_ttl)
-    return data
+    return _cached_provider_payload(
+        key,
+        cache=cache,
+        ttl=get_settings().weather_nowcast_cache_ttl,
+        fetch=(
+            (lambda: fetch(lat, lon, models_csv))
+            if fetch
+            else (lambda: client.fetch_forecast(lat, lon, models_csv, 1))
+        ),
+    )
 
 
-def _cached_marine(
+def cached_marine(
     lat: float, lon: float, *, client: OpenMeteoClient, cache: Cache, current_only: bool = False
 ) -> dict:
     # Marine model is independent of the atmospheric model -> fixed key segment.
-    # v2: marine payload now also carries wind_wave_* and secondary_swell_wave_*
-    # (wind_sea / secondary_swell components) — bump so stale v1 entries without
-    # those fields are not served after the shape change.
-    key = cache_key("marine", lat, lon, "marine_current_v2" if current_only else "marine_forecast_v2")
-    hit = cache.get(key)
-    if hit is not None:
-        return hit
+    # v3 adds sea_level_height_msl. The tide endpoint shares this payload with
+    # the wave forecast, so the UI can reuse one provider response for both.
+    key = cache_key("marine", lat, lon, "marine_current_v3" if current_only else "marine_forecast_v3")
     fetch = getattr(client, "fetch_current_marine", None) if current_only else None
-    data = fetch(lat, lon) if fetch else client.fetch_marine(lat, lon, MAX_FORECAST_DAYS)
-    data = {**data, "_cache_captured_at": datetime.now(timezone.utc).isoformat()}
     ttl = get_settings().weather_marine_current_cache_ttl if current_only else get_settings().weather_forecast_cache_ttl
-    cache.set(key, data, ttl)
-    return data
+    return _cached_provider_payload(
+        key,
+        cache=cache,
+        ttl=ttl,
+        fetch=(
+            (lambda: fetch(lat, lon))
+            if fetch
+            else (lambda: client.fetch_marine(lat, lon, MAX_FORECAST_DAYS))
+        ),
+    )
 
 
-def _marine_for_spot(spot, lat: float, lon: float, *, client, cache, current_only=False):
+def marine_for_spot(spot, lat: float, lon: float, *, client, cache, current_only=False):
     eligibility = marine_classification(spot)
     diagnostics = {"status": eligibility.value, "requested_coordinate": {"latitude": lat, "longitude": lon}}
     if eligibility is not Availability.AVAILABLE:
         return {}, diagnostics
     try:
-        marine = _cached_marine(lat, lon, client=client, cache=cache, current_only=current_only)
+        marine = cached_marine(lat, lon, client=client, cache=cache, current_only=current_only)
     except Exception as exc:
         diagnostics.update(status=Availability.UNAVAILABLE_PROVIDER.value, error_class=type(exc).__name__)
         return {}, diagnostics
@@ -423,11 +510,29 @@ def get_live_conditions(
     # model nowcast (`current`) or its `sources["wind"]` provenance — it is
     # carried alongside and warmed into its own cache layer so a later cache hit
     # can attach it without a database round-trip.
-    result["measurement"] = _latest_measurement(db, spot.id, cache=cache)
+    result["measurement"] = _latest_measurement(
+        db,
+        spot.id,
+        cache=cache,
+        wind_direction_deg=(result.get("current") or {}).get("dir"),
+    )
+    result["live_wind"] = public_live_wind_analysis(
+        db,
+        spot.id,
+        result.get("live_wind"),
+        cache=cache,
+        model_ids=tuple(result.get("models") or ()),
+    )
     return result
 
 
-def _latest_measurement(db, spot_id, *, cache: Cache | None = None) -> dict | None:
+def _latest_measurement(
+    db,
+    spot_id,
+    *,
+    cache: Cache | None = None,
+    wind_direction_deg: float | None = None,
+) -> dict | None:
     """Return an actual station observation separately from the model nowcast.
 
     When a cache is supplied the computed reading is warmed into the dedicated
@@ -435,26 +540,22 @@ def _latest_measurement(db, spot_id, *, cache: Cache | None = None) -> dict | No
     """
     if not hasattr(db, "scalar"):
         return None
-    station = db.scalar(select(WeatherStation).where(
-        WeatherStation.spot_id == spot_id, WeatherStation.active.is_(True)
-    ).order_by(WeatherStation.distance_km.asc().nullslast()).limit(1))
-    if station is None:
-        return None
-    observation = db.scalar(select(WeatherObservation).where(
-        WeatherObservation.station_id == station.id
-    ).order_by(WeatherObservation.observed_at.desc()).limit(1))
-    if observation is None:
-        return None
-    now = datetime.now(timezone.utc)
+    return public_station_measurements(
+        db,
+        [spot_id],
+        cache=cache,
+        wind_directions={spot_id: wind_direction_deg},
+    ).get(spot_id)
+
+
+def _measurement_payload(*, station, observation, selected, now: datetime) -> dict:
     observed = observation.observed_at.astimezone(timezone.utc)
-    eligible, _reasons = public_measurement(station, observation, now=now)
-    if not eligible:
-        return None
-    result = {
+    age = max(0, int((now - observed).total_seconds()))
+    return {
         "observation_type": "measurement", "station_id": str(station.id),
         "provider": station.provider, "provider_station_id": station.provider_station_id,
-        "observed_at": observed.isoformat(), "age_seconds": max(0, int((now - observed).total_seconds())),
-        "distance_km": station.distance_km, "wind_speed_ms": observation.wind_speed_ms,
+        "observed_at": observed.isoformat(), "age_seconds": age,
+        "distance_km": selected.distance_km, "wind_speed_ms": observation.wind_speed_ms,
         "wind_gust_ms": observation.wind_gust_ms, "wind_direction_from_deg": observation.wind_direction_deg,
         "quality": observation.quality,
         "station_name": station.name, "stale": False,
@@ -462,21 +563,111 @@ def _latest_measurement(db, spot_id, *, cache: Cache | None = None) -> dict | No
             "source_type": "measurement", "observation_type": "measurement",
             "source": "station", "provider": station.provider.upper(),
             "observation_at": observed, "valid_at": observed,
-            "captured_at": observation.fetched_at or observation.created_at,
-            "model_run_quality": "unknown", "age_seconds": max(0, int((now-observed).total_seconds())),
+            "captured_at": (
+                getattr(observation, "received_at", None)
+                or observation.fetched_at
+                or observation.created_at
+            ),
+            "model_run_quality": "unknown", "age_seconds": age,
             "stale": False, "availability": "available", "quality_tier": "quality_checked_station",
+            "attribution": [{
+                "provider": station.provider,
+                "license": getattr(station, "license", None),
+                **(getattr(station, "provenance", None) or {}),
+            }],
             "spot_timezone": "UTC", "requested_coordinate": {"latitude": station.latitude, "longitude": station.longitude},
-            "grid_distance_km": station.distance_km, "uncertainty": "limited", "data_issues": observation.data_issues or [],
+            "grid_distance_km": selected.distance_km, "uncertainty": "limited", "data_issues": observation.data_issues or [],
         },
     }
-    if cache is not None:
-        from app.live.public_cache import set_public_measurement
-
-        set_public_measurement(cache, spot_id, result)
-    return result
 
 
-def public_station_measurement(db, spot_id, *, cache: Cache | None = None) -> dict | None:
+def public_station_measurements(
+    db,
+    spot_ids,
+    *,
+    cache: Cache | None = None,
+    wind_directions: dict | None = None,
+) -> dict:
+    """Load separate station measurements for many spots in set-based queries."""
+    if not hasattr(db, "scalar"):
+        return {}
+    from app.weather.station_selection import select_stations_for_spots
+
+    ordered_ids = list(dict.fromkeys(spot_ids))
+    if not ordered_ids:
+        return {}
+    now = datetime.now(timezone.utc)
+    selections = select_stations_for_spots(
+        db,
+        ordered_ids,
+        now=now,
+        wind_directions=wind_directions,
+        purpose="measurement",
+    )
+    selected_by_spot = {
+        spot_id: selection.selected
+        for spot_id, selection in selections.items()
+        if selection.selected is not None
+        and selection.selected.station_id is not None
+        and selection.selected.observed_at is not None
+    }
+    station_ids = {
+        uuid.UUID(selected.station_id) for selected in selected_by_spot.values()
+    }
+    stations = {
+        station.id: station
+        for station in db.scalars(
+            select(WeatherStation).where(WeatherStation.id.in_(station_ids))
+        ).all()
+    } if station_ids else {}
+    observed_times = {
+        datetime.fromisoformat(selected.observed_at)
+        for selected in selected_by_spot.values()
+    }
+    observations = {
+        (observation.station_id, observation.observed_at): observation
+        for observation in db.scalars(
+            select(WeatherObservation).where(
+                WeatherObservation.station_id.in_(station_ids),
+                WeatherObservation.observed_at.in_(observed_times),
+            )
+        ).all()
+    } if station_ids and observed_times else {}
+
+    results: dict = {}
+    for spot_id in ordered_ids:
+        selected = selected_by_spot.get(spot_id)
+        if selected is None:
+            results[spot_id] = None
+            continue
+        station_id = uuid.UUID(selected.station_id)
+        observed_at = datetime.fromisoformat(selected.observed_at)
+        station = stations.get(station_id)
+        observation = observations.get((station_id, observed_at))
+        if station is None or observation is None:
+            results[spot_id] = None
+            continue
+        result = _measurement_payload(
+            station=station,
+            observation=observation,
+            selected=selected,
+            now=now,
+        )
+        results[spot_id] = result
+        if cache is not None:
+            from app.live.public_cache import set_public_measurement
+
+            set_public_measurement(cache, spot_id, result)
+    return results
+
+
+def public_station_measurement(
+    db,
+    spot_id,
+    *,
+    cache: Cache | None = None,
+    wind_direction_deg: float | None = None,
+) -> dict | None:
     """The separate station-measurement product for a spot (never part of current).
 
     Served from the dedicated measurement cache layer when warm, else computed.
@@ -484,7 +675,184 @@ def public_station_measurement(db, spot_id, *, cache: Cache | None = None) -> di
     measurement is present consistently and never pinned into the model-nowcast
     cache (which is what kept it order-independent).
     """
-    return _latest_measurement(db, spot_id, cache=cache)
+    return _latest_measurement(
+        db,
+        spot_id,
+        cache=cache,
+        wind_direction_deg=wind_direction_deg,
+    )
+
+
+def public_live_wind_analysis(
+    db,
+    spot_id,
+    baseline: dict | None,
+    *,
+    cache: Cache | None = None,
+    model_ids: tuple[str, ...] = (),
+    weather_generation: str | None = None,
+    input_generation: str | None = None,
+) -> dict:
+    """Attach only rollout- and quality-gated LiveWind to a public response."""
+    if not isinstance(baseline, dict):
+        from app.live.weather_contract import unavailable_live_wind
+
+        return unavailable_live_wind("model_baseline_unavailable")
+    settings = get_settings()
+    if settings.live_wind_force_baseline or settings.live_wind_rollout_stage in {
+        "shadow",
+        "internal",
+    }:
+        return baseline
+    spot = _load_spot(db, spot_id)
+    cache = cache or default_cache()
+    from app.live.live_wind import live_wind_context_id
+    from app.live.public_cache import (
+        PUBLIC_LIVE_WIND_LOCK_TTL,
+        get_public_live_wind_analysis,
+        public_live_wind_input_generation,
+        public_live_wind_lock_key,
+        public_weather_generation,
+        set_public_live_wind_analysis,
+    )
+
+    working_baseline = dict(baseline)
+    if model_ids:
+        working_baseline["_model_ids"] = list(model_ids)
+    gate_configuration = {
+        "rollout_stage": settings.live_wind_rollout_stage,
+        "enabled_regions": sorted(settings.live_wind_enabled_region_slugs),
+        "require_verification_evidence": settings.live_wind_require_verification_evidence,
+        "require_operational_health": settings.live_wind_require_operational_health,
+        "candidate_version": settings.live_wind_candidate_version,
+        "verification_context_hash": settings.live_wind_verification_context_hash,
+        "verification_min_samples": settings.live_wind_verification_min_samples,
+        "verification_min_days": settings.live_wind_verification_min_days,
+        "verification_min_stations": settings.live_wind_verification_min_stations,
+        "verification_min_uv_mae_drop_ms": settings.live_wind_verification_min_uv_mae_drop_ms,
+        "verification_max_subgroup_regression_ms": settings.live_wind_verification_max_subgroup_regression_ms,
+        "verification_subgroup_policy_version": settings.live_wind_verification_subgroup_policy_version,
+        "minimum_station_count": settings.live_wind_min_station_count,
+        "minimum_confidence": settings.live_wind_min_confidence,
+        "maximum_conflict": settings.live_wind_max_conflict_index,
+        "maximum_uncertainty_ms": settings.live_wind_max_uncertainty_ms,
+        "maximum_correction_ms": settings.live_wind_max_correction_ms,
+    }
+    context_id = live_wind_context_id(
+        spot,
+        working_baseline,
+        gate_configuration=gate_configuration,
+    )
+    weather_generation = weather_generation or public_weather_generation(cache, spot_id)
+    input_generation = input_generation or public_live_wind_input_generation(cache, spot_id)
+    cached = get_public_live_wind_analysis(
+        cache,
+        spot_id,
+        context_id,
+        weather_generation=weather_generation,
+        input_generation=input_generation,
+    )
+    if cached is not None:
+        return cached
+
+    lock_token = uuid.uuid4().hex
+    lock_key = public_live_wind_lock_key(
+        spot_id,
+        context_id,
+        weather_generation=weather_generation,
+        input_generation=input_generation,
+    )
+    acquire = getattr(cache, "acquire_lock", None)
+    acquired = True if acquire is None else bool(
+        acquire(lock_key, lock_token, PUBLIC_LIVE_WIND_LOCK_TTL)
+    )
+    if not acquired:
+        cached = get_public_live_wind_analysis(
+            cache,
+            spot_id,
+            context_id,
+            weather_generation=weather_generation,
+            input_generation=input_generation,
+        )
+        if cached is not None:
+            return cached
+        waiting = dict(baseline)
+        waiting["fallback_reason"] = "analysis_in_progress"
+        return waiting
+    from app.weather.live_wind_rollout import public_live_wind
+    try:
+        result = public_live_wind(
+            db,
+            spot,
+            baseline,
+            model_ids=tuple(working_baseline.get("_model_ids") or ()),
+            settings=settings,
+            cache=cache,
+            residual_context_id=context_id,
+            input_generation=input_generation,
+        )
+        set_public_live_wind_analysis(
+            cache,
+            spot_id,
+            context_id,
+            result,
+            weather_generation=weather_generation,
+            input_generation=input_generation,
+        )
+        return result
+    finally:
+        release = getattr(cache, "release_lock", None)
+        if release is not None:
+            release(lock_key, lock_token)
+
+
+def get_live_wind_baseline_for_spot(
+    spot: Spot,
+    *,
+    client: OpenMeteoClient | None = None,
+    cache: Cache | None = None,
+) -> tuple[dict, tuple[str, ...]]:
+    """Fetch only the model-nowcast input needed by the shadow worker.
+
+    This deliberately skips marine/current-condition assembly and all station
+    reads. It uses the exact same raw consensus and baseline builder as the
+    public LiveWind scaffold.
+    """
+    client = client or default_client()
+    cache = cache or default_cache()
+    lat, lon = _spot_coords(spot)
+    _, models = _model_set(lat, lon, spot.model_pref)
+    forecast = _cached_nowcast(
+        lat,
+        lon,
+        ",".join(models),
+        client=client,
+        cache=cache,
+    )
+    raw_consensus, _, calculated_time = _current_consensus(forecast, models, None)
+    valid_at = provider_time_utc(
+        (forecast.get("current") or {}).get("time"),
+        provider_timezone(forecast),
+    ) or provider_time_utc(calculated_time, provider_timezone(forecast))
+    captured_at = _parse_provider_time(
+        forecast.get("_cache_captured_at")
+    ) or datetime.now(timezone.utc)
+    baseline = build_live_wind_baseline(
+        spot,
+        raw_consensus,
+        model_ids=models,
+        valid_at=valid_at,
+        captured_at=captured_at,
+    )
+    from app.live.public_cache import set_public_live_wind_baseline
+
+    set_public_live_wind_baseline(
+        cache,
+        spot.id,
+        baseline,
+        model_ids=models,
+    )
+    return baseline, tuple(models)
 
 
 def get_live_conditions_for_spot(
@@ -504,7 +872,7 @@ def get_live_conditions_for_spot(
     profile = resolve_weather_profile(getattr(spot, "weather_profile", None))
     primary_model, models = _model_set(lat, lon, spot.model_pref)
     fc = _cached_nowcast(lat, lon, ",".join(models), client=client, cache=cache)
-    mar, marine_diagnostics = _marine_for_spot(spot, lat, lon, client=client, cache=cache, current_only=True)
+    mar, marine_diagnostics = marine_for_spot(spot, lat, lon, client=client, cache=cache, current_only=True)
     cur_f = fc.get("current") or {}
     cur_m = mar.get("current") or {}
     captured_at = _parse_provider_time(fc.get("_cache_captured_at")) or datetime.now(timezone.utc)
@@ -516,6 +884,7 @@ def get_live_conditions_for_spot(
     # current hour of the multi-model hourly series.
     hourly = fc.get("hourly") or {}
     idx = _hour_index(hourly.get("time") or [], cur_f.get("time"))
+    raw_consensus, _, _ = _current_consensus(fc, models, None)
     consensus, resolution, calculated_time = _current_consensus(fc, models, profile)
     calculated_instant = provider_time_utc(calculated_time, provider_timezone(fc))
     canonical_time = calculated_instant.isoformat() if calculated_instant else None
@@ -525,6 +894,21 @@ def get_live_conditions_for_spot(
     marine_age = age_seconds(marine_valid_at, now=datetime.now(timezone.utc))
     atmosphere_stale = is_stale(atmosphere_age, 0, threshold_seconds=MODEL_NOWCAST_STALE_SECONDS)
     marine_stale = is_stale(marine_age, 0, threshold_seconds=MODEL_NOWCAST_STALE_SECONDS * 2)
+    live_wind = build_live_wind_baseline(
+        spot,
+        raw_consensus,
+        model_ids=models,
+        valid_at=atmosphere_valid_at,
+        captured_at=captured_at,
+    )
+    from app.live.public_cache import set_public_live_wind_baseline
+
+    set_public_live_wind_baseline(
+        cache,
+        spot.id,
+        live_wind,
+        model_ids=models,
+    )
     previous = _wind_consensus_at(hourly, models, max(0, idx - 1), 0.0, profile)
     following = _wind_consensus_at(hourly, models, min(len(hourly.get("time") or []) - 1, idx + 1), 1.0, profile)
     trend = None
@@ -614,6 +998,9 @@ def get_live_conditions_for_spot(
             },
         },
         "measurement": None,
+        # Separate analysis product: the model-only scaffold is enriched with
+        # quality-checked residuals at serve time and never mutates ``current``.
+        "live_wind": live_wind,
         "current": {
             "wind": _knots(consensus.speed_ms) if consensus else None,
             "gust": _knots(consensus.gust_ms) if consensus and consensus.gust_ms is not None and consensus.gust_ms >= consensus.speed_ms else None,
@@ -759,6 +1146,9 @@ def _merge_hours(forecast: dict, marine: dict, models: list[str], profile=None, 
     timezone_name = provider_timezone(forecast)
     reference = provider_time_utc((forecast.get("current") or {}).get("time"), timezone_name)
     coastal_normal = getattr(profile, "coastal_normal_deg", None) if profile else None
+    coastal_profile_reviewed_at = (
+        getattr(profile, "reviewed_at", None) if coastal_normal is not None else None
+    )
     quality_tier = getattr(profile, "quality_tier", "coordinates") if profile else "coordinates"
 
     hours: list[dict] = []
@@ -810,6 +1200,7 @@ def _merge_hours(forecast: dict, marine: dict, models: list[str], profile=None, 
                 "period": m.get("period"),
                 "swell_dir": m.get("swell_dir"),
                 "coastal_normal_deg": coastal_normal,
+                "coastal_profile_reviewed_at": coastal_profile_reviewed_at,
                 "coastal_classification": coastal_class(consensus.direction_deg if consensus else None, coastal_normal),
                 "wave_coastal_classification": coastal_class(m.get("swell_dir"), coastal_normal),
                 "quality_tier": quality_tier,
@@ -976,7 +1367,7 @@ def get_forecast_series(
     fc = _cached_forecast(
         lat, lon, primary_model, ",".join(models), client=client, cache=cache
     )
-    mar, marine_diagnostics = _marine_for_spot(spot, lat, lon, client=client, cache=cache)
+    mar, marine_diagnostics = marine_for_spot(spot, lat, lon, client=client, cache=cache)
     resolved_profile = resolve_weather_profile(getattr(spot, "weather_profile", None))
     # Open-Meteo does not reliably expose a run time for every selected model.
     # The cache capture is the stable sample identity: repeated requests for the

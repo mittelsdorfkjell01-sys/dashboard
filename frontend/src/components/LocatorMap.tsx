@@ -1,206 +1,586 @@
-import { useCallback, useEffect, useRef, useState } from "react";
-import L from "leaflet";
-import "leaflet/dist/leaflet.css";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import * as maplibregl from "maplibre-gl";
+import "../lib/maplibreWorker";
+import type { Map as MapLibreMap } from "maplibre-gl";
+import "maplibre-gl/dist/maplibre-gl.css";
 import "../map.css";
-import { mapLinkProps } from "../lib/mapLinks";
-import { LinkIcon } from "../lib/icons";
+import { directionsUrl, haversineKm, mapLinkProps, placeUrl } from "../lib/mapLinks";
+import { CloseIcon } from "../lib/icons";
 import LeafletAttributionDisclosure from "./LeafletAttributionDisclosure";
+import { SPOT_DOT_SIZE } from "../lib/spotPin";
+import { selectedSpotHtml } from "../lib/mapMarks";
+import { useSpotOriginsMixed } from "../context/SpotOriginContext";
+import { useOptionalUnits } from "../context/PrefsContext";
+import { getMapPois, type MapPoi, type SpotOrigin } from "../lib/api";
+import { formatDistance } from "../lib/units";
+import { useMapLocation } from "../lib/useMapLocation";
+import { POI_LOAD_ZOOM, POI_META, poiTitle } from "./locator/poiMeta";
+import { layoutPois, type Box } from "./locator/poiLayout";
+import { LocationSheet, PickSheet, PoiSheet, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
+import { getMapRoute, type MapRouteResponse } from "../lib/api";
+import { standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
 
-// Aerial imagery mirrors the reference: daylight coastline and naturally blue
-// water. Esri World Imagery is keyless, so production never drops back to a
-// street map. Note the {z}/{y}/{x} order (y before x) — Esri's ArcGIS tile
-// scheme, not Leaflet's default {z}/{x}/{y}.
-const AERIAL_TILE_URL =
-  "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
-const AERIAL_ATTRIBUTION =
-  'Tiles © <a href="https://www.esri.com/">Esri</a> — Source: Esri, Maxar, Earthstar Geographics, and the GIS User Community';
+const INITIAL_ZOOM = 12;
+const MAX_ZOOM = 18.5;
+const ZOOM_STEP = 0.75;
 
-// Orange teardrop pin (unchanged look from the previous marker).
-const PIN_SVG = `<svg width="30" height="38" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg">
-  <path d="M12 0C5.7 0 1 4.7 1 10.7 1 18.4 12 30 12 30s11-11.6 11-19.3C23 4.7 18.3 0 12 0Z" fill="#E0823C" stroke="#ffffff" stroke-width="1.4"/>
-  <circle cx="12" cy="10.5" r="3.4" fill="#ffffff"/>
-</svg>`;
+/** The ground menu, as on /map: Karte or Luftbild, plus the globe switch. */
+const GROUNDS: { id: MapGround; label: string }[] = [
+  { id: "map", label: "Karte" },
+  { id: "satellite", label: "Luftbild" },
+];
+const GLOBE_ZOOM = 1.6;
+/** How close a tap on the spot flies in. */
+const SPOT_TAP_ZOOM = 15;
 
-/** Interaction handlers toggled by the click-to-activate flow. */
-function interactionHandlers(map: L.Map) {
-  return [map.dragging, map.doubleClickZoom, map.touchZoom, map.keyboard, map.boxZoom];
+const reducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+type Sheet =
+  | { kind: "poi"; id: string }
+  | { kind: "spot" }
+  | { kind: "location" }
+  | null;
+
+/** Handlers switched by the click-to-activate flow. Rotation and pitch stay
+ *  off: a north-up map needs no compass. */
+function setInteractive(map: MapLibreMap, on: boolean) {
+  for (const handler of [map.dragPan, map.scrollZoom, map.boxZoom, map.doubleClickZoom, map.keyboard, map.touchZoomRotate]) {
+    if (on) handler.enable();
+    else handler.disable();
+  }
+  map.touchZoomRotate.disableRotation();
 }
 
-type BufferedTileLayer = L.TileLayer & {
-  _getTiledPixelBounds(center: L.LatLng): L.Bounds;
-};
+function poiElement(poi: MapPoi): HTMLButtonElement {
+  const meta = POI_META[poi.category];
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = `swd-poi swd-poi-${poi.category}`;
+  button.hidden = true;
+  button.setAttribute("aria-label", `${meta.label}: ${poiTitle(poi)}`);
+  button.title = `${meta.label}: ${poiTitle(poi)}`;
+  const disc = document.createElement("span");
+  disc.className = "swd-poi-disc";
+  disc.setAttribute("aria-hidden", "true");
+  disc.innerHTML = `<svg viewBox="0 0 20 20" focusable="false"><path d="${meta.path}"/></svg>`;
+  button.append(disc);
+  if (poi.name) {
+    const name = document.createElement("span");
+    name.className = "swd-poi-name";
+    name.setAttribute("aria-hidden", "true");
+    name.textContent = poi.name;
+    button.append(name);
+  }
+  return button;
+}
 
 /**
- * "Lage" — Leaflet locator map on keyless Esri aerial imagery (Figma Frame_9),
- * flat top-down view with the orange spot pin. Interaction is click-to-activate
- * (starts locked → first click enables pan/zoom → a plain click locks it
- * again), so page scroll is never hijacked and hovering the map changes nothing.
+ * "Lage" — the spot's map, modelled on Apple Maps' standard map: a soft
+ * vector ground, small round category icons that appear as you zoom in and
+ * never crowd each other, a card for whatever you tap, your own position, and
+ * a route hand-off to the rider's maps app. The controls are bare white glyphs.
+ *
+ * Interaction is click-to-activate on desktop (page scroll is never
+ * hijacked) and a tap-to-fullscreen on phones.
  */
-export default function LocatorMap({ coords }: { coords: [number, number] }) {
+export default function LocatorMap({
+  coords,
+  origin,
+  sports,
+  name = "Spot",
+  timeZone,
+}: {
+  coords: [number, number];
+  /** Herkunft des Spots — variiert nur die Füllung des Pins. */
+  origin?: SpotOrigin;
+  /** The spot's sports; the first picks the glyph in its pin. */
+  sports?: readonly string[] | null;
+  name?: string;
+  /** IANA-Zeitzone des Spots — für „Geöffnet/Geschlossen“ in der Ortskachel. */
+  timeZone?: string | null;
+}) {
   const [lat, lng] = coords;
-  const link = mapLinkProps(lat, lng);
+  const originsMixed = useSpotOriginsMixed();
+  const units = useOptionalUnits();
+  const [view, setView] = useState<MapView>({ ground: "map", globe: false });
+  const viewRef = useRef<MapView>(view);
+  const [layersOpen, setLayersOpen] = useState(false);
+  const layersRef = useRef<HTMLDivElement>(null);
+  const { location, save: saveLocation, syncError } = useMapLocation();
+
+  const rootRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const mapRef = useRef<L.Map | null>(null);
-  const tileLayerRef = useRef<L.TileLayer | null>(null);
-  const zoomTransitionRef = useRef(false);
-  const pendingZoomDeltaRef = useRef(0);
-  const zoomReleaseTimerRef = useRef(0);
+  const activationButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const mapRef = useRef<MapLibreMap | null>(null);
+  const poiMarkersRef = useRef(new Map<string, { marker: maplibregl.Marker; element: HTMLButtonElement; poi: MapPoi }>());
+  const userMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const poiAbortRef = useRef<AbortController | null>(null);
+  const poiRequestedRef = useRef(false);
+  const selectedIdRef = useRef<string | null>(null);
+  const relayoutRef = useRef<() => void>(() => {});
+  const tileErrorRef = useRef(false);
+
   const [active, setActive] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
+  const [small, setSmall] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 1023.98px)").matches,
+  );
   const [ready, setReady] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
+  const [tilesLoading, setTilesLoading] = useState(false);
+  const [showLoadingNotice, setShowLoadingNotice] = useState(false);
+  const [tilesIncomplete, setTilesIncomplete] = useState(false);
+  const [poiItems, setPoiItems] = useState<MapPoi[]>([]);
+  const [poiZoom, setPoiZoom] = useState(false);
+  const [poiStatus, setPoiStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [sheet, setSheet] = useState<Sheet>(null);
+  const [picking, setPicking] = useState(false);
+  const [locateStatus, setLocateStatus] = useState<LocateStatus>("idle");
+
+  const canLocate = typeof navigator !== "undefined" && "geolocation" in navigator
+    && (typeof window === "undefined" || window.isSecureContext !== false);
+  const userCoords = useMemo<[number, number] | null>(
+    () => (location ? [location.lat, location.lon] : null),
+    [location],
+  );
+  const distanceToSpot = userCoords ? formatDistance(haversineKm(userCoords, coords), units.distance) : null;
+  const spotRoute = directionsUrl(coords, userCoords);
+
+  // Car, bike and on-foot travel to the spot from the rider's start, asked
+  // only once a sheet that shows it is open (2026-11-28).
+  const [route, setRoute] = useState<MapRouteResponse | null>(null);
+  const [routeLoading, setRouteLoading] = useState(false);
+  const routeKey = userCoords ? `${userCoords[0].toFixed(3)},${userCoords[1].toFixed(3)}` : null;
+  const wantsRoute = sheet?.kind === "spot" || sheet?.kind === "location";
+  useEffect(() => {
+    setRoute(null);
+    if (!routeKey || !wantsRoute) return;
+    const [fromLat, fromLon] = routeKey.split(",").map(Number);
+    const controller = new AbortController();
+    setRouteLoading(true);
+    getMapRoute([fromLat, fromLon], [lat, lng], controller.signal)
+      .then((answer) => { if (!controller.signal.aborted) setRoute(answer); })
+      .catch(() => { if (!controller.signal.aborted) setRoute(null); })
+      .finally(() => { if (!controller.signal.aborted) setRouteLoading(false); });
+    return () => controller.abort();
+  }, [routeKey, wantsRoute, lat, lng]);
+  const routeRows = (
+    <RouteRows
+      route={route}
+      loading={routeLoading}
+      hrefFor={(mode) => directionsUrl(coords, userCoords, mode)}
+      unit={units.distance}
+      hasStart={Boolean(userCoords)}
+    />
+  );
+  const selectedPoi = sheet?.kind === "poi" ? poiItems.find((poi) => poi.id === sheet.id) ?? null : null;
+  selectedIdRef.current = selectedPoi?.id ?? null;
 
   useEffect(() => {
-    if (!containerRef.current || mapRef.current) return;
-    const container = containerRef.current;
-    let map: L.Map;
+    const mq = window.matchMedia("(max-width: 1023.98px)");
+    const update = () => setSmall(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  const loadPois = useCallback(async () => {
+    if (poiRequestedRef.current) return;
+    poiRequestedRef.current = true;
+    poiAbortRef.current?.abort();
+    const controller = new AbortController();
+    poiAbortRef.current = controller;
+    setPoiStatus("loading");
     try {
-      map = L.map(container, {
-        center: [lat, lng],
-        zoom: 13,
-        minZoom: 3,
-        maxZoom: 18,
-        zoomControl: false,
+      const result = await getMapPois(lat, lng, 3_000, controller.signal);
+      setPoiItems(result.items);
+      setPoiStatus("ready");
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      console.warn("Unable to load nearby OpenStreetMap POIs:", error);
+      setPoiStatus("error");
+    }
+  }, [lat, lng]);
+
+  useEffect(() => {
+    if (!tilesLoading) {
+      setShowLoadingNotice(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setShowLoadingNotice(true), 250);
+    return () => window.clearTimeout(timer);
+  }, [tilesLoading]);
+
+  useEffect(() => {
+    poiAbortRef.current?.abort();
+    poiRequestedRef.current = false;
+    setPoiItems([]);
+    setPoiStatus("idle");
+    setSheet(null);
+  }, [lat, lng]);
+
+  // --- The map itself -------------------------------------------------------
+  useEffect(() => {
+    const container = containerRef.current;
+    const root = rootRef.current;
+    if (!container || !root || mapRef.current) return;
+    let map: MapLibreMap;
+    try {
+      map = new maplibregl.Map({
+        container,
+        style: standardStyle(viewRef.current),
+        center: [lng, lat],
+        zoom: INITIAL_ZOOM,
+        minZoom: 2,
+        maxZoom: MAX_ZOOM,
         attributionControl: false,
-        fadeAnimation: false,
-        // Native half-step transitions keep controls precise while quarter
-        // snapping prevents layout or fitted views from jumping to integers.
-        zoomAnimation: true,
-        zoomSnap: 0.25,
-        zoomDelta: 0.5,
-        scrollWheelZoom: false,
+        dragRotate: false,
+        pitchWithRotate: false,
+        touchPitch: false,
+        renderWorldCopies: false,
+        fadeDuration: 160,
+        locale: { "Map.Title": "Karte" },
       });
-      const tileLayer = L.tileLayer(AERIAL_TILE_URL, {
-        attribution: AERIAL_ATTRIBUTION,
-        maxZoom: 19,
-        detectRetina: false,
-        updateWhenIdle: false,
-        // Keep the already loaded level scaled beneath the interaction and
-        // request the replacement level once the zoom settles. Rebuilding the
-        // grid at every intermediate wheel step exposes empty tiles on slower
-        // connections.
-        updateWhenZooming: false,
-        updateInterval: 120,
-        // Retain an extra off-screen ring so short pans do not reveal the map
-        // background before the next network response arrives.
-        keepBuffer: 6,
-      }) as BufferedTileLayer;
-      // Leaflet normally requests exactly the visible rectangle. A half-step
-      // zoom-out makes that old rectangle 29% smaller before the next level is
-      // ready, exposing the map background at the edges. Preload a 25% ring
-      // around the viewport so the current imagery still covers the full
-      // frame throughout that transition.
-      const visiblePixelBounds = tileLayer._getTiledPixelBounds.bind(tileLayer);
-      tileLayer._getTiledPixelBounds = (center) => visiblePixelBounds(center).pad(0.25);
-      tileLayer.addTo(map);
-      tileLayerRef.current = tileLayer;
     } catch (error) {
       console.error("Unable to initialise locator map:", error);
       setUnavailable(true);
       return;
     }
     mapRef.current = map;
-    for (const h of interactionHandlers(map)) h.disable(); // start locked
+    setInteractive(map, false);
+    const startedAt = performance.now();
+    tileErrorRef.current = false;
+    let errorTimer = 0;
+    let readyReported = false;
+    let tileRequests = 0;
 
-    const icon = L.divIcon({ html: PIN_SVG, className: "swd-locator-pin", iconSize: [30, 38], iconAnchor: [15, 38] });
-    L.marker([lat, lng], { icon, keyboard: false, interactive: false }).addTo(map);
-
-    // The page matches this map's height to the responsive gallery after the
-    // first render; Leaflet must be told to re-measure its container.
-    let resizeFrame = 0;
-    const resizeObserver = new ResizeObserver(() => {
-      cancelAnimationFrame(resizeFrame);
-      resizeFrame = requestAnimationFrame(() => map.invalidateSize());
+    const updateZoomDataset = () => {
+      root.dataset.currentZoom = map.getZoom().toFixed(3);
+      setPoiZoom(map.getZoom() >= POI_LOAD_ZOOM);
+    };
+    map.on("dataloading", (event) => {
+      if ((event as { sourceId?: string }).sourceId !== "base") return;
+      if (!readyReported) tileRequests += 1;
+      setTilesLoading(true);
     });
-    resizeObserver.observe(container);
+    map.on("error", (event) => {
+      if ((event as { sourceId?: string }).sourceId !== "base") {
+        console.warn("Locator map error:", event.error);
+        return;
+      }
+      tileErrorRef.current = true;
+      // A failed vector tile can keep MapLibre from ever going idle, so the
+      // gap is reported shortly after the last error instead.
+      window.clearTimeout(errorTimer);
+      errorTimer = window.setTimeout(() => {
+        setTilesLoading(false);
+        setTilesIncomplete(true);
+      }, 600);
+    });
+    map.on("movestart", () => { tileErrorRef.current = false; });
+    map.on("idle", () => {
+      window.clearTimeout(errorTimer);
+      setTilesLoading(false);
+      setTilesIncomplete(tileErrorRef.current);
+      if (!readyReported && !tileErrorRef.current) {
+        readyReported = true;
+        root.dataset.visibleReadyMs = String(Math.round((performance.now() - startedAt) * 10) / 10);
+        root.dataset.visibleTileRequests = String(tileRequests);
+        root.dispatchEvent(new CustomEvent("swd:locator-ready", { bubbles: true }));
+      }
+    });
+    map.on("zoom", updateZoomDataset);
+    let layoutFrame = 0;
+    const scheduleLayout = () => {
+      cancelAnimationFrame(layoutFrame);
+      layoutFrame = requestAnimationFrame(() => relayoutRef.current());
+    };
+    map.on("move", scheduleLayout);
+    map.on("resize", scheduleLayout);
+    updateZoomDataset();
 
-    requestAnimationFrame(() => { map.invalidateSize(); setReady(true); });
+    const spotElement = document.createElement("button");
+    spotElement.type = "button";
+    spotElement.className = "swd-locator-spot";
+    spotElement.setAttribute("aria-label", `Spot ${name}`);
+    // The page's own spot is the chosen spot: the slate disc with its sport
+    // glyph, as on /map (2026-11-28).
+    spotElement.innerHTML = selectedSpotHtml(sports);
+    spotElement.addEventListener("click", (event) => {
+      event.stopPropagation();
+      setSheet({ kind: "spot" });
+      // A tap on the spot always zooms in to it, as a real zoom (2026-11-28).
+      map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), SPOT_TAP_ZOOM), duration: reducedMotion() ? 0 : 1400, essential: false });
+    });
+    new maplibregl.Marker({ element: spotElement, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
+
+    const poiMarkers = poiMarkersRef.current;
+    const resizeObserver = new ResizeObserver(() => map.resize());
+    resizeObserver.observe(container);
+    map.once("load", () => setReady(true));
 
     return () => {
+      window.clearTimeout(errorTimer);
+      cancelAnimationFrame(layoutFrame);
       resizeObserver.disconnect();
-      cancelAnimationFrame(resizeFrame);
-      window.clearTimeout(zoomReleaseTimerRef.current);
+      poiMarkers.clear();
+      userMarkerRef.current = null;
       map.remove();
       mapRef.current = null;
-      tileLayerRef.current = null;
-      zoomTransitionRef.current = false;
-      pendingZoomDeltaRef.current = 0;
+      setReady(false);
     };
-  }, [lat, lng]);
+  }, [lat, lng, name, origin, originsMixed, sports]);
 
-  const requestZoom = useCallback((delta: number) => {
+  // --- POI placement: Apple-size pins that never crowd ----------------------
+  const relayout = useCallback(() => {
     const map = mapRef.current;
-    const tileLayer = tileLayerRef.current;
-    if (!map || !tileLayer) return;
-    if (zoomTransitionRef.current) {
-      pendingZoomDeltaRef.current = delta;
-      return;
+    if (!map) return;
+    const canvas = map.getCanvas();
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    const spot = map.project([lng, lat]);
+    const reserved: Box[] = [{
+      left: spot.x - SPOT_DOT_SIZE / 2, right: spot.x + SPOT_DOT_SIZE / 2,
+      top: spot.y - SPOT_DOT_SIZE / 2, bottom: spot.y + SPOT_DOT_SIZE / 2,
+    }];
+    if (userCoords) {
+      const me = map.project([userCoords[1], userCoords[0]]);
+      reserved.push({ left: me.x - 12, right: me.x + 12, top: me.y - 12, bottom: me.y + 12 });
     }
-    const target = Math.max(map.getMinZoom(), Math.min(map.getMaxZoom(), map.getZoom() + delta));
-    if (target === map.getZoom()) return;
-
-    zoomTransitionRef.current = true;
-    const release = (continueQueuedZoom: boolean) => {
-      window.clearTimeout(zoomReleaseTimerRef.current);
-      tileLayer.off("load", finishLoadedTiles);
-      zoomTransitionRef.current = false;
-      const queuedDelta = pendingZoomDeltaRef.current;
-      pendingZoomDeltaRef.current = 0;
-      if (continueQueuedZoom && queuedDelta !== 0) requestAnimationFrame(() => requestZoom(queuedDelta));
-    };
-    const finishLoadedTiles = () => release(true);
-    const waitForTiles = () => {
-      if (tileLayer.isLoading()) {
-        tileLayer.once("load", finishLoadedTiles);
-        // A provider failure must release the interaction lock, but must not
-        // advance into another unloaded level.
-        zoomReleaseTimerRef.current = window.setTimeout(() => release(false), 1800);
-      } else {
-        release(true);
+    const entries = [...poiMarkersRef.current.values()];
+    const placements = layoutPois(
+      entries.map(({ poi }) => {
+        const point = map.project([poi.lon, poi.lat]);
+        return { id: poi.id, category: poi.category, name: poi.name, distance: poi.distance_m, x: point.x, y: point.y };
+      }),
+      { zoom: map.getZoom(), width, height, selectedId: selectedIdRef.current, reserved },
+    );
+    for (const { element, poi } of entries) {
+      const placement = placements.get(poi.id);
+      const visible = Boolean(placement?.visible);
+      if (element.hidden === visible) {
+        element.hidden = !visible;
+        if (visible) element.classList.add("is-entering");
       }
-    };
-    map.once("zoomend", waitForTiles);
-    map.setZoom(target, { animate: true });
-  }, []);
+      element.classList.toggle("has-label", Boolean(placement?.label));
+      element.dataset.selected = poi.id === selectedIdRef.current ? "true" : "false";
+    }
+    if (rootRef.current) rootRef.current.dataset.visiblePois = String([...placements.values()].filter((p) => p.visible).length);
+  }, [lat, lng, userCoords]);
+  relayoutRef.current = relayout;
 
-  // Enable/disable interaction to match the active state.
+  useEffect(() => {
+    if (ready && poiZoom) void loadPois();
+  }, [loadPois, poiZoom, ready]);
+
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    for (const h of interactionHandlers(map)) {
-      if (active) h.enable();
-      else h.disable();
+    const markers = poiMarkersRef.current;
+    for (const { marker } of markers.values()) marker.remove();
+    markers.clear();
+    for (const poi of poiItems) {
+      const element = poiElement(poi);
+      element.addEventListener("click", (event) => {
+        event.stopPropagation();
+        setSheet({ kind: "poi", id: poi.id });
+      });
+      element.addEventListener("animationend", () => element.classList.remove("is-entering"));
+      const marker = new maplibregl.Marker({ element, anchor: "center" }).setLngLat([poi.lon, poi.lat]).addTo(map);
+      markers.set(poi.id, { marker, element, poi });
     }
-  }, [active, ready]);
+    relayoutRef.current();
+  }, [poiItems, ready]);
 
-  // Handle one bounded half-step per wheel gesture. Serialising the next
-  // request until the replacement tiles are ready prevents rapid trackpad
-  // input from outrunning the image network and exposing blank map edges.
-  useEffect(() => {
-    const container = containerRef.current;
-    if (!container || !active || !ready) return;
-    const handleWheel = (event: WheelEvent) => {
-      event.preventDefault();
-      if (event.deltaY === 0) return;
-      requestZoom(event.deltaY < 0 ? 0.5 : -0.5);
-    };
-    container.addEventListener("wheel", handleWheel, { passive: false });
-    return () => container.removeEventListener("wheel", handleWheel);
-  }, [active, ready, requestZoom]);
+  useEffect(() => { relayoutRef.current(); }, [sheet, relayout]);
 
-  // While active, a plain click (not a drag) locks the map again.
+  // --- The rider's own position ---------------------------------------------
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !active) return;
-    const lock = () => setActive(false);
-    map.on("click", lock);
-    return () => {
-      map.off("click", lock);
+    if (!map || !ready) return;
+    if (!userCoords) {
+      userMarkerRef.current?.remove();
+      userMarkerRef.current = null;
+      return;
+    }
+    if (!userMarkerRef.current) {
+      const element = document.createElement("span");
+      element.className = "swd-locator-user";
+      element.append(document.createElement("span"));
+      element.setAttribute("role", "img");
+      element.setAttribute("aria-label", "Dein Standort");
+      userMarkerRef.current = new maplibregl.Marker({ element, anchor: "center" });
+    }
+    userMarkerRef.current.setLngLat([userCoords[1], userCoords[0]]).addTo(map);
+    relayoutRef.current();
+  }, [ready, userCoords]);
+
+  const sheetPadding = useCallback(() => {
+    const sheetHeight = rootRef.current?.querySelector<HTMLElement>(".swd-locator-sheet")?.offsetHeight ?? 0;
+    // Right edge clears the control column, so neither pin lands under it.
+    return { top: 72, bottom: Math.max(48, sheetHeight + 32), left: 48, right: 88 };
+  }, []);
+
+  const showBoth = useCallback((point: [number, number]) => {
+    const map = mapRef.current;
+    if (!map) return;
+    const bounds = new maplibregl.LngLatBounds([lng, lat], [lng, lat]).extend([point[1], point[0]]);
+    requestAnimationFrame(() => map.fitBounds(bounds, {
+      padding: sheetPadding(), maxZoom: 15, duration: reducedMotion() ? 0 : 600,
+    }));
+  }, [lat, lng, sheetPadding]);
+
+  const activate = useCallback(() => {
+    if (small) setFullscreen(true);
+    setActive(true);
+  }, [small]);
+
+  const locate = useCallback(() => {
+    if (!canLocate) return;
+    setLocateStatus("locating");
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const point: [number, number] = [position.coords.latitude, position.coords.longitude];
+        saveLocation({ lat: point[0], lon: point[1], source: "gps" });
+        setLocateStatus("idle");
+        showBoth(point);
+      },
+      (error) => setLocateStatus(error.code === error.PERMISSION_DENIED ? "denied" : "unavailable"),
+      { enableHighAccuracy: true, timeout: 10_000, maximumAge: 60_000 },
+    );
+  }, [canLocate, saveLocation, showBoth]);
+
+  const startPicking = useCallback(() => {
+    activate();
+    setSheet(null);
+    setPicking(true);
+    const map = mapRef.current;
+    if (map && userCoords) map.jumpTo({ center: [userCoords[1], userCoords[0]] });
+  }, [activate, userCoords]);
+
+  const confirmPick = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    const center = map.getCenter();
+    saveLocation({ lat: center.lat, lon: center.lng, source: "manual" });
+    setPicking(false);
+    setSheet({ kind: "location" });
+  }, [saveLocation]);
+
+  const requestZoom = useCallback((delta: number) => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.easeTo({ zoom: map.getZoom() + delta, duration: reducedMotion() ? 0 : 220 });
+  }, []);
+
+  const reloadTiles = useCallback(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    setTilesIncomplete(false);
+    tileErrorRef.current = false;
+    // A fresh style re-requests every tile; markers are DOM and stay put.
+    map.setStyle(standardStyle(viewRef.current), { diff: false });
+  }, []);
+
+  // Karte or Luftbild, flat or as a globe. The globe flies out to the whole
+  // earth and back to the spot when it is switched off.
+  const chooseView = useCallback((next: MapView) => {
+    const map = mapRef.current;
+    const previous = viewRef.current;
+    if (!map || (next.ground === previous.ground && next.globe === previous.globe)) return;
+    viewRef.current = next;
+    setView(next);
+    map.setStyle(standardStyle(next), { diff: false });
+    if (next.globe === previous.globe) return;
+    const duration = reducedMotion() ? 0 : 1600;
+    if (next.globe) {
+      map.setMinZoom(GLOBE_ZOOM - 0.6);
+      map.flyTo({ center: [lng, lat], zoom: GLOBE_ZOOM, duration });
+    } else {
+      map.flyTo({ center: [lng, lat], zoom: INITIAL_ZOOM, duration });
+      map.once("moveend", () => map.setMinZoom(2));
+    }
+  }, [lat, lng]);
+
+  useEffect(() => {
+    if (!layersOpen) return;
+    const close = (event: PointerEvent) => {
+      if (!layersRef.current?.contains(event.target as Node)) setLayersOpen(false);
     };
-  }, [active]);
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [layersOpen]);
+
+
+  const reloadPois = useCallback(() => {
+    poiRequestedRef.current = false;
+    void loadPois();
+  }, [loadPois]);
+
+  const closeFullscreen = useCallback(() => {
+    setFullscreen(false);
+    setActive(false);
+    setPicking(false);
+    setSheet(null);
+    requestAnimationFrame(() => activationButtonRef.current?.focus({ preventScroll: true }));
+  }, []);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    setInteractive(map, active);
+    // Fullscreen hands focus to its close button (effect below). When the map
+    // finished loading only after the tap — the production build, 2026-11-23 —
+    // this used to pull focus back onto the canvas.
+    if (active && !fullscreen) map.getCanvas().focus({ preventScroll: true });
+  }, [active, fullscreen, ready]);
+
+  // Desktop only: while activated inline, a plain click on the map (not on a
+  // pin, not a drag) locks it again, as before.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !active || fullscreen || picking) return;
+    const lock = () => {
+      if (sheet) setSheet(null);
+      else setActive(false);
+    };
+    map.on("click", lock);
+    return () => { map.off("click", lock); };
+  }, [active, fullscreen, picking, sheet]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (layersOpen) setLayersOpen(false);
+      else if (picking) setPicking(false);
+      else if (sheet) setSheet(null);
+      else if (fullscreen) closeFullscreen();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [closeFullscreen, fullscreen, layersOpen, picking, sheet]);
+
+  useEffect(() => {
+    if (!fullscreen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const frame = requestAnimationFrame(() => {
+      mapRef.current?.resize();
+      closeButtonRef.current?.focus({ preventScroll: true });
+    });
+    return () => {
+      document.body.style.overflow = previous;
+      cancelAnimationFrame(frame);
+      requestAnimationFrame(() => mapRef.current?.resize());
+    };
+  }, [fullscreen]);
 
   if (unavailable) {
+    const link = mapLinkProps(lat, lng);
     return (
-      <div className="grid h-[360px] place-items-center bg-band px-6 text-center sm:h-[440px] lg:h-full lg:min-h-[360px]">
+      <div className="grid h-[clamp(20rem,55svh,27.5rem)] place-items-center rounded-card bg-band px-6 text-center lg:h-full lg:min-h-[360px]">
         <div>
           <p className="text-ui font-semibold text-ink">Karte momentan nicht verfügbar</p>
           <a
@@ -216,68 +596,235 @@ export default function LocatorMap({ coords }: { coords: [number, number] }) {
     );
   }
 
+  const topOffset = fullscreen ? { top: "calc(0.75rem + env(safe-area-inset-top, 0px))" } : undefined;
+  const notice = (() => {
+    if (picking) return null;
+    if (showLoadingNotice) return { role: "status" as const, text: "Karte wird geladen …" };
+    if (tilesIncomplete && !tilesLoading) return { role: "alert" as const, text: "Karte unvollständig", action: reloadTiles };
+    if (!poiZoom || tilesLoading) return null;
+    if (poiStatus === "loading") return { role: "status" as const, text: "Orte werden geladen …" };
+    if (poiStatus === "error") return { role: "alert" as const, text: "Orte momentan nicht verfügbar", action: reloadPois };
+    if (poiStatus === "ready" && poiItems.length === 0) return { role: "status" as const, text: "Keine passenden OpenStreetMap-Einträge in der Nähe" };
+    return null;
+  })();
+
   return (
-    // Only isolate wheel input after activation. While locked, the surrounding
-    // page keeps its normal smooth scrolling even when the pointer is over the
-    // map.
-    <div
-      data-lenis-prevent={active ? "" : undefined}
-      className="swd-locator-map relative h-[360px] overflow-hidden bg-band sm:h-[440px] lg:h-full"
-    >
-      <div ref={containerRef} className="h-full w-full" />
+    <>
+      {fullscreen && <div aria-hidden className="h-[clamp(20rem,55svh,27.5rem)] lg:h-full" />}
+      <div
+        ref={rootRef}
+        data-lenis-prevent={active ? "" : undefined}
+        data-map-active={active ? "true" : "false"}
+        data-fullscreen={fullscreen ? "true" : "false"}
+        data-ground={view.ground}
+        data-globe={view.globe ? "true" : "false"}
+        className={`swd-locator-map ${
+          fullscreen
+            ? "fixed inset-0 z-fullscreen h-[100dvh] w-[100dvw] overflow-hidden"
+            : "relative h-[clamp(20rem,55svh,27.5rem)] w-full min-w-0 max-w-full overflow-hidden rounded-card lg:h-full"
+        }`}
+      >
+        <div ref={containerRef} className="swd-locator-canvas" />
 
-      {/* Locked: transparent click-catcher (no text, no hover styling). */}
-      {!active && (
-        <button
-          type="button"
-          aria-label="Karte aktivieren"
-          onClick={() => setActive(true)}
-          className="absolute inset-0 z-[450] bg-transparent"
-        />
-      )}
+        {picking && <span aria-hidden className="swd-locator-crosshair" />}
 
-      <div className="pointer-events-none absolute left-4 top-4 z-[500] flex flex-col items-start gap-3">
-        <div className="pointer-events-auto flex flex-col">
+        {notice && (
+          <div role={notice.role} aria-live="polite" className="swd-locator-notice">
+            <span>{notice.text}</span>
+            {notice.action && (
+              <button type="button" onClick={notice.action} className="min-h-11 shrink-0 px-2 font-semibold underline underline-offset-2">
+                Erneut laden
+              </button>
+            )}
+          </div>
+        )}
+
+        {!active && (
           <button
+            ref={activationButtonRef}
             type="button"
-            aria-label="Vergrößern"
-            onClick={() => requestZoom(0.5)}
-            className="grid h-11 w-11 place-items-center text-white transition-opacity hover:opacity-65"
-          >
-            <ControlGlyph plus />
-          </button>
+            aria-label={small ? "Karte im Vollbild öffnen" : "Karte aktivieren"}
+            onClick={() => {
+              activate();
+              if (!small) requestAnimationFrame(() => mapRef.current?.getCanvas().focus({ preventScroll: true }));
+            }}
+            className="absolute inset-0 z-map-overlay bg-transparent"
+          />
+        )}
+
+        {fullscreen && (
           <button
+            ref={closeButtonRef}
             type="button"
-            aria-label="Verkleinern"
-            onClick={() => requestZoom(-0.5)}
-            className="grid h-11 w-11 place-items-center text-white transition-opacity hover:opacity-65"
+            aria-label="Vollbild schließen"
+            onClick={closeFullscreen}
+            className="swd-locator-control absolute left-3 z-map-control"
+            style={topOffset}
           >
-            <ControlGlyph />
+            <CloseIcon width={18} height={18} />
           </button>
+        )}
+
+        <div className="absolute right-3 top-3 z-map-control flex flex-col items-end gap-2" style={topOffset}>
+          <div className="flex flex-col">
+            <button type="button" aria-label="Vergrößern" onClick={() => requestZoom(ZOOM_STEP)} className="swd-locator-control">
+              <PlusGlyph />
+            </button>
+            <button type="button" aria-label="Verkleinern" onClick={() => requestZoom(-ZOOM_STEP)} className="swd-locator-control">
+              <PlusGlyph minus />
+            </button>
+          </div>
+          <div className="flex flex-col">
+            <button
+              type="button"
+              aria-label="Dein Standort"
+              aria-pressed={sheet?.kind === "location"}
+              onClick={() => {
+                activate();
+                setPicking(false);
+                setSheet({ kind: "location" });
+                if (userCoords) showBoth(userCoords);
+              }}
+              className="swd-locator-control"
+            >
+              <LocateGlyph filled={Boolean(location)} />
+            </button>
+            <a
+              href={spotRoute}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Route zum Spot in Karten-App öffnen"
+              title="Route zum Spot"
+              className="swd-locator-control"
+            >
+              <RouteGlyph />
+            </a>
+          </div>
+          <div ref={layersRef} className="relative">
+            <button
+              type="button"
+              aria-label="Kartenebene wählen"
+              aria-expanded={layersOpen}
+              aria-controls="swd-locator-layers"
+              onClick={() => setLayersOpen((open) => !open)}
+              className="swd-locator-control"
+            >
+              <LayersGlyph />
+            </button>
+            {layersOpen && (
+              <div
+                id="swd-locator-layers"
+                role="group"
+                aria-label="Kartenebene"
+                className="absolute right-full top-0 mr-1 flex w-40 flex-col rounded-card bg-surface p-1.5 shadow-float"
+              >
+                {GROUNDS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={view.ground === option.id}
+                    onClick={() => { setLayersOpen(false); chooseView({ ...view, ground: option.id }); }}
+                    className="flex min-h-11 w-full items-center rounded-card px-3 text-left text-ui text-ink-soft transition-colors hover:bg-band aria-pressed:bg-band aria-pressed:font-medium aria-pressed:text-ink"
+                  >
+                    {option.label}
+                  </button>
+                ))}
+                <span aria-hidden className="mx-3 my-1 h-px bg-line" />
+                <button
+                  type="button"
+                  aria-pressed={view.globe}
+                  onClick={() => { setLayersOpen(false); chooseView({ ...view, globe: !view.globe }); }}
+                  className="flex min-h-11 w-full items-center rounded-card px-3 text-left text-ui text-ink-soft transition-colors hover:bg-band aria-pressed:bg-band aria-pressed:font-medium aria-pressed:text-ink"
+                >
+                  Globus
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
-        <a
-          href={link.href}
-          target={link.target}
-          rel={link.rel}
-          aria-label="In externer Karte öffnen"
-          title="In externer Karte öffnen"
-          className="pointer-events-auto grid h-11 w-11 place-items-center text-white transition-opacity hover:opacity-65"
-        >
-          <LinkIcon width={18} height={18} />
-        </a>
-      </div>
+        {picking && <PickSheet onConfirm={confirmPick} onCancel={() => setPicking(false)} />}
 
-      <LeafletAttributionDisclosure source="esri" tone="overlay" />
-    </div>
+        {!picking && selectedPoi && (
+          <PoiSheet
+            key={selectedPoi.id}
+            poi={selectedPoi}
+            openHref={placeUrl([selectedPoi.lat, selectedPoi.lon], { label: selectedPoi.name, address: selectedPoi.address })}
+            unit={units.distance}
+            timeZone={timeZone}
+            onClose={() => setSheet(null)}
+          />
+        )}
+        {!picking && sheet?.kind === "spot" && (
+          <SpotSheet
+            name={name}
+            glyph={<span className="swd-sheet-spot" dangerouslySetInnerHTML={{ __html: selectedSpotHtml(sports) }} />}
+            openHref={placeUrl(coords, { label: name })}
+            distanceFromYou={distanceToSpot}
+            routeRows={routeRows}
+            onClose={() => setSheet(null)}
+          />
+        )}
+        {!picking && sheet?.kind === "location" && (
+          <LocationSheet
+            location={location}
+            distanceToSpot={distanceToSpot}
+            routeRows={routeRows}
+            status={locateStatus}
+            canLocate={canLocate}
+            syncError={syncError}
+            onLocate={locate}
+            onPick={startPicking}
+            onRemove={() => { saveLocation(null); setLocateStatus("idle"); }}
+            onClose={() => setSheet(null)}
+          />
+        )}
+
+        {!sheet && !picking && (
+          <LeafletAttributionDisclosure
+            source={view.ground === "satellite" ? "esri" : "openfreemap"}
+            heights={view.ground === "map"}
+          />
+        )}
+      </div>
+    </>
   );
 }
 
-function ControlGlyph({ plus = false }: { plus?: boolean }) {
+function PlusGlyph({ minus = false }: { minus?: boolean }) {
   return (
-    <span aria-hidden className="relative block h-4 w-4">
-      <span className="absolute left-0 top-[7px] h-0.5 w-4 rounded-full bg-white" />
-      {plus && <span className="absolute left-[7px] top-0 h-4 w-0.5 rounded-full bg-white" />}
-    </span>
+    <svg aria-hidden width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
+      <path d="M2 7h10" />
+      {!minus && <path d="M7 2v10" />}
+    </svg>
+  );
+}
+
+/** The navigation arrow every maps app uses for "my location". */
+function LocateGlyph({ filled }: { filled: boolean }) {
+  return (
+    <svg aria-hidden width="17" height="17" viewBox="0 0 20 20" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+      <path d="M17.5 2.5 2.8 8.6l6.3 2.3 2.3 6.3 6.1-14.7Z" />
+    </svg>
+  );
+}
+
+/** Two stacked sheets: the usual "map layers" mark. */
+function LayersGlyph() {
+  return (
+    <svg aria-hidden width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+      <path d="m10 2.5 7.5 4-7.5 4-7.5-4 7.5-4Z" />
+      <path d="m2.5 10.5 7.5 4 7.5-4" />
+    </svg>
+  );
+}
+
+function RouteGlyph() {
+  return (
+    <svg aria-hidden width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M10 1.8 18.2 10 10 18.2 1.8 10 10 1.8Z" />
+      <path d="M7.5 12.5V10a1.5 1.5 0 0 1 1.5-1.5h3.5" />
+      <path d="m11 6.5 2 2-2 2" />
+    </svg>
   );
 }

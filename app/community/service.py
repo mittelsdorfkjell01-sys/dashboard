@@ -7,7 +7,10 @@ moderation status filtering lives here so every caller is consistent.
 
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
+import hashlib
+import secrets
+import uuid
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.exc import IntegrityError
@@ -33,6 +36,15 @@ from app.public_catalog import get_published_spot
 
 _ANON = "Anonym"
 
+
+
+# Areas of a spot page a visitor can flag a correction for. Mirrors
+# frontend/src/lib/spotEditTargets.ts, which owns the order and the labels;
+# a new area needs both sides.
+SPOT_EDIT_FIELDS = frozenset({
+    "name", "region", "sports", "description", "hazards", "data",
+    "facilities", "location", "photos", "other",
+})
 
 def _require_spot(db: Session, spot_id) -> Spot:
     spot = db.get(Spot, spot_id)
@@ -169,8 +181,14 @@ def create_tip(
         # comment instead of nesting deeper.
         if parent.parent_id is not None:
             parent_id = parent.parent_id
-    from app.community.filter import is_flagged
+    from app.community.filter import is_flagged, is_held
 
+    held = is_held(body, title, author_name)
+    # An author without an account gets a secret so they can still take their
+    # own comment back. Signed-in authors are identified by app_user_id and
+    # need none; handing them one too would be a second, weaker key to the
+    # same door.
+    secret = None if app_user_id else secrets.token_urlsafe(24)
     tip = LocalTip(
         spot_id=spot_id,
         body=body.strip(),
@@ -179,14 +197,23 @@ def create_tip(
         author_email=_clean_email(author_email),
         parent_id=parent_id,
         app_user_id=app_user_id,
-        flagged=is_flagged(body, author_name),
+        # Held comments are flagged as well, so they sort to the top of the
+        # review queue instead of waiting behind routine link flags.
+        flagged=held or is_flagged(body, author_name),
+        status="pending" if held else "published",
+        withdraw_token_hash=_hash_token(secret) if secret else None,
         ip_hash=ip_hash,
     )
     db.add(tip)
-    if tip.flagged:
+    if held:
+        _notify(db, "flagged_tip", "Ein Kommentar wartet auf Freigabe.", spot_id)
+    elif tip.flagged:
         _notify(db, "flagged_tip", "Ein Tipp wurde zur Prüfung markiert.", spot_id)
     db.commit()
     db.refresh(tip)
+    # Carried on the instance, never persisted: the caller returns it to the
+    # author once and it is gone from the server's side of the world.
+    tip.withdraw_token = secret  # type: ignore[attr-defined]
     return tip
 
 
@@ -199,6 +226,104 @@ def list_tips(db: Session, spot_id) -> list[LocalTip]:
             .order_by(LocalTip.created_at.desc())
         ).all()
     )
+
+
+class ReplyPresent(Exception):
+    """The comment carries replies, so deleting it would take someone else's
+    text with it (``local_tips.parent_id`` cascades). The author is told to ask
+    the operator instead; see the help page, "Mitmachen & Community"."""
+
+
+def _hash_token(secret: str) -> str:
+    return hashlib.sha256(secret.encode("utf-8")).hexdigest()
+
+
+def delete_own_tip(db: Session, tip_id, user_id=None, *, withdraw_token: str | None = None) -> None:
+    """Remove a comment its author wrote, proving authorship one of two ways.
+
+    A signed-in account is matched on ``app_user_id``. An anonymous author
+    proves it with the secret they were handed when they posted: it is compared
+    against the stored hash in constant time, so a wrong guess leaks nothing
+    about the right one.
+
+    Self-service deletion covers the author's *own* words only. A comment that
+    has replies is deliberately refused rather than cascaded away: the public
+    feed drops orphan replies, so a cascade would silently remove contributions
+    by other people who never agreed to that.
+    """
+    tip = db.get(LocalTip, tip_id)
+    if tip is None or tip.status not in ("published", "pending"):
+        raise LookupError("Kommentar nicht gefunden.")
+    if tip.app_user_id is not None:
+        if tip.app_user_id != user_id:
+            raise PermissionError("Nur eigene Kommentare lassen sich löschen.")
+    elif not (
+        withdraw_token
+        and tip.withdraw_token_hash
+        and secrets.compare_digest(_hash_token(withdraw_token), tip.withdraw_token_hash)
+    ):
+        raise PermissionError("Nur eigene Kommentare lassen sich löschen.")
+    replies = db.scalar(
+        select(func.count())
+        .select_from(LocalTip)
+        .where(LocalTip.parent_id == tip.id, LocalTip.status == "published")
+    )
+    if replies:
+        raise ReplyPresent()
+    db.delete(tip)
+    db.commit()
+
+
+def edit_own_tip(db: Session, tip_id, user_id, *, body: str, title: str | None) -> LocalTip:
+    """Rewrite a comment the signed-in account itself wrote.
+
+    The same ownership rule as deletion: only the author, only a published
+    comment. Unlike deletion, replies are no obstacle — changing one's own
+    wording takes nobody else's text away.
+
+    Every edit stamps ``edited_at``. A reply underneath may be answering
+    wording that no longer exists, so a changed comment has to say that it
+    changed; the feed shows the marker, and the timestamp lets it say when.
+    """
+    tip = db.get(LocalTip, tip_id)
+    if tip is None or tip.status != "published":
+        raise LookupError("Kommentar nicht gefunden.")
+    if tip.app_user_id is None or tip.app_user_id != user_id:
+        raise PermissionError("Nur eigene Kommentare lassen sich bearbeiten.")
+    text = (body or "").strip()
+    if not text:
+        raise ValueError("Ein Kommentar braucht Text.")
+    from app.community.filter import is_flagged
+
+    clean_title = (title or "").strip() or None
+    tip.body = text
+    tip.title = clean_title
+    # An edit is re-checked like a new comment, so a clean post cannot be
+    # rewritten into spam after the fact. A flag already raised stays raised.
+    tip.flagged = tip.flagged or is_flagged(text, clean_title)
+    tip.edited_at = datetime.now(timezone.utc)
+    db.commit()
+    db.refresh(tip)
+    return tip
+
+
+def report_tip(db: Session, tip_id) -> LocalTip:
+    """Flag a published comment for the operator to look at.
+
+    Deliberately thin: it raises the flag that already orders the admin review
+    queue, and nothing else. No per-reporter record, no counter, no automatic
+    hiding — a report is a request for a human to look, not a vote that removes
+    someone's text. Flagging an already flagged comment is a no-op, so repeat
+    reports cannot be used to push an item up the queue.
+    """
+    tip = db.get(LocalTip, tip_id)
+    if tip is None or tip.status != "published":
+        raise LookupError("Kommentar nicht gefunden.")
+    if not tip.flagged:
+        tip.flagged = True
+        db.commit()
+        db.refresh(tip)
+    return tip
 
 
 # --- authenticated comment upvotes ---------------------------------------
@@ -279,6 +404,7 @@ def create_submission(
     submitter_name: str | None,
     submitter_email: str | None = None,
     ip_hash: str | None = None,
+    app_user_id: uuid.UUID | None = None,
 ) -> SpotSubmission:
     """Validate the payload against the admin create schema but **do not** create a
     spot — only store the proposal as ``pending`` for later review (Sprint D)."""
@@ -286,16 +412,34 @@ def create_submission(
 
     from app.schemas.admin import SpotCreate
 
-    try:
-        SpotCreate.model_validate(payload)
-    except ValidationError as exc:
-        raise ValueError(f"Ungültiger Spot-Vorschlag: {exc.error_count()} Fehler.")
+    if payload.get("kind") == "spot_edit_suggestion":
+        try:
+            spot_id = uuid.UUID(str(payload.get("spot_id")))
+        except (ValueError, TypeError) as exc:
+            raise ValueError("Ungültiger Spot für die Korrektur.") from exc
+        spot = get_published_spot(db, spot_id)
+        if spot is None:
+            raise ValueError("Spot nicht gefunden.")
+        field = payload.get("field")
+        if field not in SPOT_EDIT_FIELDS:
+            raise ValueError("Ungültiger Korrekturbereich.")
+        message = str(payload.get("message") or "").strip()
+        if not 3 <= len(message) <= 2000:
+            raise ValueError("Beschreibe die Änderung mit 3 bis 2000 Zeichen.")
+        payload = {"kind": "spot_edit_suggestion", "spot_id": str(spot.id),
+                   "name": spot.name, "field": field, "message": message}
+    else:
+        try:
+            SpotCreate.model_validate(payload)
+        except ValidationError as exc:
+            raise ValueError(f"Ungültiger Spot-Vorschlag: {exc.error_count()} Fehler.") from exc
 
     sub = SpotSubmission(
         payload=payload,
         submitter_name=_clean_name(submitter_name),
         submitter_email=_clean_email(submitter_email),
         ip_hash=ip_hash,
+        app_user_id=app_user_id,
     )
     db.add(sub)
     name = payload.get("name") or "unbenannt"

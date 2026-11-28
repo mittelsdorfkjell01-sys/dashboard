@@ -21,12 +21,24 @@ export interface SpotTab {
  * medium-weight copy of the label is rendered underneath to reserve its
  * width, so that weight step never shifts layout.
  */
-export default function SpotTabs({ tabs }: { tabs: SpotTab[] }) {
+export default function SpotTabs({
+  tabs,
+  activeId,
+  label = "Spot-Ansicht",
+  className = "pt-12",
+}: {
+  tabs: SpotTab[];
+  /** Which tab is active when the tabs differ by query, not by path (the
+   *  search results' two views). Defaults to matching the path. */
+  activeId?: string;
+  label?: string;
+  className?: string;
+}) {
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const activeIndex = Math.max(
     0,
-    tabs.findIndex((t) => t.href === pathname)
+    activeId != null ? tabs.findIndex((t) => t.id === activeId) : tabs.findIndex((t) => t.href === pathname)
   );
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -46,11 +58,11 @@ export default function SpotTabs({ tabs }: { tabs: SpotTab[] }) {
   };
 
   return (
-    <div className="bg-page pt-12">
+    <div className={`bg-page transition-colors duration-slow motion-reduce:transition-none ${className}`}>
       <div
         role="tablist"
-        aria-label="Spot-Ansicht"
-        className="mx-auto flex max-w-[1570px] justify-center px-4 sm:px-8"
+        aria-label={label}
+        className="mx-auto flex max-w-page justify-center px-4 sm:px-8"
       >
         {tabs.map((tab, i) => {
           const active = i === activeIndex;
@@ -65,14 +77,14 @@ export default function SpotTabs({ tabs }: { tabs: SpotTab[] }) {
               tabIndex={active ? 0 : -1}
               onClick={(e) => onClick(e, tab.href)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className="relative flex h-12 min-w-[140px] items-center justify-center px-4 text-label"
+              className="relative flex h-12 min-w-[140px] items-center justify-center px-4 text-ui"
             >
               <span className="relative grid">
                 <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-medium">
                   {tab.label}
                 </span>
                 <span
-                  className={`col-start-1 row-start-1 text-center transition-colors duration-200 ${
+                  className={`col-start-1 row-start-1 text-center transition-colors duration-base ${
                     active ? "font-medium text-ink" : "font-normal text-ink-soft"
                   }`}
                 >

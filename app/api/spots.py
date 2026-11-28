@@ -15,7 +15,10 @@ from app.api._http_cache import (
     set_map_catalog_cache,
     set_public_cache,
     set_top_spots_cache,
+    set_recommendation_cache,
 )
+from app.account.deps import optional_account
+from app.config import get_settings
 from app.db.session import get_db
 from app.discovery import service as discovery
 from app.live import service as live_service
@@ -25,36 +28,87 @@ from app.live.deps import get_cache, get_om_client
 from app.live.public_cache import (
     get_public_forecast,
     get_public_live,
+    get_public_live_many,
+    get_public_live_wind_baseline,
+    get_public_live_wind_baselines_many,
     get_public_measurement,
+    get_public_measurements_many,
+    public_live_wind_input_generations,
     public_weather_generation,
+    public_weather_generations,
     set_public_forecast,
     set_public_live,
 )
-from app.live.weather_contract import FORECAST_PRODUCT_VERSION, WEATHER_CONTRACT_VERSION
-from app.models import Spot, SpotWeatherProfile, SpotWeatherSector, WindClimatologyRun
+from app.live.weather_contract import (
+    FORECAST_PRODUCT_VERSION,
+    WEATHER_CONTRACT_VERSION,
+    Availability,
+    marine_classification,
+)
+from app.models import AppUser, Spot, SpotWeatherProfile, SpotWeatherSector, WindClimatologyRun
 from app.names import normalize_name, slugify
 from app.public_catalog import PUBLISHED, get_published_spot, published_spot_exists
-from app.schemas import SpotRead, SpotSummary
-from app.schemas.live import ForecastSeriesRead, LiveConditionsRead
-from app.scoring import (
-    describe_week_entry,
-    score_climatology_curve,
-    score_live,
-)
+from app.schemas import LandingSpots, SpotRead, SpotSummary
+from app.schemas.common import GeoPoint
+from app.schemas.live import ForecastSeriesRead, ForecastSummaryRead, LiveConditionsRead
 from app.similarity import service as similarity_service
 from app.tides import service as tide_service
+from app.tides.modelled_sea_level import public_modelled_sea_level
 from app.tides.schemas import PublicTideRead
 
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/spots", tags=["spots"])
 
+LANDING_CARD_LIMIT = 24
+LANDING_HERO_LIMIT = 12
+
 
 @router.get("/{spot_id}/tides", response_model=PublicTideRead, tags=["tides"])
-def get_spot_tides(spot_id: uuid.UUID, db: Session = Depends(get_db)) -> PublicTideRead:
-    if get_published_spot(db, spot_id) is None:
+def get_spot_tides(
+    spot_id: uuid.UUID,
+    days: int = Query(default=10, ge=1, le=10),
+    db: Session = Depends(get_db),
+    client: OpenMeteoClient = Depends(get_om_client),
+    cache: Cache = Depends(get_cache),
+) -> PublicTideRead:
+    spot = get_published_spot(db, spot_id)
+    if spot is None:
         raise HTTPException(status_code=404, detail="Spot not found")
-    return PublicTideRead.model_validate(tide_service.public_tides(spot_id, db=db))
+
+    stored = tide_service.public_tides(spot_id, days=days, db=db)
+    if stored.get("available"):
+        return PublicTideRead.model_validate(stored)
+
+    if (
+        not get_settings().tide_modelled_sea_level_fallback_enabled
+        or marine_classification(spot) is not Availability.AVAILABLE
+    ):
+        return PublicTideRead.model_validate(stored)
+
+    point = GeoPoint.from_geo(spot.location)
+    if point is None:
+        return PublicTideRead.model_validate(stored)
+    try:
+        marine, _diagnostics = live_service.marine_for_spot(
+            spot,
+            point.lat,
+            point.lon,
+            client=client,
+            cache=cache,
+        )
+        modelled = public_modelled_sea_level(
+            spot_id,
+            marine,
+            days=days,
+            display_timezone=getattr(spot.weather_profile, "timezone", None),
+        )
+        return PublicTideRead.model_validate(modelled)
+    except Exception:
+        # Tide is decision-support data. Provider or parsing failures stay an
+        # explicit unavailable state and must never take down the spot page.
+        logger.exception("modelled sea-level fallback failed for spot %s", spot_id)
+        return PublicTideRead.model_validate(stored)
 
 
 def _wind_availability(db: Session, rows: list[Spot]) -> dict[uuid.UUID, list[float]]:
@@ -95,6 +149,74 @@ def _safe_summaries(rows: list[Spot], db: Session) -> list[SpotSummary]:
     return out
 
 
+def _summary_options():
+    """Columns/relationships shared by small public collection responses."""
+    return (
+        defer(Spot.climatology),
+        defer(Spot.overrides),
+        defer(Spot.era5_cell),
+        load_only(
+            Spot.id,
+            Spot.slug,
+            Spot.name,
+            Spot.region_id,
+            Spot.location,
+            Spot.sports,
+            Spot.water_type,
+            Spot.bottom_type,
+            Spot.level,
+            Spot.water_character,
+            Spot.style,
+            Spot.facilities,
+            Spot.status,
+            Spot.facing,
+            Spot.origin,
+            Spot.contributor_name,
+            Spot.editorial_classification,
+            Spot.editorial,
+            Spot.variant_conditions,
+            Spot.image,
+        ),
+        selectinload(Spot.region),
+        noload(Spot.weather_profile),
+    )
+
+
+@router.get("/landing", response_model=LandingSpots)
+def landing_spots(response: Response, db: Session = Depends(get_db)) -> LandingSpots:
+    """Return only what the landing page needs before the visitor browses all.
+
+    The first cards stay alphabetic while curated hero records are appended if
+    they sit beyond that window. This replaces the former 500-row first-paint
+    request without losing an editor-selected hero image.
+    """
+    base = select(Spot).where(Spot.status == PUBLISHED).options(*_summary_options())
+    initial = list(
+        db.scalars(base.order_by(Spot.name).limit(LANDING_CARD_LIMIT)).all()
+    )
+    heroes = list(
+        db.scalars(
+            base.where(Spot.image["hero_reel"].as_boolean().is_(True))
+            .order_by(Spot.name)
+            .limit(LANDING_HERO_LIMIT)
+        ).all()
+    )
+    initial_ids = {row.id for row in initial}
+    rows = initial + [spot for spot in heroes if spot.id not in initial_ids]
+    count, latest = db.execute(
+        select(func.count(Spot.id), func.max(Spot.updated_at)).where(
+            Spot.status == PUBLISHED
+        )
+    ).one()
+    set_public_cache(response)
+    latest_token = latest.isoformat() if latest is not None else "none"
+    return LandingSpots(
+        spots=_safe_summaries(rows, db),
+        total=count,
+        version=f"{count}:{latest_token}",
+    )
+
+
 @router.get("", response_model=list[SpotSummary])
 def list_spots(
     response: Response,
@@ -121,6 +243,9 @@ def list_spots(
         default=None,
         description="Cache-busting catalogue version used by live public maps",
     ),
+    account: AppUser | None = Depends(optional_account),
+    client: OpenMeteoClient = Depends(get_om_client),
+    cache: Cache = Depends(get_cache),
 ) -> list[SpotSummary]:
     """List spots (lightweight view — no legacy climatology/overrides blobs; editorial
     is loaded only to derive the tile's typical wind/wave-height figure, never
@@ -130,6 +255,26 @@ def list_spots(
     """
     # Don't load the heavy JSONB columns for a list view — editorial stays
     # (SpotSummary derives typical_wind_kt/typical_wave_height_m from it).
+    personalized_region_requested = sport == "kitesurf" and region_id is not None
+    personalized_region = False
+    if personalized_region_requested:
+        from app.weather.decision_gates import capability_status
+
+        gate = capability_status(
+            db, "forecast_sorting", sport="kitesurf",
+            region_id=region_id, horizon_bucket="0_48h",
+        )
+        personalized_region = bool(gate["ready"])
+        response.headers["X-Surfwinddata-Decision-Mode"] = (
+            "forecast-gated" if personalized_region else "catalog-manual"
+        )
+        if personalized_region:
+            response.headers["X-Surfwinddata-Gate-Evidence"] = ",".join(gate["evidence_ids"])
+    relationship_option = (
+        selectinload(Spot.weather_profile).selectinload(SpotWeatherProfile.sectors)
+        if personalized_region
+        else noload(Spot.weather_profile)
+    )
     stmt = (
         select(Spot)
         .where(Spot.status == PUBLISHED)
@@ -151,15 +296,17 @@ def list_spots(
                 Spot.style,
                 Spot.facilities,
                 Spot.status,
-                Spot.confidence,
                 Spot.facing,
+                Spot.origin,
+                Spot.contributor_name,
+                Spot.editorial_classification,
                 Spot.editorial,
+                Spot.variant_conditions,
                 Spot.image,
             ),
             selectinload(Spot.region),
-            noload(Spot.weather_profile),
+            relationship_option,
         )
-        .order_by(Spot.name)
     )
     if region_id is not None:
         stmt = stmt.where(Spot.region_id == region_id)
@@ -174,13 +321,26 @@ def list_spots(
         stmt = stmt.where(Spot.style.overlap(style))
     if bottom_type:
         stmt = stmt.where(Spot.bottom_type.overlap(bottom_type))
-    stmt = stmt.limit(limit).offset(offset)
+    if personalized_region:
+        from app.recommendations.service import rank_existing_spots
+        from app.scoring.rider.resolve import resolve_rider
 
-    rows = db.scalars(stmt).all()
-    if catalog_version:
-        set_map_catalog_cache(response)
+        rows = rank_existing_spots(
+            db,
+            list(db.scalars(stmt)),
+            resolve_rider(db, account, "kitesurf"),
+            client=client,
+            cache=cache,
+            app_user_id=account.id if account else None,
+        )[offset : offset + limit]
+        set_recommendation_cache(response, private=account is not None)
     else:
-        set_public_cache(response)
+        rows = db.scalars(stmt.order_by(Spot.name).limit(limit).offset(offset)).all()
+    if not personalized_region:
+        if catalog_version:
+            set_map_catalog_cache(response)
+        else:
+            set_public_cache(response)
     return _safe_summaries(rows, db)
 
 
@@ -188,16 +348,27 @@ def list_spots(
 def spot_catalog_version(
     response: Response,
     db: Session = Depends(get_db),
-) -> dict[str, str]:
-    """Return a cheap change token for automatic public-map refreshes."""
-    count, latest = db.execute(
-        select(func.count(Spot.id), func.max(Spot.updated_at)).where(
-            Spot.status == PUBLISHED
-        )
+) -> dict[str, str | bool]:
+    """Return a cheap change token for automatic public-map refreshes.
+
+    Carries ``origins_mixed`` alongside it: whether the published catalogue
+    holds both editorial and community spots. While it is all ours, the origin
+    mark would sit on every spot and inform about nothing, so the public
+    surfaces keep it hidden until the first community spot is live.
+    """
+    count, latest, community = db.execute(
+        select(
+            func.count(Spot.id),
+            func.max(Spot.updated_at),
+            func.count(Spot.id).filter(Spot.origin == "community"),
+        ).where(Spot.status == PUBLISHED)
     ).one()
     set_catalog_version_cache(response)
     latest_token = latest.isoformat() if latest is not None else "none"
-    return {"version": f"{count}:{latest_token}"}
+    return {
+        "version": f"{count}:{latest_token}",
+        "origins_mixed": bool(community) and community < count,
+    }
 
 
 @router.get("/top", response_model=list[SpotSummary])
@@ -210,6 +381,7 @@ def list_top_spots(
     ),
     client: OpenMeteoClient = Depends(get_om_client),
     cache: Cache = Depends(get_cache),
+    account: AppUser | None = Depends(optional_account),
 ) -> list[SpotSummary]:
     """ "aktuelle Top Spots": published spots ranked by a blend of this week's
     wind forecast, today's conditions and community popularity.
@@ -218,10 +390,42 @@ def list_top_spots(
     rotates ties), so the set changes daily. Declared before ``/{spot_id}`` so
     ``/spots/top`` is matched as a literal path, not a spot id.
 
-    Non-critical widget: if the ranking can't be computed (e.g. the forecast
-    provider is unreachable), it degrades to a plain published list instead of
-    500-ing, so the landing row always renders.
+    Kitesurf uses the personalized `now` surface and returns an empty list when
+    no spot is feasible. Other sports retain the legacy featured fallback.
     """
+    from app.recommendations.service import catalog_discovery
+    from app.weather.decision_gates import capability_status
+
+    gate = capability_status(
+        db, "forecast_sorting", sport=sport or "all",
+        region_id=None, horizon_bucket="0_48h",
+    )
+    response.headers["X-Surfwinddata-Decision-Mode"] = (
+        "forecast-gated" if gate["ready"] else "catalog-manual"
+    )
+    if not gate["ready"]:
+        ordered = catalog_discovery(db, sport=sport, region_id=None, limit=limit)
+        set_top_spots_cache(response)
+        return _safe_summaries(ordered, db)[:limit]
+
+    response.headers["X-Surfwinddata-Gate-Evidence"] = ",".join(gate["evidence_ids"])
+    if sport == "kitesurf":
+        from app.recommendations.service import RecommendationSurface, recommendations
+        from app.scoring.rider.resolve import resolve_rider
+
+        ordered = recommendations(
+            db,
+            resolve_rider(db, account, sport),
+            surface=RecommendationSurface.NOW,
+            sport=sport,
+            client=client,
+            cache=cache,
+            app_user_id=account.id if account else None,
+            limit=limit,
+        )
+        set_recommendation_cache(response, private=account is not None)
+        return _safe_summaries(ordered, db)[:limit]
+
     # Over-fetch a few extra candidates so a single spot dropped by
     # _safe_summaries (malformed data) doesn't shrink the row below `limit`.
     fetch_n = min(limit + 3, 20)
@@ -302,13 +506,10 @@ def get_spots_live_batch(
 
     results: dict[uuid.UUID, LiveConditionsRead] = {}
     missing: list[uuid.UUID] = []
-    generations = {
-        spot_id: public_weather_generation(cache, spot_id) for spot_id in parsed
-    }
+    generations = public_weather_generations(cache, parsed)
+    cached_live = get_public_live_many(cache, generations)
     for spot_id in parsed:
-        cached = get_public_live(
-            cache, spot_id, generation=generations[spot_id]
-        )
+        cached = cached_live.get(spot_id)
         if cached is None:
             missing.append(spot_id)
             continue
@@ -331,6 +532,7 @@ def get_spots_live_batch(
                         SpotWeatherProfile.elevation_m,
                         SpotWeatherProfile.coastal_normal_deg,
                         SpotWeatherProfile.quality_tier,
+                        SpotWeatherProfile.physics_version,
                         SpotWeatherProfile.reviewed_at,
                     ),
                     selectinload(SpotWeatherProfile.sectors).load_only(
@@ -379,16 +581,39 @@ def get_spots_live_batch(
     # without ever pinning it into the shared model-nowcast cache. Freshly
     # computed spots already did DB work, so we compute (and warm) their
     # measurement from the database; cache-hit spots stay DB-free.
-    missing_set = set(missing)
-    for spot_id in list(results):
-        if spot_id in missing_set:
-            measurement = live_service.public_station_measurement(
-                db, spot_id, cache=cache
+    result_ids = list(results)
+    cached_measurements = get_public_measurements_many(cache, result_ids)
+    cached_baselines = get_public_live_wind_baselines_many(
+        cache, {spot_id: generations[spot_id] for spot_id in result_ids}
+    )
+    input_generations = public_live_wind_input_generations(cache, result_ids)
+    measurement_misses = [
+        spot_id for spot_id in result_ids if cached_measurements.get(spot_id) is None
+    ]
+    if measurement_misses and isinstance(db, Session):
+        cached_measurements.update(
+            live_service.public_station_measurements(
+                db,
+                measurement_misses,
+                cache=cache,
+                wind_directions={
+                    spot_id: results[spot_id].current.dir
+                    for spot_id in measurement_misses
+                },
             )
-        else:
-            measurement = get_public_measurement(cache, spot_id)
+        )
+    for spot_id in result_ids:
+        measurement = cached_measurements.get(spot_id)
         enriched = results[spot_id].model_dump(mode="json")
         enriched["measurement"] = measurement
+        enriched["live_wind"] = live_service.public_live_wind_analysis(
+            db,
+            spot_id,
+            cached_baselines.get(spot_id),
+            cache=cache,
+            weather_generation=generations[spot_id],
+            input_generation=input_generations[spot_id],
+        )
         results[spot_id] = LiveConditionsRead.model_validate(enriched)
     return [results[spot_id] for spot_id in parsed if spot_id in results]
 
@@ -443,7 +668,11 @@ def _published_spot_by_reference(db: Session, reference: str) -> Spot | None:
     return rows[0] if rows else None
 
 
-@router.get("/{spot_reference}", response_model=SpotRead)
+@router.get(
+    "/{spot_reference}",
+    response_model=SpotRead,
+    response_model_exclude={"overrides", "finish_rank"},
+)
 def get_spot(
     spot_reference: str, response: Response, db: Session = Depends(get_db)
 ) -> SpotRead:
@@ -451,22 +680,34 @@ def get_spot(
     if spot is None:
         raise HTTPException(status_code=404, detail="Spot not found")
     set_public_cache(response)
-    return SpotRead.from_orm_spot(spot)
+    return SpotRead.from_orm_spot(spot, public=True)
 
 
 @router.get("/{spot_reference}/wind-climatology")
 def get_wind_climatology(
-    spot_reference: str, response: Response, db: Session = Depends(get_db)
+    spot_reference: str,
+    response: Response,
+    db: Session = Depends(get_db),
+    from_year: int | None = Query(None, ge=1940, le=2100),
+    to_year: int | None = Query(None, ge=1940, le=2100),
 ) -> dict:
-    """Public V2 wind availability; never exposes cell warnings or run errors."""
+    """Public V2 wind availability; never exposes cell warnings or run errors.
+
+    ``from_year``/``to_year`` serve a user-chosen year sub-window, re-aggregated
+    from the active run's stored per-year bins (no provider fetch)."""
     spot = _published_spot_by_reference(db, spot_reference)
     if spot is None:
         raise HTTPException(status_code=404, detail="Spot not found")
-    from app.wind_climatology.service import public_state
+    from app.wind_climatology.service import public_state, windowed_public
 
-    payload = public_state(db, spot.id)
+    if from_year is not None and to_year is not None:
+        payload = windowed_public(db, spot.id, from_year, to_year) or public_state(db, spot.id)
+    else:
+        payload = public_state(db, spot.id)
     if payload.get("status") == "ready":
         set_public_cache(response)
+        period = payload.get("period") or {}
+        response.headers["ETag"] = f'"wind-climatology-v2:{spot.id}:{period.get("start_year")}-{period.get("end_year")}:{payload.get("algorithm_version", "")}"'
     else:
         # A missing/pending dataset is transient. Caching that placeholder at
         # the edge would hide a newly completed worker run for up to a day.
@@ -483,11 +724,14 @@ def get_wind_climatology_v3(
     max_wind_kn: int | None = Query(20, ge=6, le=40),
     open_upper: bool = Query(False),
     direction_mode: Literal["all", "usable"] = Query("all"),
+    from_year: int | None = Query(None, ge=1940, le=2100),
+    to_year: int | None = Query(None, ge=1940, le=2100),
 ) -> dict:
     """Public, read-only V3 weekly reliability contract.
 
     Serves exactly one prepared variant of the active, ready V3 run, gated by
-    the wind-climatology-v3 public rollout flag/allowlist. Never triggers a
+    the wind-climatology-v3 public rollout flag/allowlist. ``from_year``/``to_year``
+    re-collapse the stored per-year grid for a chosen window. Never triggers a
     calculation, never queries a provider, never exposes run errors/warnings.
     """
     spot = _published_spot_by_reference(db, spot_reference)
@@ -503,6 +747,8 @@ def get_wind_climatology_v3(
             min_wind_kn=min_wind_kn,
             max_wind_kn=None if open_upper else max_wind_kn,
             direction_mode=direction_mode,
+            from_year=from_year,
+            to_year=to_year,
         )
     except LookupError:
         raise HTTPException(status_code=404, detail="Wind climatology V3 not available for this spot")
@@ -530,7 +776,27 @@ def get_spot_live(
         # station measurement from its own cache layer (no DB on a cache hit) so
         # single and batch stay consistent without pinning it into the nowcast.
         enriched = dict(cached)
-        enriched["measurement"] = get_public_measurement(cache, spot_id)
+        measurement = get_public_measurement(cache, spot_id)
+        if measurement is None and isinstance(db, Session):
+            measurement = live_service.public_station_measurement(
+                db,
+                spot_id,
+                cache=cache,
+                wind_direction_deg=(cached.get("current") or {}).get("dir"),
+            )
+        enriched["measurement"] = measurement
+        baseline = get_public_live_wind_baseline(
+            cache,
+            spot_id,
+            generation=generation,
+        )
+        if baseline is not None:
+            enriched["live_wind"] = live_service.public_live_wind_analysis(
+                db,
+                spot_id,
+                baseline,
+                cache=cache,
+            )
         return LiveConditionsRead.model_validate(enriched)
     if not published_spot_exists(db, spot_id):
         raise HTTPException(status_code=404, detail="Spot not found")
@@ -567,8 +833,8 @@ def get_spot_forecast(
     generation = public_weather_generation(cache, spot_id)
     cached = get_public_forecast(cache, spot_id, generation=generation)
     if cached is not None:
-        cached["days"] = list(cached.get("days") or [])[:days]
-        return ForecastSeriesRead.model_validate(cached)
+        selected = {**cached, "days": list(cached.get("days") or [])[:days]}
+        return ForecastSeriesRead.model_validate(selected)
     if not published_spot_exists(db, spot_id):
         raise HTTPException(status_code=404, detail="Spot not found")
     from app.forecast.publisher import active_snapshot, public_payload
@@ -632,65 +898,69 @@ def get_spot_forecast(
     return ForecastSeriesRead.model_validate(stored)
 
 
-@router.get("/{spot_id}/badge", tags=["score"])
-def get_spot_badge(
+def _current_forecast_hour(
+    forecast: ForecastSeriesRead,
+    *,
+    now: datetime | None = None,
+):
+    """Return the valid forecast hour nearest to now, preferring the future on ties."""
+    if forecast.stale:
+        return None
+    reference = now or datetime.now(timezone.utc)
+    candidates = []
+    for day in forecast.days:
+        for hour in day.hours:
+            provenance = hour.provenance
+            try:
+                valid_at = datetime.fromisoformat(hour.time.replace("Z", "+00:00"))
+            except (TypeError, ValueError):
+                continue
+            if valid_at.tzinfo is None:
+                continue
+            if (
+                hour.stale
+                or provenance is None
+                or provenance.source_type != "forecast"
+                or provenance.observation_type != "forecast"
+                or provenance.stale
+                or provenance.availability != "available"
+                or provenance.valid_at is None
+            ):
+                continue
+            delta = (valid_at.astimezone(timezone.utc) - reference).total_seconds()
+            resolution_seconds = (provenance.temporal_resolution_minutes or 60) * 60
+            if abs(delta) > resolution_seconds:
+                continue
+            candidates.append((abs(delta), 0 if delta >= 0 else 1, valid_at, hour))
+    return min(candidates, key=lambda item: item[:3])[3] if candidates else None
+
+
+@router.get("/{spot_id}/forecast-summary", response_model=ForecastSummaryRead, tags=["live"])
+def get_spot_forecast_summary(
     spot_id: uuid.UUID,
-    sport: str | None = Query(
-        default=None, description="Defaults to the spot's first sport"
-    ),
-    level: str | None = Query(
-        default=None, description="Rider level (beginner, advanced, expert)"
-    ),
+    response: Response,
     db: Session = Depends(get_db),
     client: OpenMeteoClient = Depends(get_om_client),
     cache: Cache = Depends(get_cache),
-) -> dict:
-    """Now-badge: rate current conditions (gut / mäßig / nein) for the spot."""
-    if get_published_spot(db, spot_id) is None:
-        raise HTTPException(status_code=404, detail="Spot not found")
-    profile = {"level": level} if level else None
-    try:
-        return score_live(spot_id, profile, sport, db=db, client=client, cache=cache)
-    except LookupError:
-        raise HTTPException(status_code=404, detail="Spot not found")
-    except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
-
-
-@router.get("/{spot_id}/season", tags=["score"])
-def get_spot_season(
-    spot_id: uuid.UUID,
-    stage: int = Query(default=2, ge=1, le=2),
-    sport: str | None = Query(default=None),
-    level: str | None = Query(default=None),
-    db: Session = Depends(get_db),
-) -> dict:
-    """Seasonal curve. ``stage=1`` is descriptive (no gates); ``stage=2`` scores
-    the usable-hours curve over 52 weeks."""
-    spot = get_published_spot(db, spot_id)
-    if spot is None:
-        raise HTTPException(status_code=404, detail="Spot not found")
-    if not (spot.climatology and spot.climatology.get("weeks")):
-        raise HTTPException(status_code=404, detail="Spot has no climatology")
-
-    if stage == 1:
-        weeks = sorted(spot.climatology["weeks"], key=lambda w: w.get("week", 0))
-        return {
-            "stage": 1,
-            "spot_id": spot.id,
-            "window": spot.climatology.get("window"),
-            "weeks": [describe_week_entry(w) for w in weeks],
-        }
-
-    resolved_sport = sport or (spot.sports[0] if spot.sports else None)
-    if resolved_sport is None:
-        raise HTTPException(status_code=422, detail="No sport to score")
-    profile = {"level": level} if level else None
-    try:
-        result = score_climatology_curve(spot_id, profile, resolved_sport, db=db)
-    except KeyError:
-        raise HTTPException(status_code=422, detail=f"Unknown sport {resolved_sport!r}")
-    return {"stage": 2, "spot_id": spot.id, **result}
+) -> ForecastSummaryRead:
+    """Current forecast hour for lightweight, forecast-only spot hints."""
+    forecast = get_spot_forecast(
+        spot_id,
+        response=response,
+        db=db,
+        # Two calendar days preserve the genuinely nearest hour around midnight
+        # while the response still exposes only one compact hour.
+        days=2,
+        client=client,
+        cache=cache,
+    )
+    return ForecastSummaryRead(
+        spot_id=forecast.spot_id,
+        model=forecast.model,
+        generated_at=forecast.generated_at,
+        timezone=forecast.timezone,
+        hour=_current_forecast_hour(forecast),
+    )
 
 
 @router.get("/{spot_id}/similar", tags=["similarity"])

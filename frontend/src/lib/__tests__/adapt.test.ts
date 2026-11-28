@@ -18,7 +18,6 @@ const summary = (over: Partial<SpotSummary> = {}): SpotSummary => ({
   style: ["freeride"],
   facilities: { parking: { available: true } },
   status: "published",
-  confidence: null,
   facing: 45,
   image: null,
   typical_wind_kt: null,
@@ -66,6 +65,17 @@ describe("adaptSpot", () => {
     expect(s.facingDeg).toBeUndefined();
   });
 
+  it("keeps editorial classification separate from community origin", () => {
+    const s = adaptSpot(summary({
+      origin: "community",
+      contributor_name: "Lena K.",
+      editorial_classification: "worth_checking_out",
+    }), region);
+    expect(s.origin).toBe("community");
+    expect(s.contributorName).toBe("Lena K.");
+    expect(s.editorialClassification).toBe("worth_checking_out");
+  });
+
   it("leaves image empty when none is set (branded fallback, no picsum)", () => {
     const s = adaptSpot(summary({ image: null }), region);
     expect(s.image).toBe("");
@@ -78,14 +88,19 @@ describe("adaptSpot", () => {
     expect(s.hero).toContain("/media/spots/x/hero.jpg");
   });
 
-  it("derives a typical wind + description from editorial (detail record)", () => {
+  it("derives wind, description and the safety notice from editorial", () => {
     const detail = {
       ...summary(),
-      editorial: { wind_range: [14, 26], description: "Schöner Spot." },
+      editorial: {
+        wind_range: [14, 26],
+        description: "Schöner Spot.",
+        safety_notice: "Starke Strömung.",
+      },
     } as unknown as SpotRead;
     const s = adaptSpot(detail, region);
     expect(s.wind).toBe(20); // midpoint of 14..26
     expect(s.description).toBe("Schöner Spot.");
+    expect(s.safetyNotice).toBe("Starke Strömung.");
   });
 
   it("treats an 'n/a' description as no description", () => {

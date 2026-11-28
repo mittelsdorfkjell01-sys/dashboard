@@ -13,6 +13,8 @@ import pytest
 from PIL import Image
 from sqlalchemy import func, select
 
+from tests.content_helpers import verify_spot_content
+
 from app.admin.deps import get_cds_client, get_extract_client
 from app.community.ratelimit import NoLimitRateLimiter, get_rate_limiter
 from app.config import get_settings
@@ -104,6 +106,7 @@ def spot_id(client):
         "url": "https://images.example.com/hero.jpg", "source": "unsplash",
         "license": "Unsplash License", "credit": "Test",
     })
+    verify_spot_content(client, sid)
     # The community routes (ratings/tips/images) reject non-public spots, so
     # every moderation test that goes through those needs the spot live.
     # Go-live enforces editorial completeness (Aug 2026), so the fields above
@@ -145,6 +148,28 @@ def test_submission_approve_creates_draft_spot(client, anon_client, spot_id, db)
     assert sub.status == "merged"
     assert str(sub.resulting_spot_id) == new_spot_id
     assert _audit_count(db, "submission", "submission_approve") >= 1
+
+
+def test_approved_submission_keeps_community_origin_and_credit(client, anon_client, spot_id, db):
+    """Approval does not launder authorship: the spot stays a community record
+    with its submitter credited, even though it passed the same review an
+    editorial spot does."""
+    _, region_id = spot_id
+    sub_id = anon_client.post("/submissions", json={
+        "payload": {
+            "name": "Community Spot", "region_id": region_id,
+            "lat": 54.6, "lon": 10.4, "sports": ["kitesurf"],
+        },
+        "submitter_name": "Lena K.",
+    }).json()["id"]
+
+    resp = client.post(f"/admin/submissions/{sub_id}/approve")
+    assert resp.status_code == 201, resp.text
+
+    spot = db.get(Spot, uuid.UUID(resp.json()["spot_id"]))
+    assert spot.origin == "community"
+    assert spot.editorial_classification is None
+    assert spot.contributor_name == "Lena K."
 
 
 def test_name_only_submission_needs_completion_then_approves(client, spot_id, db):

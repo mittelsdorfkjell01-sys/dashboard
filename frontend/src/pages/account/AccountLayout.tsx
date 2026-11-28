@@ -1,84 +1,96 @@
-import { NavLink, Navigate, Outlet, Link, useLocation, useNavigate } from "react-router-dom";
+import { type ReactNode } from "react";
+import { Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
-import { Wordmark } from "../../components/ui";
-import { HeartIcon, UserIcon, GridIcon, GearIcon, LogoutIcon } from "../../lib/icons";
-
-const TABS = [
-  { to: "/konto/profil", label: "Profil", icon: UserIcon },
-  { to: "/konto/favoriten", label: "Favoriten", icon: HeartIcon },
-  { to: "/konto/spots", label: "Hinzugefügte Spots", icon: GridIcon },
-  { to: "/konto/einstellungen", label: "Kontoeinstellungen", icon: GearIcon },
-];
+import { CloseIcon } from "../../lib/icons";
+import Footer from "../../components/Footer";
 
 /**
- * Shell for the signed-in account area: brand bar, a tab rail for the four
- * sub-pages, and an <Outlet/>. Redirects to /anmelden when signed out.
+ * Full-screen shell for the signed-in account area. Every sub-page is its own
+ * full-bleed screen opened from the account menu, including Mein Setup; a single close affordance in
+ * the top-right corner steps back to wherever the visitor came from (the menu,
+ * a spot, the landing page). Redirects to /anmelden when signed out — except
+ * the settings, whose units a guest can set too.
+ *
+ * The old brand bar + tab rail were dropped: the account areas are now reached
+ * from the burger menu (see AccountMenu / Figma Frame 76/77), not a tab shell.
  */
 export default function AccountLayout() {
-  const { user, ready, logout } = useAuth();
+  const { t } = useTranslation();
+  const { user, ready, sessionError, refreshSession } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
 
-  if (!ready) return null;
-  if (!user) {
-    const redirect = encodeURIComponent(location.pathname);
+  if (!ready)
+    return <main role="status" className="mx-auto max-w-lg px-4 py-20 text-center text-ui text-muted">{t("account.loading")}</main>;
+  if (sessionError)
+    return (
+      <main className="mx-auto max-w-lg px-4 py-20 text-center">
+        <h1 className="text-title font-semibold text-ink">{t("account.unavailableTitle")}</h1>
+        <p role="alert" className="mt-3 text-ui text-muted">{sessionError}</p>
+        <button type="button" onClick={() => void refreshSession()} className="mt-6 min-h-11 rounded-card bg-ink px-5 text-ui font-semibold text-surface">{t("common.retry")}</button>
+      </main>
+    );
+  // The settings open for guests too: their units live in the browser
+  // (PrefsContext), the account parts ask to sign in (2026-11-27).
+  const guestPage = location.pathname === "/konto/einstellungen";
+  if (!user && !guestPage) {
+    const redirect = encodeURIComponent(location.pathname + location.search + location.hash);
     return <Navigate to={`/anmelden?redirect=${redirect}`} replace />;
   }
 
-  const onLogout = async () => {
-    await logout();
-    navigate("/");
+  // "Zurück zum Menü": the menu is a transient overlay, so step back through
+  // history; fall back to the landing page when the profile was opened directly.
+  const goBack = () => {
+    if (window.history.length > 1) navigate(-1);
+    else navigate("/");
   };
 
   return (
-    <div className="min-h-screen bg-band">
-      {/* brand bar */}
-      <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-[1000px] items-center justify-between px-4 py-3.5 sm:px-8">
-          <Link to="/" className="select-none">
-            <Wordmark size="sm" />
-          </Link>
-          <button
-            type="button"
-            onClick={onLogout}
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-[14px] border border-line px-3.5 py-1.5 text-label font-medium text-teal transition-colors hover:bg-band"
-          >
-            <LogoutIcon className="text-sz-16" />
-            Abmelden
-          </button>
+    <div className="relative min-h-screen bg-page">
+      <button
+        type="button"
+        onClick={goBack}
+        aria-label={t("common.back")}
+        // The bare glyph like every back control (2026-11-21), no dark disc.
+        className="back-glyph fixed right-2 top-[max(0.75rem,env(safe-area-inset-top))] z-50 sm:right-4"
+      >
+        <CloseIcon width={24} height={24} />
+      </button>
+      <Outlet />
+      {/* The info and legal pages are linked from the footer only; the
+          account area keeps it so the Impressum is one tap away here too. */}
+      <Footer />
+    </div>
+  );
+}
+
+/**
+ * Shared padded container + title for the plain account sub-pages (Saved,
+ * Spots besucht, Spots hinzufügen, Mein Setup, Einstellungen). Profil brings its own
+ * full-bleed hero instead of this header.
+ */
+export function AccountPage({
+  title,
+  intro,
+  action,
+  children,
+}: {
+  title: string;
+  intro?: ReactNode;
+  action?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className="mx-auto max-w-content px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-16">
+      <header className="mb-8 flex items-start justify-between gap-4">
+        <div className="min-w-0">
+          <h1 className="text-heading font-semibold text-ink">{title}</h1>
+          {intro && <p className="mt-1 text-ui text-muted">{intro}</p>}
         </div>
+        {action}
       </header>
-
-      <main className="mx-auto max-w-[1000px] px-4 py-8 sm:px-8 sm:py-12">
-        <h1 className="text-sz-32 font-semibold text-ink">Mein Konto</h1>
-        <p className="mt-1 text-ui text-muted">
-          Angemeldet als <span className="font-medium text-ink">{user.email}</span>
-        </p>
-
-        {/* tab rail */}
-        <nav className="mt-6 flex gap-1.5 overflow-x-auto no-scrollbar" aria-label="Konto-Bereiche">
-          {TABS.map(({ to, label, icon: Icon }) => (
-            <NavLink
-              key={to}
-              to={to}
-              className={({ isActive }) =>
-                `inline-flex shrink-0 items-center gap-2 rounded-[14px] px-4 py-2 text-ui font-medium transition-colors ${
-                  isActive
-                    ? "bg-teal text-white"
-                    : "bg-surface text-ink ring-1 ring-line hover:bg-teal/5"
-                }`
-              }
-            >
-              <Icon className="text-sz-16" />
-              {label}
-            </NavLink>
-          ))}
-        </nav>
-
-        <div className="mt-8">
-          <Outlet />
-        </div>
-      </main>
+      {children}
     </div>
   );
 }

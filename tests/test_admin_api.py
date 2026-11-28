@@ -100,7 +100,10 @@ def _make_publishable(admin, sid):
     go-live but is not derived by it — go-live only queues an async
     wind_climatology_v2 run, so the "climatology" gap stays open afterwards."""
     admin.patch(f"/admin/spots/{sid}", json={
-        "editorial": {"description": "A breezy Baltic flatwater spot."},
+        "editorial": {
+            "description": "A breezy Baltic flatwater spot.",
+            "safety_notice": "Current, entry and local rules must be checked on site.",
+        },
     })
     admin.post(f"/admin/spots/{sid}/image", json={
         "url": "https://img/x.jpg", "source": "unsplash",
@@ -119,6 +122,20 @@ def _create_region(admin, *, name: str, lat: float, lon: float, country: str = "
     })
     assert resp.status_code == 201, resp.text
     return resp.json()
+
+
+def test_editorial_classification_is_optional_and_independent_of_origin(admin, region_id):
+    created = _create_spot(admin, region_id)
+    assert created["origin"] == "editorial"
+    assert created["editorial_classification"] is None
+
+    updated = admin.patch(
+        f"/admin/spots/{created['id']}",
+        json={"editorial_classification": "worth_trip"},
+    )
+    assert updated.status_code == 200, updated.text
+    assert updated.json()["origin"] == "editorial"
+    assert updated.json()["editorial_classification"] == "worth_trip"
 
 
 # --- catalogue duplicate protection ---------------------------------------
@@ -328,6 +345,16 @@ def test_go_live_blocks_incomplete_spot(admin, region_id, db):
     spot = _create_spot(admin, region_id)
     sid = spot["id"]
 
+    scoring = admin.get(f"/admin/spots/{sid}/readiness").json()["scoring"]["kitesurf"]
+    assert scoring["applicable"] is True
+    assert scoring["recommendable"] is False
+    assert {"usable_directions", "facing", "active_v3_run"} <= set(scoring["missing"])
+    assert scoring["directions"]["status"] == "missing"
+    assert scoring["directions"]["effective"] is False
+    assert scoring["surfaces"]["region"]["exclusions"] == ["usable_directions", "facing"]
+    assert "three_hour_daylight_personal_band_session" in scoring["surfaces"]["now"]["runtime_requirements"]
+    assert "active_v3_run" in scoring["surfaces"]["season"]["exclusions"]
+
     # Publishing an editorially incomplete spot is blocked (409) — nothing
     # half-finished reaches the public site. The blocking gaps are returned.
     resp = admin.post(f"/admin/spots/{sid}/live")
@@ -352,7 +379,7 @@ def test_go_live_blocks_incomplete_spot(admin, region_id, db):
     assert body["ready"] is False and body["gaps"] == ["climatology"]
 
 
-def test_go_live_enqueues_wind_climatology_v2(admin, region_id, db):
+def test_go_live_enqueues_wind_climatology_v2_and_v3(admin, region_id, db):
     """Go-live no longer derives the legacy per-spot climatology snapshot
     synchronously (that in-memory ``compute_now`` path — and the failure/retry
     reporting built around it — was retired together with the region season
@@ -362,7 +389,7 @@ def test_go_live_enqueues_wind_climatology_v2(admin, region_id, db):
     still covered via the ``/admin/spots/{id}/era5`` path by
     test_manual_climatology_failure_can_be_retried and
     test_climatology_job_fails_permanently_after_three_attempts below."""
-    from app.models import WindClimatologyRun
+    from app.models import WindClimatologyRun, WindClimatologyV3Run
 
     spot = _create_spot(admin, region_id)
     sid = spot["id"]
@@ -380,6 +407,36 @@ def test_go_live_enqueues_wind_climatology_v2(admin, region_id, db):
     run = db.get(WindClimatologyRun, uuid.UUID(run_info["run_id"]))
     assert run is not None and run.spot_id == uuid.UUID(sid)
     assert run.status == run_info["status"] == "pending"
+
+    v3_info = body["wind_climatology_v3"]
+    assert v3_info["created"] is True
+    v3_run = db.get(WindClimatologyV3Run, uuid.UUID(v3_info["run_id"]))
+    assert v3_run is not None and v3_run.spot_id == uuid.UUID(sid)
+    assert v3_run.status == v3_info["status"] == "pending"
+
+
+def test_go_live_reports_v3_enqueue_failure_without_rollback(
+    admin, region_id, db, monkeypatch
+):
+    spot = _create_spot(admin, region_id)
+    sid = spot["id"]
+    _make_publishable(admin, sid)
+    monkeypatch.setattr(
+        "app.wind_climatology.v3_service.enqueue",
+        lambda *_args, **_kwargs: (_ for _ in ()).throw(RuntimeError("v3 unavailable")),
+    )
+
+    response = admin.post(f"/admin/spots/{sid}/live")
+    assert response.status_code == 200, response.text
+    body = response.json()
+    assert body["status"] == "published"
+    assert body["wind_climatology_v3"] == {
+        "status": "error",
+        "created": False,
+        "error": "RuntimeError: v3 unavailable",
+    }
+    db.expire_all()
+    assert db.get(Spot, sid).status == "published"
 
 
 def test_manual_climatology_failure_can_be_retried(admin, region_id, db):
@@ -699,6 +756,30 @@ def test_wind_climatology_cron_processes_a_bounded_pending_batch(
     assert processed == [run.id]
 
 
+def test_maintenance_crons_skip_when_disabled_on_this_deployment(admin, monkeypatch):
+    """RUN_MAINTENANCE_CRONS=false makes the duplicate Vercel cron a no-op.
+
+    The climatology / wind-climatology crons are registered on every project
+    that deploys the shared root vercel.json, so the admin project fires them
+    too. With the flag off they must return an authenticated, immediate skip —
+    no provider I/O, no DB work — so they cost no serverless function time."""
+    from app.config import get_settings
+
+    monkeypatch.setattr(get_settings(), "cron_secret", "cron-test-secret")
+    monkeypatch.setattr(get_settings(), "run_maintenance_crons", False)
+    headers = {"Authorization": "Bearer cron-test-secret"}
+
+    for path in ("/cron/climatology", "/cron/wind-climatology"):
+        # Still secret-guarded so an unauthenticated caller cannot probe it.
+        assert admin.get(path).status_code == 401
+        response = admin.get(path, headers=headers)
+        assert response.status_code == 200, response.text
+        assert response.json() == {
+            "status": "skipped",
+            "reason": "run_maintenance_crons_disabled",
+        }
+
+
 def test_wind_climatology_only_caches_ready_public_data(admin, region_id, db):
     from app.api._http_cache import PUBLIC_CACHE_CONTROL
     from app.models import Spot
@@ -727,6 +808,22 @@ def test_wind_climatology_only_caches_ready_public_data(admin, region_id, db):
     assert ready.status_code == 200
     assert ready.json()["status"] == "ready"
     assert ready.headers["Cache-Control"] == PUBLIC_CACHE_CONTROL
+
+
+def test_editorial_public_cache_bounds_stale_content(admin, region_id, db):
+    from app.api._http_cache import PUBLIC_CACHE_CONTROL
+    from app.models import Spot
+
+    spot = _create_spot(admin, region_id)
+    row = db.get(Spot, uuid.UUID(spot["id"]))
+    row.status = "published"
+    db.commit()
+
+    response = admin.get(f"/spots/{row.id}")
+    assert response.status_code == 200
+    assert response.headers["Cache-Control"] == PUBLIC_CACHE_CONTROL
+    assert "s-maxage=300" in PUBLIC_CACHE_CONTROL
+    assert "stale-while-revalidate=60" in PUBLIC_CACHE_CONTROL
 
 
 def test_na_counts_as_fulfilled(admin, region_id, db):
@@ -948,17 +1045,22 @@ def test_focal_without_image_422(admin, region_id):
 
 
 def test_board_task_crud(admin):
+    revision_before = admin.get("/admin/realtime/version").json()["revision"]
     created = admin.post("/admin/board/tasks", json={"title": "Laboe prüfen", "body": "Hero fehlt"})
     assert created.status_code == 201, created.text
     tid = created.json()["id"]
     assert created.json()["status"] == "open"
     assert "@" not in created.json()["author"]
+    revision_after_create = admin.get("/admin/realtime/version").json()["revision"]
+    assert revision_after_create > revision_before
 
     assert any(t["id"] == tid for t in admin.get("/admin/board/tasks").json())
     assert admin.post("/admin/board/tasks", json={"title": "  "}).status_code == 422
+    assert admin.get("/admin/realtime/version").json()["revision"] == revision_after_create
 
     moved = admin.patch(f"/admin/board/tasks/{tid}", json={"status": "done"})
     assert moved.status_code == 200 and moved.json()["status"] == "done"
+    assert admin.get("/admin/realtime/version").json()["revision"] > revision_after_create
 
     edited = admin.patch(
         f"/admin/board/tasks/{tid}",
@@ -1129,6 +1231,32 @@ def test_spot_patch_can_clear_optional_editorial_field(admin, region_id):
     )
     assert response.status_code == 200, response.text
     assert admin.get(f"/admin/spots/{sid}/record").json()["editorial"]["description"] is None
+
+
+def test_spot_patch_can_add_change_and_delete_safety_notice(admin, region_id):
+    spot = _create_spot(admin, region_id, name="Safety Notice Spot")
+    sid = spot["id"]
+
+    created = admin.patch(
+        f"/admin/spots/{sid}",
+        json={"editorial": {"safety_notice": "Starke Strömung."}},
+    )
+    assert created.status_code == 200
+    assert created.json()["editorial"]["safety_notice"] == "Starke Strömung."
+
+    changed = admin.patch(
+        f"/admin/spots/{sid}",
+        json={"editorial": {"safety_notice": "Felsen am Einstieg."}},
+    )
+    assert changed.status_code == 200
+    assert changed.json()["editorial"]["safety_notice"] == "Felsen am Einstieg."
+
+    deleted = admin.patch(
+        f"/admin/spots/{sid}",
+        json={"editorial": {"safety_notice": None}},
+    )
+    assert deleted.status_code == 200
+    assert "safety_notice" not in (deleted.json()["editorial"] or {})
 
 
 def test_spot_patch_moves_pin_and_reresolves_era5_cell(admin, region_id):
@@ -1488,6 +1616,16 @@ def test_region_publish_status_and_public_filter(admin):
     assert admin.get(f"/regions/by-slug/test-region-{suffix}").status_code == 404
 
     # Publish → live + shows publicly.
+    image = admin.post(f"/admin/regions/{rid}/image", json={
+        "url": "https://example.com/region.jpg", "credit": "Test",
+        "source": "test", "license": "own",
+    })
+    assert image.status_code == 200, image.text
+    updated = admin.patch(f"/admin/regions/{rid}", json={
+        "description": "Geprüfte Regionsbeschreibung.",
+        "description_en": "Reviewed region description.",
+    })
+    assert updated.status_code == 200, updated.text
     assert admin.post(f"/admin/regions/{rid}/publish").json()["status"] == "published"
     assert any(r["id"] == rid for r in admin.get("/regions").json())
     # Unpublish → draft again.

@@ -1,7 +1,8 @@
 import uuid
+from datetime import datetime
 
 from geoalchemy2 import Geography
-from sqlalchemy import CheckConstraint, ForeignKey, Index, SmallInteger, String, Float, text
+from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, SmallInteger, String, Float, text
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
@@ -52,6 +53,9 @@ class Spot(Base, TimestampMixin):
     level: Mapped[list[str]] = mapped_column(
         ARRAY(String), nullable=False, server_default=text("'{}'::varchar[]")
     )
+    best_wind_directions: Mapped[list[str]] = mapped_column(
+        ARRAY(String), nullable=False, server_default=text("'{}'::varchar[]")
+    )
 
     # Wasserart — distinct from water_type: flach | chop | welle_klein |
     # welle_gross | tiefes_wasser. Multi-select.
@@ -63,12 +67,36 @@ class Spot(Base, TimestampMixin):
         ARRAY(String), nullable=False, server_default=text("'{}'::varchar[]")
     )
     # Facilities: {kind: {"available": bool, "note"?: str}}; a missing kind =
-    # "unknown" (frontend hides it). Kinds: parking|shower|food|camping|school.
+    # "unknown" (frontend presents it separately). Kinds:
+    # parking|shower|toilet|changing|food|school.
     facilities: Mapped[dict | None] = mapped_column(JSONB)
 
     status: Mapped[str] = mapped_column(
         String(20), nullable=False, server_default=text("'draft'")
     )  # draft | published | archived
+    # Authorship, not review: 'editorial' = entered by us, 'community' = grew
+    # out of an approved SpotSubmission. A community spot passes the same admin
+    # approval, so this never expresses a quality tier — the public surfaces
+    # only use it to credit and to mark our own entries.
+    origin: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default=text("'editorial'")
+    )  # editorial | community
+    # Optional editorial travel classification. This is deliberately separate
+    # from ``origin`` (authorship) and has no server default: newly-created and
+    # community spots remain unranked until an editor chooses a value.
+    editorial_classification: Mapped[str | None] = mapped_column(String(32))
+    # Credit for a community spot (the submitter's display name). NULL for an
+    # editorial spot.
+    contributor_name: Mapped[str | None] = mapped_column(String(120))
+    # Content maturity is independent of publication status, travel relevance
+    # and authorship.  Existing catalogue rows start as ``unreviewed`` until a
+    # curator verifies their required field-level sources.
+    content_status: Mapped[str] = mapped_column(
+        String(20), nullable=False, server_default=text("'unreviewed'")
+    )
+    content_reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    content_reviewed_by: Mapped[str | None] = mapped_column(String(120))
+    content_review_due_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     confidence: Mapped[float | None] = mapped_column(Float)      # 0.0 .. 1.0
     # Manual override for the "Fertigstellen" traffic-light rank (red|yellow|
     # green). NULL = automatic (derived from readiness gaps). Set in the
@@ -77,6 +105,19 @@ class Spot(Base, TimestampMixin):
     facing: Mapped[int | None] = mapped_column(SmallInteger)     # compass bearing 0..359
 
     editorial: Mapped[dict | None] = mapped_column(JSONB)
+    # Per-spot, per-variant suitability + conditions. Keys are the base
+    # disciplines ("windsurf:fin", "kitesurf:classic") plus the one shared
+    # "foil" category — foil is not split per sport, see app/admin/constants.py:
+    # {"<variant>": {"suitability": geeignet|eingeschraenkt|ungeeignet|
+    # unbekannt, "wind_directions": [[from,to]…], "usable_depth_m", "tide",
+    # "entry", "launch_area", "hazards", "local_rules", "level": […],
+    # "discipline": […], "notes"}}. A missing variant = "unbekannt" (never a
+    # positive recommendation). Common place data stays in columns/editorial;
+    # only variant-specific values live here. See app.admin.constants.
+    # none_as_null so an empty/unset blob is SQL NULL (not JSONB 'null'), which
+    # keeps the variant filter (`col[key]->>...`) and the 0063 backfill's
+    # COALESCE well-behaved.
+    variant_conditions: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
     climatology: Mapped[dict | None] = mapped_column(JSONB)
     overrides: Mapped[dict | None] = mapped_column(JSONB)
     image: Mapped[dict | None] = mapped_column(JSONB)
@@ -93,11 +134,30 @@ class Spot(Base, TimestampMixin):
     weather_profile: Mapped["SpotWeatherProfile | None"] = relationship(  # noqa: F821
         backref="spot", uselist=False, lazy="selectin", cascade="all, delete-orphan"
     )
+    content_sources: Mapped[list["SpotContentSource"]] = relationship(  # noqa: F821
+        back_populates="spot",
+        lazy="selectin",
+        cascade="all, delete-orphan",
+        order_by="SpotContentSource.field_path, SpotContentSource.checked_at.desc()",
+    )
 
     __table_args__ = (
         CheckConstraint(
             "status IN ('draft', 'published', 'archived')",
             name="ck_spots_status",
+        ),
+        CheckConstraint(
+            "origin IN ('editorial', 'community')",
+            name="ck_spots_origin",
+        ),
+        CheckConstraint(
+            "editorial_classification IS NULL OR editorial_classification IN "
+            "('world_class', 'worth_trip', 'worth_checking_out')",
+            name="ck_spots_editorial_classification",
+        ),
+        CheckConstraint(
+            "content_status IN ('unreviewed', 'in_review', 'verified', 'review_due', 'conflict')",
+            name="ck_spots_content_status",
         ),
         CheckConstraint(
             "finish_rank IS NULL OR finish_rank IN ('red', 'yellow', 'green')",
@@ -108,6 +168,8 @@ class Spot(Base, TimestampMixin):
         Index("ix_spots_sports", "sports", postgresql_using="gin"),
         Index("ix_spots_style", "style", postgresql_using="gin"),
         Index("ix_spots_region_status", "region_id", "status"),
+        Index("ix_spots_origin", "origin"),
+        Index("ix_spots_content_status", "content_status"),
         Index(
             "ix_spots_normalized_name_trgm",
             "normalized_name",

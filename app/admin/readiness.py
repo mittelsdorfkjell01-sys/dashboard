@@ -95,6 +95,41 @@ def climatology_ready(spot: Any, job_status: str | None) -> bool:
     return isinstance(clim, dict) and bool(clim.get("weeks"))
 
 
+def _variant_checklist(spot: Any) -> list[dict]:
+    """Recommended per-variant readiness items.
+
+    For each variant a spot actually offers (``geeignet``/``eingeschraenkt``) we
+    surface — never as a blocker — what's still missing for a *belastbare*
+    recommendation: a usable wind window, and for foil a usable depth.
+    ``unbekannt``/``ungeeignet`` variants add nothing (they are not offered).
+    """
+    from app.admin.constants import (
+        FOIL_VARIANT,
+        offered_variants,
+    )
+
+    conditions = getattr(spot, "variant_conditions", None)
+    if not isinstance(conditions, dict):
+        return []
+    items: list[dict] = []
+    for key in offered_variants(conditions):
+        block = conditions.get(key) or {}
+        items.append({
+            "field": f"variant.{key}.wind_directions",
+            "severity": "recommended",
+            "ok": is_fulfilled(block.get("wind_directions")),
+            "na": False,
+        })
+        if key == FOIL_VARIANT:
+            items.append({
+                "field": f"variant.{key}.usable_depth_m",
+                "severity": "recommended",
+                "ok": is_fulfilled(block.get("usable_depth_m")),
+                "na": is_na(block.get("usable_depth_m")),
+            })
+    return items
+
+
 def build_checklist(
     spot: Any, required_fields: list[dict], *, job_status: str | None = None
 ) -> dict:
@@ -114,6 +149,8 @@ def build_checklist(
             "ok": is_fulfilled(value),
             "na": is_na(value),
         })
+
+    items.extend(_variant_checklist(spot))
 
     items.append({
         "field": "climatology", "severity": "required",
@@ -182,4 +219,71 @@ def validate_spot_readiness(spot_id, *, db) -> dict:
         ).all()
     ]
     result = build_checklist(spot, rules, job_status=_latest_job_status(db, spot_id))
-    return {"spot_id": str(spot.id), "status": spot.status, **result}
+    from app.admin.constants import variant_consistency_warnings
+
+    warnings = variant_consistency_warnings(
+        spot.sports,
+        getattr(spot, "variant_conditions", None),
+        water_character=spot.water_character,
+        level=spot.level,
+    )
+    from app.admin.content_review import content_consistency_warnings
+
+    warnings.extend(content_consistency_warnings(spot))
+    from app.models import SpotWeatherProfile, WindClimatologyV3Run
+    from app.scoring.eligibility import recommendability_gaps
+    from app.weather.usable_directions import usable_direction_state
+
+    recommendation_gaps = recommendability_gaps(spot, "kitesurf", db)
+    active_v3 = db.scalar(
+        select(WindClimatologyV3Run).where(
+            WindClimatologyV3Run.spot_id == spot.id,
+            WindClimatologyV3Run.is_active.is_(True),
+        )
+    )
+    profile = db.scalar(
+        select(SpotWeatherProfile).where(SpotWeatherProfile.spot_id == spot.id)
+    )
+    direction_state = usable_direction_state(profile)
+    scoring_gaps = list(recommendation_gaps)
+    if active_v3 is None:
+        scoring_gaps.append("active_v3_run")
+    scoring = {
+        "kitesurf": {
+            "applicable": "kitesurf" in (spot.sports or []),
+            "recommendable": not recommendation_gaps,
+            "ready": not scoring_gaps,
+            "missing": scoring_gaps,
+            "active_v3_run_id": str(active_v3.id) if active_v3 else None,
+            "directions": direction_state,
+            "surfaces": {
+                "now": {
+                    "eligible": not recommendation_gaps,
+                    "exclusions": list(recommendation_gaps),
+                    "runtime_requirements": ["three_hour_daylight_personal_band_session"],
+                },
+                "next_week": {
+                    "eligible": not recommendation_gaps,
+                    "exclusions": list(recommendation_gaps),
+                    "runtime_requirements": ["three_hour_daylight_personal_band_session"],
+                },
+                "season": {
+                    "eligible": not scoring_gaps,
+                    "exclusions": scoring_gaps,
+                    "runtime_requirements": ["matching_active_v3_personal_band_variant"],
+                },
+                "region": {
+                    "eligible": not recommendation_gaps,
+                    "exclusions": list(recommendation_gaps),
+                    "runtime_requirements": [],
+                },
+            },
+        }
+    }
+    return {
+        "spot_id": str(spot.id),
+        "status": spot.status,
+        "warnings": warnings,
+        "scoring": scoring,
+        **result,
+    }

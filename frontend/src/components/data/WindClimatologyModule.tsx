@@ -3,13 +3,18 @@ import { useSearchParams } from "react-router-dom";
 import type { WindClimatologyV3Read, WindClimatologyV3Week, WindDirectionMode } from "../../lib/api";
 import { usePersistedState, useWindClimatologyV3, type WindClimatologyV3Selection } from "../../lib/hooks";
 import type { Spot } from "../../lib/types";
+import { formatMonthDayRange } from "../../lib/bestSeason";
+import { ChevronDownIcon } from "../../lib/icons";
 import WindWindowSlider, { WIND_WINDOW_MAX, WIND_WINDOW_MIN, formatWindWindow } from "./WindWindowSlider";
+import YearRangeSlider from "./YearRangeSlider";
+
+type YearWindow = { fromYear: number; toYear: number };
 
 const ClimatologyV2 = lazy(() => import("./Climatology"));
 
 const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const DEFAULT_SELECTION: WindClimatologyV3Selection = { minWindKn: 15, maxWindKn: 20, directionMode: "all" };
-const PRESETS: [string, number, number | null][] = [["10–15 kt", 10, 15], ["15–20 kt", 15, 20], ["20–30 kt", 20, 30], ["30+ kt", 30, null]];
+const PRESETS: [string, number, number | null][] = [["10–15 kn", 10, 15], ["15–20 kn", 15, 20], ["20–30 kn", 20, 30], ["30+ kn", 30, null]];
 const STORAGE_KEY = "swd.wind-climatology-v3-selection.v1";
 
 // --- selection parsing / URL + storage priority ----------------------------
@@ -83,13 +88,6 @@ export function groupByMonth(weeks: WindClimatologyV3Week[]): WindClimatologyV3W
   return groups;
 }
 
-export function formatMonthDayRange(startDate: string, endDate: string): string {
-  const [startMonth, startDay] = startDate.split("-").map(Number);
-  const [endMonth, endDay] = endDate.split("-").map(Number);
-  if (startMonth === endMonth) return `${startDay}.–${endDay}. ${MONTHS[startMonth - 1]}`;
-  return `${startDay}. ${MONTHS[startMonth - 1]} – ${endDay}. ${MONTHS[endMonth - 1]}`;
-}
-
 function formatDateRange(week: WindClimatologyV3Week): string {
   return formatMonthDayRange(week.date_range.start, week.date_range.end);
 }
@@ -104,8 +102,9 @@ export default function WindClimatologyModule({ spot }: { spot: Spot }) {
   const [selection, setSelection] = useState<WindClimatologyV3Selection>(() =>
     normalizeSelection({ ...stored, ...selectionFromUrl(searchParams) }),
   );
+  const [yearWindow, setYearWindow] = useState<{ fromYear: number; toYear: number } | null>(null);
 
-  const v3 = useWindClimatologyV3(spot.id, selection, true);
+  const v3 = useWindClimatologyV3(spot.id, selection, true, yearWindow);
 
   // Default to the spot's usable-direction filter once we learn it exists,
   // unless the user (or an explicit URL) already made a direction choice.
@@ -154,16 +153,17 @@ export default function WindClimatologyModule({ spot }: { spot: Spot }) {
         directionExplicitRef.current = true;
         setSelection(normalizeSelection(next));
       }}
+      yearWindow={yearWindow}
+      onYearWindowChange={setYearWindow}
     />
   );
 }
 
 function V3Skeleton() {
   return (
-    <div className="p-4" role="status" aria-label="Windzuverlässigkeit wird geladen">
-      <div className="h-5 w-64 animate-pulse rounded bg-line" />
-      <div className="mt-2 h-4 w-96 max-w-full animate-pulse rounded bg-line" />
-      <div className="mt-6 flex h-40 items-end gap-1">
+    <div className="py-2" role="status" aria-label="Windzuverlässigkeit wird geladen">
+      <div className="h-5 w-36 animate-pulse rounded bg-line" />
+      <div className="mt-4 flex h-28 items-end gap-1">
         {Array.from({ length: 52 }).map((_, i) => (
           <span key={i} className="flex-1 animate-pulse rounded-t bg-line-soft" style={{ height: `${20 + ((i * 37) % 60)}%` }} />
         ))}
@@ -174,8 +174,8 @@ function V3Skeleton() {
 
 function V3ErrorState({ message }: { message: string }) {
   return (
-    <div className="p-4" role="alert">
-      <h3 className="font-display text-lg text-ink">Wann ist regelmäßig Wind?</h3>
+    <div className="py-2" role="alert">
+      <h3 className="text-lg font-semibold text-ink">Windmonate</h3>
       <p className="mt-2 text-sm text-muted">Die Windzuverlässigkeit konnte nicht geladen werden. {message}</p>
     </div>
   );
@@ -184,12 +184,14 @@ function V3ErrorState({ message }: { message: string }) {
 // --- main panel: header, controls, chart, detail, methodology --------------
 
 function V3Panel({
-  data, switching, selection, onSelectionChange,
+  data, switching, selection, onSelectionChange, yearWindow, onYearWindowChange,
 }: {
   data: WindClimatologyV3Read;
   switching: boolean;
   selection: WindClimatologyV3Selection;
   onSelectionChange: (next: WindClimatologyV3Selection) => void;
+  yearWindow: YearWindow | null;
+  onYearWindowChange: (next: YearWindow | null) => void;
 }) {
   const currentWeek = seasonalWeekForToday();
   const [selectedWeek, setSelectedWeek] = useState<number>(currentWeek);
@@ -213,32 +215,42 @@ function V3Panel({
   const monthGroups = groupByMonth(data.weeks);
   const directionSummary = data.direction.selected_mode === "usable" ? "passende Richtung" : "alle Richtungen";
 
+  // Year-range window: only the start year moves; the end is always the present.
+  // Re-aggregated server-side from stored per-year data.
+  const availableYears = data.available_years ?? null;
+  const fromYear = availableYears
+    ? Math.max(availableYears.min, Math.min(yearWindow?.fromYear ?? availableYears.min, availableYears.max))
+    : null;
+  const onYearChange = (nextFrom: number) =>
+    onYearWindowChange(availableYears && nextFrom > availableYears.min ? { fromYear: nextFrom, toYear: availableYears.max } : null);
+
   return (
-    <div className="p-4">
+    <div className="py-2">
       <div ref={liveRegionRef} aria-live="polite" className="sr-only" />
 
-      <h3 className="font-display text-lg text-ink">Wann ist regelmäßig Wind?</h3>
-      <p className="mt-1 text-sm text-muted">Historische Wahrscheinlichkeit für mindestens zwei Windtage mit jeweils drei zusammenhängenden brauchbaren Stunden.</p>
-      {data.best_season ? (
-        <p className="mt-1 text-sm font-medium text-orange">Beste Planungszeit: {formatMonthDayRange(data.best_season.start_date, data.best_season.end_date)}</p>
-      ) : (
-        <p className="mt-1 text-sm text-muted">Kein klarer verlässlicher Saisonzeitraum erkennbar.</p>
-      )}
+      <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 className="text-lg font-semibold text-ink">Windmonate</h3>
+          {data.best_season && (
+            <p className="text-sm font-medium text-orange">
+              Beste Zeit: {formatMonthDayRange(data.best_season.start_date, data.best_season.end_date)}
+            </p>
+          )}
+        </div>
+        <p className="text-data-caption tabular-nums text-muted">
+          {formatWindWindow(data.selection.min_wind_kn, data.selection.max_wind_kn)} · {directionSummary} · {data.period[0]}–{data.period[1]}
+        </p>
+      </div>
 
-      <p className="mt-3 text-data-value text-ink-soft">
-        {formatWindWindow(data.selection.min_wind_kn, data.selection.max_wind_kn)} · {directionSummary} · {data.period[0]}–{data.period[1]}
-      </p>
-
-      <div className="mt-4">
-        <span className="text-data-label font-medium uppercase tracking-wider text-muted">Windfenster</span>
-        <div className="mt-2 flex flex-wrap items-center gap-2">
+      <div className="mt-3">
+        <div className="flex flex-wrap items-center gap-2" aria-label="Windfenster">
           {PRESETS.map(([label, min, max]) => (
             <button
               key={label}
               type="button"
               onClick={() => onSelectionChange({ ...selection, minWindKn: min, maxWindKn: max })}
               aria-pressed={selection.minWindKn === min && selection.maxWindKn === max}
-              className={`min-h-[44px] rounded-full border px-3 py-1 text-label ${selection.minWindKn === min && selection.maxWindKn === max ? "border-teal bg-teal text-white" : "border-line text-muted hover:border-line-soft"}`}
+              className={`min-h-11 rounded-full border px-3 py-1 text-label ${selection.minWindKn === min && selection.maxWindKn === max ? "border-teal bg-teal text-white" : "border-line text-muted hover:border-line-soft"}`}
             >
               {label}
             </button>
@@ -248,14 +260,15 @@ function V3Panel({
             aria-expanded={customOpen}
             aria-controls={customControlsId}
             onClick={() => setCustomOpen((open) => !open)}
-            className="ml-1 min-h-[44px] rounded-full border border-line px-3 py-1 text-label text-muted hover:border-line-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+            className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line px-3 py-1 text-label text-muted hover:border-line-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
           >
-            Anpassen {customOpen ? "▴" : "▾"}
+            Anpassen
+            <ChevronDownIcon className={`transition-transform ${customOpen ? "rotate-180" : ""}`} width={14} height={14} />
           </button>
         </div>
 
         {customOpen && (
-          <div id={customControlsId} className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-[1fr_auto]">
+          <div id={customControlsId} className="mt-3 grid grid-cols-1 gap-4 border-t border-line-soft pt-3 sm:grid-cols-2 lg:grid-cols-3">
             <div>
               <span className="text-data-label font-medium uppercase tracking-wider text-muted">Genaues Fenster</span>
               <div className="mt-2 max-w-md">
@@ -285,22 +298,36 @@ function V3Panel({
                 <p className="mt-1 text-data-caption text-muted">Für diesen Spot sind noch keine geprüften Windrichtungen hinterlegt.</p>
               )}
             </div>
+            {availableYears && fromYear != null && availableYears.max > availableYears.min && (
+              <div>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-data-label font-medium uppercase tracking-wider text-muted">Zeitraum</span>
+                  <span className="text-data-value tabular-nums text-ink">{fromYear}–{availableYears.max}</span>
+                </div>
+                <div className="mt-2">
+                  <YearRangeSlider fromYear={fromYear} min={availableYears.min} max={availableYears.max} onChange={onYearChange} />
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>
 
-      <div className={`mt-6 transition-opacity ${switching ? "opacity-60" : ""}`}>
+      <div className={`mt-4 transition-opacity ${switching ? "opacity-60" : ""}`}>
         <WeekChart weeks={data.weeks} monthGroups={monthGroups} currentWeek={currentWeek} selectedWeek={selectedWeek} onSelect={setSelectedWeek} scrollerRef={scroller} />
         {switching && <p className="mt-1 text-data-caption text-muted">Aktualisiere Auswahl …</p>}
       </div>
 
-      {week && <WeekDetail week={week} selection={data.selection} />}
+      {week && <WeekDetail week={week} />}
 
-      <p className="mt-4 text-data-caption leading-relaxed text-muted">
-        Historische Orientierung, keine Vorhersage. ERA5 · 10-Meter-Wind · {data.period[0]}–{data.period[1]} · Tageslichtstunden · Drei-Stunden-Sessionregel · erfolgreiche Woche = mindestens zwei brauchbare Windtage · ca. {data.grid_resolution_degrees}° Raster · {data.updated_at ? new Date(data.updated_at).toLocaleDateString("de-DE") : "–"} · {data.attribution}
-        <br />
-        Lokale Thermik, Gelände und kleinräumige Effekte können vom ERA5-Raster abweichen. {data.direction.selected_mode === "usable" ? "Es zählen nur die für diesen Spot freigegebenen Windrichtungen." : "Die Windrichtung ist in dieser Ansicht nicht eingeschränkt."}
-      </p>
+      <details className="mt-3 border-t border-line-soft pt-2 text-data-caption text-muted">
+        <summary className="min-h-11 cursor-pointer py-3 font-medium text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
+          Methodik und Datenquelle
+        </summary>
+        <p className="max-w-measure pb-2 leading-relaxed">
+          Historische Orientierung, keine Vorhersage. ERA5 · 10-Meter-Wind · {data.period[0]}–{data.period[1]} · Tageslichtstunden · Drei-Stunden-Sessionregel · erfolgreiche Woche = mindestens zwei brauchbare Windtage · ca. {data.grid_resolution_degrees}° Raster · {data.updated_at ? new Date(data.updated_at).toLocaleDateString("de-DE") : "–"} · {data.attribution}. Lokale Thermik, Gelände und kleinräumige Effekte können abweichen. {data.direction.selected_mode === "usable" ? "Es zählen nur die für diesen Spot freigegebenen Windrichtungen." : "Die Windrichtung ist nicht eingeschränkt."}
+        </p>
+      </details>
     </div>
   );
 }
@@ -337,69 +364,77 @@ export function WeekChart({
         <span>Chance auf mindestens zwei brauchbare Windtage</span>
       </div>
       <div className="mt-2 flex gap-2">
-        <div aria-hidden="true" className="flex h-40 w-8 shrink-0 flex-col justify-between text-right text-data-caption leading-none text-muted">
-          {[100, 75, 50, 25, 0].map((value) => <span key={value}>{value}%</span>)}
+        <div aria-hidden="true" className="flex h-28 w-8 shrink-0 flex-col justify-between text-right text-data-caption leading-none text-muted">
+          {[100, 50, 0].map((value) => <span key={value}>{value}%</span>)}
         </div>
-        <div className="min-w-0 flex-1">
-          <div
-            ref={scrollerRef}
-            role="slider"
-            tabIndex={0}
-            aria-label="52 Wochen Windzuverlässigkeit, Januar bis Dezember"
-            aria-valuemin={1}
-            aria-valuemax={52}
-            aria-valuenow={selected.week}
-            aria-valuetext={selectedLabel}
-            className="relative h-40 cursor-crosshair border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
-            onKeyDown={(event) => {
-              if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
-                event.preventDefault();
-                selectIndex(selectedIndex - 1);
-              } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
-                event.preventDefault();
-                selectIndex(selectedIndex + 1);
-              } else if (event.key === "Home") {
-                event.preventDefault();
-                selectIndex(0);
-              } else if (event.key === "End") {
-                event.preventDefault();
-                selectIndex(weeks.length - 1);
-              }
-            }}
-            onClick={(event) => {
-              const bounds = event.currentTarget.getBoundingClientRect();
-              if (bounds.width <= 0) return;
-              const position = Math.min(0.999999, Math.max(0, (event.clientX - bounds.left) / bounds.width));
-              selectIndex(Math.floor(position * weeks.length));
-            }}
-          >
-            {[25, 50, 75].map((value) => (
-              <span key={value} aria-hidden="true" className="pointer-events-none absolute inset-x-0 z-0 border-t border-dashed border-line-soft" style={{ bottom: `${value}%` }} />
-            ))}
-            <div aria-hidden="true" className="relative z-10 flex h-full items-end">
+        {/* Horizontal scroller: on phones the 52 weekly bars keep a real minimum
+            width so each week is legible and the track scrolls month-to-month;
+            from lg the track fits the column and no longer scrolls. The click
+            math reads from the track element's own rect, so it stays correct
+            while scrolled. */}
+        <div ref={scrollerRef} className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:thin] lg:overflow-visible">
+          <div className="min-w-[680px] lg:min-w-0">
+            <div
+              role="slider"
+              tabIndex={0}
+              aria-label="52 Wochen Windzuverlässigkeit, Januar bis Dezember"
+              aria-valuemin={1}
+              aria-valuemax={52}
+              aria-valuenow={selected.week}
+              aria-valuetext={selectedLabel}
+              className="relative h-28 cursor-crosshair border-b border-line focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
+              onKeyDown={(event) => {
+                if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+                  event.preventDefault();
+                  selectIndex(selectedIndex - 1);
+                } else if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  selectIndex(selectedIndex + 1);
+                } else if (event.key === "Home") {
+                  event.preventDefault();
+                  selectIndex(0);
+                } else if (event.key === "End") {
+                  event.preventDefault();
+                  selectIndex(weeks.length - 1);
+                }
+              }}
+              onClick={(event) => {
+                const bounds = event.currentTarget.getBoundingClientRect();
+                if (bounds.width <= 0) return;
+                const position = Math.min(0.999999, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+                selectIndex(Math.floor(position * weeks.length));
+              }}
+            >
+              {[25, 50, 75].map((value) => (
+                <span key={value} aria-hidden="true" className="pointer-events-none absolute inset-x-0 z-0 border-t border-dashed border-line-soft" style={{ bottom: `${value}%` }} />
+              ))}
+              {/* Month groups: filled bars with a small gap, but no vertical
+                  separator stroke between months (removed on request). */}
+              <div aria-hidden="true" className="relative z-10 flex h-full items-end">
+                {monthGroups.map((group, monthIndex) => (
+                  <div
+                    key={monthIndex}
+                    className="flex h-full min-w-0 items-end gap-px pr-px last:pr-0"
+                    style={{ flexBasis: 0, flexGrow: group.length }}
+                  >
+                    {group.map((week) => (
+                      <WeekBar key={week.week} week={week} isCurrent={week.week === currentWeek} isSelected={week.week === selectedWeek} />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div aria-hidden="true" className="mt-1 flex">
               {monthGroups.map((group, monthIndex) => (
-                <div
-                  key={monthIndex}
-                  className="flex h-full min-w-0 items-end gap-px border-r border-line-soft pr-px last:border-r-0"
+                <span
+                  key={MONTHS[monthIndex]}
+                  className="min-w-0 text-center text-sz-10 uppercase leading-tight text-muted sm:text-data-caption sm:tracking-wider"
                   style={{ flexBasis: 0, flexGrow: group.length }}
                 >
-                  {group.map((week) => (
-                    <WeekBar key={week.week} week={week} isCurrent={week.week === currentWeek} isSelected={week.week === selectedWeek} />
-                  ))}
-                </div>
+                  {MONTHS[monthIndex].slice(0, 3)}
+                </span>
               ))}
             </div>
-          </div>
-          <div aria-hidden="true" className="mt-1 flex">
-            {monthGroups.map((group, monthIndex) => (
-              <span
-                key={MONTHS[monthIndex]}
-                className="min-w-0 text-center text-sz-10 uppercase leading-tight text-muted sm:text-data-caption sm:tracking-wider"
-                style={{ flexBasis: 0, flexGrow: group.length }}
-              >
-                {MONTHS[monthIndex].slice(0, 3)}
-              </span>
-            ))}
           </div>
         </div>
       </div>
@@ -457,31 +492,21 @@ export function WeekBar({ week, isCurrent, isSelected }: { week: WindClimatology
 
 // --- detail panel below the chart -------------------------------------
 
-export function WeekDetail({ week, selection }: { week: WindClimatologyV3Week; selection: WindClimatologyV3Read["selection"] }) {
+export function WeekDetail({ week }: { week: WindClimatologyV3Week }) {
   const rows: [string, string][] = [
     ["Zeitraum", formatDateRange(week)],
     ["Zuverlässigkeit", week.reliability_percent == null ? "keine ausreichende Datenbasis" : `${week.reliability_percent}%`],
-    ["Gültige Jahre", String(week.sample_years)],
-    ["Erfolgreiche Jahre", String(week.successful_years)],
-    ["Median brauchbare Windtage", week.median_usable_days == null ? "–" : String(week.median_usable_days)],
-    ["Median Sessionstunden", week.median_session_hours == null ? "–" : `${week.median_session_hours} h`],
-    ["Typische Spanne (25.–75. Perzentil)", week.p25_session_hours == null || week.p75_session_hours == null ? "–" : `${week.p25_session_hours}–${week.p75_session_hours} h`],
-    ["Median längste Session", week.median_longest_session == null ? "–" : `${week.median_longest_session} h`],
-    ["Mind. 1 Windtag", week.probability_at_least_1_day == null ? "–" : `${week.probability_at_least_1_day}%`],
-    ["Mind. 2 Windtage", week.probability_at_least_2_days == null ? "–" : `${week.probability_at_least_2_days}%`],
-    ["Mind. 3 Windtage", week.probability_at_least_3_days == null ? "–" : `${week.probability_at_least_3_days}%`],
-    ["Windfenster", formatWindWindow(selection.min_wind_kn, selection.max_wind_kn)],
-    ["Richtungsmodus", selection.direction_mode === "usable" ? "passende Richtung" : "alle Richtungen"],
-    ["Datenqualität", { high: "hoch", limited: "eingeschränkt", insufficient: "unzureichend" }[week.quality_status]],
+    ["Windtage", week.median_usable_days == null ? "–" : `${week.median_usable_days} im Median`],
+    ["Sessionstunden", week.median_session_hours == null ? "–" : `${week.median_session_hours} h im Median`],
+    ["Datenbasis", `${week.successful_years}/${week.sample_years} erfolgreiche Jahre`],
   ];
   return (
-    <div className="mt-4 rounded-lg border border-line-soft bg-band p-4">
-      <h4 className="text-data-label font-medium uppercase tracking-wider text-muted">Wochendetail</h4>
-      <dl className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 sm:grid-cols-2">
+    <div className="mt-3 border-t border-line-soft pt-3">
+      <dl className="grid grid-cols-2 gap-x-5 gap-y-3 sm:grid-cols-5">
         {rows.map(([label, value]) => (
-          <div key={label} className="flex justify-between gap-3 border-b border-line-soft/60 py-1 text-data-value">
-            <dt className="text-ink-soft">{label}</dt>
-            <dd className="text-right font-medium text-ink">{value}</dd>
+          <div key={label} className="min-w-0">
+            <dt className="text-data-caption text-muted">{label}</dt>
+            <dd className="mt-0.5 break-words text-data-value font-medium tabular-nums text-ink">{value}</dd>
           </div>
         ))}
       </dl>

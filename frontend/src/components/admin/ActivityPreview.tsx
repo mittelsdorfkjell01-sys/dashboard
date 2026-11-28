@@ -7,6 +7,7 @@ import {
   facilityLabel,
   gapLabel,
   levelLabel,
+  windDirectionLabel,
   sportLabel,
   styleList,
   waterCharacterLabel,
@@ -58,6 +59,7 @@ const SECTIONS: Section[] = [
       { key: "level", label: "Level", value: (s) => (s.level ?? []).map(levelLabel).join(", ") || "—" },
       { key: "water_type", label: "Gewässerart", value: (s) => (s.water_type ?? []).map(waterTypeLabel).join(", ") || "—" },
       { key: "bottom_type", label: "Untergrund", value: (s) => (s.bottom_type ?? []).map(bottomTypeLabel).join(", ") || "—" },
+      { key: "best_wind_directions", label: "Beste Windrichtung", value: (s) => (s.best_wind_directions ?? []).map(windDirectionLabel).join(", ") || "—" },
       { key: "water_character", label: "Wasserart", value: (s) => (s.water_character ?? []).map(waterCharacterLabel).join(", ") || "—" },
       { key: "style", label: "Fahrstil", value: (s) => styleList(s.style) || "—" },
     ],
@@ -121,7 +123,7 @@ function FieldRow({
       <dt className="flex items-center gap-2 text-caption text-muted">
         {label}
         {changed && (
-          <span className="rounded-full bg-green/15 px-1.5 py-0.5 text-sz-10 font-semibold uppercase tracking-wide text-green">
+          <span className="rounded-full bg-green/15 px-1.5 py-0.5 text-sz-10 font-semibold uppercase tracking-caps text-green">
             geändert
           </span>
         )}
@@ -202,7 +204,7 @@ export default function ActivityPreview({
           <>
             {SECTIONS.map((section) => (
               <section key={section.title}>
-                <p className="mb-1.5 text-caption font-semibold uppercase tracking-wide text-muted">
+                <p className="mb-1.5 text-caption font-semibold uppercase tracking-caps text-muted">
                   {section.title}
                 </p>
                 <dl className="space-y-1.5">
@@ -216,7 +218,7 @@ export default function ActivityPreview({
             ))}
             {extras.length > 0 && (
               <section>
-                <p className="mb-1.5 text-caption font-semibold uppercase tracking-wide text-muted">
+                <p className="mb-1.5 text-caption font-semibold uppercase tracking-caps text-muted">
                   Weitere Änderungen
                 </p>
                 <dl className="space-y-1.5">

@@ -3,13 +3,13 @@ import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { validateHeroFile } from "../components/ImageUpload";
 import ImageFocalEditor from "../components/ImageFocalEditor";
 import SpotOpsPanel from "../components/SpotOpsPanel";
-import WindClimatologyV3Summary from "../components/admin/WindClimatologyV3Summary";
 import SpotMapEditor, { type MapView } from "../components/SpotMapEditor";
 import DuplicateWarningDialog from "../components/admin/DuplicateWarningDialog";
 import DeleteConfirmDialog from "../components/admin/DeleteConfirmDialog";
 import SpotCommentsPanel from "../components/admin/SpotCommentsPanel";
 import CollapsibleSection from "../components/admin/CollapsibleSection";
 import FormNavBar from "../components/admin/FormNavBar";
+import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { ErrorBanner } from "../components/AsyncStates";
 import { useAdminRegions } from "../lib/hooks";
 import {
@@ -31,6 +31,7 @@ import {
   type SpotCreateBody,
   type SpotUpdateBody,
   type SpotRead,
+  type EditorialClassification,
 } from "../lib/api";
 import {
   FACILITY_KINDS,
@@ -41,8 +42,10 @@ import {
   STYLES,
   WATER_CHARACTERS,
   WATER_TYPES,
+  WIND_DIRECTIONS,
   facilityLabel,
   bottomTypeLabel,
+  normalizeBottomTypes,
   gapAnchor,
   gapLabel,
   levelLabel,
@@ -50,6 +53,7 @@ import {
   styleLabel,
   waterCharacterLabel,
   waterTypeLabel,
+  windDirectionLabel,
 } from "../lib/labels";
 import { Chip, Field, fieldClass as inputCls } from "../components/ui";
 import { PageHeader, Button } from "../components/admin/ui";
@@ -69,6 +73,7 @@ import {
   parseDuplicateConflict,
   type DuplicateConflict,
 } from "../lib/duplicateConflicts";
+import { useAdminRealtimeRefresh } from "../context/AdminRealtimeContext";
 import { spotPath } from "../lib/spotRoutes";
 
 type Availability = "yes" | "no" | "unknown";
@@ -108,6 +113,7 @@ export default function AdminSpotForm() {
   const [slugTouched, setSlugTouched] = useState(false);
   const [regionId, setRegionId] = useState("");
   const [description, setDescription] = useState("");
+  const [safetyNotice, setSafetyNotice] = useState("");
   const [lat, setLat] = useState("");
   const [lon, setLon] = useState("");
   const [mapView, setMapView] = useState<MapView | null>(null);
@@ -116,8 +122,11 @@ export default function AdminSpotForm() {
   const [waterCharacter, setWaterCharacter] = useState<string[]>([]);
   const [styles, setStyles] = useState<string[]>([]);
   const [facing, setFacing] = useState("");
+  const [editorialClassification, setEditorialClassification] = useState<EditorialClassification | "">("");
+  const [beginnerOffshoreOk, setBeginnerOffshoreOk] = useState(false);
   const [waterType, setWaterType] = useState<string[]>([]);
   const [bottomType, setBottomType] = useState<string[]>([]);
+  const [bestWindDirections, setBestWindDirections] = useState<string[]>([]);
   const [tide, setTide] = useState("");
   const [facilities, setFacilities] = useState<
     Record<FacilityKind, { state: Availability; note: string }>
@@ -129,9 +138,26 @@ export default function AdminSpotForm() {
   );
   const [modelPref, setModelPref] = useState("");
   const [heroFile, setHeroFile] = useState<File | null>(null);
+  const [heroPreviewUrl, setHeroPreviewUrl] = useState<string | null>(null);
+  const heroPreviewUrlRef = useRef<string | null>(null);
+  const heroPickGenerationRef = useRef(0);
   const heroInputRef = useRef<HTMLInputElement>(null);
   const [heroUploadError, setHeroUploadError] = useState<string | null>(null);
   const [currentImage, setCurrentImage] = useState<ImageRecord | null>(null);
+  const [geoBusy, setGeoBusy] = useState(false);
+  const pickHeroFile = (file: File | null) => {
+    heroPickGenerationRef.current += 1;
+    const previous = heroPreviewUrlRef.current;
+    const next = file ? URL.createObjectURL(file) : null;
+    heroPreviewUrlRef.current = next;
+    setHeroPreviewUrl(next);
+    setHeroFile(file);
+    if (previous) URL.revokeObjectURL(previous);
+  };
+
+  useEffect(() => () => {
+    if (heroPreviewUrlRef.current) URL.revokeObjectURL(heroPreviewUrlRef.current);
+  }, []);
   const [credit, setCredit] = useState("");
   // Attribution of the *current* hero (edited in place, url + focal preserved).
   const [attrCredit, setAttrCredit] = useState("");
@@ -186,6 +212,7 @@ export default function AdminSpotForm() {
     slug: effectiveSlug,
     regionId,
     description,
+    safetyNotice,
     lat,
     lon,
     mapView,
@@ -194,8 +221,11 @@ export default function AdminSpotForm() {
     waterCharacter,
     styles,
     facing,
+    editorialClassification,
+    beginnerOffshoreOk,
     waterType,
     bottomType,
+    bestWindDirections,
     tide,
     facilities,
     modelPref,
@@ -207,6 +237,8 @@ export default function AdminSpotForm() {
     license: attrLicense,
     source: attrSource,
   });
+  const mainDirty = !captureMainBaseline && mainBaseline !== null && mainFormValue !== mainBaseline;
+  const attributionDirty = attributionValue !== attributionBaseline;
 
   useEffect(() => {
     if (!captureMainBaseline) return;
@@ -215,15 +247,12 @@ export default function AdminSpotForm() {
   }, [captureMainBaseline, mainFormValue]);
 
   useEffect(() => {
-    setDirty(
-      "main",
-      !captureMainBaseline && mainBaseline !== null && mainFormValue !== mainBaseline
-    );
-  }, [captureMainBaseline, mainBaseline, mainFormValue, setDirty]);
+    setDirty("main", mainDirty);
+  }, [mainDirty, setDirty]);
 
   useEffect(() => {
-    setDirty("attribution", attributionValue !== attributionBaseline);
-  }, [attributionBaseline, attributionValue, setDirty]);
+    setDirty("attribution", attributionDirty);
+  }, [attributionDirty, setDirty]);
 
   const focusGap = (gap: string) => {
     const el = document.getElementById(gapAnchor(gap));
@@ -281,8 +310,9 @@ export default function AdminSpotForm() {
     setSlugTouched(true);
     setRegionId(s.region_id ?? "");
     setDescription((s.editorial?.description as string) ?? "");
+    setSafetyNotice((s.editorial?.safety_notice as string) ?? "");
     seedImage((s.image as ImageRecord | null) ?? null);
-    setHeroFile(null);
+    pickHeroFile(null);
     setCredit("");
     if (s.location) {
       setLat(String(s.location.lat));
@@ -303,8 +333,11 @@ export default function AdminSpotForm() {
     setWaterCharacter(s.water_character ?? []);
     setStyles(synchronizeWavekiteStyle(nextSports, s.style ?? []));
     setFacing(s.facing != null ? String(s.facing) : "");
+    setEditorialClassification(s.editorial_classification ?? "");
+    setBeginnerOffshoreOk(s.editorial?.beginner_offshore_ok === true);
     setWaterType(s.water_type ?? []);
-    setBottomType(s.bottom_type ?? []);
+    setBottomType(normalizeBottomTypes(s.bottom_type));
+    setBestWindDirections(s.best_wind_directions ?? []);
     setTide(typeof s.editorial?.tide === "string" ? s.editorial.tide : "");
     setFacilities(() => {
       const next = {} as Record<FacilityKind, { state: Availability; note: string }>;
@@ -349,6 +382,19 @@ export default function AdminSpotForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
+  useAdminRealtimeRefresh(async () => {
+    if (!id) return;
+    try {
+      applySpot(await getAdminSpot(id));
+      markClean();
+      setGalleryVersion((version) => version + 1);
+      setError(null);
+    } catch (reason) {
+      setError(reason instanceof ApiError ? reason.message : "Live-Aktualisierung fehlgeschlagen.");
+    }
+  }, Boolean(id) && !loadingExisting && !mainDirty && !attributionDirty && !submitting
+    && pickerOpen === null && duplicateConflict === null && !pendingDelete && !deleting && !attrBusy);
+
   useEffect(() => {
     if (loadingExisting || !location.hash) return;
     const target = document.getElementById(location.hash.slice(1));
@@ -361,7 +407,11 @@ export default function AdminSpotForm() {
   const buildEditorial = (): Record<string, any> => {
     const ed: Record<string, any> = {};
     if (description.trim()) ed.description = description.trim();
+    if (safetyNotice.trim()) ed.safety_notice = safetyNotice.trim();
     if (isSurf && tide.trim()) ed.tide = tide.trim();
+    if (sports.includes("kitesurf") && beginnerOffshoreOk) {
+      ed.beginner_offshore_ok = true;
+    }
     if (mapView) ed.map_view = mapView; // preview frame for the spot's flow map
     return ed;
   };
@@ -420,7 +470,17 @@ export default function AdminSpotForm() {
     add("style", styles, loaded.style ?? []);
     add("water_type", waterType, loaded.water_type ?? []);
     add("bottom_type", bottomType, loaded.bottom_type ?? []);
+    add(
+      "best_wind_directions",
+      bestWindDirections,
+      loaded.best_wind_directions ?? [],
+    );
     add("facing", facing !== "" ? Number(facing) : null, loaded.facing ?? null);
+    add(
+      "editorial_classification",
+      editorialClassification || null,
+      loaded.editorial_classification ?? null,
+    );
     add("facilities", buildFacilities(), loaded.facilities ?? null);
     add("model_pref", modelPref || null, loaded.model_pref ?? null);
 
@@ -428,8 +488,11 @@ export default function AdminSpotForm() {
     const expectedEditorial: Record<string, unknown> = {};
     const nextEditorial = {
       description: description.trim() || null,
+      safety_notice: safetyNotice.trim() || null,
       tide: isSurf ? tide.trim() || null : null,
       map_view: mapView,
+      beginner_offshore_ok:
+        sports.includes("kitesurf") && beginnerOffshoreOk ? true : null,
     };
     for (const [key, value] of Object.entries(nextEditorial)) {
       const oldValue = loaded.editorial?.[key] ?? null;
@@ -467,7 +530,9 @@ export default function AdminSpotForm() {
         style: styles,
         water_type: waterType,
         bottom_type: bottomType,
+        best_wind_directions: bestWindDirections,
         facing: facing !== "" ? Number(facing) : null,
+        editorial_classification: editorialClassification || null,
         facilities: buildFacilities(),
         editorial: Object.keys(buildEditorial()).length ? buildEditorial() : null,
         allow_duplicate: allowDuplicate,
@@ -492,7 +557,7 @@ export default function AdminSpotForm() {
 
       if (heroFile) {
         try {
-          await uploadHeroImage(spot.id, heroFile, credit.trim());
+          spot = await uploadHeroImage(spot.id, heroFile, credit.trim());
         } catch (uploadError) {
           if (uploadError instanceof ApiError) {
             throw new ApiError(
@@ -507,7 +572,7 @@ export default function AdminSpotForm() {
             uploadError,
           );
         }
-        spot = await getAdminSpot(spot.id);
+        setGalleryVersion((version) => version + 1);
       }
 
       applySpot(spot);
@@ -515,7 +580,7 @@ export default function AdminSpotForm() {
       const r = await getReadiness(spot.id);
       setReadiness(r);
       setSavedId(spot.id);
-      setHeroFile(null);
+      pickHeroFile(null);
       setCredit("");
       markClean("main");
       setCaptureMainBaseline(true);
@@ -582,10 +647,12 @@ export default function AdminSpotForm() {
   );
   const selectedRegionName =
     regionOptions.find((region) => region.id === regionId)?.name ?? "Ohne Region";
+  const imageGeoVerified = currentImage?.geo_verified === true;
+  const wideLayout = useDesktopViewport("(min-width: 1280px)");
 
   if (loadingExisting) {
     return (
-      <div className="mx-auto max-w-[820px]">
+      <div>
         <div className="h-8 w-64 animate-pulse rounded bg-line" />
       </div>
     );
@@ -724,6 +791,41 @@ export default function AdminSpotForm() {
                 placeholder="Charakter des Spots, Bedingungen, Besonderheiten …"
               />
             </Field>
+            <Field
+              label="Sicherheitshinweis"
+              hint={`${safetyNotice.length}/2000 Zeichen · Leer speichern, um den Hinweis zu löschen.`}
+              error={fieldErrors.safety_notice}
+            >
+              <textarea
+                id="f-safety-notice"
+                className={`${inputCls} min-h-[120px] resize-y scroll-mt-24`}
+                value={safetyNotice}
+                maxLength={2000}
+                onChange={(event) => {
+                  markDirty("main");
+                  setSafetyNotice(event.target.value);
+                }}
+                placeholder="Strömungen, Hindernisse, Schiffsverkehr, volle Startzonen …"
+              />
+            </Field>
+            <Field
+              label="Redaktionelle Einordnung"
+              hint="Optional und unabhängig von der Herkunft des Eintrags."
+            >
+              <select
+                className={inputCls}
+                value={editorialClassification}
+                onChange={(event) => {
+                  markDirty("main");
+                  setEditorialClassification(event.target.value as EditorialClassification | "");
+                }}
+              >
+                <option value="">— noch nicht eingeordnet —</option>
+                <option value="world_class">World Class</option>
+                <option value="worth_trip">Eine Reise wert</option>
+                <option value="worth_checking_out">Entdecken lohnt sich</option>
+              </select>
+            </Field>
           </CollapsibleSection>
 
           {/* Sportarten */}
@@ -847,6 +949,28 @@ export default function AdminSpotForm() {
                   ))}
                 </div>
               </Field>
+              <Field
+                label="Beste Windrichtung"
+                hint="Meteorologische Richtung: Der Wind kommt aus der gewählten Himmelsrichtung. Mehrfachauswahl möglich."
+              >
+                <div
+                  id="f-best_wind_directions"
+                  className="grid grid-cols-4 gap-1.5 scroll-mt-24 sm:grid-cols-8 xl:grid-cols-4"
+                >
+                  {WIND_DIRECTIONS.map((direction) => (
+                    <Chip
+                      key={direction}
+                      active={bestWindDirections.includes(direction)}
+                      onClick={() => {
+                        markDirty("main");
+                        setBestWindDirections(toggle(bestWindDirections, direction));
+                      }}
+                    >
+                      {windDirectionLabel(direction)}
+                    </Chip>
+                  ))}
+                </div>
+              </Field>
             </div>
           </CollapsibleSection>
 
@@ -864,6 +988,25 @@ export default function AdminSpotForm() {
                 placeholder="45"
               />
             </Field>
+            {sports.includes("kitesurf") && (
+              <label className="flex items-start gap-3 rounded-md border border-admin-border bg-admin-bg px-3 py-3 text-label text-admin-fg2">
+                <input
+                  type="checkbox"
+                  className="mt-0.5 h-4 w-4 rounded border-admin-border"
+                  checked={beginnerOffshoreOk}
+                  onChange={(event) => {
+                    markDirty("main");
+                    setBeginnerOffshoreOk(event.target.checked);
+                  }}
+                />
+                <span>
+                  Offshore für Anfänger freigeben
+                  <span className="mt-0.5 block text-caption text-muted">
+                    Nur für geschützte, fachlich geprüfte Reviere wie flache Lagunen.
+                  </span>
+                </span>
+              </label>
+            )}
             {/* Gezeiten (Tide) ausgeblendet — wird später überarbeitet. Wert
                 bleibt erhalten und wird weiterhin gespeichert. */}
           </CollapsibleSection>
@@ -881,7 +1024,7 @@ export default function AdminSpotForm() {
                   data-facility-row={k}
                   className="rounded-lg border border-admin-border bg-admin-bg p-4"
                 >
-                  <span className="block text-[13.5px] font-medium text-ink">
+                  <span className="block text-label font-medium text-ink">
                     {facilityLabel(k)}
                   </span>
                   <div className="mt-3 grid min-w-0 gap-3">
@@ -945,7 +1088,22 @@ export default function AdminSpotForm() {
               ) : null
             }
           >
-            {currentImage?.url && (
+            {heroFile && heroPreviewUrl && (
+              <div className="space-y-2">
+                <p className="text-label font-medium text-admin-fg">Neues Hero-Bild</p>
+                <div className="aspect-[21/9] overflow-hidden rounded-lg bg-admin-bg">
+                  <img
+                    src={heroPreviewUrl}
+                    alt="Vorschau des neuen Hero-Bildes"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <p className="text-caption text-admin-muted">
+                  Ersetzt das bisherige Hero-Bild beim Speichern.
+                </p>
+              </div>
+            )}
+            {!heroFile && currentImage?.url && (
               <div className="space-y-6">
                 {/* Ausschnitte — Desktop und Mobile nebeneinander ab md+.
                     Beides sind Landscape-Crops derselben Datei; das vertikale
@@ -957,7 +1115,7 @@ export default function AdminSpotForm() {
                   </p>
                   <div className="mt-3 grid gap-6 md:grid-cols-2">
                     <div>
-                      <p className="text-caption uppercase tracking-wide text-muted">Desktop · 21:9</p>
+                      <p className="text-caption uppercase tracking-caps text-muted">Desktop · 21:9</p>
                       <div className="mt-1.5">
                         <ImageFocalEditor
                           url={currentImage.url}
@@ -980,7 +1138,7 @@ export default function AdminSpotForm() {
                       </div>
                     </div>
                     <div>
-                      <p className="text-caption uppercase tracking-wide text-muted">Mobile · 16:9</p>
+                      <p className="text-caption uppercase tracking-caps text-muted">Mobile · 16:9</p>
                       <div className="mt-1.5">
                         <ImageFocalEditor
                           url={currentImage.url}
@@ -999,23 +1157,37 @@ export default function AdminSpotForm() {
                   </div>
                 </div>
 
-                {/* Ortsbezug — nur sichtbar, solange das Bild nicht als
-                    verifiziert markiert ist. Klick auf den Button setzt das
-                    Flag serverseitig und der Hinweis verschwindet. */}
-                {currentImage.geo_verified === false && id && (
-                  <div className="flex flex-wrap items-center gap-3 rounded-md border border-admin-warning-border bg-admin-warning-bg px-3 py-2">
-                    <span className="text-label font-medium text-admin-warning">
-                      Ortsbezug ungeprüft
+                {/* Legacy images may not carry geo_verified; treat them as
+                    unverified and keep the control visible after verification. */}
+                {id && (
+                  <div className={`flex flex-wrap items-center gap-3 rounded-md border px-3 py-2 ${
+                    imageGeoVerified
+                      ? "border-admin-success-border bg-admin-success-bg"
+                      : "border-admin-warning-border bg-admin-warning-bg"
+                  }`}>
+                    <span aria-live="polite" className={`text-label font-medium ${
+                      imageGeoVerified ? "text-admin-success" : "text-admin-warning"
+                    }`}>
+                      {imageGeoVerified ? "Ortsbezug geprüft" : "Ortsbezug ungeprüft"}
                     </span>
                     <Button
                       variant="secondary"
                       className="ml-auto"
+                      disabled={geoBusy}
                       onClick={async () => {
-                        const spot = await setSpotImageGeoVerified(id, true);
-                        seedImage((spot.image as ImageRecord | null) ?? null);
+                        setGeoBusy(true);
+                        setError(null);
+                        try {
+                          const spot = await setSpotImageGeoVerified(id, !imageGeoVerified);
+                          seedImage((spot.image as ImageRecord | null) ?? null);
+                        } catch (e) {
+                          setError(e instanceof ApiError ? e.message : "Ortsbezug konnte nicht gespeichert werden.");
+                        } finally {
+                          setGeoBusy(false);
+                        }
                       }}
                     >
-                      Ortsbezug geprüft
+                      {geoBusy ? "Speichern…" : imageGeoVerified ? "Prüfung zurücknehmen" : "Ortsbezug prüfen"}
                     </Button>
                   </div>
                 )}
@@ -1098,11 +1270,13 @@ export default function AdminSpotForm() {
                   e.target.value = "";
                   setHeroUploadError(null);
                   if (!file) return;
+                  const pickGeneration = ++heroPickGenerationRef.current;
                   const res = await validateHeroFile(file);
+                  if (pickGeneration !== heroPickGenerationRef.current) return;
                   // Admin accepts below-minimum images (warn later on read).
                   if (res.ok || (!res.ok && res.belowMin)) {
                     markDirty("main");
-                    setHeroFile(file);
+                    pickHeroFile(file);
                   } else {
                     setHeroUploadError(res.reason);
                   }
@@ -1112,8 +1286,16 @@ export default function AdminSpotForm() {
                 Bild hochladen
               </Button>
               {heroFile && (
+                <Button variant="secondary" className="ml-2" onClick={() => {
+                  pickHeroFile(null);
+                  setCredit("");
+                }}>
+                  Auswahl verwerfen
+                </Button>
+              )}
+              {heroFile && (
                 <p className="mt-2 text-caption text-admin-muted">
-                  Übernommen: <span className="font-medium text-admin-fg">{heroFile.name}</span>
+                  Ausgewählt: <span className="font-medium text-admin-fg">{heroFile.name}</span>
                 </p>
               )}
               {heroUploadError && (
@@ -1218,27 +1400,21 @@ export default function AdminSpotForm() {
 
         </div>
 
-        {/* Right column: sticky on wide viewports. As a grid track it starts on
-            the same row as "Basisdaten", so its top aligns with that card when
-            scrolled to the top. Below xl it stacks below the form as before.
-            The top offset reads the admin header's real rendered height from
-            --admin-header-h (set in AdminShell) instead of a guessed pixel
-            value, so the panel locks flush under the header with no visible
-            creep. When its content exceeds the viewport, data-lenis-prevent
-            gives mouse-wheel and touch scrolling to this nested rail instead
-            of the page-wide smooth-scroll handler. */}
+        {/* Right column: part of the normal page flow. It starts on the same
+            grid row as "Basisdaten", but deliberately does not follow the
+            operator while the long form scrolls. */}
         <aside
           data-spot-edit-rail
-          data-lenis-prevent
-          className="mt-8 space-y-4 xl:sticky xl:top-[var(--admin-header-h,64px)] xl:mt-0 xl:max-h-[calc(100vh-var(--admin-header-h,64px)-16px)] xl:self-start xl:overflow-y-auto xl:overscroll-y-contain xl:pr-2 xl:[scrollbar-gutter:stable]"
+          className="mt-8 space-y-4 xl:mt-0 xl:self-start"
         >
-          {isEdit && id && <WindClimatologyV3Summary spotId={id} />}
           {isEdit && id ? (
             <div id="f-operations" className="scroll-mt-24">
               <SpotOpsPanel
                 spotId={id}
                 spotName={name}
                 regionName={selectedRegionName}
+                origin={loadedSpotRef.current?.origin}
+                contributorName={loadedSpotRef.current?.contributor_name}
                 onGapClick={focusGap}
                 submitting={submitting}
                 saveLabel="Änderungen speichern"
@@ -1316,46 +1492,36 @@ export default function AdminSpotForm() {
         </aside>
       </form>
 
-      <FormNavBar />
+      {/* Desktop keeps the self-contained floating pill; below `xl` its two
+          controls move into the action bar, so the form never stacks two
+          floating bars. Exactly one variant is mounted (the component owns
+          find-in-page state and ids, which must not exist twice). */}
+      {wideLayout && <FormNavBar />}
 
-      <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-2 border-t border-admin-border bg-admin-surface px-4 py-3 xl:hidden sm:bg-admin-surface/95 sm:backdrop-blur">
-        <AdminBackButton
-          onClick={back.goBack}
-          label={back.label}
-          text="Abbrechen"
-          showIcon={false}
-          className="min-h-11 flex-1 justify-center"
-        />
-        <Button
-          type="submit"
-          form="admin-spot-form"
-          variant="primary"
-          disabled={submitting}
-          className="min-h-11 flex-1"
-        >
-          {submitting ? "Speichern …" : isEdit ? "Speichern" : "Spot anlegen"}
-        </Button>
-        {isEdit && (
-          <details className="relative">
-            <summary
-              aria-label="Weitere Speicheraktionen"
-              className="grid min-h-11 min-w-11 cursor-pointer list-none place-items-center rounded-md border border-admin-border bg-admin-surface text-admin-fg2 hover:bg-admin-hover"
-            >
-              <span aria-hidden="true">•••</span>
-            </summary>
-            <div className="absolute bottom-full right-0 mb-2 w-52 rounded-lg border border-admin-border bg-admin-elevated p-1.5 shadow-admin-pop">
-              <button
-                type="button"
-                disabled={submitting}
-                onClick={saveAndReturn}
-                className="min-h-10 w-full rounded-md px-3 text-left text-label font-medium text-admin-fg2 hover:bg-admin-hover disabled:opacity-50"
-              >
-                Speichern und zurück
-              </button>
-            </div>
-          </details>
-        )}
-      </div>
+      {/* One row: Abbrechen left, the section/search controls centred,
+          Speichern right. The bar sits above the page's own layers — at the
+          old z-30 the spot map covered it while scrolling. */}
+      {!wideLayout && (
+        <div className="fixed inset-x-0 bottom-0 z-[1100] flex items-center gap-2 border-t border-admin-border bg-admin-surface px-4 py-3 sm:bg-admin-surface/95 sm:backdrop-blur">
+          <AdminBackButton
+            onClick={back.goBack}
+            label={back.label}
+            text="Abbrechen"
+            showIcon={false}
+            className="min-h-11 flex-1 justify-center"
+          />
+          <FormNavBar variant="inline" />
+          <Button
+            type="submit"
+            form="admin-spot-form"
+            variant="primary"
+            disabled={submitting}
+            className="min-h-11 flex-1"
+          >
+            {submitting ? "Speichern …" : isEdit ? "Speichern" : "Spot anlegen"}
+          </Button>
+        </div>
+      )}
 
       <DuplicateWarningDialog
         conflict={duplicateConflict}

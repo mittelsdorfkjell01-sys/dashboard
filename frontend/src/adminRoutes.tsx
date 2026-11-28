@@ -11,6 +11,7 @@ import AdminShell from "./components/AdminShell";
 import RequireAuth from "./components/RequireAuth";
 import { AuthProvider } from "./lib/auth";
 import { AdminThemeProvider } from "./components/admin/theme";
+import { AdminRealtimeProvider } from "./context/AdminRealtimeContext";
 
 const AdminLogin = React.lazy(() => import("./pages/AdminLogin"));
 const AdminHome = React.lazy(() => import("./pages/AdminHome"));
@@ -28,7 +29,10 @@ const AdminWindClimatologyV3 = React.lazy(() => import("./pages/AdminWindClimato
 const AdminUsers = React.lazy(() => import("./pages/AdminUsers"));
 const AdminWeatherProfiles = React.lazy(() => import("./pages/AdminWeatherProfiles"));
 const AdminWeatherProfile = React.lazy(() => import("./pages/AdminWeatherProfile"));
+const AdminWeatherFields = React.lazy(() => import("./pages/AdminWeatherFields"));
 const AdminTides = React.lazy(() => import("./pages/AdminTides"));
+const AdminRiderModel = React.lazy(() => import("./pages/AdminRiderModel"));
+const AdminRecommendationQuality = React.lazy(() => import("./pages/AdminRecommendationQuality"));
 
 const adminRoutes: RouteObject[] = [
   {
@@ -47,7 +51,9 @@ const adminRoutes: RouteObject[] = [
         path: "/admin",
         element: (
           <RequireAuth>
-            <AdminShell />
+            <AdminRealtimeProvider>
+              <AdminShell />
+            </AdminRealtimeProvider>
           </RequireAuth>
         ),
         children: [
@@ -56,7 +62,10 @@ const adminRoutes: RouteObject[] = [
           { path: "hero", element: <AdminHero /> },
           { path: "weather", element: <AdminWeatherProfiles /> },
           { path: "weather/:spotId", element: <AdminWeatherProfile /> },
+          { path: "weather-fields", element: <AdminWeatherFields /> },
           { path: "tides", element: <AdminTides /> },
+          { path: "rider-model", element: <AdminRiderModel /> },
+          { path: "recommendation-quality", element: <AdminRecommendationQuality /> },
           { path: "regions", element: <AdminRegions /> },
           { path: "region/new", element: <AdminRegionCreate /> },
           { path: "region/:id/edit", element: <AdminRegionForm /> },

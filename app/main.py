@@ -1,37 +1,79 @@
+import logging
 import os
 
-from fastapi import FastAPI, Response
+from fastapi import FastAPI, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.concurrency import run_in_threadpool
 
 from app.api import (
     account,
     admin,
+    admin_operations,
     admin_media,
     admin_tides,
     admin_moderation,
     admin_users,
     admin_weather,
+    admin_weather_fields,
+    tide_stations,
     auth,
     community,
     cron,
+    events,
+    map_pois,
+    map_routes,
     regions,
+    recommendations,
     search,
     spots,
     weather_fields,
 )
 from app.config import get_settings
 from app.csrf import CSRFMiddleware
+from app.db.schema import EXPECTED_DB_FINGERPRINT
 from app.safety import RemoteWriteGuardMiddleware
 from app.security_headers import SecurityHeadersMiddleware
 from app.health import check_database, check_redis
+from app.spatial_fields.static import ImmutableFieldStaticFiles
+from app.admin.realtime import bump_revision
 
 settings = get_settings()
+logger = logging.getLogger(__name__)
 
 app = FastAPI(title=settings.api_title, debug=settings.api_debug)
 app.add_middleware(SecurityHeadersMiddleware)
 app.add_middleware(CSRFMiddleware)
 app.add_middleware(RemoteWriteGuardMiddleware)
+
+
+@app.middleware("http")
+async def _publish_admin_changes(request: Request, call_next):
+    """Signal every successful admin mutation from one central boundary."""
+    response = await call_next(request)
+    if (
+        request.url.path.startswith("/admin/")
+        and request.method not in {"GET", "HEAD", "OPTIONS"}
+        and 200 <= response.status_code < 400
+    ):
+        await run_in_threadpool(bump_revision)
+    return response
+
+
+@app.exception_handler(SQLAlchemyError)
+async def database_unavailable(_request: Request, exc: SQLAlchemyError) -> JSONResponse:
+    """Turn database outages into a recoverable, secret-safe public contract."""
+    logger.error("database request failed (%s)", type(exc).__name__)
+    return JSONResponse(
+        status_code=503,
+        content={
+            "detail": "Datendienst vorübergehend nicht verfügbar. Bitte erneut versuchen.",
+            "retryable": True,
+        },
+        headers={"Retry-After": "30", "Cache-Control": "no-store"},
+    )
 
 
 @app.on_event("startup")
@@ -51,7 +93,7 @@ def _bootstrap_admin_user() -> None:
         try:
             user = bootstrap_admin(db)
             if user is not None:
-                print(f"[bootstrap] created initial admin: {user.email}")
+                logger.info("bootstrap_initial_admin_created")
         finally:
             db.close()
     except Exception as exc:  # never let bootstrap crash startup
@@ -97,12 +139,45 @@ if settings.media_backend == "local":
         name="media",
     )
 
+# Immutable field tiles bypass Python request handlers after publication. The
+# active pointer remains a small API response, while large assets are directly
+# cacheable by browsers/reverse proxies without a paid object-store dependency.
+if settings.weather_field_storage_backend == "local":
+    # A Vercel deployment has a read-only filesystem outside /tmp, and `local`
+    # is the default backend. Missing that optional mount must not take down the
+    # whole serverless API. Everywhere else, however, a local backend is an
+    # explicit promise that the directory works; hiding its failure would only
+    # turn a clear startup error into later 404s and failed publication writes.
+    try:
+        os.makedirs(settings.weather_field_storage_dir, exist_ok=True)
+    except OSError as exc:
+        if os.environ.get("VERCEL") != "1":
+            raise
+        logger.warning(
+            "local weather-field asset store unavailable at %s (%s: %s); "
+            "serving without the mount on Vercel",
+            settings.weather_field_storage_dir,
+            type(exc).__name__,
+            exc,
+        )
+    else:
+        app.mount(
+            settings.weather_field_public_base_url,
+            ImmutableFieldStaticFiles(directory=settings.weather_field_storage_dir),
+            name="weather-field-assets",
+        )
+
 # Public + community endpoints — served by every deployment.
 app.include_router(spots.router)
 app.include_router(weather_fields.router)
+app.include_router(tide_stations.router)
 app.include_router(regions.router)
+app.include_router(recommendations.router)
 app.include_router(search.router)
 app.include_router(community.router)
+app.include_router(events.router)
+app.include_router(map_pois.router)
+app.include_router(map_routes.router)
 # Public visitor accounts also live on the public site, so this is ungated
 # (unlike the admin /auth router below).
 app.include_router(account.router)
@@ -115,11 +190,14 @@ app.include_router(cron.router)
 if settings.enable_admin_api:
     app.include_router(auth.router)
     app.include_router(admin.router)
+    app.include_router(admin_operations.router)
     app.include_router(admin_media.router)
     app.include_router(admin_tides.router)
     app.include_router(admin_users.router)
     app.include_router(admin_moderation.router)
     app.include_router(admin_weather.router)
+    app.include_router(admin_weather_fields.router)
+    app.include_router(admin_weather_fields.diagnostic_router)
 
 
 def _readiness(response: Response) -> dict[str, object]:
@@ -148,6 +226,10 @@ def _readiness(response: Response) -> dict[str, object]:
         "schema": database.schema,
         "redis": "ok" if redis_ok else "down",
     }
+    if database.schema == "ok":
+        # Proves the active schema contract without exposing a DSN, database
+        # name, host or provider identifier.
+        payload["schema_fingerprint"] = EXPECTED_DB_FINGERPRINT
     diagnostics = {
         key: value
         for key, value in {

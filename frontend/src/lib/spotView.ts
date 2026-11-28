@@ -31,14 +31,14 @@ export function spotFactsFrom(spot: Spot): SpotFact[] {
   return facts;
 }
 
-/** All five facility kinds, always, in canonical order — a kind absent from
+/** All six facility kinds, always, in canonical order — a kind absent from
  *  the map is "unbekannt" (available: null), not hidden. Hiding it would read
  *  as "definitely not here" when really nobody has checked yet. */
 export function facilitiesFromMap(map?: FacilityMap | null): Facility[] {
   return FACILITY_KINDS.map((kind) => {
     const entry = map?.[kind];
     if (!entry) {
-      return { kind, title: facilityLabel(kind), note: "Keine Angabe", available: null };
+      return { kind, title: facilityLabel(kind), note: "Unbekannt", available: null };
     }
     return {
       kind,

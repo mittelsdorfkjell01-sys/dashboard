@@ -1,43 +1,52 @@
-/* Scoped dark palette for the spot Daten page. The Figma Daten screen
-   (Frame 67) is a dark weather-instrument surface regardless of the site's
-   light/dark theme, so this redeclares the same tokens as
-   html[data-theme="dark"] on a wrapper element — every Tailwind color utility
-   (bg-page, text-ink, border-line, …) inside then resolves to the dark values.
-   The page ground is pushed a shade past the global dark theme to match the
-   near-black Figma canvas. Kept in its own file (imported by DatenPage) so the
-   Daten rebuild stays isolated from index.css. */
-.daten-dark {
-  --sw-page: #0A0C0E;
-  --sw-band: #14181C;
-  --sw-surface: #12161A;
-  --sw-ink: #F3F0EA;
-  --sw-ink-soft: #C7BFB6;
-  --sw-muted: #8A8F96;
-  --sw-line: #23282E;
-  --sw-line-soft: #1B1F24;
-  --sw-teal: #5FA8C8;
-  --sw-teal-hover: #78B7D2;
-  --sw-orange: #E7883A;
-  --sw-green: #6BA97A;
-  /* Wind-climatology (Windmonate) reliability scale, mid bands. Redeclared to
-     their dark values so the chart's low→high scale stays correct on the dark
-     instrument canvas even when the SITE theme is light (bands 0/3 already
-     resolve via --sw-line / --sw-teal above; without these two, bands 1/2 fell
-     back to the light-theme pastels). */
-  --sw-reliability-sand: #6B5B3F;
-  --sw-reliability-blue: #4C7A90;
-  /* Semantic data-encoding accents (Swiss Marine Instrument palette). Each
-     variable is one physical quantity in one colour family, used everywhere
-     that quantity is drawn on the Daten tab so wave/temperature/rain stay
-     instantly distinguishable. Wind is deliberately absent: it keeps the
-     shared speed-graduated windScale (a Beaufort-style encoding) rather than
-     collapsing to a single hue, which would erase the speed information. */
-  --sw-data-swell: #557D9A; /* waves / swell — steel blue (Figma Frame 67) */
-  --sw-data-temp: #94D2FF;  /* air temperature — sky blue (Figma Frame 67) */
-  --sw-data-rain: #6FA8DC;  /* precipitation — cool light blue */
-  color-scheme: dark;
+/* Palette for the spot Daten page. Since 2026-11-25 the page follows the
+   site theme like the Info tab: the page ground is the site's own --sw-page
+   in both themes, so switching Info ↔ Daten never changes the background.
+   (Until then it was always near-black, #0A0C0E, after the Figma Frame 67
+   instrument screen, whatever the site theme.)
+
+   What stays Daten-specific is the data encoding: wave, rain and the sky
+   bodies get one tone per theme here, and in dark the slate is lifted a
+   step (#7F96AA) so thin marks — the tide line, the year blocks — read on
+   the dark ground without the old bright sky blue. Everything else (ink, line, status, …)
+   comes from the site theme. */
+.daten-theme {
+  /* Semantic data-encoding accents. Each variable is one physical quantity in
+     one colour family, used everywhere that quantity is drawn on the Daten
+     tab. Wind is deliberately absent: it keeps the shared speed-graduated
+     windScale. */
+  --sw-data-swell: #4A6378; /* waves / swell — slate (palette C, was #3F6E8C) */
+  --sw-data-temp: #2F7FB8;  /* air temperature line — sky blue */
+  --sw-data-rain: #3A7DBF;  /* precipitation — cool blue */
+  /* Sky arc bodies (TodaySummary). On the light page the sun needs more
+     saturation and the moon more weight than on the dark one. */
+  --sw-sky-sun: #EFA43A;
+  --sw-sky-sun-glow: rgba(239, 164, 58, 0.4);
+  --sw-sky-moon: #7D8DA6;
+  --sw-sky-moon-glow: rgba(125, 141, 166, 0.3);
+  /* The temperature scale (lib/tempScale.ts) is tuned for the dark ground;
+     on the light page each tone is mixed this far towards ink to stay
+     legible (its "warm white" would vanish otherwise). */
+  --sw-temp-ink-mix: 60%;
   background: var(--sw-page);
   color: var(--sw-ink);
+  /* Figures: digits from Manrope (tabular), letters stay Poppins — so wind,
+     gust, wave and temperature columns hold still as values change. Same
+     stack as Tailwind's `font-figures`. */
+  font-family: "SW Figures", "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+html[data-theme="dark"] .daten-theme {
+  --sw-teal: #7F96AA;
+  --sw-teal-hover: #93A8BA;
+  --sw-data-swell: #5C7488;
+  --sw-data-temp: #94D2FF;
+  --sw-data-rain: #6FA8DC;
+  --sw-sky-sun: #FFD79B;
+  --sw-sky-sun-glow: rgba(240, 184, 102, 0.55);
+  --sw-sky-moon: #CFDAEA;
+  --sw-sky-moon-glow: rgba(150, 178, 220, 0.42);
+  --sw-temp-ink-mix: 0%;
 }
 
 /* One-shot "draw-on" for the TodaySummary hourly temperature line. Uses SVG
@@ -54,19 +63,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .daten-draw-line { animation: none; stroke-dashoffset: 0; }
-}
-
-/* Slow, quiet "live" pulse for the meteogram now-aura. Scales/fades the large
-   radial bloom so the current moment reads as alive without drawing the eye. */
-@keyframes daten-now-pulse {
-  0%, 100% { opacity: 0.5; transform: scale(0.92); }
-  50% { opacity: 0.9; transform: scale(1.08); }
-}
-.daten-now-pulse {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: daten-now-pulse 3.4s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .daten-now-pulse { animation: none; }
 }

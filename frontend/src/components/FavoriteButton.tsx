@@ -1,17 +1,20 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { isFavorite, toggleFavorite, FAVORITES_EVENT } from "../lib/account";
+import { BookmarkIcon, BookmarkFilledIcon } from "../lib/icons";
 import type { Spot } from "../lib/types";
 
-/** Primary "zu Favoriten hinzufügen" toggle. Logged out → sign-in prompt;
- *  logged in → the real favorites endpoint (`/account/favorites/:id`),
- *  which already exists. */
+/** Compact save/bookmark toggle (no label). Logged out → sign-in prompt;
+ *  logged in → the real favorites endpoint (`/account/favorites/:id`). */
 export default function FavoriteButton({ spot }: { spot: Spot }) {
   const id = spot.uuid ?? spot.id;
   const { user } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [fav, setFav] = useState(() => isFavorite(id));
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const sync = () => setFav(isFavorite(id));
@@ -19,22 +22,43 @@ export default function FavoriteButton({ spot }: { spot: Spot }) {
     return () => window.removeEventListener(FAVORITES_EVENT, sync);
   }, [id]);
 
-  const onClick = () => {
+  const onClick = async () => {
     if (!user) {
-      navigate("/anmelden");
+      const here = location.pathname + location.search + location.hash;
+      navigate(`/anmelden?redirect=${encodeURIComponent(here)}`);
       return;
     }
-    setFav(toggleFavorite({ id, name: spot.name, region: spot.region, sports: spot.sports }));
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      setFav(await toggleFavorite({ id, name: spot.name, region: spot.region, sports: spot.sports }));
+    } catch {
+      setError("Speichern fehlgeschlagen. Erneut versuchen.");
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
+    <span className="relative inline-flex">
     <button
       type="button"
-      onClick={onClick}
+      onClick={() => void onClick()}
+      disabled={busy}
       aria-pressed={fav}
-      className="min-h-11 px-5 py-2.5 text-label font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
+      aria-label={fav ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen"}
+      title={fav ? "In Favoriten gespeichert" : "Zu Favoriten hinzufügen"}
+      className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-[background-color,transform] duration-fast hover:bg-band active:scale-[0.97] active:bg-band motion-reduce:active:scale-100 disabled:opacity-60 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
-      {fav ? "in Favoriten" : "zu Favoriten hinzufügen"}
+      {/* Both glyphs stay mounted and cross-fade, so saving fills the mark
+          softly instead of swapping it. */}
+      <BookmarkIcon className="col-start-1 row-start-1 text-lead" />
+      <BookmarkFilledIcon
+        className={`col-start-1 row-start-1 text-lead transition-opacity duration-fast ${fav ? "opacity-100" : "opacity-0"}`}
+      />
     </button>
+    {error && <span role="alert" className="absolute left-0 top-full z-10 mt-1 w-44 rounded-card bg-danger-bg p-2 text-caption text-danger">{error}</span>}
+    </span>
   );
 }

@@ -77,7 +77,7 @@ async function baseRoutes(page: Page, opts: { v3: "ready" | "404"; usableAvailab
     if (url.pathname === "/spots/test/forecast") return route.fulfill({ json: { spot_id: "test", model: "test", generated_at: "2026-08-06T08:00:00Z", days: [] } });
     if (url.pathname === "/spots/test/ratings") return route.fulfill({ json: { items: [], aggregate: { count: 0, average: null } } });
     if (url.pathname === "/spots/test/tips" || url.pathname === "/spots/test/images") return route.fulfill({ json: [] });
-    if (url.pathname === "/spots/test/tides") return route.fulfill({ json: { available: false, message: null, timezone: "Europe/Berlin", phase: null, cycle_position: null, quality: null, approximate: true, last_calculated_at: null, valid_until: null, events: [] } });
+    if (url.pathname === "/spots/test/tides") return route.fulfill({ json: { available: false, message: null, timezone: "Europe/Berlin", phase: null, cycle_position: null, quality: null, approximate: true, last_calculated_at: null, valid_until: null, events: [], series: [] } });
     if (url.pathname === "/spots/test/wind-climatology") {
       return route.fulfill({ json: { status: "ready", period: { start_year: 2006, end_year: 2025 }, model: "ERA5", wind_height_m: 10, updated_at: "2026-08-01", grid: { resolution_degrees: 0.25 }, sections: [] } });
     }
@@ -97,19 +97,19 @@ async function baseRoutes(page: Page, opts: { v3: "ready" | "404"; usableAvailab
   });
 }
 
-test("V3 module loads with the default 15–20 kt window and matching selection summary", async ({ page }) => {
+test("V3 module loads with the default 15–20 kn window and matching selection summary", async ({ page }) => {
   await baseRoutes(page, { v3: "ready" });
   await page.goto("/spot/test/daten");
-  await expect(page.getByText("Wann ist regelmäßig Wind?")).toBeVisible();
-  await expect(page.getByText("15–20 kt · passende Richtung · 2006–2025")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Windmonate" })).toBeVisible();
+  await expect(page.getByText("15–20 kn · passende Richtung · 2006–2025")).toBeVisible();
 });
 
 test("changing the preset updates the URL and the selection summary", async ({ page }) => {
   await baseRoutes(page, { v3: "ready" });
   await page.goto("/spot/test/daten");
-  await expect(page.getByText("15–20 kt · passende Richtung · 2006–2025")).toBeVisible();
-  await page.getByRole("button", { name: "20–30 kt", exact: true }).click();
-  await expect(page.getByText("20–30 kt · passende Richtung · 2006–2025")).toBeVisible();
+  await expect(page.getByText("15–20 kn · passende Richtung · 2006–2025")).toBeVisible();
+  await page.getByRole("button", { name: "20–30 kn", exact: true }).click();
+  await expect(page.getByText("20–30 kn · passende Richtung · 2006–2025")).toBeVisible();
   await expect(page).toHaveURL(/wind_min=20&wind_max=30/);
 });
 
@@ -123,14 +123,14 @@ test("turning off the direction filter switches to alle Richtungen", async ({ pa
   // Controlled checkbox: its state only flips once the re-fetch resolves, so
   // click and wait on the resulting summary rather than uncheck()'s eager check.
   await toggle.click();
-  await expect(page.getByText("15–20 kt · alle Richtungen · 2006–2025")).toBeVisible();
+  await expect(page.getByText("15–20 kn · alle Richtungen · 2006–2025")).toBeVisible();
   await expect(page).toHaveURL(/wind_dir=all/);
 });
 
 test("a spot without reviewed directions disables the filter and shows the explanatory note", async ({ page }) => {
   await baseRoutes(page, { v3: "ready", usableAvailable: false });
   await page.goto("/spot/test/daten");
-  await expect(page.getByText("15–20 kt · alle Richtungen · 2006–2025")).toBeVisible();
+  await expect(page.getByText("15–20 kn · alle Richtungen · 2006–2025")).toBeVisible();
   // The direction filter lives inside the collapsible "Anpassen" panel.
   await page.getByRole("button", { name: /Anpassen/ }).click();
   await expect(page.getByLabel("Passende Windrichtung berücksichtigen")).toBeDisabled();
@@ -142,7 +142,7 @@ test("selecting a week shows its detail values below the chart", async ({ page }
   await page.goto("/spot/test/daten");
   const bar = page.locator('[data-week="30"]');
   await bar.click();
-  await expect(page.getByText("Wochendetail")).toBeVisible();
+  await expect(page.getByText("Zeitraum", { exact: true })).toBeVisible();
   await expect(page.getByText("Zuverlässigkeit", { exact: true }).locator("..").getByText("70%", { exact: true })).toBeVisible();
 });
 
@@ -150,14 +150,14 @@ test("a spot without an active V3 run falls back to the V2 climatology view", as
   await baseRoutes(page, { v3: "404" });
   await page.goto("/spot/test/daten");
   await expect(page.getByRole("heading", { name: "Windmonate" })).toBeVisible();
-  await expect(page.getByText("Wann ist regelmäßig Wind?")).not.toBeVisible();
+  await expect(page.getByRole("heading", { name: "Beste Reisezeit" })).not.toBeVisible();
 });
 
 test("mobile: chart keeps the complete year visible and the page never scrolls sideways", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 800 });
   await baseRoutes(page, { v3: "ready" });
   await page.goto("/spot/test/daten");
-  await expect(page.getByText("Wann ist regelmäßig Wind?")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Windmonate" })).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
 });
@@ -178,7 +178,46 @@ test("chart supports keyboard week selection without 52 tab stops", async ({ pag
 test("V3 module has no serious/critical accessibility violations", async ({ page }) => {
   await baseRoutes(page, { v3: "ready" });
   await page.goto("/spot/test/daten");
-  await expect(page.getByText("Wann ist regelmäßig Wind?")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Windmonate" })).toBeVisible();
   const results = await new AxeBuilder({ page }).include('[aria-label*="52 Wochen"]').analyze();
   expect(results.violations.filter((item) => ["serious", "critical"].includes(item.impact ?? ""))).toEqual([]);
+});
+
+test("V2 Windmonate: the period is chosen on one block per year", async ({ page }) => {
+  await baseRoutes(page, { v3: "404" });
+  const sections = Array.from({ length: 48 }, (_, t) => ({
+    month: Math.floor(t / 4) + 1, section: t + 1, day_start: [1, 8, 16, 24][t % 4], day_end: [7, 15, 23, "month_end"][t % 4],
+    date_label: "", calendar_days: 7, daylight_hours: 12,
+    windows: {
+      "10_15": { hours: 0, percent: 20, hours_per_day: 2 },
+      "15_20": { hours: 0, percent: 12, hours_per_day: 1.4 },
+      "20_30": { hours: 0, percent: 5, hours_per_day: 0.6 },
+      "30_plus": { hours: 0, percent: 0, hours_per_day: 0 },
+    },
+  }));
+  await page.route(/\/spots\/test\/wind-climatology(\?|$)/, (route) => route.fulfill({
+    json: { status: "ready", period: { start_year: 1996, end_year: 2025 }, available_years: { min: 1996, max: 2025 }, model: "ERA5", wind_height_m: 10, grid: { resolution_degrees: 0.25 }, sections },
+  }));
+  await page.goto("/spot/test/daten");
+  const slider = page.getByRole("slider", { name: "Erstes Jahr" });
+  await slider.scrollIntoViewIfNeeded();
+  await expect(slider).toHaveAttribute("aria-valuenow", "1996");
+  await expect(slider.locator(".bg-teal")).toHaveCount(30);
+
+  await slider.focus();
+  await page.keyboard.press("PageUp");
+  await expect(slider).toHaveAttribute("aria-valuenow", "2001");
+  await expect(slider.locator(".bg-teal")).toHaveCount(25);
+  await page.keyboard.press("End");
+  await expect(slider).toHaveAttribute("aria-valuenow", "2020");
+
+  // A tap on a block sets the start to that year.
+  const box = (await slider.boundingBox())!;
+  await page.mouse.click(box.x + 2, box.y + box.height / 2);
+  await expect(slider).toHaveAttribute("aria-valuenow", "1996");
+  if (process.env.SLIDER_SHOTS) {
+    await page.keyboard.press("PageUp");
+    await page.waitForTimeout(500);
+    await slider.locator("xpath=../..").screenshot({ path: `${process.env.SLIDER_SHOTS}/slider-${test.info().project.name}.png` });
+  }
 });

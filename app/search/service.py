@@ -8,6 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.scoring import Scorer, default_scorer, distance_decay_d0
+from app.scoring.context import primary_sport
+from app.scoring.params import WEEK_GOOD_THRESHOLD, get_params
 from app.search.geocode import Geocoder, classify_geocode
 from app.search.pins import build_pins, coords, spot_brief
 from app.search.ranking import rank_nearby
@@ -17,6 +19,7 @@ from app.search.spatial import (
     search_nearby_spots,
 )
 from app.search.text import search_entities
+from app.search.timewindow import N_WEEKS, coverage_intensity
 
 
 # --- serialisation helpers -------------------------------------------------
@@ -25,8 +28,6 @@ def _ranked_brief(r: dict) -> dict:
     return {
         **spot_brief(r["spot"]),
         "distance_m": round(r["distance_m"], 1) if r["distance_m"] is not None else None,
-        "score": r["score"],
-        "rank_score": r["rank_score"],
     }
 
 
@@ -58,23 +59,95 @@ def _anchor_point(spots: list[Any], regions: list[Any]) -> dict | None:
     return None
 
 
-def _with_sport(profile: dict | None, sport: str | None) -> dict | None:
-    """Make the active sport visible to the (sport-aware) scorer.
+def _with_sport(
+    profile: dict | None, sport: str | None, variant: str | None = None
+) -> dict | None:
+    """Make the active sport/variant visible to the (sport-aware) scorer.
 
-    The scorer reads ``profile['sport']`` to decide *which* sport to score; the
-    spatial layer only uses ``sport`` to filter. Without this, a spot would be
-    scored/coloured for its first listed sport rather than the selected one.
+    The scorer reads ``profile['sport']``/``profile['variant']`` to decide *what*
+    to score; the spatial layer only uses them to filter. Without this a spot
+    would be scored/coloured for its first listed sport rather than the selected
+    one, and a foil variant would never surface as "nicht ausreichend bewertet".
     """
-    if not sport:
+    if not sport and not variant:
         return profile
-    return {**(profile or {}), "sport": sport}
+    out = {**(profile or {})}
+    if sport:
+        out["sport"] = sport
+    if variant:
+        out["variant"] = variant
+    return out
 
 
-def _rank_rows(rows, sport, time_context, profile, db, scorer) -> list[dict]:
+class _WindowCoverageScorer:
+    """Adapt weekly scorers to the established reliability-first window score."""
+
+    def __init__(self, base: Any, weeks: list[int], sport: str | None, db: Any) -> None:
+        self.base = base
+        self.weeks = weeks
+        self.sport = sport
+        self.db = db
+        self.params_by_sport: dict[str, dict] = {}
+
+    def score(self, spot: Any, _time_context: dict | None, profile: dict | None) -> float:
+        score_window = getattr(self.base, "score_window", None)
+        if callable(score_window):
+            values = score_window(spot, self.weeks, profile)
+        else:
+            values = [
+                self.base.score(spot, {"week": week}, profile)
+                for week in self.weeks
+            ]
+
+        weekly_scores = [0.0] * N_WEEKS
+        for week, value in zip(self.weeks, values):
+            if 1 <= week <= N_WEEKS:
+                weekly_scores[week - 1] = max(0.0, min(1.0, float(value)))
+
+        active_sport = self.sport or primary_sport(spot)
+        if active_sport:
+            if active_sport not in self.params_by_sport:
+                self.params_by_sport[active_sport] = get_params(active_sport, self.db)
+            threshold = self.params_by_sport[active_sport]["week_good_threshold"]
+        else:
+            threshold = WEEK_GOOD_THRESHOLD
+
+        coverage, intensity = coverage_intensity(
+            weekly_scores, self.weeks, threshold
+        )
+        return 0.65 * coverage + 0.35 * intensity
+
+
+def _rank_rows(rows, sport, time_context, profile, db, scorer, variant=None) -> list[dict]:
     d0 = distance_decay_d0(sport, db)
+    rank_scorer = scorer
+    rank_context = time_context
+    weeks = (time_context or {}).get("weeks")
+    if weeks:
+        rank_scorer = _WindowCoverageScorer(scorer, weeks, sport, db)
+        # The wrapper already scores the whole window; without "weeks" here
+        # rank_nearby would average the same window once per week again.
+        rank_context = {key: value for key, value in time_context.items() if key != "weeks"}
     ranked = rank_nearby(
-        rows, time_context, _with_sport(profile, sport), scorer=scorer, d0_km=d0
+        rows,
+        rank_context,
+        _with_sport(profile, sport, variant),
+        scorer=rank_scorer,
+        d0_km=d0,
     )
+    record_ranked = getattr(scorer, "record_ranked", None)
+    if callable(record_ranked):
+        for row in ranked:
+            record_ranked(row["spot"], row["score"], row["rank_score"])
+    if sport == "kitesurf":
+        from app.recommendations.service import recommendable_spot_ids
+
+        eligible = recommendable_spot_ids(
+            db, [row["spot"] for row in ranked], sport
+        )
+        # Stable partition: personalization order stays intact within both
+        # groups, while incomplete records remain discoverable at the end.
+        ranked.sort(key=lambda row: row["spot"].id not in eligible)
     return [_ranked_brief(r) for r in ranked]
 
 
@@ -84,6 +157,7 @@ def search(
     query: str,
     *,
     sport: str | None = None,
+    variant: str | None = None,
     time_context: dict | None = None,
     profile: dict | None = None,
     db: Session,
@@ -104,8 +178,8 @@ def search(
     if regionen or matched_spots:
         anchor = _anchor_point(matched_spots, regionen)
         if anchor is not None:
-            rows = search_nearby_spots(anchor, sport, db=db)
-            spots_out = _rank_rows(rows, sport, time_context, profile, db, scorer)
+            rows = search_nearby_spots(anchor, sport, db=db, variant=variant)
+            spots_out = _rank_rows(rows, sport, time_context, profile, db, scorer, variant)
         else:
             spots_out = [spot_brief(s) for s in matched_spots]
         regions_out = [_region_brief(r) for r in regionen]
@@ -121,10 +195,10 @@ def search(
         return {"regionen": [], "spots": [], "treffer": 0, "resolved": "none"}
 
     if geo["type"] == "point":
-        rows = search_nearby_spots(geo["point"], sport, db=db)
+        rows = search_nearby_spots(geo["point"], sport, db=db, variant=variant)
     else:
-        rows = bounds_query(geo["bounds"], sport, db=db)
-    spots_out = _rank_rows(rows, sport, time_context, profile, db, scorer)
+        rows = bounds_query(geo["bounds"], sport, db=db, variant=variant)
+    spots_out = _rank_rows(rows, sport, time_context, profile, db, scorer, variant)
     return {
         "regionen": [],
         "spots": spots_out,
@@ -138,6 +212,7 @@ def search_geometry(
     shape: dict,
     *,
     sport: str | None = None,
+    variant: str | None = None,
     time_context: dict | None = None,
     profile: dict | None = None,
     db: Session,
@@ -145,8 +220,8 @@ def search_geometry(
 ) -> dict:
     """Rank spots inside a drawn circle/rectangle."""
     scorer = scorer or default_scorer(db)
-    rows = search_by_geometry(shape, sport, db=db)
-    spots_out = _rank_rows(rows, sport, time_context, profile, db, scorer)
+    rows = search_by_geometry(shape, sport, db=db, variant=variant)
+    spots_out = _rank_rows(rows, sport, time_context, profile, db, scorer, variant)
     return {"shape": shape, "spots": spots_out, "treffer": len(spots_out)}
 
 
@@ -155,17 +230,19 @@ def query_map(
     *,
     time_context: dict | None = None,
     sport: str | None = None,
+    variant: str | None = None,
     profile: dict | None = None,
     db: Session,
     scorer: Scorer | None = None,
 ) -> dict:
     """Pins for a viewport bbox, coloured by value."""
     scorer = scorer or default_scorer(db)
-    rows = bounds_query(bounds, sport, db=db)
+    rows = bounds_query(bounds, sport, db=db, variant=variant)
     pins = build_pins(
-        [r[0] for r in rows], time_context, _with_sport(profile, sport), scorer=scorer
+        [r[0] for r in rows], time_context, _with_sport(profile, sport, variant),
+        scorer=scorer,
     )
-    return {"bounds": bounds, "sport": sport, "pins": pins}
+    return {"bounds": bounds, "sport": sport, "variant": variant, "pins": pins}
 
 
 def query_portfolio(
@@ -258,7 +335,7 @@ def toggle_sport(
 # --- Sprint 6: open axes, time-window ranking, region reverse ---------------
 
 def _timewindow_brief(r: dict) -> dict:
-    return {**spot_brief(r["spot"]), "coverage": r["coverage"], "intensity": r["intensity"]}
+    return spot_brief(r["spot"])
 
 
 def _area_spots(area: dict, db: Session, sport: str | None) -> list:
@@ -382,8 +459,15 @@ def best_regions_for_window(
              "intensity": round(inten, 4)}
         )
     ranked.sort(key=lambda r: (-r["coverage"], -r["intensity"], r["name"]))
-    return {"sport": sport, "window": window,
-            "regions": ranked[:limit] if limit else ranked}
+    selected = ranked[:limit] if limit else ranked
+    return {
+        "sport": sport,
+        "window": window,
+        "regions": [
+            {key: row[key] for key in ("id", "slug", "name", "center")}
+            for row in selected
+        ],
+    }
 
 
 def best_weeks_for_area(
@@ -399,4 +483,9 @@ def best_weeks_for_area(
 
     spots = _area_spots(area, db, sport)
     weeks = _best_weeks(spots, sport, _with_sport(profile, sport), db=db, top=top)
-    return {"area": area, "sport": sport, "spot_count": len(spots), "weeks": weeks}
+    return {
+        "area": area,
+        "sport": sport,
+        "spot_count": len(spots),
+        "weeks": [{"week": row["week"]} for row in weeks],
+    }

@@ -1,12 +1,12 @@
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
 import "../map.css";
-import L from "leaflet";
-import { cartoTileUrl, CARTO_VOYAGER } from "../lib/basemaps";
+import { framingFor, REGION_FOCUS_ZOOM } from "../weather-map/camera";
 import LandingHeader from "../components/LandingHeader";
+import ScrollBackButton from "../components/ScrollBackButton";
 import SpotCard from "../components/SpotCard";
+import RecommendationRow from "../components/RecommendationRow";
 import SimilarRegions from "../components/SimilarRegions";
 import SortDropdown from "../components/SortDropdown";
 import Footer from "../components/Footer";
@@ -17,6 +17,9 @@ import { ChevronDownIcon } from "../lib/icons";
 import type { RegionInfo } from "../lib/types";
 import { usableMediaUrl } from "../lib/api";
 import { useRegionBySlug, useSpots, useSpotsLive } from "../lib/hooks";
+import DataHelpLink from "../components/DataHelpLink";
+
+const PublicMap = lazy(() => import("../public-map/PublicMap"));
 import {
   filterSpots,
   filtersToSearchParams,
@@ -25,20 +28,9 @@ import {
   type FilterState,
 } from "../lib/filters";
 
-/** Navy teardrop pin — same look as the main map view. */
-const pinIcon = L.divIcon({
-  className: "swd-pin",
-  html: `<svg width="30" height="38" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 0C5.7 0 1 4.7 1 10.7 1 18.4 12 30 12 30s11-11.6 11-19.3C23 4.7 18.3 0 12 0Z"
-        fill="#241C17" stroke="#ffffff" stroke-width="1.4"/>
-      <circle cx="12" cy="10.5" r="3.4" fill="#ffffff"/>
-    </svg>`,
-  iconSize: [30, 38],
-  iconAnchor: [15, 38],
-  popupAnchor: [0, -34],
-});
 
 export default function RegionDetail() {
+  const { t, i18n } = useTranslation();
   const { slug } = useParams();
   const navigate = useNavigate();
   const goBack = () => (window.history.length > 1 ? navigate(-1) : navigate("/"));
@@ -58,9 +50,7 @@ export default function RegionDetail() {
     loading: spotsLoading,
     error: spotsError,
     reload: reloadSpots,
-  } = useSpots(
-    backendRegion ? { region_id: backendRegion.id } : {}
-  );
+  } = useSpots(backendRegion ? { region_id: backendRegion.id } : {});
   const { data: live } = useSpotsLive((spots ?? []).map((s) => s.id));
 
   const loading = regionsLoading || (backendRegion && spotsLoading);
@@ -92,8 +82,8 @@ export default function RegionDetail() {
       <div className="relative min-h-screen bg-page">
         <LandingHeader />
         <div className="hero-h w-full animate-pulse bg-ink-soft" />
-        <div className="mx-auto max-w-[1570px] px-4 pt-16 sm:px-8">
-          <div className="mb-10 h-8 w-64 animate-pulse rounded bg-line" />
+        <div className="mx-auto max-w-page px-4 pt-16 sm:px-8">
+          <div className="mb-10 h-8 w-64 animate-pulse rounded-card bg-line" />
           <SpotGridSkeleton />
         </div>
       </div>
@@ -104,7 +94,7 @@ export default function RegionDetail() {
     return (
       <div className="relative min-h-screen bg-page">
         <LandingHeader onLight />
-        <div className="mx-auto max-w-[1570px] px-4 pt-32 sm:px-8">
+        <div className="mx-auto max-w-page px-4 pt-32 sm:px-8">
           <ErrorBanner
             message={error}
             onRetry={() => {
@@ -123,9 +113,9 @@ export default function RegionDetail() {
         <LandingHeader onLight />
         <div className="grid min-h-screen place-items-center px-6 text-center">
           <div>
-            <h1 className="text-2xl font-semibold text-ink">Region nicht gefunden</h1>
+            <h1 className="text-title font-semibold text-ink">{t("region.notFound")}</h1>
             <Link to="/" className="mt-4 inline-block text-body text-ink underline">
-              Zurück zur Übersicht
+              {t("region.backOverview")}
             </Link>
           </div>
         </div>
@@ -133,47 +123,28 @@ export default function RegionDetail() {
     );
   }
 
-  const description = backendRegion.description ?? "";
+  const description =
+    (i18n.resolvedLanguage === "en" ? backendRegion.description_en : backendRegion.description) ?? "";
 
-  // Hero source, in order: the region's own image → the first spot's image →
-  // EditorialHero's designed fallback. Crop metadata and attribution always
-  // travel with whichever photo is actually rendered.
+  // A spot photo must not silently present itself as representative of a whole
+  // region. Without a reviewed region image, use the designed fallback.
   const regionImage = usableMediaUrl(backendRegion.image?.url);
-  const heroImage = regionImage ?? usableMediaUrl(region.spots[0]?.image);
-  const heroFocal = regionImage
-    ? backendRegion.image?.focal ?? null
-    : region.spots[0]?.heroFocal ?? null;
-  const heroFocalMobile = regionImage
-    ? backendRegion.image?.focal_mobile ?? null
-    : region.spots[0]?.heroFocalMobile ?? null;
-  const heroRotation = regionImage
-    ? backendRegion.image?.rotation ?? 0
-    : region.spots[0]?.heroRotation ?? 0;
-  const heroWidth = regionImage
-    ? backendRegion.image?.width ?? null
-    : region.spots[0]?.heroWidth ?? null;
-  // Until now region heroes rendered with no attribution at all, while the
-  // stock-image route had been setting Unsplash photos on them for months —
-  // which breaches Unsplash's attribution condition. When the hero falls back
-  // to a spot photo, that spot's credit is used, because that is whose photo
-  // is on screen.
-  const fallbackSpot = regionImage ? undefined : region.spots[0];
-  const heroCredit = regionImage
-    ? fromImageRecord(backendRegion.image)
-    : fallbackSpot?.heroCredit ?? null;
-  const heroDelivery = regionImage
-    ? backendRegion.image?.delivery
-    : fallbackSpot?.heroDelivery;
+  const heroImage = regionImage;
+  const heroFocal = backendRegion.image?.focal ?? null;
+  const heroFocalMobile = backendRegion.image?.focal_mobile ?? null;
+  const heroRotation = backendRegion.image?.rotation ?? 0;
+  const heroWidth = backendRegion.image?.width ?? null;
+  const heroCredit = regionImage ? fromImageRecord(backendRegion.image) : null;
+  const heroDelivery = backendRegion.image?.delivery;
 
   const withCoords = region.spots.filter((s) => s.coords);
   const gridSpots = sortSpots(filterSpots(region.spots, filters), filters.sort);
-  const spotCount = `${region.spots.length} ${
-    region.spots.length === 1 ? "Spot" : "Spots"
-  } in der Region`;
+  const spotCount = t("region.spotCount", { count: region.spots.length });
 
   return (
     <div className="relative min-h-screen bg-page">
       <LandingHeader />
+      <ScrollBackButton onBack={goBack} />
 
       <main>
         <EditorialHero
@@ -190,18 +161,19 @@ export default function RegionDetail() {
             type="button"
             onClick={goBack}
             aria-label="Zurück"
-            className="pointer-events-auto inline-flex min-h-11 items-center gap-1.5 rounded-[14px] border border-line bg-surface py-2 pl-2.5 pr-4 text-ui font-medium text-teal transition-colors hover:bg-band"
+            data-page-back
+            className="back-glyph back-glyph-on-photo pointer-events-auto -ml-3"
           >
-            <ChevronDownIcon className="rotate-90 text-sz-18" />
-            Zurück
+            <ChevronDownIcon width={24} height={24} className="rotate-90" />
           </button>
         </EditorialHero>
 
         {/* Breadcrumb + region identity (moved off the hero) */}
-        <div className="mx-auto max-w-[1570px] px-4 pt-6 sm:px-8">
-          <nav className="text-label font-medium text-muted">
-            <Link to="/" className="hover:underline">
-              Übersicht
+        <div className="mx-auto max-w-page px-4 pt-6 sm:px-8">
+          <nav className="text-ui font-medium text-muted">
+            {/* py/-my: a 44px tap target without moving the breadcrumb line. */}
+            <Link to="/" className="-my-3 inline-block py-3 hover:underline">
+              {t("region.overview")}
             </Link>
             {region.country && (
               <>
@@ -212,7 +184,7 @@ export default function RegionDetail() {
             <span className="mx-1.5 text-muted">›</span>
             <span className="text-ink">{region.name}</span>
           </nav>
-          <h1 className="mt-2 text-sz-28 font-semibold leading-tight text-balance text-ink sm:text-sz-32">
+          <h1 className="mt-2 text-heading font-semibold leading-tight text-balance text-ink sm:text-heading-lg">
             {region.name}
           </h1>
           {spotCount && (
@@ -222,30 +194,44 @@ export default function RegionDetail() {
 
         {/* Lede */}
         <SectionBand tone="page" pad="md">
-          <Lede>{description}</Lede>
+          <Lede>{description || t("region.descriptionPending")}</Lede>
+        </SectionBand>
+
+        <SectionBand tone="page" pad="md" width="spotBody">
+          <RecommendationRow
+            title={t("region.top", { name: region.name })}
+            surface="region"
+            regionId={backendRegion.id}
+          />
         </SectionBand>
 
         {/* No region aggregation until a V2 product rule has been defined. */}
-        <SectionBand tone="band" heading="Wann hinfahren" pad="md">
-          <p className="text-body text-muted">Windverfügbarkeit für Regionen: Unbekannt</p>
+        <SectionBand tone="band" heading={t("region.when")} pad="md" id="season">
+          <p className="text-body text-muted">{t("region.windUnknown")}</p>
+          <DataHelpLink anchor="regionale-windverfuegbarkeit">{t("region.windHelp")}</DataHelpLink>
         </SectionBand>
 
         {/* Die Spots — same body width as the spot detail page's content frame. */}
         <SectionBand tone="page" pad="md" width="spotBody">
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line/70 pb-5">
-            <h2 className="text-sz-28 font-semibold leading-tight text-ink text-balance sm:text-sz-32">
-              Die Spots
+            <h2 className="text-heading font-semibold leading-tight text-ink text-balance sm:text-heading-lg">
+              {t("region.spots")}
             </h2>
             <SortDropdown value={filters} onChange={setFilters} />
           </div>
           {gridSpots.length === 0 ? (
             <div className="mt-8">
-              <EmptyState message="Keine Spots für diese Auswahl." />
+              <EmptyState message={t("region.noSpots")} />
             </div>
           ) : (
             <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
               {gridSpots.map((spot) => (
-                <SpotCard key={spot.id} spot={spot} live={live?.get(spot.id)} />
+                <SpotCard
+                  key={spot.id}
+                  spot={spot}
+                  live={live?.get(spot.id)}
+                  surface="region"
+                />
               ))}
             </div>
           )}
@@ -253,30 +239,13 @@ export default function RegionDetail() {
 
         {/* Auf der Karte */}
         {withCoords.length > 0 && (
-          <SectionBand tone="band" heading="Auf der Karte">
-            <div className="overflow-hidden rounded-[14px] border border-line">
-              <MapContainer
-                center={region.center}
-                zoom={7}
-                zoomControl={false}
-                scrollWheelZoom
-                className="h-[300px] w-full sm:h-[420px]"
-              >
-                <TileLayer
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-                  url={cartoTileUrl(CARTO_VOYAGER)}
-                  subdomains="abcd"
-                />
-                {withCoords.map((spot) => (
-                  <Marker key={spot.id} position={spot.coords!} icon={pinIcon}>
-                    <Popup className="spot-popup" closeButton={false}>
-                      <div className="w-[200px]">
-                        <SpotCard spot={spot} compact />
-                      </div>
-                    </Popup>
-                  </Marker>
-                ))}
-              </MapContainer>
+          <SectionBand tone="band" heading={t("region.map")}>
+            {/* The site's one map (2026-11-28), Spots only, framed on the
+                region's spots; before, a Leaflet map with Carto tiles. */}
+            <div className="relative h-[300px] w-full overflow-hidden rounded-card sm:h-[420px]" data-lenis-prevent>
+              <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
+                <PublicMap embedded={framingFor(withCoords.map((spot) => spot.coords!)) ?? { center: [region.center[1], region.center[0]], zoom: REGION_FOCUS_ZOOM }} />
+              </Suspense>
             </div>
           </SectionBand>
         )}

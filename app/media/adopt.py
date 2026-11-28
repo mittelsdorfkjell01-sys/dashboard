@@ -23,12 +23,16 @@ from __future__ import annotations
 import logging
 import uuid
 from dataclasses import dataclass, field
+from datetime import datetime
+from time import perf_counter
+from typing import Callable
 
 from sqlalchemy import func, select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
-from app.media import budget as budget_store
+from app.media import budget as budget_store, storage
 from app.media.hero import (
     GALLERY_OUT_MAX_WIDTH,
     GALLERY_OUT_QUALITY,
@@ -56,6 +60,17 @@ logger = logging.getLogger(__name__)
 
 ENTITY_TYPES = ("spot", "region")
 ROLES = ("hero", "gallery")
+ProgressCallback = Callable[[int, str], None]
+
+
+def _log_stage(result: MediaResult, role: str, stage: str, started: float) -> None:
+    elapsed_ms = (perf_counter() - started) * 1000
+    logger.log(
+        logging.WARNING if elapsed_ms >= 5_000 else logging.INFO,
+        "media adopt provider=%s external_id=%s role=%s stage=%s duration_ms=%.0f",
+        result.provider, result.external_id, role, stage,
+        elapsed_ms,
+    )
 
 
 class AdoptError(ValueError):
@@ -68,6 +83,28 @@ class DuplicateHeroError(AdoptError):
     def __init__(self, message: str, usages: list[dict]) -> None:
         super().__init__(message)
         self.usages = usages
+
+
+def commit_media_changes(
+    db: Session, *, provider: str | None, external_id: str | None
+) -> None:
+    """Commit and translate the database hero race guard into a domain error."""
+    try:
+        db.commit()
+    except IntegrityError as exc:
+        constraint = getattr(getattr(exc.orig, "diag", None), "constraint_name", None)
+        db.rollback()
+        if constraint == "uq_media_usage_unique_hero" and provider and external_id:
+            usages = [
+                _describe(db, usage)
+                for usage in _existing_usages(db, provider, external_id)
+                if usage.role == "hero"
+            ]
+            raise DuplicateHeroError(
+                "Dieses Foto wurde parallel bereits als Header-Bild verwendet.",
+                usages,
+            ) from exc
+        raise
 
 
 @dataclass
@@ -173,7 +210,7 @@ def _describe(db: Session, usage: MediaUsage) -> dict:
     }
 
 
-def _check_duplicates(
+def check_duplicates(
     db: Session, *, provider: str, external_id: str, role: str, entity_id
 ) -> list[str]:
     """Hard block for heroes, warning for the gallery.
@@ -205,7 +242,8 @@ def _check_duplicates(
 
 
 def _store_locally(
-    db: Session, result: MediaResult, *, entity_type: str, entity_id, role: str
+    db: Session, result: MediaResult, *, entity_type: str, entity_id, role: str,
+    progress: ProgressCallback | None = None,
 ) -> dict:
     """Download, re-encode and store the file; returns the stored url + size."""
     from app.media.providers.base import download_bytes
@@ -215,20 +253,73 @@ def _store_locally(
     quality = HERO_OUT_QUALITY if role == "hero" else GALLERY_OUT_QUALITY
 
     try:
-        data = download_bytes(result.full_url)
-        encoded = reencode_image_set(data, max_width=max_width, quality=quality)
+        if progress:
+            progress(30, "Originalbild wird heruntergeladen…")
+            last_percent = 30
+            last_reported_mb = 0
+
+            def download_progress(received: int, expected: int | None) -> None:
+                nonlocal last_percent, last_reported_mb
+                received_mb = received // (1024 * 1024)
+                if expected:
+                    percent = 30 + min(15, int(received / expected * 15))
+                    if percent > last_percent:
+                        last_percent = percent
+                        progress(
+                            percent,
+                            f"Originalbild: {received / (1024 * 1024):.1f} von "
+                            f"{expected / (1024 * 1024):.1f} MB geladen…",
+                        )
+                elif received_mb > last_reported_mb:
+                    last_reported_mb = received_mb
+                    progress(30, f"Originalbild: {received_mb} MB geladen…")
+
+            encode_progress = lambda done, total: progress(
+                45 + int(done / total * 35),
+                f"Bildgröße {done} von {total} erstellt…",
+            )
+        else:
+            download_progress = None
+            encode_progress = None
+
+        started = perf_counter()
+        try:
+            data = (
+                download_bytes(result.full_url, on_progress=download_progress)
+                if progress else download_bytes(result.full_url)
+            )
+        finally:
+            _log_stage(result, role, "download", started)
+        if progress:
+            progress(45, "Originalbild heruntergeladen. Bildgrößen werden erstellt…")
+        started = perf_counter()
+        try:
+            encoded = reencode_image_set(
+                data, max_width=max_width, quality=quality,
+                on_progress=encode_progress,
+            )
+        finally:
+            _log_stage(result, role, "encode", started)
     except ProviderError as exc:
         raise AdoptError(f"Bild konnte nicht geladen werden: {exc}")
     except HeroImageError as exc:
         raise AdoptError(str(exc))
 
-    acquire_image_set_lock(db, encoded)
+    started = perf_counter()
+    try:
+        acquire_image_set_lock(db, encoded)
+    finally:
+        _log_stage(result, role, "dedupe_lock", started)
+    started = perf_counter()
     try:
         url = save_responsive_image(
-            None,
-            encoded,
+            None, encoded,
             media_dir=settings.media_dir,
             url_prefix=settings.media_url_prefix,
+            **({"on_progress": lambda done, total: progress(
+                80 + int(done / total * 15),
+                f"Bilddatei {done} von {total} gespeichert…",
+            )} if progress else {}),
         )
     except PartialImageSetError as exc:
         db.rollback()
@@ -237,6 +328,8 @@ def _store_locally(
     except Exception:
         db.rollback()
         raise
+    finally:
+        _log_stage(result, role, "store", started)
     register_media_reference(db, url)
     return {
         "url": url,
@@ -247,11 +340,13 @@ def _store_locally(
 
 
 def _prepare_file(
-    db: Session, result: MediaResult, *, entity_type: str, entity_id, role: str
+    db: Session, result: MediaResult, *, entity_type: str, entity_id, role: str,
+    progress: ProgressCallback | None = None,
 ) -> dict:
     """Either hotlink (Unsplash) or copy into our storage (everyone else)."""
     if result.delivery == "hotlinked":
         if result.provider == unsplash_module.ADAPTER.name:
+            started = perf_counter()
             try:
                 unsplash_module.ADAPTER.ping_download(result.unsplash_download_location)
             except ProviderError as exc:
@@ -259,6 +354,10 @@ def _prepare_file(
                 # smaller problem. Logged loudly because repeated failures do
                 # put API access at risk.
                 logger.warning("unsplash download ping failed for %s: %s", result.external_id, exc)
+            finally:
+                _log_stage(result, role, "unsplash_ping", started)
+        if progress:
+            progress(95, "Bildquelle verknüpft. Eintrag wird gespeichert…")
         return {
             "url": result.full_url,
             "width": result.width,
@@ -266,7 +365,8 @@ def _prepare_file(
             "delivery": "hotlinked",
         }
     return _store_locally(
-        db, result, entity_type=entity_type, entity_id=entity_id, role=role
+        db, result, entity_type=entity_type, entity_id=entity_id, role=role,
+        progress=progress,
     )
 
 
@@ -339,6 +439,11 @@ def _gallery_row(
         license_name=image.get("license"),
         license_url=image.get("license_url"),
         source_url=source_url,
+        retrieved_at=(
+            datetime.fromisoformat(image["retrieved_at"])
+            if image.get("retrieved_at")
+            else None
+        ),
         geo_verified=bool(image.get("geo_verified")),
         position=_next_position(db, entity_type, entity_id),
         status=status,
@@ -385,6 +490,7 @@ def adopt(
     provider: str,
     external_id: str,
     focal: dict | None = None,
+    progress: ProgressCallback | None = None,
 ) -> AdoptResult:
     """Take a provider photo into the catalogue as hero or gallery image."""
     if entity_type not in ENTITY_TYPES:
@@ -393,11 +499,24 @@ def adopt(
         raise AdoptError(f"Unbekannte Rolle: {role}")
 
     entity = _load_entity(db, entity_type, entity_id)
-    result = _resolve(db, provider, external_id)
+    started = perf_counter()
+    try:
+        result = _resolve(db, provider, external_id)
+    finally:
+        elapsed_ms = (perf_counter() - started) * 1000
+        logger.log(
+            logging.WARNING if elapsed_ms >= 5_000 else logging.INFO,
+            "media adopt provider=%s external_id=%s role=%s stage=resolve duration_ms=%.0f",
+            provider, external_id, role, elapsed_ms,
+        )
+    if progress:
+        progress(15, "Bildquelle geprüft…")
     warnings = _check_gate(result, role)
-    warnings.extend(_check_duplicates(
+    warnings.extend(check_duplicates(
         db, provider=provider, external_id=external_id, role=role, entity_id=entity.id
     ))
+    if progress:
+        progress(25, "Lizenz und Verwendung geprüft…")
 
     if not result.geo_verified:
         # Never a block — a photo of the right place found by name is normal,
@@ -406,8 +525,11 @@ def adopt(
         warnings.append("Ortsbezug ungeprüft.")
 
     stored = _prepare_file(
-        db, result, entity_type=entity_type, entity_id=entity.id, role=role
+        db, result, entity_type=entity_type, entity_id=entity.id, role=role,
+        progress=progress,
     )
+    if progress:
+        progress(95, "Bild gespeichert. Katalog wird aktualisiert…")
 
     try:
         image = build_image(
@@ -499,13 +621,22 @@ def adopt(
         entity_id=entity.id,
         role=role,
     )
+    started = perf_counter()
     try:
-        db.commit()
+        commit_media_changes(
+            db,
+            provider=result.provider,
+            external_id=result.external_id,
+        )
     except Exception:
         db.rollback()
         if stored["delivery"] == "hosted":
             purge_if_unreferenced(db, stored["url"])
         raise
+    finally:
+        _log_stage(result, role, "commit", started)
+    if progress:
+        progress(100, "Hero-Bild übernommen." if role == "hero" else "Galeriebild übernommen.")
     return outcome
 
 
@@ -531,8 +662,12 @@ def verify_sources(db: Session, *, limit: int = 100) -> dict:
             if not isinstance(image, dict) or not image.get("url"):
                 continue
             checked += 1
-            status = head_status(image["url"])
-            alive = status is not None and status < 400
+            if storage.is_owned_url(image["url"]):
+                alive = storage.object_exists(image["url"])
+                status = 200 if alive else 404
+            else:
+                status = head_status(image["url"])
+                alive = status is not None and status < 400
             entity.image = {
                 **image,
                 "source_status": "ok" if alive else "dead",

@@ -30,9 +30,9 @@ export default function ResultsHeader() {
   return (
     <>
     <header
-      className="pointer-events-none fixed inset-x-0 top-0 z-[1000] bg-surface"
+      className="pointer-events-none fixed inset-x-0 top-0 z-header bg-surface"
     >
-      <div className="mx-auto max-w-[1570px] px-4 py-5 sm:px-8 sm:pt-6 sm:pb-2">
+      <div className="mx-auto max-w-page px-4 py-5 sm:px-8 sm:pt-6 sm:pb-2">
         <div className="pointer-events-auto relative grid grid-cols-[auto_1fr_auto] items-center gap-4">
           <Link
             to="/"
@@ -43,7 +43,7 @@ export default function ResultsHeader() {
 
           <div className="hidden min-w-0 justify-center sm:flex">
             {desktop && (
-              <Suspense fallback={<div aria-hidden className="h-11 w-48 rounded-[14px] bg-surface shadow-card" />}>
+              <Suspense fallback={<div aria-hidden className="h-11 w-48 rounded-card bg-surface shadow-card" />}>
                 <SearchBar variant="pill" />
               </Suspense>
             )}
@@ -51,14 +51,18 @@ export default function ResultsHeader() {
 
           {/* Mobile: icon-only, centred on the header row itself (not the
               middle grid track, which is off-centre — logo and account menu
-              aren't the same width). */}
+              aren't the same width). On narrow phones the true centre lies
+              inside the wordmark (≈10.7rem wide from the row's left edge): at
+              320px the glyph sat on "data" and at 360–390px its 44px target
+              still overlapped the logo link. `max()` keeps it centred where
+              there is room and otherwise slides it just clear of the logo. */}
           <button
             type="button"
             onClick={(event) => openMobileSearch(event.currentTarget)}
             aria-label="Suche öffnen"
-            className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center text-ink active:scale-[0.97] sm:hidden"
+            className="absolute left-[max(50%,12.5rem)] top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center text-ink active:scale-[0.97] sm:hidden"
           >
-            <SearchIcon className="text-sz-18" />
+            <SearchIcon className="text-lead" />
           </button>
 
           <div className="justify-self-end">

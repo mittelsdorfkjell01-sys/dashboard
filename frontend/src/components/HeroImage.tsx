@@ -1,12 +1,18 @@
 import { useEffect, useState } from "react";
 import { heroManifest } from "../heroManifest";
 import { hostedSrcSet, hotlinkSrcSet, objectPosition } from "../lib/heroSource";
+import { useImageReveal } from "../lib/useImageReveal";
 
 /** Below this breakpoint the mobile focal (if set) applies. Matches Tailwind's
  *  `sm` — the same break at which the region hero switches to a portrait crop
  *  and the spot page collapses its columns. Kept in one place so the CSS
  *  breakpoint and the JS media query can't drift. */
 const MOBILE_QUERY = "(max-width: 639.98px)";
+// A 390px phone at DPR 2 needs 780 source pixels. Without a tiny tolerance the
+// browser skips an available 768px derivative and downloads the next 1280px
+// image (often 2.5–3x the bytes) for a difference that is not perceptible in a
+// full-bleed photograph. Desktop keeps the exact full-viewport hint.
+const HERO_SIZES = "(max-width: 639px) 98vw, 100vw";
 
 function useMobileViewport(): boolean {
   const [isMobile, setIsMobile] = useState(() =>
@@ -89,8 +95,14 @@ export default function HeroImage({
   priority?: boolean;
 }) {
   const isMobile = useMobileViewport();
+  const [imageAttempt, setImageAttempt] = useState<"primary" | "fallback" | "failed">("primary");
+  useEffect(() => setImageAttempt("primary"), [src, fallbackSrc]);
+  const useFallback = imageAttempt === "fallback" && Boolean(fallbackSrc);
+  const displayedSrc = useFallback ? fallbackSrc! : src;
+  const reveal = useImageReveal(displayedSrc);
+  const imgClass = `swd-img-reveal ${className ?? ""}`;
   const activeFocal = isMobile && focalMobile ? focalMobile : focal;
-  const entry = src.startsWith("/") ? heroManifest[keyFromSrc(src)] : undefined;
+  const entry = !useFallback && src.startsWith("/") ? heroManifest[keyFromSrc(src)] : undefined;
   const safeRotation = Math.max(-5, Math.min(5, rotation));
   const style = {
     ...(activeFocal ? { objectPosition: objectPosition(activeFocal) } : {}),
@@ -99,28 +111,40 @@ export default function HeroImage({
       : undefined,
   };
 
-  const onError = (e: React.SyntheticEvent<HTMLImageElement>) => {
-    if (fallbackSrc && e.currentTarget.src !== fallbackSrc) {
-      e.currentTarget.src = fallbackSrc;
-    }
+  const onError = () => {
+    setImageAttempt((current) =>
+      current === "primary" && fallbackSrc && fallbackSrc !== src ? "fallback" : "failed"
+    );
   };
+
+  if (imageAttempt === "failed") {
+    return (
+      <div
+        role="img"
+        aria-label={alt || "Bild nicht verfügbar"}
+        className={`${className ?? ""} grid place-items-center bg-ink px-4 text-center text-caption text-on-photo`}
+      >
+        Bild nicht verfügbar
+      </div>
+    );
+  }
 
   // Hotlinked: no local variants exist, but the provider's CDN resizes for us,
   // so the browser still downloads a right-sized file instead of a 6000px original.
-  const cdnSrcSet = delivery === "hotlinked" ? hotlinkSrcSet(src, provider) : undefined;
-  const storedSrcSet = delivery !== "hotlinked" ? hostedSrcSet(src, width) : undefined;
+  const cdnSrcSet = !useFallback && delivery === "hotlinked" ? hotlinkSrcSet(src, provider) : undefined;
+  const storedSrcSet = !useFallback && delivery !== "hotlinked" ? hostedSrcSet(src, width) : undefined;
   const dynamicSrcSet = cdnSrcSet ?? storedSrcSet;
   if (dynamicSrcSet) {
     return (
       <img
-        src={src}
+        src={displayedSrc}
         srcSet={dynamicSrcSet}
-        sizes="100vw"
+        sizes={HERO_SIZES}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         {...fetchPriorityAttribute(priority)}
         decoding="async"
-        className={className}
+        className={imgClass} {...reveal}
         style={style}
         onError={onError}
       />
@@ -128,7 +152,7 @@ export default function HeroImage({
   }
 
   if (!entry) {
-    return <img src={src} alt={alt} loading={priority ? "eager" : "lazy"} {...fetchPriorityAttribute(priority)} decoding="async" className={className} style={style} onError={onError} />;
+    return <img src={displayedSrc} alt={alt} loading={priority ? "eager" : "lazy"} {...fetchPriorityAttribute(priority)} decoding="async" className={imgClass} {...reveal} style={style} onError={onError} />;
   }
 
   const key = keyFromSrc(src);
@@ -138,11 +162,11 @@ export default function HeroImage({
         <source
           key={fmt}
           type={MIME[fmt]}
-          sizes="100vw"
+          sizes={HERO_SIZES}
           srcSet={entry.widths.map((w) => `/${key}-${w}.${fmt} ${w}w`).join(", ")}
         />
       ))}
-      <img src={entry.fallback} alt={alt} loading={priority ? "eager" : "lazy"} {...fetchPriorityAttribute(priority)} decoding="async" className={className} style={style} onError={onError} />
+      <img src={entry.fallback} alt={alt} loading={priority ? "eager" : "lazy"} {...fetchPriorityAttribute(priority)} decoding="async" className={imgClass} {...reveal} style={style} onError={onError} />
     </picture>
   );
 }

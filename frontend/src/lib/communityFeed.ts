@@ -39,6 +39,13 @@ export interface FeedPost {
   reportImageId: string | null;
   upvotes: number;
   viewerUpvoted: boolean;
+  /** The signed-in viewer wrote this post. Only own *comments* can be deleted
+   *  by their author; ratings and photos go through the operator. */
+  viewerIsAuthor: boolean;
+  /** Set once the author changed the text — the feed shows a marker. */
+  editedAt?: string | null;
+  /** "pending" means it is held for review and only its author is told. */
+  status?: string;
 }
 
 /** A top-level comment together with its replies (oldest first). */
@@ -68,6 +75,56 @@ export function commentThreads(posts: FeedPost[]): CommentThread[] {
       a.createdAt.localeCompare(b.createdAt)
     ),
   }));
+}
+
+/** How a thread ranks when the list is sorted by relevance.
+ *
+ * Two things decide it: how much the comment earned, and how long ago. The
+ * earnings are upvotes plus replies, with a reply counted double — writing one
+ * costs more than tapping an arrow, so it says more about whether a comment was
+ * worth reading. The age divides that, which is the shape Hacker News and
+ * Reddit use and the reason neither of them freezes on the same top post.
+ *
+ * The exponent is the whole argument. At 1.0 a comment from this morning beats
+ * anything older no matter what it says, which is just "newest" wearing a
+ * different name. At 0 nothing ever moves again and the first popular comment
+ * owns the spot forever. 0.4 sits where a year-old comment with real agreement
+ * still outranks a fresh empty one, while a day-old comment with two replies
+ * climbs past a two-year-old with three upvotes.
+ *
+ * That matters more here than on a social feed: conditions change. A note about
+ * a new fence at the launch is worth more than a beloved comment from 2019, and
+ * the decay is what lets it overtake.
+ *
+ * Deliberately not personalised and not hidden — the same order for everyone,
+ * computed from two numbers anyone can see on the row.
+ */
+export function threadRelevance(thread: CommentThread, now: number = Date.now()): number {
+  const earned = (thread.comment.upvotes ?? 0) + thread.replies.length * 2;
+  const posted = Date.parse(thread.comment.createdAt);
+  const ageHours = Number.isFinite(posted) ? Math.max(0, (now - posted) / 3_600_000) : 0;
+  return (earned + 1) / Math.pow(ageHours + 2, 0.4);
+}
+
+/** Threads in the order a reader should meet them.
+ *
+ * "newest" is a plain reverse-chronological list. "relevant" ranks by
+ * :func:`threadRelevance` and falls back to recency on a tie, so two untouched
+ * comments still come out newest-first instead of in whatever order the server
+ * happened to send.
+ */
+export function sortThreads(
+  threads: CommentThread[],
+  mode: "relevant" | "newest",
+  now: number = Date.now(),
+): CommentThread[] {
+  const byNewest = (a: CommentThread, b: CommentThread) =>
+    b.comment.createdAt.localeCompare(a.comment.createdAt);
+  if (mode === "newest") return [...threads].sort(byNewest);
+  return [...threads].sort((a, b) => {
+    const diff = threadRelevance(b, now) - threadRelevance(a, now);
+    return Math.abs(diff) < 1e-9 ? byNewest(a, b) : diff;
+  });
 }
 
 const VISIT_MARKER_RE = /^\[besucht:(\d{4}-\d{2}-\d{2})\]\s*/;
@@ -139,6 +196,7 @@ export function mergeFeed({
       reportImageId: photo?.id ?? null,
       upvotes: r.upvotes ?? 0,
       viewerUpvoted: r.viewer_upvoted ?? false,
+      viewerIsAuthor: false,
     };
   });
 
@@ -161,6 +219,9 @@ export function mergeFeed({
       reportImageId: photo?.id ?? null,
       upvotes: t.upvotes ?? 0,
       viewerUpvoted: t.viewer_upvoted ?? false,
+      viewerIsAuthor: t.viewer_is_author ?? false,
+      editedAt: t.edited_at ?? null,
+      status: t.status ?? "published",
     };
   });
 
@@ -180,6 +241,7 @@ export function mergeFeed({
     reportImageId: img.id,
     upvotes: 0,
     viewerUpvoted: false,
+    viewerIsAuthor: false,
   }));
 
   return [...fromRatings, ...fromTips, ...fromPhotos];
@@ -257,4 +319,23 @@ export function relativeTime(iso: string, now: Date = new Date()): string {
   }
   const years = Math.floor(days / 365);
   return `vor ${years} ${years === 1 ? "Jahr" : "Jahren"}`;
+}
+
+/** The feed's compact age — "5 Min.", "3 Std.", "2 Tg.", "3 Wo.", "4 Mon.",
+ *  "1 J." — for the comment action row, where "vor 3 Monaten" alone took a
+ *  third of a reply's width. Pair it with `relativeTime` as the full reading
+ *  (title / tooltip). */
+export function relativeTimeShort(iso: string, now: Date = new Date()): string {
+  const then = new Date(iso).getTime();
+  if (Number.isNaN(then)) return "";
+  const minutes = Math.floor((now.getTime() - then) / 60000);
+  if (minutes < 1) return "jetzt";
+  if (minutes < 60) return `${minutes} Min.`;
+  const hours = Math.floor(minutes / 60);
+  if (hours < 24) return `${hours} Std.`;
+  const days = Math.floor(hours / 24);
+  if (days < 7) return `${days} Tg.`;
+  if (days < 30) return `${Math.floor(days / 7)} Wo.`;
+  if (days < 365) return `${Math.floor(days / 30)} Mon.`;
+  return `${Math.floor(days / 365)} J.`;
 }

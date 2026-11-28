@@ -1,39 +1,36 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
-import "../map.css";
-import L, { type Map as LeafletMap } from "leaflet";
-import { cartoTileUrl, CARTO_VOYAGER } from "../lib/basemaps";
+import SpotTabs from "../components/SpotTabs";
+import RegionWindView from "../components/search/RegionWindView";
 import ResultsHeader from "../components/ResultsHeader";
 import Footer from "../components/Footer";
 import SpotCard from "../components/SpotCard";
 import RegionTile from "../components/RegionTile";
 import { ErrorBanner, EmptyState, SpotGridSkeleton } from "../components/AsyncStates";
-import { ChevronLeftIcon, MapIcon, MinusIcon, PlusIcon } from "../lib/icons";
+import MapPill from "../components/MapPill";
 import { countryName } from "../lib/flags";
+import { framingFor, REGION_FOCUS_ZOOM } from "../weather-map/camera";
+import { spotMapHref } from "../weather-map/fieldUrlState";
 import * as api from "../lib/api";
 import { API_BASE, resolveMediaUrl } from "../lib/api";
 import { useSpots, useSpotsLive, useTopSpots, useRegions } from "../lib/hooks";
+import { searchDateRangeLabel } from "../lib/searchSubmit";
+import { useSpotOriginsMixed } from "../context/SpotOriginContext";
+import Chip from "../components/ui/Chip";
 import type { Spot } from "../lib/types";
+import { trackEvent } from "../lib/events";
+import { useTranslation } from "react-i18next";
+import { useDesktopViewport } from "../lib/useAutoHideHeader";
+
+// The one weather map, docked beside the results. Lazily imported: a result
+// column read on a phone never pays for MapLibre.
+const PublicMap = lazy(() => import("../public-map/PublicMap"));
 
 const MONTHS = [
   "Januar", "Februar", "März", "April", "Mai", "Juni",
   "Juli", "August", "September", "Oktober", "November", "Dezember",
 ];
 
-/** Navy teardrop pin — identical to the map + region-page marker. */
-const pinIcon = L.divIcon({
-  className: "swd-pin",
-  html: `<svg width="30" height="38" viewBox="0 0 24 30" xmlns="http://www.w3.org/2000/svg">
-      <path d="M12 0C5.7 0 1 4.7 1 10.7 1 18.4 12 30 12 30s11-11.6 11-19.3C23 4.7 18.3 0 12 0Z"
-        fill="#241C17" stroke="#ffffff" stroke-width="1.4"/>
-      <circle cx="12" cy="10.5" r="3.4" fill="#ffffff"/>
-    </svg>`,
-  iconSize: [30, 38],
-  iconAnchor: [15, 38],
-  popupAnchor: [0, -34],
-});
 
 // --- shared bits -----------------------------------------------------------
 
@@ -43,40 +40,39 @@ const pinIcon = L.divIcon({
 function ResultHead({ heading }: { heading: string }) {
   return (
     <>
-      <nav className="text-sz-11 font-medium text-muted">
-        <Link to="/" className="hover:underline">Übersicht</Link>
+      <nav className="text-caption font-medium text-muted">
+        {/* py/-my: a 44px tap target without moving the breadcrumb line. */}
+        <Link to="/" className="-my-3.5 inline-block py-3.5 hover:underline">Übersicht</Link>
         <span className="mx-1.5 text-muted">›</span>
         <span className="text-ink">Suche</span>
       </nav>
-      <h1 className="mt-2 text-sz-32 font-semibold leading-tight text-balance text-ink">{heading}</h1>
+      <h1 className="mt-2 text-heading font-semibold leading-tight text-balance text-ink">{heading}</h1>
     </>
   );
 }
 
-/** One tile row: a heading + a grid of spot cards, sized for the narrow left
- *  column of the split view (2 cols on phones, 3 from lg). */
+/** One tile row: a heading + a grid of spot cards. The column runs the full
+ *  page now that the companion map is gone, so the grid widens with it
+ *  (2 on phones, 3 from sm, 4 from lg) instead of stretching three cards. */
 function SpotRow({
   title,
-  subtitle,
   spots,
   live,
+  surface = "search",
 }: {
   title: string;
-  subtitle?: string;
   spots: Spot[];
   live?: Map<string, api.LiveConditionsRead>;
+  surface?: string;
 }) {
   if (spots.length === 0) return null;
   return (
     <section className="pt-2">
-      <div>
-        <h2 className="text-title font-semibold text-ink">{title}</h2>
-        {subtitle && <p className="mt-1 text-caption text-muted">{subtitle}</p>}
-      </div>
-      <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
+      <h2 className="text-title font-semibold text-ink">{title}</h2>
+      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
         {spots.map((spot) => (
           <div key={spot.id}>
-            <SpotCard spot={spot} live={live?.get(spot.id)} />
+            <SpotCard spot={spot} live={live?.get(spot.id)} surface={surface} />
           </div>
         ))}
       </div>
@@ -87,21 +83,16 @@ function SpotRow({
 /** One tile row of region tiles. */
 function RegionRow({
   title,
-  subtitle,
   regions,
 }: {
   title: string;
-  subtitle?: string;
   regions: { slug: string; name: string; country?: string | null; image?: string | api.ImageRecord | null; spotCount?: number | null; sports?: string[] | null }[];
 }) {
   if (regions.length === 0) return null;
   return (
     <section className="pt-2">
-      <div>
-        <h2 className="text-title font-semibold text-ink">{title}</h2>
-        {subtitle && <p className="mt-1 text-caption text-muted">{subtitle}</p>}
-      </div>
-      <div className="mt-5 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-2">
+      <h2 className="text-title font-semibold text-ink">{title}</h2>
+      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
         {regions.map((r, i) => (
           <div key={r.slug || i}>
             <RegionTile slug={r.slug} name={r.name} country={r.country} image={r.image} spotCount={r.spotCount} sports={r.sports} />
@@ -112,150 +103,60 @@ function RegionRow({
   );
 }
 
-// --- map -------------------------------------------------------------------
-
-/** Recentre the map imperatively when the result set (and thus the anchor)
- *  changes, without remounting the Leaflet instance. */
-function Recenter({ center, zoom }: { center: [number, number]; zoom: number }) {
-  const map = useMap();
-  useEffect(() => {
-    map.setView(center, zoom, { animate: false });
-  }, [map, center, zoom]);
-  return null;
-}
-
-function ResultsMap({
-  spots,
-  center,
-  zoom = 7,
-  live,
-  /** Leaves the top-right corner free for the mobile full-screen back button. */
-  topInset = false,
-}: {
-  spots: Spot[];
-  center: [number, number];
-  zoom?: number;
-  live?: Map<string, api.LiveConditionsRead>;
-  topInset?: boolean;
-}) {
-  const [map, setMap] = useState<LeafletMap | null>(null);
-  const withCoords = spots.filter((s) => s.coords);
-  return (
-    <div className="relative h-full w-full">
-      <MapContainer
-        center={center}
-        zoom={zoom}
-        zoomControl={false}
-        scrollWheelZoom={false}
-        ref={setMap}
-        className="h-full w-full"
-      >
-        <Recenter center={center} zoom={zoom} />
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          url={cartoTileUrl(CARTO_VOYAGER)}
-          subdomains="abcd"
-        />
-        {withCoords.map((spot) => (
-          <Marker key={spot.id} position={spot.coords!} icon={pinIcon}>
-            <Popup className="spot-popup" closeButton={false}>
-              <div className="w-[200px]">
-                <SpotCard spot={spot} compact live={live?.get(spot.id)} />
-              </div>
-            </Popup>
-          </Marker>
-        ))}
-      </MapContainer>
-
-      {/* Zoom controls (scroll-wheel zoom is off so the page keeps scrolling
-          past the sticky map). */}
-      <div className={`pointer-events-none absolute right-3 z-[600] flex flex-col overflow-hidden rounded-[14px] border border-line bg-white ${topInset ? "top-20" : "top-3"}`}>
-        <button type="button" aria-label="Vergrößern" onClick={() => map?.zoomIn()} className="pointer-events-auto grid h-10 w-10 place-items-center text-teal transition-colors hover:bg-line/40">
-          <PlusIcon className="text-sz-18" />
-        </button>
-        <span className="mx-2 h-px bg-line" />
-        <button type="button" aria-label="Verkleinern" onClick={() => map?.zoomOut()} className="pointer-events-auto grid h-10 w-10 place-items-center text-teal transition-colors hover:bg-line/40">
-          <MinusIcon className="text-sz-18" />
-        </button>
-      </div>
-    </div>
-  );
-}
-
-const EUROPE_CENTER: [number, number] = [43.5, 6.5];
-
-function centerFor(primary: Spot[], fallback: Spot[]): [number, number] {
-  const anchor = primary.find((s) => s.coords) ?? fallback.find((s) => s.coords);
-  return anchor?.coords ?? EUROPE_CENTER;
-}
-
 /**
- * Split view: tiles left, a companion map right (Airbnb-style). The map is
- * sticky on desktop; on mobile it opens full-screen from a floating button.
+ * The results layout: tiles in the reading column, the map docked beside it
+ * from lg up. Since 2026-11-28 it is the site's one map (public-map/) in its
+ * Spots tab only, with the Spot-Info look — framed on whatever the search
+ * resolved to; before, the old wind-field map locked to wind. Below lg the
+ * column runs full width and the same Spots map is one tap away through the
+ * floating "Karte" pill.
  */
-function SplitView({
+export const RESULTS_COLUMN = "mx-auto w-full max-w-[1180px] px-4 pt-2 pb-16 sm:px-8";
+
+function ResultsLayout({
   children,
   head,
-  mapSpots,
-  center,
-  zoom,
-  live,
+  frame,
 }: {
   children: React.ReactNode;
-  /** Rendered atop the left column, in the same grid row as the map. */
+  /** Rendered atop the column, above the results. */
   head?: React.ReactNode;
-  mapSpots: Spot[];
-  center: [number, number];
-  zoom?: number;
-  live?: Map<string, api.LiveConditionsRead>;
+  /** Camera for the companion map; null → no map (nothing resolved yet). */
+  frame: { center: [number, number]; zoom: number } | null;
 }) {
-  const [showMap, setShowMap] = useState(false);
-  const hasMap = mapSpots.some((s) => s.coords);
-
+  // The docked map only exists from lg up; below it a CSS-hidden MapLibre map
+  // would still load tiles and run its loop (main 2d9d172f).
+  const desktopMap = useDesktopViewport("(min-width: 1024px)");
   return (
     <div className="mx-auto w-full max-w-[1570px] px-4 pt-2 pb-16 sm:px-8">
-      <div className="lg:grid lg:grid-cols-[1fr_minmax(360px,40%)] lg:gap-8">
+      <div className={frame ? "lg:grid lg:grid-cols-[1fr_minmax(360px,40%)] lg:gap-8" : undefined}>
         <div className="min-w-0">
           {head}
           <div className="mt-8 space-y-10">{children}</div>
         </div>
 
-        {hasMap && (
+        {frame && desktopMap && (
           <div className="hidden lg:block">
-            {/* The map enters already docked beneath the persistent header and
-                remains there while the independent result column scrolls. */}
-            <div className="sticky top-24 h-[calc(100vh-7.5rem)] min-h-[420px] max-h-[720px] overflow-hidden rounded-[14px] border border-line" data-lenis-prevent>
-              <ResultsMap spots={mapSpots} center={center} zoom={zoom} live={live} />
+            {/* Docked beneath the persistent header and held there while the
+                result column scrolls independently. */}
+            <div
+              className="sticky top-24 h-[calc(100vh-7.5rem)] min-h-[420px] max-h-[720px] overflow-hidden rounded-card border border-line"
+              data-lenis-prevent
+            >
+              <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
+                <PublicMap embedded={frame} />
+              </Suspense>
             </div>
           </div>
         )}
       </div>
 
-      {/* Mobile: floating toggle → full-screen map. */}
-      {hasMap && (
-        <>
-          <button
-            type="button"
-            onClick={() => setShowMap(true)}
-            className="fixed bottom-6 left-1/2 z-[700] flex -translate-x-1/2 items-center gap-1.5 rounded-[14px] bg-teal px-4 py-2 text-ui font-semibold text-white shadow-float lg:hidden"
-          >
-            Karte <MapIcon className="text-body" />
-          </button>
-
-          {showMap && (
-            <div className="fixed inset-0 z-[1400] bg-page lg:hidden" data-lenis-prevent>
-              <ResultsMap spots={mapSpots} center={center} zoom={zoom} live={live} topInset />
-              <button
-                type="button"
-                onClick={() => setShowMap(false)}
-                aria-label="Zurück"
-                className="absolute right-4 top-4 z-[1100] grid h-11 w-11 place-items-center rounded-[14px] border border-line bg-white text-teal shadow-card"
-              >
-                <ChevronLeftIcon className="text-sz-20" />
-              </button>
-            </div>
-          )}
-        </>
+      {/* Below lg the map opens as the full page it is, already framed. */}
+      {frame && (
+        <MapPill
+          to={spotMapHref(frame.center, frame.zoom)}
+          className="text-ink lg:hidden"
+        />
       )}
     </div>
   );
@@ -270,6 +171,7 @@ interface SimilarSpotApi {
   region?: string | null;
   region_country?: string | null;
   image?: api.ImageRecord | null;
+  origin?: api.SpotOrigin;
   wind?: number | null;
   wave_height?: number | null;
 }
@@ -281,6 +183,7 @@ function similarToSpot(item: SimilarSpotApi): Spot {
     region: [item.region, countryName(item.region_country ?? undefined)].filter(Boolean).join(", "),
     regionName: item.region ?? undefined,
     regionCountry: item.region_country ?? null,
+    origin: item.origin ?? "editorial",
     wind: item.wind ?? 0,
     typicalWindKt: item.wind ?? null,
     typicalWaveHeightM: item.wave_height ?? null,
@@ -345,17 +248,37 @@ function enrichSpots(hits: api.SearchSpot[], catalogue: Spot[]): Spot[] {
  *  • ?mode=weeks + an entity → GET /areas/best-weeks → the temporal "best weeks" list.
  */
 export default function SearchResults() {
-  const [params] = useSearchParams();
+  const { t } = useTranslation();
+  const [params, setParams] = useSearchParams();
   const q = (params.get("q") ?? "").trim();
   const sport = params.get("sport") ?? undefined;
   const week = params.get("week");
+  const weeks = params.get("weeks") ?? undefined;
   const month = params.get("month");
+  const dateRangeLabel = searchDateRangeLabel(params.get("from"), params.get("to"));
   const spotId = params.get("spot_id") ?? undefined;
   const regionId = params.get("region_id") ?? undefined;
   const mode = params.get("mode"); // "weeks" → the temporal best-weeks list
+  // Results view (chosen 2026-11-24): the tiles as before, or the hits grouped
+  // by region with their wind months. Kept in the URL so it can be shared.
+  const view = params.get("view") === "regionen" ? "regionen" : "uebersicht";
+  const originParam = params.get("origin");
+
+  const eventKey = params.toString();
+  useEffect(() => {
+    const eventParams = new URLSearchParams(eventKey);
+    trackEvent("search", {
+      surface: "search",
+      context: {
+        query: (eventParams.get("q") ?? "").trim().slice(0, 120),
+        sport: eventParams.get("sport"),
+        mode: eventParams.get("mode"),
+      },
+    });
+  }, [eventKey]); // one event per navigated search URL
 
   const placeOpen = !q && !spotId && !regionId;
-  const timeOpen = !week && !month;
+  const timeOpen = !week && !weeks && !month;
   const placeEntity = spotId ?? regionId;
 
   const showWeeks = mode === "weeks" && Boolean(placeEntity);
@@ -363,15 +286,35 @@ export default function SearchResults() {
   const showBestRegions = placeOpen && !timeOpen && !showWeeks; // a month, place open
   const showSearch = !placeOpen && !showWeeks; // a place is present
 
+  // Herkunftsfacette: nur wirksam, solange der Katalog überhaupt gemischt ist
+  // (sonst filtert sie entweder alles oder nichts), und nur für die Listen, bei
+  // denen die Herkunft am Treffer selbst mitkommt.
+  const originsMixed = useSpotOriginsMixed();
+  const originFilter =
+    originsMixed && (originParam === "editorial" || originParam === "community")
+      ? (originParam as api.SpotOrigin)
+      : null;
+  const byOrigin = useCallback(
+    (spots: Spot[]) =>
+      originFilter ? spots.filter((spot) => (spot.origin ?? "editorial") === originFilter) : spots,
+    [originFilter],
+  );
+  const setOriginFilter = (next: api.SpotOrigin | null) => {
+    const nextParams = new URLSearchParams(params);
+    if (next) nextParams.set("origin", next);
+    else nextParams.delete("origin");
+    setParams(nextParams, { replace: true });
+  };
+
   // Shared data.
-  const { data: catalogue } = useSpots({ limit: 100 });
-  const { data: topSpots } = useTopSpots(6);
-  const performing = useMemo(() => (topSpots ?? []).slice(0, 6), [topSpots]);
+  const { data: catalogue, loading: catalogueLoading, error: catalogueError, reload: reloadCatalogue } = useSpots({ limit: 100 });
+  const { data: topSpots, error: topSpotsError, reload: reloadTopSpots } = useTopSpots(6);
+  const performing = useMemo(() => byOrigin((topSpots ?? []).slice(0, 6)), [topSpots, byOrigin]);
   // Region catalogue (SWR-cached under the "regions" key — every consumer on
   // this page, including DiscoveryRegions below, shares the one fetch) so
   // direct-hit region tiles can carry image/country/spot_count/sports
   // without an extra request per tile.
-  const { data: regionsCatalogue } = useRegions();
+  const { data: regionsCatalogue, error: regionsError, reload: reloadRegions } = useRegions();
   const regionById = useMemo(
     () => new Map((regionsCatalogue ?? []).map((r) => [r.id, r])),
     [regionsCatalogue],
@@ -403,7 +346,7 @@ export default function SearchResults() {
       run = api.getBestWeeks({ spot_id: spotId, region_id: regionId, sport }).then((r) => alive && setBestWeeks(r));
     } else if (showBestRegions) {
       run = Promise.all([
-        api.getBestRegions({ sport, month: month ? Number(month) : undefined }),
+        api.getBestRegions({ sport, month: month ? Number(month) : undefined, weeks }),
         api.getRegions(),
       ]).then(([r, regions]) => {
         if (!alive) return;
@@ -414,7 +357,7 @@ export default function SearchResults() {
       // A place is present (spot / region / free text, incl. the geocoded
       // "nearby" fallback). Always resolve to spots so picking a spot shows
       // that spot — not the best-weeks list.
-      run = api.getSearch({ q, sport, week: week ? Number(week) : undefined }).then((r) => alive && setResult(r));
+      run = api.getSearch({ q, sport, week: week ? Number(week) : undefined, weeks, month: month ? Number(month) : undefined }).then((r) => alive && setResult(r));
     }
 
     run
@@ -423,7 +366,7 @@ export default function SearchResults() {
     return () => {
       alive = false;
     };
-  }, [q, sport, week, month, spotId, regionId, discovery, showWeeks, showBestRegions, retry]);
+  }, [q, sport, week, weeks, month, spotId, regionId, discovery, showWeeks, showBestRegions, retry]);
 
   const monthName = month ? MONTHS[Number(month) - 1] : null;
   const geocodeName = result?.geocode?.name;
@@ -434,18 +377,30 @@ export default function SearchResults() {
     : discovery
     ? "Entdecken"
     : showBestRegions
-    ? monthName ? `Beste Reviere im ${monthName}` : "Beste Reviere"
+    ? dateRangeLabel
+      ? `Beste Reviere · ${dateRangeLabel}`
+      : monthName ? `Beste Reviere im ${monthName}` : "Beste Reviere"
     : nearby && geocodeName
     ? result?.resolved === "area" ? `Spots in ${geocodeName}` : `Spots in der Nähe von ${geocodeName}`
     : q ? `Ergebnisse für „${q}“` : "Suche";
+  const pageLoading = loading || (discovery && catalogueLoading && !catalogue);
+  const criticalError = error ?? (discovery && !catalogue ? catalogueError : null);
+  const partialError = criticalError ? null : catalogueError ?? topSpotsError ?? regionsError;
+  const retryAll = () => {
+    setRetry((value) => value + 1);
+    reloadCatalogue();
+    reloadTopSpots();
+    reloadRegions();
+  };
 
   // Direct-hit spots (enriched) + the anchor for the "comparable profile" row.
   const directSpots = useMemo(
-    () => (result ? enrichSpots(result.spots, catalogue ?? []) : []),
-    [result, catalogue],
+    () => byOrigin(result ? enrichSpots(result.spots, catalogue ?? []) : []),
+    [result, catalogue, byOrigin],
   );
   const anchorSpotId = spotId ?? directSpots[0]?.uuid ?? directSpots[0]?.id;
-  const similar = useSimilarSpots(showSearch ? anchorSpotId : undefined, sport);
+  const similarAll = useSimilarSpots(showSearch ? anchorSpotId : undefined, sport);
+  const similar = useMemo(() => byOrigin(similarAll), [similarAll, byOrigin]);
 
   // Live conditions for everything shown on tiles/map.
   const liveIds = useMemo(
@@ -455,18 +410,31 @@ export default function SearchResults() {
   const { data: liveData } = useSpotsLive(liveIds);
   const live = liveData ?? undefined;
 
-  const mapSpots = useMemo(() => {
+  // Both views list the same spots: direct hits first, then the comparable ones.
+  const viewSpots = useMemo(() => {
     const seen = new Set<string>();
-    const out: Spot[] = [];
-    for (const s of [...directSpots, ...similar, ...performing]) {
-      if (s.coords && !seen.has(s.id)) {
-        seen.add(s.id);
-        out.push(s);
-      }
-    }
-    return out;
-  }, [directSpots, similar, performing]);
-  const center = centerFor(directSpots, performing);
+    return [...directSpots, ...similar].filter((spot) => (seen.has(spot.id) ? false : (seen.add(spot.id), true)));
+  }, [directSpots, similar]);
+  const viewTabs = useMemo(() => {
+    const left = new URLSearchParams(params);
+    left.delete("view");
+    const right = new URLSearchParams(params);
+    right.set("view", "regionen");
+    return [
+      { id: "uebersicht", label: "Übersicht", href: `/search?${left.toString()}` },
+      { id: "regionen", label: "Nach Region", href: `/search?${right.toString()}` },
+    ];
+  }, [params]);
+  // The month the wind strips outline: the searched one, else the month of
+  // the searched dates or weeks, else the current month.
+  const focusMonth = useMemo(() => {
+    if (month && Number(month) >= 1 && Number(month) <= 12) return Number(month);
+    const from = params.get("from");
+    if (from && /^\d{4}-\d{2}/.test(from)) return Number(from.slice(5, 7));
+    const firstWeek = Number((weeks ?? week ?? "").split("-")[0]);
+    if (firstWeek >= 1 && firstWeek <= 53) return Math.min(12, Math.floor(((firstWeek - 1) * 12) / 52) + 1);
+    return new Date().getMonth() + 1;
+  }, [month, params, weeks, week]);
 
   const directRegions = useMemo(
     () =>
@@ -484,13 +452,26 @@ export default function SearchResults() {
     [result, regionById],
   );
 
+  // What the companion map should be looking at, in the order the search
+  // itself resolved: a named region is an area, so it gets the region frame;
+  // otherwise the hits (or, on the discovery view, what's performing) are
+  // framed by their own bounding box. Nothing resolved → no map.
+  const mapFrame = useMemo(() => {
+    const regionCenter = (result?.regionen ?? [])
+      .map((r) => regionById.get(r.id)?.center)
+      .find((center): center is NonNullable<typeof center> => Boolean(center));
+    if (regionCenter) return { center: [regionCenter.lon, regionCenter.lat] as [number, number], zoom: REGION_FOCUS_ZOOM };
+    const framed = directSpots.length ? directSpots : similar.length ? similar : performing;
+    return framingFor(framed.flatMap((spot) => (spot.coords ? [spot.coords] : [])));
+  }, [result, regionById, directSpots, similar, performing]);
+
   return (
     <div className="flex min-h-screen flex-col bg-page">
       <ResultsHeader />
 
-      <main className="flex-1 pt-20 sm:pt-24">
-        {loading && (
-          <div className="mx-auto w-full max-w-[1570px] px-4 pt-2 sm:px-8">
+      <main className="flex-1 pt-24">
+        {pageLoading && (
+          <div className="mx-auto w-full max-w-page px-4 pt-2 sm:px-8">
             <ResultHead heading={heading} />
             <div className="mt-8">
               <SpotGridSkeleton />
@@ -498,17 +479,17 @@ export default function SearchResults() {
           </div>
         )}
 
-        {error && !loading && (
-          <div className="mx-auto w-full max-w-[1570px] px-4 pt-2 sm:px-8">
+        {criticalError && !pageLoading && (
+          <div className="mx-auto w-full max-w-page px-4 pt-2 sm:px-8">
             <ResultHead heading={heading} />
             <div className="mt-8">
-              <ErrorBanner message={error} onRetry={() => setRetry((n) => n + 1)} />
+              <ErrorBanner title="Die Suche ist gerade nicht verfügbar." message={criticalError} onRetry={retryAll} />
             </div>
           </div>
         )}
 
-        {!loading && !error && showWeeks && bestWeeks && (
-          <div className="mx-auto w-full max-w-[1180px] px-4 pt-2 pb-16 sm:px-8">
+        {!pageLoading && !criticalError && showWeeks && bestWeeks && (
+          <div className={RESULTS_COLUMN}>
             <ResultHead heading={heading} />
             <div className="mt-8">
               <BestWeeksList data={bestWeeks} place={q} />
@@ -516,37 +497,52 @@ export default function SearchResults() {
           </div>
         )}
 
-        {!loading && !error && (discovery || showBestRegions || showSearch) && (
-          <SplitView
-            head={<ResultHead heading={heading} />}
-            mapSpots={discovery ? (catalogue ?? []).filter((s) => s.coords) : mapSpots}
-            center={center}
-            live={live}
-          >
+        {!pageLoading && !criticalError && showSearch && viewSpots.length > 0 && (
+          <SpotTabs tabs={viewTabs} activeId={view} label="Ergebnis-Ansicht" className="pb-4" />
+        )}
+
+        {!pageLoading && !criticalError && showSearch && view === "regionen" && viewSpots.length > 0 && (
+          <div className={RESULTS_COLUMN}>
+            <ResultHead heading={heading} />
+            <RegionWindView spots={viewSpots} month={focusMonth} />
+          </div>
+        )}
+
+        {!pageLoading && !criticalError && (discovery || showBestRegions || showSearch) && !(showSearch && view === "regionen" && viewSpots.length > 0) && (
+          <ResultsLayout frame={mapFrame} head={<ResultHead heading={heading} />}>
+            {originsMixed && (
+              <OriginFacet active={originFilter} onChange={setOriginFilter} />
+            )}
+            {partialError && (
+              <ErrorBanner
+                title="Ein Teil der Ergebnisse konnte nicht geladen werden."
+                message={partialError}
+                onRetry={retryAll}
+              />
+            )}
             {showSearch && (
               <>
-                <RegionRow title="Direkte Treffer" subtitle="Regionen zu deiner Suche" regions={directRegions} />
+                <RegionRow title="Direkte Treffer" regions={directRegions} />
                 <SpotRow
                   title={directRegions.length ? "Spots" : "Direkte Treffer"}
-                  subtitle={nearby && geocodeName ? `In der Nähe von ${geocodeName}` : "Passend zu deiner Suche"}
                   spots={directSpots}
                   live={live}
                 />
                 {directSpots.length === 0 && directRegions.length === 0 && (
                   <EmptyState message="Keine direkten Treffer. Versuche einen anderen Ort oder Spotnamen." />
                 )}
-                <SpotRow title="Vergleichbares Profil" subtitle="Spots mit ähnlichem Charakter" spots={similar} live={live} />
+                <SpotRow title="Weitere Spots" spots={similar} live={live} />
               </>
             )}
 
             {showBestRegions && (
-              <BestRegionsRow data={bestRegions} monthName={monthName} meta={regionMeta} />
+              <BestRegionsRow data={bestRegions} meta={regionMeta} />
             )}
 
-            <SpotRow title="Gerade gut" subtitle="Spots mit aktuell guten Bedingungen" spots={performing} live={live} />
+            <SpotRow title={t("recommendations.currentTitle")} spots={performing} live={live} surface="now" />
 
             {discovery && <DiscoveryRegions />}
-          </SplitView>
+          </ResultsLayout>
         )}
       </main>
 
@@ -555,25 +551,59 @@ export default function SearchResults() {
   );
 }
 
+/**
+ * Herkunftsfacette. Die Unterscheidung ist Autorschaft, nicht Qualität —
+ * deshalb steht sie hier als Auswahl und nicht als Rangfolge, und die Legende
+ * sagt beides ausdrücklich. Erscheint nur, wenn der Katalog gemischt ist.
+ */
+function OriginFacet({
+  active,
+  onChange,
+}: {
+  active: api.SpotOrigin | null;
+  onChange: (next: api.SpotOrigin | null) => void;
+}) {
+  const options: { value: api.SpotOrigin | null; label: string }[] = [
+    { value: null, label: "Alle Spots" },
+    { value: "editorial", label: "Von der Redaktion" },
+    { value: "community", label: "Von der Community" },
+  ];
+  return (
+    <div>
+      <div role="group" aria-label="Herkunft der Spots" className="flex flex-wrap gap-2">
+        {options.map((option) => (
+          <Chip
+            key={option.label}
+            active={active === option.value}
+            onClick={() => onChange(option.value)}
+          >
+            {option.label}
+          </Chip>
+        ))}
+      </div>
+      <p className="mt-2 text-caption text-muted">
+        Beide gehen durch dieselbe Freigabe — die Herkunft sagt nur, wer den Spot eingetragen hat.
+      </p>
+    </div>
+  );
+}
+
 // --- open-axis pieces ------------------------------------------------------
 
 function BestRegionsRow({
   data,
-  monthName,
   meta,
 }: {
   data: api.BestRegionsResponse | null;
-  monthName: string | null;
   meta: Map<string, api.Region>;
 }) {
-  const ranking = (data?.regions ?? []).filter((r) => (r.coverage ?? 0) > 0 || (r.intensity ?? 0) > 0);
+  const ranking = data?.regions ?? [];
   if (ranking.length === 0) {
     return <EmptyState message="Noch keine Saisondaten (Klimatologie fehlt für die veröffentlichten Spots)." />;
   }
   return (
     <RegionRow
       title="Direkte Treffer"
-      subtitle={`Beste Reviere ${monthName ? `im ${monthName}` : "über die Saison"} · nach Abdeckung`}
       regions={ranking.map((r) => {
         const m = r.id ? meta.get(r.id) : undefined;
         return {
@@ -589,7 +619,7 @@ function BestRegionsRow({
   );
 }
 
-/** Season ranking of regions for the discovery view ("gerade gut performen"). */
+/** Server-ordered regions for the discovery view. */
 function DiscoveryRegions() {
   const [data, setData] = useState<api.BestRegionsResponse | null>(null);
   const [meta, setMeta] = useState<Map<string, api.Region>>(new Map());
@@ -606,14 +636,11 @@ function DiscoveryRegions() {
     if (regions) setMeta(new Map(regions.map((x) => [x.id, x])));
   }, [regions]);
 
-  const ranking = (data?.regions ?? [])
-    .filter((r) => (r.coverage ?? 0) > 0 || (r.intensity ?? 0) > 0)
-    .slice(0, 4);
+  const ranking = (data?.regions ?? []).slice(0, 4);
   if (ranking.length === 0) return null;
   return (
     <RegionRow
       title="Top-Regionen"
-      subtitle="Reviere, die gerade gut laufen"
       regions={ranking.map((r) => {
         const m = r.id ? meta.get(r.id) : undefined;
         return {
@@ -629,31 +656,23 @@ function DiscoveryRegions() {
   );
 }
 
-/** The temporal "best weeks" answer — a bar list, reached via ?mode=weeks. */
+/** The server-ordered "best weeks" answer, reached via ?mode=weeks. */
 function BestWeeksList({ data, place }: { data: api.BestWeeksResponse; place: string }) {
-  const weeks = (data.weeks ?? []).filter((w) => (w.score ?? 0) > 0).slice(0, 12);
+  const weeks = (data.weeks ?? []).slice(0, 12);
   if (weeks.length === 0) {
     return <EmptyState message="Noch keine Saisondaten für diesen Ort (Klimatologie fehlt)." />;
   }
-  const max = Math.max(...weeks.map((w) => w.score ?? 0), 0.01);
   const best = weeks[0]?.week;
   return (
     <section>
-      <p className="mb-4 max-w-[62ch] text-body text-muted">Die besten Wochen für {place || "diesen Ort"} — nach nutzbaren Stunden.</p>
+      <p className="mb-4 max-w-measure text-body text-muted">Die besten Wochen für {place || "diesen Ort"}.</p>
       <ul className="space-y-2">
         {weeks.map((w) => {
           const isBest = w.week === best;
           return (
-            <li key={w.week} className="flex items-center gap-4 rounded-[14px] border border-line bg-surface px-4 py-3">
-              <span className="w-16 shrink-0 font-medium text-ink">KW {w.week}</span>
-              <span className="h-2 flex-1 overflow-hidden rounded-full bg-line">
-                <span className={`block h-full rounded-full ${isBest ? "bg-orange" : "bg-teal"}`} style={{ width: `${Math.round(((w.score ?? 0) / max) * 100)}%` }} />
-              </span>
-              {typeof w.score === "number" && (
-                <span className="w-24 shrink-0 text-right text-label text-muted" title="Anteil der Zeit mit fahrbaren Bedingungen in dieser Woche">
-                  <span className="data-accent">{Math.round(w.score * 100)}%</span> nutzbar
-                </span>
-              )}
+            <li key={w.week} className="flex items-center gap-3 rounded-card border border-line bg-surface px-4 py-3">
+              <span className={`h-2 w-2 rounded-full ${isBest ? "bg-orange" : "bg-teal"}`} />
+              <span className="font-medium text-ink">KW {w.week}</span>
             </li>
           );
         })}

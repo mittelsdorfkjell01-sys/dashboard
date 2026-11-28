@@ -1,10 +1,20 @@
-import { lazy, Suspense, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 import { Link } from "react-router-dom";
 import { INCLUDE_ADMIN } from "../lib/target";
 import { SearchIcon } from "../lib/icons";
 import { Wordmark } from "./ui";
 import AccountMenu from "./AccountMenu";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
+import { useTranslation } from "react-i18next";
 
 const SearchBar = lazy(() => import("./SearchBar"));
 
@@ -23,6 +33,7 @@ export default function LandingHeader({
   mobileSpotControls = false,
   onMobileSearch,
   onLight = false,
+  showMenu = false,
 }: {
   left?: ReactNode;
   /** `"body"` snaps the bar to the 1180px content column (spot page). */
@@ -31,6 +42,8 @@ export default function LandingHeader({
   sticky?: boolean;
   /** Reduce the mobile spot hero chrome to back + menu only. */
   mobileSpotControls?: boolean;
+  /** The account/burger menu lives on the landing page only. */
+  showMenu?: boolean;
   /** Landing only: once scrolled, a compact search pill docks into the header
    *  (mobile), replacing the wordmark next to the menu. Tapping it fires this. */
   onMobileSearch?: (trigger: HTMLButtonElement) => void;
@@ -39,31 +52,77 @@ export default function LandingHeader({
    *  ink token so it doesn't vanish and fail colour contrast. */
   onLight?: boolean;
 }) {
-  // 0 (top of hero) → 1 (fully solid). Driven continuously off scroll, not a
-  // single on/off flip, so the mobile bar hardens gradually over the last
-  // RANGE px before the trigger — by the time it hits 1 and swaps over to
-  // ResultsHeader, it already looks identical, so the swap itself is invisible.
+  const { t } = useTranslation();
+  // The hardening is a *triggered, time-based* animation, not coupled to scroll
+  // distance. A single `docked` boolean flips at one point (IntersectionObserver
+  // on touch, a scroll threshold on desktop); CSS transitions then play the whole
+  // change — the wordmark glide and the search hand-off (mobile lupe / desktop
+  // pill) — over their own fixed duration, so it looks identical whether the
+  // visitor scrolls slowly or flicks fast, and the wordmark motion is now the
+  // same on mobile and desktop. Desktop additionally keeps a continuous React
+  // `progress` for the surface/tagline fade and the padding tightening.
   const [progress, setProgress] = useState(0);
+  const [docked, setDocked] = useState(false);
   const desktop = useDesktopViewport();
+  // The gliding wordmark is one element pinned to the header's left edge that
+  // translates right to sit centred, then glides back on dock. `glideCenterX` is
+  // the exact distance to centre the large hero size. A hidden, inaccessible
+  // measuring copy keeps that width available after the visible lockup switches
+  // to its real (unscaled) dock size.
+  const rowRef = useRef<HTMLDivElement>(null);
+  const heroWordmarkMeasureRef = useRef<HTMLSpanElement>(null);
+  const [glideCenterX, setGlideCenterX] = useState(0);
+  // The transform carries an 820ms transition for the dock/undock glide. But the
+  // measured centre also updates once the webfont finishes loading, and we must
+  // NOT let that one-time correction animate (the wordmark would visibly drift on
+  // a cold load). So the transition stays off until the first measurement has
+  // settled, then turns on together with the corrected value in the same commit
+  // — a value change made while `transition:none` does not animate.
+  const [glideReady, setGlideReady] = useState(false);
+  useLayoutEffect(() => {
+    if (!sticky) return;
+    const measure = () => {
+      const row = rowRef.current;
+      const heroWordmark = heroWordmarkMeasureRef.current;
+      if (!row || !heroWordmark) return;
+      setGlideCenterX(Math.max(0, (row.clientWidth - heroWordmark.offsetWidth) / 2));
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    // Re-measure once the wordmark's webfont loads, then arm the glide. Fall back
+    // to a timer so the glide still works if `document.fonts` is unavailable.
+    const arm = () => {
+      measure();
+      setGlideReady(true);
+    };
+    const timer = window.setTimeout(arm, 400);
+    document.fonts?.ready.then(arm).catch(arm);
+    return () => {
+      window.removeEventListener("resize", measure);
+      window.clearTimeout(timer);
+    };
+  }, [sticky, desktop]);
   useEffect(() => {
     if (!sticky) return;
     const TRIGGER_Y = 84; // ≈ the header bar's bottom edge in viewport px
-    const RANGE = 96; // enough travel for the identity, surface and search to
-    // hand over as one continuous movement instead of a late component swap
+    const RANGE = 96;
     const sentinel = document.querySelector<HTMLElement>("[data-landing-header-sentinel]");
     const nativeTouch = window.matchMedia("(pointer: coarse) and (hover: none)").matches;
 
-    // Touch devices only need the two meaningful visual states. Avoid a React
-    // render and a full-width backdrop repaint for every scroll frame.
+    // Touch: one trigger, then let CSS animate. No per-frame work at all.
     if (nativeTouch && sentinel && "IntersectionObserver" in window) {
       const observer = new IntersectionObserver(
-        ([entry]) => setProgress(entry.isIntersecting ? 0 : 1),
+        ([entry]) => setDocked(!entry.isIntersecting),
         { rootMargin: `-${TRIGGER_Y}px 0px 0px 0px`, threshold: 0 },
       );
       observer.observe(sentinel);
       return () => observer.disconnect();
     }
 
+    // Desktop: continuous `progress` drives the surface, tagline and padding.
+    // `docked` still flips at the same single point mobile uses, so the wordmark
+    // plays the *identical* triggered glide (and the search pill fades in) on
+    // desktop rather than the old cross-fade between two wordmarks.
     let frame = 0;
     const update = () => {
       frame = 0;
@@ -73,6 +132,7 @@ export default function LandingHeader({
           ? (TRIGGER_Y + RANGE - top) / RANGE
           : (window.scrollY - (window.innerHeight * 0.5 - RANGE)) / RANGE;
       setProgress(Math.min(1, Math.max(0, raw)));
+      setDocked(top != null ? top <= TRIGGER_Y : window.scrollY > window.innerHeight * 0.5);
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
@@ -87,27 +147,46 @@ export default function LandingHeader({
     };
   }, [sticky]);
 
-  // The bar itself goes opaque well before the content crossfade finishes, so
-  // the hero (incl. its own search bar) never shows through mid-transition.
-  const bgOpacity = Math.min(1, progress * 3);
+  // The frosted surface: desktop ramps with `progress`; mobile is a 0/1 driven
+  // by `docked` and eased by the touch-only CSS transition on the element.
+  const surfaceOpacity = desktop ? Math.min(1, progress * 3) : docked ? 1 : 0;
 
-  const innerWidth = width === "body" ? "max-w-[1570px] sm:px-8" : "max-w-[1570px] sm:px-10";
+  // On the landing the bar starts out on the hero photo and only later hardens
+  // into the opaque surface. While it is on the photo, its ink is theme-fixed
+  // brand-dark (`.on-hero-ink`) rather than the old white-on-photo treatment:
+  // white vanished on bright heroes, and the theme ink would vanish in dark
+  // mode, so the hero carries a light wash under the bar (`.hero-top-wash`) and
+  // the bar stays dark on every image in both themes. Once docked the bar is a
+  // normal themed surface again and the themed ink is the correct colour.
+  const onHero = sticky && !docked;
+  const heroInk = onHero ? "on-hero-ink" : "";
+  // The bar normally sits at `z-header` (1000), below the landing's hero search
+  // bar (`z-modal`). The account dropdown is a child of the bar, so it cannot
+  // escape that layer on its own and the search bar painted straight over it.
+  // Lift the whole bar into the menu layer for as long as the dropdown is out.
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const innerWidth = width === "body" ? "max-w-page sm:px-8" : "max-w-page sm:px-10";
 
   return (
     <header
-      className={`${sticky ? "fixed" : "absolute"} pointer-events-none inset-x-0 top-0 z-[1000] bg-transparent`}
-      style={sticky ? ({ "--landing-header-progress": progress } as CSSProperties) : undefined}
+      className={`${sticky ? "fixed" : "absolute"} pointer-events-none inset-x-0 top-0 bg-transparent ${menuOpen ? "z-menu" : "z-header"}`}
+      // Desktop uses the CSS var (from React `progress`) only for the padding
+      // tightening; mobile doesn't need it.
+      style={sticky && desktop ? ({ "--header-progress": progress } as CSSProperties) : undefined}
     >
-      {/* The hero header hardens continuously into the same opaque material as
-          the results header while its contents move to their final positions. */}
+      {/* The hero header hardens into the same opaque material as the results
+          header. Desktop ramps its opacity/blur with scroll; on touch it is a
+          0/1 that the CSS transition (see index.css `[data-mobile-solid-header]`)
+          eases over its own duration when `docked` flips. */}
       {sticky && (
         <div
           aria-hidden
           className="absolute inset-0 bg-surface"
           style={{
-            opacity: bgOpacity,
-            backdropFilter: `blur(${bgOpacity * 12}px)`,
-            WebkitBackdropFilter: `blur(${bgOpacity * 12}px)`,
+            opacity: surfaceOpacity,
+            backdropFilter: desktop ? `blur(${surfaceOpacity * 12}px)` : undefined,
+            WebkitBackdropFilter: desktop ? `blur(${surfaceOpacity * 12}px)` : undefined,
           }}
           data-mobile-solid-header
         />
@@ -116,75 +195,125 @@ export default function LandingHeader({
       <div
         className={`relative mx-auto px-4 ${innerWidth} ${
           sticky
-            ? "py-5 sm:pt-[calc(2rem-var(--landing-header-progress)*0.5rem)] sm:pb-[calc(2rem-var(--landing-header-progress)*1.5rem)]"
+            ? "py-5 sm:pt-[calc(2rem-var(--header-progress)*0.5rem)] sm:pb-[calc(2rem-var(--header-progress)*1.5rem)]"
             : "pt-9 sm:pt-12"
         }`}
       >
-        <div className="pointer-events-auto relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 sm:gap-4">
+        <div
+          ref={rowRef}
+          className="pointer-events-auto relative grid min-w-0 grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 sm:gap-4"
+        >
+          {/* The visible wordmark glides from the large hero role to a real
+              responsive dock role. Only horizontal movement is transformed;
+              the finished lockup has transform:none and real font sizes, so its
+              glyphs stay on the browser's sharp text-rendering path. */}
+          {sticky && (
+            <>
+              <span
+                ref={heroWordmarkMeasureRef}
+                aria-hidden
+                className="pointer-events-none invisible absolute left-0 top-0 whitespace-nowrap"
+              >
+                <Wordmark size="xl" />
+              </span>
+              <Link
+                to="/"
+                aria-label="surfwind data"
+                data-landing-wordmark-glider
+                className={`pointer-events-auto absolute inset-y-0 left-0 z-10 flex items-center whitespace-nowrap leading-none before:absolute before:inset-x-0 before:-inset-y-4 before:content-[''] ${heroInk}`}
+                style={{
+                  transform: docked ? "none" : `translateX(${glideCenterX}px)`,
+                  // Deliberately slow + eased so the glide reads as a calm settle
+                  // regardless of scroll speed (it is time-based, not scroll-linked).
+                  // Off until the first measurement settles (see `glideReady`).
+                  transition: glideReady ? "transform 820ms cubic-bezier(0.22, 1, 0.36, 1)" : "none",
+                }}
+              >
+                <Wordmark size={docked ? "dock" : "xl"} animateSize={glideReady} />
+              </Link>
+            </>
+          )}
+
           <div className="min-w-0 justify-self-start">
             {left ?? (
               <div className="relative flex min-h-11 items-center">
                 <span
-                  className={`hidden select-none whitespace-nowrap text-caption font-medium uppercase tracking-[0.14em] sm:block ${
-                    onLight ? "text-ink-soft" : "text-white/90"
-                  }`}
+                  // The sticky landing tagline is dark ink on the hero wash
+                  // (see `onHero` above). Other hero pages (spot, region) keep
+                  // the white-on-photo treatment — they have no wash, so dark
+                  // text there would be the same problem in reverse.
+                  className={`hidden select-none whitespace-nowrap text-caption font-medium uppercase tracking-caps sm:block ${
+                    onLight || sticky ? "text-ink-soft" : "text-on-photo"
+                  } ${heroInk}`}
                   style={sticky ? { opacity: 1 - progress } : undefined}
                 >
-                  Best collection of surfspots
+                  {t("header.tagline")}
                 </span>
-                {sticky && (
-                  <Link
-                    to="/"
-                    className="absolute left-0 inline-flex min-h-11 select-none items-center leading-none"
-                    style={{ opacity: progress, pointerEvents: progress > 0.5 ? "auto" : "none" }}
-                  >
-                    <Wordmark size="md" />
-                  </Link>
-                )}
+                {/* No docked lockup here any more: the single gliding wordmark
+                    above settles into this left slot on both mobile and desktop. */}
               </div>
             )}
           </div>
 
-          {/* Center — the wordmark, or (landing, scrolled) a docked search. On
-              desktop a compact pill expands the SearchBar overlay. Mobile
-              fades the wordmark out as `progress` rises, in step with the
-              bar hardening and the search button fading in below. */}
+          {/* Center — on the sticky landing the gliding wordmark (above) owns
+              this slot and glides out of it on dock; desktop then fades a compact
+              search pill in here (mobile fades the lupe in on the right). Only
+              non-sticky pages (legal, 404) render a static centre lockup. */}
           <div className="relative col-start-2 flex min-h-11 min-w-0 items-center justify-center justify-self-center">
-            <Link
-              to="/"
-              style={sticky ? { opacity: 1 - progress, pointerEvents: progress > 0.5 ? "none" : "auto" } : undefined}
-              className={`min-h-11 min-w-0 select-none items-center leading-none transition-opacity duration-150 ${
-                mobileSpotControls ? "hidden sm:flex" : "flex"
-              }`}
-            >
-              <Wordmark size="xl" />
-            </Link>
+            {!sticky && (
+              <Link
+                to="/"
+                className={`min-h-11 min-w-0 select-none items-center leading-none ${
+                  mobileSpotControls ? "hidden sm:flex" : "flex"
+                }`}
+              >
+                <Wordmark size="md" />
+              </Link>
+            )}
 
-            {/* Desktop: the compact search takes over continuously as the hero
-                identity recedes, matching ResultsHeader at the hand-off. */}
+            {/* Desktop: the compact search fades into the centre once docked,
+                after the wordmark has glided clear — the same triggered, time-
+                based hand-off the mobile lupe uses (see below), so the desktop
+                and mobile motion match. Only mounted once the hero starts
+                receding (`progress > 0`) so it is not a second, hidden "Suchen"
+                control sitting in the DOM while the hero is at rest. */}
             {sticky && desktop && progress > 0 && (
               <div
                 className="absolute hidden sm:block"
-                style={{ opacity: progress, pointerEvents: progress > 0.5 ? "auto" : "none" }}
+                style={{
+                  opacity: docked ? 1 : 0,
+                  pointerEvents: docked ? "auto" : "none",
+                  transition: docked ? "opacity 260ms ease 140ms" : "opacity 0s",
+                }}
               >
-                <Suspense fallback={<div aria-hidden className="h-10 w-48 rounded-[14px] bg-surface shadow-card" />}>
+                <Suspense fallback={<div aria-hidden className="h-10 w-48 rounded-card bg-surface shadow-card" />}>
                   <SearchBar variant="pill" />
                 </Suspense>
               </div>
             )}
           </div>
 
-          {/* Mobile: a square icon button — same shape as ResultsHeader's —
-              fades in as the bar hardens, sitting where the wordmark was. */}
+          {/* Mobile: a bare magnifying-glass icon — same de-chromed treatment as
+              ResultsHeader's (no teal fill/box), in the ink token so it stays
+              readable on the hardened white bar — fades in where the wordmark
+              was as the bar hardens. */}
           {onMobileSearch && (
             <button
               type="button"
               onClick={(event) => onMobileSearch(event.currentTarget)}
-              aria-label="Suche öffnen"
-              style={{ opacity: progress, pointerEvents: progress > 0.5 ? "auto" : "none" }}
-              className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-[14px] bg-teal text-white shadow-card transition-opacity duration-150 sm:hidden"
+              aria-label={t("header.openSearch")}
+              // Docking: fade in after a short delay, once the wordmark has
+              // begun gliding clear of centre. Un-docking: disappear instantly,
+              // so the slow wordmark returning to centre never passes over a
+              // still-visible lupe (it sits behind the z-10 wordmark).
+              style={{
+                opacity: docked ? 1 : 0,
+                pointerEvents: docked ? "auto" : "none",
+                transition: docked ? "opacity 260ms ease 140ms" : "opacity 0s",
+              }}
+              className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center text-ink active:scale-[0.97] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:hidden"
             >
-              <SearchIcon className="text-sz-18" />
+              <SearchIcon className="text-lead" />
             </button>
           )}
 
@@ -192,13 +321,17 @@ export default function LandingHeader({
             {INCLUDE_ADMIN && (
               <Link
                 to="/admin/spot/new"
-                className="hidden text-sz-16 font-medium text-ink transition-opacity hover:opacity-70 sm:block"
+                className={`hidden min-h-11 items-center text-body font-medium text-ink transition-opacity hover:opacity-70 sm:flex ${heroInk}`}
               >
-                Füge Spots hinzu
+                {t("header.addSpots")}
               </Link>
             )}
 
-            <AccountMenu bareOnMobile={mobileSpotControls} />
+            {/* `onHero` only dresses the trigger: the menu it opens is a normal
+                themed surface and must keep the real theme ink. */}
+            {showMenu && (
+              <AccountMenu bareOnMobile={mobileSpotControls} onHero={onHero} onOpenChange={setMenuOpen} />
+            )}
           </div>
         </div>
       </div>

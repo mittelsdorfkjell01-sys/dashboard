@@ -45,6 +45,7 @@ import {
   parseDuplicateConflict,
   type DuplicateConflict,
 } from "../lib/duplicateConflicts";
+import { useAdminRealtimeRefresh } from "../context/AdminRealtimeContext";
 
 const label = "text-label font-medium text-admin-fg";
 
@@ -63,12 +64,14 @@ export default function AdminRegionForm() {
   const [name, setName] = useState("");
   const [country, setCountry] = useState("");
   const [description, setDescription] = useState("");
+  const [descriptionEn, setDescriptionEn] = useState("");
   const [imgUrl, setImgUrl] = useState("");
   const [imgCredit, setImgCredit] = useState("");
 
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [pickerOpen, setPickerOpen] = useState<MediaRole | null>(null);
+  const [galleryVersion, setGalleryVersion] = useState(0);
   const [busy, setBusy] = useState(false);
   const [duplicateWarning, setDuplicateWarning] = useState<{
     conflict: DuplicateConflict;
@@ -86,15 +89,17 @@ export default function AdminRegionForm() {
   const [fieldsBaseline, setFieldsBaseline] = useState<string | null>(null);
   const [imageBaseline, setImageBaseline] = useState(stableFormValue({ url: "", credit: "" }));
 
-  const fieldsValue = stableFormValue({ name, country, description });
+  const fieldsValue = stableFormValue({ name, country, description, descriptionEn });
   const imageValue = stableFormValue({ url: imgUrl, credit: imgCredit });
+  const fieldsDirty = fieldsBaseline !== null && fieldsValue !== fieldsBaseline;
+  const imageDirty = imageValue !== imageBaseline;
 
   useEffect(() => {
-    setDirty("fields", fieldsBaseline !== null && fieldsValue !== fieldsBaseline);
-  }, [fieldsBaseline, fieldsValue, setDirty]);
+    setDirty("fields", fieldsDirty);
+  }, [fieldsDirty, setDirty]);
   useEffect(() => {
-    setDirty("image", imageValue !== imageBaseline);
-  }, [imageBaseline, imageValue, setDirty]);
+    setDirty("image", imageDirty);
+  }, [imageDirty, setDirty]);
 
   const flash = (m: string) => {
     setNotice(m);
@@ -108,8 +113,12 @@ export default function AdminRegionForm() {
     setName(r.name);
     setCountry(r.country ?? "");
     setDescription(r.description ?? "");
+    setDescriptionEn(r.description_en ?? "");
     setFieldsBaseline(
-      stableFormValue({ name: r.name, country: r.country ?? "", description: r.description ?? "" })
+      stableFormValue({
+        name: r.name, country: r.country ?? "", description: r.description ?? "",
+        descriptionEn: r.description_en ?? "",
+      })
     );
     markClean();
   };
@@ -130,6 +139,22 @@ export default function AdminRegionForm() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
+  useAdminRealtimeRefresh(async () => {
+    try {
+      const [nextRegions] = await Promise.all([
+        getAdminRegionsFlat(),
+        loadRegion(),
+        loadSpots(),
+      ]);
+      setRegions(nextRegions);
+      setGalleryVersion((version) => version + 1);
+      setError(null);
+    } catch (reason) {
+      setError(reason instanceof ApiError ? reason.message : "Live-Aktualisierung fehlgeschlagen.");
+    }
+  }, Boolean(id) && !fieldsDirty && !imageDirty && !busy && pickerOpen === null
+    && duplicateWarning === null && !deleteOpen && selIn.size === 0 && selOut.size === 0);
+
   const spots = useMemo(
     () => allSpots.filter((s) => s.region_id === id),
     [allSpots, id]
@@ -148,7 +173,7 @@ export default function AdminRegionForm() {
     try {
       const patch: Parameters<typeof updateRegion>[1] = { expected_values: {} };
       const expected = patch.expected_values!;
-      const add = (field: "name" | "country" | "description", value: unknown, oldValue: unknown) => {
+      const add = (field: "name" | "country" | "description" | "description_en", value: unknown, oldValue: unknown) => {
         if (stableFormValue(value) === stableFormValue(oldValue)) return;
         (patch as Record<string, unknown>)[field] = value;
         expected[field] = oldValue;
@@ -156,6 +181,7 @@ export default function AdminRegionForm() {
       add("name", name.trim(), region?.name);
       add("country", country.trim() || null, region?.country ?? null);
       add("description", description.trim() || null, region?.description ?? null);
+      add("description_en", descriptionEn.trim() || null, region?.description_en ?? null);
       patch.allow_duplicate = allowDuplicate;
       const updated = Object.keys(expected).length
         ? await updateRegion(id, patch)
@@ -164,11 +190,12 @@ export default function AdminRegionForm() {
       setName(updated.name);
       setCountry(updated.country ?? "");
       setDescription(updated.description ?? "");
+      setDescriptionEn(updated.description_en ?? "");
       setFieldsBaseline(
         stableFormValue({
           name: updated.name,
           country: updated.country ?? "",
-          description: updated.description ?? "",
+          description: updated.description ?? "", descriptionEn: updated.description_en ?? "",
         })
       );
       markClean("fields");
@@ -210,6 +237,7 @@ export default function AdminRegionForm() {
         credit: imgCredit.trim(),
       });
       setRegion(r);
+      setGalleryVersion((version) => version + 1);
       setImgUrl("");
       setImgCredit("");
       setImageBaseline(stableFormValue({ url: "", credit: "" }));
@@ -238,6 +266,7 @@ export default function AdminRegionForm() {
     try {
       const r = await uploadRegionImage(id, file, imgCredit.trim());
       setRegion(r);
+      setGalleryVersion((version) => version + 1);
       setImgCredit("");
       setImageBaseline(stableFormValue({ url: "", credit: "" }));
       markClean("image");
@@ -356,7 +385,7 @@ export default function AdminRegionForm() {
   };
 
   if (!region) {
-    return <div className="mx-auto max-w-[820px] text-ui text-muted">Lädt…</div>;
+    return <div className="text-ui text-muted">Lädt…</div>;
   }
 
   return (
@@ -405,7 +434,7 @@ export default function AdminRegionForm() {
           </label>
         </div>
         <label className="block">
-          <span className={label}>Beschreibung</span>
+          <span className={label}>Beschreibung (Deutsch)</span>
           <Textarea
             className="mt-1.5 min-h-[120px] resize-y"
             value={description}
@@ -414,6 +443,15 @@ export default function AdminRegionForm() {
               setDescription(e.target.value);
             }}
             placeholder="Beschreibung der Region…"
+          />
+        </label>
+        <label className="block">
+          <span className={label}>Beschreibung (English)</span>
+          <Textarea
+            className="mt-1.5 min-h-[120px] resize-y"
+            value={descriptionEn}
+            onChange={(e) => { markDirty("fields"); setDescriptionEn(e.target.value); }}
+            placeholder="English region description…"
           />
         </label>
         <div>
@@ -553,9 +591,13 @@ export default function AdminRegionForm() {
         <div className="mt-3">
           {id && (
             <GalleryManager
+              key={galleryVersion}
               entityType="region"
               entityId={id}
-              onHeroChanged={() => void loadRegion()}
+              onHeroChanged={async () => {
+                const updated = await getAdminRegion(id);
+                setRegion(updated);
+              }}
             />
           )}
         </div>
@@ -574,6 +616,7 @@ export default function AdminRegionForm() {
             } else {
               await loadRegion();
             }
+            setGalleryVersion((version) => version + 1);
             flash("Bild übernommen.");
           }}
         />

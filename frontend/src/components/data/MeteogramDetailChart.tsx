@@ -30,16 +30,16 @@ type Props = {
 const x = (index: number) => index * SLOT + SLOT / 2;
 const y = (value: number, scale: ChartScale, top: number, bottom: number) => bottom - ((value - scale.min) / Math.max(1e-9, scale.max - scale.min)) * (bottom - top);
 const number = (value: number) => Number.isInteger(value) ? String(value) : value.toFixed(1);
-const windAxisScale = (scale: ChartScale, unit: WindUnit): ChartScale => unit === "kts" ? scale : ({ min: scale.min * 0.514444, mid: scale.mid * 0.514444, max: scale.max * 0.514444 });
+const windAxisScale = (scale: ChartScale, unit: WindUnit): ChartScale => unit === "ms" ? ({ min: scale.min * 0.514444, mid: scale.mid * 0.514444, max: scale.max * 0.514444 }) : scale;
 const dayLabel = (date: string) => new Intl.DateTimeFormat("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", timeZone: "UTC" }).format(new Date(`${date}T12:00:00Z`));
 
 function AxisTicks({ scale }: { scale: ChartScale }) {
-  return <span className="flex h-full flex-col justify-between text-xs font-medium tabular-nums text-muted"><span>{number(scale.max)}</span><span>{number(scale.mid)}</span><span>{number(scale.min)}</span></span>;
+  return <span className="flex h-full flex-col justify-between text-caption font-medium tabular-nums text-muted"><span>{number(scale.max)}</span><span>{number(scale.mid)}</span><span>{number(scale.min)}</span></span>;
 }
 
 function AxisRow({ label, unit, scale, className = "" }: { label: string; unit?: string; scale?: ChartScale; className?: string }) {
   return <div className={`flex min-h-0 justify-between gap-2 border-b border-line px-3 py-2 ${className}`}>
-    <span className="text-xs font-semibold leading-tight text-ink">{label}{unit&&<small className="mt-0.5 block font-normal text-muted">{unit}</small>}</span>
+    <span className="text-caption font-semibold leading-tight text-ink">{label}{unit&&<small className="mt-0.5 block font-normal text-muted">{unit}</small>}</span>
     {scale&&<AxisTicks scale={scale}/>} 
   </div>;
 }
@@ -88,7 +88,7 @@ export default function MeteogramDetailChart({ model, selectedAtUtc, setSelected
   const focusSlot=(index:number)=>{const target=hitRefs.current[index];if(target){target.focus();setSelectedAtUtc(model.slots[index].utcKey);}};
   return <div className="grid min-w-0 grid-cols-[104px_minmax(0,1fr)] border-y border-line bg-surface sm:grid-cols-[112px_minmax(0,1fr)]">
     <div className="grid" style={{gridTemplateRows:`46px 42px 86px 104px 136px 44px ${model.showMarine?"94px 70px":"0px 0px"} 54px`}}>
-      <AxisRow label="Tag" className="bg-band/50"/><AxisRow label="Wetter"/><AxisRow label="Niederschlag" unit="mm/h · dynamisch" scale={model.scales.precipitation}/><AxisRow label="Temperatur" unit="°C · dynamisch" scale={model.scales.temperature}/><AxisRow label="Wind" unit={`${windUnit === "ms" ? "m/s" : "kt"} · dynamisch`} scale={displayedWindScale}/><AxisRow label="Windrichtung" unit="kommt aus"/>
+      <AxisRow label="Tag" className="bg-band/50"/><AxisRow label="Wetter"/><AxisRow label="Niederschlag" unit="mm/h · dynamisch" scale={model.scales.precipitation}/><AxisRow label="Temperatur" unit="°C · dynamisch" scale={model.scales.temperature}/><AxisRow label="Wind" unit={`${windUnit === "ms" ? "m/s" : "kn"} · dynamisch`} scale={displayedWindScale}/><AxisRow label="Windrichtung" unit="kommt aus"/>
       {model.showMarine&&<><AxisRow label="Wellenhöhe" unit="m · dynamisch" scale={model.scales.wave}/><AxisRow label="Periode" unit="s" scale={model.scales.period}/></>}
       <AxisRow label="Ortszeit"/>
     </div>
@@ -106,7 +106,7 @@ export default function MeteogramDetailChart({ model, selectedAtUtc, setSelected
         {model.showMarine&&model.slots.map((hour,index)=>hour.period==null?<Missing key={`period-${hour.utcKey}`} x={x(index)} y={(ROW.period.top+ROW.period.bottom)/2}/>:<g key={`period-${hour.utcKey}`}><line x1={x(index)} x2={x(index)} y1={y(hour.period,model.scales.period,ROW.period.top+10,ROW.period.bottom-10)} y2={ROW.period.bottom-10} stroke="var(--sw-teal)" strokeWidth={2}/><circle cx={x(index)} cy={y(hour.period,model.scales.period,ROW.period.top+10,ROW.period.bottom-10)} r={3} fill="var(--sw-surface)" stroke="var(--sw-teal)" strokeWidth={2}/></g>)}
         {model.slots.map((hour,index)=><text key={`time-${hour.utcKey}`} x={x(index)} y={model.showMarine?ROW.time.top+25:500} textAnchor="middle" fontSize={12} fontWeight={hour.utcKey===selectedAtUtc?600:400} fill={hour.utcKey===selectedAtUtc?"var(--sw-ink)":"var(--sw-muted)"}>{hour.localTime}</text>)}
         {selected>=0&&<g><line x1={x(selected)} x2={x(selected)} y1={ROW.header.bottom} y2={model.showMarine?ROW.time.bottom:WITHOUT_MARINE_HEIGHT} stroke="var(--sw-orange)" strokeWidth={2} strokeDasharray="5 4"/><rect x={Math.max(0,x(selected)-40)} y={ROW.header.bottom+2} width={80} height={20} rx={4} fill="var(--sw-surface)" stroke="var(--sw-orange)"/><text x={Math.max(40,x(selected))} y={ROW.header.bottom+16} textAnchor="middle" fontSize={12} fontWeight={600} fill="var(--sw-ink)">{model.slots[selected].localTimeWithOffset}</text></g>}
-        {model.slots.map((hour,index)=><rect key={`hit-${hour.utcKey}`} ref={(el)=>{hitRefs.current[index]=el;}} data-utc={hour.utcKey} tabIndex={0} role="button" aria-label={`${hour.localDate} ${hour.localTimeWithOffset} auswählen`} aria-pressed={hour.utcKey===selectedAtUtc} onClick={()=>setSelectedAtUtc(hour.utcKey)} onKeyDown={(event)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelectedAtUtc(hour.utcKey);}else if(event.key==="ArrowRight"){event.preventDefault();focusSlot(Math.min(index+1,model.slots.length-1));}else if(event.key==="ArrowLeft"){event.preventDefault();focusSlot(Math.max(index-1,0));}}} className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal" x={index*SLOT} y={0} width={SLOT} height={model.showMarine?ROW.time.bottom:WITHOUT_MARINE_HEIGHT} fill="transparent"><title>{hour.localDate} {hour.localTimeWithOffset}</title></rect>)}
+        {model.slots.map((hour,index)=><rect key={`hit-${hour.utcKey}`} ref={(el)=>{hitRefs.current[index]=el;}} data-utc={hour.utcKey} tabIndex={0} role="button" aria-label={`${hour.localDate} ${hour.localTimeWithOffset} auswählen`} aria-pressed={hour.utcKey===selectedAtUtc} onClick={()=>setSelectedAtUtc(hour.utcKey)} onKeyDown={(event)=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();setSelectedAtUtc(hour.utcKey);}else if(event.key==="ArrowRight"){event.preventDefault();focusSlot(Math.min(index+1,model.slots.length-1));}else if(event.key==="ArrowLeft"){event.preventDefault();focusSlot(Math.max(index-1,0));}}} className="cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal" x={index*SLOT} y={0} width={SLOT} height={model.showMarine?ROW.time.bottom:WITHOUT_MARINE_HEIGHT} fill="transparent"><title>{`${hour.localDate} ${hour.localTimeWithOffset}`}</title></rect>)}
       </svg></div>
     </div>
   </div>;
@@ -114,7 +114,7 @@ export default function MeteogramDetailChart({ model, selectedAtUtc, setSelected
 
 export function selectedSummary(hour: NormalizedForecastHour | null, windUnit: WindUnit) {
   if(!hour)return null;
-  const missing="Nicht verfügbar", unit=windUnit==="ms"?"m/s":"kt";
+  const missing="Nicht verfügbar", unit=windUnit==="ms"?"m/s":"kn";
   const spread=hasValidSpread(hour)?`${formatWind(hour.wind_spread!.low!,windUnit)}–${formatWind(hour.wind_spread!.high!,windUnit)} ${unit}`:missing;
   const weatherLabels:Record<string,string>={clear:"Klar",mainly_clear:"Überwiegend klar",partly_cloudy:"Teilweise bewölkt",overcast:"Bedeckt",fog:"Nebel",drizzle:"Nieselregen",rain:"Regen",rain_showers:"Regenschauer",snow:"Schnee",snow_showers:"Schneeschauer",thunderstorm:"Gewitter",unknown:missing};
   return [

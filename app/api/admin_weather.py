@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime, timedelta, timezone
-from typing import Literal
+from typing import Any, Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query
@@ -19,6 +19,11 @@ from app.live import service as live_service
 from app.live.cache import Cache
 from app.live.deps import get_cache
 from app.weather.profiles import WIND_CLIMATOLOGY_V3_NOTE, is_forecast_sector
+from app.weather.usable_directions import (
+    apply_geometry_to_profile,
+    usable_direction_state,
+)
+from app.weather.decision_gates import CAPABILITIES, capability_status
 from app.models import (
     ForecastProcessingJob,
     ForecastSectorGateEvidence,
@@ -48,15 +53,111 @@ router = APIRouter(
 )
 
 
+@router.get("/decision-support/status")
+def decision_support_status(
+    sport: str = Query(default="kitesurf"),
+    region_id: uuid.UUID | None = Query(default=None),
+    horizon_bucket: str = Query(default="0_48h", pattern=r"^(0_48h|48_240h|seasonal)$"),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Read-only, scope-specific product gate report.
+
+    It intentionally does not accept or activate evidence. Review and artifact
+    registration remain separate operational steps, so an inspection request
+    cannot mutate public decision support.
+    """
+    return {
+        "sport": sport,
+        "region_id": str(region_id) if region_id else None,
+        "horizon_bucket": horizon_bucket,
+        "capabilities": {
+            capability: capability_status(
+                db, capability, sport=sport, region_id=region_id,
+                horizon_bucket=horizon_bucket,
+            )
+            for capability in CAPABILITIES
+        },
+    }
+
+
+@router.get("/live-wind/operations")
+def live_wind_operations(
+    days: int = Query(default=14, ge=1, le=180),
+    include_rasters: bool = True,
+    db: Session = Depends(get_db),
+) -> dict:
+    """Internal-only rollout metrics and provider/raster/scheduler doctors."""
+    from app.weather.live_wind_operations import build_live_wind_operations_report
+
+    return build_live_wind_operations_report(
+        db,
+        days=days,
+        include_rasters=include_rasters,
+    )
+
+
+@router.get("/live-wind/jobs")
+def live_wind_jobs(
+    status_filter: Literal[
+        "queued", "processing", "retry_wait", "succeeded", "failed"
+    ] | None = Query(default=None, alias="status"),
+    limit: int = Query(default=50, ge=1, le=500),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Inspect durable shadow evidence; this endpoint is never public."""
+    from app.models import WeatherLiveWindJob
+
+    statement = select(WeatherLiveWindJob).order_by(
+        WeatherLiveWindJob.created_at.desc(), WeatherLiveWindJob.id
+    )
+    if status_filter is not None:
+        statement = statement.where(WeatherLiveWindJob.status == status_filter)
+    rows = list(db.scalars(statement.limit(limit)).all())
+    return {
+        "items": [
+            {
+                "id": str(row.id),
+                "spot_id": str(row.spot_id),
+                "region": row.region_key,
+                "terrain_class": row.terrain_class,
+                "cycle_at": row.cycle_at,
+                "rollout_stage": row.rollout_stage,
+                "status": row.status,
+                "attempt_count": row.attempt_count,
+                "available_at": row.available_at,
+                "claimed_at": row.claimed_at,
+                "finished_at": row.finished_at,
+                "error_class": row.error_class,
+                "product_status": row.product_status,
+                "station_count": row.station_count,
+                "correction_magnitude_ms": row.correction_magnitude_ms,
+                "conflict_index": row.conflict_index,
+                "uncertainty_ms": row.uncertainty_ms,
+                "confidence": row.confidence,
+                "fallback_reason": row.fallback_reason,
+                "duration_ms": row.duration_ms,
+                "baseline_cache_hit": row.baseline_cache_hit,
+                "exclusion_reasons": row.exclusion_reasons,
+                "result": row.result_payload,
+                "diagnostics": row.diagnostics,
+            }
+            for row in rows
+        ],
+        "public_effect": "none",
+    }
+
+
 class WindCellSelection(BaseModel):
     mode: Literal["automatic", "manual"]
     latitude: float | None = Field(default=None, ge=-90, le=90)
     longitude: float | None = Field(default=None, ge=-180, le=180)
 
 
-class WindDirectionSelection(BaseModel):
-    sectors: list[int] = Field(default_factory=list, max_length=16)
-    reviewed: bool = False
+class WindDirectionGeometry(BaseModel):
+    geometry_version: str = Field(min_length=1, max_length=80)
+    start_areas: list[dict[str, Any]] = Field(default_factory=list, max_length=20)
+    exclusions: list[dict[str, Any]] = Field(default_factory=list, max_length=16)
+    conflicts: list[str] = Field(default_factory=list, max_length=40)
     expected_updated_at: datetime | None = None
 
 
@@ -118,66 +219,82 @@ def wind_climatology_v3_status(spot_id: uuid.UUID, db: Session = Depends(get_db)
 
 @router.get("/spots/{spot_id}/wind-climatology-v3/directions")
 def wind_climatology_v3_directions(spot_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    if db.get(Spot, spot_id) is None:
+        raise HTTPException(status_code=404, detail="Spot not found")
     profile = _load(db, spot_id)
-    selected: list[int] = []
-    if profile:
-        for sector in profile.sectors:
-            if not sector.enabled or sector.note != WIND_CLIMATOLOGY_V3_NOTE:
-                continue
-            start, end = round(sector.start_deg % 360, 6), round(sector.end_deg % 360, 6)
-            for index in range(16):
-                if start == round(index * 22.5, 6) and end == round(((index + 1) * 22.5) % 360, 6):
-                    selected.append(index)
-    return {"sectors": sorted(set(selected)), "reviewed": bool(profile and profile.reviewed_at),
-            "reviewed_at": profile.reviewed_at if profile else None,
-            "updated_at": profile.updated_at if profile else None,
-            "convention": "meteorological_from", "sector_count": 16}
+    return {
+        **usable_direction_state(profile),
+        "updated_at": profile.updated_at if profile else None,
+        "convention": "meteorological_from",
+        "sector_count": 16,
+    }
 
 
-@router.put("/spots/{spot_id}/wind-climatology-v3/directions")
-def update_wind_climatology_v3_directions(spot_id: uuid.UUID, body: WindDirectionSelection,
+@router.put("/spots/{spot_id}/wind-climatology-v3/directions/geometry")
+def update_wind_climatology_v3_direction_geometry(spot_id: uuid.UUID, body: WindDirectionGeometry,
     db: Session = Depends(get_db), actor: str = Depends(get_actor)) -> dict:
     if db.get(Spot, spot_id) is None:
         raise HTTPException(status_code=404, detail="Spot not found")
-    if len(set(body.sectors)) != len(body.sectors) or any(i < 0 or i > 15 for i in body.sectors):
-        raise HTTPException(status_code=422, detail="Sectors must be unique indices from 0 to 15")
     profile = _load(db, spot_id) or SpotWeatherProfile(spot_id=spot_id)
     if profile.id and body.expected_updated_at:
         loaded = profile.updated_at if profile.updated_at.tzinfo else profile.updated_at.replace(tzinfo=timezone.utc)
         expected = body.expected_updated_at if body.expected_updated_at.tzinfo else body.expected_updated_at.replace(tzinfo=timezone.utc)
         if loaded != expected:
-            raise HTTPException(status_code=409, detail="Die Windrichtungen wurden zwischenzeitlich geändert.")
-    before = {"reviewed": bool(profile.reviewed_at), "windows": [
-        [s.start_deg, s.end_deg] for s in profile.sectors
-        if s.enabled and s.note == WIND_CLIMATOLOGY_V3_NOTE]}
+            raise HTTPException(status_code=409, detail="Die Richtungsgeometrie wurde zwischenzeitlich geändert.")
+    before = usable_direction_state(profile)
     db.add(profile)
-    profile.sectors = [sector for sector in profile.sectors if is_forecast_sector(sector)]
-    # Flush removals before recreating identical V3 windows; otherwise the
-    # versioned unique constraint can observe INSERT before orphan DELETE.
+    geometry = body.model_dump(exclude={"expected_updated_at"})
+    result = apply_geometry_to_profile(profile, geometry)
+    profile.updated_at = datetime.now(timezone.utc)
     db.flush()
-    profile.sectors.extend(SpotWeatherSector(start_deg=i * 22.5,
-        end_deg=((i + 1) * 22.5) % 360, speed_factor=1, direction_offset_deg=0,
-        version=1, enabled=True, note=WIND_CLIMATOLOGY_V3_NOTE) for i in sorted(body.sectors))
-    profile.reviewed_at = datetime.now(timezone.utc) if body.reviewed else None
-    db.flush()
-    after = {"reviewed": body.reviewed, "windows": [
-        [s.start_deg, s.end_deg] for s in profile.sectors
-        if s.note == WIND_CLIMATOLOGY_V3_NOTE]}
-    effective_changed = before != after
+    after = usable_direction_state(profile)
+    effective_changed = (
+        before.get("windows") != after.get("windows")
+        or before.get("effective") != after.get("effective")
+    )
     run = None; created = False
-    if effective_changed:
-        record_audit(db, spot_id, "wind_climatology_v3_directions", {"before": before, "after": after}, actor)
-        db.flush()
-        if body.reviewed:
-            from app.wind_climatology.v3_service import enqueue
-            run, created = enqueue(db, spot_id)
-        else:
-            db.commit()
+    record_audit(db, spot_id, "usable_directions_geometry", {
+        "before": {"status": before.get("status"), "effective": before.get("effective"), "sectors": before.get("sectors")},
+        "after": {"status": after.get("status"), "effective": after.get("effective"), "sectors": after.get("sectors"), "missing": result.missing},
+    }, actor)
+    db.flush()
+    if effective_changed and after["effective"]:
+        from app.wind_climatology.v3_service import enqueue
+        run, created = enqueue(db, spot_id)
     else:
         db.commit()
     db.refresh(profile)
-    return {"sectors": sorted(body.sectors), "reviewed": bool(profile.reviewed_at),
-        "reviewed_at": profile.reviewed_at, "updated_at": profile.updated_at,
+    return {**usable_direction_state(profile), "updated_at": profile.updated_at,
+        "run": None if run is None else {"id": str(run.id), "status": run.status, "created": created},
+        "public_effect": "none"}
+
+
+@router.post("/spots/{spot_id}/wind-climatology-v3/directions/recalculate")
+def recalculate_wind_climatology_v3_directions(
+    spot_id: uuid.UUID,
+    db: Session = Depends(get_db),
+    actor: str = Depends(get_actor),
+) -> dict:
+    profile = _load(db, spot_id)
+    if profile is None:
+        raise HTTPException(status_code=404, detail="Weather profile not found")
+    before = usable_direction_state(profile)
+    result = apply_geometry_to_profile(profile, profile.usable_direction_geometry or {})
+    profile.updated_at = datetime.now(timezone.utc)
+    record_audit(db, spot_id, "usable_directions_recalculated", {
+        "before": {"status": before.get("status"), "effective": before.get("effective"), "sectors": before.get("sectors")},
+        "after": {"status": result.status, "sectors": result.sectors, "missing": result.missing},
+    }, actor)
+    db.flush()
+    run = None; created = False
+    state = usable_direction_state(profile)
+    if state["effective"] and (before.get("windows") != state["windows"] or not before.get("effective")):
+        from app.wind_climatology.v3_service import enqueue
+        run, created = enqueue(db, spot_id)
+    else:
+        db.commit()
+    db.refresh(profile)
+    return {**usable_direction_state(profile), "updated_at": profile.updated_at,
         "run": None if run is None else {"id": str(run.id), "status": run.status, "created": created},
         "public_effect": "none"}
 
@@ -347,21 +464,25 @@ class WeatherProfileIn(BaseModel):
         "coordinates"
     )
     physics_version: str = Field(default="wind-v1", max_length=40)
-    reviewed: bool = False
     active: bool = True
     sectors: list[SectorIn] = Field(default_factory=list)
     expected_updated_at: datetime | None = None
 
 
 class WeatherStationIn(BaseModel):
-    provider: Literal["dwd", "dmi", "knmi"]
+    provider: Literal["dwd", "dmi", "knmi", "awc_metar"]
     provider_station_id: str = Field(min_length=1, max_length=80)
+    wigos_id: str | None = Field(default=None, max_length=80)
+    icao_id: str | None = Field(default=None, max_length=16)
     name: str | None = Field(default=None, max_length=160)
     latitude: float = Field(ge=-90, le=90)
     longitude: float = Field(ge=-180, le=180)
     distance_km: float | None = Field(default=None, ge=0, le=100)
     active: bool = True
     elevation_m: float | None = None
+    measurement_height_m: float | None = Field(default=None, ge=0, le=300)
+    license: str | None = Field(default=None, max_length=160)
+    provenance: dict = Field(default_factory=dict)
     setting_class: Literal["coastal", "inland", "unknown"] = "unknown"
     exposure_status: Literal["passed", "limited", "failed", "unknown"] = "unknown"
     representativeness_status: Literal["passed", "failed", "unreviewed"] = "unreviewed"
@@ -422,7 +543,6 @@ def _view(profile: SpotWeatherProfile) -> dict:
         "water_reference": profile.water_reference,
         "quality_tier": profile.quality_tier,
         "physics_version": profile.physics_version,
-        "reviewed_at": profile.reviewed_at.isoformat() if profile.reviewed_at else None,
         "updated_at": profile.updated_at.isoformat(),
         "active": profile.active,
         "sectors": [
@@ -485,9 +605,7 @@ def list_profiles(
             else (
                 "coordinates"
                 if profile.quality_tier == "coordinates"
-                else "advanced_released"
-                if profile.quality_tier == "advanced" and profile.reviewed_at
-                else "advanced_draft"
+                else "advanced"
                 if profile.quality_tier == "advanced"
                 else "complete"
                 if not missing
@@ -506,9 +624,8 @@ def list_profiles(
                 "profile_state": profile_state,
                 "missing": missing,
                 "active": profile.active if profile else False,
-                "reviewed_at": profile.reviewed_at.isoformat()
-                if profile and profile.reviewed_at
-                else None,
+                "direction_status": usable_direction_state(profile)["status"],
+                "direction_missing": usable_direction_state(profile)["missing"],
                 "updated_at": profile.updated_at.isoformat() if profile else None,
             }
         )
@@ -579,6 +696,7 @@ def put_profile(
         .options(selectinload(SpotWeatherProfile.sectors))
         .with_for_update()
     ) or SpotWeatherProfile(spot_id=spot_id)
+    directions_were_effective = usable_direction_state(profile)["effective"]
     if _enabled_sector_identities(body.sectors) != _enabled_sector_identities(
         profile.sectors
     ):
@@ -626,15 +744,10 @@ def put_profile(
             field,
             value.model_dump() if isinstance(value, ReferencePointIn) else value,
         )
-    profile.reviewed_at = datetime.now(timezone.utc) if body.reviewed else None
     # Relationship-only edits would otherwise leave the profile revision
     # unchanged and defeat expected_updated_at on the next editor request.
     profile.updated_at = datetime.now(timezone.utc)
-    v3_sectors = [
-        sector for sector in profile.sectors
-        if sector.note == WIND_CLIMATOLOGY_V3_NOTE
-    ]
-    profile.sectors = v3_sectors
+    profile.sectors = []
     # Candidate rows are versioned and may be posted back unchanged. Retire the
     # old correction rows before inserting their replacements with the same key.
     db.flush()
@@ -658,6 +771,11 @@ def put_profile(
         actor,
     )
     db.commit()
+    directions_are_effective = usable_direction_state(profile)["effective"]
+    if directions_are_effective and not directions_were_effective:
+        from app.wind_climatology.v3_service import enqueue
+
+        enqueue(db, spot_id)
     from app.live.public_cache import invalidate_public_weather
 
     invalidate_public_weather(cache, spot_id)
@@ -892,7 +1010,12 @@ def put_station(
         provider=body.provider,
         provider_station_id=body.provider_station_id,
     )
+    provider_metadata = {
+        "wigos_id", "icao_id", "measurement_height_m", "license", "provenance"
+    }
     for field, value in body.model_dump().items():
+        if field in provider_metadata and field not in body.model_fields_set:
+            continue
         setattr(station, field, value)
     spot_lat, spot_lon = live_service._spot_coords(spot)
     station.distance_km = live_service.distance_km(spot_lat, spot_lon, body.latitude, body.longitude)
@@ -903,7 +1026,11 @@ def put_station(
     }, getattr(actor, "email", None) or str(actor))
     db.commit()
     db.refresh(station)
-    return {"id": str(station.id), **body.model_dump()}
+    return {
+        "id": str(station.id),
+        **body.model_dump(),
+        **{field: getattr(station, field) for field in provider_metadata},
+    }
 
 
 @router.get("/spots/{spot_id}/calibration")
@@ -928,7 +1055,15 @@ def get_calibration(spot_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
                 "id": str(s.id),
                 "provider": s.provider,
                 "provider_station_id": s.provider_station_id,
+                "wigos_id": s.wigos_id,
+                "icao_id": s.icao_id,
                 "name": s.name,
+                "latitude": s.latitude,
+                "longitude": s.longitude,
+                "elevation_m": s.elevation_m,
+                "measurement_height_m": s.measurement_height_m,
+                "license": s.license,
+                "provenance": s.provenance,
                 "distance_km": s.distance_km,
                 "active": s.active,
                 "recommended": s.recommended, "approved": s.approved, "blocked": s.blocked,
@@ -1012,6 +1147,88 @@ def verification_runs(limit: int = Query(default=10, ge=1, le=50), db: Session =
                 "computed_at": row.computed_at.isoformat(),
             }
             for row in gates
+        ],
+    }
+
+
+@router.get("/spots/{spot_id}/station-selection")
+def station_selection(
+    spot_id: uuid.UUID,
+    wind_direction_deg: float | None = Query(default=None, ge=0, lt=360),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Explain every candidate, hard exclusion and weight; computes no correction."""
+    from app.weather.station_selection import select_stations_for_spot
+
+    try:
+        return select_stations_for_spot(
+            db, spot_id, wind_direction_deg=wind_direction_deg
+        ).payload()
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Spot not found")
+
+
+@router.get("/observation-coverage")
+def observation_coverage(db: Session = Depends(get_db)) -> dict:
+    """Configured public-station coverage and current sanitized import errors."""
+    from app.weather.coverage import build_database_coverage_report
+
+    return build_database_coverage_report(db)
+
+
+@router.get("/stations/{station_id}/model-residuals")
+def station_model_residuals(
+    station_id: uuid.UUID,
+    limit: int = Query(default=50, ge=1, le=500),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Reproducible station-minus-raw-model evidence; never a served correction."""
+    from app.models import WeatherStationModelResidual
+
+    if db.get(WeatherStation, station_id) is None:
+        raise HTTPException(status_code=404, detail="Weather station not found")
+    rows = db.scalars(
+        select(WeatherStationModelResidual)
+        .where(WeatherStationModelResidual.station_id == station_id)
+        .order_by(
+            WeatherStationModelResidual.observed_at.desc(),
+            WeatherStationModelResidual.created_at.desc(),
+        )
+        .limit(limit)
+    ).all()
+    return {
+        "station_id": str(station_id),
+        "items": [
+            {
+                "id": str(row.id),
+                "observation_id": str(row.observation_id),
+                "analysis_id": row.analysis_id,
+                "calculation_version": row.calculation_version,
+                "baseline_version": row.baseline_version,
+                "analyzed_at": row.analyzed_at.isoformat(),
+                "observed_at": row.observed_at.isoformat(),
+                "model_runs": row.model_runs,
+                "model_members": row.model_members,
+                "raw_model_vector": row.raw_model_vector,
+                "expected_station_vector": row.expected_station_vector,
+                "measurement_vector": row.measurement_vector,
+                "residual_vector": row.residual_vector,
+                "gust_evidence": row.gust_evidence,
+                "station_profile_id": (
+                    str(row.station_profile_id) if row.station_profile_id else None
+                ),
+                "station_profile_version": row.station_profile_version,
+                "physics_version": row.physics_version,
+                "physics_applied": row.physics_applied,
+                "model_member_count": row.model_member_count,
+                "representativeness_uncertainty": (
+                    row.representativeness_uncertainty
+                ),
+                "qc_status": row.qc_status,
+                "qc_reasons": row.qc_reasons,
+                "configuration": row.configuration,
+            }
+            for row in rows
         ],
     }
 
@@ -1125,6 +1342,10 @@ def activate_sectors(
 @router.get("/spots/{spot_id}/operations")
 def weather_wave_operations(spot_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
     """Read model, cell, validation, job and publication state without implying inactive layers are live."""
+    from app.config import get_settings
+    from app.spatial_fields.forecast_profile import wave_model_keys
+    from app.spatial_fields.spot_forecast import active_wave_publication_ids
+
     spot = db.get(Spot, spot_id)
     if spot is None:
         raise HTTPException(status_code=404, detail="Spot not found")
@@ -1137,6 +1358,11 @@ def weather_wave_operations(spot_id: uuid.UUID, db: Session = Depends(get_db)) -
     calibration = get_calibration(spot_id, db)
     marine = ((snapshot.internal or {}).get("marine") if snapshot else None) or {}
     profile = getattr(spot, "weather_profile", None)
+    settings = get_settings()
+    wave_publication_ids = active_wave_publication_ids(db, settings=settings)
+    wave_public = bool(
+        settings.wave_field_public_enabled and wave_publication_ids
+    )
     return {
         "spot_id": str(spot_id),
         "public_point_forecast": {"enabled": True, "path": "open_meteo_transition", "observation_type": "forecast"},
@@ -1155,7 +1381,19 @@ def weather_wave_operations(spot_id: uuid.UUID, db: Session = Depends(get_db)) -
         "jobs": [_job_view(job) for job in jobs],
         "layers": {
             "wind_field": {"public": False, "reason": "No gridded provider publication configured"},
-            "wave_field": {"public": False, "reason": "Copernicus credentials/licence and ingestion decision required"},
+            "wave_field": {
+                "public": wave_public,
+                "reason": (
+                    None
+                    if wave_public
+                    else "No active EWAM/GWAM/GFS-Wave publication is available."
+                    if settings.wave_field_public_enabled
+                    else "Wave-field publication is disabled."
+                ),
+                "models": list(wave_model_keys(settings)),
+                "active_publication_ids": list(wave_publication_ids),
+                "verification": "parallel_shadow",
+            },
             "nearshore": {"public": False, "reason": "Bathymetry and holdout validation gates not passed"},
         },
     }
@@ -1164,19 +1402,24 @@ def weather_wave_operations(spot_id: uuid.UUID, db: Session = Depends(get_db)) -
 @router.post("/spots/{spot_id}/station/auto")
 def auto_station(
     spot_id: uuid.UUID,
-    provider: Literal["dwd", "dmi"] = "dwd",
+    provider: Literal["dwd", "dmi", "awc_metar"] = "dwd",
     db: Session = Depends(get_db), actor: Principal = Depends(get_actor),
 ) -> dict:
-    """Select the nearest wind-capable official station; an operator still sees the choice."""
+    """Recommend catalogue entries for operator setup, not runtime analysis selection."""
     from app.config import get_settings
     from app.weather.providers.common import nearest_stations
-    from app.weather.providers import dmi, dwd
+    from app.weather.providers import awc_metar, dmi, dwd
 
     spot = db.get(Spot, spot_id)
     if spot is None:
         raise HTTPException(status_code=404, detail="Spot not found")
     lat, lon = live_service._spot_coords(spot)
-    catalogue = dwd.fetch_stations() if provider == "dwd" else dmi.fetch_stations()
+    catalog_fetchers = {
+        "dwd": dwd.fetch_stations,
+        "dmi": dmi.fetch_stations,
+        "awc_metar": awc_metar.fetch_stations,
+    }
+    catalogue = catalog_fetchers[provider]()
     candidates = nearest_stations(
         lat, lon, catalogue, limit=3, max_km=get_settings().weather_station_match_max_km
     )
@@ -1201,6 +1444,11 @@ def auto_station(
     )
     station.distance_km, station.active = round(distance, 3), True
     station.elevation_m = selected.elevation_m
+    station.wigos_id = selected.wigos_id
+    station.icao_id = selected.icao_id
+    station.measurement_height_m = selected.measurement_height_m
+    station.license = selected.license
+    station.provenance = selected.provenance
     station.recommended = True
     station.approved = False
     station.representativeness_status = "unreviewed"

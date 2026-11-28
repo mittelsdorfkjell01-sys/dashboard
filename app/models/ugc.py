@@ -103,6 +103,14 @@ class LocalTip(Base, TimestampMixin):
         Boolean, nullable=False, server_default=text("false")
     )
     ip_hash: Mapped[str | None] = mapped_column(String(64))
+    # Set the first time the author changes the text, and on every later edit.
+    # NULL means "as written". A timestamp, not a flag, so the marker can say
+    # when — see migration 0098.
+    edited_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # SHA-256 of a one-time secret handed to an anonymous author at creation,
+    # so they can withdraw their own comment without an account. The secret
+    # itself is never stored — see migration 0099.
+    withdraw_token_hash: Mapped[str | None] = mapped_column(String(64))
 
     __table_args__ = (
         CheckConstraint(
@@ -180,7 +188,7 @@ class SpotSubmission(Base, TimestampMixin):
 
     __table_args__ = (
         CheckConstraint(
-            "status IN ('pending', 'approved', 'rejected', 'merged')",
+            "status IN ('pending', 'approved', 'rejected', 'merged', 'withdrawn')",
             name="ck_spot_submissions_status",
         ),
         Index("ix_submission_status", "status"),

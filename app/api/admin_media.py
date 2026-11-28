@@ -13,16 +13,23 @@ of the back office and is absent entirely from the public deployment
 from __future__ import annotations
 
 import logging
+import json
+import queue
+import threading
 import uuid
+from collections.abc import Callable, Iterator
+from urllib.parse import urlsplit
+
+import httpx
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
+from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
-logger = logging.getLogger(__name__)
-
 from app.auth.deps import require_role
-from app.db.session import get_db
+from app.config import get_settings
+from app.db.session import SessionLocal, get_db
 from app.media import adopt as media_adopt
 from app.media import gallery as media_gallery
 from app.media import search as media_search
@@ -30,11 +37,69 @@ from app.media import worklist as media_worklist_module
 from app.media.providers import NEARBY, PROVIDER_KEYS
 from app.models import Region, Spot
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter(
     prefix="/admin/media",
     tags=["admin-media"],
     dependencies=[Depends(require_role("admin", "curator"))],
 )
+
+_WIKIMEDIA_THUMB_MAX_BYTES = 8 * 1024 * 1024
+_THUMB_MIME_TYPES = {
+    "image/jpeg", "image/png", "image/webp", "image/avif", "image/gif",
+}
+
+
+@router.get("/thumbnail")
+def wikimedia_thumbnail(url: str = Query(..., max_length=2048)) -> Response:
+    """Serve Commons thumbnails with our descriptive User-Agent when hotlinks fail."""
+    try:
+        parsed = urlsplit(url)
+        allowed = (
+            parsed.scheme == "https"
+            and parsed.hostname == "upload.wikimedia.org"
+            and parsed.port is None
+            and parsed.username is None
+            and parsed.password is None
+            and parsed.path.startswith("/wikipedia/commons/thumb/")
+            and not parsed.query
+            and not parsed.fragment
+        )
+    except ValueError:
+        allowed = False
+    if not allowed:
+        raise HTTPException(status_code=400, detail="Ungültige Wikimedia-Vorschau-URL.")
+
+    try:
+        with httpx.stream(
+            "GET", url,
+            headers={"User-Agent": get_settings().wikimedia_user_agent},
+            timeout=15.0,
+            follow_redirects=False,
+        ) as upstream:
+            upstream.raise_for_status()
+            mime = upstream.headers.get("content-type", "").split(";", 1)[0].lower()
+            if mime not in _THUMB_MIME_TYPES:
+                raise HTTPException(status_code=502, detail="Bildformat der Vorschau ist nicht verfügbar.")
+            length = upstream.headers.get("content-length", "")
+            if length.isdigit() and int(length) > _WIKIMEDIA_THUMB_MAX_BYTES:
+                raise HTTPException(status_code=502, detail="Vorschaubild ist zu groß.")
+            chunks: list[bytes] = []
+            total = 0
+            for chunk in upstream.iter_bytes(64 * 1024):
+                total += len(chunk)
+                if total > _WIKIMEDIA_THUMB_MAX_BYTES:
+                    raise HTTPException(status_code=502, detail="Vorschaubild ist zu groß.")
+                chunks.append(chunk)
+    except httpx.HTTPError as exc:
+        logger.warning("Wikimedia thumbnail request failed: %s", type(exc).__name__)
+        raise HTTPException(status_code=502, detail="Vorschaubild konnte nicht geladen werden.") from exc
+
+    return Response(
+        content=b"".join(chunks), media_type=mime,
+        headers={"Cache-Control": "private, max-age=86400", "X-Content-Type-Options": "nosniff"},
+    )
 
 
 @router.get("/search")
@@ -114,6 +179,14 @@ def adopt_media(
     is re-resolved from the provider here. A duplicate hero is refused with 409
     so the client can tell it apart from a validation problem.
     """
+    return _adopt_media(body, db)
+
+
+def _adopt_media(
+    body: AdoptRequest,
+    db: Session,
+    progress: Callable[[int, str], None] | None = None,
+) -> dict:
     try:
         outcome = media_adopt.adopt(
             db,
@@ -123,6 +196,7 @@ def adopt_media(
             provider=body.provider,
             external_id=body.external_id,
             focal=body.focal.model_dump() if body.focal else None,
+            progress=progress,
         )
     except LookupError:
         raise HTTPException(status_code=404, detail="Eintrag nicht gefunden.")
@@ -163,6 +237,50 @@ def adopt_media(
         "demoted_hero": outcome.demoted_hero,
         "warnings": outcome.warnings,
     }
+
+
+@router.post("/adopt/stream")
+def adopt_media_stream(body: AdoptRequest) -> StreamingResponse:
+    """Stream real adoption milestones while one authenticated request runs."""
+    events: queue.Queue[dict] = queue.Queue()
+
+    def report(percent: int, message: str) -> None:
+        events.put({"type": "progress", "percent": percent, "message": message})
+
+    def run() -> None:
+        try:
+            # Streaming outlives the request dependency scope, so own the DB
+            # session in this worker until the catalogue commit has finished.
+            with SessionLocal() as db:
+                result = _adopt_media(body, db, progress=report)
+            events.put({"type": "result", "result": result})
+        except HTTPException as exc:
+            detail = exc.detail
+            message = detail if isinstance(detail, str) else detail.get("message", "Übernahme fehlgeschlagen.")
+            events.put({
+                "type": "error", "status": exc.status_code,
+                "message": message, "detail": detail,
+            })
+        except Exception:
+            logger.exception("streamed adopt failed for %s:%s", body.provider, body.external_id)
+            events.put({"type": "error", "status": 500, "message": "Übernahme fehlgeschlagen. Bitte erneut versuchen."})
+
+    def stream() -> Iterator[str]:
+        yield json.dumps({"type": "progress", "percent": 0, "message": "Bild wird vorbereitet…"}, ensure_ascii=False) + "\n"
+        threading.Thread(target=run, daemon=True).start()
+        while True:
+            try:
+                event = events.get(timeout=10)
+            except queue.Empty:
+                event = {"type": "heartbeat"}
+            yield json.dumps(event, ensure_ascii=False) + "\n"
+            if event["type"] in ("result", "error"):
+                break
+
+    return StreamingResponse(
+        stream(), media_type="application/x-ndjson",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
+    )
 
 
 @router.post("/verify-sources")
@@ -231,6 +349,11 @@ def promote_gallery_image(image_id: uuid.UUID, db: Session = Depends(get_db)) ->
         return media_gallery.promote_to_hero(db, image_id)
     except LookupError:
         raise HTTPException(status_code=404, detail="Bild nicht gefunden.")
+    except media_adopt.DuplicateHeroError as exc:
+        raise HTTPException(
+            status_code=409,
+            detail={"code": "duplicate_hero", "message": str(exc), "usages": exc.usages},
+        )
     except media_gallery.GalleryError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
 

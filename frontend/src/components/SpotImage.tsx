@@ -1,4 +1,14 @@
+import { useEffect, useRef, useState } from "react";
+import { useImageReveal } from "../lib/useImageReveal";
 import { cardHotlinkSrcSet, hostedSrcSet, objectPosition, unsplashSized } from "../lib/heroSource";
+
+// Start a below-fold card while it is still roughly one mobile viewport away.
+// The URL remains absent for genuinely distant catalogue rows, and the image
+// keeps native `loading="lazy"`, so the active hero retains network priority.
+// At 100px the request only began once a rider had almost reached the card;
+// that was visibly too late on a mobile connection, especially for older
+// hosted spot photos that do not yet have responsive derivatives.
+const CARD_LOAD_MARGIN = "600px 0px";
 
 /**
  * A spot's image with a branded fallback. When `src` is empty (a seed spot with
@@ -29,6 +39,46 @@ export default function SpotImage({
   /** Smaller type for tight cards (map popup / strip). */
   compact?: boolean;
 }) {
+  const placeholderRef = useRef<HTMLDivElement | null>(null);
+  const [shouldLoad, setShouldLoad] = useState(eager);
+  const reveal = useImageReveal(src ?? undefined);
+
+  // Native loading="lazy" deliberately starts well before an image reaches the
+  // viewport. That is useful for ordinary pages, but disastrous for this dense
+  // catalogue when a legacy hero is several megabytes. Keep the image URL out
+  // of the DOM until the card is genuinely close; the aspect-ratio wrapper in
+  // SpotCard/RegionTile already reserves its space, so this does not add CLS.
+  useEffect(() => {
+    if (eager || shouldLoad || !src) return;
+    const placeholder = placeholderRef.current;
+    if (!placeholder || !("IntersectionObserver" in window)) {
+      setShouldLoad(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setShouldLoad(true);
+        observer.disconnect();
+      },
+      { rootMargin: CARD_LOAD_MARGIN },
+    );
+    observer.observe(placeholder);
+    return () => observer.disconnect();
+  }, [eager, shouldLoad, src]);
+
+  if (src && !shouldLoad) {
+    return (
+      <div
+        ref={placeholderRef}
+        role="img"
+        aria-label={name}
+        data-deferred-spot-image
+        className={`h-full w-full bg-band ${className}`}
+      />
+    );
+  }
+
   if (src) {
     const hotlinked = cardHotlinkSrcSet(src);
     const srcSet = hotlinked ?? hostedSrcSet(src, width);
@@ -41,7 +91,8 @@ export default function SpotImage({
         alt={name}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
-        className={`h-full w-full object-cover ${className}`}
+        {...reveal}
+        className={`swd-img-reveal h-full w-full object-cover ${className}`}
         style={{
           objectPosition: objectPosition(focal),
           transform: safeRotation
@@ -59,7 +110,7 @@ export default function SpotImage({
     >
       <span
         className={`font-semibold leading-tight text-ink-soft ${
-          compact ? "text-label" : "text-body"
+          compact ? "text-ui" : "text-body"
         }`}
       >
         {name}
@@ -67,7 +118,7 @@ export default function SpotImage({
       {region && (
         <span
           className={`leading-tight text-muted ${
-            compact ? "text-sz-10" : "text-sz-11"
+            compact ? "text-micro" : "text-caption"
           }`}
         >
           {region}

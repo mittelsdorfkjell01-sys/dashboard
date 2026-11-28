@@ -1,0 +1,275 @@
+import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
+
+/**
+ * The spot map's ground (2026-11-28: the same look as /map, "Schiefer und
+ * Sand"): ONE mid-tone map for both themes — sand-grey land with a soft
+ * relief, a sea that deepens from pale shallows to slate blue (Mapzen
+ * terrain tiles), muted streets and dark names. The card, sheets and
+ * controls around it still follow the theme; the map does not.
+ *
+ * Before: an Apple-like light map (2026-11-17) that turned dark and subdued
+ * in dark mode (2026-11-22), with four layers Karte/Gelände/Luftbild/Globus
+ * (2026-11-27). Relief is now part of Karte, so the layers are Karte or
+ * Luftbild, each flat or as a globe — as on /map.
+ *
+ * Vector tiles from OpenFreeMap (OpenMapTiles schema) — free, keyless and
+ * without request limits; glyphs come from the same host. Basemap POIs are
+ * not drawn: the map's own pins (OpenStreetMap via Overpass) are the only
+ * places on it.
+ */
+const TILES_URL = "https://tiles.openfreemap.org/planet";
+const GLYPHS_URL = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
+
+const FONT = ["Noto Sans Regular"];
+const FONT_BOLD = ["Noto Sans Bold"];
+const FONT_ITALIC = ["Noto Sans Italic"];
+
+const NAME: ExpressionSpecification = ["coalesce", ["get", "name:de"], ["get", "name"]];
+
+/** Schiefer und Sand at street level; land, water and coast as on /map
+ *  (public-map/mapStyle.ts `GROUND`). */
+const MID = {
+  land: "#BDB6A8",
+  urban: "#B6AFA1",
+  park: "#AFB19C",
+  wood: "#A9AC95",
+  sand: "#CBC3AE",
+  water: "#A3C2D3",
+  waterLine: "#7D96A6",
+  building: "#ADA699",
+  buildingEdge: "#9F988B",
+  roadCase: "#A69F91",
+  road: "#D9D3C6",
+  highway: "#E3CC8F",
+  highwayCase: "#B8A06A",
+  rail: "#9C958A",
+  path: "#A39C8F",
+  label: "#2B2722",
+  labelSoft: "#4F4940",
+  waterLabel: "#21425A",
+  halo: "rgba(214,208,195,0.85)",
+};
+
+/** Sea depth, as on /map: pale shallows to slate blue; land stays clear. */
+const SEA_DEPTH: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
+  -6000, "#3B5F7B", -2000, "#4A7391", -200, "#5F8AA6", -30, "#7EA6BE", -5, "#94B7CB", 0, "#A3C2D3", 0.5, "rgba(0,0,0,0)"];
+
+const roadWidth = (base: number, z18: number): ExpressionSpecification =>
+  ["interpolate", ["exponential", 1.6], ["zoom"], 10, base, 18, z18];
+
+const roadClass = (...classes: string[]): ExpressionSpecification =>
+  ["match", ["get", "class"], classes, true, false];
+
+/** Karte or Luftbild, either flat or as a globe (2026-11-28, as on /map). */
+export type MapGround = "map" | "satellite";
+export interface MapView { ground: MapGround; globe: boolean }
+
+const DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+const IMAGERY_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+
+export function standardStyle(view: MapView = { ground: "map", globe: false }): StyleSpecification {
+  const style = view.ground === "satellite" ? satelliteStyle() : groundStyle();
+  if (!view.globe) return style;
+  style.projection = { type: "globe" };
+  style.sky = { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] };
+  return style;
+}
+
+/** "I · Luftbild klar": imagery a touch brighter and clearer, a fine light
+ *  coast line, main roads and white names with a dark halo. */
+function satelliteStyle(): StyleSpecification {
+  const halo = "rgba(0,0,0,0.6)";
+  return {
+    version: 8,
+    glyphs: GLYPHS_URL,
+    sources: {
+      base: { type: "vector", url: TILES_URL },
+      imagery: { type: "raster", tiles: [IMAGERY_URL], tileSize: 256, maxzoom: 19 },
+    },
+    layers: [
+      { id: "ground", type: "background", paint: { "background-color": "#2A3A44" } },
+      {
+        id: "imagery", type: "raster", source: "imagery",
+        paint: {
+          "raster-brightness-min": 0.06, "raster-contrast": 0.12, "raster-saturation": 0.22,
+        },
+      },
+      {
+        id: "coast", type: "line", source: "base", "source-layer": "water",
+        paint: { "line-color": "rgba(255,255,255,0.7)", "line-width": 0.8 },
+      },
+      {
+        id: "road-major", type: "line", source: "base", "source-layer": "transportation", minzoom: 8,
+        filter: roadClass("primary", "secondary", "tertiary", "motorway", "trunk"),
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#FFFFFF", "line-opacity": 0.5, "line-width": roadWidth(1, 12) },
+      },
+      {
+        id: "water-name", type: "symbol", source: "base", "source-layer": "water_name",
+        layout: { "text-field": NAME, "text-font": FONT_ITALIC, "text-size": 13, "text-max-width": 8 },
+        paint: { "text-color": "#FFFFFF", "text-halo-color": halo, "text-halo-width": 1.4 },
+      },
+      {
+        id: "place", type: "symbol", source: "base", "source-layer": "place", minzoom: 9,
+        filter: roadClass("village", "town", "city", "suburb", "hamlet"),
+        layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": 13, "text-max-width": 8 },
+        paint: { "text-color": "#FFFFFF", "text-halo-color": halo, "text-halo-width": 1.5 },
+      },
+    ],
+  };
+}
+
+function groundStyle(): StyleSpecification {
+  const C = MID;
+  return {
+    version: 8,
+    glyphs: GLYPHS_URL,
+    sources: {
+      base: { type: "vector", url: TILES_URL },
+      dem: { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", maxzoom: 15 },
+    },
+    layers: [
+      { id: "land", type: "background", paint: { "background-color": C.land } },
+      // Relief first, so land fills and water lie over it: it shapes the land
+      // and stays out of the sea.
+      {
+        id: "relief", type: "hillshade", source: "dem",
+        paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": "rgba(70,56,36,0.42)", "hillshade-highlight-color": "rgba(255,255,255,0.26)", "hillshade-accent-color": "rgba(0,0,0,0)" },
+      },
+      {
+        id: "urban", type: "fill", source: "base", "source-layer": "landuse",
+        filter: roadClass("residential", "commercial", "retail", "industrial", "suburb", "neighbourhood"),
+        paint: { "fill-color": C.urban, "fill-opacity": 0.7 },
+      },
+      {
+        id: "wood", type: "fill", source: "base", "source-layer": "landcover",
+        filter: roadClass("wood", "forest"),
+        paint: { "fill-color": C.wood, "fill-opacity": 0.75 },
+      },
+      {
+        id: "grass", type: "fill", source: "base", "source-layer": "landcover",
+        filter: roadClass("grass", "meadow", "scrub", "wetland"),
+        paint: { "fill-color": C.park, "fill-opacity": 0.8 },
+      },
+      {
+        id: "sand", type: "fill", source: "base", "source-layer": "landcover",
+        filter: roadClass("sand", "beach"),
+        paint: { "fill-color": C.sand },
+      },
+      { id: "park", type: "fill", source: "base", "source-layer": "park", paint: { "fill-color": C.park, "fill-opacity": 0.7 } },
+      {
+        id: "pitch", type: "fill", source: "base", "source-layer": "landuse",
+        filter: roadClass("pitch", "stadium", "playground", "cemetery", "garden"),
+        paint: { "fill-color": C.park, "fill-opacity": 0.7 },
+      },
+      { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": C.water } },
+      { id: "sea-depth", type: "color-relief", source: "dem", paint: { "color-relief-color": SEA_DEPTH } },
+      {
+        id: "waterway", type: "line", source: "base", "source-layer": "waterway",
+        paint: { "line-color": C.waterLine, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 16, 2.5] },
+      },
+      {
+        id: "building", type: "fill", source: "base", "source-layer": "building", minzoom: 14,
+        paint: {
+          "fill-color": C.building,
+          "fill-outline-color": C.buildingEdge,
+          "fill-opacity": ["interpolate", ["linear"], ["zoom"], 14, 0, 15, 1],
+        },
+      },
+      {
+        id: "path", type: "line", source: "base", "source-layer": "transportation", minzoom: 14,
+        filter: roadClass("path", "track"),
+        paint: { "line-color": C.path, "line-width": 1.2, "line-dasharray": [2, 1.5] },
+      },
+      {
+        id: "rail", type: "line", source: "base", "source-layer": "transportation", minzoom: 11,
+        filter: roadClass("rail", "transit"),
+        paint: { "line-color": C.rail, "line-width": 1.4 },
+      },
+      {
+        id: "road-minor-case", type: "line", source: "base", "source-layer": "transportation", minzoom: 13,
+        filter: roadClass("minor", "service"),
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": C.roadCase, "line-width": roadWidth(1.5, 16) },
+      },
+      {
+        id: "road-major-case", type: "line", source: "base", "source-layer": "transportation", minzoom: 8,
+        filter: roadClass("primary", "secondary", "tertiary"),
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": C.roadCase, "line-width": roadWidth(2, 24) },
+      },
+      {
+        id: "road-highway-case", type: "line", source: "base", "source-layer": "transportation", minzoom: 5,
+        filter: roadClass("motorway", "trunk"),
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": C.highwayCase, "line-width": roadWidth(2.5, 28) },
+      },
+      {
+        id: "road-minor", type: "line", source: "base", "source-layer": "transportation", minzoom: 13,
+        filter: roadClass("minor", "service"),
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": C.road, "line-width": roadWidth(0.8, 13) },
+      },
+      {
+        id: "road-major", type: "line", source: "base", "source-layer": "transportation", minzoom: 8,
+        filter: roadClass("primary", "secondary", "tertiary"),
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": C.road, "line-width": roadWidth(1.2, 20) },
+      },
+      {
+        id: "road-highway", type: "line", source: "base", "source-layer": "transportation", minzoom: 5,
+        filter: roadClass("motorway", "trunk"),
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": C.highway, "line-width": roadWidth(1.5, 24) },
+      },
+      {
+        id: "ferry", type: "line", source: "base", "source-layer": "transportation",
+        filter: roadClass("ferry"),
+        paint: { "line-color": C.waterLabel, "line-width": 0.8, "line-opacity": 0.25, "line-dasharray": [3, 3] },
+      },
+      {
+        id: "water-name", type: "symbol", source: "base", "source-layer": "water_name",
+        layout: { "text-field": NAME, "text-font": FONT_ITALIC, "text-size": 13, "text-max-width": 8 },
+        paint: { "text-color": C.waterLabel, "text-halo-color": C.halo, "text-halo-width": 1 },
+      },
+      {
+        id: "road-name", type: "symbol", source: "base", "source-layer": "transportation_name", minzoom: 14,
+        // Ferry routes ("Kiel – Göteborg") are not street names; on the water
+        // they were the loudest text on the map.
+        filter: ["!", roadClass("ferry")],
+        layout: {
+          "symbol-placement": "line",
+          "text-field": NAME,
+          "text-font": FONT,
+          "text-size": ["interpolate", ["linear"], ["zoom"], 14, 10.5, 18, 13],
+          "text-rotation-alignment": "map",
+        },
+        paint: { "text-color": C.labelSoft, "text-halo-color": C.halo, "text-halo-width": 1.4 },
+      },
+      {
+        id: "place-minor", type: "symbol", source: "base", "source-layer": "place", minzoom: 12,
+        filter: roadClass("suburb", "neighbourhood", "hamlet", "quarter", "isolated_dwelling"),
+        layout: {
+          "text-field": NAME, "text-font": FONT, "text-size": 12,
+          "text-transform": "uppercase", "text-letter-spacing": 0.08, "text-max-width": 8,
+        },
+        paint: { "text-color": C.labelSoft, "text-halo-color": C.halo, "text-halo-width": 1.4 },
+      },
+      {
+        id: "place-village", type: "symbol", source: "base", "source-layer": "place", minzoom: 9,
+        filter: roadClass("village"),
+        layout: { "text-field": NAME, "text-font": FONT, "text-size": 13, "text-max-width": 8 },
+        paint: { "text-color": C.label, "text-halo-color": C.halo, "text-halo-width": 1.5 },
+      },
+      {
+        id: "place-town", type: "symbol", source: "base", "source-layer": "place",
+        filter: roadClass("town", "city"),
+        layout: {
+          "text-field": NAME, "text-font": FONT_BOLD,
+          "text-size": ["interpolate", ["linear"], ["zoom"], 8, 13, 14, 17], "text-max-width": 8,
+        },
+        paint: { "text-color": C.label, "text-halo-color": C.halo, "text-halo-width": 1.6 },
+      },
+    ],
+  };
+}

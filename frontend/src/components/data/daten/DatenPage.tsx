@@ -1,71 +1,141 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import type { LiveConditionsRead } from "../../../lib/api";
 import type { Spot } from "../../../lib/types";
+import SpotTitle from "../../SpotTitle";
+import Segmented from "../../ui/Segmented";
+import { useDatenFocus } from "./datenFocus";
 import type { NormalizedForecastSeries } from "../../../lib/forecastNormalization";
-import { sportLabel } from "../../../lib/labels";
-import { CheckCircleIcon } from "../../../lib/icons";
+import { formatMonthDayRange } from "../../../lib/bestSeason";
+import MapPill from "../../MapPill";
 import { SpotDataScopeProvider } from "../../../state/SpotDataScope";
 import { EmptyState } from "../../AsyncStates";
 import "./daten-theme.css";
-import MeteoChart from "./MeteoChart";
-import TodaySummary from "./TodaySummary";
-import ForecastGrid from "./ForecastGrid";
-import ForecastDayStrip from "./ForecastDayStrip";
-import WindSidebar from "./WindSidebar";
+import MeteoChart, { MeteoChartSkeleton } from "./MeteoChart";
+import TodaySummary, { TodaySummarySkeleton } from "./TodaySummary";
+import ForecastDayStrip, { ForecastDayStripSkeleton } from "./ForecastDayStrip";
+import { SPOT_FOCUS_ZOOM } from "../../../weather-map/camera";
+import { windMapHref } from "../../../weather-map/fieldUrlState";
+import TidePanel from "../../TidePanel";
 
-const SpotMap = lazy(() => import("../../SpotMap"));
 const WindClimatologyModule = lazy(() => import("../WindClimatologyModule"));
 
 /**
  * The spot Daten page rebuilt to the Figma Frame 67 composition: a dark
  * weather-instrument canvas with the meteogram on top, a today-summary /
  * 8-day-outlook band, a map / live-wind band, and the wind-months field. The
- * whole surface is scoped dark via `.daten-dark` (see index.css) regardless of
+ * page follows the site theme like the Info tab; `.daten-theme`
+ * (daten-theme.css) only adds the data-encoding tones, independent of
  * the site theme, matching the mockup.
  */
 export default function DatenPage({
   spot,
-  live,
   forecast,
   forecastLoading,
   forecastError,
+  bestSeason = null,
 }: {
   spot: Spot;
   live?: LiveConditionsRead | null;
+  liveLoading?: boolean;
+  liveError?: string | null;
+  liveStale?: boolean;
+  onRetryLive?: () => void;
   forecast: NormalizedForecastSeries | null;
   forecastLoading: boolean;
   forecastError?: string | null;
+  /** The spot's natural best-travel-season window (V3 best_season), surfaced as
+   *  a jump link in the header. Null while loading or when no clear season. */
+  bestSeason?: { start_date: string; end_date: string } | null;
 }) {
-  const [lat, lng] = spot.coords ?? [undefined, undefined];
   const hasForecast = !!forecast && forecast.days.length > 0;
+  const hasMarineWater = (spot.waterTypes ?? []).some((kind) =>
+    kind === "ocean" || kind === "sea" || kind === "lagoon",
+  );
+
+  // Arriving from the Info-tab "Beste Reisezeit" link lands on /daten#windmonate.
+  // The section is lazy-loaded and far down the page, so native hash scrolling
+  // can fire before it mounts — retry briefly until the anchor exists.
+  useEffect(() => {
+    if (typeof window === "undefined" || window.location.hash !== "#windmonate") return;
+    let tries = 0;
+    let timer: number;
+    const scroll = () => {
+      const el = document.getElementById("windmonate");
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      } else if (tries++ < 20) {
+        timer = window.setTimeout(scroll, 100);
+      }
+    };
+    scroll();
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  const [savedFocus, setFocus] = useDatenFocus();
+  // A lake has no sea to lay the tab out for.
+  const focus = hasMarineWater ? savedFocus : "wind";
+
+  const jumpToWindmonate = (event: { preventDefault: () => void }) => {
+    event.preventDefault();
+    document.getElementById("windmonate")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <SpotDataScopeProvider forecast={forecast}>
-      <div className="daten-dark min-h-screen">
-        {/* max-w inflated by 1/0.85 to counteract the parent's lg:zoom-0.85
-            (see SpotDetail.tsx) — visually this matches the landing page's
-            spot-tile container (max-w-[1570px], unzoomed). */}
-        <div className="mx-auto max-w-[1847px] px-5 pb-24 pt-10 sm:px-8">
-          {/* Location + sport (Figma: "Alcyons" / "Surfen"). */}
+      <div className="daten-theme min-h-screen">
+        {/* Same page frame as the landing grid and every other public page. */}
+        <div className="mx-auto max-w-page px-5 pb-24 pt-10 sm:px-8">
+          {/* Spot identity exactly as on the Info tab: the name at the same
+              size, region and country beside it on the same baseline. */}
           <header>
-            <h1 className="text-sz-24 font-semibold tracking-tight text-ink">{spot.name}</h1>
-            {spot.sports && spot.sports.length > 0 && (
-              <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
-                {spot.sports.map((s) => (
-                  <span key={s} className="inline-flex items-center gap-1 text-label font-medium text-ink">
-                    {sportLabel(s)}
-                    <CheckCircleIcon checkOnly width={15} height={15} className="text-ink" />
-                  </span>
-                ))}
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <SpotTitle spot={spot} />
               </div>
+              {/* Wind is the default layout; at the coast a switch lays the
+                  tab out for the sea instead (2026-11-25). */}
+              {hasMarineWater && (
+                <Segmented
+                  size="sm"
+                  className="shrink-0"
+                  label="Daten ausgelegt für"
+                  value={focus}
+                  onChange={setFocus}
+                  options={[
+                    { id: "wind", label: "Wind" },
+                    { id: "wave", label: "Welle" },
+                  ]}
+                />
+              )}
+            </div>
+
+            {/* The page's core answer — "when should I go?" — surfaced right up
+                top as a jump link to the detailed Windmonate section below, so
+                it isn't buried under the near-term forecast. */}
+            {bestSeason && (
+              <a
+                href="#windmonate"
+                onClick={jumpToWindmonate}
+                className="group mt-3 inline-flex items-center gap-1.5 text-ui font-medium text-ink underline decoration-ink/40 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                Beste Reisezeit: {formatMonthDayRange(bestSeason.start_date, bestSeason.end_date)}
+                <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">↓</span>
+              </a>
             )}
           </header>
 
           {/* 0) Compact multi-day overview — mini wind bars per day; click a day
               to jump the meteogram below to it (Windfinder-style day tabs). */}
-          {hasForecast && (
-            <div className="mt-10">
-              <ForecastDayStrip forecast={forecast!} />
+          {/* Every section shows a placeholder in its final size while the
+              forecast loads, then fades the data in (chosen 2026-11-25,
+              "Platzhalter in Endgröße"): nothing below moves. */}
+          {(hasForecast || forecastLoading) && (
+            <div className="mt-8">
+              {hasForecast ? (
+                <div className="swd-fade-in"><ForecastDayStrip forecast={forecast!} focus={focus} /></div>
+              ) : (
+                <ForecastDayStripSkeleton />
+              )}
             </div>
           )}
 
@@ -73,101 +143,62 @@ export default function DatenPage({
           <section
             id="spot-meteogramm"
             aria-label="Meteogramm"
-            className="mt-6 scroll-mt-6"
+            className="mt-4 scroll-mt-6"
           >
-            {forecastLoading && <MeteogramSkeleton />}
-            {!forecastLoading && hasForecast && <MeteoChart forecast={forecast!} />}
+            {forecastLoading && <MeteoChartSkeleton />}
+            {!forecastLoading && hasForecast && <div className="swd-fade-in"><MeteoChart forecast={forecast!} focus={focus} /></div>}
             {!forecastLoading && !hasForecast && (
               <EmptyState message={forecastError ? "Vorhersage momentan nicht verfügbar." : "Keine Vorhersage-Daten."} />
             )}
           </section>
 
-          {/* 2) Today summary + compact 10-day outlook. */}
-          {hasForecast && (
-            <section aria-label="Tagesübersicht und Ausblick" className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-16">
-              <TodaySummary forecast={forecast!} />
-              <ForecastGrid forecast={forecast!} />
+          {/* 2) The selected day: big reading, sky arc and the day's wind band.
+              (The 10-day confidence list that sat beside it was removed on
+              2026-11-24 — the day strip above already covers the ten days.) */}
+          {(hasForecast || forecastLoading) && (
+            <section aria-label="Tagesübersicht" className="mt-6 max-w-[900px]">
+              {hasForecast ? (
+                <div className="swd-fade-in"><TodaySummary forecast={forecast!} focus={focus} /></div>
+              ) : (
+                <TodaySummarySkeleton />
+              )}
             </section>
           )}
 
-          {/* 3) Map + live wind. */}
-          <section aria-label="Karte und Livewind" className="mt-16 grid gap-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:gap-12">
-            <Suspense fallback={<div className="aspect-[16/9] w-full animate-pulse rounded-2xl bg-band" />}>
-              <SpotMap
-                spot={spot}
-                live={live}
-                forecast={forecast}
-                zoom={spot.mapView?.zoom}
-                mapCenter={spot.mapView?.center}
-                aspect="sm:aspect-[16/9]"
-                rounded
-              />
-            </Suspense>
-            <WindSidebar forecast={forecast} live={live} lat={lat} lng={lng} />
-          </section>
+          {/* Far sections render only once they near the screen
+              (content-visibility), so the first paint of the tab is quicker;
+              the intrinsic size keeps the scrollbar honest meanwhile. */}
+          {spot.uuid && hasMarineWater && (
+            <div className="[content-visibility:auto] [contain-intrinsic-size:auto_320px]">
+              <TidePanel spotId={spot.uuid} />
+            </div>
+          )}
+
+          {/* 3) The map is no longer a second map of its own: the "Karte"
+              button below opens the one weather map, framed on this spot. */}
 
           {/* 4) Wind months. */}
-          <section aria-label="Windmonate" className="mt-16">
-            <div className="rounded-2xl border border-line p-6 sm:p-8">
-              <Suspense fallback={<div className="h-40 animate-pulse rounded bg-band" />}>
-                <WindClimatologyModule spot={spot} />
-              </Suspense>
-            </div>
+          {/* Flush to the content column like the meteogram above — no card,
+              no stroke, full width; the chart itself handles its own rhythm. */}
+          <section id="windmonate" aria-label="Beste Reisezeit" className="mt-16 scroll-mt-6 [content-visibility:auto] [contain-intrinsic-size:auto_720px]">
+            <Suspense fallback={<div className="h-40 animate-pulse rounded-card bg-band" />}>
+              <WindClimatologyModule spot={spot} />
+            </Suspense>
           </section>
         </div>
+
+        {/* Floating map access, bottom-centre — mirrors the landing / results
+            "Karte" pill (filled, no stroke, travels with the scroll). It opens
+            the shared weather map zoomed to this spot, locked to the wind
+            field: on a spot surface there is nothing to toggle to. */}
+        {spot.coords && (
+          <MapPill
+            to={windMapHref([spot.coords[1], spot.coords[0]], SPOT_FOCUS_ZOOM, { toggle: false })}
+            ground="band"
+            className="text-ink"
+          />
+        )}
       </div>
     </SpotDataScopeProvider>
-  );
-}
-
-// Loading placeholder that mirrors the meteogram's instrument structure (row-
-// label gutter + wave bars, a temperature line and wind bars) rather than a
-// single block, so the skeleton reads as "this chart is loading". Kept quiet:
-// faint hairline-toned shapes, one gentle pulse, no glow (per the instrument
-// aesthetic). Deterministic bar heights so it doesn't reflow between frames.
-function MeteogramSkeleton() {
-  const cols = 18;
-  const waveH = (i: number) => 6 + ((i * 7) % 5) * 3; // 6–18px
-  const windH = (i: number) => 26 + ((i * 5) % 8) * 8; // 26–82px
-  return (
-    <div className="flex min-w-0 animate-pulse gap-3" role="status" aria-label="Meteogramm wird geladen">
-      <div className="shrink-0 select-none pt-1 text-data-caption uppercase tracking-[0.14em] text-muted/40">
-        {["WELLE", "WETTER", "TEMP.", "WIND", "RICHT.", "ZEIT"].map((label, i) => (
-          <div key={label} className="flex items-center" style={{ height: [40, 58, 108, 134, 26, 22][i] }}>
-            {label}
-          </div>
-        ))}
-      </div>
-      <div className="min-w-0 flex-1 overflow-hidden">
-        {/* WELLE — short bars hanging from the top. */}
-        <div className="flex h-10 items-start gap-3">
-          {Array.from({ length: cols }).map((_, i) => (
-            <span key={i} className="w-[22px] rounded-[4px] bg-line" style={{ height: waveH(i) }} />
-          ))}
-        </div>
-        {/* WETTER — glyph placeholders. */}
-        <div className="flex h-[58px] items-center gap-3">
-          {Array.from({ length: cols }).map((_, i) => (
-            <span key={i} className="h-[22px] w-[22px] rounded-full bg-line-soft" />
-          ))}
-        </div>
-        {/* TEMP — a faint curve stand-in. */}
-        <div className="flex h-[108px] items-center">
-          <span className="h-px w-full bg-line" />
-        </div>
-        {/* WIND — bars rising from the baseline. */}
-        <div className="flex h-[134px] items-end gap-3">
-          {Array.from({ length: cols }).map((_, i) => (
-            <span key={i} className="w-[22px] rounded-[5px] bg-line" style={{ height: windH(i) }} />
-          ))}
-        </div>
-        {/* RICHT + ZEIT — axis ticks (combined height of both label rows). */}
-        <div className="flex h-[48px] items-center gap-3">
-          {Array.from({ length: cols }).map((_, i) => (
-            <span key={i} className="h-3 w-[22px] rounded-sm bg-line-soft" />
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

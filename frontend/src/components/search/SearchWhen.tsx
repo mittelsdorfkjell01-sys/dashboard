@@ -2,11 +2,11 @@
 // SearchBar and passed as `tab`) picks the mode; this renders only the active
 // one, full width:
 //  • "date" → a two-month calendar for an explicit range (mode:"range").
-//  • "flex" → a month grid + a duration (mode:"flex").
+//  • "flex" → a month grid (mode:"flex").
 
 import { useState } from "react";
 import type { SVGProps } from "react";
-import type { WhenDuration, WhenValue } from "../../lib/searchSubmit";
+import type { WhenValue } from "../../lib/searchSubmit";
 import type { WhenTab } from "../MobileSearchWhen";
 
 const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
@@ -57,18 +57,19 @@ export default function SearchWhen({
 }: {
   value: WhenValue;
   onChange: (next: WhenValue) => void;
-  /** Datum (calendar) or flexibel (month + duration); owned by the SearchBar. */
+  /** Datum (calendar) or flexibel (month); owned by the SearchBar. */
   tab: WhenTab;
 }) {
   const today = new Date();
+  today.setHours(0, 0, 0, 0);
   const [anchor, setAnchor] = useState({ y: today.getFullYear(), m: today.getMonth() });
 
   const range = value?.mode === "range" ? value : null;
   const flex = value?.mode === "flex" ? value : null;
   const selMonth = flex?.month ?? null;
-  const selDuration = flex?.duration ?? null;
 
   const clickDay = (d: Date) => {
+    if (d < today) return;
     const iso = toISO(d);
     if (!range || range.to || !range.from) {
       onChange({ mode: "range", from: iso });
@@ -81,24 +82,8 @@ export default function SearchWhen({
     );
   };
 
-  // Merge a month/duration change into the flexible pick; clearing both → null.
-  const setFlex = (next: { month?: number; duration?: WhenDuration }) => {
-    const month = "month" in next ? next.month : flex?.month;
-    const duration = "duration" in next ? next.duration : flex?.duration;
-    if (!month && !duration) {
-      onChange(null);
-      return;
-    }
-    onChange({
-      mode: "flex",
-      ...(month ? { month } : {}),
-      ...(duration ? { duration } : {}),
-    });
-  };
-
-  const pickMonth = (m1: number) => setFlex({ month: selMonth === m1 ? undefined : m1 });
-  const pickDuration = (d: WhenDuration) =>
-    setFlex({ duration: selDuration === d ? undefined : d });
+  const pickMonth = (month: number) =>
+    onChange(selMonth === month ? null : { mode: "flex", month });
 
   const inRange = (d: Date) => {
     if (!range?.from) return false;
@@ -123,11 +108,12 @@ export default function SearchWhen({
             <div className="mb-2 flex items-center justify-between">
               <button
                 type="button"
+                disabled={anchor.y === today.getFullYear() && anchor.m === today.getMonth()}
                 onClick={() => setAnchor(addMonth(anchor, -1))}
                 aria-label="Vorheriger Monat"
-                className={`grid h-7 w-7 place-items-center rounded-[14px] text-ink transition-colors hover:bg-band ${idx === 0 ? "" : "invisible"}`}
+                className={`grid h-11 w-11 place-items-center rounded-card text-ink transition-colors hover:bg-band disabled:opacity-30 ${idx === 0 ? "" : "invisible"}`}
               >
-                <ChevL className="text-sz-18" />
+                <ChevL className="text-lead" />
               </button>
               <span className="text-ui font-semibold text-ink">
                 {MONTHS_LONG[mm.m]} {mm.y}
@@ -136,14 +122,14 @@ export default function SearchWhen({
                 type="button"
                 onClick={() => setAnchor(addMonth(anchor, 1))}
                 aria-label="Nächster Monat"
-                className={`grid h-7 w-7 place-items-center rounded-[14px] text-ink transition-colors hover:bg-band ${idx === months.length - 1 ? "" : "invisible"}`}
+                className={`grid h-11 w-11 place-items-center rounded-card text-ink transition-colors hover:bg-band ${idx === months.length - 1 ? "" : "invisible"}`}
               >
-                <ChevR className="text-sz-18" />
+                <ChevR className="text-lead" />
               </button>
             </div>
             <div className="grid grid-cols-7 gap-y-0.5">
               {WEEKDAYS.map((w) => (
-                <span key={w} className="pb-1 text-center text-sz-11 font-medium text-muted">
+                <span key={w} className="pb-1 text-center text-caption font-medium text-muted">
                   {w}
                 </span>
               ))}
@@ -152,8 +138,10 @@ export default function SearchWhen({
                   <button
                     key={i}
                     type="button"
+                    disabled={d < today}
                     onClick={() => clickDay(d)}
-                    className={`mx-auto grid h-8 w-8 place-items-center rounded-full text-label transition-colors ${
+                    aria-label={`${d.getDate()}. ${MONTHS_LONG[d.getMonth()]} ${d.getFullYear()}`}
+                    className={`mx-auto grid h-11 w-11 place-items-center rounded-full text-ui transition-colors disabled:cursor-default disabled:text-ink/25 ${
                       isEdge(d)
                         ? "bg-teal text-white"
                         : inRange(d)
@@ -174,19 +162,14 @@ export default function SearchWhen({
     );
   }
 
-  // ── flexibel: month grid + duration, full width ──────────────────────────
+  // ── flexibel: month grid, full width ─────────────────────────────────────
   const monthChip = (active: boolean) =>
-    `flex h-10 items-center justify-center rounded-[14px] border px-2 text-label font-medium transition-colors ${
-      active ? "border-teal bg-teal/10 text-teal" : "border-line text-ink hover:border-teal"
+    `flex h-11 items-center justify-center rounded-card border px-2 text-ui font-medium transition-colors ${
+      active ? "border-accent bg-teal/10 text-accent" : "border-line text-ink hover:border-accent"
     }`;
-  const durChip = (active: boolean) =>
-    `flex h-10 items-center justify-center rounded-full border px-5 text-label font-medium transition-colors ${
-      active ? "border-teal bg-teal/10 text-teal" : "border-line text-ink hover:border-teal"
-    }`;
-
   return (
     <div>
-      <p className="mb-2 text-label font-medium text-muted">Monat</p>
+      <p className="mb-2 text-ui font-medium text-muted">Monat</p>
       <div className="grid grid-cols-6 gap-2">
         {MONTHS_SHORT.map((mon, i) => (
           <button key={mon} type="button" onClick={() => pickMonth(i + 1)} className={monthChip(selMonth === i + 1)}>
@@ -195,20 +178,6 @@ export default function SearchWhen({
         ))}
       </div>
 
-      <p className="mb-2 mt-5 text-label font-medium text-muted">Zeitspanne</p>
-      <div className="flex flex-wrap gap-2">
-        {(
-          [
-            ["Ein Wochenende", "weekend"],
-            ["Eine Woche", "week"],
-            ["zwei Wochen", "twoweeks"],
-          ] as const
-        ).map(([label, dur]) => (
-          <button key={dur} type="button" onClick={() => pickDuration(dur)} className={durChip(selDuration === dur)}>
-            {label}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }

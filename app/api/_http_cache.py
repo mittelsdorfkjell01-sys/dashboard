@@ -15,13 +15,13 @@ windows, and the /admin* write endpoints never set these headers.
 
 from fastapi import Response
 
-# Public catalogue/editorial reads are far more frequent than writes. Keep a
-# short browser cache, a six-hour edge copy and serve that copy for up to a day
-# while Vercel refreshes it. This protects cold/new-device visits from both
-# serverless cold starts and brief database outages, while editorial changes
-# still reach the edge without requiring every visitor to wake Postgres.
+# Editorial spot and region data can contain access restrictions and hazards.
+# Bound the complete fresh + stale edge lifetime to six minutes so a curator's
+# correction becomes visible quickly even without a provider-specific purge.
+# Immutable/version-addressed map data and daily rankings have their own,
+# deliberately longer policies below.
 PUBLIC_CACHE_CONTROL = (
-    "public, max-age=300, s-maxage=21600, stale-while-revalidate=86400"
+    "public, max-age=60, s-maxage=300, stale-while-revalidate=60"
 )
 
 # The featured ranking is deliberately stable for a UTC day. Keep it at the
@@ -54,9 +54,25 @@ FORECAST_CACHE_CONTROL = (
     "public, max-age=300, s-maxage=1800, stale-while-revalidate=10800"
 )
 
+RECOMMENDATIONS_CACHE_CONTROL = (
+    "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400, "
+    "stale-if-error=86400"
+)
+RECOMMENDATIONS_CDN_CACHE_CONTROL = (
+    "public, max-age=3600, stale-while-revalidate=86400, stale-if-error=86400"
+)
+PRIVATE_RECOMMENDATIONS_CACHE_CONTROL = "private, no-store"
+
+
+def _vary(response: Response, value: str) -> None:
+    current = [item.strip() for item in response.headers.get("Vary", "").split(",") if item.strip()]
+    if value.lower() not in {item.lower() for item in current}:
+        current.append(value)
+    response.headers["Vary"] = ", ".join(current)
+
 
 def set_public_cache(response: Response) -> None:
-    """Mark ``response`` edge-cacheable for the public near-static reads."""
+    """Cache editable public content with a tightly bounded stale window."""
     response.headers["Cache-Control"] = PUBLIC_CACHE_CONTROL
 
 
@@ -83,3 +99,16 @@ def set_live_cache(response: Response) -> None:
 def set_forecast_cache(response: Response) -> None:
     """Edge-cache one published forecast without changing its validity."""
     response.headers["Cache-Control"] = FORECAST_CACHE_CONTROL
+
+
+def set_recommendation_cache(response: Response, *, private: bool) -> None:
+    """Separate signed-in responses while sharing the average-rider variant."""
+    if private:
+        response.headers["Cache-Control"] = PRIVATE_RECOMMENDATIONS_CACHE_CONTROL
+        return
+    response.headers["Cache-Control"] = RECOMMENDATIONS_CACHE_CONTROL
+    # Targeted headers keep the complete anonymous response at Vercel's nearest
+    # PoP while leaving the browser on the short five-minute freshness window.
+    # CDN-Cache-Control also documents the intended policy for any future proxy.
+    response.headers["CDN-Cache-Control"] = RECOMMENDATIONS_CDN_CACHE_CONTROL
+    response.headers["Vercel-CDN-Cache-Control"] = RECOMMENDATIONS_CDN_CACHE_CONTROL

@@ -2,12 +2,13 @@ from __future__ import annotations
 
 import math
 import uuid
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from geoalchemy2.elements import WKTElement
 from sqlalchemy import func, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, selectinload
 
 from app.config import get_settings
 from app.models import (
@@ -97,6 +98,10 @@ def _validate_timezone(value: str | None) -> None:
 
 def update_profile(spot_id: uuid.UUID, changes: dict, *, db: Session, actor: str) -> TideProfile:
     profile = get_or_create_profile(spot_id, db=db, actor=actor)
+    if changes.get("public_enabled") and (
+        profile.anchor_status != "reviewed" or profile.calculation_status != "ready"
+    ):
+        raise ValueError("Die astronomische Tide kann erst nach geprüfter, erfolgreicher FES-Berechnung veröffentlicht werden")
     settings = get_settings()
     offsets = {
         key: changes.get(key, getattr(profile, key))
@@ -446,7 +451,109 @@ def rollback(spot_id: uuid.UUID, version: int, reason: str, *, db: Session, acto
     return profile
 
 
-def public_tides(spot_id: uuid.UUID, *, db: Session) -> dict:
+def normalized_tide_level(phase: str, cycle_position: float | None) -> float | None:
+    """Convert a tide phase to a datum-independent low=0/high=1 level.
+
+    FES event heights are relative to a model datum that is not shared with the
+    legacy editorial window. The scoring contract therefore uses only the
+    position between reviewed low/high events and performs no metre conversion.
+    """
+    if phase == "low":
+        return 0.0
+    if phase == "high":
+        return 1.0
+    if cycle_position is None:
+        return None
+    position = max(0.0, min(1.0, float(cycle_position)))
+    if phase == "rising":
+        return position
+    if phase == "falling":
+        return 1.0 - position
+    return None
+
+
+def current_tide_level(
+    spot_id: uuid.UUID, *, db: Session, at: datetime | None = None
+) -> float | None:
+    """Current normalized tide level for internal scoring, or ``None``.
+
+    Only an enabled profile with a reviewed anchor and surrounding valid events
+    is eligible. ``public_enabled`` is intentionally irrelevant to this internal
+    calculation.
+    """
+    profile = db.scalar(select(TideProfile).where(TideProfile.spot_id == spot_id))
+    if profile is None or not profile.enabled or profile.anchor_status != "reviewed":
+        return None
+    events = _latest_events(spot_id, db=db, include_past=False, limit=16)
+    if not events:
+        return None
+    overrides = list(
+        db.scalars(
+            select(TideEventOverride).where(
+                TideEventOverride.spot_id == spot_id,
+                TideEventOverride.active.is_(True),
+                TideEventOverride.scope == "single",
+            )
+        )
+    )
+    effective = [_admin_event(event, overrides) for event in events]
+    phase, position = phase_at(
+        [(item["event_type"], item["time"]) for item in effective], at or _utcnow()
+    )
+    return normalized_tide_level(phase, position)
+
+
+def _public_event_window(
+    spot_id: uuid.UUID,
+    *,
+    start: datetime,
+    end: datetime,
+    db: Session,
+) -> list[TideEvent]:
+    latest_version = db.scalar(select(func.max(TideEvent.profile_version)).where(
+        TideEvent.spot_id == spot_id, TideEvent.status == "valid"
+    ))
+    if latest_version is None:
+        return []
+    common = (
+        TideEvent.spot_id == spot_id,
+        TideEvent.profile_version == latest_version,
+        TideEvent.status == "valid",
+    )
+    previous = db.scalar(
+        select(TideEvent).where(*common, TideEvent.corrected_time <= start)
+        .order_by(TideEvent.corrected_time.desc()).limit(1)
+    )
+    future = list(db.scalars(
+        select(TideEvent).where(
+            *common,
+            TideEvent.corrected_time > start,
+            TideEvent.corrected_time <= end + timedelta(hours=15),
+        ).order_by(TideEvent.corrected_time).limit(80)
+    ))
+    return ([previous] if previous is not None else []) + future
+
+
+def _normalized_hourly_series(
+    events: list[dict], *, start: datetime, end: datetime
+) -> list[dict]:
+    event_pairs = [(item["event_type"], item["time"]) for item in events]
+    cursors = [start]
+    cursor = start.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
+    while cursor <= end:
+        cursors.append(cursor)
+        cursor += timedelta(hours=1)
+    result = []
+    for cursor in cursors:
+        phase, position = phase_at(event_pairs, cursor)
+        level = normalized_tide_level(phase, position)
+        if level is not None and phase != "unavailable":
+            result.append({"time": cursor, "level_normalized": level, "phase": phase})
+    return result
+
+
+def public_tides(spot_id: uuid.UUID, *, days: int = 10, db: Session) -> dict:
+    days = max(1, min(10, int(days)))
     profile = db.scalar(select(TideProfile).where(TideProfile.spot_id == spot_id))
     unavailable = "Für diesen Spot sind derzeit keine verlässlichen Gezeitenangaben verfügbar."
     if (
@@ -457,7 +564,9 @@ def public_tides(spot_id: uuid.UUID, *, db: Session) -> dict:
         or profile.anchor_status != "reviewed"
     ):
         return {"available": False, "message": unavailable}
-    events = _latest_events(spot_id, db=db, include_past=False, limit=16)
+    now = _utcnow()
+    requested_end = now + timedelta(days=days)
+    events = _public_event_window(spot_id, start=now, end=requested_end, db=db)
     if not events:
         return {"available": False, "message": unavailable, "timezone": profile.timezone}
     overrides = list(db.scalars(select(TideEventOverride).where(
@@ -465,19 +574,32 @@ def public_tides(spot_id: uuid.UUID, *, db: Session) -> dict:
         TideEventOverride.active.is_(True), TideEventOverride.scope == "single",
     )))
     public_events = [_admin_event(event, overrides) for event in events]
-    now = _utcnow()
     phase, position = phase_at([(item["event_type"], item["time"]) for item in public_events], now)
-    future = [item for item in public_events if item["time"] >= now][:8]
+    future = [item for item in public_events if now <= item["time"] <= requested_end]
     if not future:
         return {"available": False, "message": unavailable, "timezone": profile.timezone}
     valid_until = max(item["time"] for item in public_events)
+    forecast_end = min(requested_end, valid_until)
+    partial = valid_until < requested_end
     stale = valid_until < now + timedelta(days=get_settings().tide_refresh_before_days)
     return {
         "available": True, "timezone": profile.timezone, "phase": phase,
         "cycle_position": position, "quality": profile.quality_status,
         "approximate": True, "last_calculated_at": profile.last_calculated_at,
-        "valid_until": valid_until, "events": future,
-        "message": "Die Prognose wird bald aktualisiert." if stale else None,
+        "valid_until": valid_until,
+        "forecast_start": now,
+        "forecast_end": forecast_end,
+        "horizon_days": days,
+        "partial": partial,
+        "datum": "relative_low_high",
+        "model_name": profile.model_name,
+        "model_version": profile.model_version,
+        "events": [item for item in public_events if item["time"] <= requested_end],
+        "series": _normalized_hourly_series(public_events, start=now, end=forecast_end),
+        "message": (
+            "Der verfügbare Prognosehorizont ist kürzer als angefordert."
+            if partial else "Die Prognose wird bald aktualisiert." if stale else None
+        ),
     }
 
 
@@ -491,7 +613,97 @@ def monitoring(*, db: Session) -> dict:
         TideProfile.enabled.is_(True),
         (TideProfile.last_calculated_at.is_(None)) | (TideProfile.last_calculated_at < now - timedelta(days=get_settings().tide_horizon_days - get_settings().tide_refresh_before_days)),
     )) or 0
+    awaiting_review = db.scalar(select(func.count()).select_from(TideProfile).where(
+        TideProfile.enabled.is_(True), TideProfile.anchor_status == "auto_selected"
+    )) or 0
+    public = db.scalar(select(func.count()).select_from(TideProfile).where(
+        TideProfile.enabled.is_(True), TideProfile.public_enabled.is_(True),
+        TideProfile.anchor_status == "reviewed",
+    )) or 0
+    failed = db.scalar(select(func.count()).select_from(TideProfile).where(
+        TideProfile.enabled.is_(True), TideProfile.calculation_status == "failed"
+    )) or 0
     last_run = db.scalar(select(TideCalculationRun).where(
         TideCalculationRun.status == "succeeded"
     ).order_by(TideCalculationRun.completed_at.desc()).limit(1))
-    return {"active_spots": active, "spots_without_anchor": no_anchor, "stale_spots": stale, "last_successful_job": last_run.completed_at if last_run else None, "model": MODEL_NAME, "model_version": MODEL_VERSION}
+    return {
+        "active_spots": active,
+        "public_spots": public,
+        "awaiting_anchor_review": awaiting_review,
+        "failed_spots": failed,
+        "spots_without_anchor": no_anchor,
+        "stale_spots": stale,
+        "last_successful_job": last_run.completed_at if last_run else None,
+        "model": MODEL_NAME,
+        "model_version": MODEL_VERSION,
+    }
+
+
+def rollout_queue(*, db: Session) -> dict:
+    """Return the complete marine review queue without creating profiles."""
+
+    spots = list(db.scalars(
+        select(Spot)
+        .where(
+            Spot.status == "published",
+            Spot.water_type.overlap(["ocean", "sea", "lagoon"]),
+        )
+        .options(selectinload(Spot.region))
+        .order_by(Spot.name)
+    ))
+    spot_ids = [spot.id for spot in spots]
+    profiles = {
+        profile.spot_id: profile
+        for profile in db.scalars(select(TideProfile).where(TideProfile.spot_id.in_(spot_ids)))
+    } if spot_ids else {}
+    latest_runs: dict[uuid.UUID, TideCalculationRun] = {}
+    if spot_ids:
+        for run in db.scalars(
+            select(TideCalculationRun)
+            .where(TideCalculationRun.spot_id.in_(spot_ids))
+            .order_by(TideCalculationRun.created_at.desc())
+        ):
+            if run.spot_id is not None:
+                latest_runs.setdefault(run.spot_id, run)
+
+    items = []
+    status_counts: Counter[str] = Counter()
+    for spot in spots:
+        profile = profiles.get(spot.id)
+        run = latest_runs.get(spot.id)
+        if profile is None:
+            status = "missing_profile"
+        elif not profile.enabled:
+            status = "disabled"
+        elif profile.calculation_status == "failed":
+            status = "failed"
+        elif profile.anchor_status == "invalid":
+            status = "invalid"
+        elif profile.anchor_status == "reviewed" and profile.public_enabled:
+            status = "public"
+        elif profile.calculation_status in {"queued", "running"}:
+            status = "processing"
+        elif profile.anchor_status == "auto_selected":
+            status = "anchor_review"
+        elif profile.anchor_status == "reviewed":
+            status = "reviewed_private"
+        else:
+            status = "needs_anchor"
+        status_counts[status] += 1
+        items.append({
+            "spot_id": str(spot.id),
+            "spot_name": spot.name,
+            "region_name": spot.region.name if spot.region else None,
+            "country": spot.region.country if spot.region else None,
+            "status": status,
+            "enabled": bool(profile and profile.enabled),
+            "public_enabled": bool(profile and profile.public_enabled),
+            "anchor_status": profile.anchor_status if profile else None,
+            "anchor_distance_m": profile.anchor_distance_m if profile else None,
+            "anchor_warnings": profile.anchor_warnings if profile else [],
+            "calculation_status": profile.calculation_status if profile else "not_configured",
+            "calculation_error": profile.calculation_error if profile else None,
+            "last_calculated_at": profile.last_calculated_at if profile else None,
+            "latest_run_status": run.status if run else None,
+        })
+    return {"items": items, "summary": dict(status_counts), "total": len(items)}

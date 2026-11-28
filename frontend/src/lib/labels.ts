@@ -22,11 +22,22 @@ export const STYLES = [
 ] as const;
 export const SPORTS = ["kitesurf", "windsurf", "wing", "surf"] as const;
 export const WATER_TYPES = ["ocean", "sea", "lake", "lagoon"] as const;
+export const WIND_DIRECTIONS = [
+  "N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE",
+  "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW",
+] as const;
+
+const WIND_DIRECTION_LABELS: Record<string, string> = {
+  N: "N", NNE: "NNO", NE: "NO", ENE: "ONO", E: "O", ESE: "OSO",
+  SE: "SO", SSE: "SSO", S: "S", SSW: "SSW", SW: "SW", WSW: "WSW",
+  W: "W", WNW: "WNW", NW: "NW", NNW: "NNW",
+};
 export const FACILITY_KINDS: FacilityKind[] = [
   "parking",
   "shower",
+  "toilet",
+  "changing",
   "food",
-  "camping",
   "school",
 ];
 
@@ -43,6 +54,19 @@ export const BOTTOM_TYPE_LABELS: Record<string, string> = {
   reef: "Riff",
   mixed: "Gemischt (nicht näher bestimmt)",
 };
+
+/** Convert legacy display labels in stored records to the API's enum keys. */
+export function normalizeBottomTypes(values?: readonly string[] | null): string[] {
+  const normalized: string[] = [];
+  for (const value of values ?? []) {
+    const candidate = value.trim().toLowerCase();
+    const key = BOTTOM_TYPES.find(
+      (type) => type === candidate || BOTTOM_TYPE_LABELS[type].toLowerCase() === candidate,
+    ) ?? value;
+    if (!normalized.includes(key)) normalized.push(key);
+  }
+  return normalized;
+}
 
 export const WATER_CHARACTER_LABELS: Record<string, string> = {
   flach: "Flachwasser",
@@ -70,8 +94,9 @@ export const STYLE_LABELS: Record<string, string> = {
 export const FACILITY_LABELS: Record<FacilityKind, string> = {
   parking: "Parkplatz",
   shower: "Dusche",
+  toilet: "Toilette",
+  changing: "Umkleide",
   food: "Gastronomie",
-  camping: "Camping",
   school: "Surfschule / Verleih",
 };
 
@@ -80,6 +105,15 @@ export const SPORT_LABELS: Record<string, string> = {
   windsurf: "Windsurfen",
   wing: "Wingfoilen",
   surf: "Surfen",
+};
+
+// Compact labels for the spot tiles, where space is tight and up to four sports
+// share one line: "Wingfoilen" collapses to the common short form "Foil"; the
+// rest keep their names. Only the cards use these — the full labels stay
+// everywhere else (search picker, spot page, admin).
+export const SPORT_LABELS_SHORT: Record<string, string> = {
+  ...SPORT_LABELS,
+  wing: "Foil",
 };
 
 // Admin roles (Sprint A). Keys stay 'admin'/'curator' in the backend; these are
@@ -109,8 +143,18 @@ export const GAP_LABELS: Record<string, string> = {
   "editorial.description": "Beschreibung",
   "editorial.usable_wind_directions": "Nutzbare Windrichtungen",
   "editorial.tide": "Gezeiten",
+  usable_directions: "Belegte nutzbare Windrichtungen",
+  facing: "Ausrichtung",
+  active_v3_run: "Aktiver V3-Lauf",
+  three_hour_daylight_personal_band_session: "3 Stunden Tageslicht im Personal Band",
+  matching_active_v3_personal_band_variant: "Passende aktive V3-Personal-Band-Variante",
+  sport_not_offered: "Kitesurfen nicht angeboten",
   climatology: "Klimatologie",
   image: "Titelbild",
+  "content.level.beginner_mentioned_but_not_structured":
+    "Text nennt Einsteiger, strukturiertes Level jedoch nicht",
+  "content.description.known_geography_conflict":
+    "Bestätigter Ortskonflikt im Beschreibungstext",
 };
 export const gapLabel = (k: string) => GAP_LABELS[k] ?? k;
 export const GAP_ANCHORS: Record<string, string> = {
@@ -199,9 +243,12 @@ export const waterTypeLabel = (k?: string | null) =>
   k ? WATER_TYPE_LABELS[k] ?? k : "";
 export const bottomTypeLabel = (k?: string | null) =>
   k ? BOTTOM_TYPE_LABELS[k] ?? k : "";
+export const windDirectionLabel = (k?: string | null) =>
+  k ? WIND_DIRECTION_LABELS[k] ?? k : "";
 export const styleLabel = (k: string) => STYLE_LABELS[k] ?? k;
 export const facilityLabel = (k: FacilityKind) => FACILITY_LABELS[k] ?? k;
 export const sportLabel = (k: string) => SPORT_LABELS[k] ?? k;
+export const sportLabelShort = (k: string) => SPORT_LABELS_SHORT[k] ?? SPORT_LABELS[k] ?? k;
 
 export const styleList = (styles?: string[] | null) =>
   (styles ?? []).map(styleLabel).join(", ");

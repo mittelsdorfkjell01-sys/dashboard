@@ -11,10 +11,13 @@ from pydantic import AnyHttpUrl, BaseModel, Field, field_validator, model_valida
 
 from app.admin.constants import (
     validate_bottom_types,
+    validate_best_wind_directions,
+    validate_editorial,
     validate_facilities,
     validate_levels,
     validate_sports,
     validate_styles,
+    validate_variant_conditions,
     validate_water_characters,
     validate_water_types,
 )
@@ -40,15 +43,23 @@ class SpotCreate(AdminWriteModel):
     water_type: list[str] = Field(default_factory=list, max_length=8)
     bottom_type: list[str] = Field(default_factory=list, max_length=8)
     level: list[str] = Field(default_factory=list, max_length=8)
+    best_wind_directions: list[str] = Field(default_factory=list, max_length=16)
     water_character: list[str] = Field(default_factory=list, max_length=8)
     style: list[str] = Field(default_factory=list, max_length=8)
     facilities: dict[str, Any] | None = None
     facing: int | None = Field(default=None, ge=0, le=359)
+    editorial_classification: Literal[
+        "world_class", "worth_trip", "worth_checking_out"
+    ] | None = None
     model_pref: str | None = Field(default=None, max_length=50)
     editorial: dict[str, Any] | None = None
+    variant_conditions: dict[str, Any] | None = None
     allow_duplicate: bool = False
 
     _v_level = field_validator("level")(staticmethod(validate_levels))
+    _v_best_wind = field_validator("best_wind_directions")(
+        staticmethod(validate_best_wind_directions)
+    )
     _v_sports = field_validator("sports")(staticmethod(validate_sports))
     _v_bottom = field_validator("bottom_type")(staticmethod(validate_bottom_types))
     _v_water = field_validator("water_character")(
@@ -57,6 +68,10 @@ class SpotCreate(AdminWriteModel):
     _v_water_type = field_validator("water_type")(staticmethod(validate_water_types))
     _v_style = field_validator("style")(staticmethod(validate_styles))
     _v_fac = field_validator("facilities")(staticmethod(validate_facilities))
+    _v_variants = field_validator("variant_conditions")(
+        staticmethod(validate_variant_conditions)
+    )
+    _v_editorial = field_validator("editorial")(staticmethod(validate_editorial))
 
     @field_validator("name")
     @classmethod
@@ -66,7 +81,7 @@ class SpotCreate(AdminWriteModel):
             raise ValueError("Name darf nicht leer sein")
         return value
 
-    @field_validator("facilities", "editorial")
+    @field_validator("facilities", "editorial", "variant_conditions")
     @classmethod
     def _limit_json(cls, value: Any, info) -> Any:
         return _bounded_json(value, label=info.field_name)
@@ -88,12 +103,17 @@ class SpotUpdate(AdminWriteModel):
     water_type: list[str] | None = Field(default=None, max_length=8)
     bottom_type: list[str] | None = Field(default=None, max_length=8)
     level: list[str] | None = Field(default=None, max_length=8)
+    best_wind_directions: list[str] | None = Field(default=None, max_length=16)
     water_character: list[str] | None = Field(default=None, max_length=8)
     style: list[str] | None = Field(default=None, max_length=8)
     facilities: dict[str, Any] | None = None
     facing: int | None = Field(default=None, ge=0, le=359)
+    editorial_classification: Literal[
+        "world_class", "worth_trip", "worth_checking_out"
+    ] | None = None
     model_pref: str | None = Field(default=None, max_length=50)
     editorial: dict[str, Any] | None = None
+    variant_conditions: dict[str, Any] | None = None
     # Optimistic-locking token: the ``updated_at`` the client loaded. When set,
     # the route rejects the write (409) if the row changed meanwhile. Never a
     # data column — excluded from ``to_data()``.
@@ -102,6 +122,9 @@ class SpotUpdate(AdminWriteModel):
     allow_duplicate: bool = False
 
     _v_level = field_validator("level")(staticmethod(validate_levels))
+    _v_best_wind = field_validator("best_wind_directions")(
+        staticmethod(validate_best_wind_directions)
+    )
     _v_sports = field_validator("sports")(staticmethod(validate_sports))
     _v_bottom = field_validator("bottom_type")(staticmethod(validate_bottom_types))
     _v_water = field_validator("water_character")(
@@ -110,6 +133,10 @@ class SpotUpdate(AdminWriteModel):
     _v_water_type = field_validator("water_type")(staticmethod(validate_water_types))
     _v_style = field_validator("style")(staticmethod(validate_styles))
     _v_fac = field_validator("facilities")(staticmethod(validate_facilities))
+    _v_variants = field_validator("variant_conditions")(
+        staticmethod(validate_variant_conditions)
+    )
+    _v_editorial = field_validator("editorial")(staticmethod(validate_editorial))
 
     @model_validator(mode="after")
     def _coordinates_are_a_pair(self):
@@ -129,7 +156,7 @@ class SpotUpdate(AdminWriteModel):
             raise ValueError("Name darf nicht leer sein")
         return value
 
-    @field_validator("facilities", "editorial", "expected_values")
+    @field_validator("facilities", "editorial", "variant_conditions", "expected_values")
     @classmethod
     def _limit_json(cls, value: Any, info) -> Any:
         return _bounded_json(value, label=info.field_name)
@@ -141,17 +168,6 @@ class SpotUpdate(AdminWriteModel):
             exclude_unset=True,
             exclude={"expected_updated_at", "expected_values", "allow_duplicate"},
         )
-
-
-class MetadataUpdate(AdminWriteModel):
-    """Editorial fields to merge. Each value may be a real value or ``"n/a"``."""
-
-    editorial: dict[str, Any]
-
-    @field_validator("editorial")
-    @classmethod
-    def _limit_editorial(cls, value: Any) -> Any:
-        return _bounded_json(value, label="editorial")
 
 
 class FinishRankRequest(AdminWriteModel):
@@ -176,6 +192,13 @@ class ImageRequest(AdminWriteModel):
     credit: str = Field(min_length=1, max_length=200)
     license_url: AnyHttpUrl | None = None
     credit_url: AnyHttpUrl | None = None
+
+    @field_validator("url")
+    @classmethod
+    def _hero_url_must_be_https(cls, value: AnyHttpUrl) -> AnyHttpUrl:
+        if value.scheme != "https":
+            raise ValueError("Bild-URL muss HTTPS verwenden")
+        return value
     source_page: AnyHttpUrl | None = None
 
     def to_image(self) -> dict:
@@ -215,6 +238,7 @@ class RegionCreate(AdminWriteModel):
     lat: float | None = Field(default=None, ge=-90, le=90)
     lon: float | None = Field(default=None, ge=-180, le=180)
     description: str | None = Field(default=None, max_length=20_000)
+    description_en: str | None = Field(default=None, max_length=20_000)
     defaults: dict[str, Any] | None = None
     season: dict[str, Any] | None = None
     allow_duplicate: bool = False
@@ -257,6 +281,7 @@ class RegionUpdate(AdminWriteModel):
     name: str | None = Field(default=None, min_length=1, max_length=200)
     country: str | None = Field(default=None, min_length=2, max_length=2, pattern=r"^[A-Za-z]{2}$")
     description: str | None = Field(default=None, max_length=20_000)
+    description_en: str | None = Field(default=None, max_length=20_000)
     defaults: dict[str, Any] | None = None
     season: dict[str, Any] | None = None
     # See SpotUpdate.expected_updated_at.
@@ -295,6 +320,13 @@ class RegionImageRequest(AdminWriteModel):
     credit: str = Field(min_length=1, max_length=200)
     license_url: AnyHttpUrl | None = None
     credit_url: AnyHttpUrl | None = None
+
+    @field_validator("url")
+    @classmethod
+    def _hero_url_must_be_https(cls, value: AnyHttpUrl) -> AnyHttpUrl:
+        if value.scheme != "https":
+            raise ValueError("Bild-URL muss HTTPS verwenden")
+        return value
     source_page: AnyHttpUrl | None = None
 
     def to_image(self) -> dict:

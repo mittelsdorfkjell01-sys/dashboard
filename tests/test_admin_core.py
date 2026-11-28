@@ -24,6 +24,7 @@ def _spot(**kw):
         water_character="chop", style=[], facilities=None,
         facing=45, editorial=None, climatology=None, image=None, overrides=None,
         name="X", model_pref=None, confidence=None,
+        location=object(),
     )
     base.update(kw)
     return SimpleNamespace(**base)
@@ -84,7 +85,11 @@ def test_checklist_not_ready_lists_gaps():
 def test_checklist_ready_with_na_counting():
     spot = _spot(
         bottom_type="n/a",  # not applicable, but counts as fulfilled
-        editorial={"description": "x", "usable_wind_directions": {"min": 0, "max": 45}},
+        editorial={
+            "description": "x",
+            "safety_notice": "Brandung und Strömung vor Ort prüfen.",
+            "usable_wind_directions": {"min": 0, "max": 45},
+        },
         climatology={"weeks": [1]},
         image=_IMAGE,
     )
@@ -95,7 +100,10 @@ def test_checklist_ready_with_na_counting():
 
 def test_checklist_surf_no_longer_requires_tide():
     spot = _spot(
-        sports=["surf"], editorial={"description": "x"},  # no tide
+        sports=["surf"], editorial={
+            "description": "x",
+            "safety_notice": "Brandung und Strömung vor Ort prüfen.",
+        },  # no tide
         climatology={"weeks": [1]}, image=_IMAGE,
     )
     r = build_checklist(spot, REQUIRED_FIELDS_V1)

@@ -49,8 +49,11 @@ async function mockSearch(page: Page) {
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/search") return route.fulfill({ json: searchResult });
+    if (url.pathname === "/spots/landing") {
+      return route.fulfill({ json: { spots: catalogueSpots, total: catalogueSpots.length, version: "t-1" } });
+    }
     if (url.pathname === "/spots") return route.fulfill({ json: catalogueSpots });
-    if (url.pathname === "/auth/me") {
+    if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
       return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
     }
     return route.fulfill({ json: [] });
@@ -72,6 +75,48 @@ test("results keep their editorial page structure on mobile", async ({ page }) =
   const footer = await page.locator("footer").boundingBox();
   expect(footer).not.toBeNull();
   expect(Math.round(footer!.y + footer!.height)).toBeGreaterThanOrEqual(851);
+});
+
+test("the results page shows the one map, Spots only, framed on the hits", async ({ page }) => {
+  // Since 2026-11-28 what sits beside the results from lg up is the site's one
+  // map (public-map/), embedded and in its Spots tab only: no mode switch, no
+  // back button and no second search inside it. Before, the old wind map.
+  await mockSearch(page);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/search?q=Tarifa");
+  await expect(page.getByText("Valdevaqueros", { exact: true }).first()).toBeVisible();
+
+  await expect(page.locator(".leaflet-container")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Vergrößern" })).toHaveCount(0);
+
+  const map = page.locator(".swd-pm.is-embedded");
+  await expect(map).toBeVisible();
+  await expect(map).toHaveClass(/is-spots/);
+  await expect(map.getByRole("group", { name: "Kartenmodus" })).toHaveCount(0);
+  await expect(map.getByRole("button", { name: "Zurück" })).toHaveCount(0);
+
+  // The result column keeps its own measure beside the map rather than
+  // stretching across the whole page.
+  const mapBox = (await map.boundingBox())!;
+  const grid = page.locator("main section div.grid").first();
+  const gridBox = (await grid.boundingBox())!;
+  expect(gridBox.x + gridBox.width).toBeLessThanOrEqual(mapBox.x + 1);
+});
+
+test("on mobile the results page offers the map as a framed link, not a second map", async ({ page }) => {
+  await mockSearch(page);
+  await page.setViewportSize({ width: 393, height: 851 });
+  await page.goto("/search?q=Tarifa");
+  await expect(page.getByText("Valdevaqueros", { exact: true }).first()).toBeVisible();
+
+  await expect(page.locator(".swd-pm")).toHaveCount(0);
+  const link = page.getByRole("link", { name: "Karte öffnen" });
+  await expect(link).toBeVisible();
+  const href = await link.getAttribute("href");
+  // The full map opens on the Spots tab only (2026-11-28).
+  expect(href).toContain("mode=spots");
+  expect(href).toContain("only=spots");
+  expect(href).toMatch(/lat=-?\d/);
 });
 
 test("saved dark mode is applied before the results route renders", async ({ page }) => {
@@ -98,11 +143,17 @@ test("search is the filled-action exception and loads regions on demand", async 
       regionCalls += 1;
       return route.fulfill({ json: [] });
     }
+    if (url.pathname === "/spots/landing") {
+      return route.fulfill({ json: { spots: [], total: 0, version: "t-1" } });
+    }
     if (url.pathname === "/spots/top" || url.pathname === "/spots") {
       return route.fulfill({ json: [] });
     }
+    if (url.pathname === "/recommendations") {
+      return route.fulfill({ json: catalogueSpots });
+    }
     if (url.pathname === "/spots/live") return route.fulfill({ json: [] });
-    if (url.pathname === "/auth/me") {
+    if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
       return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
     }
     return route.fulfill({ json: [] });

@@ -4,10 +4,13 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, Response
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
+from app.account.deps import optional_account
+from app.api._http_cache import set_recommendation_cache
+from app.models import AppUser
 from app.scoring import Scorer
 from app.search import service
 from app.search.deps import get_geocoder, get_scorer
@@ -18,12 +21,34 @@ from app.schemas.search import GeometryRequest
 router = APIRouter(tags=["search"])
 
 
-def _time_context(week: int | None) -> dict | None:
+def _time_context(week: int | None, weeks: str | None = None) -> dict | None:
+    if weeks:
+        return _season_window(None, weeks)
     return {"week": week} if week else None
 
 
+def _search_time_context(
+    week: int | None, weeks: str | None, month: int | None
+) -> dict | None:
+    if weeks:
+        return _season_window(None, weeks)
+    if month:
+        return _season_window(month, None)
+    return _time_context(week)
+
+
 def _profile(level: str | None) -> dict | None:
-    return {"level": level} if level else None
+    if not level:
+        return None
+    from app.admin.constants import LEVELS
+
+    canonical = {"intermediate": "advanced", "pro": "expert"}.get(level, level)
+    if canonical not in LEVELS:
+        raise HTTPException(
+            status_code=422,
+            detail=f"Unknown level {level!r}; allowed: {list(LEVELS)}",
+        )
+    return {"level": canonical}
 
 
 def _season_window(month: int | None, weeks: str | None) -> dict:
@@ -36,6 +61,8 @@ def _season_window(month: int | None, weeks: str | None) -> dict:
             a, b = (int(x) for x in weeks.split("-"))
         except ValueError:
             raise HTTPException(status_code=422, detail="weeks must be 'start-end'")
+        if not (1 <= a <= 52 and 1 <= b <= 52):
+            raise HTTPException(status_code=422, detail="weeks must be within 1..52")
         return resolve_time_window("season", {"weeks": [a, b]})
     if month:
         return resolve_time_window("season", {"month": month})
@@ -44,24 +71,53 @@ def _season_window(month: int | None, weeks: str | None) -> dict:
 
 @router.get("/search")
 def search(
+    response: Response,
     q: str = Query(..., min_length=1, description="Free-text query (place or spot/region)"),
     sport: str | None = Query(default=None),
+    variant: str | None = Query(
+        default=None,
+        description="Sport variant key (e.g. foil, windsurf:fin); "
+        "filters to spots that actually offer this variant",
+    ),
     week: int | None = Query(default=None, ge=1, le=52),
+    weeks: str | None = Query(
+        default=None,
+        pattern=r"^([1-9]|[1-4][0-9]|5[0-2])-([1-9]|[1-4][0-9]|5[0-2])$",
+    ),
+    month: int | None = Query(default=None, ge=1, le=12),
     level: str | None = Query(default=None, description="Skill profile level"),
     db: Session = Depends(get_db),
     geocoder: Geocoder = Depends(get_geocoder),
     scorer: Scorer = Depends(get_scorer),
+    account: AppUser | None = Depends(optional_account),
 ) -> dict:
     """Resolve a query to ranked spots/regions (entities first, else geocode)."""
-    return service.search(
+    profile = _profile(level)
+    rider_scorer = None
+    if sport == "kitesurf":
+        from app.recommendations.service import RiderUtilityScorer
+        from app.scoring.rider.resolve import resolve_rider
+
+        rider = resolve_rider(db, account, sport)
+        rider_scorer = RiderUtilityScorer(scorer, rider)
+        scorer = rider_scorer
+        profile = {**rider.profile, **(profile or {})}
+        set_recommendation_cache(response, private=account is not None)
+    result = service.search(
         q,
         sport=sport,
-        time_context=_time_context(week),
-        profile=_profile(level),
+        variant=variant,
+        time_context=_search_time_context(week, weeks, month),
+        profile=profile,
         db=db,
         geocoder=geocoder,
         scorer=scorer,
     )
+    if rider_scorer is not None:
+        rider_scorer.write_log(
+            db, app_user_id=account.id if account is not None else None
+        )
+    return result
 
 
 @router.post("/search/geometry")
@@ -79,6 +135,7 @@ def search_geometry(
     return service.search_geometry(
         shape,
         sport=body.sport,
+        variant=body.variant,
         time_context=_time_context(body.week),
         profile=_profile(level),
         db=db,
@@ -93,12 +150,13 @@ def map_view(
     max_lon: float = Query(...),
     max_lat: float = Query(...),
     sport: str | None = Query(default=None),
+    variant: str | None = Query(default=None),
     week: int | None = Query(default=None, ge=1, le=52),
     level: str | None = Query(default=None),
     db: Session = Depends(get_db),
     scorer: Scorer = Depends(get_scorer),
 ) -> dict:
-    """Pins for a viewport bbox, coloured by value."""
+    """Pins for a viewport bbox, privately ranked without score fields."""
     bounds = {
         "min_lon": min_lon,
         "min_lat": min_lat,
@@ -109,6 +167,7 @@ def map_view(
         bounds,
         time_context=_time_context(week),
         sport=sport,
+        variant=variant,
         profile=_profile(level),
         db=db,
         scorer=scorer,

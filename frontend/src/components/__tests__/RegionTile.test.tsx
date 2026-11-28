@@ -1,7 +1,12 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
-import { MemoryRouter } from "react-router-dom";
 import RegionTile from "../RegionTile";
+
+vi.mock("react-router-dom", () => ({
+  Link: ({ to, children, ...props }: React.PropsWithChildren<{ to: string }>) => (
+    <a href={to} {...props}>{children}</a>
+  ),
+}));
 
 function render(props: Partial<React.ComponentProps<typeof RegionTile>> = {}) {
   const merged = {
@@ -13,11 +18,7 @@ function render(props: Partial<React.ComponentProps<typeof RegionTile>> = {}) {
     sports: ["kitesurf", "windsurf"],
     ...props,
   };
-  return renderToStaticMarkup(
-    <MemoryRouter>
-      <RegionTile {...merged} />
-    </MemoryRouter>,
-  );
+  return renderToStaticMarkup(<RegionTile {...merged} />);
 }
 
 describe("RegionTile", () => {
@@ -55,7 +56,7 @@ describe("RegionTile", () => {
   it("frames the image the same way SpotCard does", () => {
     const html = render();
     expect(html).toContain("aspect-video");
-    expect(html).toContain("rounded-[14px]");
+    expect(html).toContain("rounded-card");
   });
 
   it("loads a known tile image immediately without deferred rendering", () => {

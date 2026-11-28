@@ -2,19 +2,57 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --sw-page: #F7F7F7;
-  --sw-band: #F5F3F0;
+/* The light palette, declared ONCE for two consumers: the document root, and
+   any subtree that must stay light whatever theme the site is in — the public
+   maps (DESIGN.md: the full-screen map is a justified theme-independent
+   exception). `.sw-theme-light` used to be three hand-copied blocks of the
+   same ~20 hex values in map.css (`.swd-public-map`, `.swd-spot-map`,
+   `.swd-wind-explorer`); they silently drifted from this block whenever a
+   token changed here, and they were missing `--sw-tile`, `--sw-accent*` and
+   the status tokens — so a house component rendered inside the light map
+   (SearchBar's accent label) resolved those to their DARK values while the
+   site was in dark mode. A class that re-declares the whole set cannot drift
+   and cannot be incomplete. Own declarations beat inherited ones, so the
+   class wins over `html[data-theme="dark"]` inside its subtree. */
+:root,
+.sw-theme-light {
+  /* Surfaces, light → lighter: band < page < surface. All three share the
+     warm hue bias of ink/line (no pure grey), and each step is visible on
+     its own: band/page 1.11:1, page/surface 1.08:1. Muted text keeps AA on
+     every one of them (≥ 4.98:1). */
+  --sw-page: #F8F6F2;
+  --sw-band: #EFEAE2;
   --sw-surface: #FFFFFF;
+  /* Tile ground: the smallest step that still separates a tile from the page
+     it sits on (DESIGN.md, The Unframed Tile Rule). It moves AWAY from the
+     page in whichever direction the theme has room — darker on the light
+     page, lighter on the dark one — because the light page is already close
+     to white and a lighter step there is invisible. Both steps are 2% of the
+     full 0-255 range (5 steps per channel), not 2% of the page's own value:
+     2% *of* a near-black number would not move a single step, so one rule
+     for both themes has to be measured against the range. Was 4% until
+     2026-11-17; halved because the tile read too heavy. */
+  --sw-tile: #F3F1ED;
   --sw-ink: #241C17;
   --sw-ink-soft: #3D332C;
   --sw-muted: #6B625B;
   --sw-line: #E6E1DA;
   --sw-line-soft: #F0EDE7;
-  --sw-teal: #1C4E63;
-  --sw-teal-hover: #163E4F;
+  /* The single brand blue. One value in both themes (see dark block): the
+     restricted action accent and the Info/Daten underline. No lighter variant
+     exists any more — this is the only colour the app may call "blue". */
+  /* Palette "Nordsee-Schiefer" (chosen 2026-11-25): a cool slate blue, like
+     the North Sea under cloud. Was the petrol #1C4E63. */
+  --sw-teal: #2F475A;
+  --sw-teal-hover: #263A4A;
+  /* Accent text (links/icons). Light mode: identical to --sw-teal. The dark
+     block lightens it so thin text clears WCAG AA on the dark page. */
+  --sw-accent: #2F475A;
+  --sw-accent-hover: #263A4A;
   --sw-orange: #B45309;
-  --sw-green: #4A8159;
+  /* Data accent (windscale). Darkened from #4A8159 to clear WCAG AA (4.5:1)
+     when used as small text on --sw-page; white still reads on it as a fill. */
+  --sw-green: #3F7350;
   --sw-overlay-soft: rgba(14, 17, 20, 0.16);
   --sw-overlay-strong: rgba(14, 17, 20, 0.88);
   /* Wind-climatology-V3 weekly-reliability scale (0–29 reuses --sw-line,
@@ -29,19 +67,59 @@
   --sw-danger-border: #FCA5A5;
   --sw-success: #15803D;
   --sw-success-bg: #F0FDF4;
+  /* Warning status — the only place amber/caution colour may come from on the
+     public site (mirrors the admin's --a-warning pair). Use for "in Prüfung",
+     soft upload/tide cautions. Never a data accent. */
+  --sw-warning: #92400E;
+  --sw-warning-bg: #FEF3C7;
+
+  /* Motion — one house easing (soft exponential settle) and three durations.
+     Tailwind's `transition*` utilities default to these (see config), and
+     hand-written CSS uses the same variables. Theme-independent. */
+  --sw-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Ground of the always-dark Daten instrument (daten-theme.css). Declared
+     here so the spot page can cross-fade to it before that page is loaded. */
+  --sw-dur-fast: 150ms;
+  --sw-dur-base: 200ms;
+  --sw-dur-slow: 300ms;
+
+  /* The one corner radius (mirrors `rounded-card` in tailwind.config.js) for
+     hand-written CSS such as map.css. */
+  --sw-radius: 14px;
+
+  /* The only two shadows on the public site, as variables so hand-written CSS
+     (map.css, weather-map.css) uses the same two values the `shadow-card` /
+     `shadow-float` utilities do — tailwind.config.js reads these. The map
+     chrome used to carry a dozen one-off `box-shadow` values instead. */
+  --sw-shadow-card: 0 12px 34px -18px rgba(36, 28, 23, 0.20);
+  --sw-shadow-float: 0 24px 32px -16px rgba(36, 28, 23, 0.24), 0 48px 80px -24px rgba(36, 28, 23, 0.30);
 }
+
+/* Only the class carries this: on `:root` it would beat the `html` rule below
+   and pin the whole document to light. */
+.sw-theme-light { color-scheme: light; }
 
 html[data-theme="dark"] {
   --sw-page: #0E1114;
   --sw-band: #14181C;
   --sw-surface: #1A1F24;
+  --sw-tile: #131619;
   --sw-ink: #F1EDE7;
   --sw-ink-soft: #C7BFB6;
   --sw-muted: #9B928A;
   --sw-line: #2A2F34;
   --sw-line-soft: #22262A;
-  --sw-teal: #5FA8C8;
-  --sw-teal-hover: #78B7D2;
+  /* Single brand blue — identical to the light theme by design. NOTE: on the
+     near-black dark page this deep blue has low contrast as thin text/links
+     (~2:1); it is meant for fills (chip, underline) where white sits on top. */
+  /* Dark: a muted slate fill (white on it 5.2:1) and a pale slate for thin
+     text — the bright sky blue #6FA8C0 read loud on the dark page. */
+  --sw-teal: #566F84;
+  --sw-teal-hover: #63798C;
+  /* Lighter blue so accent text/icons clear WCAG AA on the dark page/surface
+     (≥ 6.3:1); plain --sw-teal stays the dark fill colour (white sits on it). */
+  --sw-accent: #A2B4C4;
+  --sw-accent-hover: #B8C7D4;
   --sw-orange: #E7883A;
   --sw-green: #6BA97A;
   --sw-overlay-soft: rgba(0, 0, 0, 0.42);
@@ -53,13 +131,33 @@ html[data-theme="dark"] {
   --sw-danger-border: #7F1D1D;
   --sw-success: #4ADE80;
   --sw-success-bg: #142A1B;
+  --sw-warning: #FBBF24;
+  --sw-warning-bg: #2A2110;
 }
 
 /* Reserve the scrollbar's space at all times, so locking body scroll for a
    modal/overlay (search overlay, mobile sheet) can't widen the viewport and
    nudge the page — including the fixed header — sideways. */
-html { color-scheme: light dark; scrollbar-gutter: stable; transition: background-color 200ms ease-out, color 200ms ease-out; }
+html { color-scheme: light dark; scrollbar-gutter: stable; transition: background-color var(--sw-dur-base) var(--sw-ease), color var(--sw-dur-base) var(--sw-ease); }
 html[data-theme="dark"] { color-scheme: dark; }
+
+/* The page scrolls only vertically. Any stray element wider than the viewport
+   (a full-bleed hero, an off-canvas sheet mid-animation, a rounded overshoot)
+   is clipped rather than opening a sideways scroll. The clip lives on the app
+   mount (#root), NOT on html/body: clipping the viewport scroller itself drops
+   iOS Safari onto a non-accelerated scroll path and stutters momentum, whereas
+   #root grows with content while the document keeps scrolling normally. `clip`
+   — not `hidden` — creates no scroll container, so vertical scrolling and
+   `position: sticky` keep working. Inner components that genuinely need to pan
+   sideways (meteogram tables, chip rails) keep their own `overflow-x:auto`
+   boxes, unaffected by this root clip. */
+#root { overflow-x: clip; }
+
+/* No grey tap-flash on iOS/Android taps — every control already gives its own
+   press feedback (active:scale / hover), so the default highlight just reads as
+   a smear during quick interactions. Inherited, so setting it on the root is
+   enough. */
+html { -webkit-tap-highlight-color: transparent; }
 
 /* Full-width backdrop sampling is costly while mobile browser chrome and the
    page are moving together. Touch headers use the same opaque surface without
@@ -68,6 +166,12 @@ html[data-theme="dark"] { color-scheme: dark; }
   [data-mobile-solid-header] {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+    /* Touch flips the header's `progress` 0→1 in one step (IntersectionObserver,
+       to avoid a per-frame React render on scroll). Without this the frosted
+       surface would pop in instantly while the wordmark/lupe crossfade over
+       150ms. Fading the surface over the same window makes the hardening read
+       as one smooth transition instead of a hard switch. */
+    transition: opacity var(--sw-dur-base) var(--sw-ease);
   }
 }
 
@@ -89,7 +193,6 @@ html[data-theme="dark"] { color-scheme: dark; }
   border-radius: 9999px;
   background: var(--sw-teal);
   border: 3px solid var(--sw-surface);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   cursor: pointer;
   margin-top: 0;
 }
@@ -100,7 +203,6 @@ html[data-theme="dark"] { color-scheme: dark; }
   border-radius: 9999px;
   background: var(--sw-teal);
   border: 3px solid var(--sw-surface);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   cursor: pointer;
 }
 .v3-range-thumb:disabled::-webkit-slider-thumb { background: var(--sw-muted); cursor: default; }
@@ -121,6 +223,17 @@ html[data-theme="dark"] { color-scheme: dark; }
 @font-face { font-family: "Poppins"; src: url("/fonts/Poppins-600-latin-ext.woff2") format("woff2"); font-weight: 600; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 @font-face { font-family: "Poppins"; src: url("/fonts/Poppins-700-latin.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Poppins"; src: url("/fonts/Poppins-700-latin-ext.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* Manrope (variable, wght 200–800, OFL) — the figures face. Self-hosted like
+   Poppins. Unlike Poppins it ships real tabular figures (`tnum`).
+   1) "Manrope": the full face, for `font-num` blocks that are all numbers. */
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope-var-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Manrope"; src: url("/fonts/Manrope-var-latin-ext.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* 2) "SW Figures": the same file restricted to digits and numeric punctuation
+   (0–9 + , . % ° −). Put first in a stack (`font-figures`), the browser takes
+   digits from Manrope and every letter from Poppins — so "18 kn" reads as a
+   tabular Manrope 18 with a Poppins unit. Only the latin file is needed. */
+@font-face { font-family: "SW Figures"; src: url("/fonts/Manrope-var-latin.woff2") format("woff2"); font-weight: 200 800; font-style: normal; font-display: swap; unicode-range: U+0030-0039, U+002B, U+002C, U+002E, U+0025, U+00B0, U+2212; }
 
 /* Wordmark display face ("surfwind data"). Local WOFF2, served from /public. */
 @font-face {
@@ -164,8 +277,50 @@ html[data-theme="dark"] { color-scheme: dark; }
 
   /* Uppercase field labels: WO? / WANN? */
   .label-caps {
-    @apply text-[12px] font-medium tracking-[0.18em] text-ink-soft uppercase;
+    @apply text-caption font-medium tracking-caps text-ink-soft uppercase;
   }
+
+  /* --- Back / close glyph (2026-11-21) -----------------------------------
+     Every public back control is the bare glyph the maps already use: no
+     circle, no frame, no fill, no label — a 44px tap target around one
+     chevron. A halo keeps it legible over whatever is underneath.
+       .back-glyph            ink, with a halo in the page colour (flips with
+                              the theme along with the tokens)
+       .back-glyph-on-photo   white, with a dark shadow, over photographs */
+  .back-glyph {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    color: var(--sw-ink);
+    transition: opacity var(--sw-dur-fast) var(--sw-ease);
+    position: relative;
+    isolation: isolate;
+  }
+  /* A soft spot of page colour behind the chevron, blurred out to nothing at
+     its rim — no edge, no shadow, so it does not read as a button. The
+     floating control passes over running text while the page scrolls; a
+     halo on the thin stroke alone left the chevron tangled in the letters. */
+  .back-glyph:not(.back-glyph-on-photo)::before {
+    content: "";
+    position: absolute;
+    inset: 0.375rem;
+    z-index: -1;
+    border-radius: 9999px;
+    background: var(--sw-page);
+    filter: blur(6px);
+    transition: opacity var(--sw-dur-fast) var(--sw-ease);
+  }
+  /* The spot page's arrow once content runs under it (2026-11-25): a
+     hard-edged disc in the page colour — no blur, no shadow, no fade — so
+     it reads as a round mark on text in both themes instead of a smudge. */
+  .back-glyph-disc::before { inset: 0.25rem; filter: none; }
+  .back-glyph-on-photo {
+    color: #fff;
+    filter: drop-shadow(0 1px 2px rgba(14, 17, 20, 0.55)) drop-shadow(0 0 6px rgba(14, 17, 20, 0.35));
+  }
+  .back-glyph:hover { opacity: 0.7; }
+  .back-glyph-on-photo:focus-visible { outline-color: #fff; }
 
   /* --- Design token: global keyboard focus indicator (WCAG 2.4.7) --------
      Every interactive element shows a clear ink ring when reached by
@@ -191,10 +346,19 @@ html[data-theme="dark"] { color-scheme: dark; }
      visible outline back on keyboard focus so every input/select/textarea —
      including admin screens not yet migrated to the ui/Input primitive — stays
      reachable and clearly focused. `!important` beats the utility's transparent
-     outline; there is no doubled indicator because the field token adds no ring. */
+     outline.
+
+     The outline sits ON the field's edge (-1px: over its 1px border), so the
+     field reads as one 2px ink edge. It used to stand 2px off the field — the
+     offset that Tailwind's `outline-none` sets wins over this zero-specificity
+     rule — and the light ground showing through that gap read as a white ring
+     around every focused field (2026-11-20). A text field matches
+     :focus-visible on a plain click too, so that ring showed on every tap.
+     Fields must not add a ring of their own on top: this edge is the one
+     indicator. */
   :where(input, select, textarea):focus-visible {
     outline: 2px solid var(--sw-ink) !important;
-    outline-offset: 1px;
+    outline-offset: -1px !important;
   }
 
   /* The inline comment composer opts out of the thick outer outline — its own
@@ -203,10 +367,64 @@ html[data-theme="dark"] { color-scheme: dark; }
     outline: none !important;
   }
 
+  /* The comment field: slimmer than a standard input, and silent when you
+     click into it.
+
+     Height. 40px rather than the house 44px, because this field sits under a
+     thread and should not read as a form. The 44px touch target is kept where
+     a finger is actually used — `pointer: coarse` covers phones and tablets —
+     so the slimmer version only ever reaches a mouse.
+
+     Focus. Focusing changes nothing: no border colour, no ring, no tint. The
+     blinking caret is the signal, which is what every chat and comment box
+     does — and for a text field the caret is a real focus indicator for
+     keyboard users too, because it appears wherever focus lands. (A button
+     would need a visible ring; a text field does not. `:focus-visible` is no
+     help here either: per spec it always matches an element that expects text
+     input, so it fires on a plain mouse click as well.)
+
+     The selectors carry an element name on purpose. Tailwind's
+     `placeholder:text-muted` is a class-level rule on ::placeholder, so a
+     class-only selector would tie with it and lose on source order.
+
+     Placeholder. It disappears the moment the field is focused, leaving the
+     caret alone on an empty line, instead of making you read "Kommentar
+     hinzufügen" while you type over it. */
+  .comment-compact {
+    height: 2.5rem;
+  }
+  @media (pointer: coarse) {
+    .comment-compact {
+      height: 2.75rem;
+    }
+  }
+  input.comment-compact:focus,
+  textarea.comment-field:focus {
+    border-color: var(--sw-line);
+    box-shadow: none;
+    outline: none;
+  }
+  input.comment-compact:focus::placeholder,
+  textarea.comment-field:focus::placeholder {
+    color: transparent;
+  }
+
   /* The "Wohin?" search field is a borderless Tippleiste inside the search bar —
      it carries no focus outline at all (the open panel is the affordance). */
   .search-plain:focus-visible {
     outline: none !important;
+  }
+
+  /* iOS zooms the whole page into any focused field set below 16px. Fields
+     settle to `text-ui` (14px) from `sm` up, and on touch screens that width
+     is reached too — a tablet, or a phone held sideways. There every text
+     field takes the reading size instead: the search bar, the shared
+     `fieldClass` (login, "Änderung vorschlagen"), the comment fields.
+     `[class]` lifts the selector above the single-class `text-ui` utility. */
+  @media (pointer: coarse) {
+    :is(input, textarea, select)[class] {
+      font-size: 1rem;
+    }
   }
 
   /* Search fields stay completely stroke-free. Keyboard focus is expressed by
@@ -221,7 +439,7 @@ html[data-theme="dark"] { color-scheme: dark; }
     content: "";
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 160ms ease-out;
+    transition: transform var(--sw-dur-fast) var(--sw-ease);
   }
 
   .search-field:focus-within .search-field-label::after {
@@ -244,9 +462,8 @@ html[data-theme="dark"] { color-scheme: dark; }
     border-radius: 0.875rem;
   }
 
-  .spot-gallery-compact > div {
-    aspect-ratio: 3 / 4;
-    max-height: 660px;
+  .spot-gallery-compact > div:first-child {
+    aspect-ratio: 2 / 3;
   }
 
   .spot-locator-compact > div > div:first-child {
@@ -268,9 +485,13 @@ html[data-theme="dark"] { color-scheme: dark; }
 
   /* Spot-page fields use one neutral border as their complete focus state.
      This overrides the old border + ring + global outline combination without
-     removing the visible keyboard affordance. */
-  .spot-detail-page :where(input, select, textarea):focus,
-  .spot-detail-page :where(input, select, textarea):focus-visible {
+     removing the visible keyboard affordance.
+
+     The comment fields are excluded: they answer focus with the caret alone
+     (see .comment-compact above), and this rule's `!important` border and
+     background were exactly the colour change they are meant not to make. */
+  .spot-detail-page :where(input, select, textarea):not(.comment-field, .comment-compact):focus,
+  .spot-detail-page :where(input, select, textarea):not(.comment-field, .comment-compact):focus-visible {
     border-color: var(--sw-ink-soft) !important;
     background-color: var(--sw-surface) !important;
     box-shadow: none !important;
@@ -286,9 +507,9 @@ html[data-theme="dark"] { color-scheme: dark; }
   }
 
   @media (min-width: 1024px) {
-    .spot-gallery-compact > div {
-      aspect-ratio: 4 / 5;
-      max-height: 660px;
+    .spot-gallery-compact > div:first-child {
+      height: auto;
+      aspect-ratio: 2 / 3;
     }
 
     .spot-locator-compact > div > div:first-child {
@@ -317,6 +538,10 @@ html[data-theme="dark"] { color-scheme: dark; }
 
   /* Opaque caption panel for the tile overlay — neutral ink, hairline on top
      to separate it from the photo (no blur/translucency). */
+  /* Deliberately theme-independent: this caption panel always sits on top of a
+     photo, so it stays the brand-dark ink (#241C17 = --sw-ink light) with a
+     light hairline (#E6E1DA = --sw-line light) in BOTH themes. The literals are
+     intentional — a token here would flip to light-on-dark over the photo. */
   .glass {
     background-color: #241C17;
     border-top: 0.5px solid #E6E1DA;
@@ -327,12 +552,78 @@ html[data-theme="dark"] { color-scheme: dark; }
     background-color: transparent;
   }
 
+  /* Decorative brand surfaces — the fixed colour fields that used to live as
+     inline bg-[#hex]/gradient utilities at call sites. Bundled here so every
+     literal brand value has one home (M4). All are intentionally theme-fixed:
+     each sits under a photo or is itself the atmosphere, so it must not flip. */
+  /* Landing hero reel: brand-dark base + top-to-bottom wash under the photos. */
+  .hero-reel-base { background-color: #161210; }
+  .hero-reel-gradient {
+    background-image: linear-gradient(to bottom, #2A2420 0%, #241C17 50%, #161210 100%);
+  }
+  /* Light wash across the top of the hero, under the header bar. The landing
+     header's ink is brand-dark on every hero photo (see `.on-hero-ink`), and a
+     dark header on a dark photo would vanish exactly like the old light one on
+     a bright photo. This guarantees a light field behind the header row on any
+     image without turning into a visible bar: it fades out well before the
+     header's bottom edge and leaves the rest of the photo untouched. */
+  .hero-top-wash {
+    background-image: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(255, 255, 255, 0.62) 38%,
+      rgba(255, 255, 255, 0.28) 70%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+  /* --- Landing ink -------------------------------------------------------
+     The start page writes in the brand petrol — the same slate #2F475A the switch
+     track uses — instead of the warm near-black the rest of the site keeps.
+     It is set as a token override on the page root, not per call site, so
+     every `text-ink` / `text-ink-soft` inside (headings, spot cards, region
+     tiles, text buttons) follows without touching any other page.
+
+     Light theme only: in dark mode the ink is near-white by design, and
+     petrol type would sink into the dark page. `--sw-ink-soft` is the
+     matching softer step (6.9:1 on `--sw-page`, so running copy still clears
+     WCAG AA; the primary step is 8.4:1). `--sw-muted` deliberately stays the
+     neutral grey, so captions and meta keep a hierarchy against the petrol
+     instead of the page going monochrome blue. */
+  html:not([data-theme="dark"]) .landing-ink {
+    --sw-ink: #2F475A;
+    --sw-ink-soft: #435A6C;
+  }
+
+  /* The landing header while it still sits on the hero photo. It overrides the
+     ink tokens locally instead of hard-coding a colour at each call site, so
+     `text-ink`, `text-ink-soft` and the wordmark's orange all resolve to one
+     fixed, *light-theme-shaped* set in BOTH themes — the theme ink is nearly
+     white in dark mode and would disappear into the light hero wash. These are
+     the landing's petrol values above, pinned as literals because this bar
+     must not follow the theme at all; the wash under it is light on every
+     photo in both themes. Deliberately scoped to the header's own elements
+     (tagline, wordmark, menu trigger), never to the panels they open: the
+     account dropdown is a normal themed surface and must keep the real theme
+     ink. Dropped again once the bar hardens into `bg-surface`, where the
+     themed ink — petrol on the landing — is the correct colour. */
+  .on-hero-ink {
+    --sw-ink: #2F475A;
+    --sw-ink-soft: #435A6C;
+    --sw-orange: #B45309;
+  }
+  /* Account cover placeholder: a calm-sea gradient standing in for a photo. */
+  .profile-cover-gradient {
+    background-image: linear-gradient(to bottom right, #B3C0CB 0%, #6F8597 50%, #2F475A 100%);
+  }
+  /* Wind-map lazy-load splash — the map's own light canvas base colour. */
+  .windmap-splash { background-color: #E9EEF1; }
+
   /* Editorial hero fallback — a designed brand colour field for spots/regions
      without a hero photo (instead of an empty gradient). Paired with an animated
      wind/wave motif in the EditorialHero component. */
   .editorial-hero-fallback {
     background-image:
-      radial-gradient(120% 100% at 15% 0%, rgba(224, 130, 60, 0.28), transparent 60%),
+      radial-gradient(120% 100% at 15% 0%, color-mix(in srgb, var(--sw-orange) 32%, transparent), transparent 60%),
       linear-gradient(160deg, #241c17 0%, #3d332c 70%, #6b625b 100%);
   }
 
@@ -407,3 +698,230 @@ html[data-theme="dark"] { color-scheme: dark; }
     right: 0;
   }
 }
+
+/* Staggered entrance — the items of a panel that just opened arrive one after
+   another (search sheet tiles, menu rows). The container carries
+   `data-shown="true"` once it is in place; each item sets `--i` (0, 1, 2 …).
+   At most ~6 items, so nobody waits for the last row. Closing has no delay. */
+.swd-stagger-item {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--sw-dur-fast) var(--sw-ease), transform var(--sw-dur-base) var(--sw-ease);
+}
+[data-shown="true"] .swd-stagger-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--swd-stagger-start, 90ms) + var(--i, 0) * var(--swd-stagger-step, 40ms));
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-stagger-item { transform: none; transition: opacity var(--sw-dur-fast) var(--sw-ease); }
+  [data-shown="true"] .swd-stagger-item { transition-delay: 0s; }
+}
+
+/* Circular reveal — the burger menu opens as a circle out of the button that
+   opened it and closes back into it (chosen 2026-11-24). The element sets the
+   circle's centre in `--swd-rx` / `--swd-ry`, its open radius in `--swd-rr`
+   (measured: just past the farthest corner, plus a floating panel's shadow —
+   a much larger circle covers everything in the first frames and the reveal
+   is never seen) and `data-shown`. Content
+   fades in once the circle has most of the panel. Reduced motion: fade only. */
+.swd-reveal {
+  clip-path: circle(0px at var(--swd-rx, 100%) var(--swd-ry, 0px));
+  transition: clip-path var(--sw-dur-base) var(--sw-ease);
+}
+.swd-reveal[data-shown="true"] {
+  clip-path: circle(var(--swd-rr, 150%) at var(--swd-rx, 100%) var(--swd-ry, 0px));
+  transition-duration: var(--sw-dur-slow);
+}
+.swd-reveal > * { opacity: 0; transition: opacity 100ms var(--sw-ease); }
+.swd-reveal[data-shown="true"] > * { opacity: 1; transition: opacity var(--sw-dur-fast) var(--sw-ease) 90ms; }
+/* While it closes, the panel is mostly invisible: taps go nowhere. */
+.swd-reveal[data-leaving="true"] { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .swd-reveal, .swd-reveal[data-shown="true"] { clip-path: none; transition: opacity var(--sw-dur-fast) var(--sw-ease); }
+  .swd-reveal { opacity: 0; }
+  .swd-reveal[data-shown="true"] { opacity: 1; }
+  .swd-reveal > *, .swd-reveal[data-shown="true"] > * { opacity: 1; transition: none; }
+}
+
+/* Drop-in — small panels and notes that open under their trigger (sort
+   dropdown, forecast validity) fade in and settle 6px down over 200ms, and
+   leave in 150ms. Set `data-shown` (see lib/usePresence). Reduced motion:
+   fade only. */
+.swd-drop {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--sw-dur-fast) var(--sw-ease), transform var(--sw-dur-fast) var(--sw-ease);
+}
+.swd-drop[data-shown="true"] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--sw-dur-base);
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-drop { transform: none; }
+}
+
+/* Dialog chassis (ui/Modal): the scrim fades, the card grows from 0.96 and
+   fades in over 200ms; closing takes 150ms and takes no taps. */
+.swd-modal { opacity: 0; transition: opacity var(--sw-dur-fast) var(--sw-ease); }
+.swd-modal > [role="dialog"] { transform: scale(0.96); transition: transform var(--sw-dur-fast) var(--sw-ease); }
+.swd-modal[data-shown="true"] { opacity: 1; transition-duration: var(--sw-dur-base); }
+.swd-modal[data-shown="true"] > [role="dialog"] { transform: none; transition-duration: var(--sw-dur-base); }
+.swd-modal:not([data-shown="true"]) { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .swd-modal > [role="dialog"] { transform: none; }
+}
+
+/* Photo reveal (lib/useImageReveal): fades in and settles from 1.04 once
+   loaded. Uses the standalone `scale` property so it never fights the
+   horizon-rotation `transform` an image may carry inline. */
+.swd-img-reveal { opacity: 0; scale: 1.04; }
+.swd-img-reveal[data-reveal="instant"] { opacity: 1; scale: 1; }
+.swd-img-reveal[data-reveal="loaded"] {
+  opacity: 1;
+  scale: 1;
+  transition: opacity 250ms var(--sw-ease), scale var(--sw-dur-slow) var(--sw-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-img-reveal { scale: 1; }
+  .swd-img-reveal[data-reveal="loaded"] { transition: opacity var(--sw-dur-fast) var(--sw-ease); }
+}
+
+/* Edge entrances (chosen 2026-11-24, "Vom Rand herein"): the scroll-back
+   arrow slides in from the left edge when it appears and back out when it
+   goes; the map pill rises from the bottom edge once, when its page opens.
+   Standalone `translate`, so neither fights an element's own transform. */
+[data-scroll-back] {
+  transition: opacity var(--sw-dur-fast) var(--sw-ease), translate var(--sw-dur-slow) var(--sw-ease);
+}
+/* 2026-11-25: no slide from the edge any more — a back arrow that "comes in"
+   read as a second control. It only fades. */
+.swd-pill-rise { animation: swd-pill-rise var(--sw-dur-slow) var(--sw-ease) both; }
+@keyframes swd-pill-rise {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll-back][aria-hidden="true"] { translate: none; }
+  .swd-pill-rise { animation-name: fade; animation-duration: var(--sw-dur-fast); }
+}
+
+/* View swap (Windmonate Raster ↔ Kurve, chosen 2026-11-24): the newly chosen
+   reading fades up 4px into place on mount. Keyed elements re-mount, so this
+   runs on every switch; reduced motion keeps only the fade. */
+.swd-view-in { animation: swd-view-in var(--sw-dur-base) var(--sw-ease) both; }
+@keyframes swd-view-in {
+  from { opacity: 0; translate: 0 4px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-view-in { animation-name: fade; }
+}
+
+/* Daten tab smoothness (chosen 2026-11-25).
+   - swd-fade-in: a section that replaces its same-size placeholder fades in
+     (200 ms), so nothing moves when the data arrives.
+   - swd-soft-swap: a reading that changes with the selection (gust, wave,
+     condition, high/low) blends softly into its new value instead of
+     snapping; only the big wind number rolls.
+   - swd-breathe: the tide's "now" point sends out a quiet ring; still under
+     reduced motion.
+   - Meteogram snap: on touch, a swipe settles at a day start (proximity, so
+     a short swipe still stops where the finger left it). */
+.swd-fade-in { animation: fade var(--sw-dur-base) var(--sw-ease) both; }
+.swd-soft-swap { animation: swd-soft-swap var(--sw-dur-slow) var(--sw-ease) both; }
+@keyframes swd-soft-swap {
+  from { opacity: 0.2; filter: blur(1.5px); }
+  to { opacity: 1; filter: blur(0); }
+}
+.swd-breathe { animation: swd-breathe 1.8s var(--sw-ease) infinite; }
+@keyframes swd-breathe {
+  0% { opacity: 0.55; scale: 1; }
+  70%, 100% { opacity: 0; scale: 3; }
+}
+@media (pointer: coarse) {
+  #spot-meteogram-scroll { scroll-snap-type: x proximity; }
+  #spot-meteogram-scroll [data-forecast-day][data-snap] { scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-soft-swap { animation-name: fade; }
+  .swd-breathe { animation: none; opacity: 0; }
+}
+
+/* Switch thumb (ui/Switch, chosen 2026-11-25 "B · Dehnen"): placed by its two
+   edges so they can move one after the other — toward "on" the right edge
+   leads and the left follows 70 ms later, toward "off" the other way round.
+   The track is 56 × 28 with a 2px rim; the thumb is 24px at rest. */
+.swd-switch-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  right: 30px;
+  transition: left var(--sw-dur-base) var(--sw-ease), right var(--sw-dur-base) var(--sw-ease) 70ms;
+}
+.swd-switch-thumb[data-on="true"] {
+  left: 30px;
+  right: 2px;
+  transition: right var(--sw-dur-base) var(--sw-ease), left var(--sw-dur-base) var(--sw-ease) 70ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-switch-thumb, .swd-switch-thumb[data-on="true"] { transition: none; }
+}
+
+/* The burger menu as a drawer (2026-11-27, "Schublade mit Fotokopf"): the
+   panel slides in from the left over a dimmed page in 300 ms on the house
+   curve and out in 200 ms; while it leaves it takes no taps. Reduced motion:
+   it only fades. */
+.swd-drawer-panel { translate: -100% 0; transition: translate var(--sw-dur-slow) var(--sw-ease); }
+.swd-drawer-scrim { background: rgba(14, 17, 20, 0.42); opacity: 0; transition: opacity var(--sw-dur-slow) var(--sw-ease); }
+.swd-drawer[data-shown="true"] .swd-drawer-panel { translate: 0 0; }
+.swd-drawer[data-shown="true"] .swd-drawer-scrim { opacity: 1; }
+.swd-drawer[data-leaving="true"] .swd-drawer-panel,
+.swd-drawer[data-leaving="true"] .swd-drawer-scrim { transition-duration: var(--sw-dur-base); }
+.swd-drawer[data-leaving="true"] { pointer-events: none; }
+/* The photo head: darkened toward its foot, where the name or the welcome
+   sits, so the white type reads on any part of the wave, with no shadow on
+   the letters. */
+.swd-drawer-photo-shade { background: linear-gradient(180deg, rgba(14, 17, 20, 0.15) 0%, rgba(14, 17, 20, 0.62) 100%); }
+/* Spot vorschlagen: a dashed outline, an empty place to fill. */
+.swd-spot-tile { border: 1.5px dashed var(--sw-line); }
+.swd-spot-tile-mark { border: 1.5px solid var(--sw-line); }
+/* "B · Seite tritt zurück": the page behind the open drawer shrinks, rounds
+   its corners and sinks onto a dark ground (AccountMenu sets the class and
+   the scroll position; the drawer is out on data-receded="true"). Fixed bars
+   inside #root follow the transform for that moment. */
+.swd-page-recede-ground { position: fixed; inset: 0; z-index: -1; background: #0E1114; }
+.swd-page-recede {
+  background: var(--sw-page);
+  transform-origin: 50% calc(var(--recede-y, 0px) + 50vh);
+  clip-path: xywh(0 var(--recede-y, 0px) 100% 100vh round 0);
+  transition: transform var(--sw-dur-base) var(--sw-ease), clip-path var(--sw-dur-base) var(--sw-ease);
+}
+.swd-page-recede[data-receded="true"] {
+  transform: scale(0.92);
+  clip-path: xywh(0 var(--recede-y, 0px) 100% 100vh round 26px);
+  transition-duration: var(--sw-dur-slow);
+}
+/* The page you are on: a pale slate behind the row, its symbol in the
+   accent. (Tailwind cannot fade a CSS-variable colour like bg-teal/10.) */
+.swd-menu-row[aria-current="page"] { background: color-mix(in srgb, var(--sw-teal) 11%, transparent); color: var(--sw-ink); font-weight: 500; }
+.swd-menu-row[aria-current="page"] svg { color: var(--sw-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .swd-drawer-panel { translate: 0 0; opacity: 0; transition: opacity var(--sw-dur-fast) linear; }
+  .swd-drawer[data-shown="true"] .swd-drawer-panel { opacity: 1; }
+}
+
+/* Map pins (2026-11-28, "J · Ruhiger Punkt, lauter Tippunkt"), the same on
+   every map (lib/mapMarks.ts). Fixed colours: the maps keep one tone in both
+   themes, so their pins do too. Spots stay quiet dots; the chosen spot is a
+   slate disc with its sport's glyph; the one tapped place is a loud pin. */
+.swd-mark-dot { display: block; width: 14px; height: 14px; border-radius: 999px; background: #1A1F24; box-shadow: 0 0 0 2px #FFFFFF, 0 1px 4px rgb(15 25 25 / 35%); }
+.swd-mark-dot.is-community { background: #FFFFFF; box-shadow: inset 0 0 0 3px #1A1F24, 0 1px 4px rgb(15 25 25 / 35%); }
+.swd-mark-selected { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 999px; background: #2F475A; box-shadow: 0 0 0 2.5px #FFFFFF, 0 1px 5px rgb(0 0 0 / 35%); }
+.swd-mark-selected img { width: 16px; height: 16px; object-fit: contain; filter: brightness(0) invert(1); }
+.swd-mark-tap { display: block; width: 30px; height: 39px; pointer-events: none; filter: drop-shadow(0 1.5px 2px rgb(0 0 0 / 30%)); animation: swd-mark-drop 450ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.swd-mark-tap svg { display: block; }
+@keyframes swd-mark-drop { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .swd-mark-tap { animation: none; } }

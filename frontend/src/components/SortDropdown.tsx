@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
+import { usePresence } from "../lib/usePresence";
 import { SortIcon } from "../lib/icons";
 import {
   LEVELS,
@@ -18,6 +19,7 @@ import {
   type SortKey,
 } from "../lib/filters";
 import { Chip } from "./ui";
+import Radio from "./ui/Radio";
 
 /**
  * "Sortieren" button that opens a filter + sort panel. Filters by the three
@@ -36,6 +38,8 @@ export default function SortDropdown({
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  // Stays mounted through its 150ms close; drops in 6px on open (.swd-drop).
+  const panel = usePresence(open, 150);
   const panelId = useId();
 
   const count = activeFilterCount(value);
@@ -63,8 +67,8 @@ export default function SortDropdown({
 
   // Move focus into the panel when it opens.
   useEffect(() => {
-    if (open) panelRef.current?.querySelector<HTMLElement>("button, [tabindex]")?.focus();
-  }, [open]);
+    if (open && panel.mounted) panelRef.current?.querySelector<HTMLElement>("button, [tabindex]")?.focus();
+  }, [open, panel.mounted]);
 
   const setLevel = (l: string) =>
     onChange({ ...value, level: value.level === l ? undefined : l });
@@ -98,24 +102,25 @@ export default function SortDropdown({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 text-body text-ink transition-colors hover:text-teal"
+        className="-my-2 flex min-h-11 items-center gap-2 text-body text-ink transition-colors hover:text-accent"
       >
-        <SortIcon className="text-sz-18" />
+        <SortIcon className="text-lead" />
         Sortieren & Filtern
         {count > 0 && (
-          <span className="grid h-5 min-w-5 place-items-center rounded-[14px] bg-ink px-1.5 text-sz-11 font-semibold text-white">
+          <span className="grid h-5 min-w-5 place-items-center rounded-card bg-ink px-1.5 text-caption font-semibold text-white">
             {count}
           </span>
         )}
       </button>
 
-      {open && (
+      {panel.mounted && (
         <div
           ref={panelRef}
+          data-shown={panel.shown}
           id={panelId}
           role="dialog"
           aria-label="Sortieren und filtern"
-          className="absolute right-0 z-30 mt-3 w-[300px] rounded-[14px] bg-surface p-5 ring-1 ring-line"
+          className="swd-drop absolute right-0 z-30 mt-3 w-[300px] rounded-card bg-surface p-5 ring-1 ring-line"
         >
           {/* Sortierung */}
           <fieldset>
@@ -124,19 +129,7 @@ export default function SortDropdown({
             </legend>
             <div className="mt-2 space-y-1">
               {SORT_OPTIONS.map((o) => (
-                <label
-                  key={o.key}
-                  className="flex min-h-11 cursor-pointer items-center gap-2 rounded-[14px] px-2 py-1.5 text-[13.5px] text-ink hover:bg-ink/[0.06]"
-                >
-                  <input
-                    type="radio"
-                    name="sort"
-                    checked={value.sort === o.key}
-                    onChange={() => setSort(o.key)}
-                    className="accent-ink"
-                  />
-                  {o.label}
-                </label>
+                <Radio key={o.key} name="sort" checked={value.sort === o.key} onChange={() => setSort(o.key)}>{o.label}</Radio>
               ))}
             </div>
           </fieldset>
@@ -213,7 +206,7 @@ export default function SortDropdown({
               type="button"
               onClick={() => onChange(emptyFilters())}
               disabled={count === 0}
-              className="text-label font-medium text-ink underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:text-muted disabled:no-underline"
+              className="text-ui font-medium text-ink underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:text-muted disabled:no-underline"
             >
               Zurücksetzen
             </button>
@@ -223,7 +216,7 @@ export default function SortDropdown({
                 setOpen(false);
                 triggerRef.current?.focus();
               }}
-              className="min-h-11 px-3 py-1.5 text-label font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
+              className="min-h-11 px-3 py-1.5 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
             >
               Fertig
             </button>

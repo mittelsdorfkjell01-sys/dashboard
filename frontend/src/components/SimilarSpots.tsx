@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { API_BASE, resolveMediaUrl } from "../lib/api";
+import { API_BASE, resolveMediaUrl, type SpotOrigin } from "../lib/api";
 import { useSpotsLive } from "../lib/hooks";
 import { countryName } from "../lib/flags";
 import SpotCard from "./SpotCard";
@@ -12,6 +12,7 @@ interface SimilarSpotApi {
   region?: string | null;
   region_country?: string | null;
   image?: { url?: string | null } | null;
+  origin?: SpotOrigin;
   wind?: number | null;
   wave_height?: number | null;
   description?: string | null;
@@ -24,6 +25,7 @@ function toCardSpot(item: SimilarSpotApi): Spot {
     region: [item.region, countryName(item.region_country ?? undefined)].filter(Boolean).join(", "),
     regionName: item.region ?? undefined,
     regionCountry: item.region_country ?? null,
+    origin: item.origin ?? "editorial",
     wind: item.wind ?? 0,
     typicalWindKt: item.wind ?? null,
     typicalWaveHeightM: item.wave_height ?? null,
@@ -75,8 +77,8 @@ export default function SimilarSpots({ spotId, sport }: { spotId: string; sport?
     <section aria-labelledby="similar-spots-heading">
       <div className="flex items-end justify-between gap-4 border-b border-line pb-3">
         <div>
-          <h2 id="similar-spots-heading" className="text-title font-semibold text-ink">Ähnliche Spots</h2>
-          <p className="mt-1 text-caption text-muted">Spots mit vergleichbarem Charakter</p>
+          <h2 id="similar-spots-heading" className="text-title font-semibold text-ink">Weitere Spots</h2>
+          <p className="mt-1 text-caption text-muted">Weitere Auswahl für deine Planung</p>
         </div>
       </div>
       <div className="no-scrollbar mt-5 flex snap-x-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-3 sm:overflow-visible sm:pb-0 lg:grid-cols-5">

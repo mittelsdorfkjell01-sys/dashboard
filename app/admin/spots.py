@@ -8,13 +8,19 @@ from sqlalchemy.orm import Session
 
 from app.admin.audit import record_audit
 from app.admin.constants import (
+    FOIL_SPORTS,
+    FOIL_VARIANT,
     STATUS_ARCHIVED,
     STATUS_DRAFT,
     STATUS_LIVE,
+    parent_sport,
+    validate_editorial,
     validate_bottom_types,
+    validate_best_wind_directions,
     validate_facilities,
     validate_levels,
     synchronize_wavekite_style,
+    validate_variant_conditions,
     validate_water_characters,
     validate_water_types,
 )
@@ -58,6 +64,30 @@ def _load(db: Session, spot_id):
     return spot
 
 
+def _prune_variants(conditions: dict | None, sports: list[str]) -> dict | None:
+    """Drop variant blocks whose sport is no longer selected.
+
+    Keeps variant data in lockstep with the ``sports`` array (mirrors how
+    ``synchronize_wavekite_style`` keeps the derived style in step), so
+    deselecting a sport in the editor never leaves orphaned variant suitability.
+
+    ``foil`` belongs to no single sport (see :data:`FOIL_VARIANT`), so it is
+    kept while the spot still lists any sport whose riders foil, and dropped
+    only when none of them is left.
+    """
+    if not conditions:
+        return None
+    active = set(sports or [])
+
+    def still_selected(key: str) -> bool:
+        if key == FOIL_VARIANT:
+            return bool(active & set(FOIL_SPORTS))
+        return parent_sport(key) in active
+
+    kept = {k: v for k, v in conditions.items() if still_selected(k)}
+    return kept or None
+
+
 def create_spot(
     data: dict,
     *,
@@ -90,19 +120,25 @@ def create_spot(
             region_id=region.id,
             lat=lat,
             lon=lon,
+            aliases=(data.get("editorial") or {}).get("aliases") or [],
         ),
         allow_likely=allow_duplicate,
     )
     editorial = dict(defaults.get("spot_template") or {})
     editorial.update(data.get("editorial") or {})
+    editorial = validate_editorial(editorial) or {}
 
     # Enforce the controlled category vocabularies (ValueError -> 422 at the API).
     level = validate_levels(data.get("level"))
     water_character = validate_water_characters(data.get("water_character"))
     water_type = validate_water_types(data.get("water_type"))
     bottom_type = validate_bottom_types(data.get("bottom_type"))
+    best_wind_directions = validate_best_wind_directions(data.get("best_wind_directions"))
     sports, style = synchronize_wavekite_style(data.get("sports"), data.get("style"))
     facilities = validate_facilities(data.get("facilities"))
+    variant_conditions = _prune_variants(
+        validate_variant_conditions(data.get("variant_conditions")), sports
+    )
 
     spot = Spot(
         slug=available_slug(db, Spot, data.get("slug") or data["name"]),
@@ -113,10 +149,13 @@ def create_spot(
         water_type=water_type,
         bottom_type=bottom_type,
         level=level,
+        best_wind_directions=best_wind_directions,
         water_character=water_character,
         style=style,
         facilities=facilities,
+        variant_conditions=variant_conditions,
         facing=data.get("facing"),
+        editorial_classification=data.get("editorial_classification"),
         model_pref=data.get("model_pref") or defaults.get("model_pref"),
         editorial=editorial or None,
         era5_cell=resolve_grid_cell(lat, lon),
@@ -174,6 +213,11 @@ def update_spot(
             region_id=proposed_region_id,
             lat=proposed_lat,
             lon=proposed_lon,
+            aliases=(
+                (data.get("editorial") or {}).get("aliases")
+                if "editorial" in data
+                else (spot.editorial or {}).get("aliases")
+            ) or [],
             exclude_id=spot.id,
         ),
         allow_likely=allow_duplicate,
@@ -219,26 +263,43 @@ def update_spot(
     next_sports = data.get("sports", spot.sports) or []
     next_styles = data.get("style", spot.style) or []
     spot.sports, spot.style = synchronize_wavekite_style(next_sports, next_styles)
+    if "variant_conditions" in data:
+        spot.variant_conditions = _prune_variants(
+            validate_variant_conditions(data["variant_conditions"]), spot.sports
+        )
+    elif data.get("sports") is not None:
+        # Sports changed but the client didn't resend variants — drop any block
+        # whose parent sport is no longer selected so nothing is orphaned.
+        spot.variant_conditions = _prune_variants(spot.variant_conditions, spot.sports)
     if "bottom_type" in data:
         spot.bottom_type = validate_bottom_types(data["bottom_type"])
     if "model_pref" in data:
         spot.model_pref = data["model_pref"]
     if "facing" in data:
         spot.facing = data["facing"]
+    if "editorial_classification" in data:
+        spot.editorial_classification = data["editorial_classification"]
     if "water_type" in data:
         spot.water_type = validate_water_types(data["water_type"])
     if "level" in data:
         spot.level = validate_levels(data["level"])
+    if "best_wind_directions" in data:
+        spot.best_wind_directions = validate_best_wind_directions(
+            data["best_wind_directions"]
+        )
     if "water_character" in data:
         spot.water_character = validate_water_characters(data["water_character"])
     if "facilities" in data:
         spot.facilities = validate_facilities(data["facilities"])
     if "editorial" in data and data["editorial"] is not None:
         merged = dict(spot.editorial or {})
-        for key, value in data["editorial"].items():
+        for key, value in (validate_editorial(data["editorial"]) or {}).items():
             if key in ("wind_danger", "hazards"):
                 continue
-            merged[key] = value
+            if key == "safety_notice" and value is None:
+                merged.pop(key, None)
+            else:
+                merged[key] = value
         spot.editorial = merged or None
 
     changes: dict[str, Any] = {"fields": sorted(data)}
@@ -289,10 +350,13 @@ def update_spot_metadata(
     """
     spot = _load(db, spot_id)
     merged = dict(spot.editorial or {})
-    for key, value in (editorial or {}).items():
+    for key, value in (validate_editorial(editorial) or {}).items():
         if key in ("wind_danger", "hazards"):
             continue  # explicitly dropped
-        merged[key] = value
+        if key == "safety_notice" and value is None:
+            merged.pop(key, None)
+        else:
+            merged[key] = value
     spot.editorial = merged
     record_audit(db, spot.id, "update", {"editorial_keys": sorted(editorial or {})}, actor)
     db.commit()
@@ -344,7 +408,8 @@ def revert_override(
 
 
 def manage_spot_image(
-    spot_id, image: dict, *, db: Session, actor: str | None = "admin"
+    spot_id, image: dict, *, db: Session, actor: str | None = "admin",
+    retire_previous: bool = False,
 ) -> Any:
     """Replace the spot's hero image.
 
@@ -354,12 +419,24 @@ def manage_spot_image(
     being cut back to four fields. The rights fields url/source/license/credit
     remain mandatory.
     """
-    from app.media.lifecycle import demote_published_hero_rows
+    from app.media.lifecycle import (
+        demote_published_hero_rows, retire_replaced_hero_rows,
+        retire_usage_if_unreferenced,
+    )
 
     spot = _load(db, spot_id)
     next_image = build_image(**{k: image.get(k) for k in CANONICAL_KEYS})
+    previous = spot.image if isinstance(spot.image, dict) else None
+    old_url = previous.get("url") if previous else None
     demote_published_hero_rows(db, "spot", spot.id, keep_url=next_image["url"])
+    if retire_previous and old_url != next_image["url"]:
+        retire_replaced_hero_rows(db, "spot", spot.id, old_url)
     spot.image = next_image
+    if retire_previous and previous and old_url != next_image["url"]:
+        retire_usage_if_unreferenced(
+            db, entity_type="spot", entity_id=spot.id,
+            provider=previous.get("provider"), external_id=previous.get("external_id"),
+        )
     record_audit(db, spot.id, "image", {"url": spot.image["url"]}, actor)
     db.commit()
     db.refresh(spot)

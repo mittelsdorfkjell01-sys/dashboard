@@ -4,6 +4,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 
+from app.media.image_object import compact_image, upgrade_legacy
 from app.schemas.common import GeoPoint, GeoPolygon
 
 
@@ -17,6 +18,7 @@ class RegionRead(BaseModel):
     center: GeoPoint | None = None
     bounds: GeoPolygon | None = None
     description: str | None = None
+    description_en: str | None = None
     image: dict[str, Any] | None = None
     season: dict[str, Any] | None = None
     defaults: dict[str, Any] | None = None
@@ -43,7 +45,12 @@ class RegionRead(BaseModel):
             center=GeoPoint.from_geo(region.center),
             bounds=GeoPolygon.from_geo(region.bounds),
             description=region.description,
-            image=region.image,
+            description_en=getattr(region, "description_en", None),
+            image=(
+                compact_image(image)
+                if (image := upgrade_legacy(region.image)) is not None
+                else None
+            ),
             # Region wind availability is deliberately unknown until a V2
             # aggregation rule has been product-approved.
             season=None,

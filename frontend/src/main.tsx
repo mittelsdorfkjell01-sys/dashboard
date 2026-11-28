@@ -1,5 +1,6 @@
 import React, { Suspense } from "react";
 import ReactDOM from "react-dom/client";
+import { useTranslation } from "react-i18next";
 import {
   createBrowserRouter,
   Navigate,
@@ -17,25 +18,56 @@ import RouteError from "./components/RouteError";
 import { ADMIN_DEPLOY } from "./lib/target";
 import { AuthProvider } from "./context/AuthContext";
 import { PrefsProvider } from "./context/PrefsContext";
+import { SpotOriginProvider } from "./context/SpotOriginContext";
 import { initializeTheme } from "./lib/theme";
+// Side-effect import: initialises i18next before the first component renders.
+import "./lib/i18n";
 
 initializeTheme();
 
-const MapView = React.lazy(() => import("./pages/MapView"));
+type FrontendBootstrapState = {
+  generation: number;
+  root?: ReturnType<typeof ReactDOM.createRoot>;
+};
+
+// Reuse one React root across Vite entry-module reloads. bootstrap() awaits
+// the admin route chunk in dev, so an HMR update can otherwise start a second
+// bootstrap before the first one finishes and call createRoot() twice.
+const bootstrapGlobal = globalThis as typeof globalThis & {
+  __swdFrontendBootstrap?: FrontendBootstrapState;
+};
+const bootstrapState = (bootstrapGlobal.__swdFrontendBootstrap ??= { generation: 0 });
+const bootstrapGeneration = ++bootstrapState.generation;
+const rootElement = document.getElementById("app-root") ?? document.getElementById("root");
+if (!rootElement) throw new Error("Missing #root element");
+const frontendRoot = (bootstrapState.root ??= ReactDOM.createRoot(rootElement));
+
+// /map is the site's one public map (public-map/, 2026-11-19). The old
+// two-engine page (pages/MapView.tsx) and wind map were deleted 2026-11-28.
+const MapView = React.lazy(() => import("./public-map/PublicMap"));
 const SpotDetail = React.lazy(() => import("./pages/SpotDetail"));
 const RegionDetail = React.lazy(() => import("./pages/RegionDetail"));
 const SearchResults = React.lazy(() => import("./pages/SearchResults"));
 const Impressum = React.lazy(() => import("./pages/Impressum"));
 const Datenschutz = React.lazy(() => import("./pages/Datenschutz"));
+const Fragen = React.lazy(() => import("./pages/Fragen"));
+const Kontakt = React.lazy(() => import("./pages/Kontakt"));
+const Nutzungsbedingungen = React.lazy(() => import("./pages/Nutzungsbedingungen"));
 const Auth = React.lazy(() => import("./pages/Auth"));
+const AccountAccess = React.lazy(() => import("./pages/AccountAccess"));
 const AccountLayout = React.lazy(() => import("./pages/account/AccountLayout"));
 const Profil = React.lazy(() => import("./pages/account/Profil"));
 const Favoriten = React.lazy(() => import("./pages/account/Favoriten"));
+const BesuchteSpots = React.lazy(() => import("./pages/account/BesuchteSpots"));
 const MeineSpots = React.lazy(() => import("./pages/account/MeineSpots"));
 const Einstellungen = React.lazy(() => import("./pages/account/Einstellungen"));
+const MeinSetup = React.lazy(() => import("./pages/account/MeinSetup"));
+const Reiseplaner = React.lazy(() => import("./pages/account/Reiseplaner"));
+const SharedTrip = React.lazy(() => import("./pages/SharedTrip"));
 
 function RouteFallback() {
-  return <div role="status" className="grid min-h-[40vh] place-items-center text-ui text-muted">Lädt…</div>;
+  const { t } = useTranslation();
+  return <div role="status" className="grid min-h-[40vh] place-items-center text-ui text-muted">{t("common.loading")}</div>;
 }
 
 // A deploy replaces every hashed chunk file; a tab left open across that
@@ -61,7 +93,7 @@ window.addEventListener("vite:preloadError", (event) => {
 
 // The admin back office is code-split behind a build flag: the public build
 // (surfwinddata.com) never imports ./adminRoutes, so none of the admin UI ships.
-// The admin build (kjellmittelsdorf.de, VITE_INCLUDE_ADMIN=true) pulls it in and
+// The admin build (dashboardsurfwind.vercel.app, VITE_INCLUDE_ADMIN=true) pulls it in and
 // opens the dashboard at "/". See lib/target.ts.
 async function bootstrap() {
   // The admin-only deployment redirects "/" into the dashboard but keeps every
@@ -78,7 +110,19 @@ async function bootstrap() {
     { path: "/region/:slug", element: <RegionDetail /> },
     { path: "/impressum", element: <Impressum /> },
     { path: "/datenschutz", element: <Datenschutz /> },
+    { path: "/faq", element: <Fragen /> },
+    { path: "/fragen", element: <Fragen /> },
+    // Contact is its own page again: it is a destination in the site menu and
+    // a thing to do, not a section at the foot of a long help page. The
+    // project background stays a section of that page, so its old URL still
+    // redirects there instead of 404-ing.
+    { path: "/kontakt", element: <Kontakt /> },
+    { path: "/ueber-uns", element: <Navigate to="/fragen#projekt" replace /> },
+    { path: "/nutzungsbedingungen", element: <Nutzungsbedingungen /> },
+    { path: "/reise/:token", element: <SharedTrip /> },
     { path: "/anmelden", element: <Auth /> },
+    { path: "/bestaetigen", element: <AccountAccess /> },
+    { path: "/passwort-zuruecksetzen", element: <AccountAccess /> },
     {
       path: "/konto",
       element: <AccountLayout />,
@@ -86,8 +130,11 @@ async function bootstrap() {
         { index: true, element: <Navigate to="/konto/profil" replace /> },
         { path: "profil", element: <Profil /> },
         { path: "favoriten", element: <Favoriten /> },
+        { path: "besucht", element: <BesuchteSpots /> },
+        { path: "reisen", element: <Reiseplaner /> },
         { path: "spots", element: <MeineSpots /> },
         { path: "einstellungen", element: <Einstellungen /> },
+        { path: "setup", element: <MeinSetup /> },
       ],
     },
   ];
@@ -95,6 +142,10 @@ async function bootstrap() {
   if (__INCLUDE_ADMIN__) {
     routes.push(...(await import("./adminRoutes")).default);
   }
+
+  // A newer HMR evaluation owns the shared root now. Do not let this older,
+  // asynchronously resumed bootstrap replace its router.
+  if (bootstrapGeneration !== bootstrapState.generation) return;
 
   // Unknown paths (including /admin on the public build, where the admin routes
   // aren't registered) render a real 404 instead of a silent redirect home.
@@ -119,16 +170,18 @@ async function bootstrap() {
       children: routes,
     },
   ]);
-  ReactDOM.createRoot(document.getElementById("root")!).render(
+  frontendRoot.render(
     <React.StrictMode>
       <ErrorBoundary>
-        <PrefsProvider>
-          <AuthProvider>
-            <LenisProvider>
-              <RouterProvider router={router} />
-            </LenisProvider>
-          </AuthProvider>
-        </PrefsProvider>
+        <AuthProvider>
+          <PrefsProvider>
+            <SpotOriginProvider>
+              <LenisProvider>
+                <RouterProvider router={router} />
+              </LenisProvider>
+            </SpotOriginProvider>
+          </PrefsProvider>
+        </AuthProvider>
       </ErrorBoundary>
     </React.StrictMode>
   );

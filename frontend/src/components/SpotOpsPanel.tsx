@@ -15,8 +15,10 @@ import {
   triggerEra5,
   unpublishSpot,
   type Era5Status,
+  type QueueResult,
   type Rank,
   type Readiness,
+  type SpotOrigin,
 } from "../lib/api";
 import { gapLabel } from "../lib/labels";
 import { effectiveRank, RANK_DOT, RANK_LABEL } from "../lib/rank";
@@ -40,6 +42,8 @@ export default function SpotOpsPanel({
   spotId,
   spotName,
   regionName,
+  origin,
+  contributorName,
   onGapClick,
   submitting,
   saveLabel = "Änderungen speichern",
@@ -52,6 +56,9 @@ export default function SpotOpsPanel({
   spotName?: string;
   /** Region name — the muted subtitle under the spot name. */
   regionName?: string;
+  /** Herkunft des Eintrags — reine Anzeige, nicht editierbar. */
+  origin?: SpotOrigin;
+  contributorName?: string | null;
   /** Click a readiness gap to jump to its field in the form. */
   onGapClick?: (gap: string) => void;
   /** Wired to the outer form's submit state — the button lives here now. */
@@ -110,16 +117,20 @@ export default function SpotOpsPanel({
     try {
       // Publishing enforces editorial completeness: the API blocks an
       // incomplete spot with 409 + the blocking gaps (handled below).
-      const res = (await goLiveSpot(spotId)) as { ready?: boolean; gaps?: string[] };
+      const res = await goLiveSpot(spotId);
       const gaps = res.gaps ?? [];
-      const climate = (res as {
-        climatology_job?: { status?: string; detail?: string };
-      }).climatology_job;
-      if (climate?.status === "fail") {
+      const queueResults: Array<[string, QueueResult | undefined]> = [
+        ["V2", res.wind_climatology_v2],
+        ["V3", res.wind_climatology_v3],
+      ];
+      const queueFailures = queueResults.filter(
+        (entry): entry is [string, QueueResult] => entry[1]?.status === "error"
+      );
+      if (queueFailures.length > 0) {
         setError(
-          `Spot ist live, aber die Klimatologie konnte nicht berechnet werden: ${
-            climate.detail ?? "Unbekannter Fehler"
-          }`
+          `Spot ist live, aber die Klimatologie konnte nicht eingeplant werden: ${queueFailures
+            .map(([version, result]) => `${version}: ${result.error ?? "Unbekannter Fehler"}`)
+            .join(" · ")}`
         );
       }
       flash(
@@ -203,8 +214,15 @@ export default function SpotOpsPanel({
           <p className="truncate text-body font-semibold text-admin-fg">
             {spotName?.trim() || "Unbenannter Spot"}
           </p>
-          <p className="mt-0.5 truncate text-label text-admin-muted">
+          <p className="mt-0.5 truncate text-ui text-admin-muted">
             {regionName || "Ohne Region"}
+          </p>
+          {/* Herkunft ist nur lesbar: sie entsteht beim Anlegen bzw. beim
+              Freigeben eines Vorschlags und wäre als Schalter beliebig. */}
+          <p className="mt-0.5 truncate text-caption text-admin-muted">
+            {origin === "community"
+              ? `Community-Eintrag${contributorName ? ` · ${contributorName}` : ""}`
+              : "Redaktioneller Eintrag"}
           </p>
         </div>
         <span
@@ -258,6 +276,72 @@ export default function SpotOpsPanel({
           </div>
         )}
 
+        {readiness && (readiness.warnings?.length ?? 0) > 0 && (
+          <div className="mb-5 rounded-md border border-admin-warning-border bg-admin-warning-bg px-3 py-2.5">
+            <p className="text-caption font-medium uppercase tracking-wide text-admin-warning">
+              Redaktionell prüfen
+            </p>
+            <ul className="mt-2 space-y-1 text-ui text-admin-fg">
+              {readiness.warnings?.map((warning) => (
+                <li key={warning}>• {gapLabel(warning)}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {readiness?.scoring?.kitesurf?.applicable && (
+          <div className="mb-5 rounded-md border border-admin-border bg-admin-bg px-3 py-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-caption font-medium uppercase tracking-wide text-admin-muted">
+                Kite-Empfehlungen
+              </p>
+              <span
+                className={`text-ui font-medium ${
+                  readiness.scoring.kitesurf.ready
+                    ? "text-admin-success"
+                    : "text-admin-warning"
+                }`}
+              >
+                {readiness.scoring.kitesurf.ready ? "bereit" : "unvollständig"}
+              </span>
+            </div>
+            <p className="mt-1 text-ui text-admin-fg2">
+              {readiness.scoring.kitesurf.recommendable
+                ? "Spot ist fachlich empfehlbar."
+                : "Spot ist noch nicht empfehlbar."}
+            </p>
+            {readiness.scoring.kitesurf.missing.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {readiness.scoring.kitesurf.missing.map((gap) => (
+                  <span
+                    key={gap}
+                    className="rounded-md bg-admin-warning-bg px-2 py-0.5 text-caption font-medium text-admin-warning"
+                  >
+                    {gapLabel(gap)}
+                  </span>
+                ))}
+              </div>
+            )}
+            <dl className="mt-3 grid gap-2 border-t border-admin-border pt-3 text-caption sm:grid-cols-2">
+              {Object.entries(readiness.scoring.kitesurf.surfaces).map(([surface, value]) => (
+                <div key={surface}>
+                  <dt className="font-medium text-admin-fg">{surface}</dt>
+                  <dd className={value.eligible ? "text-admin-success" : "text-admin-warning"}>
+                    {value.eligible
+                      ? "Grunddaten bereit"
+                      : value.exclusions.map(gapLabel).join(", ")}
+                  </dd>
+                  {value.runtime_requirements.length > 0 && (
+                    <dd className="text-admin-muted">
+                      Laufzeit: {value.runtime_requirements.map(gapLabel).join(", ")}
+                    </dd>
+                  )}
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
         {/* 2) Primäraktion — Speichern. Steht oben, weil es die tägliche
                Redigier-Aktion ist. */}
         <Button type="submit" variant="primary" block disabled={submitting} className="min-h-11">
@@ -265,7 +349,7 @@ export default function SpotOpsPanel({
         </Button>
         {secondarySaveAction && <div className="mt-2 hidden xl:block">{secondarySaveAction}</div>}
         {(cancelSlot || previewHref) && (
-          <div className="mt-3 flex items-center justify-between text-label">
+          <div className="mt-3 flex items-center justify-between text-ui">
             {cancelSlot ?? <span />}
             {previewHref && (
               <a
@@ -282,10 +366,10 @@ export default function SpotOpsPanel({
         )}
 
         {notice && (
-          <p className="mt-3 text-label font-medium text-admin-success">{notice}</p>
+          <p className="mt-3 text-ui font-medium text-admin-success">{notice}</p>
         )}
         {error && (
-          <p role="alert" className="mt-3 text-label font-medium text-admin-danger">
+          <p role="alert" className="mt-3 text-ui font-medium text-admin-danger">
             {error}
           </p>
         )}
@@ -294,8 +378,8 @@ export default function SpotOpsPanel({
         <div className="mt-5 space-y-4 border-t border-admin-border pt-5">
           <div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-label font-medium text-admin-fg">Klimatologie</span>
-              <span className="text-label text-admin-fg2">
+              <span className="text-ui font-medium text-admin-fg">Klimatologie</span>
+              <span className="text-ui text-admin-fg2">
                 {ERA5_LABEL[era5Status] ?? era5Status}
               </span>
             </div>
@@ -323,8 +407,8 @@ export default function SpotOpsPanel({
 
           <div>
             <div className="flex items-baseline justify-between gap-2">
-              <span className="text-label font-medium text-admin-fg">Fertigstellen-Rang</span>
-              <span className="inline-flex items-center gap-1.5 text-label text-admin-fg2">
+              <span className="text-ui font-medium text-admin-fg">Fertigstellen-Rang</span>
+              <span className="inline-flex items-center gap-1.5 text-ui text-admin-fg2">
                 <span className={`h-2 w-2 rounded-full ${RANK_DOT[rank]}`} />
                 {RANK_LABEL[rank]}
                 <span
@@ -384,10 +468,10 @@ export default function SpotOpsPanel({
 
         {overrideKeys.length > 0 && (
           <div className="mt-5 border-t border-admin-border pt-5">
-            <p className="text-label font-semibold text-admin-fg">Überschriebene Felder</p>
+            <p className="text-ui font-semibold text-admin-fg">Überschriebene Felder</p>
             <ul className="mt-2 space-y-1.5">
               {overrideKeys.map((k) => (
-                <li key={k} className="flex items-center gap-2 text-label text-admin-fg2">
+                <li key={k} className="flex items-center gap-2 text-ui text-admin-fg2">
                   <span className="admin-mono font-medium">{k}</span>
                   <span className="admin-mono text-admin-muted">= {JSON.stringify(overrides?.[k])}</span>
                 </li>

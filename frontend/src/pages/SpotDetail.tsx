@@ -2,26 +2,32 @@ import { Component, lazy, Suspense, useEffect, useRef, useState, type CSSPropert
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import LandingHeader from "../components/LandingHeader";
-import Facilities from "../components/Facilities";
+import { PinnedPageBack } from "../components/ScrollBackButton";
 import SpotTabs from "../components/SpotTabs";
 import DatenPage from "../components/data/daten/DatenPage";
+import SpotTitle from "../components/SpotTitle";
 import SpotGalleryTile from "../components/SpotGalleryTile";
 import PhotoGalleryOverlay from "../components/PhotoGalleryOverlay";
 import SpotCommentBox from "../components/SpotCommentBox";
-import FavoriteButton from "../components/FavoriteButton";
 import Footer from "../components/Footer";
 import SimilarSpots from "../components/SimilarSpots";
-import SpotMetaGrid from "../components/SpotMetaGrid";
+import { SpotOriginLine } from "../components/SpotOriginMark";
+import SpotProfileCard from "../components/SpotProfileCard";
+import SpotActions from "../components/SpotActions";
+import SpotDescription from "../components/SpotDescription";
+import SpotConditionHints from "../components/SpotConditionHints";
+import SpotEditorialClassification from "../components/SpotEditorialClassification";
 import { EditorialHero, SectionBand } from "../components/editorial";
 import { ErrorBanner } from "../components/AsyncStates";
-import { ChevronDownIcon, CheckCircleIcon } from "../lib/icons";
+import { CheckCircleIcon } from "../lib/icons";
 import { sportLabel } from "../lib/labels";
-import { regionSlug } from "../lib/types";
 import { sortFeed } from "../lib/communityFeed";
-import { useSpot, useSpotLive, useSpotForecast, useCommunityFeed } from "../lib/hooks";
+import { useSpot, useSpotLive, useSpotForecast, useSpotForecastSummary, useSpotBestSeason, prefetchSpotForecast } from "../lib/hooks";
+import { useCommunityFeed } from "../lib/communityHooks";
 import { facilitiesFromMap } from "../lib/spotView";
 import { mapLinkProps } from "../lib/mapLinks";
 import { spotPath } from "../lib/spotRoutes";
+import { useDesktopViewport } from "../lib/useAutoHideHeader";
 
 const SPOT_INFO_GRID = "lg:grid-cols-[minmax(320px,1fr)_minmax(420px,560px)_minmax(320px,1fr)]";
 const LocatorMap = lazy(() => import("../components/LocatorMap"));
@@ -33,32 +39,49 @@ export default function SpotDetail() {
   const activeTab = location.pathname.endsWith("/daten") ? "daten" : "info";
   const reduceMotion = useReducedMotion();
 
-  // Direction for the tab-content swap: which side the new content slides in
-  // from. Comparing against the previous tab index (kept in a ref) each
-  // render is the standard way to derive this without lagging a render
-  // behind, the way computing it in an effect would.
-  const TAB_ORDER = ["info", "daten"];
-  const tabIndex = TAB_ORDER.indexOf(activeTab);
-  const prevTabIndexRef = useRef(tabIndex);
-  const tabDirection = tabIndex - prevTabIndexRef.current >= 0 ? 1 : -1;
-  prevTabIndexRef.current = tabIndex;
-
-  // Old content slides 12px toward the side it came from and fades out; new
-  // content slides in from the side it's headed toward — direction is what
-  // makes the swap read as "moving" instead of every switch looking the same.
+  // Info ↔ Daten (chosen 2026-11-24, "Untergrund blendet mit"): the light
+  // and the dark ground cross-fade over 300ms behind the content (see the
+  // wrapper below), the old content fades out in 100ms and the new one fades
+  // in over 200ms after it. Until then the content slid 12px and the ground
+  // jumped from light to dark in one frame — the jump was all anyone saw.
+  const HOUSE = [0.22, 1, 0.36, 1] as const;
   const tabContentVariants = {
-    enter: (dir: number) => (reduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: dir >= 0 ? 12 : -12 }),
-    center: { opacity: 1, x: 0 },
-    exit: (dir: number) => (reduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: dir >= 0 ? -12 : 12 }),
+    enter: reduceMotion ? { opacity: 1 } : { opacity: 0 },
+    center: reduceMotion
+      ? { opacity: 1 }
+      : { opacity: 1, transition: { duration: 0.2, delay: 0.1, ease: HOUSE } },
+    exit: reduceMotion ? { opacity: 1 } : { opacity: 0, transition: { duration: 0.1, ease: HOUSE } },
   };
 
-  const { data: spot, loading, error, reload } = useSpot(spotName);
+  const { data: spot, loading, error, errorStatus, reload } = useSpot(spotName);
   const spotId = spot?.uuid;
-  const { data: live } = useSpotLive(activeTab === "daten" ? spotId : undefined);
+  const {
+    data: live,
+    loading: liveLoading,
+    error: liveError,
+    stale: liveStale,
+    reload: reloadLive,
+  } = useSpotLive(activeTab === "daten" ? spotId : undefined);
+  const { data: forecastSummary } = useSpotForecastSummary(activeTab === "info" ? spotId : undefined);
   const { data: forecast, loading: forecastLoading, error: forecastError } =
     useSpotForecast(activeTab === "daten" ? spotId : undefined);
-  const { posts, photos, loading: commentsLoading, error: commentsError, reload: reloadFeed, addTip } =
+  const { posts, photos, loading: commentsLoading, error: commentsError, reload: reloadFeed, addTip, removeTip, replaceTip } =
     useCommunityFeed(activeTab === "info" ? spotId : undefined);
+  // On the Info tab, fetch the Daten tab's forecast once the page is idle, so
+  // the switch to "Daten" needs no wait.
+  useEffect(() => {
+    if (activeTab !== "info" || !spotId) return;
+    const run = () => prefetchSpotForecast(spotId);
+    if (typeof window.requestIdleCallback === "function") {
+      const handle = window.requestIdleCallback(run, { timeout: 3000 });
+      return () => window.cancelIdleCallback(handle);
+    }
+    const timer = setTimeout(run, 1500);
+    return () => clearTimeout(timer);
+  }, [activeTab, spotId]);
+  // Best travel season — surfaced on both tabs (a line in the Info identity
+  // column, a jump link in the Daten header). Best-effort; null hides it.
+  const bestSeason = useSpotBestSeason(spot?.id);
   useEffect(() => {
     if (!spot) return;
     const canonical = spotPath(spot, activeTab);
@@ -77,10 +100,16 @@ export default function SpotDetail() {
   const galleryFrameRef = useRef<HTMLDivElement>(null);
   const [galleryHeight, setGalleryHeight] = useState<number>();
   const [galleryRightInset, setGalleryRightInset] = useState(0);
+  const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const mapSlotRef = useRef<HTMLDivElement>(null);
+  // `lg` — the breakpoint at which the Info tab becomes three columns and the
+  // gallery stops being the fourth block down the page. The action row follows
+  // this switch (see the grid below), so the JS and the CSS cannot drift.
+  const desktopLayout = useDesktopViewport("(min-width: 1024px)");
   const [mapReady, setMapReady] = useState(false);
 
   useEffect(() => {
+    if (descriptionExpanded) return;
     const frame = galleryFrameRef.current;
     if (!frame) return;
     const measure = () => {
@@ -92,7 +121,7 @@ export default function SpotDetail() {
     const observer = new ResizeObserver(measure);
     observer.observe(frame);
     return () => observer.disconnect();
-  }, [activeTab, loading, photos.length]);
+  }, [activeTab, descriptionExpanded, loading, photos.length]);
 
   useEffect(() => {
     if (activeTab !== "info" || loading || mapReady) return;
@@ -110,32 +139,41 @@ export default function SpotDetail() {
     return () => observer.disconnect();
   }, [activeTab, loading, mapReady]);
 
-  const goBack = () => (location.key !== "default" ? navigate(-1) : navigate("/map"));
+  // From a spot page the back arrow always returns to the landing page,
+  // regardless of the active tab (Info/Daten) or how the visitor arrived.
+  const goBack = () => navigate("/");
 
   if (loading) {
     return (
       <div className="relative min-h-screen bg-page">
         <LandingHeader />
         <div className="hero-h w-full animate-pulse bg-ink-soft" />
-        <div className="mx-auto max-w-[1570px] px-4 pt-16 sm:px-8">
-          <div className="h-8 w-2/3 animate-pulse rounded bg-line" />
-          <div className="mt-4 h-4 w-full animate-pulse rounded bg-line" />
+        <div className="mx-auto max-w-page px-4 pt-16 sm:px-8">
+          <div className="h-8 w-2/3 animate-pulse rounded-card bg-line" />
+          <div className="mt-4 h-4 w-full animate-pulse rounded-card bg-line" />
         </div>
       </div>
     );
   }
 
   if (error || !spot) {
+    const notFound = errorStatus === 404 || (!error && !spot);
     return (
       <div className="grid min-h-screen place-items-center bg-page px-6 text-center">
         <div>
-          <h1 className="text-2xl font-semibold text-ink">Spot nicht gefunden</h1>
+          <h1 className="text-title font-semibold text-ink">
+            {notFound ? "Spot nicht gefunden" : "Spot momentan nicht verfügbar"}
+          </h1>
           {error && (
             <div className="mt-4 max-w-md">
-              <ErrorBanner message={error} onRetry={reload} />
+              <ErrorBanner
+                title={notFound ? "Prüfe den Namen oder kehre zur Übersicht zurück." : "Die Spotdaten konnten nicht geladen werden."}
+                message={error}
+                onRetry={reload}
+              />
             </div>
           )}
-          <Link to="/" className="mt-4 inline-block text-body text-ink underline">
+          <Link to="/" className="mt-4 inline-flex min-h-11 items-center text-body text-ink underline underline-offset-4">
             Zurück zur Übersicht
           </Link>
         </div>
@@ -145,7 +183,6 @@ export default function SpotDetail() {
 
   // All from the backend record — no synthetic data.
   const facilities = facilitiesFromMap(spot.facilities);
-  const [regionPart, country] = spot.region.split(",").map((p) => p.trim());
 
   // Most recent posts first — the teaser tile shows the newest one, the
   // "mehr" overlay shows up to three.
@@ -164,15 +201,7 @@ export default function SpotDetail() {
         width="body"
         mobileSpotControls
         left={
-          <button
-            type="button"
-            onClick={goBack}
-            aria-label="Zurück"
-            className="pointer-events-auto inline-flex h-11 w-11 items-center justify-center gap-1.5 bg-transparent p-0 text-ui font-medium text-white transition-colors hover:text-white/80 sm:h-auto sm:w-auto sm:justify-start sm:rounded-[14px] sm:bg-teal sm:py-2 sm:pl-2.5 sm:pr-4 sm:hover:bg-teal-hover sm:hover:text-white"
-          >
-            <ChevronDownIcon width={18} height={18} className="rotate-90" />
-            <span className="hidden sm:inline">Zurück</span>
-          </button>
+          <PinnedPageBack onBack={goBack} photoSelector=".spot-detail-page main > :first-child" />
         }
       />
 
@@ -191,63 +220,54 @@ export default function SpotDetail() {
           frameClassName="h-[clamp(220px,62vw,260px)] sm:aspect-[21/9] sm:h-auto"
         />
 
-        {/* Mobile remains at native scale for readable type and reliable 44px
-            touch targets. The established compact desktop composition starts
-            at lg; the full-bleed hero remains outside this wrapper. */}
-        <div className="relative [overflow-anchor:none] [zoom:1] lg:[zoom:0.85]">
-        {/* On the Daten tab the shared tab strip is scoped dark so it meets the
-            dark instrument page below with no light seam (Figma Frame 67). */}
-        {tabs.length > 0 && (
-          <div className={activeTab === "daten" ? "daten-dark" : undefined}>
-            <SpotTabs tabs={tabs} />
-          </div>
-        )}
+        {/* Rendered at native scale at every width. The page used to shrink its
+            desktop body with CSS zoom (0.85); the type scale and container
+            tokens now size it directly, in whole pixels. */}
+        <div
+          className="relative [overflow-anchor:none] motion-safe:transition-colors motion-safe:duration-slow"
+          style={{ backgroundColor: "var(--sw-page)" }}
+        >
+        {/* Info and Daten share one page ground since 2026-11-25. */}
+        {tabs.length > 0 && <SpotTabs tabs={tabs} />}
 
         <AnimatePresence
           initial={false}
-          custom={tabDirection}
           mode="popLayout"
         >
           {activeTab === "info" && (
             <motion.div
               key="info"
-              custom={tabDirection}
               variants={tabContentVariants}
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
             >
             {/* Text / Galerie-Kachel / Facilities+Kommentar — drei Spalten */}
             <SectionBand tone="page" pad="md" width="spotBody">
-              {/* gap-x-8/gap-y-8 (32px) inflated by 1/0.85 so the zoom above renders them at their original size. */}
               <div
-                className={`spot-detail-content-grid grid min-w-0 gap-x-8 gap-y-6 sm:gap-y-8 lg:gap-x-[37.65px] lg:gap-y-[58px] ${SPOT_INFO_GRID}`}
+                className={`spot-detail-content-grid grid min-w-0 gap-x-8 gap-y-6 sm:gap-y-8 lg:gap-y-12 ${SPOT_INFO_GRID}`}
                 style={{
                   "--spot-gallery-height": galleryHeight ? `${galleryHeight}px` : undefined,
                   "--spot-gallery-right-inset": `${galleryRightInset}px`,
                 } as CSSProperties}
               >
-                <div className="order-1 flex min-w-0 flex-col self-stretch">
-                  {/* Spot identity: breadcrumb, name + community score inline
-                      (Figma Frame_9) — replaces the hero namebox. */}
-                  {(regionPart || country) && (
-                    <p className="text-label leading-tight text-ink-soft/80">
-                      {regionPart && (
-                        <Link
-                          to={`/region/${regionSlug(spot.region)}`}
-                          className="font-medium text-ink transition-opacity hover:opacity-70 hover:underline"
-                        >
-                          {regionPart}
-                        </Link>
-                      )}
-                      {country && regionPart && (
-                        <span className="mx-1.5 text-ink-soft/50">·</span>
-                      )}
-                      {country && <span>{country}</span>}
-                    </p>
-                  )}
-                  <h1 className="mt-3 text-sz-28 font-semibold leading-[1.12] text-balance text-ink sm:text-sz-30">{spot.name}</h1>
+                {/* Collapsed, this column is exactly as tall as the gallery
+                    tile — the same measured height the spec column uses — so
+                    all three end on the gallery's bottom edge and the safety
+                    card closes the column there. Expanded, the height is
+                    released: the description has taken the safety card's space
+                    and must be allowed to run past the tile. */}
+                <section
+                  aria-label="Spotbeschreibung und Hinweise"
+                  className={`order-1 flex min-w-0 flex-col ${
+                    descriptionExpanded
+                      ? "self-start"
+                      : "self-stretch lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
+                  }`}
+                >
+                  {/* Spot identity — shared with the Daten tab. */}
+                  <SpotTitle spot={spot} />
+                  <SpotEditorialClassification spot={spot} />
 
                   {/* Sports are plain label + white check, not
                       filled pills — datengetrieben aus spot.sports. */}
@@ -256,7 +276,7 @@ export default function SpotDetail() {
                       {spot.sports.map((s) => (
                         <span
                           key={s}
-                          className="inline-flex items-center gap-1 text-label font-medium text-ink"
+                          className="inline-flex items-center gap-1 text-ui font-medium text-ink"
                         >
                           {sportLabel(s)}
                           <CheckCircleIcon checkOnly width={16} height={16} className="text-ink" />
@@ -265,42 +285,75 @@ export default function SpotDetail() {
                     </div>
                   )}
 
-                  {/* The real spot description (editorial.description from the DB);
-                      falls back to a gentle note when a spot has none yet. */}
-                  <p className="mt-5 max-w-[65ch] text-body leading-relaxed text-ink-soft sm:mt-8">
-                    {spot.description || "Für diesen Spot gibt es noch keine Beschreibung."}
-                  </p>
-
-                  <div className="mt-auto pt-6 sm:pt-10">
-                    <FavoriteButton spot={spot} />
+                  <SpotDescription
+                    text={spot.description || "Für diesen Spot gibt es noch keine Beschreibung."}
+                    onExpandedChange={setDescriptionExpanded}
+                  />
+                  {/* The column has one pool of height to share. Collapsed,
+                      the description takes what is left above this card and
+                      the card closes the column flush with the gallery.
+                      Expanded, the text needs that space, so the card fades
+                      out and gives it up — it comes back on "Weniger
+                      anzeigen", and `aria-hidden` keeps it from being read
+                      while it is invisible. */}
+                  <div
+                    aria-hidden={descriptionExpanded}
+                    className={`transition-opacity duration-base motion-reduce:transition-none ${
+                      descriptionExpanded
+                        ? "pointer-events-none h-0 overflow-hidden opacity-0"
+                        : "opacity-100"
+                    }`}
+                  >
+                    <SpotConditionHints spot={spot} forecast={forecastSummary} />
                   </div>
-                </div>
+                </section>
 
-                <div ref={galleryFrameRef} className="spot-gallery-compact order-4 w-full min-w-0 justify-self-center lg:order-2">
+                <div
+                  ref={galleryFrameRef}
+                  className={`spot-gallery-compact order-4 w-full min-w-0 justify-self-center lg:order-2 ${
+                    descriptionExpanded ? "lg:h-[var(--spot-gallery-height)] lg:self-start" : ""
+                  }`}
+                >
                   <SpotGalleryTile
                     photos={photos}
                     onOpenGallery={() => setGalleryOpen(true)}
                     galleryTriggerRef={galleryTriggerRef}
                   />
+                  {/* The spot's actions belong to the spot, not to the spec
+                      column they used to head. Centred under the gallery they
+                      sit on the page's middle axis and stop competing with the
+                      column's own heading.
+
+                      Desktop only: the gallery is the fourth block on a phone,
+                      below the map, and the actions must not travel that far
+                      down with it. Below `lg` they render at the head of the
+                      profile column instead — the same single row, moved, not
+                      a second copy hidden with CSS. */}
+                  {desktopLayout && <SpotActions spot={spot} spotId={spotId} className="mt-4" />}
                 </div>
 
-                <aside aria-label="Spotprofil und Ausstattung" className="order-2 flex min-w-0 flex-col lg:order-3">
-                  <SpotMetaGrid spot={spot} />
-                  {facilities.length > 0 && (
-                    <div className="mt-8 lg:mt-12">
-                      <h2 className="text-ui font-semibold text-ink">Ausstattung</h2>
-                      <div className="mt-4 sm:mt-6">
-                        <Facilities items={facilities} variant="list" />
-                      </div>
-                    </div>
-                  )}
+                {/* Profile column: the spec cards, running the gallery's full
+                    height on desktop. On a phone it is the second block on the
+                    page, so it also carries the action row — see the gallery
+                    above for why the row lives in only one of the two. */}
+                <aside
+                  aria-label="Spotprofil und Ausstattung"
+                  className="order-2 flex min-w-0 flex-col lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
+                >
+                  {!desktopLayout && <SpotActions spot={spot} spotId={spotId} className="mb-5" />}
+                  <SpotProfileCard
+                    spot={spot}
+                    bestSeason={bestSeason}
+                    facilities={facilities}
+                    className="lg:h-full"
+                  />
                 </aside>
                   {spot.coords ? (
                     <section ref={mapSlotRef} aria-label="Lage" className="spot-locator-compact order-3 min-w-0 lg:order-4 lg:col-span-2">
                       {mapReady ? (
                         <LocatorMapBoundary coords={spot.coords}>
                           <Suspense fallback={<MapPlaceholder />}>
-                            <LocatorMap coords={spot.coords} />
+                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} />
                           </Suspense>
                         </LocatorMapBoundary>
                       ) : (
@@ -315,9 +368,14 @@ export default function SpotDetail() {
                       spotId={spotId}
                       posts={sortedPosts}
                       onPosted={(tip) => {
-                        if (tip) addTip(tip);
+                        // A held comment is not public yet, so it must not be
+                        // inserted into the list — the composer tells its
+                        // author that it is waiting for review instead.
+                        if (tip && tip.status !== "pending") addTip(tip);
                         reloadFeed();
                       }}
+                      onRemoved={removeTip}
+                      onEdited={replaceTip}
                       loading={commentsLoading}
                       error={commentsError}
                     />
@@ -326,10 +384,14 @@ export default function SpotDetail() {
 
               {spotId && (
                 // 96px visible separation after the location/community group.
-                <div className="mt-16 sm:mt-24 lg:mt-[112.94px]">
+                <div className="mt-16 sm:mt-24">
                   <SimilarSpots spotId={spotId} sport={spot.sports?.[0]} />
                 </div>
               )}
+
+              {/* Provenance, spelled out: who entered this spot. Sits with the
+                  other quiet credits at the foot of the Info tab. */}
+              <SpotOriginLine spot={spot} className="mt-12 sm:mt-16" />
             </SectionBand>
 
             <PhotoGalleryOverlay
@@ -345,19 +407,22 @@ export default function SpotDetail() {
           {activeTab === "daten" && (
             <motion.div
               key="daten"
-              custom={tabDirection}
               variants={tabContentVariants}
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: reduceMotion ? 0 : 0.22, ease: "easeOut" }}
             >
             <DatenPage
               spot={spot}
               live={live}
+              liveLoading={liveLoading}
+              liveError={liveError}
+              liveStale={liveStale}
+              onRetryLive={reloadLive}
               forecast={forecast}
               forecastLoading={forecastLoading}
               forecastError={forecastError}
+              bestSeason={bestSeason}
             />
             </motion.div>
           )}
@@ -371,7 +436,7 @@ export default function SpotDetail() {
 }
 
 function MapPlaceholder() {
-  return <div role="status" aria-label="Karte wird geladen" className="h-[360px] w-full animate-pulse bg-band sm:h-[440px] lg:h-full" />;
+  return <div role="status" aria-label="Karte wird geladen" className="h-[clamp(20rem,55svh,27.5rem)] w-full animate-pulse rounded-card bg-band lg:h-full" />;
 }
 
 class LocatorMapBoundary extends Component<
@@ -393,10 +458,10 @@ class LocatorMapBoundary extends Component<
     const [lat, lng] = this.props.coords;
     const link = mapLinkProps(lat, lng);
     return (
-      <div className="grid h-[360px] place-items-center bg-band px-6 text-center sm:h-[440px] lg:h-full lg:min-h-[360px]">
+      <div className="grid h-[clamp(20rem,55svh,27.5rem)] place-items-center bg-band px-6 text-center lg:h-full lg:min-h-[360px]">
         <div>
           <p className="text-ui font-semibold text-ink">Karte momentan nicht verfügbar</p>
-          <p className="mt-2 text-label text-muted">Die übrigen Spotinformationen funktionieren weiterhin.</p>
+          <p className="mt-2 text-ui text-muted">Die übrigen Spotinformationen funktionieren weiterhin.</p>
           <a
             href={link.href}
             target={link.target}

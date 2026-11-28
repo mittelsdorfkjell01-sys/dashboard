@@ -2,7 +2,7 @@
 // src/data/*.ts alongside mock data; the mock data is gone (all pages read the
 // API now), the types stay.
 
-import type { FacilityMap } from "./api";
+import type { EditorialClassification, FacilityMap, SpotOrigin } from "./api";
 import type { CreditSource } from "./imageCredit";
 
 // --- spot / region view models ---------------------------------------------
@@ -17,7 +17,7 @@ export interface Spot {
   id: string;
   name: string;
   region: string;
-  wind: number; // kts, typical/editorial value — never a live reading (see adapt.ts)
+  wind: number; // kn, typical/editorial value — never a live reading (see adapt.ts)
   favorite?: boolean;
   tags: Tag[];
   image: string; // "" = no image → branded fallback
@@ -41,8 +41,17 @@ export interface Spot {
   slug?: string;
   regionId?: string;
   sports?: string[];
+  /** Per-variant suitability keyed by "<sport>:<variant>". A missing entry is
+   *  "unbekannt" (not reviewed), which is never the same as "ungeeignet". */
+  variantConditions?: Record<string, { suitability?: string }> | null;
+  /** Variants the spot offers (geeignet/eingeschraenkt), as derived by the API. */
+  variants?: string[];
   description?: string;
+  /** Statischer Sicherheitshinweis zum Spot. */
+  safetyNotice?: string;
   level?: string[];
+  /** Beste meteorologische Windrichtungen (Wind kommt aus …). */
+  bestWindDirections?: string[];
   waterTypes?: string[];
   bottomType?: string[];
   waterCharacter?: string[];
@@ -57,14 +66,23 @@ export interface Spot {
   regionName?: string;
   /** ISO country code (e.g. "PT") — resolved to a display name via lib/flags. */
   regionCountry?: string | null;
-  /** Typical wind, kts — exactly one of typicalWindKt/typicalWaveHeightM is
+  /** Typical wind, kn — exactly one of typicalWindKt/typicalWaveHeightM is
    *  set, gated by the spot's primary sport (see app.scoring.context on the
    *  backend). Distinct from `wind` above, which non-tile consumers rely on
-   *  as a plain always-kts fallback. */
+   *  as a plain always-kn fallback. */
   typicalWindKt?: number | null;
   /** Typical wave height, m — set for surf spots instead of typicalWindKt. */
   typicalWaveHeightM?: number | null;
-  /** Weighted monthly daylight availability for 15–20 kt from active V2. */
+  /** Herkunft des Eintrags: "editorial" = von uns erfasst, "community" = ein
+   *  freigegebener Vorschlag. Keine Qualitätsstufe — beide gehen durch dieselbe
+   *  Freigabe; die Oberfläche nutzt sie nur zur Kennzeichnung und für das
+   *  Credit (siehe SpotOriginMark). */
+  origin?: SpotOrigin;
+  /** Optional editorial travel classification; independent of authorship. */
+  editorialClassification?: EditorialClassification | null;
+  /** Name der Person, die einen Community-Spot eingetragen hat. */
+  contributorName?: string | null;
+  /** Weighted monthly daylight availability for 15–20 kn from active V2. */
   windAvailability?: number[] | null;
 }
 
@@ -78,7 +96,7 @@ export interface RegionInfo {
 
 // --- spot-detail panel types ------------------------------------------------
 
-export type FacilityKind = "parking" | "school" | "shower" | "food" | "camping";
+export type FacilityKind = "parking" | "school" | "shower" | "toilet" | "changing" | "food";
 export interface Facility {
   kind: FacilityKind;
   title: string;

@@ -1,11 +1,23 @@
 import uuid
 from datetime import datetime
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from app.admin.constants import offered_variants
 from app.schemas.common import GeoPoint
 from app.scoring.context import typical_figures
+
+
+EditorialClassification = Literal[
+    "world_class", "worth_trip", "worth_checking_out"
+]
+def _public_editorial(value: Any) -> dict[str, Any] | None:
+    """Remove internal editorial controls from the public payload."""
+    if not isinstance(value, dict):
+        return None
+    hidden = {"confidence_override", "classification_reason"}
+    return {key: item for key, item in value.items() if key not in hidden}
 
 
 class SpotSummary(BaseModel):
@@ -32,13 +44,22 @@ class SpotSummary(BaseModel):
     water_type: list[str] = []
     bottom_type: list[str] = []
     level: list[str] = []
+    best_wind_directions: list[str] = []
     water_character: list[str] = []
     style: list[str] = []
     facilities: dict[str, Any] | None = None
     status: str
-    confidence: float | None = None
     facing: int | None = None
     image: dict[str, Any] | None = None
+    # Authorship of the record: "editorial" (entered by us) or "community" (an
+    # approved proposal). Not a quality tier — both pass the same review.
+    origin: str = "editorial"
+    editorial_classification: EditorialClassification | None = None
+    # Credit for a community spot; None for an editorial one.
+    contributor_name: str | None = None
+    # Variant keys this spot actually offers (suitability geeignet/eingeschraenkt).
+    # Derived so tiles/filters can act on variants without the full blob.
+    variants: list[str] = []
     # Exactly one of these is set, per the spot's primary sport (see
     # _typical_figures). Never a live reading — use GET /spots/live for that.
     typical_wind_kt: float | None = None
@@ -61,17 +82,31 @@ class SpotSummary(BaseModel):
             water_type=list(spot.water_type or []),
             bottom_type=list(spot.bottom_type or []),
             level=list(spot.level or []),
+            best_wind_directions=list(
+                getattr(spot, "best_wind_directions", None) or []
+            ),
             water_character=list(spot.water_character or []),
             style=list(spot.style or []),
             facilities=spot.facilities,
             status=spot.status,
-            confidence=spot.confidence,
             facing=spot.facing,
             image=spot.image,
+            origin=getattr(spot, "origin", None) or "editorial",
+            editorial_classification=getattr(spot, "editorial_classification", None),
+            contributor_name=getattr(spot, "contributor_name", None),
+            variants=offered_variants(getattr(spot, "variant_conditions", None)),
             typical_wind_kt=typical_wind_kt,
             typical_wave_height_m=typical_wave_height_m,
             wind_availability=wind_availability,
         )
+
+
+class LandingSpots(BaseModel):
+    """Small first-paint catalogue: visible cards plus curated hero records."""
+
+    spots: list[SpotSummary]
+    total: int
+    version: str
 
 
 class SpotRead(BaseModel):
@@ -90,21 +125,26 @@ class SpotRead(BaseModel):
     water_type: list[str] = []
     bottom_type: list[str] = []
     level: list[str] = []
+    best_wind_directions: list[str] = []
     water_character: list[str] = []
     style: list[str] = []
     facilities: dict[str, Any] | None = None
     status: str
-    confidence: float | None = None
     facing: int | None = None
+    origin: str = "editorial"
+    editorial_classification: EditorialClassification | None = None
+    contributor_name: str | None = None
     editorial: dict[str, Any] | None = None
     overrides: dict[str, Any] | None = None
+    variant_conditions: dict[str, Any] | None = None
+    variants: list[str] = []
     image: dict[str, Any] | None = None
     finish_rank: str | None = None
     created_at: datetime
     updated_at: datetime
 
     @classmethod
-    def from_orm_spot(cls, spot: Any) -> "SpotRead":
+    def from_orm_spot(cls, spot: Any, *, public: bool = False) -> "SpotRead":
         """Build a read schema from an ORM spot, converting the geography column."""
         region = getattr(spot, "region", None)
         return cls(
@@ -121,14 +161,21 @@ class SpotRead(BaseModel):
             water_type=list(spot.water_type or []),
             bottom_type=list(spot.bottom_type or []),
             level=list(spot.level or []),
+            best_wind_directions=list(
+                getattr(spot, "best_wind_directions", None) or []
+            ),
             water_character=list(spot.water_character or []),
             style=list(spot.style or []),
             facilities=spot.facilities,
             status=spot.status,
-            confidence=spot.confidence,
             facing=spot.facing,
-            editorial=spot.editorial,
+            origin=getattr(spot, "origin", None) or "editorial",
+            editorial_classification=getattr(spot, "editorial_classification", None),
+            contributor_name=getattr(spot, "contributor_name", None),
+            editorial=_public_editorial(spot.editorial) if public else spot.editorial,
             overrides=spot.overrides,
+            variant_conditions=getattr(spot, "variant_conditions", None),
+            variants=offered_variants(getattr(spot, "variant_conditions", None)),
             image=spot.image,
             finish_rank=getattr(spot, "finish_rank", None),
             created_at=spot.created_at,

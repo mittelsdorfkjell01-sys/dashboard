@@ -16,7 +16,9 @@ from fastapi import (
     File,
     Form,
     HTTPException,
+    Query,
     Request,
+    Response,
     UploadFile,
 )
 from pydantic import BaseModel, EmailStr, Field
@@ -103,15 +105,34 @@ class TipOut(BaseModel):
     parent_id: str | None = None
     upvotes: int = 0
     viewer_upvoted: bool = False
+    # Whether the signed-in viewer wrote this comment. Only their own comments
+    # may offer the edit and delete actions.
+    viewer_is_author: bool = False
+    # Set once the author changed the text. NULL = as written.
+    edited_at: str | None = None
+    # "published" or "pending" — a held comment is waiting for review and is
+    # visible to nobody but the operator. Returned so the author is told that,
+    # instead of watching their comment vanish.
+    status: str = "published"
+    # Handed to an anonymous author exactly once, at creation, so they can
+    # withdraw the comment later. Never returned by any read.
+    withdraw_token: str | None = None
 
     @classmethod
-    def of(cls, t: LocalTip, vote: dict | None = None) -> "TipOut":
+    def of(cls, t: LocalTip, vote: dict | None = None, viewer_id=None) -> "TipOut":
         vote = vote or {}
+        edited_at = getattr(t, "edited_at", None)
         return cls(
             id=str(t.id), body=t.body, title=t.title, author_name=t.author_name,
             created_at=t.created_at.isoformat(),
             parent_id=str(t.parent_id) if t.parent_id else None,
             upvotes=vote.get("count", 0), viewer_upvoted=vote.get("viewer_upvoted", False),
+            viewer_is_author=bool(
+                viewer_id and getattr(t, "app_user_id", None) == viewer_id
+            ),
+            edited_at=edited_at.isoformat() if edited_at else None,
+            status=getattr(t, "status", "published"),
+            withdraw_token=getattr(t, "withdraw_token", None),
         )
 
 
@@ -253,7 +274,11 @@ def post_tip(
         raise HTTPException(status_code=404, detail="Spot not found")
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
-    return TipOut.of(tip)
+    # Pass the account through, or the comment the author just wrote comes back
+    # saying it is not theirs: the list inserts this object straight away, so a
+    # missing flag means their own fresh comment offers no edit or delete until
+    # the next read replaces it.
+    return TipOut.of(tip, None, account.id if account else None)
 
 
 @router.get("/spots/{spot_id}/tips")
@@ -263,7 +288,7 @@ def get_tips(spot_id: uuid.UUID, db: Session = Depends(get_db), account: AppUser
     except LookupError:
         raise HTTPException(status_code=404, detail="Spot not found")
     votes = service.upvote_states(db, "tip", [t.id for t in rows], account.id if account else None)
-    return {"items": [TipOut.of(t, votes.get(t.id)) for t in rows]}
+    return {"items": [TipOut.of(t, votes.get(t.id), account.id if account else None) for t in rows]}
 
 
 @router.put("/community/comments/{kind}/{comment_id}/upvote")
@@ -288,6 +313,101 @@ def delete_upvote(kind: str, comment_id: uuid.UUID, request: Request, db: Sessio
         raise HTTPException(status_code=404, detail="Kommentar nicht gefunden.")
 
 
+@router.delete("/community/comments/tip/{comment_id}", status_code=204)
+def delete_own_comment(
+    comment_id: uuid.UUID,
+    withdraw_token: str | None = Query(default=None, max_length=128),
+    db: Session = Depends(get_db),
+    account: AppUser | None = Depends(optional_account),
+) -> Response:
+    """Delete a comment its author wrote itself.
+
+    Two ways to prove authorship: a signed-in account, or the one-time secret
+    an anonymous author was handed when they posted. The second exists because
+    the composer deliberately lets people comment without registering — a
+    hazard worth reporting should not wait on an account — and someone who can
+    post should be able to take it back.
+
+    Scoped to comments on purpose: ratings, images and spot suggestions stay
+    with the operator, which is what the help page tells people. A comment that
+    already has replies is refused (409) instead of cascading other people's
+    text away.
+    """
+    try:
+        service.delete_own_tip(
+            db, comment_id, account.id if account else None, withdraw_token=withdraw_token
+        )
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Kommentar nicht gefunden.")
+    except PermissionError:
+        raise HTTPException(status_code=403, detail="Nur eigene Kommentare lassen sich löschen.")
+    except service.ReplyPresent:
+        raise HTTPException(
+            status_code=409,
+            detail=(
+                "Auf diesen Kommentar gibt es bereits Antworten. Damit keine fremden "
+                "Beiträge verschwinden, entfernt ihn der Betreiber auf Anfrage."
+            ),
+        )
+    return Response(status_code=204)
+
+
+class TipEdit(BaseModel):
+    body: str = Field(min_length=1, max_length=4_000)
+    title: str | None = Field(default=None, max_length=120)
+
+    model_config = {"extra": "forbid"}
+
+
+@router.patch("/community/comments/tip/{comment_id}")
+def edit_own_comment(
+    comment_id: uuid.UUID,
+    body: TipEdit,
+    request: Request,
+    db: Session = Depends(get_db),
+    limiter: RateLimiter = Depends(get_rate_limiter),
+    account: AppUser = Depends(current_account),
+) -> TipOut:
+    """Rewrite a comment the signed-in account wrote itself.
+
+    Replies are no obstacle here, unlike deletion: changing one's own wording
+    takes nobody else's text away. Every edit is stamped, and the stamp is
+    public — see ``edited_at`` on :class:`TipOut`.
+    """
+    enforce(limiter, request, "tip", limit=LIMITS["tip"][0], window=LIMITS["tip"][1])
+    try:
+        tip = service.edit_own_tip(db, comment_id, account.id, body=body.body, title=body.title)
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Kommentar nicht gefunden.")
+    except PermissionError:
+        raise HTTPException(status_code=403, detail="Nur eigene Kommentare lassen sich bearbeiten.")
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+    return TipOut.of(tip, None, account.id)
+
+
+@router.post("/community/comments/tip/{comment_id}/report", status_code=202)
+def report_comment(
+    comment_id: uuid.UUID,
+    request: Request,
+    db: Session = Depends(get_db),
+    limiter: RateLimiter = Depends(get_rate_limiter),
+) -> dict:
+    """Ask the operator to look at a comment.
+
+    Open to signed-out readers on purpose: someone who stumbles on abuse should
+    not have to make an account first. The report only raises the flag that
+    orders the admin queue — it never hides anything, so it cannot be used to
+    silence a comment someone disagrees with. Rate-limited like image reports.
+    """
+    enforce(limiter, request, "report", limit=LIMITS["report"][0], window=LIMITS["report"][1])
+    try:
+        service.report_tip(db, comment_id)
+    except LookupError:
+        raise HTTPException(status_code=404, detail="Kommentar nicht gefunden.")
+    return {"status": "received"}
+
+
 # --- submissions -----------------------------------------------------------
 
 @router.post("/submissions", status_code=201)
@@ -296,6 +416,7 @@ def post_submission(
     request: Request,
     db: Session = Depends(get_db),
     limiter: RateLimiter = Depends(get_rate_limiter),
+    account: AppUser | None = Depends(optional_account),
 ) -> dict:
     check_honeypot(body.website)
     enforce(limiter, request, "submission", limit=LIMITS["submission"][0], window=LIMITS["submission"][1])
@@ -303,6 +424,7 @@ def post_submission(
         sub = service.create_submission(
             db, payload=body.payload, submitter_name=body.submitter_name,
             submitter_email=body.submitter_email, ip_hash=ip_hash(request),
+            app_user_id=account.id if account else None,
         )
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc))
