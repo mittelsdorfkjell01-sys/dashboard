@@ -2,6 +2,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { MS_TO_KN } from "./fieldSample";
 import { waveAlpha, waveRgb, windAlpha, windRgb } from "./fieldColors";
+import { isHidden } from "./mapStyle";
 
 /**
  * The public map's colour field (2026-11-20). Same WebGL approach as
@@ -199,24 +200,40 @@ export class FieldLayer {
     const texcoord = gl.getAttribLocation(this.program, "a_texcoord");
     gl.enableVertexAttribArray(position);
     gl.enableVertexAttribArray(texcoord);
+    // Flat, a tile is one rectangle. On the globe (2026-11-28) it is a small
+    // mesh of projected points, so the colour bends with the sphere; cells
+    // behind the planet are left out.
+    const globe = this.map.getProjection()?.type === "globe";
+    const cells = globe ? 8 : 1;
     for (const tile of tiles) {
       const n = 2 ** tile.header.z;
-      const west = (tile.header.x / n) * 360 - 180, east = ((tile.header.x + 1) / n) * 360 - 180;
-      const north = latitudeAt(tile.header.y, tile.header.z), south = latitudeAt(tile.header.y + 1, tile.header.z);
-      const nw = this.map.project([west, north]), se = this.map.project([east, south]);
-      const left = (nw.x * ratio / this.canvas.width) * 2 - 1, right = (se.x * ratio / this.canvas.width) * 2 - 1;
-      const top = 1 - (nw.y * ratio / this.canvas.height) * 2, bottom = 1 - (se.y * ratio / this.canvas.height) * 2;
       const overlap = tile.header.overlap ?? 0;
       const u0 = overlap / tile.header.width, u1 = (tile.header.width - overlap) / tile.header.width;
       const v0 = overlap / tile.header.height, v1 = (tile.header.height - overlap) / tile.header.height;
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([
-        left, top, u0, v0, right, top, u1, v0, left, bottom, u0, v1,
-        left, bottom, u0, v1, right, top, u1, v0, right, bottom, u1, v1,
-      ]), gl.STREAM_DRAW);
+      const grid: Array<{ x: number; y: number; u: number; v: number; hidden: boolean }> = [];
+      for (let row = 0; row <= cells; row += 1) for (let col = 0; col <= cells; col += 1) {
+        const fx = col / cells, fy = row / cells;
+        const longitude = ((tile.header.x + fx) / n) * 360 - 180, latitude = latitudeAt(tile.header.y + fy, tile.header.z);
+        const point = this.map.project([longitude, latitude]);
+        grid.push({
+          x: (point.x * ratio / this.canvas.width) * 2 - 1, y: 1 - (point.y * ratio / this.canvas.height) * 2,
+          u: u0 + (u1 - u0) * fx, v: v0 + (v1 - v0) * fy,
+          hidden: globe && isHidden(this.map, longitude, latitude),
+        });
+      }
+      const vertices: number[] = [];
+      for (let row = 0; row < cells; row += 1) for (let col = 0; col < cells; col += 1) {
+        const a = grid[row * (cells + 1) + col], b = grid[row * (cells + 1) + col + 1];
+        const c = grid[(row + 1) * (cells + 1) + col], d = grid[(row + 1) * (cells + 1) + col + 1];
+        if (a.hidden || b.hidden || c.hidden || d.hidden) continue;
+        for (const p of [a, b, c, c, b, d]) vertices.push(p.x, p.y, p.u, p.v);
+      }
+      if (!vertices.length) continue;
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STREAM_DRAW);
       gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 16, 0);
       gl.vertexAttribPointer(texcoord, 2, gl.FLOAT, false, 16, 8);
       gl.bindTexture(gl.TEXTURE_2D, this.texture(tile, kind, masked));
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 4);
     }
   }
 

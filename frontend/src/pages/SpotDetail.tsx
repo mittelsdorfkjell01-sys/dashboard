@@ -353,7 +353,7 @@ export default function SpotDetail() {
                       {mapReady ? (
                         <LocatorMapBoundary coords={spot.coords}>
                           <Suspense fallback={<MapPlaceholder />}>
-                            <LocatorMap coords={spot.coords} origin={spot.origin} name={spot.name} timeZone={forecastSummary?.timezone} />
+                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} />
                           </Suspense>
                         </LocatorMapBoundary>
                       ) : (

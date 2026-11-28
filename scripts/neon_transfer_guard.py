@@ -33,12 +33,12 @@ def transfer_level(data_transfer_bytes: int) -> str:
     return "ok"
 
 
-def fetch_project_transfer(
+def fetch_project(
     api_key: str,
     project_id: str,
     *,
     opener: Callable = urlopen,
-) -> int:
+) -> dict:
     url = (
         "https://console.neon.tech/api/v2/projects/"
         f"{quote(project_id, safe='-')}"
@@ -49,11 +49,25 @@ def fetch_project_transfer(
         method="GET",
     )
     with opener(request, timeout=15) as response:
-        payload = json.load(response)
-    value = (payload.get("project") or {}).get("data_transfer_bytes")
+        project = json.load(response).get("project")
+    if not isinstance(project, dict):
+        raise ValueError("Neon response has no project details")
+    return project
+
+
+def usage_counter(project: dict, key: str) -> int:
+    value = project.get(key)
     if not isinstance(value, int) or isinstance(value, bool) or value < 0:
-        raise ValueError("Neon response has no valid data_transfer_bytes value")
+        raise ValueError(f"Neon response has no valid {key} value")
     return value
+
+
+def fetch_project_transfer(
+    api_key: str, project_id: str, *, opener: Callable = urlopen
+) -> int:
+    return usage_counter(
+        fetch_project(api_key, project_id, opener=opener), "data_transfer_bytes"
+    )
 
 
 def _append_key_values(path: str | None, values: dict[str, str]) -> None:

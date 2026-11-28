@@ -398,6 +398,11 @@ export const de = {
     signOut: "Abmelden",
     explore: "Entdecken",
     suggestSpot: "Spot vorschlagen",
+    suggestSpotHint: "Ein Spot fehlt? Schick ihn uns.",
+    favorites: "Favoriten",
+    visited: "Besuchte Spots",
+    welcome: "Willkommen",
+    welcomeHint: "Anmelden für Favoriten und besuchte Spots",
     search: {
       label: "Im Menü suchen",
       clear: "Suche leeren",
@@ -421,6 +426,10 @@ export const de = {
   settings: {
     pageTitle: "Einstellungen",
     planned: "Geplant",
+    guest: {
+      title: "Mehr mit Konto",
+      description: "Deine Einheiten gelten in diesem Browser. Mit einem Konto stellst du auch Sportarten, Bedingungen und Benachrichtigungen ein.",
+    },
     units: {
       title: "Einheiten & Anzeige",
       description:

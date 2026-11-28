@@ -1,20 +1,31 @@
-import type { ExpressionSpecification, Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
-import type { ExplorerMode } from "../weather-map/fieldUrlState";
+import { LngLat } from "maplibre-gl";
+import type { ExpressionSpecification, LayerSpecification, Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 
 /**
- * The ground of the public map (2026-11-19 redesign): ONE light vector style
- * for all three modes, derived from the Spot-Info locator's Apple-standard
- * palette (components/locator/standardStyle.ts) but taken much further back —
- * the field colours are the information here, the ground only says where land
- * and water are. OpenFreeMap vector tiles, keyless; already in the CSP.
+ * The ground of the public map.
  *
- * The style is split in two maps that share one camera: the GROUND under the
+ * 2026-11-28 ("Tiefenkarte Mittelton, Variante 1 · Schiefer und Sand"): ONE
+ * map that no longer follows the site theme. It sits in a mid tone, neither
+ * paper-white nor night: warm sand-grey land with a soft relief, a sea that
+ * deepens from pale shallows to slate blue (real depth from the Mapzen
+ * terrain tiles). The chrome around it still follows the theme; the map does
+ * not. Before: one light and one dark ground per mode (2026-11-20/21).
+ *
+ * Two grounds — "map" (the drawn one) and "satellite" (Esri imagery, cleared)
+ * — and either can be shown flat or as a globe.
+ *
+ * The style is split in maps that share one camera: the GROUND under the
  * field canvases and the NAMES above them, so place names stay legible on top
- * of a full-colour wind field. Each mode only retunes paint, so switching mode
- * never reloads a tile.
+ * of a full-colour wind field, plus a hidden WATER MASK for the wave colour.
  */
+export type MapGround = "map" | "satellite";
+export interface GroundView { ground: MapGround; globe: boolean }
+
 const TILES_URL = "https://tiles.openfreemap.org/planet";
 const GLYPHS_URL = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
+/** Heights and sea depths (terrarium), the same keyless source as the spot map. */
+const DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+const IMAGERY_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 const FONT = ["Noto Sans Regular"];
 const FONT_BOLD = ["Noto Sans Bold"];
 const FONT_ITALIC = ["Noto Sans Italic"];
@@ -23,75 +34,82 @@ const NAME: ExpressionSpecification = ["coalesce", ["get", "name:de"], ["get", "
 const classIn = (...classes: string[]): ExpressionSpecification => ["match", ["get", "class"], classes, true, false];
 const roadWidth = (base: number, z16: number): ExpressionSpecification => ["interpolate", ["exponential", 1.6], ["zoom"], 9, base, 16, z16];
 
-/** Per mode: Spots shows the full (still quiet) ground; under Wind the land
- *  steps back a little so the field carries; under Waves the land is almost
- *  flat, because waves only exist on the sea.
- *
- *  Since 2026-11-20 the map follows the site theme (asked for explicitly; it
- *  was light in both themes before). The dark ground is the house dark page
- *  family (#0E1114 → #1A1F24) with a blue-grey sea, so the wind and wave
- *  colours keep their contrast and nothing reads as soot. */
-export type MapTheme = "light" | "dark";
-
+/** Schiefer und Sand. */
 export const GROUND = {
-  light: {
-    spots: { land: "#F2EFE9", water: "#CFE2EC", coast: "#B9CCD5", green: "#E3ECD9", road: "#FFFFFF", border: "#C9C3BA" },
-    wind: { land: "#ECE9E3", water: "#D6E3EA", coast: "#BCC9CF", green: "#E6E8DF", road: "#F7F6F3", border: "#C9C3BA" },
-    // Waves (2026-11-21, revised: "wie bei 8 Knoten"): the land wears the
-    // grey-blue the WIND map shows at ~8 kn (house ramp at 8 kn over the wind
-    // land at the field's opacity, nudged a touch bluer), so switching
-    // Wind → Wellen keeps one ground; the sea a step bluer still.
-    waves: { land: "#C4D0D8", water: "#B6CAD8", coast: "#9DB0BD", green: "#C4D0D8", road: "#D4DDE3", border: "#AAB6BF" },
-  },
-  dark: {
-    // Land sits BELOW the panel surface (#1A1F24), so the floating chrome
-    // still reads as lifted off the map.
-    spots: { land: "#111518", water: "#142733", coast: "#2E4450", green: "#141A17", road: "#262B30", border: "#353A3F" },
-    wind: { land: "#101316", water: "#13222D", coast: "#2B3D47", green: "#131816", road: "#22272C", border: "#32373C" },
-    // Dark: the same wind-at-8-kn grey-blue, which also lifts the wave map out
-    // of near-black (2026-11-21, "heller").
-    waves: { land: "#3A4A57", water: "#263847", coast: "#556776", green: "#3A4A57", road: "#475663", border: "#586470" },
-  },
+  land: "#BDB6A8",
+  wood: "#B3AE9C",
+  water: "#A3C2D3",
+  coast: "#7D96A6",
+  road: "#D6D0C3",
+  border: "#8F877A",
+  /** Behind the imagery while it loads. */
+  satellite: "#2A3A44",
 } as const;
+
+/** Sea depth: pale shallows to slate blue; land (> 0 m) stays clear. */
+const SEA_DEPTH: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
+  -6000, "#3B5F7B", -2000, "#4A7391", -200, "#5F8AA6", -30, "#7EA6BE", -5, "#94B7CB", 0, "#A3C2D3", 0.5, "rgba(0,0,0,0)"];
 
 const NAMES = {
-  light: { water: "#4E7488", country: "#6B625B", town: "#3D332C", village: "#6B625B", halo: "rgba(255,255,255,0.92)", coast: "rgba(61,51,44,0.26)" },
-  dark: { water: "#7FA3B8", country: "#9B928A", town: "#E4DED6", village: "#B5ADA4", halo: "rgba(14,17,20,0.9)", coast: "rgba(241,237,231,0.32)" },
+  map: { water: "#21425A", country: "#4F4940", town: "#2B2722", village: "#4F4940", halo: "rgba(0,0,0,0)", haloWidth: 0, coast: "rgba(43,39,34,0.3)" },
+  // White names on imagery need their dark edge, as on the spot map's Luftbild.
+  satellite: { water: "#FFFFFF", country: "#EEF2F5", town: "#FFFFFF", village: "#EEF2F5", halo: "rgba(14,17,20,0.6)", haloWidth: 1.4, coast: "rgba(255,255,255,0.45)" },
 } as const;
 
+function projection(style: StyleSpecification, view: GroundView): StyleSpecification {
+  if (!view.globe) return style;
+  return { ...style, projection: { type: "globe" } };
+}
+
 /** Water white on black: the mask that cuts the wave colour at the real coast. */
-export function waterMaskStyle(): StyleSpecification {
-  return {
+export function waterMaskStyle(view: GroundView = { ground: "map", globe: false }): StyleSpecification {
+  return projection({
     version: 8,
     sources: { base: { type: "vector", url: TILES_URL } },
     layers: [
       { id: "land", type: "background", paint: { "background-color": "#000000" } },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": "#ffffff", "fill-antialias": true } },
     ],
-  };
+  }, view);
 }
 
-export function groundStyle(mode: ExplorerMode, theme: MapTheme = "light"): StyleSpecification {
-  const c = GROUND[theme][mode];
-  return {
-    version: 8,
-    sources: { base: { type: "vector", url: TILES_URL } },
-    layers: [
-      { id: "land", type: "background", paint: { "background-color": c.land } },
-      { id: "green", type: "fill", source: "base", "source-layer": "landcover", filter: classIn("wood", "forest", "grass"), paint: { "fill-color": c.green, "fill-opacity": 0.7 } },
-      { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": c.water } },
-      { id: "coast", type: "line", source: "base", "source-layer": "water", paint: { "line-color": c.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 1] } },
-      { id: "road", type: "line", source: "base", "source-layer": "transportation", minzoom: 8, filter: classIn("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": c.road, "line-width": roadWidth(0.6, 8) } },
-      { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": c.border, "line-width": 0.8, "line-dasharray": [3, 2] } },
-    ],
-  };
+export function groundStyle(view: GroundView = { ground: "map", globe: false }): StyleSpecification {
+  const sources: StyleSpecification["sources"] = { base: { type: "vector", url: TILES_URL } };
+  const layers: LayerSpecification[] = [];
+  if (view.ground === "satellite") {
+    sources.imagery = { type: "raster", tiles: [IMAGERY_URL], tileSize: 256, maxzoom: 18 };
+    layers.push(
+      { id: "land", type: "background", paint: { "background-color": GROUND.satellite } },
+      // "Luftbild klar": lifted shadows, a touch more contrast and colour.
+      { id: "imagery", type: "raster", source: "imagery", paint: { "raster-brightness-min": 0.06, "raster-contrast": 0.12, "raster-saturation": 0.22 } },
+      { id: "road", type: "line", source: "base", "source-layer": "transportation", minzoom: 8, filter: classIn("motorway", "trunk", "primary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": "#FFFFFF", "line-opacity": 0.5, "line-width": roadWidth(0.6, 6) } },
+      { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": "rgba(255,255,255,0.5)", "line-width": 0.8, "line-dasharray": [3, 2] } },
+    );
+  } else {
+    sources.dem = { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", maxzoom: 12 };
+    layers.push(
+      { id: "land", type: "background", paint: { "background-color": GROUND.land } },
+      // Relief under the water fill, so it shapes the land only.
+      { id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": "rgba(70,56,36,0.42)", "hillshade-highlight-color": "rgba(255,255,255,0.26)", "hillshade-accent-color": "rgba(0,0,0,0)" } },
+      { id: "green", type: "fill", source: "base", "source-layer": "landcover", filter: classIn("wood", "forest"), paint: { "fill-color": GROUND.wood, "fill-opacity": 0.6 } },
+      { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": GROUND.water } },
+      { id: "depth", type: "color-relief", source: "dem", paint: { "color-relief-color": SEA_DEPTH } },
+      { id: "coast", type: "line", source: "base", "source-layer": "water", paint: { "line-color": GROUND.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 1] } },
+      { id: "road", type: "line", source: "base", "source-layer": "transportation", minzoom: 8, filter: classIn("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": GROUND.road, "line-width": roadWidth(0.6, 8) } },
+      { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": GROUND.border, "line-width": 0.8, "line-dasharray": [3, 2] } },
+    );
+  }
+  const style: StyleSpecification = { version: 8, sources, layers };
+  if (view.globe) style.sky = { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] };
+  return projection(style, view);
 }
 
 /** Names only, drawn above the field. Country names at low zoom, towns from
- *  6, villages from 10 — sparse, because the spot pills also need room. */
-export function namesStyle(theme: MapTheme = "light"): StyleSpecification {
-  const n = NAMES[theme];
-  return {
+ *  6, villages from 10 — sparse, because the spot marks also need room. */
+export function namesStyle(view: GroundView = { ground: "map", globe: false }): StyleSpecification {
+  const n = NAMES[view.ground];
+  const halo = { "text-halo-color": n.halo, "text-halo-width": n.haloWidth };
+  return projection({
     version: 8,
     glyphs: GLYPHS_URL,
     sources: { base: { type: "vector", url: TILES_URL } },
@@ -102,59 +120,40 @@ export function namesStyle(theme: MapTheme = "light"): StyleSpecification {
       {
         id: "water-name", type: "symbol", source: "base", "source-layer": "water_name", minzoom: 4,
         layout: { "text-field": NAME, "text-font": FONT_ITALIC, "text-size": 12, "text-max-width": 8 },
-        paint: { "text-color": n.water, "text-halo-color": n.halo, "text-halo-width": 0 },
+        paint: { "text-color": n.water, ...halo },
       },
       {
         id: "country", type: "symbol", source: "base", "source-layer": "place", maxzoom: 6,
         filter: classIn("country"),
         layout: { "text-field": NAME, "text-font": FONT, "text-size": 12, "text-transform": "uppercase", "text-letter-spacing": 0.12, "text-max-width": 7 },
-        paint: { "text-color": n.country, "text-halo-color": n.halo, "text-halo-width": 0 },
+        paint: { "text-color": n.country, ...halo },
       },
       {
         id: "town", type: "symbol", source: "base", "source-layer": "place", minzoom: 6,
         filter: classIn("city", "town"),
         layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": ["interpolate", ["linear"], ["zoom"], 6, 11, 12, 14], "text-max-width": 8 },
-        paint: { "text-color": n.town, "text-halo-color": n.halo, "text-halo-width": 0 },
+        paint: { "text-color": n.town, ...halo },
       },
       {
         id: "village", type: "symbol", source: "base", "source-layer": "place", minzoom: 10,
         filter: classIn("village"),
         layout: { "text-field": NAME, "text-font": FONT, "text-size": 12, "text-max-width": 8 },
-        paint: { "text-color": n.village, "text-halo-color": n.halo, "text-halo-width": 0 },
+        paint: { "text-color": n.village, ...halo },
       },
     ],
-  };
-}
-
-type PaintKey = "background-color" | "fill-color" | "line-color" | "text-color" | "text-halo-color";
-function setter(map: MapLibreMap) {
-  return (layer: string, prop: PaintKey, value: string) => { if (map.getLayer(layer)) map.setPaintProperty(layer, prop, value); };
-}
-
-/** Retune an already loaded ground map to another mode or theme (no tile reload). */
-export function applyGround(map: MapLibreMap, mode: ExplorerMode, theme: MapTheme = "light") {
-  const c = GROUND[theme][mode];
-  const set = setter(map);
-  set("land", "background-color", c.land);
-  set("green", "fill-color", c.green);
-  set("water", "fill-color", c.water);
-  set("coast", "line-color", c.coast);
-  set("road", "line-color", c.road);
-  set("boundary", "line-color", c.border);
-}
-
-export function applyNames(map: MapLibreMap, theme: MapTheme) {
-  const n = NAMES[theme];
-  const set = setter(map);
-  set("coastline", "line-color", n.coast);
-  for (const [layer, color] of [["water-name", n.water], ["country", n.country], ["town", n.town], ["village", n.village]] as const) {
-    set(layer, "text-color", color);
-    set(layer, "text-halo-color", n.halo);
-  }
+  }, view);
 }
 
 /** The coastline over the field is for the wind map only: on Spots the ground
  *  already shows the coast, on Waves the colour itself stops at it. */
 export function showCoastline(map: MapLibreMap, visible: boolean) {
   if (map.getLayer("coastline")) map.setLayoutProperty("coastline", "visibility", visible ? "visible" : "none");
+}
+
+/** On the globe a place can sit behind the planet; marks and arrows skip it. */
+export function isHidden(map: MapLibreMap, longitude: number, latitude: number): boolean {
+  if (map.getProjection()?.type !== "globe") return false;
+  // `transform` is public at runtime but not in the Map typings.
+  const transform = (map as unknown as { transform?: { isLocationOccluded?: (at: LngLat) => boolean } }).transform;
+  return transform?.isLocationOccluded?.(new LngLat(longitude, latitude)) ?? false;
 }

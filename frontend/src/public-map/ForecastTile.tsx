@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronRightIcon, CloseIcon, WaveIcon, WindIcon } from "../lib/icons";
 import { windValue, waveValue, type WaveUnit, type WindUnit } from "../lib/units";
-import { directionName } from "../lib/spotConditionHints";
 import { css, waveRgb, windRgb } from "./fieldColors";
 import { CalmMark, TravelArrow } from "./TravelArrow";
 import { CALM_KN } from "./ArrowLayer";
@@ -61,7 +60,6 @@ export default function ForecastTile({
   loading,
   windUnit,
   waveUnit,
-  place,
   source,
   onClose,
   focus = "wind",
@@ -79,8 +77,6 @@ export default function ForecastTile({
   loading?: boolean;
   windUnit: WindUnit;
   waveUnit: WaveUnit;
-  /** A tapped point's label (when no spot is selected). */
-  place?: string;
   /** Model and run behind the forecast, always shown with it. */
   source?: string;
   onClose?: () => void;
@@ -174,6 +170,7 @@ export default function ForecastTile({
         hours={hours}
         value={value}
         isNow={isNow}
+        nowAt={nowAt}
         onChange={onChange}
         forecast={forecast}
         loading={loading}
@@ -181,7 +178,6 @@ export default function ForecastTile({
         waveUnit={waveUnit}
         spotHref={spotHref}
         spotName={spotName}
-        place={place}
         source={source}
         onClose={onClose}
         waveFocus={waveFocus}
@@ -195,10 +191,18 @@ export default function ForecastTile({
       <div className="swd-pm-tile-head">
         <p className="min-w-0 flex-1 truncate">
           {value !== undefined && <span className="font-num text-caption tabular-nums text-ink">{timeLabel(value)}</span>}
-          {isNow && <span className="ml-2 text-caption text-accent">Jetzt</span>}
           {loading && <span className="ml-2 text-caption text-muted">Vorhersage lädt …</span>}
         </p>
-        {!spotHref && place && <span className="swd-pm-tile-spot truncate text-caption text-ink">{place}</span>}
+        {nowAt !== undefined && (
+          <button
+            type="button"
+            className="swd-pm-now text-caption font-medium"
+            aria-pressed={isNow}
+            onClick={() => { userUntil.current = 0; onChange(hours.reduce((best, hour) => (Math.abs(hour - nowAt) < Math.abs(best - nowAt) ? hour : best), nowAt), { scrub: false }); }}
+          >
+            Jetzt
+          </button>
+        )}
         {spotHref && (
           <Link to={spotHref} className="swd-pm-bar-link text-caption font-medium text-accent" aria-label={spotName ? `Zum Spot ${spotName}, Daten` : "Zum Spot, Daten"}>
             {spotName && <span className="swd-pm-tile-spot truncate text-ink">{spotName}</span>}
@@ -266,6 +270,7 @@ function ForecastMeteogram({
   hours,
   value,
   isNow,
+  nowAt,
   onChange,
   forecast,
   loading,
@@ -273,7 +278,6 @@ function ForecastMeteogram({
   waveUnit,
   spotHref,
   spotName,
-  place,
   source,
   onClose,
   waveFocus,
@@ -282,6 +286,7 @@ function ForecastMeteogram({
   hours: number[];
   value?: number;
   isNow: boolean;
+  nowAt?: number;
   onChange: (at: number, how: { scrub: boolean }) => void;
   forecast: Map<number, TileHour>;
   loading?: boolean;
@@ -301,7 +306,6 @@ function ForecastMeteogram({
   const pointerType = useRef<string>("mouse");
   const first = hours[0] ?? 0;
   const index = value === undefined ? -1 : Math.max(0, Math.min(hours.length - 1, Math.round((value - first) / HOUR_MS)));
-  const selected = index >= 0 ? forecast.get(hours[index]) : undefined;
 
   // Keep the chosen hour in view: on opening it sits a third in from the left;
   // later only when it would leave the visible part (play, a tap on the map).
@@ -378,25 +382,30 @@ function ForecastMeteogram({
   ];
   const rows = waveFocus ? waveRows : windRows;
 
-  // The chosen hour, spelled out — the map's reading first.
-  const windText = selected?.wind != null
-    ? `${windValue(selected.wind, windUnit)} kn${selected.gust != null ? ` · Böen ${windValue(selected.gust, windUnit)}` : ""}${selected.windFrom != null ? ` · aus ${directionName(selected.windFrom)}` : ""}`
-    : null;
-  const waveText = selected?.wave != null
-    ? `${waveValue(selected.wave, waveUnit)} m${selected.period != null ? ` · ${Math.round(selected.period)} s` : ""}${selected.waveFrom != null ? ` · aus ${directionName(selected.waveFrom)}` : ""}`
-    : null;
-  const reading = (waveFocus ? [waveText && `Welle ${waveText}`, windText && `Wind ${windText}`] : [windText && `Wind ${windText}`, waveText && `Welle ${waveText}`])
-    .filter(Boolean).join("  ·  ");
+  // "Jetzt" always jumps back to the current hour and brings it into view,
+  // wherever the strip has been paged to (2026-11-28).
+  const jumpToNow = () => {
+    if (nowAt === undefined || !hours.length) return;
+    const nowHour = hours.reduce((best, hour) => (Math.abs(hour - nowAt) < Math.abs(best - nowAt) ? hour : best), hours[0]);
+    onChange(nowHour, { scrub: false });
+    const element = strip.current;
+    const i = Math.round((nowHour - first) / HOUR_MS);
+    if (element) element.scrollTo({ left: Math.max(0, i * COLUMN_PX - element.clientWidth / 3), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
 
   return (
     <section className="swd-pm-tile has-forecast" aria-label="Vorhersage und Zeit">
+      {/* Minimal head (2026-11-28): no time (the strip shows it), no
+          coordinates and no spelled-out reading — "Jetzt", the spot link and
+          the close cross. The chosen time stays readable for screen readers. */}
       <div className="swd-pm-tile-head">
-        <p className="min-w-0 flex-1 truncate">
-          {value !== undefined && <span className="font-num text-caption tabular-nums text-ink">{timeLabel(value)}</span>}
-          {isNow && <span className="ml-2 text-caption text-accent">Jetzt</span>}
-          {loading && <span className="ml-2 text-caption text-muted">Vorhersage lädt …</span>}
-        </p>
-        {!spotHref && place && <span className="swd-pm-tile-spot truncate text-caption text-ink">{place}</span>}
+        <p className="sr-only" role="status">{value !== undefined ? timeLabel(value) : ""}</p>
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          {nowAt !== undefined && (
+            <button type="button" className="swd-pm-now text-caption font-medium" aria-pressed={isNow} onClick={jumpToNow}>Jetzt</button>
+          )}
+          {loading && <span className="text-caption text-muted">Vorhersage lädt …</span>}
+        </div>
         {spotHref && (
           <Link to={spotHref} className="swd-pm-bar-link text-caption font-medium text-accent" aria-label={spotName ? `Zum Spot ${spotName}, Daten` : "Zum Spot, Daten"}>
             {spotName && <span className="swd-pm-tile-spot truncate text-ink">{spotName}</span>}
@@ -410,7 +419,6 @@ function ForecastMeteogram({
           </button>
         )}
       </div>
-      <p className="swd-pm-tile-read truncate font-num text-micro tabular-nums text-muted" role="status">{reading || " "}</p>
       <div
         ref={strip}
         className="swd-pm-tile-strip swd-pm-meteo no-scrollbar"
@@ -424,8 +432,8 @@ function ForecastMeteogram({
       >
         {/* Row symbols, pinned left while the hours page underneath. */}
         <div className="swd-pm-meteo-labels" aria-hidden="true">
-          <span style={{ height: 13 }} />
           {rows.map((row) => <span key={row.key} style={{ height: row.h }}>{row.icon}</span>)}
+          <span style={{ height: 13 }} />
         </div>
         <div
           ref={cols}
@@ -444,16 +452,19 @@ function ForecastMeteogram({
           onClick={(event) => { if (pointerType.current !== "mouse") pickAt(event.clientX); }}
         >
           {index >= 0 && <span className="swd-pm-meteo-sel" style={{ transform: `translateX(${index * COLUMN_PX}px)` }} aria-hidden="true" />}
-          {hours.map((hour) => {
+          {hours.map((hour, i) => {
             const h = new Date(hour).getHours();
             const data = forecast.get(hour);
-            const label = h === 0 ? weekday(hour) : h % 3 === 0 ? String(h).padStart(2, "0") : "";
+            const chosen = i === index;
+            // The time sits under the forecast: every third hour, the day at
+            // midnight, and always the chosen hour.
+            const label = chosen ? String(h).padStart(2, "0") : h === 0 ? weekday(hour) : h % 3 === 0 ? String(h).padStart(2, "0") : "";
             return (
               <span key={hour} className={`swd-pm-tile-col${h === 0 ? " is-midnight" : ""}`}>
-                <span className={`font-num text-micro ${h === 0 ? "font-bold text-ink" : "text-muted"}`} style={{ height: 13 }}>{label}</span>
                 {rows.map((row) => (
                   <span key={row.key} className="swd-pm-meteo-cell" style={{ height: row.h }}>{row.cell(data, hour)}</span>
                 ))}
+                <span className={`font-num text-micro ${chosen ? "font-bold text-accent" : h === 0 ? "font-bold text-ink" : "text-muted"}`} style={{ height: 13 }}>{label}</span>
               </span>
             );
           })}

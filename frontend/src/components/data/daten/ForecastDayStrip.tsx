@@ -61,7 +61,7 @@ export default function ForecastDayStrip({ forecast, focus = "wind" }: { forecas
           chosen 2026-11-25, "Markierung gleitet") instead of jumping. */}
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 left-0 w-[10%] bg-teal/15 transition-[transform,opacity] duration-base ease-brand motion-reduce:transition-none ${
+        className={`pointer-events-none absolute inset-y-0 left-0 w-[10%] bg-[color-mix(in_srgb,var(--sw-teal)_15%,transparent)] transition-[transform,opacity] duration-base ease-brand motion-reduce:transition-none ${
           selectedIndex < 0 ? "opacity-0" : "opacity-100"
         }`}
         style={{ transform: `translateX(${Math.max(0, selectedIndex) * 100}%)` }}

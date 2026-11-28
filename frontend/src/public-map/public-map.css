@@ -11,7 +11,11 @@
   /* the ring around a dot and the mark inside it: the ground's opposite */
   --pm-ring: #FFFFFF;
   --pm-name-halo: #FFFFFF;
-  --pm-ground: #D6E3EA;
+  --pm-ground: #BDB6A8;
+  /* Marks belong to the map, not the chrome: they stay the same in both themes. */
+  --pm-mark-surface: #FFFFFF;
+  --pm-mark-ink: #241C17;
+  --pm-name-ink: #241C17;
   --pm-selection: #F06F4F;
   --pm-user: #1E7BF2;
   /* No shadow on glyphs (2026-11-21, "ganz klar, kein Schatten"). */
@@ -28,12 +32,10 @@
   touch-action: none;
 }
 /* Dark (2026-11-20): light dots and glyphs with a dark ring/halo. */
+/* Since 2026-11-28 the MAP keeps one mid tone in both themes (Schiefer und
+   Sand); only the chrome turns dark. Spot marks, ground and halos therefore
+   stay as in light mode. */
 .swd-pm.is-dark {
-  --pm-spot: #F1EDE7;
-  --pm-ring: #0E1114;
-  --pm-name-halo: #0E1114;
-  --pm-ground: #13202A;
-  --pm-mark-halo: 0 1px 4px rgb(0 0 0 / 60%);
   --pm-glass: rgb(26 31 36 / 88%);
   --pm-tick: #3A3F44;
   color-scheme: dark;
@@ -43,6 +45,11 @@
 .swd-pm.is-dark .swd-pm-mode-indicator,
 .swd-pm.is-dark .swd-pm-segment button[aria-checked="true"] { background: var(--sw-line); }
 
+/* Docked in a page (results, 2026-11-28): fills its frame instead of the window. */
+.swd-pm.is-embedded { position: absolute; }
+.swd-pm.is-ground-satellite { --pm-ground: #2A3A44; --pm-name-ink: #FFFFFF; }
+/* Behind the globe: a pale sky in the map's own mid tone. */
+.swd-pm.is-globe { background: radial-gradient(110% 85% at 50% 42%, #DCE3E7 0%, #B9C6CE 60%, #9AAAB5 100%); }
 .swd-pm-ground,
 .swd-pm-names { position: absolute; inset: 0; }
 .swd-pm-names { pointer-events: none; z-index: 5; }
@@ -83,8 +90,8 @@
 .swd-pm-dot {
   display: grid;
   place-items: center;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 999px;
   background: var(--pm-spot);
   color: var(--pm-ring);
@@ -96,7 +103,8 @@
 .swd-pm-spot:hover .swd-pm-dot,
 .swd-pm-spot:focus-visible .swd-pm-dot { transform: scale(1.15); }
 .swd-pm-spot:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: -6px; }
-.swd-pm-spot.is-selected .swd-pm-dot { transform: scale(1.4); box-shadow: var(--pm-mark-halo), 0 0 0 2px var(--pm-ring), 0 0 0 3.5px var(--pm-selection); }
+/* The chosen spot is the shared slate disc with its sport glyph (index.css .swd-mark-selected, 2026-11-28). */
+.swd-pm-spot.is-selected { z-index: 2; }
 .swd-pm-name {
   position: absolute;
   top: 34px;
@@ -108,7 +116,7 @@
   text-align: center;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--sw-ink);
+  color: var(--pm-name-ink);
   pointer-events: none;
 }
 
@@ -119,11 +127,11 @@
   display: grid;
   place-items: center;
   border-radius: 999px;
-  background: var(--sw-surface);
+  background: var(--pm-mark-surface);
   box-shadow: var(--pm-mark-halo);
   font-size: 13px;
   font-weight: 700;
-  color: var(--sw-ink);
+  color: var(--pm-mark-ink);
   pointer-events: auto;
 }
 .swd-pm-cluster::before { content: ""; position: absolute; inset: -8px; border-radius: 999px; } /* 44px target */
@@ -132,8 +140,8 @@
 .swd-pm-user,
 .swd-pm-tapmark { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
 .swd-pm-user { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 999px; background: var(--pm-user); box-shadow: 0 0 0 3px var(--pm-ring), 0 0 0 14px rgb(30 123 242 / 16%); }
-.swd-pm-tapmark { width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 999px; border: 2px solid var(--pm-spot); box-shadow: 0 0 0 1.5px var(--pm-ring); }
-.swd-pm-tapmark::after { content: ""; position: absolute; inset: 5px; border-radius: 999px; background: var(--pm-spot); }
+/* The tapped place: the shared pin, its tip on the point (2026-11-28). */
+.swd-pm-tapmark { margin: -39px 0 0 -15px; }
 
 .swd-pm-tip {
   position: absolute;
@@ -190,43 +198,37 @@
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 82px;
-  padding: 2px;
-  border-radius: var(--sw-radius, 14px);
-  background: var(--sw-surface);
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--sw-band);
   box-shadow: var(--sw-shadow-float);
 }
-/* The Windmonate switch, sized for the map (2026-11-25): 28px segments whose
-   touch target reaches 8px above and below. */
-.swd-pm-mode { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 5px; height: 28px; padding: 0 8px; border-radius: 12px; color: var(--sw-muted); font-weight: 500; transition: color var(--sw-dur-fast) var(--sw-ease); }
+/* The site's toggle design on the map (2026-11-25, "Ganz rund"): 28px
+   round segments, the chosen one on a white pill that stretches over
+   (useStretchIndicator places it by its left/right edges). The touch target
+   reaches 8px above and below. */
+.swd-pm-mode { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 5px; height: 28px; padding: 0 8px; border-radius: 999px; color: var(--sw-muted); font-weight: 500; transition: color var(--sw-dur-fast) var(--sw-ease); }
 .swd-pm-mode::before { content: ""; position: absolute; inset: -8px 0; } /* 44px touch target */
 .swd-pm-mode svg { font-size: 0.9375rem; flex: none; }
 .swd-pm-mode:not([aria-pressed="true"]):hover { color: var(--sw-ink); }
-.swd-pm-mode[aria-pressed="true"] { color: var(--sw-page); }
-/* The ink surface: one segment wide, slid with the switch curve the theme
-   and language switches use; it leans in a little while pressed. */
+.swd-pm-mode[aria-pressed="true"] { color: var(--sw-ink); }
 .swd-pm-mode-indicator {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 2px;
-  width: 82px;
-  border-radius: 12px;
-  background: var(--sw-ink);
+  top: 3px;
+  bottom: 3px;
+  border-radius: 999px;
+  background: var(--sw-surface);
+  box-shadow: var(--sw-shadow-card), 0 0 0 1px var(--sw-line);
+  opacity: 0;
   pointer-events: none;
-  transition: transform 240ms cubic-bezier(0.32, 1.6, 0.55, 1), scale var(--sw-dur-fast) var(--sw-ease), opacity var(--sw-dur-fast) var(--sw-ease);
 }
-.swd-pm-modeswitch:active .swd-pm-mode-indicator { scale: 0.96; }
 .swd-pm-mode:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 2px; }
 /* Very narrow phones: words only, so the tray clears the back and search
    glyphs in the corners. */
 @media (max-width: 359px) {
   .swd-pm-modeswitch { grid-auto-columns: 64px; }
-  .swd-pm-mode-indicator { width: 64px; }
   .swd-pm-mode svg { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .swd-pm-mode-indicator { transition: opacity var(--sw-dur-fast) linear; }
-  .swd-pm-modeswitch:active .swd-pm-mode-indicator { scale: none; }
 }
 
 /* --- popovers (layers, list) ------------------------------------------- */
@@ -432,7 +434,11 @@
 /* Forecast tile as a meteogram (2026-11-25, variant A): row symbols pinned
    left, one 30px column per hour, the chosen hour tinted. No needle — a tap
    or a mouse drag picks the hour, swiping only pages. */
-.swd-pm-tile-read { padding: 0 14px 2px; min-height: 16px; }
+/* "Jetzt" (2026-11-28): a quiet text button that always jumps to the current
+   hour; accent while the map shows now, muted once the clock has moved. */
+.swd-pm-now { min-height: 44px; padding: 0 2px; color: var(--sw-muted); }
+.swd-pm-now[aria-pressed="true"] { color: var(--sw-accent); }
+.swd-pm-now:hover { color: var(--sw-ink); }
 .swd-pm-meteo { cursor: default; padding-bottom: 6px; }
 .swd-pm-meteo-labels {
   position: sticky;

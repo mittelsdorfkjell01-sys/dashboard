@@ -13,8 +13,11 @@ export default function LeafletAttributionDisclosure({
   source,
   tone = "light",
   className = "",
+  heights = false,
 }: {
   source: AttributionSource;
+  /** The map shades terrain or sea depth from the Mapzen terrain tiles. */
+  heights?: boolean;
   tone?: "light" | "overlay";
   /** Extra class on the outer dock — lets a map move the glyph out of the way
    *  of its own bottom furniture (the wind map's forecast sheet). */
@@ -80,6 +83,14 @@ export default function LeafletAttributionDisclosure({
               · Referenzdaten: Esri, HERE, Garmin und{" "}
               <a className="underline underline-offset-2" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
                 OpenStreetMap
+              </a>
+            </>
+          )}
+          {heights && (
+            <>
+              {" "}· Höhen und Meerestiefen:{" "}
+              <a className="underline underline-offset-2" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">
+                Mapzen Terrain Tiles
               </a>
             </>
           )}

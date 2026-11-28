@@ -8,6 +8,8 @@ import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import type { ExplorerMode } from "../weather-map/fieldUrlState";
 import { bearingOf, sampleTiles, waveReading, windReading, type WaveComponent } from "./fieldSample";
 import { CALM_KN } from "./ArrowLayer";
+import { isHidden } from "./mapStyle";
+import { sportGlyphSrc } from "../lib/mapMarks";
 
 /** Groups dissolve into single spots from this shared (Leaflet) zoom on. */
 const SINGLES_FROM_ZOOM = 8;
@@ -89,7 +91,7 @@ export default function SpotMarks({
       {features.map((feature) => {
         const [lon, lat] = feature.geometry.coordinates;
         const point = map.project([lon, lat]);
-        if (point.x < -60 || point.y < -60 || point.x > width + 60 || point.y > height + 60) return null;
+        if (point.x < -60 || point.y < -60 || point.x > width + 60 || point.y > height + 60 || isHidden(map, lon, lat)) return null;
         const props = feature.properties as Supercluster.ClusterProperties & PublicSpotProperties;
         if (props.cluster) {
           const count = props.point_count;
@@ -104,7 +106,7 @@ export default function SpotMarks({
               onClick={(event) => {
                 event.stopPropagation();
                 const next = Math.min(index.getClusterExpansionZoom(props.cluster_id), SINGLES_FROM_ZOOM);
-                map.easeTo({ center: [lon, lat], zoom: next - 1, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 500 });
+                map.flyTo({ center: [lon, lat], zoom: next - 1, duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 900 });
               }}
             >
               {count}
@@ -127,7 +129,9 @@ export default function SpotMarks({
             aria-pressed={selected}
             onClick={(event) => { event.stopPropagation(); onSelect(spot); }}
           >
-            <span className="swd-pm-dot">{editorial && <EditorialMarkIcon width={10} height={10} />}</span>
+            {selected
+              ? <span className="swd-mark-selected"><img src={sportGlyphSrc(spot.sports)} alt="" /></span>
+              : <span className="swd-pm-dot">{editorial && <EditorialMarkIcon width={10} height={10} />}</span>}
             {showName && <span className="swd-pm-name text-caption font-medium">{spot.name}</span>}
           </button>
         );

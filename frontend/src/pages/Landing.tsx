@@ -12,6 +12,7 @@ import { useLandingSpots, useSpots } from "../lib/hooks";
 import { countryName } from "../lib/flags";
 import { MapIcon } from "../lib/icons";
 import MapPill from "../components/MapPill";
+import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { useAuth } from "../context/AuthContext";
 import { useTranslation } from "react-i18next";
@@ -291,7 +292,7 @@ export default function Landing() {
             <div className="flex items-center gap-2">
               {showRows && currentRecommendationsVisible && (
                 <Link
-                  to="/map"
+                  to={spotMapHref()}
                   state={{ from }}
                   aria-label="Karte öffnen"
                   className="hidden min-h-11 shrink-0 items-center gap-2 px-2 text-body font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70 lg:inline-flex"
@@ -406,7 +407,7 @@ export default function Landing() {
           "Karte" pill instead of a fixed icon in the topspots row header. Its
           semantic page colours follow the surrounding background in both
           themes; elevation keeps the control distinct from the content. */}
-      <MapPill to="/map" state={{ from }} className="text-ink lg:hidden" />
+      <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
 
       <Footer />
     </div>
