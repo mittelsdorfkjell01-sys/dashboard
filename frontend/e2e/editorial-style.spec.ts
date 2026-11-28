@@ -77,10 +77,10 @@ test("results keep their editorial page structure on mobile", async ({ page }) =
   expect(Math.round(footer!.y + footer!.height)).toBeGreaterThanOrEqual(851);
 });
 
-test("the results page shows the one weather map, framed on the hits", async ({ page }) => {
-  // The page's own Leaflet copy was deleted (2026-10-10). What sits beside the
-  // results from lg up is the shared weather map, embedded: wind only, so no
-  // Spots/Wind switch and no second search inside it.
+test("the results page shows the one map, Spots only, framed on the hits", async ({ page }) => {
+  // Since 2026-11-28 what sits beside the results from lg up is the site's one
+  // map (public-map/), embedded and in its Spots tab only: no mode switch, no
+  // back button and no second search inside it. Before, the old wind map.
   await mockSearch(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/search?q=Tarifa");
@@ -89,9 +89,11 @@ test("the results page shows the one weather map, framed on the hits", async ({ 
   await expect(page.locator(".leaflet-container")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Vergrößern" })).toHaveCount(0);
 
-  const map = page.locator(".swd-wind-explorer.is-embedded");
+  const map = page.locator(".swd-pm.is-embedded");
   await expect(map).toBeVisible();
+  await expect(map).toHaveClass(/is-spots/);
   await expect(map.getByRole("group", { name: "Kartenmodus" })).toHaveCount(0);
+  await expect(map.getByRole("button", { name: "Zurück" })).toHaveCount(0);
 
   // The result column keeps its own measure beside the map rather than
   // stretching across the whole page.
@@ -107,12 +109,13 @@ test("on mobile the results page offers the map as a framed link, not a second m
   await page.goto("/search?q=Tarifa");
   await expect(page.getByText("Valdevaqueros", { exact: true }).first()).toBeVisible();
 
-  await expect(page.locator(".swd-wind-explorer")).toHaveCount(0);
+  await expect(page.locator(".swd-pm")).toHaveCount(0);
   const link = page.getByRole("link", { name: "Karte öffnen" });
   await expect(link).toBeVisible();
   const href = await link.getAttribute("href");
-  expect(href).toContain("mode=wind");
-  expect(href).toContain("toggle=0");
+  // The full map opens on the Spots tab only (2026-11-28).
+  expect(href).toContain("mode=spots");
+  expect(href).toContain("only=spots");
   expect(href).toMatch(/lat=-?\d/);
 });
 

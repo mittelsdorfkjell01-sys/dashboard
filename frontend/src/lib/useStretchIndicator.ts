@@ -34,7 +34,8 @@ export function useStretchIndicator(
     if (!tray || !indicator) return;
 
     const place = (animate: boolean) => {
-      const button = tray.querySelector<HTMLElement>('[aria-pressed="true"]');
+      // Toggle buttons mark the choice with aria-pressed, tabs with aria-selected.
+      const button = tray.querySelector<HTMLElement>('[aria-pressed="true"], [aria-selected="true"]');
       if (!button) {
         indicator.style.opacity = "0";
         return;

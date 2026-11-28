@@ -1,6 +1,7 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import type { FieldSource } from "../weather-map/FieldSource";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
+import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
 
 /* ------------------------------------------------------------------------
@@ -130,6 +131,8 @@ export class ParticleLayer {
         particle.age += dt;
         const x = trail[trail.length - 2], y = trail[trail.length - 1];
         const at = this.map.unproject([x, y]);
+        // On the globe a screen point can lie off the planet or behind it.
+        if (isHidden(this.map, at.lng, at.lat)) { this.seed(particle, width, height); continue; }
         const wind = source.sample(this.tiles, at.lng, at.lat);
         if (!wind) { this.seed(particle, width, height); continue; }
         const step = pxPerMs * mercatorStretch(at.lat, centreLatitude) * dt;
