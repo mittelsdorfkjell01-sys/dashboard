@@ -30,7 +30,7 @@
     "react-i18next": "17.0.16",
     "react-leaflet": "^4.2.1",
     "react-router-dom": "^7.18.7",
-    "supercluster": "8.0.1"
+    "supercluster": "9.1.0"
   },
   "overrides": {
     "minimatch": "^11.0.3"
