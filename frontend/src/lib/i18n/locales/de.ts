@@ -82,7 +82,8 @@ export const de = {
       // horizontally scrolling strip). The section entries above are shared;
       // the menu shows them by their `section.*` heading, not these keywords.
       menu: "Abschnitte",
-      menuOpen: "Abschnittsmenü öffnen",
+      // Starts with the visible "Abschnitte" (axe label-content-name-mismatch).
+      menuOpen: "Abschnitte öffnen",
       close: "Schließen",
     },
     section: {

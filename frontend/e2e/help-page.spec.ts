@@ -95,7 +95,7 @@ test("on a phone the sections live in the bottom menu, not in a scrolling strip"
   await page.goto("/fragen");
   await expect(page.getByRole("navigation", { name: "Auf dieser Seite" })).toBeHidden();
 
-  await page.getByRole("button", { name: "Abschnittsmenü öffnen" }).click();
+  await page.getByRole("button", { name: "Abschnitte öffnen" }).click();
   const menu = page.getByRole("dialog", { name: "Auf dieser Seite" });
   await expect(menu).toBeVisible();
   await expect(menu.getByRole("link")).toHaveCount(8);
@@ -109,7 +109,7 @@ test("on a phone the sections live in the bottom menu, not in a scrolling strip"
   await expect(page).toHaveURL(/\/fragen#wetter$/);
 
   // Reopening says where the reader now is.
-  await page.getByRole("button", { name: "Abschnittsmenü öffnen" }).click();
+  await page.getByRole("button", { name: "Abschnitte öffnen" }).click();
   await expect(
     page.getByRole("dialog", { name: "Auf dieser Seite" }).getByRole("link", { name: /Gezeiten/ }),
   ).toHaveAttribute("aria-current", "true");
@@ -118,7 +118,7 @@ test("on a phone the sections live in the bottom menu, not in a scrolling strip"
 test("the jump menu closes on a tap beside it and on the pill itself", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 780 });
   await page.goto("/fragen");
-  const trigger = page.getByRole("button", { name: "Abschnittsmenü öffnen" });
+  const trigger = page.getByRole("button", { name: "Abschnitte öffnen" });
   const menu = page.getByRole("dialog", { name: "Auf dieser Seite" });
 
   // A tap on the page beside the panel.
@@ -138,7 +138,7 @@ test("a swipe down over the jump menu dismisses it", async ({ page, context }, t
   test.skip(!testInfo.project.name.includes("mobile"), "Touch gesture");
   await page.setViewportSize({ width: 390, height: 780 });
   await page.goto("/fragen");
-  await page.getByRole("button", { name: "Abschnittsmenü öffnen" }).click();
+  await page.getByRole("button", { name: "Abschnitte öffnen" }).click();
   const menu = page.getByRole("dialog", { name: "Auf dieser Seite" });
   await expect(menu).toBeVisible();
 
