@@ -349,7 +349,9 @@ async function zoomTo(map: ReturnType<Page["getByRole"]>, target: number) {
     const current = Number(await root.getAttribute("data-current-zoom"));
     if (current >= target) return;
     await map.getByRole("button", { name: "Vergrößern" }).click();
-    await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeGreaterThan(current + 0.5);
+    // One step is a 220 ms ease, but a loaded CI runner shading relief can
+    // need far longer than the default 5 s to finish it (2026-11-28).
+    await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 20_000 }).toBeGreaterThan(current + 0.5);
   }
 }
 
