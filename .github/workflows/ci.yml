@@ -99,7 +99,9 @@ jobs:
           name: frontend-coverage
           path: frontend/coverage
           if-no-files-found: error
-      - run: npx tsc --noEmit --pretty false
+      # Type check with TypeScript 7 (native compiler); `typescript` 5.x stays
+      # installed only for typescript-eslint, which supports < 6.1 (2026-11-28).
+      - run: npm run typecheck -- --pretty false
       - name: Public build and budget
         run: npm run build && npm run check:bundle
       - name: Admin build and budget

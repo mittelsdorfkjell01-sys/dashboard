@@ -5,8 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
-    "build:e2e": "tsc -b && vite build --mode e2e",
+    "build": "npm run typecheck:build && vite build",
+    "build:e2e": "npm run typecheck:build && vite build --mode e2e",
+    "typecheck": "node ./node_modules/typescript-7/bin/tsc --noEmit -p tsconfig.json",
+    "typecheck:build": "node ./node_modules/typescript-7/bin/tsc -b",
     "build:release": "node scripts/check-legal.mjs && npm run build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -50,6 +52,7 @@
     "postcss": "^8.5.25",
     "tailwindcss": "^3.4.15",
     "typescript": "^5.6.3",
+    "typescript-7": "npm:typescript@7.0.2",
     "typescript-eslint": "^8.72.1",
     "vite": "8.3.8",
     "vitest": "5.1.0"

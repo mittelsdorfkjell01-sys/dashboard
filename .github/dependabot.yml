@@ -7,6 +7,11 @@ updates:
       day: monday
       time: "06:00"
       timezone: Europe/Berlin
+    ignore:
+      # `typescript` 5.x is kept for typescript-eslint (peer < 6.1); type
+      # checking already runs on TypeScript 7 via the `typescript-7` alias.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
     groups:
       frontend-minor-patch:
         update-types:
