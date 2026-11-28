@@ -43,6 +43,11 @@ HERO_OUT_QUALITY = 85
 GALLERY_OUT_QUALITY = 78
 PERCEPTUAL_SSIM_MIN = 0.999
 PERCEPTUAL_PREVIEW_WIDTH = 960
+# Candidates whose files are within this share of the smallest count as the
+# same size, and the lower quality wins. On near-flat images libavif 1.6
+# (pillow-avif-plugin 1.6.0) returned a few bytes LESS at q91 than at q78,
+# which made "smallest file" pick the top quality for nothing (2026-11-28).
+PERCEPTUAL_SIZE_TOLERANCE = 0.05
 
 # Shared widths for every newly hosted image. Keeping one width ladder for
 # heroes and galleries means an image can later move between both roles without
@@ -202,7 +207,13 @@ def _select_perceptual_quality(img, *, centre: int) -> int:
             score = _block_ssim(preview, decoded)
         if score >= PERCEPTUAL_SSIM_MIN:
             acceptable.append((len(payload), quality))
-    return min(acceptable)[1] if acceptable else qualities[-1]
+    if not acceptable:
+        return qualities[-1]
+    smallest = min(size for size, _ in acceptable)
+    return min(
+        quality for size, quality in acceptable
+        if size <= smallest * (1 + PERCEPTUAL_SIZE_TOLERANCE)
+    )
 
 
 def reencode_image_set(
