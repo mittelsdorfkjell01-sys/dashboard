@@ -87,7 +87,10 @@ export default function ForecastDayStrip({ forecast, focus = "wind" }: { forecas
             className="relative flex min-w-0 flex-col border-l border-line pb-1 pl-1 pr-px text-left transition-colors duration-fast first:border-l-0 hover:bg-line-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal motion-reduce:transition-none sm:pl-1.5"
           >
             <span className="block text-caption font-semibold leading-tight text-ink sm:text-ui">{weekday}</span>
-            <span className="block text-micro leading-tight tabular-nums text-muted sm:text-caption">
+            {/* A real space so the visible text reads "Sa 05." like the label. */}
+            {" "}
+            {/* On the chosen day's tint muted ink fell to 4.3:1; ink-soft keeps AA. */}
+            <span className={`block text-micro leading-tight tabular-nums sm:text-caption ${selected ? "text-ink-soft" : "text-muted"}`}>
               <span className="sm:hidden">{dayOfMonth}</span>
               <span className="hidden sm:inline">{dayMonth}</span>
             </span>
