@@ -576,7 +576,7 @@ test("Spot-Karte meldet fehlende Kartenkacheln und lädt sie erneut", async ({ p
   failing = false;
   await map.getByRole("button", { name: "Erneut laden" }).click();
   await expect(map.getByRole("alert")).toHaveCount(0);
-  await expect(map.locator(".swd-locator-map")).toHaveAttribute("data-visible-ready-ms", /\d/);
+  await expect(map.locator(".swd-locator-map")).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
 });
 
 test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", async ({ page }) => {

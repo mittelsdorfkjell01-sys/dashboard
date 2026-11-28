@@ -37,4 +37,10 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      # init and analyze must run the same release, or analysis fails
+      # ("Loaded a configuration file for version …", 2026-11-28).
+      codeql:
+        patterns:
+          - "github/codeql-action*"
     open-pull-requests-limit: 3
