@@ -50,13 +50,16 @@
 .swd-pm.is-ground-satellite { --pm-ground: #2A3A44; --pm-name-ink: #FFFFFF; }
 /* Behind the globe: a pale sky in the map's own mid tone. */
 .swd-pm.is-globe { background: radial-gradient(110% 85% at 50% 42%, #DCE3E7 0%, #B9C6CE 60%, #9AAAB5 100%); }
-.swd-pm-ground,
-.swd-pm-names { position: absolute; inset: 0; }
+/* `.swd-pm` in front: maplibre-gl.css (6.19) sets `.maplibregl-map
+   { position: relative }` and can load after this file; at equal weight it
+   won, the surfaces collapsed to no height and no spot was drawn. */
+.swd-pm .swd-pm-ground,
+.swd-pm .swd-pm-names { position: absolute; inset: 0; }
 .swd-pm-names { pointer-events: none; z-index: 5; }
 .swd-pm-names .maplibregl-canvas { background: transparent; }
 /* The water mask renders off-screen-ish: laid out (MapLibre needs a size)
    but never seen or hit. */
-.swd-pm-mask { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
+.swd-pm .swd-pm-mask { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
 
 /* The field canvases live inside the ground map's container, in this order. */
 .swd-pm .swd-pm-field,

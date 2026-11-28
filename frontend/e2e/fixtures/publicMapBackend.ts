@@ -1,7 +1,31 @@
 // Backend fixtures for the redesigned public map (e2e/public-map.spec.ts).
 // Copied from e2e/map.spec.ts so the old map's spec can retire on its own.
 import type { Page } from "@playwright/test";
-import { gzipSync } from "node:zlib";
+import zlib, { gzipSync } from "node:zlib";
+
+/** A flat terrarium height tile (0 m everywhere): the map shades relief and
+ *  sea depth from height tiles, which tests must not fetch from the network. */
+let flatHeightTile: Buffer | null = null;
+export function flatHeightPng(): Buffer {
+  if (flatHeightTile) return flatHeightTile;
+  const size = 256;
+  const row = Buffer.alloc(1 + size * 3);
+  for (let x = 0; x < size; x += 1) row[1 + x * 3] = 128;
+  const raw = Buffer.concat(Array.from({ length: size }, () => row));
+  const chunk = (type: string, data: Buffer) => {
+    const length = Buffer.alloc(4); length.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type, "ascii"), data]);
+    const crc = Buffer.alloc(4); crc.writeUInt32BE(zlib.crc32(body) >>> 0);
+    return Buffer.concat([length, body, crc]);
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(size, 0); header.writeUInt32BE(size, 4); header[8] = 8; header[9] = 2;
+  flatHeightTile = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk("IHDR", header), chunk("IDAT", zlib.deflateSync(raw)), chunk("IEND", Buffer.alloc(0)),
+  ]);
+  return flatHeightTile;
+}
 
 const TRANSPARENT_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
@@ -19,6 +43,7 @@ export async function mockBackend(
   withWindField = false,
   windOptions: { freshness?: "fresh" | "delayed" | "stale" | "expired"; endpointStatus?: number; invalidManifest?: boolean; emptyForecast?: boolean; withWaves?: boolean; validTimes?: string[]; longRangeTo?: string; onFieldRequest?: (url: URL) => void } = {},
 ) {
+  await page.route(/elevation-tiles-prod\/terrarium\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/spots") return route.fulfill({ json: spots });

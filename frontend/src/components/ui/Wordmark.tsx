@@ -36,6 +36,10 @@ export default function Wordmark({
   return (
     <span className={`inline-flex items-baseline leading-none ${className}`}>
       <span className={`wordmark ${s.brand} ${sizeTransition} text-orange`}>surfwind</span>
+      {/* A real space (collapsed by the flex row, the margin draws the gap):
+          the visible text reads "surfwind data", matching the links'
+          accessible names (axe 4.14 label-content-name-mismatch). */}
+      {" "}
       <span className={`wordmark ml-1.5 align-baseline ${s.data} ${sizeTransition} text-ink`}>
         data
       </span>

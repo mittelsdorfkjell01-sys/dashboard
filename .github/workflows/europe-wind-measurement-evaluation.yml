@@ -1,7 +1,12 @@
 name: Evaluate Europe Wind Measurement Shards
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      accuracy_backtest:
+        description: "Also verify archived raw model accuracy"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -39,5 +44,18 @@ jobs:
         with:
           name: europe-wind-measurement-evaluation
           path: europe-wind-measurement-evaluation.json
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Backtest archived model members
+        if: inputs.accuracy_backtest
+        run: python -m scripts.europe_wind_accuracy --output europe-wind-accuracy.json
+
+      - name: Upload aggregate accuracy report
+        if: inputs.accuracy_backtest
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: europe-wind-accuracy
+          path: europe-wind-accuracy.json
           if-no-files-found: error
           retention-days: 30
