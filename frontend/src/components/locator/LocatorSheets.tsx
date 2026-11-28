@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { MapPoi } from "../../lib/api";
+import type { MapPoi, MapRouteResponse, RouteMode } from "../../lib/api";
 import type { MapLocation } from "../../lib/account";
 import { CloseIcon } from "../../lib/icons";
 import { mapsAppName } from "../../lib/mapLinks";
@@ -155,17 +155,76 @@ export function PoiSheet({
   );
 }
 
+const MODE_LABEL: Record<RouteMode, string> = { car: "Auto", bike: "Fahrrad", foot: "Zu Fuß" };
+
+/** "42 min", "2 h 10 min" — rounded to whole minutes, a forecast, not a timetable. */
+export function formatDuration(seconds: number): string {
+  const minutes = Math.max(1, Math.round(seconds / 60));
+  if (minutes < 60) return `${minutes} min`;
+  const hours = Math.floor(minutes / 60), rest = minutes % 60;
+  return rest ? `${hours} h ${rest} min` : `${hours} h`;
+}
+
+/**
+ * Travel from the rider's start to the spot (2026-11-28): car, bike and on
+ * foot, each with time and road distance from openrouteservice, each row a
+ * hand-off to the maps app in that mode. Without a computed route (no start,
+ * routing off, quota spent) the rows still hand off, just without numbers.
+ */
+export function RouteRows({
+  route,
+  loading,
+  hrefFor,
+  unit,
+  hasStart,
+}: {
+  route: MapRouteResponse | null;
+  loading: boolean;
+  hrefFor: (mode: RouteMode) => string;
+  unit: DistanceUnit;
+  hasStart: boolean;
+}) {
+  const computed = route?.available ? route.legs : null;
+  const modes: RouteMode[] = computed ? computed.map((leg) => leg.mode) : ["car", "bike", "foot"];
+  return (
+    <div className="flex flex-col">
+      <ul className="-my-1 flex flex-col" aria-label="Route zum Spot" aria-busy={loading || undefined}>
+        {modes.map((mode) => {
+          const leg = computed?.find((item) => item.mode === mode);
+          return (
+            <li key={mode}>
+              <a href={hrefFor(mode)} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 text-ui text-ink hover:underline hover:underline-offset-4">
+                <span className="w-16 shrink-0 font-semibold">{MODE_LABEL[mode]}</span>
+                <span className="font-num tabular-nums">{leg ? formatDuration(leg.duration_s) : loading ? "…" : ""}</span>
+                <span className="font-num text-muted tabular-nums">{leg ? formatMeters(leg.distance_m, unit) : ""}</span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+      <p className="text-micro text-muted">
+        {computed
+          ? "Fahrzeit ohne Verkehr · © openrouteservice.org by HeiGIT, OpenStreetMap-Mitwirkende"
+          : hasStart && !loading ? "Zeiten zeigt die Karten-App." : !hasStart ? "Lege deinen Standort fest, um Fahrzeiten zu sehen." : ""}
+      </p>
+    </div>
+  );
+}
+
 export function SpotSheet({
   name,
   glyph,
   openHref,
   distanceFromYou,
+  routeRows,
   onClose,
 }: {
   name: string;
   glyph: ReactNode;
   openHref: string;
   distanceFromYou: string | null;
+  /** The travel rows (car, bike, on foot). */
+  routeRows?: ReactNode;
   onClose: () => void;
 }) {
   return (
@@ -176,6 +235,7 @@ export function SpotSheet({
       subtitle={<>Spot{distanceFromYou && <> · {distanceFromYou} Luftlinie von dir</>}</>}
       onClose={onClose}
     >
+      {routeRows}
       <OpenInMaps href={openHref} />
     </LocatorSheet>
   );
@@ -193,9 +253,12 @@ export function LocationSheet({
   onPick,
   onRemove,
   onClose,
+  routeRows,
 }: {
   location: MapLocation | null;
   distanceToSpot: string | null;
+  /** The travel rows (car, bike, on foot), once a start is set. */
+  routeRows?: ReactNode;
   status: LocateStatus;
   canLocate: boolean;
   syncError: boolean;
@@ -238,6 +301,7 @@ export function LocationSheet({
         <button type="button" onClick={onPick} className={TEXT_ACTION}>Auf der Karte wählen</button>
         {location && <button type="button" onClick={onRemove} className={`${TEXT_ACTION} text-muted`}>Entfernen</button>}
       </div>
+      {location && routeRows}
     </LocatorSheet>
   );
 }

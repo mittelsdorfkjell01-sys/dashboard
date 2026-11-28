@@ -1,5 +1,6 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
+import { isHidden } from "./mapStyle";
 import { bearingOf, sampleTiles, waveReading, windReading, type WaveComponent } from "./fieldSample";
 
 /* ------------------------------------------------------------------------
@@ -222,6 +223,7 @@ export class ArrowLayer {
         const nx = i * step, ny = j * step;
         const longitude = nx * 360 - 180;
         const latitude = (Math.atan(Math.sinh(Math.PI * (1 - 2 * ny))) * 180) / Math.PI;
+        if (isHidden(this.map, longitude, latitude)) continue;
         const p = this.map.project([longitude, latitude]);
         points.push({ key: `${i * shift}:${j * shift}`, x: p.x, y: p.y, longitude, latitude, alpha });
       }

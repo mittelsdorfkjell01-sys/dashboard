@@ -694,6 +694,15 @@ class Settings(BaseSettings):
     # can fail over once while staying inside the frontend's 12-second budget.
     osm_poi_timeout_seconds: float = Field(default=5.0, ge=2.0, le=10.0)
     osm_poi_cache_ttl_seconds: int = Field(default=604_800, ge=3600, le=2_592_000)
+    # Travel times on the spot map (openrouteservice, free Standard plan).
+    # Without a key the feature is off and routes are only handed to the
+    # rider's maps app. The daily budget stays below the free quota.
+    ors_api_key: str | None = None
+    # api.openrouteservice.org answers 410 since 2026-11-24 (moved to HeiGIT).
+    ors_base_url: str = "https://api.heigit.org/openrouteservice"
+    route_timeout_seconds: float = Field(default=6.0, ge=2.0, le=12.0)
+    route_cache_ttl_seconds: int = Field(default=2_592_000, ge=3600, le=7_776_000)
+    route_daily_budget: int = Field(default=1_500, ge=0, le=2_000)
     # Upstream requests allowed per provider per clock hour. Unsplash's demo
     # tier is 50/h — the cache below is what makes that workable, not an
     # optimisation. Production access (after their review) is 5000/h.

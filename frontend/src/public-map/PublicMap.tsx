@@ -27,12 +27,13 @@ import { ParticleLayer } from "./ParticleLayer";
 import ForecastTile, { type TileHour } from "./ForecastTile";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { applyGround, applyNames, groundStyle, namesStyle, showCoastline, waterMaskStyle } from "./mapStyle";
+import { groundStyle, namesStyle, showCoastline, waterMaskStyle, type GroundView, type MapGround } from "./mapStyle";
 import { useSiteTheme } from "../lib/theme";
 import ModeSwitch from "./ModeSwitch";
 import SpotBar from "./SpotBar";
 import SpotMarks, { spotValue } from "./SpotMarks";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
+import { TAP_PIN_SVG } from "../lib/mapMarks";
 import "./public-map.css";
 
 /** Shared URL zoom is Leaflet's 256px convention; MapLibre's world is 512px. */
@@ -70,12 +71,6 @@ function spotSourceLabel(generatedAt?: string): string {
   return `Spot-Vorhersage surfwind data${stamp}`;
 }
 
-/** "54,32° N · 10,51° O" — a tapped point has no name, only its place. */
-function pointLabel(point: { lng: number; lat: number }): string {
-  const format = (value: number) => Math.abs(value).toFixed(2).replace(".", ",");
-  return `${format(point.lat)}° ${point.lat >= 0 ? "N" : "S"} · ${format(point.lng)}° ${point.lng >= 0 ? "O" : "W"}`;
-}
-
 function visibleBounds(map: MapLibreMap): FieldViewportBounds {
   const bounds = map.getBounds();
   return { west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() };
@@ -102,17 +97,28 @@ function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean
  * names · spot marks · chrome (back, mode switch, glyph stack, legend, the
  * slim spot bar and the forecast tile).
  */
-export default function PublicMap() {
+export default function PublicMap({ embedded }: {
+  /** Docked inside a page (the results page, 2026-11-28): Spots only, framed
+   *  on this camera, no back button or search, and it never writes the URL. */
+  embedded?: { center: [number, number]; zoom: number };
+} = {}) {
   const goBack = useMapBack();
   const { units } = usePrefs();
   const originsMixed = useSpotOriginsMixed();
   const theme = useSiteTheme();
-  const themeRef = useRef(theme);
-  themeRef.current = theme;
-  const initialUrl = useRef(parseFieldUrlState(window.location.search));
-  const weatherOnly = useRef(new URLSearchParams(window.location.search).get("toggle") === "0").current;
-  const hasUrlCamera = useRef(new URLSearchParams(window.location.search).has("lat"));
-  const initialSpot = useRef(new URLSearchParams(window.location.search).get("spot") ?? undefined);
+  const embeddedRef = useRef(Boolean(embedded));
+  const urlQuery = useRef(new URLSearchParams(embedded ? "" : window.location.search)).current;
+  const initialUrl = useRef(embedded
+    ? { ...parseFieldUrlState(""), mode: "spots" as ExplorerMode, center: embedded.center, zoom: embedded.zoom }
+    : parseFieldUrlState(window.location.search));
+  // Which tabs the map offers (2026-11-28): from a spot's Daten tab Wind and
+  // Wellen only (`toggle=0`); from the landing page and the results page the
+  // Spots tab only (`only=spots`, and always when embedded).
+  const weatherOnly = urlQuery.get("toggle") === "0";
+  const spotsOnly = Boolean(embedded) || urlQuery.get("only") === "spots";
+  if (spotsOnly) initialUrl.current.mode = "spots";
+  const hasUrlCamera = useRef(Boolean(embedded) || urlQuery.has("lat"));
+  const initialSpot = useRef(urlQuery.get("spot") ?? undefined);
 
   const [mode, setModeState] = useState<ExplorerMode>(initialUrl.current.mode);
   const product: "wind" | "waves" = mode === "waves" ? "waves" : "wind";
@@ -121,6 +127,11 @@ export default function PublicMap() {
     wind: { field: true, display: reducedMotion() ? "arrows" : "particles" },
     waves: { field: true, arrows: true },
   }));
+
+  // --- ground (2026-11-28): Karte or Luftbild, flat or as a globe ---------------
+  const [view, setView] = useState<GroundView>({ ground: "map", globe: false });
+  const viewRef = useRef(view);
+  viewRef.current = view;
 
   // --- map ------------------------------------------------------------------
   const groundRef = useRef<HTMLDivElement>(null);
@@ -140,19 +151,27 @@ export default function PublicMap() {
     const camera = { center: initialUrl.current.center, zoom: toCanvasZoom(initialUrl.current.zoom) };
     try {
       ground = new maplibregl.Map({
-        container: groundRef.current, style: groundStyle(initialUrl.current.mode, themeRef.current), ...camera,
+        container: groundRef.current, style: groundStyle(viewRef.current), ...camera,
         minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, dragRotate: false, pitchWithRotate: false,
         touchPitch: false, renderWorldCopies: false, fadeDuration: 0,
+        // Inside a page the wheel and one finger keep scrolling the page; the
+        // map takes Ctrl/⌘ + wheel and two fingers (2026-11-28).
+        cooperativeGestures: embeddedRef.current,
+        locale: {
+          "CooperativeGesturesHandler.WindowsHelpText": "Strg + Mausrad zum Zoomen der Karte",
+          "CooperativeGesturesHandler.MacHelpText": "⌘ + Mausrad zum Zoomen der Karte",
+          "CooperativeGesturesHandler.MobileHelpText": "Mit zwei Fingern die Karte bewegen",
+        },
       });
       ground.touchZoomRotate.disableRotation();
       names = new maplibregl.Map({
-        container: namesRef.current, style: namesStyle(themeRef.current), ...camera,
+        container: namesRef.current, style: namesStyle(viewRef.current), ...camera,
         minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, interactive: false, renderWorldCopies: false, fadeDuration: 0,
       });
       // Hidden water mask (white = sea) that cuts the wave colour at the real
       // coastline; its pixels are read by the field layer, hence preserved.
       mask = new maplibregl.Map({
-        container: maskRef.current, style: waterMaskStyle(), ...camera,
+        container: maskRef.current, style: waterMaskStyle(viewRef.current), ...camera,
         minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, interactive: false, renderWorldCopies: false, fadeDuration: 0,
         canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
       });
@@ -289,9 +308,10 @@ export default function PublicMap() {
     const { particles, arrows, field } = layersRef.current;
     const current = tilesRef.current;
     const matches = mode !== "spots" && tilesAre(current, product);
-    const dark = theme === "dark";
-    field?.setDark(dark);
-    particles?.setDark(dark);
+    // The map keeps one mid tone in both themes (2026-11-28), so the field
+    // and particles keep their light-ground tuning too.
+    field?.setDark(false);
+    particles?.setDark(false);
     drawField();
     const particlesOn = matches && mode === "wind" && layers.wind.display === "particles" && !reducedMotion();
     particles?.setData(source, particlesOn ? current : []);
@@ -330,7 +350,7 @@ export default function PublicMap() {
   };
 
   useEffect(() => { loadRef.current(); }, [map, source, fieldAt, mode]);
-  useEffect(() => { paintRef.current(); }, [layers, component, mode, product, map, theme, source]);
+  useEffect(() => { paintRef.current(); }, [layers, component, mode, product, map, source]);
   useEffect(() => () => requestRef.current?.abort(), []);
 
   useEffect(() => {
@@ -338,7 +358,7 @@ export default function PublicMap() {
     const onMoveEnd = () => {
       const center = map.getCenter();
       setViewport({ center: [center.lng, center.lat], bounds: visibleBounds(map) });
-      updateFieldUrl({ mode, center: [center.lng, center.lat], zoom: toSharedZoom(map.getZoom()), validAt: undefined, model: undefined });
+      if (!embeddedRef.current) updateFieldUrl({ mode, center: [center.lng, center.lat], zoom: toSharedZoom(map.getZoom()), validAt: undefined, model: undefined });
       loadRef.current();
     };
     // The mask paints a frame after the camera moved; redraw the waves when it
@@ -372,8 +392,7 @@ export default function PublicMap() {
     setModeState(next);
     // Replace, not push (2026-11-21): a mode is a view of the same page, so
     // "Zurück" leaves the map instead of stepping through Wellen → Wind → Spots.
-    updateFieldUrl({ mode: next });
-    if (map) applyGround(map, next, theme);
+    if (!embedded) updateFieldUrl({ mode: next });
     // A tapped point only exists on the weather maps.
     if (next === "spots" && selection?.kind === "point") setSelection(null);
     setLayersOpen(false);
@@ -382,22 +401,37 @@ export default function PublicMap() {
     const onPop = () => {
       const next = parseFieldUrlState(window.location.search).mode;
       setModeState(next);
-      if (map) applyGround(map, next, themeRef.current);
     };
+    if (embeddedRef.current) return;
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, [map]);
 
-  // The theme can flip while the map is open (the account menu's switch).
-  useEffect(() => {
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
+
+  // Karte / Luftbild and the globe: every map of the stack takes the new
+  // style (the projection lives in it). The globe flies out to the whole
+  // earth; leaving it flies back in to a flat map.
+  const applyView = useCallback((next: GroundView) => {
+    const previous = viewRef.current;
+    setView(next);
+    viewRef.current = next;
+    const { names, mask } = layersRef.current;
     if (!map) return;
-    applyGround(map, mode, theme);
-    const names = layersRef.current.names;
-    if (names?.isStyleLoaded()) applyNames(names, theme);
-    else names?.once("load", () => applyNames(names, themeRef.current));
-    // `mode` is applied by setMode itself; this effect is for the theme.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [map, theme]);
+    map.setStyle(groundStyle(next), { diff: false });
+    mask?.setStyle(waterMaskStyle(next), { diff: false });
+    if (names) {
+      names.setStyle(namesStyle(next), { diff: false });
+      names.once("style.load", () => showCoastline(names, modeRef.current !== "spots"));
+    }
+    if (next.globe === previous.globe) return;
+    const duration = reducedMotion() ? 0 : 1600;
+    const floor = next.globe ? 0.6 : 1.5;
+    for (const target of [map, names, mask]) target?.setMinZoom(floor);
+    if (next.globe && map.getZoom() > 2.6) map.flyTo({ zoom: 1.6, duration });
+    else if (!next.globe && map.getZoom() < 3) map.flyTo({ zoom: 4, duration });
+  }, [map]);
 
   useEffect(() => {
     const names = layersRef.current.names;
@@ -410,9 +444,11 @@ export default function PublicMap() {
     setSelection({ kind: "spot", id: spot.id });
     setListOpen(false);
     if (map && spot.coords) {
-      const zoom = Math.max(map.getZoom(), toCanvasZoom(SPOT_FOCUS_ZOOM) - 1);
-      // Wind/Wellen open the forecast strip, so the spot sits a little higher.
-      map.easeTo({ center: [spot.coords[1], spot.coords[0]], zoom, duration: reducedMotion() ? 0 : 600, padding: { bottom: mode === "spots" ? 200 : 260, top: 0, left: 0, right: 0 } });
+      // A tap on a spot always zooms in to it, as a real flight (2026-11-28,
+      // before a short pan that kept the zoom): out, across and down onto the
+      // spot. Wind/Wellen open the forecast strip, so the spot sits a little higher.
+      const zoom = Math.max(map.getZoom(), toCanvasZoom(SPOT_FOCUS_ZOOM) + 1);
+      map.flyTo({ center: [spot.coords[1], spot.coords[0]], zoom, duration: reducedMotion() ? 0 : 1400, curve: 1.5, padding: { bottom: mode === "spots" ? 200 : 260, top: 0, left: 0, right: 0 } });
     }
   }, [map, mode]);
 
@@ -506,7 +542,7 @@ export default function PublicMap() {
   void viewTick;
 
   return (
-    <main data-lenis-prevent className={`swd-pm ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
+    <main data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
       <h1 id="swd-pm-title" className="sr-only">Karte: Spots, Wind und Wellen</h1>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
@@ -516,6 +552,9 @@ export default function PublicMap() {
       <div
         ref={groundRef}
         className="swd-pm-ground"
+        // A named surface needs a role, also before (or without) WebGL —
+        // axe flagged the bare labelled div in Firefox (2026-11-28).
+        role="region"
         aria-label={mode === "spots" ? "Surfspot-Karte" : mode === "waves" ? "Wellenkarte" : "Windkarte"}
         aria-describedby="public-map-help"
       />
@@ -529,31 +568,46 @@ export default function PublicMap() {
 
       {selectedPoint && map && (() => {
         const at = map.project([selectedPoint.lng, selectedPoint.lat]);
-        return <span className="swd-pm-tapmark" style={{ transform: `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` }} aria-hidden="true" />;
+        return (
+          <span key={`${selectedPoint.lng},${selectedPoint.lat}`} className="swd-pm-tapmark" style={{ transform: `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` }} aria-hidden="true">
+            <span className="swd-mark-tap" dangerouslySetInnerHTML={{ __html: TAP_PIN_SVG }} />
+          </span>
+        );
       })()}
 
-      <button type="button" className="swd-pm-glyph swd-pm-back" aria-label="Zurück" onClick={goBack}><ChevronLeftIcon className="text-title" /></button>
+      {!embedded && <button type="button" className="swd-pm-glyph swd-pm-back" aria-label="Zurück" onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
       {/* A map opened from a spot (`toggle=0`) offers the weather only. */}
-      <ModeSwitch mode={mode} onMode={setMode} modes={weatherOnly ? ["wind", "waves"] : undefined} />
+      {/* One tab is no choice: the Spots-only map shows no switch. */}
+      {!spotsOnly && <ModeSwitch mode={mode} onMode={setMode} modes={weatherOnly ? ["wind", "waves"] : undefined} />}
 
       <div className="swd-pm-glyphs">
-        <div className="swd-pm-search"><Header whereOnly onResolve={resolvePlace} /></div>
+        {!embedded && <div className="swd-pm-search"><Header whereOnly onResolve={resolvePlace} /></div>}
         <button type="button" className="swd-pm-glyph" aria-label="Mein Standort" aria-pressed={Boolean(user)} onClick={locate}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
         </button>
         <button type="button" className="swd-pm-glyph" aria-label="Spots im Ausschnitt" aria-pressed={listOpen} aria-expanded={listOpen} onClick={() => { setListOpen(!listOpen); setLayersOpen(false); }}>
           <ListIcon className="text-title" />
         </button>
-        {weather && (
-          <button type="button" className="swd-pm-glyph" aria-label="Ebenen" aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setListOpen(false); }}>
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
-          </button>
-        )}
+        <button type="button" className="swd-pm-glyph" aria-label="Ebenen" aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setListOpen(false); }}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
+        </button>
       </div>
 
-      {layersOpen && weather && (
+      {layersOpen && (
         <section className="swd-pm-pop" aria-label="Ebenen">
           <h2 className="text-ui font-semibold text-ink">Ebenen</h2>
+          <div className="swd-pm-segment" role="radiogroup" aria-label="Grundkarte">
+            {([["map", "Karte"], ["satellite", "Luftbild"]] as Array<[MapGround, string]>).map(([key, label]) => (
+              <button key={key} type="button" role="radio" aria-checked={view.ground === key} className="text-caption" onClick={() => { if (view.ground !== key) applyView({ ...view, ground: key }); }}>
+                {label}
+              </button>
+            ))}
+          </div>
+          <label className="swd-pm-switch text-ui text-ink" htmlFor="swd-pm-layer-globe">
+            <span>Globus</span>
+            <input id="swd-pm-layer-globe" type="checkbox" checked={view.globe} onChange={(event) => applyView({ ...view, globe: event.target.checked })} />
+          </label>
+          {weather && <>
           <label className="swd-pm-switch text-ui text-ink" htmlFor="swd-pm-layer-field">
             <span>Farbfläche</span>
             <input id="swd-pm-layer-field" type="checkbox" checked={fieldOn} onChange={(event) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: event.target.checked } } : { ...current, waves: { ...current.waves, field: event.target.checked } })} />
@@ -588,6 +642,11 @@ export default function PublicMap() {
             </>
           )}
           {mode === "wind" && reducedMotion() && <p className="text-caption text-muted">Reduzierte Bewegung ist an: Der Wind wird als Pfeile gezeichnet.</p>}
+          </>}
+          <p className="text-micro text-muted">
+            {view.ground === "satellite" ? "Luftbild © Esri, Vantor, Earthstar Geographics · " : "Höhen und Meerestiefen: Mapzen Terrain Tiles · "}
+            Karte © OpenFreeMap, OpenMapTiles · Daten © OpenStreetMap-Mitwirkende
+          </p>
         </section>
       )}
 
@@ -646,7 +705,6 @@ export default function PublicMap() {
             onChange={changeTime}
             spotHref={selectedSpot ? spotPath(selectedSpot, "daten") : undefined}
             spotName={selectedSpot?.name}
-            place={selectedPoint ? pointLabel(selectedPoint) : undefined}
             loading={tileLoading && !tileHours}
             forecast={tileHours}
             source={tileSource}

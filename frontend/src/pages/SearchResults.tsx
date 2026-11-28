@@ -10,7 +10,7 @@ import { ErrorBanner, EmptyState, SpotGridSkeleton } from "../components/AsyncSt
 import MapPill from "../components/MapPill";
 import { countryName } from "../lib/flags";
 import { framingFor, REGION_FOCUS_ZOOM } from "../weather-map/camera";
-import { windMapHref } from "../weather-map/fieldUrlState";
+import { spotMapHref } from "../weather-map/fieldUrlState";
 import * as api from "../lib/api";
 import { API_BASE, resolveMediaUrl } from "../lib/api";
 import { useSpots, useSpotsLive, useTopSpots, useRegions } from "../lib/hooks";
@@ -24,7 +24,7 @@ import { useDesktopViewport } from "../lib/useAutoHideHeader";
 
 // The one weather map, docked beside the results. Lazily imported: a result
 // column read on a phone never pays for MapLibre.
-const WindExplorer = lazy(() => import("../weather-map/WindExplorer"));
+const PublicMap = lazy(() => import("../public-map/PublicMap"));
 
 const MONTHS = [
   "Januar", "Februar", "März", "April", "Mai", "Juni",
@@ -104,12 +104,12 @@ function RegionRow({
 }
 
 /**
- * The results layout: tiles in the reading column, the weather map docked
- * beside it from lg up. The map is the site's one map (the page's own Leaflet
- * copy was deleted 2026-10-10) — the wind field, framed on whatever the search
- * resolved to and locked to wind: there is nothing to toggle to beside a list
- * of results. Below lg the column runs full width and the map is one tap away
- * through the floating "Karte" pill.
+ * The results layout: tiles in the reading column, the map docked beside it
+ * from lg up. Since 2026-11-28 it is the site's one map (public-map/) in its
+ * Spots tab only, with the Spot-Info look — framed on whatever the search
+ * resolved to; before, the old wind-field map locked to wind. Below lg the
+ * column runs full width and the same Spots map is one tap away through the
+ * floating "Karte" pill.
  */
 export const RESULTS_COLUMN = "mx-auto w-full max-w-[1180px] px-4 pt-2 pb-16 sm:px-8";
 
@@ -144,7 +144,7 @@ function ResultsLayout({
               data-lenis-prevent
             >
               <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
-                <WindExplorer embedded focus={frame} />
+                <PublicMap embedded={frame} />
               </Suspense>
             </div>
           </div>
@@ -154,7 +154,7 @@ function ResultsLayout({
       {/* Below lg the map opens as the full page it is, already framed. */}
       {frame && (
         <MapPill
-          to={windMapHref(frame.center, frame.zoom, { toggle: false })}
+          to={spotMapHref(frame.center, frame.zoom)}
           className="text-ink lg:hidden"
         />
       )}

@@ -7,15 +7,14 @@ import type { ReactNode } from "react";
  * across. 56×28 track, 24px thumb — 44px rows carry the touch target, so the
  * track itself can sit lower than the row without shrinking what you can hit.
  *
- * Motion — three parts, all within 240ms (chosen 2026-11-24):
- *  - the thumb travels on a curve that overshoots a little and settles
- *    (`ease-switch`), like a physical toggle snapping in;
- *  - the brand blue fills the track from the left behind it, on the house
- *    curve, so the colour is "pulled along" by the thumb;
+ * Motion (2026-11-25, the site's one toggle motion "Dehnen"):
+ *  - the thumb stretches over: its leading edge travels first, the trailing
+ *    edge 70 ms later, on the house curve (.swd-switch-thumb in index.css);
+ *  - the brand slate fills the track from the left behind it;
  *  - the symbol inside the thumb hands over: the outgoing one turns (icons)
  *    or slides (text such as DE/EN) out while the next one comes in.
- * Held down, the thumb stretches toward the side it would travel to; that
- * stretch needs `group` on the button around it (all three callers set it).
+ * (Until then: an overshooting ease-switch travel and a stretch under the
+ * press.)
  * Reduced motion: no travel animation, no fill sweep, symbols just swap.
  */
 export function SwitchTrack({
@@ -52,11 +51,13 @@ export function SwitchTrack({
           checked ? "scale-x-100" : "scale-x-0"
         }`}
       />
+      {/* The thumb stretches over (2026-11-25, "Dehnen", like every switch of
+          the site): its leading edge travels first, the trailing edge 70 ms
+          later, so for a moment it is longer — see .swd-switch-thumb. */}
       <span
         data-part="switch-thumb"
-        className={`relative grid h-6 w-6 place-items-center overflow-hidden rounded-full bg-surface text-ink ring-1 ring-black/5 transition-[transform,width] duration-[240ms] ease-switch group-active:w-7 motion-reduce:transition-none ${
-          checked ? "translate-x-6 group-active:translate-x-5" : "translate-x-0"
-        }`}
+        data-on={checked}
+        className="swd-switch-thumb grid place-items-center overflow-hidden rounded-full bg-surface text-ink shadow-card ring-1 ring-black/5"
       >
         {icons ? (
           <>

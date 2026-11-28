@@ -24,6 +24,7 @@ from app.api import (
     cron,
     events,
     map_pois,
+    map_routes,
     regions,
     recommendations,
     search,
@@ -176,6 +177,7 @@ app.include_router(search.router)
 app.include_router(community.router)
 app.include_router(events.router)
 app.include_router(map_pois.router)
+app.include_router(map_routes.router)
 # Public visitor accounts also live on the public site, so this is ungated
 # (unlike the admin /auth router below).
 app.include_router(account.router)
