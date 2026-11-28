@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { metricValue } from "../Climatology";
+import { houseEase, metricValue, waveTargets } from "../Climatology";
 import type { WindClimatologySection } from "../../../lib/api";
 
 const section = {
@@ -21,5 +21,36 @@ describe("Climatology metric hardening", () => {
   it("treats invalid metrics as unavailable instead of producing NaN CSS heights", () => {
     expect(metricValue(section, "20_30", "percent")).toBeNull();
     expect(metricValue(section, "20_30", "hours")).toBeNull();
+  });
+});
+
+describe("Jahresuhr wave", () => {
+  it("raises the chosen quarter fully and its two neighbours on each side less", () => {
+    const t = waveTargets(10, 48);
+    expect(t[10]).toBe(1);
+    expect(t[9]).toBe(0.4);
+    expect(t[11]).toBe(0.4);
+    expect(t[8]).toBe(0.14);
+    expect(t[12]).toBe(0.14);
+    expect(t.filter((v) => v > 0)).toHaveLength(5);
+  });
+
+  it("wraps around the year at January and December", () => {
+    const t = waveTargets(0, 48);
+    expect(t[47]).toBe(0.4);
+    expect(t[46]).toBe(0.14);
+    expect(t[1]).toBe(0.4);
+  });
+
+  it("leaves everything at rest when nothing is chosen", () => {
+    expect(waveTargets(-1, 48).every((v) => v === 0)).toBe(true);
+  });
+
+  it("eases on the house curve from 0 to 1 without overshoot", () => {
+    expect(houseEase(0)).toBe(0);
+    expect(houseEase(1)).toBe(1);
+    const mid = houseEase(0.5);
+    expect(mid).toBeGreaterThan(0.5);
+    expect(mid).toBeLessThan(1);
   });
 });
