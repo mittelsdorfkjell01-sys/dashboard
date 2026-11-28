@@ -399,7 +399,8 @@ Feste Bewegungsmuster seit 2026-11-24 — Neues nimmt eines davon, statt ein eig
 - **Checkbox/Radio** sind gezeichnet statt nativ eingefaerbt: Das echte Input bleibt das Bedienelement, die blaue Flaeche waechst aus der Mitte, Haken oder Punkt folgen `90ms` spaeter. Ausnahme vom Radius: Die Box hat `6px`, weil `14px` sie bei `20px` Groesse zum Kreis machen wuerde.
 - Der gewaehlte Tag in der Tagesuebersicht traegt einen Rahmen, der sich wie die Segment-Flaeche zum naechsten Tag dehnt. Vorher hatte der gewaehlte Tag gar keine sichtbare Markierung.
 
-- **Ansichtswechsel** (`.swd-view-in`): Zwei Lesarten derselben Daten (Windmonate: Raster ↔ Kurve) wechseln ueber den Segment-Umschalter, die neue Ansicht blendet `4px` von unten ein.
+- **Ansichtswechsel** (`.swd-view-in`): Mehrere Lesarten derselben Daten (Windmonate: Raster ↔ Kurve ↔ Jahresuhr, die Jahresuhr seit 2026-11-28) wechseln ueber den Segment-Umschalter, die neue Ansicht blendet `4px` von unten ein.
+- **Welle** (Jahresuhr der Windmonate, gewaehlt 2026-11-28): Der gewaehlte Viertelmonat waechst aus dem Ring heraus, seine Nachbarn wachsen wie unter einer Lupe ein Stueck mit (Anteile 1 · 0,4 · 0,14). Wachsen `300ms`, Zuruecksinken `200ms`, Hauskurve; jedes Segment setzt dort fort, wo es gerade steht, damit ein gehaltener Finger fliessend von Segment zu Segment gleitet. Die Mitte zeigt nur den Wert, kein Datum und keine Flaeche. Auf der Uhr scrollt die Seite nicht (`touch-none`), damit der Finger gefuehrt bleibt. Die uebrigen Segmente werden nicht abgedunkelt.
 
 Daten-Tab seit 2026-11-25:
 - **Platzhalter in Endgroesse**: Was nachlaedt, zeigt sofort einen Platzhalter in genau seiner spaeteren Hoehe und blendet dann ueber (`.swd-fade-in`, `200ms`). Darunter verschiebt sich nichts.
