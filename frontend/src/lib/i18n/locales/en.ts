@@ -36,7 +36,7 @@ export const en = {
       account: "Account",
       contribute: "Contribute",
       menu: "Sections",
-      menuOpen: "Open section menu",
+      menuOpen: "Sections, open menu",
       close: "Close",
     },
     section: {
