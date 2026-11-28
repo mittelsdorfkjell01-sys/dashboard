@@ -3,7 +3,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from scripts.europe_wind_accuracy import member_errors, scores, slot_coverage, timestamp
+from scripts.europe_wind_accuracy import bias_holdout, member_errors, scores, slot_coverage, timestamp
 
 
 def test_slot_coverage_deduplicates_and_excludes_out_of_window_cycles():
@@ -42,3 +42,20 @@ def test_scores_report_signed_bias_and_direction_denominator():
         "pairs": 2, "direction_pairs": 1, "speed_mae_ms": 3,
         "speed_bias_ms": -1, "direction_mae_deg": 30,
     }
+
+
+def test_bias_holdout_keeps_training_separate_and_matches_the_raw_cohort():
+    cutoff = timestamp("2026-11-18T00:00:00Z")
+    candidates = {
+        ("station", cutoff - timedelta(minutes=i + 1), "provider", "model"):
+        (None, "06-12h", (3, None), 2)
+        for i in range(60)
+    }
+    candidates["station", cutoff, "provider", "model"] = (None, "06-12h", (1, None), 1)
+    candidates["new-station", cutoff, "provider", "model"] = (None, "06-12h", (6, None), 1)
+    result = bias_holdout(candidates, cutoff)
+    assert result["holdout_model_pairs"] == 2
+    assert result["compared_model_pairs"] == 1
+    overall = next(row for row in result["scores"] if row["lead"] == "all")
+    assert overall["raw_signed_error_ms"] == 1
+    assert overall["bias_only_signed_error_ms"] == -1

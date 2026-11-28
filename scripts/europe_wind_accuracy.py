@@ -9,6 +9,7 @@ import json
 import math
 import os
 from pathlib import Path
+from statistics import median
 
 from sqlalchemy import create_engine, select, text
 from sqlalchemy.engine import make_url
@@ -22,6 +23,7 @@ from app.models import (
     WeatherStationModelResidual,
 )
 from app.weather.europe_campaign import load_campaign
+from app.weather.verification import MIN_CALIBRATION_SAMPLES
 from scripts.europe_measurement_shards import load_shards
 
 
@@ -103,6 +105,55 @@ def scores(samples):
     }
 
 
+def bias_holdout(candidates, cutoff):
+    """Fit station/model/lead medians before a fixed final-shard holdout."""
+    training = defaultdict(list)
+    for (station, observed, provider, model), (_, lead, errors, _) in candidates.items():
+        if observed < cutoff:
+            training[station, provider, model, lead].append(errors[0])
+    fitted = {
+        key: median(errors) for key, errors in training.items()
+        if len(errors) >= MIN_CALIBRATION_SAMPLES
+    }
+    groups = defaultdict(list)
+    holdout_pairs = used_pairs = 0
+    for (station, observed, provider, model), (_, lead, errors, measured_speed) in candidates.items():
+        if observed < cutoff:
+            continue
+        holdout_pairs += 1
+        bias = fitted.get((station, provider, model, lead))
+        if bias is None:
+            continue
+        used_pairs += 1
+        raw_error = errors[0]
+        corrected_error = max(0, measured_speed + raw_error - bias) - measured_speed
+        groups[provider, model, "all"].append((station, raw_error, corrected_error))
+        groups[provider, model, lead].append((station, raw_error, corrected_error))
+    results = []
+    for (provider, model, lead), rows in sorted(groups.items()):
+        baseline = scores([(raw, None) for _, raw, _ in rows])
+        corrected = scores([(adjusted, None) for _, _, adjusted in rows])
+        station_deltas = defaultdict(list)
+        for station, raw, adjusted in rows:
+            station_deltas[station].append(abs(adjusted) - abs(raw))
+        deltas = [math.fsum(values) / len(values) for values in station_deltas.values()]
+        results.append({
+            "provider": provider, "model": model, "lead": lead, "pairs": len(rows),
+            "stations": len(deltas),
+            "stations_with_lower_mae": sum(delta < -1e-9 for delta in deltas),
+            "raw_mae_ms": baseline["speed_mae_ms"],
+            "bias_only_mae_ms": corrected["speed_mae_ms"],
+            "raw_signed_error_ms": baseline["speed_bias_ms"],
+            "bias_only_signed_error_ms": corrected["speed_bias_ms"],
+            "station_balanced_mae_delta_ms": round(math.fsum(deltas) / len(deltas), 4),
+        })
+    return {
+        "cutoff_utc": cutoff.isoformat(), "minimum_training_pairs": MIN_CALIBRATION_SAMPLES,
+        "fitted_station_model_lead_groups": len(fitted), "holdout_model_pairs": holdout_pairs,
+        "compared_model_pairs": used_pairs, "scores": results,
+    }
+
+
 def read_shard(shard, campaign):
     raw = os.environ.get(shard.secret_name, "")
     if not raw:
@@ -156,7 +207,8 @@ def evaluate():
         raise ValueError("campaign is still active")
     candidates, cohort, coverage, reasons = {}, set(), {}, Counter()
     invalid_members = 0
-    for shard in load_shards():
+    shards = load_shards()
+    for shard in shards:
         try:
             observations, rows, coverage[shard.number] = read_shard(shard, campaign)
         except Exception as exc:
@@ -174,18 +226,19 @@ def evaluate():
             for member in members:
                 try:
                     bucket, speed, direction, issue = member_errors(member, observed, measured)
+                    measured_speed, _ = vector(measured)
                     key = (station, observed, member["provider"], member["model_id"])
                 except (AttributeError, KeyError, TypeError, ValueError):
                     invalid_members += 1
                     continue
                 rank = (issue, str(row_id))
                 if key not in candidates or rank > candidates[key][0]:
-                    candidates[key] = (rank, bucket, (speed, direction))
+                    candidates[key] = (rank, bucket, (speed, direction), measured_speed)
 
     station_labels = {station: f"S{i:03d}" for i, station in
                       enumerate(sorted({station for station, _ in cohort}), 1)}
     groups = defaultdict(list)
-    for (station, observed, provider, model), (_, lead, errors) in candidates.items():
+    for (station, observed, provider, model), (_, lead, errors, _) in candidates.items():
         day = observed.astimezone(timezone.utc).date().isoformat()
         groups[("model", provider, model, "", "", "")].append(errors)
         groups[("lead", provider, model, lead, "", "")].append(errors)
@@ -197,6 +250,7 @@ def evaluate():
         "invalid_member_evidence": invalid_members, "qc_reason_counts": dict(reasons),
         "paired_stations": len({station for station, _ in paired}),
         "coverage_by_shard": coverage,
+        "bias_holdout": bias_holdout(candidates, shards[-1].starts_at),
         "scores": [
             dict(zip(("scope", "provider", "model", "lead", "station", "utc_day"), key))
             | scores(samples) for key, samples in sorted(groups.items())
