@@ -28,7 +28,7 @@ email-validator==2.4.0  # Pydantic EmailStr validation
 numpy==2.4.6
 scipy==1.17.1         # deterministic ICON-D2 unstructured-grid remapping
 eccodes==2.50.1         # bounded direct DWD/NOAA GRIB2 point extraction
-pyarrow==25.0.0          # on-disk format for raw extracts (Parquet)
+pyarrow==26.0.1          # on-disk format for raw extracts (Parquet)
 # OPTIONAL, not on the default path: the Copernicus CDS adapter (app/era5/_real_cds.py)
 # needs `cdsapi` (+ `xarray`/`netCDF4` and ~/.cdsapirc). Install only if you opt into it:
 #   pip install cdsapi xarray netCDF4
