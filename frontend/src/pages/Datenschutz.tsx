@@ -180,11 +180,16 @@ export default function Datenschutz() {
               <li>E-Mail-Versand: der konfigurierte SMTP-Dienstleister.</li>
               <li>
                 Karten: Kartenkacheln und Schriften von OpenFreeMap, CARTO, Esri/ArcGIS und MapTiler
-                auf Basis von OpenStreetMap-Daten.
+                auf Basis von OpenStreetMap-Daten; Höhen und Meerestiefen für Gelände und Globus aus den
+                Mapzen Terrain Tiles, abgerufen von Amazon Web Services (Amazon S3).
               </li>
               <li>
                 Orte in der Nähe eines Spots (Cafés, Parkplätze u. a.): OpenStreetMap über einen
                 Overpass-Dienst, serverseitig abgefragt.
+              </li>
+              <li>
+                Fahrzeiten zum Spot (Auto, Fahrrad, zu Fuß): openrouteservice der HeiGIT gGmbH,
+                Heidelberg, serverseitig abgefragt.
               </li>
               <li>Wetterdaten: Open-Meteo.</li>
             </ul>
@@ -192,8 +197,11 @@ export default function Datenschutz() {
               Beim Laden von Karten können technisch bedingt Verbindungsdaten (einschließlich
               IP-Adresse) an den jeweiligen Kartenanbieter übermittelt werden. Wetterdaten werden
               serverseitig bezogen; dabei wird Ihre IP-Adresse nicht an den Wetteranbieter übermittelt.
-              Dasselbe gilt für die Orte in der Nähe eines Spots. Ihr eigener Standort wird an keinen
-              dieser Dienste übermittelt.
+              Dasselbe gilt für die Orte in der Nähe eines Spots. Haben Sie auf der Spot-Karte einen
+              eigenen Standort festgelegt, fragt unser Server die Fahrzeiten dorthin bei openrouteservice
+              ab; dabei wird nur der auf etwa 100 Meter gerundete Startpunkt und der Spot übermittelt,
+              nicht Ihre IP-Adresse. Die Antwort wird zwischengespeichert. An die übrigen Dienste wird
+              Ihr Standort nicht übermittelt.
             </p>
           </Section>
 

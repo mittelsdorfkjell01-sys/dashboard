@@ -9,7 +9,8 @@ import Footer from "../../components/Footer";
  * Full-screen shell for the signed-in account area. Every sub-page is its own
  * full-bleed screen opened from the account menu, including Mein Setup; a single close affordance in
  * the top-right corner steps back to wherever the visitor came from (the menu,
- * a spot, the landing page). Redirects to /anmelden when signed out.
+ * a spot, the landing page). Redirects to /anmelden when signed out — except
+ * the settings, whose units a guest can set too.
  *
  * The old brand bar + tab rail were dropped: the account areas are now reached
  * from the burger menu (see AccountMenu / Figma Frame 76/77), not a tab shell.
@@ -30,7 +31,10 @@ export default function AccountLayout() {
         <button type="button" onClick={() => void refreshSession()} className="mt-6 min-h-11 rounded-card bg-ink px-5 text-ui font-semibold text-surface">{t("common.retry")}</button>
       </main>
     );
-  if (!user) {
+  // The settings open for guests too: their units live in the browser
+  // (PrefsContext), the account parts ask to sign in (2026-11-27).
+  const guestPage = location.pathname === "/konto/einstellungen";
+  if (!user && !guestPage) {
     const redirect = encodeURIComponent(location.pathname + location.search + location.hash);
     return <Navigate to={`/anmelden?redirect=${redirect}`} replace />;
   }
