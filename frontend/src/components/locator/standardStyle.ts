@@ -1,20 +1,21 @@
 import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
 
 /**
- * The spot map's ground, drawn after Apple Maps' standard (light) map:
- * warm off-white land, soft blue water, pale green parks, white streets with a
- * faint casing, warm yellow motorways and grey haloed names. Vector tiles from
- * OpenFreeMap (OpenMapTiles schema) — free, keyless and without request
- * limits; glyphs come from the same host. Both are in the CSP's connect-src.
+ * The spot map's ground (2026-11-28: the same look as /map, "Schiefer und
+ * Sand"): ONE mid-tone map for both themes — sand-grey land with a soft
+ * relief, a sea that deepens from pale shallows to slate blue (Mapzen
+ * terrain tiles), muted streets and dark names. The card, sheets and
+ * controls around it still follow the theme; the map does not.
  *
- * In dark mode (2026-11-22, "gedämpft") the same map is taken back: dark,
- * desaturated land a step above the house page, a blue-grey sea, dim streets,
- * light names on a dark halo. The place card (#1A1F24, hairline + float
- * shadow) still lifts off it. Before, the map stayed light in both themes and
- * stood out on the dark Spot-Info page.
+ * Before: an Apple-like light map (2026-11-17) that turned dark and subdued
+ * in dark mode (2026-11-22), with four layers Karte/Gelände/Luftbild/Globus
+ * (2026-11-27). Relief is now part of Karte, so the layers are Karte or
+ * Luftbild, each flat or as a globe — as on /map.
  *
- * Basemap POIs are not drawn: the map's own pins (OpenStreetMap via Overpass,
- * with opening hours and details) are the only places on it.
+ * Vector tiles from OpenFreeMap (OpenMapTiles schema) — free, keyless and
+ * without request limits; glyphs come from the same host. Basemap POIs are
+ * not drawn: the map's own pins (OpenStreetMap via Overpass) are the only
+ * places on it.
  */
 const TILES_URL = "https://tiles.openfreemap.org/planet";
 const GLYPHS_URL = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
@@ -25,49 +26,33 @@ const FONT_ITALIC = ["Noto Sans Italic"];
 
 const NAME: ExpressionSpecification = ["coalesce", ["get", "name:de"], ["get", "name"]];
 
-const LIGHT = {
-  land: "#F4F2EE",
-  urban: "#EEEBE6",
-  park: "#D3EBC6",
-  wood: "#C8E4B8",
-  sand: "#F5EDD3",
-  water: "#A9D3F2",
-  waterLine: "#94C5EC",
-  building: "#E6E2DC",
-  buildingEdge: "#DAD5CE",
-  roadCase: "#DEDAD3",
-  road: "#FFFFFF",
-  highway: "#FFD970",
-  highwayCase: "#E9BC4C",
-  rail: "#CFCBC4",
-  path: "#D8D3CB",
-  label: "#3C3C40",
-  labelSoft: "#77777C",
-  waterLabel: "#4D86B5",
-  halo: "#FFFFFF",
+/** Schiefer und Sand at street level; land, water and coast as on /map
+ *  (public-map/mapStyle.ts `GROUND`). */
+const MID = {
+  land: "#BDB6A8",
+  urban: "#B6AFA1",
+  park: "#AFB19C",
+  wood: "#A9AC95",
+  sand: "#CBC3AE",
+  water: "#A3C2D3",
+  waterLine: "#7D96A6",
+  building: "#ADA699",
+  buildingEdge: "#9F988B",
+  roadCase: "#A69F91",
+  road: "#D9D3C6",
+  highway: "#E3CC8F",
+  highwayCase: "#B8A06A",
+  rail: "#9C958A",
+  path: "#A39C8F",
+  label: "#2B2722",
+  labelSoft: "#4F4940",
+  waterLabel: "#21425A",
+  halo: "rgba(214,208,195,0.85)",
 };
 
-const DARK: typeof LIGHT = {
-  land: "#262A2E",
-  urban: "#2A2E32",
-  park: "#22302A",
-  wood: "#1F2D25",
-  sand: "#302E28",
-  water: "#1C3443",
-  waterLine: "#24465A",
-  building: "#30343A",
-  buildingEdge: "#383C42",
-  roadCase: "#1E2125",
-  road: "#3C4147",
-  highway: "#7A6A3C",
-  highwayCase: "#5A4F2E",
-  rail: "#3A3E44",
-  path: "#45494F",
-  label: "#DCD8D2",
-  labelSoft: "#9EA1A6",
-  waterLabel: "#86AEC9",
-  halo: "#1A1E22",
-};
+/** Sea depth, as on /map: pale shallows to slate blue; land stays clear. */
+const SEA_DEPTH: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
+  -6000, "#3B5F7B", -2000, "#4A7391", -200, "#5F8AA6", -30, "#7EA6BE", -5, "#94B7CB", 0, "#A3C2D3", 0.5, "rgba(0,0,0,0)"];
 
 const roadWidth = (base: number, z18: number): ExpressionSpecification =>
   ["interpolate", ["exponential", 1.6], ["zoom"], 10, base, 18, z18];
@@ -75,23 +60,91 @@ const roadWidth = (base: number, z18: number): ExpressionSpecification =>
 const roadClass = (...classes: string[]): ExpressionSpecification =>
   ["match", ["get", "class"], classes, true, false];
 
-export function standardStyle(theme: "light" | "dark" = "light"): StyleSpecification {
-  const C = theme === "dark" ? DARK : LIGHT;
+/** Karte or Luftbild, either flat or as a globe (2026-11-28, as on /map). */
+export type MapGround = "map" | "satellite";
+export interface MapView { ground: MapGround; globe: boolean }
+
+const DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
+const IMAGERY_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
+
+export function standardStyle(view: MapView = { ground: "map", globe: false }): StyleSpecification {
+  const style = view.ground === "satellite" ? satelliteStyle() : groundStyle();
+  if (!view.globe) return style;
+  style.projection = { type: "globe" };
+  style.sky = { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] };
+  return style;
+}
+
+/** "I · Luftbild klar": imagery a touch brighter and clearer, a fine light
+ *  coast line, main roads and white names with a dark halo. */
+function satelliteStyle(): StyleSpecification {
+  const halo = "rgba(0,0,0,0.6)";
   return {
     version: 8,
     glyphs: GLYPHS_URL,
-    sources: { base: { type: "vector", url: TILES_URL } },
+    sources: {
+      base: { type: "vector", url: TILES_URL },
+      imagery: { type: "raster", tiles: [IMAGERY_URL], tileSize: 256, maxzoom: 19 },
+    },
+    layers: [
+      { id: "ground", type: "background", paint: { "background-color": "#2A3A44" } },
+      {
+        id: "imagery", type: "raster", source: "imagery",
+        paint: {
+          "raster-brightness-min": 0.06, "raster-contrast": 0.12, "raster-saturation": 0.22,
+        },
+      },
+      {
+        id: "coast", type: "line", source: "base", "source-layer": "water",
+        paint: { "line-color": "rgba(255,255,255,0.7)", "line-width": 0.8 },
+      },
+      {
+        id: "road-major", type: "line", source: "base", "source-layer": "transportation", minzoom: 8,
+        filter: roadClass("primary", "secondary", "tertiary", "motorway", "trunk"),
+        layout: { "line-cap": "round", "line-join": "round" },
+        paint: { "line-color": "#FFFFFF", "line-opacity": 0.5, "line-width": roadWidth(1, 12) },
+      },
+      {
+        id: "water-name", type: "symbol", source: "base", "source-layer": "water_name",
+        layout: { "text-field": NAME, "text-font": FONT_ITALIC, "text-size": 13, "text-max-width": 8 },
+        paint: { "text-color": "#FFFFFF", "text-halo-color": halo, "text-halo-width": 1.4 },
+      },
+      {
+        id: "place", type: "symbol", source: "base", "source-layer": "place", minzoom: 9,
+        filter: roadClass("village", "town", "city", "suburb", "hamlet"),
+        layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": 13, "text-max-width": 8 },
+        paint: { "text-color": "#FFFFFF", "text-halo-color": halo, "text-halo-width": 1.5 },
+      },
+    ],
+  };
+}
+
+function groundStyle(): StyleSpecification {
+  const C = MID;
+  return {
+    version: 8,
+    glyphs: GLYPHS_URL,
+    sources: {
+      base: { type: "vector", url: TILES_URL },
+      dem: { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", maxzoom: 15 },
+    },
     layers: [
       { id: "land", type: "background", paint: { "background-color": C.land } },
+      // Relief first, so land fills and water lie over it: it shapes the land
+      // and stays out of the sea.
+      {
+        id: "relief", type: "hillshade", source: "dem",
+        paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": "rgba(70,56,36,0.42)", "hillshade-highlight-color": "rgba(255,255,255,0.26)", "hillshade-accent-color": "rgba(0,0,0,0)" },
+      },
       {
         id: "urban", type: "fill", source: "base", "source-layer": "landuse",
         filter: roadClass("residential", "commercial", "retail", "industrial", "suburb", "neighbourhood"),
-        paint: { "fill-color": C.urban },
+        paint: { "fill-color": C.urban, "fill-opacity": 0.7 },
       },
       {
         id: "wood", type: "fill", source: "base", "source-layer": "landcover",
         filter: roadClass("wood", "forest"),
-        paint: { "fill-color": C.wood },
+        paint: { "fill-color": C.wood, "fill-opacity": 0.75 },
       },
       {
         id: "grass", type: "fill", source: "base", "source-layer": "landcover",
@@ -103,13 +156,14 @@ export function standardStyle(theme: "light" | "dark" = "light"): StyleSpecifica
         filter: roadClass("sand", "beach"),
         paint: { "fill-color": C.sand },
       },
-      { id: "park", type: "fill", source: "base", "source-layer": "park", paint: { "fill-color": C.park } },
+      { id: "park", type: "fill", source: "base", "source-layer": "park", paint: { "fill-color": C.park, "fill-opacity": 0.7 } },
       {
         id: "pitch", type: "fill", source: "base", "source-layer": "landuse",
         filter: roadClass("pitch", "stadium", "playground", "cemetery", "garden"),
         paint: { "fill-color": C.park, "fill-opacity": 0.7 },
       },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": C.water } },
+      { id: "sea-depth", type: "color-relief", source: "dem", paint: { "color-relief-color": SEA_DEPTH } },
       {
         id: "waterway", type: "line", source: "base", "source-layer": "waterway",
         paint: { "line-color": C.waterLine, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 16, 2.5] },

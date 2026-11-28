@@ -5,15 +5,16 @@
    instrument screen, whatever the site theme.)
 
    What stays Daten-specific is the data encoding: wave, rain and the sky
-   bodies get one tone per theme here, and in dark the teal is lifted so thin
-   marks read on the dark ground. Everything else (ink, line, status, …)
+   bodies get one tone per theme here, and in dark the slate is lifted a
+   step (#7F96AA) so thin marks — the tide line, the year blocks — read on
+   the dark ground without the old bright sky blue. Everything else (ink, line, status, …)
    comes from the site theme. */
 .daten-theme {
   /* Semantic data-encoding accents. Each variable is one physical quantity in
      one colour family, used everywhere that quantity is drawn on the Daten
      tab. Wind is deliberately absent: it keeps the shared speed-graduated
      windScale. */
-  --sw-data-swell: #3F6E8C; /* waves / swell — steel blue */
+  --sw-data-swell: #4A6378; /* waves / swell — slate (palette C, was #3F6E8C) */
   --sw-data-temp: #2F7FB8;  /* air temperature line — sky blue */
   --sw-data-rain: #3A7DBF;  /* precipitation — cool blue */
   /* Sky arc bodies (TodaySummary). On the light page the sun needs more
@@ -36,9 +37,9 @@
 }
 
 html[data-theme="dark"] .daten-theme {
-  --sw-teal: #5FA8C8;
-  --sw-teal-hover: #78B7D2;
-  --sw-data-swell: #557D9A;
+  --sw-teal: #7F96AA;
+  --sw-teal-hover: #93A8BA;
+  --sw-data-swell: #5C7488;
   --sw-data-temp: #94D2FF;
   --sw-data-rain: #6FA8DC;
   --sw-sky-sun: #FFD79B;

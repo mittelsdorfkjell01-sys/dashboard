@@ -7,7 +7,8 @@ import "../map.css";
 import { directionsUrl, haversineKm, mapLinkProps, placeUrl } from "../lib/mapLinks";
 import { CloseIcon } from "../lib/icons";
 import LeafletAttributionDisclosure from "./LeafletAttributionDisclosure";
-import { SPOT_DOT_SIZE, spotDotHtml, spotDotVariant } from "../lib/spotPin";
+import { SPOT_DOT_SIZE } from "../lib/spotPin";
+import { selectedSpotHtml } from "../lib/mapMarks";
 import { useSpotOriginsMixed } from "../context/SpotOriginContext";
 import { useOptionalUnits } from "../context/PrefsContext";
 import { getMapPois, type MapPoi, type SpotOrigin } from "../lib/api";
@@ -15,13 +16,22 @@ import { formatDistance } from "../lib/units";
 import { useMapLocation } from "../lib/useMapLocation";
 import { POI_LOAD_ZOOM, POI_META, poiTitle } from "./locator/poiMeta";
 import { layoutPois, type Box } from "./locator/poiLayout";
-import { LocationSheet, PickSheet, PoiSheet, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
-import { standardStyle } from "./locator/standardStyle";
-import { useSiteTheme } from "../lib/theme";
+import { LocationSheet, PickSheet, PoiSheet, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
+import { getMapRoute, type MapRouteResponse } from "../lib/api";
+import { standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
 
 const INITIAL_ZOOM = 12;
 const MAX_ZOOM = 18.5;
 const ZOOM_STEP = 0.75;
+
+/** The ground menu, as on /map: Karte or Luftbild, plus the globe switch. */
+const GROUNDS: { id: MapGround; label: string }[] = [
+  { id: "map", label: "Karte" },
+  { id: "satellite", label: "Luftbild" },
+];
+const GLOBE_ZOOM = 1.6;
+/** How close a tap on the spot flies in. */
+const SPOT_TAP_ZOOM = 15;
 
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -77,12 +87,15 @@ function poiElement(poi: MapPoi): HTMLButtonElement {
 export default function LocatorMap({
   coords,
   origin,
+  sports,
   name = "Spot",
   timeZone,
 }: {
   coords: [number, number];
   /** Herkunft des Spots — variiert nur die Füllung des Pins. */
   origin?: SpotOrigin;
+  /** The spot's sports; the first picks the glyph in its pin. */
+  sports?: readonly string[] | null;
   name?: string;
   /** IANA-Zeitzone des Spots — für „Geöffnet/Geschlossen“ in der Ortskachel. */
   timeZone?: string | null;
@@ -90,9 +103,10 @@ export default function LocatorMap({
   const [lat, lng] = coords;
   const originsMixed = useSpotOriginsMixed();
   const units = useOptionalUnits();
-  const theme = useSiteTheme();
-  const themeRef = useRef(theme);
-  themeRef.current = theme;
+  const [view, setView] = useState<MapView>({ ground: "map", globe: false });
+  const viewRef = useRef<MapView>(view);
+  const [layersOpen, setLayersOpen] = useState(false);
+  const layersRef = useRef<HTMLDivElement>(null);
   const { location, save: saveLocation, syncError } = useMapLocation();
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -133,6 +147,34 @@ export default function LocatorMap({
   );
   const distanceToSpot = userCoords ? formatDistance(haversineKm(userCoords, coords), units.distance) : null;
   const spotRoute = directionsUrl(coords, userCoords);
+
+  // Car, bike and on-foot travel to the spot from the rider's start, asked
+  // only once a sheet that shows it is open (2026-11-28).
+  const [route, setRoute] = useState<MapRouteResponse | null>(null);
+  const [routeLoading, setRouteLoading] = useState(false);
+  const routeKey = userCoords ? `${userCoords[0].toFixed(3)},${userCoords[1].toFixed(3)}` : null;
+  const wantsRoute = sheet?.kind === "spot" || sheet?.kind === "location";
+  useEffect(() => {
+    setRoute(null);
+    if (!routeKey || !wantsRoute) return;
+    const [fromLat, fromLon] = routeKey.split(",").map(Number);
+    const controller = new AbortController();
+    setRouteLoading(true);
+    getMapRoute([fromLat, fromLon], [lat, lng], controller.signal)
+      .then((answer) => { if (!controller.signal.aborted) setRoute(answer); })
+      .catch(() => { if (!controller.signal.aborted) setRoute(null); })
+      .finally(() => { if (!controller.signal.aborted) setRouteLoading(false); });
+    return () => controller.abort();
+  }, [routeKey, wantsRoute, lat, lng]);
+  const routeRows = (
+    <RouteRows
+      route={route}
+      loading={routeLoading}
+      hrefFor={(mode) => directionsUrl(coords, userCoords, mode)}
+      unit={units.distance}
+      hasStart={Boolean(userCoords)}
+    />
+  );
   const selectedPoi = sheet?.kind === "poi" ? poiItems.find((poi) => poi.id === sheet.id) ?? null : null;
   selectedIdRef.current = selectedPoi?.id ?? null;
 
@@ -188,7 +230,7 @@ export default function LocatorMap({
     try {
       map = new maplibregl.Map({
         container,
-        style: standardStyle(themeRef.current),
+        style: standardStyle(viewRef.current),
         center: [lng, lat],
         zoom: INITIAL_ZOOM,
         minZoom: 2,
@@ -263,10 +305,14 @@ export default function LocatorMap({
     spotElement.type = "button";
     spotElement.className = "swd-locator-spot";
     spotElement.setAttribute("aria-label", `Spot ${name}`);
-    spotElement.innerHTML = spotDotHtml(spotDotVariant(origin, originsMixed));
+    // The page's own spot is the chosen spot: the slate disc with its sport
+    // glyph, as on /map (2026-11-28).
+    spotElement.innerHTML = selectedSpotHtml(sports);
     spotElement.addEventListener("click", (event) => {
       event.stopPropagation();
       setSheet({ kind: "spot" });
+      // A tap on the spot always zooms in to it, as a real zoom (2026-11-28).
+      map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), SPOT_TAP_ZOOM), duration: reducedMotion() ? 0 : 1400, essential: false });
     });
     new maplibregl.Marker({ element: spotElement, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
 
@@ -285,7 +331,7 @@ export default function LocatorMap({
       mapRef.current = null;
       setReady(false);
     };
-  }, [lat, lng, name, origin, originsMixed]);
+  }, [lat, lng, name, origin, originsMixed, sports]);
 
   // --- POI placement: Apple-size pins that never crowd ----------------------
   const relayout = useCallback(() => {
@@ -435,18 +481,38 @@ export default function LocatorMap({
     setTilesIncomplete(false);
     tileErrorRef.current = false;
     // A fresh style re-requests every tile; markers are DOM and stay put.
-    map.setStyle(standardStyle(themeRef.current), { diff: false });
+    map.setStyle(standardStyle(viewRef.current), { diff: false });
   }, []);
 
-  // The ground follows the site theme; a diffed style only repaints colours,
-  // tiles and the DOM markers stay.
-  const styledThemeRef = useRef(theme);
-  useEffect(() => {
+  // Karte or Luftbild, flat or as a globe. The globe flies out to the whole
+  // earth and back to the spot when it is switched off.
+  const chooseView = useCallback((next: MapView) => {
     const map = mapRef.current;
-    if (!map || styledThemeRef.current === theme) return;
-    styledThemeRef.current = theme;
-    map.setStyle(standardStyle(theme));
-  }, [theme]);
+    const previous = viewRef.current;
+    if (!map || (next.ground === previous.ground && next.globe === previous.globe)) return;
+    viewRef.current = next;
+    setView(next);
+    map.setStyle(standardStyle(next), { diff: false });
+    if (next.globe === previous.globe) return;
+    const duration = reducedMotion() ? 0 : 1600;
+    if (next.globe) {
+      map.setMinZoom(GLOBE_ZOOM - 0.6);
+      map.flyTo({ center: [lng, lat], zoom: GLOBE_ZOOM, duration });
+    } else {
+      map.flyTo({ center: [lng, lat], zoom: INITIAL_ZOOM, duration });
+      map.once("moveend", () => map.setMinZoom(2));
+    }
+  }, [lat, lng]);
+
+  useEffect(() => {
+    if (!layersOpen) return;
+    const close = (event: PointerEvent) => {
+      if (!layersRef.current?.contains(event.target as Node)) setLayersOpen(false);
+    };
+    document.addEventListener("pointerdown", close);
+    return () => document.removeEventListener("pointerdown", close);
+  }, [layersOpen]);
+
 
   const reloadPois = useCallback(() => {
     poiRequestedRef.current = false;
@@ -487,13 +553,14 @@ export default function LocatorMap({
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
-      if (picking) setPicking(false);
+      if (layersOpen) setLayersOpen(false);
+      else if (picking) setPicking(false);
       else if (sheet) setSheet(null);
       else if (fullscreen) closeFullscreen();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [closeFullscreen, fullscreen, picking, sheet]);
+  }, [closeFullscreen, fullscreen, layersOpen, picking, sheet]);
 
   useEffect(() => {
     if (!fullscreen) return;
@@ -549,6 +616,8 @@ export default function LocatorMap({
         data-lenis-prevent={active ? "" : undefined}
         data-map-active={active ? "true" : "false"}
         data-fullscreen={fullscreen ? "true" : "false"}
+        data-ground={view.ground}
+        data-globe={view.globe ? "true" : "false"}
         className={`swd-locator-map ${
           fullscreen
             ? "fixed inset-0 z-fullscreen h-[100dvh] w-[100dvw] overflow-hidden"
@@ -631,6 +700,47 @@ export default function LocatorMap({
               <RouteGlyph />
             </a>
           </div>
+          <div ref={layersRef} className="relative">
+            <button
+              type="button"
+              aria-label="Kartenebene wählen"
+              aria-expanded={layersOpen}
+              aria-controls="swd-locator-layers"
+              onClick={() => setLayersOpen((open) => !open)}
+              className="swd-locator-control"
+            >
+              <LayersGlyph />
+            </button>
+            {layersOpen && (
+              <div
+                id="swd-locator-layers"
+                role="group"
+                aria-label="Kartenebene"
+                className="absolute right-full top-0 mr-1 flex w-40 flex-col rounded-card bg-surface p-1.5 shadow-float"
+              >
+                {GROUNDS.map((option) => (
+                  <button
+                    key={option.id}
+                    type="button"
+                    aria-pressed={view.ground === option.id}
+                    onClick={() => { setLayersOpen(false); chooseView({ ...view, ground: option.id }); }}
+                    className="flex min-h-11 w-full items-center rounded-card px-3 text-left text-ui text-ink-soft transition-colors hover:bg-band aria-pressed:bg-band aria-pressed:font-medium aria-pressed:text-ink"
+                  >
+                    {option.label}
+                  </button>
+                ))}
+                <span aria-hidden className="mx-3 my-1 h-px bg-line" />
+                <button
+                  type="button"
+                  aria-pressed={view.globe}
+                  onClick={() => { setLayersOpen(false); chooseView({ ...view, globe: !view.globe }); }}
+                  className="flex min-h-11 w-full items-center rounded-card px-3 text-left text-ui text-ink-soft transition-colors hover:bg-band aria-pressed:bg-band aria-pressed:font-medium aria-pressed:text-ink"
+                >
+                  Globus
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
         {picking && <PickSheet onConfirm={confirmPick} onCancel={() => setPicking(false)} />}
@@ -648,9 +758,10 @@ export default function LocatorMap({
         {!picking && sheet?.kind === "spot" && (
           <SpotSheet
             name={name}
-            glyph={<span className="swd-sheet-spot" dangerouslySetInnerHTML={{ __html: spotDotHtml(spotDotVariant(origin, originsMixed)) }} />}
+            glyph={<span className="swd-sheet-spot" dangerouslySetInnerHTML={{ __html: selectedSpotHtml(sports) }} />}
             openHref={placeUrl(coords, { label: name })}
             distanceFromYou={distanceToSpot}
+            routeRows={routeRows}
             onClose={() => setSheet(null)}
           />
         )}
@@ -658,6 +769,7 @@ export default function LocatorMap({
           <LocationSheet
             location={location}
             distanceToSpot={distanceToSpot}
+            routeRows={routeRows}
             status={locateStatus}
             canLocate={canLocate}
             syncError={syncError}
@@ -668,7 +780,12 @@ export default function LocatorMap({
           />
         )}
 
-        {!sheet && !picking && <LeafletAttributionDisclosure source="openfreemap" />}
+        {!sheet && !picking && (
+          <LeafletAttributionDisclosure
+            source={view.ground === "satellite" ? "esri" : "openfreemap"}
+            heights={view.ground === "map"}
+          />
+        )}
       </div>
     </>
   );
@@ -688,6 +805,16 @@ function LocateGlyph({ filled }: { filled: boolean }) {
   return (
     <svg aria-hidden width="17" height="17" viewBox="0 0 20 20" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
       <path d="M17.5 2.5 2.8 8.6l6.3 2.3 2.3 6.3 6.1-14.7Z" />
+    </svg>
+  );
+}
+
+/** Two stacked sheets: the usual "map layers" mark. */
+function LayersGlyph() {
+  return (
+    <svg aria-hidden width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
+      <path d="m10 2.5 7.5 4-7.5 4-7.5-4 7.5-4Z" />
+      <path d="m2.5 10.5 7.5 4 7.5-4" />
     </svg>
   );
 }
