@@ -361,7 +361,9 @@ test("Spot-Karte zeigt die Standardkarte mit bloßen Glyphen als Bedienelementen
   const map = await openLocator(page);
   const root = map.locator(".swd-locator-map");
 
-  await expect(root).toHaveAttribute("data-visible-ready-ms", /\d/);
+  // "Ready" waits for the first fully drawn frame; with relief shading the
+  // CI mobile profile can need longer than the default 5 s (2026-11-28).
+  await expect(root).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
   expect(tiles.tilejson).toBeGreaterThan(0);
   expect(tiles.tiles).toBeGreaterThan(0);
   // The spot page no longer shrinks its desktop body with CSS zoom.

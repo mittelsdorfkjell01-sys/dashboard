@@ -9,7 +9,11 @@ export default defineConfig({
     // browser locale so CI runners with an English OS do not select English.
     locale: "de-DE",
     trace: "retain-on-failure",
-    reducedMotion: "reduce",
+    // Playwright ≤ 1.62 never applied a top-level `reducedMotion` (the device
+    // presets reset it), so every spec was written and verified with motion
+    // ON; 1.65 honours it and turned every transition to 0 s. Specs that need
+    // reduced motion opt in with `page.emulateMedia` (2026-11-28).
+    reducedMotion: "no-preference",
   },
   projects: [
     { name: "chromium-desktop", use: { ...devices["Desktop Chrome"] } },
