@@ -23,13 +23,14 @@ test("migrated surfaces render German copy, not catalogue keys", async ({ page }
   await expect(page.getByText("Daten & Fragen").first()).toBeVisible();
   await expect(page.getByRole("link", { name: "Impressum" }).first()).toBeVisible();
 
-  // The account menu's trigger, search and sign-in row are all catalogue keys;
-  // a search result carries a translated label and a translated context line.
+  // The account menu's trigger, welcome, rows, spot tile and sign-in are all
+  // catalogue keys (the menu has no search since 2026-11-27).
   await page.getByRole("button", { name: /Kontomenü|Konto/ }).first().click();
   const menu = page.getByRole("dialog");
   await expect(menu.getByRole("link", { name: "Anmelden" })).toBeVisible();
-  await menu.getByRole("searchbox", { name: "Im Menü suchen" }).fill("Einheiten");
-  await expect(menu.getByRole("link", { name: /Einstellungen.*Funktion/ })).toBeVisible();
+  await expect(menu.getByText("Willkommen")).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Einstellungen" })).toBeVisible();
+  await expect(menu.getByRole("link", { name: /Spot vorschlagen/ })).toContainText("Ein Spot fehlt?");
 
   // Nothing anywhere on the page may look like a catalogue path.
   const lines = (await page.locator("body").innerText()).split("\n");

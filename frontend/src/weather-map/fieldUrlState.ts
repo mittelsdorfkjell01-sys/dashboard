@@ -72,6 +72,18 @@ export function windMapHref(center: [number, number], zoom: number, options: { t
   return `/map?${query}`;
 }
 
+/** A link into the map that offers ONLY the Spots tab (2026-11-28): what the
+ *  landing page and the results page open. Framed on a place when given. */
+export function spotMapHref(center?: [number, number], zoom?: number): string {
+  const query = new URLSearchParams({ mode: "spots", only: "spots" });
+  if (center && zoom !== undefined) {
+    query.set("lat", center[1].toFixed(5));
+    query.set("lon", center[0].toFixed(5));
+    query.set("z", zoom.toFixed(2));
+  }
+  return `/map?${query}`;
+}
+
 export function updateFieldUrl(patch: Partial<FieldUrlState>, replace = true): void {
   const search = fieldUrlSearch(window.location.search, patch);
   const url = `${window.location.pathname}${search}${window.location.hash}`;

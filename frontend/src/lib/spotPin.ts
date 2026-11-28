@@ -34,7 +34,7 @@ export function spotPinSvg(origin: SpotOrigin = "editorial"): string {
 /** Visible diameter of the spot mark on the Spot-Info map, ring included
  *  (the 16px editorial dot plus its 2px ring) — what the place pins keep
  *  clear of. */
-export const SPOT_DOT_SIZE = 20;
+export const SPOT_DOT_SIZE = 31; // the chosen-spot disc (lib/mapMarks SELECTED_MARK_SIZE)
 
 /** The house mark (lib/icons EditorialMarkIcon) as markup, for the DOM marker. */
 const EDITORIAL_MARK_PATH =

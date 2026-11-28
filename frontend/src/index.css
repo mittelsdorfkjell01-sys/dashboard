@@ -41,12 +41,14 @@
   /* The single brand blue. One value in both themes (see dark block): the
      restricted action accent and the Info/Daten underline. No lighter variant
      exists any more — this is the only colour the app may call "blue". */
-  --sw-teal: #1C4E63;
-  --sw-teal-hover: #163E4F;
+  /* Palette "Nordsee-Schiefer" (chosen 2026-11-25): a cool slate blue, like
+     the North Sea under cloud. Was the petrol #1C4E63. */
+  --sw-teal: #2F475A;
+  --sw-teal-hover: #263A4A;
   /* Accent text (links/icons). Light mode: identical to --sw-teal. The dark
      block lightens it so thin text clears WCAG AA on the dark page. */
-  --sw-accent: #1C4E63;
-  --sw-accent-hover: #163E4F;
+  --sw-accent: #2F475A;
+  --sw-accent-hover: #263A4A;
   --sw-orange: #B45309;
   /* Data accent (windscale). Darkened from #4A8159 to clear WCAG AA (4.5:1)
      when used as small text on --sw-page; white still reads on it as a fill. */
@@ -110,12 +112,14 @@ html[data-theme="dark"] {
   /* Single brand blue — identical to the light theme by design. NOTE: on the
      near-black dark page this deep blue has low contrast as thin text/links
      (~2:1); it is meant for fills (chip, underline) where white sits on top. */
-  --sw-teal: #1C4E63;
-  --sw-teal-hover: #163E4F;
+  /* Dark: a muted slate fill (white on it 5.2:1) and a pale slate for thin
+     text — the bright sky blue #6FA8C0 read loud on the dark page. */
+  --sw-teal: #566F84;
+  --sw-teal-hover: #63798C;
   /* Lighter blue so accent text/icons clear WCAG AA on the dark page/surface
      (≥ 6.3:1); plain --sw-teal stays the dark fill colour (white sits on it). */
-  --sw-accent: #6FA8C0;
-  --sw-accent-hover: #8CC0D6;
+  --sw-accent: #A2B4C4;
+  --sw-accent-hover: #B8C7D4;
   --sw-orange: #E7883A;
   --sw-green: #6BA97A;
   --sw-overlay-soft: rgba(0, 0, 0, 0.42);
@@ -573,7 +577,7 @@ html { -webkit-tap-highlight-color: transparent; }
     );
   }
   /* --- Landing ink -------------------------------------------------------
-     The start page writes in the brand petrol — the same #1C4E63 the switch
+     The start page writes in the brand petrol — the same slate #2F475A the switch
      track uses — instead of the warm near-black the rest of the site keeps.
      It is set as a token override on the page root, not per call site, so
      every `text-ink` / `text-ink-soft` inside (headings, spot cards, region
@@ -586,8 +590,8 @@ html { -webkit-tap-highlight-color: transparent; }
      neutral grey, so captions and meta keep a hierarchy against the petrol
      instead of the page going monochrome blue. */
   html:not([data-theme="dark"]) .landing-ink {
-    --sw-ink: #1C4E63;
-    --sw-ink-soft: #2E5B6E;
+    --sw-ink: #2F475A;
+    --sw-ink-soft: #435A6C;
   }
 
   /* The landing header while it still sits on the hero photo. It overrides the
@@ -603,13 +607,13 @@ html { -webkit-tap-highlight-color: transparent; }
      ink. Dropped again once the bar hardens into `bg-surface`, where the
      themed ink — petrol on the landing — is the correct colour. */
   .on-hero-ink {
-    --sw-ink: #1C4E63;
-    --sw-ink-soft: #2E5B6E;
+    --sw-ink: #2F475A;
+    --sw-ink-soft: #435A6C;
     --sw-orange: #B45309;
   }
   /* Account cover placeholder: a calm-sea gradient standing in for a photo. */
   .profile-cover-gradient {
-    background-image: linear-gradient(to bottom right, #8FB8CC 0%, #5A8AA3 50%, #2F4F61 100%);
+    background-image: linear-gradient(to bottom right, #B3C0CB 0%, #6F8597 50%, #2F475A 100%);
   }
   /* Wind-map lazy-load splash — the map's own light canvas base colour. */
   .windmap-splash { background-color: #E9EEF1; }
@@ -844,3 +848,80 @@ html { -webkit-tap-highlight-color: transparent; }
   .swd-soft-swap { animation-name: fade; }
   .swd-breathe { animation: none; opacity: 0; }
 }
+
+/* Switch thumb (ui/Switch, chosen 2026-11-25 "B · Dehnen"): placed by its two
+   edges so they can move one after the other — toward "on" the right edge
+   leads and the left follows 70 ms later, toward "off" the other way round.
+   The track is 56 × 28 with a 2px rim; the thumb is 24px at rest. */
+.swd-switch-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  right: 30px;
+  transition: left var(--sw-dur-base) var(--sw-ease), right var(--sw-dur-base) var(--sw-ease) 70ms;
+}
+.swd-switch-thumb[data-on="true"] {
+  left: 30px;
+  right: 2px;
+  transition: right var(--sw-dur-base) var(--sw-ease), left var(--sw-dur-base) var(--sw-ease) 70ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-switch-thumb, .swd-switch-thumb[data-on="true"] { transition: none; }
+}
+
+/* The burger menu as a drawer (2026-11-27, "Schublade mit Fotokopf"): the
+   panel slides in from the left over a dimmed page in 300 ms on the house
+   curve and out in 200 ms; while it leaves it takes no taps. Reduced motion:
+   it only fades. */
+.swd-drawer-panel { translate: -100% 0; transition: translate var(--sw-dur-slow) var(--sw-ease); }
+.swd-drawer-scrim { background: rgba(14, 17, 20, 0.42); opacity: 0; transition: opacity var(--sw-dur-slow) var(--sw-ease); }
+.swd-drawer[data-shown="true"] .swd-drawer-panel { translate: 0 0; }
+.swd-drawer[data-shown="true"] .swd-drawer-scrim { opacity: 1; }
+.swd-drawer[data-leaving="true"] .swd-drawer-panel,
+.swd-drawer[data-leaving="true"] .swd-drawer-scrim { transition-duration: var(--sw-dur-base); }
+.swd-drawer[data-leaving="true"] { pointer-events: none; }
+/* The photo head: darkened toward its foot, where the name or the welcome
+   sits, so the white type reads on any part of the wave, with no shadow on
+   the letters. */
+.swd-drawer-photo-shade { background: linear-gradient(180deg, rgba(14, 17, 20, 0.15) 0%, rgba(14, 17, 20, 0.62) 100%); }
+/* Spot vorschlagen: a dashed outline, an empty place to fill. */
+.swd-spot-tile { border: 1.5px dashed var(--sw-line); }
+.swd-spot-tile-mark { border: 1.5px solid var(--sw-line); }
+/* "B · Seite tritt zurück": the page behind the open drawer shrinks, rounds
+   its corners and sinks onto a dark ground (AccountMenu sets the class and
+   the scroll position; the drawer is out on data-receded="true"). Fixed bars
+   inside #root follow the transform for that moment. */
+.swd-page-recede-ground { position: fixed; inset: 0; z-index: -1; background: #0E1114; }
+.swd-page-recede {
+  background: var(--sw-page);
+  transform-origin: 50% calc(var(--recede-y, 0px) + 50vh);
+  clip-path: xywh(0 var(--recede-y, 0px) 100% 100vh round 0);
+  transition: transform var(--sw-dur-base) var(--sw-ease), clip-path var(--sw-dur-base) var(--sw-ease);
+}
+.swd-page-recede[data-receded="true"] {
+  transform: scale(0.92);
+  clip-path: xywh(0 var(--recede-y, 0px) 100% 100vh round 26px);
+  transition-duration: var(--sw-dur-slow);
+}
+/* The page you are on: a pale slate behind the row, its symbol in the
+   accent. (Tailwind cannot fade a CSS-variable colour like bg-teal/10.) */
+.swd-menu-row[aria-current="page"] { background: color-mix(in srgb, var(--sw-teal) 11%, transparent); color: var(--sw-ink); font-weight: 500; }
+.swd-menu-row[aria-current="page"] svg { color: var(--sw-accent); }
+@media (prefers-reduced-motion: reduce) {
+  .swd-drawer-panel { translate: 0 0; opacity: 0; transition: opacity var(--sw-dur-fast) linear; }
+  .swd-drawer[data-shown="true"] .swd-drawer-panel { opacity: 1; }
+}
+
+/* Map pins (2026-11-28, "J · Ruhiger Punkt, lauter Tippunkt"), the same on
+   every map (lib/mapMarks.ts). Fixed colours: the maps keep one tone in both
+   themes, so their pins do too. Spots stay quiet dots; the chosen spot is a
+   slate disc with its sport's glyph; the one tapped place is a loud pin. */
+.swd-mark-dot { display: block; width: 14px; height: 14px; border-radius: 999px; background: #1A1F24; box-shadow: 0 0 0 2px #FFFFFF, 0 1px 4px rgb(15 25 25 / 35%); }
+.swd-mark-dot.is-community { background: #FFFFFF; box-shadow: inset 0 0 0 3px #1A1F24, 0 1px 4px rgb(15 25 25 / 35%); }
+.swd-mark-selected { display: grid; width: 26px; height: 26px; place-items: center; border-radius: 999px; background: #2F475A; box-shadow: 0 0 0 2.5px #FFFFFF, 0 1px 5px rgb(0 0 0 / 35%); }
+.swd-mark-selected img { width: 16px; height: 16px; object-fit: contain; filter: brightness(0) invert(1); }
+.swd-mark-tap { display: block; width: 30px; height: 39px; pointer-events: none; filter: drop-shadow(0 1.5px 2px rgb(0 0 0 / 30%)); animation: swd-mark-drop 450ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+.swd-mark-tap svg { display: block; }
+@keyframes swd-mark-drop { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .swd-mark-tap { animation: none; } }

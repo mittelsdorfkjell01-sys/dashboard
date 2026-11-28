@@ -139,29 +139,23 @@
   --map-dot-ring: #FFFFFF;
   contain: layout paint;
   isolation: isolate;
-  /* Before the first tile: the map's own land colour, never white
-     (LIGHT.land / DARK.land in locator/standardStyle.ts). */
-  background: #F4F2EE;
+  /* Before the first tile: the map's own land colour (MID.land in
+     locator/standardStyle.ts), the same in both themes since 2026-11-28. */
+  background: #BDB6A8;
 }
-/* Dark mode (2026-11-22): the subdued dark ground; glyphs turn light, and the
-   category names take lighter inks so they read on it. Discs keep their fill. */
-html[data-theme="dark"] .swd-locator-map {
-  background: #262A2E;
-  --map-spot: #E6E2DC;
-  /* Spot dot as on /map in dark mode: light dot, dark ring. */
-  --map-dot: #F1EDE7;
-  --map-dot-ring: #0E1114;
-  --map-mark-halo: 0 1px 4px rgb(0 0 0 / 60%);
-  --map-poi-parking-ink: #8DB6F6;
-  --map-poi-cafe-ink: #F2B266;
-  --map-poi-bar-ink: #D3A6EA;
-  --map-poi-surf-ink: #6CCDE6;
-  --map-poi-camp-ink: #85C98F;
-}
+.swd-locator-map[data-ground="satellite"] { background: #2A3A44; }
+/* Since 2026-11-28 the map keeps one mid tone in both themes, so glyphs,
+   the spot dot and the category names keep their light-mode inks; dark mode
+   only darkens the card and sheets around it. (2026-11-22 to 11-27: a dark,
+   subdued ground with light glyphs.) */
 .swd-locator-map .swd-locator-canvas {
   /* Cover fractional layout rounding at the right/bottom edge. */
   position: absolute;
   inset: -1px;
+}
+/* "Globus": a pale sky in the map's mid tone around the earth (as on /map). */
+.swd-locator-map[data-globe="true"] .swd-locator-canvas {
+  background: radial-gradient(110% 85% at 50% 42%, #DCE3E7 0%, #B9C6CE 60%, #9AAAB5 100%);
 }
 .swd-locator-map .maplibregl-canvas:focus-visible {
   outline: 3px solid rgb(255 255 255 / 95%);

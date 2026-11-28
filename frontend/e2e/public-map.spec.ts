@@ -114,12 +114,16 @@ test("waves are colour plus arrows in the direction of travel, without a legend"
   await shot(page, "waves");
 });
 
-test("follows the site's dark theme, ground and panels alike", async ({ page }) => {
+// 2026-11-28: the panels follow the dark theme, the map itself does not —
+// it keeps one mid tone (Schiefer und Sand) in both themes.
+test("dark theme turns the panels dark but keeps the map's mid tone", async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem("sw-theme", "dark"));
   await open(page, "mode=wind&lat=54&lon=10&z=9");
   await expect(page.locator("main.swd-pm")).toHaveClass(/is-dark/);
   const tile = await page.locator(".swd-pm-tile").evaluate((element) => getComputedStyle(element).backgroundColor);
   expect(tile).toBe("rgb(26, 31, 36)");
+  const ground = await page.locator("main.swd-pm").evaluate((element) => getComputedStyle(element).backgroundColor);
+  expect(ground).toBe("rgb(189, 182, 168)");
   await page.waitForTimeout(800);
   await shot(page, "dark-wind");
   await page.getByRole("button", { name: "Wellen", exact: true }).click();
@@ -151,6 +155,8 @@ test("a tap on the wind or wave map opens that point's forecast in the time stri
   await expect(tile.locator(".swd-pm-tile-bar").first()).toBeVisible();
   await expect(tile.locator(".swd-pm-tile-source")).toContainText("Wind");
   await expect(page.locator(".swd-pm-tapmark")).toHaveCount(1);
+  // The tapped place is the shared pin (2026-11-28).
+  await expect(page.locator(".swd-pm-tapmark .swd-mark-tap svg")).toHaveCount(1);
   await tile.getByRole("button", { name: "Vorhersage schließen" }).click();
   await expect(page.locator(".swd-pm-tile.has-forecast")).toHaveCount(0);
   await shot(page, "waves-point");
@@ -177,4 +183,66 @@ test("in the forecast tile a mouse drag picks the hour and the wheel only pages"
   await page.mouse.wheel(0, 120);
   await expect.poll(() => strip.evaluate((element) => element.scrollLeft)).toBeGreaterThan(start + 60);
   await expect(head).toHaveText(picked);
+});
+
+test("Ebenen switches Karte and Luftbild and turns either into a globe", async ({ page }) => {
+  const errors = await open(page, "mode=spots&lat=54&lon=10&z=7");
+  const main = page.locator("main.swd-pm");
+  // The ground choice is there on the spot map too, not only for the weather.
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  const ground = page.getByRole("radiogroup", { name: "Grundkarte" });
+  await expect(ground.getByRole("radio", { name: "Karte" })).toHaveAttribute("aria-checked", "true");
+  await expect(main).toHaveClass(/is-ground-map/);
+  await ground.getByRole("radio", { name: "Luftbild" }).click();
+  await expect(main).toHaveClass(/is-ground-satellite/);
+  await expect(page.locator(".swd-pm-pop")).toContainText("Esri");
+  await page.getByRole("checkbox", { name: "Globus" }).check({ force: true });
+  await expect(main).toHaveClass(/is-globe/);
+  await expect.poll(() => page.evaluate(() => Number(new URL(location.href).searchParams.get("z")))).toBeLessThan(4);
+  await ground.getByRole("radio", { name: "Karte" }).click();
+  await expect(main).toHaveClass(/is-ground-map/);
+  await expect(main).toHaveClass(/is-globe/);
+  await page.getByRole("checkbox", { name: "Globus" }).uncheck({ force: true });
+  await expect(main).not.toHaveClass(/is-globe/);
+  await shot(page, "ground-globe");
+  expect(errors).toEqual([]);
+});
+
+// 2026-11-28: the forecast tile is minimal — no coordinates, no spelled-out
+// reading; the time sits under the columns; "Jetzt" always jumps back.
+test("the forecast tile shows no coordinates or reading line and Jetzt jumps back to now", async ({ page }) => {
+  await open(page, "mode=wind&lat=54&lon=5&z=8", true);
+  await page.mouse.click(400, 300);
+  const tile = page.getByRole("region", { name: "Vorhersage und Zeit" });
+  await expect(tile.locator(".swd-pm-tile-bar").first()).toBeVisible();
+  await expect(tile).not.toContainText("° N");
+  await expect(tile.locator(".swd-pm-tile-read")).toHaveCount(0);
+  const now = tile.getByRole("button", { name: "Jetzt" });
+  await expect(now).toHaveAttribute("aria-pressed", "true");
+  const status = tile.locator(".swd-pm-tile-head [role=status]");
+  const atNow = await status.innerText();
+  await page.keyboard.press("Tab");
+  await tile.locator(".swd-pm-meteo").focus();
+  for (let step = 0; step < 5; step += 1) await page.keyboard.press("ArrowRight");
+  await expect(status).not.toHaveText(atNow);
+  await expect(now).toHaveAttribute("aria-pressed", "false");
+  await now.click();
+  await expect(status).toHaveText(atNow);
+  await expect(now).toHaveAttribute("aria-pressed", "true");
+});
+
+// 2026-11-28: the landing and results pages open the Spots tab only; a spot's
+// Daten tab opens Wind and Wellen only.
+test("only=spots offers no mode switch; toggle=0 offers Wind and Wellen", async ({ page }) => {
+  await mockBackend(page, undefined, true, { validTimes: HOURS });
+  await page.goto("/map?mode=spots&only=spots&lat=54&lon=10&z=7");
+  await expect(page.locator(".swd-pm .swd-pm-field")).toHaveCount(1);
+  await expect(page.getByRole("group", { name: "Kartenmodus" })).toHaveCount(0);
+  await expect(page.locator("main.swd-pm")).toHaveClass(/is-spots/);
+  // A wind link with only=spots still lands on the spots.
+  await page.goto("/map?mode=wind&only=spots&lat=54&lon=10&z=7");
+  await expect(page.locator("main.swd-pm")).toHaveClass(/is-spots/);
+  await page.goto("/map?mode=wind&toggle=0&lat=54&lon=10&z=7");
+  const modes = page.getByRole("group", { name: "Kartenmodus" });
+  await expect(modes.getByRole("button")).toHaveText([/Wind/, /Wellen/]);
 });

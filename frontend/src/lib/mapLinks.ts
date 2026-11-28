@@ -76,14 +76,18 @@ export function placeUrl(
 export function directionsUrl(
   destination: [number, number],
   origin?: [number, number] | null,
+  mode: "car" | "bike" | "foot" = "car",
 ): string {
   const [lat, lng] = destination;
-  if (isSafari()) {
-    const params = new URLSearchParams({ daddr: `${lat},${lng}`, dirflg: "d" });
+  // Apple's URL scheme documents driving ("d") and walking ("w") but not
+  // cycling, so a bike route always goes to Google Maps (2026-11-28).
+  if (isSafari() && mode !== "bike") {
+    const params = new URLSearchParams({ daddr: `${lat},${lng}`, dirflg: mode === "foot" ? "w" : "d" });
     if (origin) params.set("saddr", `${origin[0]},${origin[1]}`);
     return `https://maps.apple.com/?${params.toString()}`;
   }
-  const params = new URLSearchParams({ api: "1", destination: `${lat},${lng}`, travelmode: "driving" });
+  const travelmode = mode === "bike" ? "bicycling" : mode === "foot" ? "walking" : "driving";
+  const params = new URLSearchParams({ api: "1", destination: `${lat},${lng}`, travelmode });
   if (origin) params.set("origin", `${origin[0]},${origin[1]}`);
   return `https://www.google.com/maps/dir/?${params.toString()}`;
 }

@@ -42,8 +42,8 @@ const rootElement = document.getElementById("app-root") ?? document.getElementBy
 if (!rootElement) throw new Error("Missing #root element");
 const frontendRoot = (bootstrapState.root ??= ReactDOM.createRoot(rootElement));
 
-// 2026-11-19: /map is the redesigned single-surface map (public-map/). The
-// old two-engine page (pages/MapView.tsx) stays in the tree until it is retired.
+// /map is the site's one public map (public-map/, 2026-11-19). The old
+// two-engine page (pages/MapView.tsx) and wind map were deleted 2026-11-28.
 const MapView = React.lazy(() => import("./public-map/PublicMap"));
 const SpotDetail = React.lazy(() => import("./pages/SpotDetail"));
 const RegionDetail = React.lazy(() => import("./pages/RegionDetail"));

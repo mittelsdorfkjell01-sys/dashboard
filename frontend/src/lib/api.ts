@@ -648,6 +648,26 @@ export const getMapPois = (
   timeoutMs: 12_000,
 });
 
+/** Travel distance and time from the rider's start to a spot, per mode
+ *  (openrouteservice behind our server; `available: false` when routing is
+ *  off or today's free quota is spent). */
+export type RouteMode = "car" | "bike" | "foot";
+export interface MapRouteResponse {
+  available: boolean;
+  legs: Array<{ mode: RouteMode; distance_m: number; duration_s: number }>;
+  source: string;
+  attribution: string;
+}
+
+export const getMapRoute = (
+  from: [number, number],
+  to: [number, number],
+  signal?: AbortSignal,
+) => request<MapRouteResponse>(`/map/route${qs({ from_lat: from[0], from_lon: from[1], to_lat: to[0], to_lon: to[1] })}`, {
+  signal,
+  timeoutMs: 20_000,
+});
+
 export type WindWindowKey = "10_15" | "15_20" | "20_30" | "30_plus";
 export interface WindClimatologySection {
   month: number; section: number; day_start: number; day_end: number | "month_end";
