@@ -1,5 +1,5 @@
 import Segmented from "../ui/Segmented";
-import { useEffect, useMemo, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import type { WindClimatologyRead, WindClimatologySection, WindWindowKey } from "../../lib/api";
 import { useWindClimatology } from "../../lib/hooks";
 import { InfoIcon } from "../../lib/icons";
@@ -9,7 +9,12 @@ import YearRangeSlider from "./YearRangeSlider";
 
 type YearWindow = { fromYear: number; toYear: number };
 type Unit = "percent" | "hours";
-type View = "raster" | "kurve";
+type View = "raster" | "kurve" | "uhr";
+
+function storedView(): View {
+  const value = readSession("wind-view");
+  return value === "kurve" || value === "uhr" ? value : "raster";
+}
 
 function storedYears(): YearWindow | null {
   try {
@@ -103,6 +108,9 @@ function todayIndex(sections: WindClimatologySection[]): number {
  *    sits in the cell, the month mean underneath. The whole year at once.
  *  - Kurve  — one line through all 48 quarters with the highest and lowest
  *    value labelled and today marked; dragging across shows every value.
+ *  - Jahresuhr (2026-11-28) — the year as a dial, January at the top, one
+ *    segment per quarter whose length is the value; the chosen value sits in
+ *    the centre, highest and lowest underneath.
  * Both share one readout line underneath, so a value is always readable in
  * full words, not only as colour or position.
  */
@@ -111,7 +119,7 @@ export default function Climatology({ spot }: { spot: Spot }) {
   const { data, loading, error, reload } = useWindClimatology(spot.id, yearWindow);
   const [windowKey, setWindowKey] = useState<WindWindowKey>(storedWindow);
   const [unit, setUnit] = useState<Unit>(() => (readSession("wind-unit") === "hours" ? "hours" : "percent"));
-  const [view, setView] = useState<View>(() => (readSession("wind-view") === "kurve" ? "kurve" : "raster"));
+  const [view, setView] = useState<View>(storedView);
   const [selected, setSelected] = useState<number | null>(null);
   const [infoOpen, setInfoOpen] = useState(false);
 
@@ -188,6 +196,7 @@ export default function Climatology({ spot }: { spot: Spot }) {
           options={[
             { id: "raster", label: "Raster", icon: <RasterIcon /> },
             { id: "kurve", label: "Kurve", icon: <CurveIcon /> },
+            { id: "uhr", label: "Jahresuhr", icon: <DialIcon /> },
           ]}
         />
         <IconToggle<Unit>
@@ -247,8 +256,10 @@ export default function Climatology({ spot }: { spot: Spot }) {
     <div key={view} className={`swd-view-in mt-5 transition-opacity ${refreshing ? "opacity-60" : ""}`}>
       {view === "raster" ? (
         <Raster sections={sections} values={values} unit={unit} hex={hex} windowKey={windowKey} current={current} today={today} onPick={pick} />
-      ) : (
+      ) : view === "kurve" ? (
         <Curve sections={sections} values={values} unit={unit} hex={hex} current={current} today={today} onPick={pick} readoutText={readout ? `${readout.when}: ${unit === "percent" ? readout.percent : readout.hours}` : ""} />
+      ) : (
+        <Dial sections={sections} values={values} unit={unit} hex={hex} current={current} today={today} onPick={pick} readoutText={readout ? `${readout.when}: ${unit === "percent" ? readout.percent : readout.hours}` : ""} />
       )}
     </div>
 
@@ -564,6 +575,266 @@ function Curve({
   );
 }
 
+// --- Jahresuhr: the year as a dial ------------------------------------------
+
+const DIAL = 360; // viewBox edge; the dial scales with the column width
+const DIAL_C = DIAL / 2;
+const DIAL_R0 = 50; // inner ring: room for the chosen value
+const DIAL_RMAX = 132; // leaves room for the wave to grow out of the ring
+const DIAL_RLABEL = 168;
+const DIAL_GAP = 0.012; // radians between neighbouring segments
+const DIAL_GROW = 22; // how far the chosen segment grows out (viewBox units)
+/** The wave (chosen 2026-11-28, "H2 / M1"): the chosen quarter grows out of
+ *  the ring and its neighbours rise with it, as under a lens. Offsets −2…+2. */
+const DIAL_WAVE = [0.14, 0.4, 1, 0.4, 0.14];
+const DIAL_OPEN_MS = 300; // growing
+const DIAL_CLOSE_MS = 200; // sinking back: closing is shorter than opening
+
+export function waveTargets(center: number, count: number): number[] {
+  const targets = new Array<number>(count).fill(0);
+  if (center < 0 || count === 0) return targets;
+  DIAL_WAVE.forEach((amount, k) => {
+    targets[(((center + k - 2) % count) + count) % count] = amount;
+  });
+  return targets;
+}
+
+/** The house curve cubic-bezier(0.22, 1, 0.36, 1), for frame-driven motion. */
+export function houseEase(t: number): number {
+  if (t <= 0) return 0;
+  if (t >= 1) return 1;
+  const x1 = 0.22, y1 = 1, x2 = 0.36, y2 = 1;
+  const bx = (u: number) => 3 * (1 - u) ** 2 * u * x1 + 3 * (1 - u) * u ** 2 * x2 + u ** 3;
+  const by = (u: number) => 3 * (1 - u) ** 2 * u * y1 + 3 * (1 - u) * u ** 2 * y2 + u ** 3;
+  const dx = (u: number) => 3 * (1 - u) ** 2 * x1 + 6 * (1 - u) * u * (x2 - x1) + 3 * u ** 2 * (1 - x2);
+  let u = t;
+  for (let k = 0; k < 8; k += 1) {
+    const slope = dx(u);
+    if (Math.abs(slope) < 1e-6) break;
+    u = Math.min(1, Math.max(0, u - (bx(u) - t) / slope));
+  }
+  return by(u);
+}
+
+/**
+ * Growth (0…1) of every segment, eased toward the wave around `current`.
+ * Each segment retargets from wherever it is, so a held finger sliding round
+ * the dial flows from segment to segment instead of restarting. Under
+ * reduced motion the wave is set without animation.
+ */
+function useDialWave(current: number, count: number): number[] {
+  const [growth, setGrowth] = useState<number[]>(() => waveTargets(current, count));
+  const growthRef = useRef(growth);
+  const tweens = useRef(new Map<number, { from: number; to: number; ms: number; start: number | null }>());
+  const frame = useRef<number | null>(null);
+
+  useEffect(() => {
+    const targets = waveTargets(current, count);
+    const reduced = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (reduced || growthRef.current.length !== count) {
+      tweens.current.clear();
+      growthRef.current = targets;
+      setGrowth(targets);
+      return;
+    }
+    targets.forEach((to, i) => {
+      const from = growthRef.current[i] ?? 0;
+      const running = tweens.current.get(i);
+      if (Math.abs(from - to) < 0.001 && !running) return;
+      if (running && running.to === to) return;
+      tweens.current.set(i, { from, to, ms: to > from ? DIAL_OPEN_MS : DIAL_CLOSE_MS, start: null });
+    });
+    if (frame.current != null || tweens.current.size === 0) return;
+    const step = (now: number) => {
+      const next = growthRef.current.slice();
+      tweens.current.forEach((tween, i) => {
+        if (tween.start == null) tween.start = now;
+        const t = Math.min(1, (now - tween.start) / tween.ms);
+        next[i] = tween.from + (tween.to - tween.from) * houseEase(t);
+        if (t >= 1) tweens.current.delete(i);
+      });
+      growthRef.current = next;
+      setGrowth(next);
+      frame.current = tweens.current.size ? requestAnimationFrame(step) : null;
+    };
+    frame.current = requestAnimationFrame(step);
+  }, [current, count]);
+
+  useEffect(() => () => { if (frame.current != null) cancelAnimationFrame(frame.current); }, []);
+  return growth;
+}
+
+/** Angle of the start of section `i`, January at 12 o'clock, clockwise. */
+function dialAngle(i: number, count: number): number {
+  return (i / count) * Math.PI * 2 - Math.PI / 2;
+}
+
+function dialPoint(r: number, a: number): string {
+  return `${(DIAL_C + r * Math.cos(a)).toFixed(1)} ${(DIAL_C + r * Math.sin(a)).toFixed(1)}`;
+}
+
+function wedgePath(i: number, count: number, r: number, gap = DIAL_GAP): string {
+  const a0 = dialAngle(i, count) + gap;
+  const a1 = dialAngle(i + 1, count) - gap;
+  return `M${dialPoint(DIAL_R0, a0)} L${dialPoint(r, a0)} A${r.toFixed(1)} ${r.toFixed(1)} 0 0 1 ${dialPoint(r, a1)} L${dialPoint(DIAL_R0, a1)} A${DIAL_R0} ${DIAL_R0} 0 0 0 ${dialPoint(DIAL_R0, a0)} Z`;
+}
+
+const dialPct = (v: number) => `${((v / DIAL) * 100).toFixed(2)}%`;
+
+function Dial({
+  sections, values, unit, hex, current, today, onPick, readoutText,
+}: {
+  sections: WindClimatologySection[];
+  values: (number | null)[];
+  unit: Unit;
+  hex: string;
+  current: number;
+  today: number;
+  onPick: (index: number) => void;
+  readoutText: string;
+}) {
+  const count = sections.length;
+  const valid = values.map((v, i) => [v, i] as const).filter((p): p is readonly [number, number] => p[0] != null);
+  const peak = valid.length ? Math.max(...valid.map(([v]) => v)) : 0;
+  const scaleMax = niceCeiling(peak * 1.05, unit);
+  const radius = (v: number) => Math.max(DIAL_R0 + 2, DIAL_R0 + (v / scaleMax) * (DIAL_RMAX - DIAL_R0));
+  const growth = useDialWave(current, count);
+  const held = useRef(false);
+
+  // Resting segments share one path; rising ones are drawn on their own, the
+  // chosen one last so it always sits on top of its neighbours.
+  const lift = (i: number) => (i === current ? 0 : growth[i] ?? 0);
+  const wedges = values.map((v, i) => (v == null || lift(i) > 0.001 ? "" : wedgePath(i, count, radius(v)))).join(" ");
+  const rising = values.map((v, i) => (v == null || lift(i) <= 0.001 ? null : { i, d: wedgePath(i, count, radius(v) + DIAL_GROW * lift(i)) }))
+    .filter((w): w is { i: number; d: string } => w != null);
+  const chosenGrowth = growth[current] ?? 0;
+  const chosenPath = values[current] != null
+    ? wedgePath(current, count, radius(values[current] as number) + DIAL_GROW * chosenGrowth, DIAL_GAP * (1 - chosenGrowth) - 0.006 * chosenGrowth)
+    : null;
+  // Month boundaries as spokes, month names at the middle of their quarters.
+  const months = MONTHS.map((label, m) => {
+    const own = sections.map((s, i) => (s.month === m + 1 ? i : -1)).filter((i) => i >= 0);
+    if (!own.length) return null;
+    const mid = dialAngle((own[0] + own[own.length - 1] + 1) / 2, count);
+    return { label, start: own[0], x: DIAL_C + DIAL_RLABEL * Math.cos(mid), y: DIAL_C + DIAL_RLABEL * Math.sin(mid), month: m + 1 };
+  }).filter((m): m is NonNullable<typeof m> => m != null);
+  const spokes = months.map((m) => `M${dialPoint(DIAL_R0, dialAngle(m.start, count))} L${dialPoint(DIAL_RMAX + 4, dialAngle(m.start, count))}`).join(" ");
+  const rings = [0.5, 1].map((f) => ({ value: scaleMax * f, r: DIAL_R0 + f * (DIAL_RMAX - DIAL_R0) }));
+  const todayTick = today >= 0
+    ? `M${dialPoint(DIAL_RMAX + 8, dialAngle(today + 0.5, count))} L${dialPoint(DIAL_RMAX + 14, dialAngle(today + 0.5, count))}`
+    : "";
+
+  const hi = valid.reduce((best, p) => (p[0] > best[0] ? p : best), valid[0] ?? [0, 0]);
+  const lo = valid.reduce((best, p) => (p[0] < best[0] ? p : best), valid[0] ?? [0, 0]);
+  const currentValue = values[current];
+  const chosen = sections[current];
+  const ringLabel = (v: number, top: boolean) =>
+    `${unit === "hours" ? (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",")) : String(Math.round(v))}${top ? (unit === "hours" ? " h" : " %") : ""}`;
+
+  const indexAt = (event: PointerEvent<HTMLDivElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    const dx = event.clientX - rect.left - rect.width / 2;
+    const dy = event.clientY - rect.top - rect.height / 2;
+    let angle = Math.atan2(dy, dx) + Math.PI / 2;
+    if (angle < 0) angle += Math.PI * 2;
+    return Math.min(count - 1, Math.floor((angle / (Math.PI * 2)) * count));
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const keys: Record<string, number> = { ArrowRight: current + 1, ArrowDown: current + 1, ArrowLeft: current - 1, ArrowUp: current - 1, Home: 0, End: count - 1 };
+    const next = keys[event.key];
+    if (next == null) return;
+    event.preventDefault();
+    onPick(next);
+  };
+
+  const stat = (label: string, point: readonly [number, number]) => (
+    <div className="min-w-0">
+      <span className="block text-data-label font-medium uppercase text-muted">{label}</span>
+      <span className="mt-1 block font-figures text-data-value font-semibold tabular-nums text-ink">{formatValue(point[0], unit)}</span>
+      <span className="block text-data-caption text-ink-soft">{sectionLabel(sections[point[1]])} {MONTHS_LONG[sections[point[1]].month - 1]}</span>
+    </div>
+  );
+
+  return (
+    <div>
+      <div
+        role="slider"
+        tabIndex={0}
+        aria-label="Windmonate als Jahresuhr, Viertelmonat wählen"
+        aria-valuemin={1}
+        aria-valuemax={count}
+        aria-valuenow={current + 1}
+        aria-valuetext={readoutText}
+        // A held finger is captured, so it keeps steering the wave even when
+        // it slides past the dial's edge; touch-none stops the page from
+        // scrolling away underneath it.
+        onPointerDown={(event) => {
+          held.current = true;
+          try { event.currentTarget.setPointerCapture(event.pointerId); } catch { /* not supported */ }
+          onPick(indexAt(event));
+        }}
+        onPointerMove={(event) => { if (held.current || event.pointerType === "mouse") onPick(indexAt(event)); }}
+        onPointerUp={() => { held.current = false; }}
+        onPointerCancel={() => { held.current = false; }}
+        onKeyDown={onKeyDown}
+        className="relative mx-auto aspect-square w-full max-w-sm touch-none select-none"
+      >
+        <svg viewBox={`0 0 ${DIAL} ${DIAL}`} className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
+          {rings.map((ring) => (
+            <circle key={ring.r} cx={DIAL_C} cy={DIAL_C} r={ring.r} fill="none" strokeWidth={1} style={{ stroke: "var(--sw-line)" }} />
+          ))}
+          <path d={spokes} fill="none" strokeWidth={1} style={{ stroke: "var(--sw-line)" }} />
+          <path d={wedges} fill={hex} />
+          {rising.map((w) => <path key={w.i} d={w.d} fill={hex} />)}
+          {chosenPath && (
+            <>
+              <path d={chosenPath} fill={hex} />
+              <path d={chosenPath} fill="none" strokeWidth={2} strokeLinejoin="round" style={{ stroke: "var(--sw-ink)", opacity: Math.min(1, chosenGrowth * 1.5) }} />
+            </>
+          )}
+          {todayTick && <path d={todayTick} fill="none" strokeWidth={2} strokeLinecap="round" style={{ stroke: "var(--sw-ink)" }} />}
+        </svg>
+        {/* Zero-size anchors centre each label on its point without a
+            half-pixel translate. */}
+        {months.map((m) => (
+          <span key={m.label} aria-hidden="true" className="pointer-events-none absolute flex h-0 w-0 items-center justify-center" style={{ left: dialPct(m.x), top: dialPct(m.y) }}>
+            <span className={`whitespace-nowrap text-caption ${chosen?.month === m.month ? "font-semibold text-ink" : "text-muted"}`}>{m.label}</span>
+          </span>
+        ))}
+        {rings.map((ring, i) => (
+          <span
+            key={`ring-${ring.r}`}
+            aria-hidden="true"
+            className="pointer-events-none absolute bg-page px-0.5 font-figures text-micro tabular-nums text-muted"
+            style={{ left: "calc(50% + 0.25rem)", bottom: dialPct(DIAL - (DIAL_C - ring.r)) }}
+          >
+            {ringLabel(ring.value, i === rings.length - 1)}
+          </span>
+        ))}
+        {/* The centre carries the value only (M1, 2026-11-28); when it
+            applies is the bold month outside and the line underneath. */}
+        {chosen && (
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 flex items-center justify-center">
+            <span className="font-figures text-lead font-semibold tabular-nums text-ink">{formatValue(currentValue ?? null, unit)}</span>
+          </div>
+        )}
+      </div>
+      {chosen && (
+        <p className="mt-2 text-center text-data-caption text-muted" aria-hidden="true">
+          {sectionLabel(chosen)} {MONTHS_LONG[chosen.month - 1]}{current === today ? " · heute" : ""}
+        </p>
+      )}
+      {valid.length > 0 && (
+        <div className="mt-4 grid grid-cols-2 gap-4">
+          {stat("Höchstwert", hi)}
+          {stat("Tiefstwert", lo)}
+        </div>
+      )}
+      <p className="mt-3 text-data-caption text-muted" aria-hidden="true">Ein Segment je Viertelmonat, Januar oben · Strich außen = heute</p>
+    </div>
+  );
+}
+
 function ClimatologyEmptyState({ state, onRetry }: {
   state: "loading" | "pending" | "unavailable" | "error";
   onRetry?: () => void;
@@ -639,6 +910,15 @@ function CurveIcon() {
   return (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
       <path d="M3 17c3-6 5-9 8-6s5 2 10-6" />
+    </svg>
+  );
+}
+
+function DialIcon() {
+  return (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 3.5v4M20.5 12h-4M12 20.5v-4M3.5 12h4" />
     </svg>
   );
 }
