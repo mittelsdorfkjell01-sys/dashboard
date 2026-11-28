@@ -1,3 +1,4 @@
+import re
 from pathlib import Path
 
 import pytest
@@ -54,5 +55,7 @@ def test_wave_workflows_are_free_bounded_and_fail_closed():
     assert "--minimum-forecast-samples 1" in verification
     assert "--minimum-matched-values 1" in verification
     assert "--minimum-matched-platforms 1" in verification
-    assert "actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02" in verification
+    # Pinned to a full commit SHA (supply-chain rule), whichever release
+    # Dependabot moves it to (2026-11-28: v4 -> v7).
+    assert re.search(r"actions/upload-artifact@[0-9a-f]{40}", verification)
     assert "self-hosted" not in verification
