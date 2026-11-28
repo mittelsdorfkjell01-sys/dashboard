@@ -1,16 +1,18 @@
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { useStretchIndicator } from "../../lib/useStretchIndicator";
 
 export type SegmentedOption<T extends string> = { id: T; label: ReactNode; ariaLabel?: string; title?: string };
 
 /**
  * Atom: segmented control — one choice out of a few, switched in place (unit,
- * time window, view). A band tray holding pressed-state buttons; the active
- * segment is the inverted ink chip, so it reads in both themes and on the
- * always-dark Daten canvas. Each segment is a 44px target.
+ * time window, view, Wind/Welle). Since 2026-11-25 the site's one toggle
+ * design ("2 · Ganz rund"): a round band tray; the chosen segment sits on a
+ * white floating pill and reads in ink. Each segment is a 44px target.
+ * (Until then a 14px tray with the choice on an ink chip.)
  *
- * Motion: the ink surface is one element that stretches over to the pressed
- * segment (see useStretchIndicator) instead of jumping.
+ * Motion ("B · Dehnen"): the pill is one element that stretches over to the
+ * pressed segment — leading edge first, trailing edge 70 ms later (see
+ * useStretchIndicator).
  *
  * Semantics: a labelled group of toggle buttons (`aria-pressed`) — the
  * pattern screen readers announce clearly for an immediate-effect switch.
@@ -30,38 +32,27 @@ export default function Segmented<T extends string>({
   label: string;
   className?: string;
   /** "sm": half-height segments (28px) for dense instrument headers; the
-   *  tap target still extends to 44px above and below the segment. Since
-   *  2026-11-25 it is the Daten tab's switch: the Windmonate corners (10px
-   *  segments in the 14px tray) and the motion of the menu's language
-   *  switch — the surface travels on the overshooting switch curve and,
-   *  while a segment is held, leans toward the side it will move to. */
+   *  tap target still extends to 44px above and below the segment. */
   size?: "md" | "sm";
 }) {
   const small = size === "sm";
   const trayRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
-  useStretchIndicator(trayRef, indicatorRef, value, small ? "switch" : "stretch");
-  const [lean, setLean] = useState<"left" | "right" | null>(null);
-  const activeIndex = options.findIndex((option) => option.id === value);
+  useStretchIndicator(trayRef, indicatorRef, value);
 
   return (
     <div
       ref={trayRef}
       role="group"
       aria-label={label}
-      className={`no-scrollbar relative inline-flex max-w-full rounded-card bg-band ${small ? "gap-0.5 p-0.5" : "overflow-x-auto p-1"} ${className}`}
-      onPointerUp={() => setLean(null)}
-      onPointerLeave={() => setLean(null)}
-      onPointerCancel={() => setLean(null)}
+      className={`no-scrollbar relative inline-flex max-w-full gap-0.5 rounded-full bg-band p-[3px] ${small ? "" : "overflow-x-auto"} ${className}`}
     >
       <span
         ref={indicatorRef}
         aria-hidden="true"
-        className={`pointer-events-none absolute bg-ink opacity-0 ${small ? "inset-y-0.5 rounded-[10px]" : "inset-y-1 rounded-card"} ${
-          lean === "right" ? "-mr-1" : lean === "left" ? "-ml-1" : ""
-        }`}
+        className="pointer-events-none absolute inset-y-[3px] rounded-full bg-surface opacity-0 shadow-card ring-1 ring-line"
       />
-      {options.map((option, index) => {
+      {options.map((option) => {
         const active = option.id === value;
         return (
           <button
@@ -70,17 +61,12 @@ export default function Segmented<T extends string>({
             aria-pressed={active}
             aria-label={option.ariaLabel}
             title={option.title}
-            onPointerDown={() => {
-              if (small && !active && activeIndex >= 0) setLean(index > activeIndex ? "right" : "left");
-            }}
             onClick={() => onChange(option.id)}
-            className={`relative shrink-0 whitespace-nowrap font-medium transition-colors ${small ? "rounded-[10px]" : "rounded-card"} ${
+            className={`relative shrink-0 whitespace-nowrap rounded-full font-medium transition-colors ${
               small
-                ? "grid min-h-7 min-w-8 place-items-center px-2.5 text-caption before:absolute before:inset-x-0 before:-inset-y-2 before:content-['']"
-                : "min-h-11 min-w-11 px-3.5 text-ui"
-            } ${
-              active ? "text-surface" : "text-muted hover:text-ink"
-            }`}
+                ? "grid min-h-7 min-w-8 place-items-center px-3 text-caption before:absolute before:inset-x-0 before:-inset-y-2 before:content-['']"
+                : "min-h-10 min-w-11 px-4 text-ui before:absolute before:inset-x-0 before:-inset-y-0.5 before:content-['']"
+            } ${active ? "text-ink" : "text-muted hover:text-ink"}`}
           >
             {option.label}
           </button>

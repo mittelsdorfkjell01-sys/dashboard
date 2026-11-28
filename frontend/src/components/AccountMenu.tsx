@@ -1,71 +1,69 @@
-import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
 import { createPortal } from "react-dom";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MenuIcon, UserIcon, CloseIcon, SearchIcon } from "../lib/icons";
+import { MenuIcon, UserIcon, CloseIcon } from "../lib/icons";
 import { useAuth } from "../context/AuthContext";
 import { initialsOf } from "../lib/initials";
-import { useDesktopViewport } from "../lib/useAutoHideHeader";
+import { sportLabel } from "../lib/labels";
 import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { buildMenuSearchIndex, searchMenu } from "../lib/menuSearch";
 import { consumeAccountMenuRequest } from "../lib/accountMenuReturn";
 import { usePresence } from "../lib/usePresence";
 import type { TranslationKey } from "../lib/i18n";
 
-/** The menu opens in 300ms (index.css `.swd-reveal`) and closes in 200ms. */
+/** The drawer slides in over 300ms and out over 200ms (index.css `.swd-drawer`). */
 const MENU_CLOSE_MS = 200;
+
+type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
 interface NavItem {
   /** Catalogue key, resolved at render — see lib/i18n/locales/de.ts. */
   key: TranslationKey;
   to: string;
-  planned?: boolean;
+  icon: Icon;
+  /** Only for a signed-in visitor (the pages behind it need an account). */
+  signedIn?: boolean;
+  /** The page offers "Zurück" into the menu (lib/accountMenuReturn). */
+  fromMenu?: boolean;
 }
 
 /**
- * The site's own destinations, listed right under the search. The legal pages
- * are not among them: they stay in the footer, and the search reaches them.
- * `signedOutOnly`: "Spot vorschlagen" leads to the same page as the account
- * row "Spots hinzufügen", so a signed-in visitor would see it twice.
+ * The menu's rows, in the order the user set on 2026-11-27: Mein Setup,
+ * Favoriten, Besuchte Spots, Einstellungen (for everyone — signed out the
+ * units), Reiseplaner, Daten & Fragen, Kontakt. Suggesting a spot is not a
+ * row but its own tile above the switches.
+ * The wind map and the start page are not rows any more; the legal pages
+ * stay in the footer.
  */
-const SITE_NAV: (NavItem & { signedOutOnly?: boolean; fromMenu?: boolean })[] = [
-  { key: "menu.search.map", to: "/map" },
-  { key: "siteLinks.faq", to: "/fragen", fromMenu: true },
-  { key: "siteLinks.contact", to: "/kontakt", fromMenu: true },
-  { key: "menu.suggestSpot", to: "/konto/spots", signedOutOnly: true },
-];
-
-const ACCOUNT_NAV: NavItem[] = [
-  { key: "accountNav.profile", to: "/konto/profil" },
-  { key: "accountNav.setup", to: "/konto/setup" },
-  { key: "accountNav.saved", to: "/konto/favoriten" },
-  { key: "accountNav.visited", to: "/konto/besucht" },
-  { key: "accountNav.trips", to: "/konto/reisen" },
-  { key: "accountNav.addSpots", to: "/konto/spots" },
-  { key: "accountNav.settings", to: "/konto/einstellungen" },
+const NAV: NavItem[] = [
+  { key: "accountNav.setup", to: "/konto/setup", icon: SetupGlyph, signedIn: true },
+  { key: "menu.favorites", to: "/konto/favoriten", icon: FavoritesGlyph, signedIn: true },
+  { key: "menu.visited", to: "/konto/besucht", icon: VisitedGlyph, signedIn: true },
+  // Open to everyone: signed out it shows the units, which live in the browser.
+  { key: "accountNav.settings", to: "/konto/einstellungen", icon: SettingsGlyph },
+  { key: "accountNav.trips", to: "/konto/reisen", icon: TripsGlyph, signedIn: true },
+  { key: "siteLinks.faq", to: "/fragen", icon: FaqGlyph, fromMenu: true },
+  { key: "siteLinks.contact", to: "/kontakt", icon: ContactGlyph, fromMenu: true },
 ];
 
 /**
- * The burger menu shared by every public header. On phones it opens a
- * full-screen sheet (focus-trapped, body-scroll-locked, returns focus to the
- * trigger on close); from `sm` up it is a compact dropdown. Both read in the
- * same order, top to bottom:
+ * The burger menu shared by every public header (redesigned 2026-11-27, "A ·
+ * Schublade mit Fotokopf", style "1 · Hell und luftig"): a drawer that slides
+ * in from the left and covers the whole page, on phones and desktops alike,
+ * while the page behind recedes ("B · Seite tritt zurück", see the effect in
+ * Drawer and `.swd-page-recede`).
  *
- *   1. a low search field, just the magnifier, over features and the
- *      sections of the info pages,
- *   2. the site's own destinations (wind map, help, contact, and — signed
- *      out — suggesting a spot),
- *   3. one hairline, then the account areas and sign-out — signed in only,
- *   4. at the foot: the two display preferences (dark mode, language), and
- *      under them who you are — avatar + name, or "Anmelden" when signed out.
+ *   1. a photo head with, at its lower edge: who you are — initials, name and
+ *      sports — leading to the profile; signed out a welcome and sign-in,
+ *   2. the rows, each with a fine grey line symbol ("1 · Fein", 1.5 line,
+ *      2026-11-27); the page you are on is tinted,
+ *   3. a dashed tile to suggest a spot, like an empty place to fill,
+ *   4. at the foot: the two display switches (dark mode, language).
  *
- * Plain text rows: no icons, regular weight, the 12px caption size — the menu
- * is an index, not a set of buttons. "Anmelden" is the exception, see
- * SignInRow.
- *
- * The three legal pages are not rows here: they live in the footer
- * (lib/siteLinks.ts), and the search reaches every one of their sections.
+ * Signing out moved to the settings page. Focus is trapped while open, the
+ * body does not scroll, Escape or the close glyph closes it, and
+ * focus returns to the burger.
  */
 export default function AccountMenu({
   bareOnMobile = false,
@@ -78,16 +76,11 @@ export default function AccountMenu({
    *  normal themed surface. */
   onHero?: boolean;
   /** Fires whenever the menu opens or closes, so a header that sits in a lower
-   *  stacking layer than the page content below it can lift itself while the
-   *  dropdown is out (see LandingHeader: the landing's hero search bar is
-   *  `z-modal` and otherwise paints over the open dropdown). */
+   *  stacking layer than the page content can lift itself while it is out. */
   onOpenChange?: (open: boolean) => void;
 }) {
   const { t } = useTranslation();
-  const { user, logout } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
-  const desktop = useDesktopViewport();
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
 
@@ -102,25 +95,9 @@ export default function AccountMenu({
     if (consumeAccountMenuRequest()) setOpen(true);
   }, [location.key]);
 
-  // Stable on purpose: the sheet's open/close effect depends on it, and a new
-  // function on every render re-ran that effect — which moved focus from the
-  // search field to the close button whenever the page re-rendered under an
-  // open menu (data arriving, the session check resolving).
+  // Stable on purpose: the drawer's open effect depends on it.
   const close = useCallback(() => setOpen(false), []);
-
-  // Each variant stays mounted through its closing animation (see .swd-reveal).
-  const dropdown = usePresence(open && desktop, MENU_CLOSE_MS);
-  const sheet = usePresence(open && !desktop, MENU_CLOSE_MS);
-
-  const onLogout = async () => {
-    close();
-    await logout();
-    navigate("/");
-  };
-
-  // Preserve where the visitor was so protected areas and sign-in return here.
-  const here = location.pathname + location.search;
-  const signInHref = `/anmelden?redirect=${encodeURIComponent(here)}`;
+  const drawer = usePresence(open, MENU_CLOSE_MS);
 
   return (
     <div className="relative">
@@ -139,368 +116,39 @@ export default function AccountMenu({
         </span>
       </button>
 
-      {/* Only the variant for the current breakpoint is mounted. Rendering both
-          at once (CSS-hidden) kept the desktop dropdown's document `mousedown`
-          outside-click listener alive on mobile: a tap on the portaled sheet
-          counted as "outside", closing the menu on mousedown so the link's
-          click never fired — the sheet just closed and no navigation happened. */}
-      {dropdown.mounted && (
-        <DesktopDropdown
-          shown={dropdown.shown}
-          leaving={!open}
-          user={user}
-          onClose={close}
-          onLogout={onLogout}
-          signInHref={signInHref}
-        />
-      )}
-
-      {sheet.mounted && (
-        <MobileSheet
-          shown={sheet.shown}
-          leaving={!open}
-          user={user}
-          onClose={close}
-          onLogout={onLogout}
-          returnFocusRef={triggerRef}
-          signInHref={signInHref}
-        />
-      )}
+      {drawer.mounted && <Drawer shown={drawer.shown} leaving={!open} onClose={close} returnFocusRef={triggerRef} />}
     </div>
   );
 }
-
-type Account = ReturnType<typeof useAuth>["user"];
 
 const ROW_FOCUS =
-  "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+  "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink";
 
-/** Who you are, at the foot of the menu. Links to the profile. There is no
- *  photo backend yet, so the avatar is the initials disc used site-wide. */
-function ProfileRow({
-  user,
-  onNavigate,
-  className,
-}: {
-  user: NonNullable<Account>;
-  onNavigate: () => void;
-  className: string;
-}) {
-  const { t } = useTranslation();
-  return (
-    <Link to="/konto/profil" onClick={onNavigate} className={className}>
-      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-ink text-caption font-semibold text-surface">
-        {initialsOf(user.displayName, user.email)}
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate">{user.displayName || t("menu.myProfile")}</span>
-        <span className="block truncate text-muted">{user.email}</span>
-      </span>
-    </Link>
-  );
-}
-
-/** The signed-out foot: one row, in the place the profile would be. Creating
- *  an account is one tap further, on the sign-in page itself. The one row
- *  that keeps a glyph and weight (2026-11-19): it is the menu's single call
- *  to act, and it fills the slot the avatar takes when signed in. */
-function SignInRow({ href, onNavigate, className }: { href: string; onNavigate: () => void; className: string }) {
-  const { t } = useTranslation();
-  return (
-    <Link to={href} onClick={onNavigate} className={className}>
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-band text-ink">
-        <UserIcon className="text-body" />
-      </span>
-      <span className="flex-1 text-ui font-semibold">{t("menu.signIn")}</span>
-    </Link>
-  );
-}
-
-/**
- * The search field and, while it holds a query, its results. While searching
- * the results replace the rest of the menu, so a phone shows them directly
- * under the field.
- */
-function MenuSearch({
-  query,
-  onQueryChange,
-  onNavigate,
-  rowClass,
-  autoFocus = false,
-}: {
-  query: string;
-  onQueryChange: (q: string) => void;
-  onNavigate: () => void;
-  rowClass: string;
-  autoFocus?: boolean;
-}) {
-  const { t } = useTranslation();
-  const navigate = useNavigate();
-  const listId = useId();
-  // `t` is re-bound on a language change, so the translated labels follow.
-  const index = useMemo(() => buildMenuSearchIndex(t), [t]);
-  const results = useMemo(() => searchMenu(index, query), [index, query]);
-  const searching = query.trim() !== "";
-
-  return (
-    <div>
-      <form
-        role="search"
-        onSubmit={(e) => {
-          e.preventDefault();
-          const first = results[0];
-          if (!first) return;
-          onNavigate();
-          navigate(first.to, { state: { fromMenu: true } });
-        }}
-        className="relative"
-      >
-        <SearchIcon className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ui text-muted" />
-        {/* A low field, not the shared form Input: 36px, and no placeholder:
-            the magnifier says what it is, the label names it for screen
-            readers. Typed text is 12px from sm up; phones keep 16px, the size
-            below which iOS zooms the page into a focused field. */}
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => onQueryChange(e.target.value)}
-          onKeyDown={(e) => {
-            // Escape first empties the field; a second Escape closes the menu.
-            if (e.key === "Escape" && query) {
-              e.nativeEvent.stopImmediatePropagation();
-              onQueryChange("");
-            }
-          }}
-          aria-label={t("menu.search.label")}
-          aria-controls={searching ? listId : undefined}
-          enterKeyHint="go"
-          autoComplete="off"
-          // Desktop only (see DesktopDropdown): a keyboard is already there.
-          autoFocus={autoFocus}
-          // The browser's own clear-× is a blue glyph from outside the system;
-          // Escape and backspace already empty the field.
-          // No focus edge (2026-11-20, user decision for this field only): a
-          // text field matches :focus-visible on every tap, and the global
-          // 2px edge in `ink` read as a white ring in dark mode. The caret is
-          // the focus signal here, as on the comment fields. `!` beats the
-          // global rule's !important (class over :where specificity).
-          className="h-9 w-full rounded-card border border-line bg-surface pl-9 pr-3 text-body text-ink outline-none transition-[border-color] placeholder:text-muted hover:border-muted focus-visible:!outline-none sm:text-caption [&::-webkit-search-cancel-button]:appearance-none"
-        />
-      </form>
-
-      {searching && (
-        <div id={listId} className="mt-3">
-          {results.length > 0 ? (
-            <ul aria-label={t("menu.search.results")}>
-              {results.map((r) => (
-                <li key={r.id}>
-                  <Link to={r.to} state={{ fromMenu: true }} onClick={onNavigate} className={rowClass}>
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate">{r.label}</span>
-                      <span className="block truncate text-muted">{r.context}</span>
-                    </span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p role="status" className="px-3 py-3 text-caption text-muted">
-              {t("menu.search.empty", { query: query.trim() })}
-            </p>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** The two display preferences, at the foot directly above sign-in or the
- *  profile: identical rows, label left and switch right. */
-function MenuPrefs() {
-  return (
-    <div className="mb-2">
-      <ThemeToggle variant="menu" />
-      <LanguageSwitcher variant="menu" />
-    </div>
-  );
-}
-
-/** The menu under the search: destinations, the account, and at the foot who
- *  you are. */
-function MenuBody({
-  user,
-  onClose,
-  onLogout,
-  signInHref,
-  rowClass,
-}: {
-  user: Account;
-  onClose: () => void;
-  onLogout: () => void;
-  signInHref: string;
-  rowClass: string;
-}) {
-  const { t } = useTranslation();
-  return (
-    <>
-      <nav aria-label={t("menu.explore")} className="mt-2">
-        {SITE_NAV.filter((item) => !(user && item.signedOutOnly)).map(({ key, to, fromMenu }) => (
-          <Link key={to} to={to} state={fromMenu ? { fromMenu: true } : undefined} onClick={onClose} className={rowClass}>
-            {t(key)}
-          </Link>
-        ))}
-      </nav>
-
-      {/* One hairline where the kind of content changes: the site above, the
-          visitor's own account below. */}
-      {user && (
-        <nav aria-label={t("menu.areas")} className="mt-2 border-t border-line pt-2">
-          {ACCOUNT_NAV.map(({ key, to, planned }) => (
-            <Link key={to} to={to} onClick={onClose} className={rowClass}>
-              <span className="flex-1">{t(key)}</span>
-              {planned && <span className="text-muted">{t("menu.planned")}</span>}
-            </Link>
-          ))}
-          <button type="button" onClick={onLogout} className={`${rowClass} w-full text-left`}>
-            {t("menu.signOut")}
-          </button>
-        </nav>
-      )}
-
-      {/* The foot, pinned to the bottom of the sheet and last in the
-          dropdown: the display preferences, then who you are. A hairline,
-          because what follows is settings and identity, not places to go. */}
-      <div className="mt-auto pt-4">
-        <div className="border-t border-line pt-2">
-          <MenuPrefs />
-        </div>
-        {/* Clear air between the preferences and who you are (2026-11-20):
-            the hairline and the two switches sit higher, so sign-in / the
-            profile row stands on its own at the very foot. */}
-        <div className="mt-6">
-          {user ? (
-            <ProfileRow user={user} onNavigate={onClose} className={rowClass} />
-          ) : (
-            <SignInRow href={signInHref} onNavigate={onClose} className={rowClass} />
-          )}
-        </div>
-      </div>
-    </>
-  );
-}
-
-// --- desktop dropdown ------------------------------------------------------
-
-function DesktopDropdown({
+function Drawer({
   shown,
   leaving,
-  user,
   onClose,
-  onLogout,
-  signInHref,
-}: {
-  shown: boolean;
-  /** Closing: the panel is still animating out and must not take taps. */
-  leaving: boolean;
-  user: Account;
-  onClose: () => void;
-  onLogout: () => void;
-  signInHref: string;
-}) {
-  const { t } = useTranslation();
-  const ref = useRef<HTMLDivElement>(null);
-  const [query, setQuery] = useState("");
-  // Circle centre: the menu button above the panel's right edge. The radius
-  // reaches the far (bottom-left) corner plus the float shadow, no further.
-  const [radius, setRadius] = useState("200%");
-  useLayoutEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const shadow = 100;
-    setRadius(`${Math.ceil(Math.hypot(el.offsetWidth - 40 + shadow, el.offsetHeight + 32 + shadow))}px`);
-  }, []);
-  useEffect(() => {
-    const onClick = (e: MouseEvent) => {
-      if (ref.current && !ref.current.contains(e.target as Node)) onClose();
-    };
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    document.addEventListener("mousedown", onClick);
-    document.addEventListener("keydown", onKey);
-    return () => {
-      document.removeEventListener("mousedown", onClick);
-      document.removeEventListener("keydown", onKey);
-    };
-  }, [onClose]);
-
-  const rowClass = `flex min-h-10 items-center gap-3 rounded-card px-3 text-caption text-ink transition-colors hover:bg-band ${ROW_FOCUS}`;
-
-  return (
-    <div
-      ref={ref}
-      role="dialog"
-      aria-label={t("menu.trigger")}
-      data-shown={shown}
-      data-leaving={leaving}
-      // The dropdown opens as a circle out of the menu button above it.
-      style={{ "--swd-rx": "calc(100% - 40px)", "--swd-ry": "-32px", "--swd-rr": radius } as React.CSSProperties}
-      className="swd-reveal absolute right-0 top-[calc(100%+10px)] hidden max-h-[calc(100svh-6rem)] w-80 flex-col overflow-y-auto overscroll-contain rounded-card bg-surface p-2 shadow-float ring-1 ring-line sm:flex"
-    >
-      <MenuSearch query={query} onQueryChange={setQuery} onNavigate={onClose} rowClass={rowClass} autoFocus />
-      {!query.trim() && (
-        <MenuBody user={user} onClose={onClose} onLogout={onLogout} signInHref={signInHref} rowClass={rowClass} />
-      )}
-    </div>
-  );
-}
-
-// --- mobile full-screen sheet ----------------------------------------------
-
-function MobileSheet({
-  shown,
-  leaving,
-  user,
-  onClose,
-  onLogout,
   returnFocusRef,
-  signInHref,
 }: {
   shown: boolean;
-  /** Closing: the panel is still animating out and must not take taps. */
+  /** Closing: the drawer is still sliding out and must not take taps. */
   leaving: boolean;
-  user: Account;
   onClose: () => void;
-  onLogout: () => void;
   returnFocusRef: React.RefObject<HTMLButtonElement>;
-  signInHref: string;
 }) {
   const { t } = useTranslation();
+  const { user } = useAuth();
+  const location = useLocation();
   const panelRef = useRef<HTMLDivElement>(null);
-  // The sheet opens as a circle out of the burger that opened it, and closes
-  // back into it. Measured once per opening; the header does not move meanwhile.
-  const [[originX, originY, radius]] = useState(() => {
-    const r = returnFocusRef.current?.getBoundingClientRect();
-    const x = r ? r.left + r.width / 2 : window.innerWidth - 28;
-    const y = r ? r.top + r.height / 2 : 28;
-    // Exactly to the farthest screen corner: a larger circle would cover the
-    // screen in the first few frames and the reveal would not be seen.
-    const reach = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-    return [`${Math.round(x)}px`, `${Math.round(y)}px`, `${Math.ceil(reach)}px`];
-  });
   const closeRef = useRef<HTMLButtonElement>(null);
-  const [query, setQuery] = useState("");
-  // Read through a ref so the effect below runs once per opening, whatever the
-  // parent passes: re-running it re-focuses the close button.
+  // Read through a ref so the effect below runs once per opening.
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
-  // Body-scroll lock + Escape + focus return, mirroring the map fullscreen and
-  // gallery overlays already used on the site.
   useEffect(() => {
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const trigger = returnFocusRef.current;
-    // The close button, not the search field: focusing the field would put
-    // the keyboard over half the menu on every tap of the burger.
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -508,7 +156,6 @@ function MobileSheet({
         return;
       }
       if (e.key !== "Tab") return;
-      // Simple focus trap across the sheet's focusable elements.
       const focusables = panelRef.current?.querySelectorAll<HTMLElement>(
         'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])',
       );
@@ -531,45 +178,233 @@ function MobileSheet({
     };
   }, [returnFocusRef]);
 
-  // 12px regular rows, like the dropdown; the tap target stays 44px.
-  const rowClass = `flex min-h-11 items-center gap-3 rounded-card px-3 text-caption text-ink transition-colors active:bg-band ${ROW_FOCUS}`;
+  // "B · Seite tritt zurück" (2026-11-27): while the drawer is out, the page
+  // behind shrinks a little, rounds its corners and sinks onto a dark ground.
+  // Only the visible screen is clipped (xywh at the scroll position), so the
+  // corners show wherever the visitor has scrolled to.
+  useEffect(() => {
+    const root = document.getElementById("root");
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.style.setProperty("--recede-y", `${window.scrollY}px`);
+    root.classList.add("swd-page-recede");
+    // The dark ground is its own layer behind the page, not the body colour:
+    // that would also tint the desktop scrollbar gutter beside the drawer.
+    const ground = document.createElement("div");
+    ground.className = "swd-page-recede-ground";
+    ground.setAttribute("aria-hidden", "true");
+    document.body.prepend(ground);
+    return () => {
+      root.classList.remove("swd-page-recede");
+      root.removeAttribute("data-receded");
+      root.style.removeProperty("--recede-y");
+      ground.remove();
+    };
+  }, []);
+  useEffect(() => {
+    const root = document.getElementById("root");
+    if (root?.classList.contains("swd-page-recede")) root.dataset.receded = String(shown && !leaving);
+  }, [shown, leaving]);
+
+  const here = location.pathname + location.search;
+  const signInHref = `/anmelden?redirect=${encodeURIComponent(here)}`;
+  const rows = NAV.filter((item) => !item.signedIn || user);
+  const sports = user?.preferences?.sports ?? [];
 
   return createPortal(
-    <div
-      className="swd-reveal fixed inset-0 z-menu flex flex-col bg-page sm:hidden"
-      data-shown={shown}
-      data-leaving={leaving}
-      style={{ "--swd-rx": originX, "--swd-ry": originY, "--swd-rr": radius } as React.CSSProperties}
-      role="dialog"
-      aria-modal="true"
-      aria-label={t("menu.trigger")}
-    >
-      <div ref={panelRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-3">
-        {/* The close affordance alone on the top line, top-right. */}
-        <div className="flex justify-end">
+    <div className="swd-drawer fixed inset-0 z-menu" data-shown={shown} data-leaving={leaving}>
+      {/* The dimmed page: a tap on it closes the menu. */}
+      <button type="button" tabIndex={-1} aria-hidden="true" onClick={onClose} className="swd-drawer-scrim absolute inset-0 cursor-default" />
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("menu.trigger")}
+        className="swd-drawer-panel absolute inset-y-0 left-0 flex w-screen flex-col overflow-y-auto overscroll-contain bg-page shadow-float"
+      >
+        {/* Photo head: who you are, or a welcome with sign-in, at the lower
+            edge of the photo. The photo is the house wave (the sign-in
+            page's), darkened toward its foot so the white type reads without
+            any shadow on the letters. */}
+        <div className="relative flex min-h-40 shrink-0 flex-col justify-end overflow-hidden px-5 pb-5 pt-[max(3.5rem,calc(env(safe-area-inset-top)+3rem))]">
+          <img src="/hero-auth-640.webp" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
+          <span aria-hidden="true" className="swd-drawer-photo-shade absolute inset-0" />
           <button
             ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label={t("menu.close")}
-            className={`grid h-11 w-11 place-items-center rounded-full text-ink ${ROW_FOCUS}`}
+            className="back-glyph back-glyph-on-photo absolute right-2 top-[max(0.5rem,env(safe-area-inset-top))]"
           >
-            {/* Turns in where the burger was, so the burger reads as becoming the ✕. */}
-            <CloseIcon
-              className={`text-title transition-transform duration-base motion-reduce:transition-none ${
-                shown ? "rotate-0 scale-100" : "-rotate-90 scale-50"
-              }`}
-            />
+            <CloseIcon className="text-title" />
           </button>
+          {user ? (
+            <Link to="/konto/profil" onClick={onClose} className={`relative flex items-center gap-3 self-start pr-10 text-on-photo ${ROW_FOCUS}`}>
+              <span className="grid h-12 w-12 shrink-0 on-hero-ink place-items-center rounded-full bg-on-photo text-body font-semibold text-ink">
+                {initialsOf(user.displayName, user.email)}
+              </span>
+              <span>
+                <span className="block text-lead font-semibold leading-tight">{user.displayName || t("menu.myProfile")}</span>
+                {sports.length > 0 && <span className="block text-caption opacity-90">{sports.map(sportLabel).join(" · ")}</span>}
+              </span>
+            </Link>
+          ) : (
+            <div className="relative flex flex-col items-start gap-3 text-on-photo">
+              <span>
+                <span className="block text-lead font-semibold leading-tight">{t("menu.welcome")}</span>
+                <span className="block text-caption opacity-90">{t("menu.welcomeHint")}</span>
+              </span>
+              <Link
+                to={signInHref}
+                onClick={onClose}
+                className={`flex min-h-11 items-center gap-2 on-hero-ink rounded-full bg-on-photo px-4 text-ui font-semibold text-ink ${ROW_FOCUS}`}
+              >
+                <UserIcon className="text-body" />
+                {t("menu.signIn")}
+              </Link>
+            </div>
+          )}
         </div>
 
-        <MenuSearch query={query} onQueryChange={setQuery} onNavigate={onClose} rowClass={rowClass} />
+        <nav aria-label={t("menu.explore")} className="flex flex-col px-3 pt-3">
+          {rows.map(({ key, to, icon: Icon, fromMenu }) => {
+            const current = location.pathname === to;
+            return (
+              <Link
+                key={to}
+                to={to}
+                state={fromMenu ? { fromMenu: true } : undefined}
+                onClick={onClose}
+                aria-current={current ? "page" : undefined}
+                className={`swd-menu-row flex min-h-11 items-center gap-3 rounded-card px-3 text-ui text-ink-soft transition-colors hover:bg-band ${ROW_FOCUS}`}
+              >
+                <Icon className="shrink-0 text-lead text-muted" />
+                <span className="flex-1">{t(key)}</span>
+              </Link>
+            );
+          })}
+        </nav>
 
-        {!query.trim() && (
-          <MenuBody user={user} onClose={onClose} onLogout={onLogout} signInHref={signInHref} rowClass={rowClass} />
-        )}
+        {/* Suggesting a spot: a dashed tile of its own above the switches,
+            like an empty place waiting to be filled ("4 · Foto läuft aus",
+            2026-11-27). Signed out it leads through sign-in. */}
+        <div className="mt-auto px-3 pt-6">
+          <Link
+            to="/konto/spots"
+            onClick={onClose}
+            aria-current={location.pathname === "/konto/spots" ? "page" : undefined}
+            className={`swd-spot-tile flex items-center gap-4 rounded-card p-4 text-ink transition-colors hover:bg-band ${ROW_FOCUS}`}
+          >
+            <span className="swd-spot-tile-mark grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted">
+              <SuggestSpotGlyph className="text-lead" />
+            </span>
+            <span className="min-w-0 flex-1">
+              <span className="block text-ui font-semibold">{t("menu.suggestSpot")}</span>
+              <span className="block text-caption text-muted">{t("menu.suggestSpotHint")}</span>
+            </span>
+          </Link>
+        </div>
+
+        {/* The foot: the two display switches as before. */}
+        <div className="px-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+          <div className="border-t border-line px-3 pt-2">
+            <ThemeToggle variant="menu" />
+            <LanguageSwitcher variant="menu" />
+          </div>
+        </div>
       </div>
     </div>,
     document.body,
+  );
+}
+
+/* ── The menu's symbols, "1 · Fein" (user pick 2026-11-27) ─────────────────
+ * One family drawn for this menu: an even 1.5 line in the muted grey, round
+ * caps and joins, on the 24 grid. The words lead; the symbols only go along. */
+
+function Glyph({ children, ...props }: SVGProps<SVGSVGElement>) {
+  return (
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
+      {children}
+    </svg>
+  );
+}
+
+/** Mein Setup: a board. */
+function SetupGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M12 2.5c3.1 3 4.4 7 4.4 10.3 0 4.6-2.1 8.2-4.4 8.7-2.3-.5-4.4-4.1-4.4-8.7C7.6 9.5 8.9 5.5 12 2.5Z" />
+      <path d="M12 7v10" />
+    </Glyph>
+  );
+}
+
+/** Favoriten: a heart. */
+function FavoritesGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M12 20.2s-7.6-4.6-7.6-10.4A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.6 2.5c0 5.8-7.6 10.4-7.6 10.4Z" />
+    </Glyph>
+  );
+}
+
+/** Besuchte Spots: a pin with a tick. */
+function VisitedGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M12 21.2s-6.8-5.8-6.8-11.4a6.8 6.8 0 0 1 13.6 0c0 5.6-6.8 11.4-6.8 11.4Z" />
+      <path d="m9.2 9.9 1.9 1.9 3.7-3.7" />
+    </Glyph>
+  );
+}
+
+/** Einstellungen: a cog. */
+function SettingsGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M10.3 2.8h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.9L4.2 8.2l1.7-2.9 2.3.8 1.6-.9.5-2.4Z" />
+      <circle cx="12" cy="12" r="2.6" />
+    </Glyph>
+  );
+}
+
+/** Reiseplaner: a calendar. */
+function TripsGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M5.2 5.2h13.6a1.7 1.7 0 0 1 1.7 1.7v11.9a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7V6.9a1.7 1.7 0 0 1 1.7-1.7Z" />
+      <path d="M3.5 10h17M8 14h2M14 14h2M8 17h2M8 3v3.4M16 3v3.4" />
+    </Glyph>
+  );
+}
+
+/** Daten & Fragen: a question mark in a circle. */
+function FaqGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" />
+      <circle cx="12" cy="16.9" r="1.1" fill="currentColor" stroke="none" />
+    </Glyph>
+  );
+}
+
+/** Kontakt: an envelope. */
+function ContactGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M5 5.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" />
+      <path d="m4 7.5 8 5.6 8-5.6" />
+    </Glyph>
+  );
+}
+
+/** Spot vorschlagen: a pin with a plus. */
+function SuggestSpotGlyph(props: SVGProps<SVGSVGElement>) {
+  return (
+    <Glyph {...props}>
+      <path d="M12 21.2s-6.8-5.8-6.8-11.4a6.8 6.8 0 0 1 13.6 0c0 5.6-6.8 11.4-6.8 11.4Z" />
+      <path d="M12 6.8v6M9 9.8h6" />
+    </Glyph>
   );
 }

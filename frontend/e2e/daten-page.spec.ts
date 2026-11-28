@@ -1,4 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
+import zlib from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import { gzipSync } from "node:zlib";
 import type { CommunityImage } from "../src/lib/api";
@@ -283,8 +284,35 @@ test("Galeriebilder werden vor dem Öffnen geladen und liegen im ersten Overlay-
 
 // The spot map draws OpenFreeMap vector tiles. An empty protobuf is a valid,
 // empty tile (and an empty glyph range), so the map settles without network.
+/** A flat terrarium height tile (every pixel 0 m), built once. Since
+ *  2026-11-28 the spot map shades relief and sea depth from height tiles; the
+ *  real ones came from the network and slowed the map enough under CI load
+ *  that zoom steps stalled. */
+let flatHeightTile: Buffer | null = null;
+function flatHeightPng(): Buffer {
+  if (flatHeightTile) return flatHeightTile;
+  const size = 256;
+  const row = Buffer.alloc(1 + size * 3);
+  for (let x = 0; x < size; x += 1) row[1 + x * 3] = 128;
+  const raw = Buffer.concat(Array.from({ length: size }, () => row));
+  const chunk = (type: string, data: Buffer) => {
+    const length = Buffer.alloc(4); length.writeUInt32BE(data.length);
+    const body = Buffer.concat([Buffer.from(type, "ascii"), data]);
+    const crc = Buffer.alloc(4); crc.writeUInt32BE(zlib.crc32(body) >>> 0);
+    return Buffer.concat([length, body, crc]);
+  };
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(size, 0); header.writeUInt32BE(size, 4); header[8] = 8; header[9] = 2;
+  flatHeightTile = Buffer.concat([
+    Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+    chunk("IHDR", header), chunk("IDAT", zlib.deflateSync(raw)), chunk("IEND", Buffer.alloc(0)),
+  ]);
+  return flatHeightTile;
+}
+
 async function mockMapTiles(page: Page, options: { failTiles?: () => boolean } = {}) {
   const counts = { tilejson: 0, tiles: 0, glyphs: 0 };
+  await page.route(/elevation-tiles-prod\/terrarium\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
   await page.route(/https:\/\/tiles\.openfreemap\.org\/.*/, async (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/planet") {
@@ -321,7 +349,9 @@ async function zoomTo(map: ReturnType<Page["getByRole"]>, target: number) {
     const current = Number(await root.getAttribute("data-current-zoom"));
     if (current >= target) return;
     await map.getByRole("button", { name: "Vergrößern" }).click();
-    await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeGreaterThan(current + 0.5);
+    // One step is a 220 ms ease, but a loaded CI runner shading relief can
+    // need far longer than the default 5 s to finish it (2026-11-28).
+    await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 20_000 }).toBeGreaterThan(current + 0.5);
   }
 }
 
@@ -336,11 +366,13 @@ test("Spot-Karte zeigt die Standardkarte mit bloßen Glyphen als Bedienelementen
   expect(tiles.tiles).toBeGreaterThan(0);
   // The spot page no longer shrinks its desktop body with CSS zoom.
   expect(await root.evaluate((element) => Number.parseFloat(getComputedStyle(element).zoom))).toBeCloseTo(1, 5);
-  // The map follows the site theme (2026-11-22); it is no longer pinned light.
+  // The map keeps the mid tone of /map in both themes (2026-11-28).
   await expect(root).not.toHaveClass(/sw-theme-light/);
-  await expect(root).toHaveCSS("background-color", "rgb(244, 242, 238)");
-  // The spot is /map's small dot (12px, 16px with the house mark), not a halo disc.
-  await expect(map.locator(".swd-locator-spot .swd-locator-dot")).toHaveCSS("width", /^(12|16)px$/);
+  await expect(root).toHaveCSS("background-color", "rgb(189, 182, 168)");
+  // The page's own spot is the chosen-spot pin shared with /map (2026-11-28):
+  // a 26px slate disc with the glyph of its sport.
+  await expect(map.locator(".swd-locator-spot .swd-mark-selected")).toHaveCSS("width", "26px");
+  await expect(map.locator(".swd-locator-spot .swd-mark-selected")).toHaveCSS("background-color", "rgb(47, 71, 90)");
   // Controls are bare dark glyphs, not buttons with a surface.
   const zoomIn = map.getByRole("button", { name: "Vergrößern" });
   await expect(zoomIn).toHaveCSS("color", "rgb(26, 31, 36)");
@@ -372,6 +404,9 @@ test("Spot-Karte zeigt die Standardkarte mit bloßen Glyphen als Bedienelementen
 });
 
 test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Details", async ({ page }) => {
+  // Many single zoom steps on a map that shades relief: ~13 s alone, past the
+  // 30 s default under parallel CI load (2026-11-28).
+  test.slow();
   await mockMapTiles(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   // Wednesday 11:00 in Berlin (the spot's zone in the mock): the café is open.
@@ -440,6 +475,16 @@ test("Spot-Karte setzt den eigenen Standort per GPS oder auf der Karte und über
   await mockMapTiles(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   const map = await openLocator(page);
+  // After openLocator: its catch-all API mock would otherwise win.
+  const routeAsked: string[] = [];
+  await page.route(/\/map\/route\?/, (route) => {
+    routeAsked.push(route.request().url());
+    return route.fulfill({ json: { available: true, source: "openrouteservice", attribution: "© openrouteservice.org", legs: [
+      { mode: "car", distance_m: 38_200, duration_s: 2_520 },
+      { mode: "bike", distance_m: 35_100, duration_s: 7_800 },
+      { mode: "foot", distance_m: 31_000, duration_s: 23_400 },
+    ] } });
+  });
 
   await map.getByRole("button", { name: "Dein Standort" }).click();
   const sheet = map.getByRole("complementary", { name: "Dein Standort" });
@@ -448,6 +493,14 @@ test("Spot-Karte setzt den eigenen Standort per GPS oder auf der Karte und über
   await expect(sheet.getByText(/GPS · \d+,?\d* km zum Spot/)).toBeVisible();
   await expect(map.getByRole("img", { name: "Dein Standort" })).toBeVisible();
   await expect(map.getByRole("link", { name: "Route zum Spot in Karten-App öffnen" })).toHaveAttribute("href", /(origin|saddr)=54\.33%2C10\.13/);
+  // Car, bike and on foot with time and road distance (2026-11-28), each a
+  // hand-off to the maps app in that mode.
+  const routeRows = sheet.getByRole("list", { name: "Route zum Spot" });
+  await expect(routeRows.getByRole("link")).toHaveCount(3);
+  await expect(routeRows.getByRole("link", { name: /Auto\s*42 min\s*38 km/ })).toHaveAttribute("href", /travelmode=driving|dirflg=d/);
+  await expect(routeRows.getByRole("link", { name: /Fahrrad\s*2 h 10 min/ })).toHaveAttribute("href", /travelmode=bicycling/);
+  await expect(routeRows.getByRole("link", { name: /Zu Fuß/ })).toHaveAttribute("href", /travelmode=walking|dirflg=w/);
+  expect(routeAsked[0]).toContain("from_lat=54.33");
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("swd.mapLocation") ?? "null")))
     .toEqual({ lat: 54.33, lon: 10.13, source: "gps" });
 
@@ -489,16 +542,20 @@ test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced
   expect((await openLink.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   const sheetBox = await spotSheet.boundingBox();
   expect((sheetBox?.x ?? 0) + (sheetBox?.width ?? 0)).toBeLessThanOrEqual(390);
-  // Card and map follow the site theme: dark mode subdues the ground and turns
-  // the glyphs light; the card stays a step darker than the land.
+  // Since 2026-11-28 the card follows the site theme, the map does not: it
+  // keeps the mid tone of /map ("Schiefer und Sand"), its glyphs and spot dot.
   const mapRoot = map.locator(".swd-locator-map");
+  const zoomIn = map.getByRole("button", { name: "Vergrößern" });
+  const dot = map.locator(".swd-locator-spot .swd-mark-selected");
+  const glyph = await zoomIn.evaluate((element) => getComputedStyle(element).color);
+  const ring = await dot.evaluate((element) => getComputedStyle(element).backgroundColor);
   await expect(spotSheet).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(mapRoot).toHaveCSS("background-color", "rgb(189, 182, 168)");
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await expect(spotSheet).toHaveCSS("background-color", "rgb(26, 31, 36)");
-  await expect(mapRoot).toHaveCSS("background-color", "rgb(38, 42, 46)");
-  await expect(map.getByRole("button", { name: "Vergrößern" })).toHaveCSS("color", "rgb(230, 226, 220)");
-  // In dark mode the spot dot carries the dark ring, as on /map.
-  await expect(map.locator(".swd-locator-spot .swd-locator-dot")).toHaveCSS("color", "rgb(14, 17, 20)");
+  await expect(mapRoot).toHaveCSS("background-color", "rgb(189, 182, 168)");
+  await expect(zoomIn).toHaveCSS("color", glyph);
+  await expect(dot).toHaveCSS("background-color", ring);
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
 
   await page.keyboard.press("Escape");
@@ -518,6 +575,51 @@ test("Spot-Karte meldet fehlende Kartenkacheln und lädt sie erneut", async ({ p
   await map.getByRole("button", { name: "Erneut laden" }).click();
   await expect(map.getByRole("alert")).toHaveCount(0);
   await expect(map.locator(".swd-locator-map")).toHaveAttribute("data-visible-ready-ms", /\d/);
+});
+
+test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", async ({ page }) => {
+  await mockMapTiles(page);
+  // Height and imagery tiles: answer with nothing so no network is needed.
+  const asked = { dem: 0, imagery: 0 };
+  await page.route(/elevation-tiles-prod\/terrarium\//, (route) => { asked.dem += 1; return route.abort("failed"); });
+  await page.route(/server\.arcgisonline\.com\//, (route) => { asked.imagery += 1; return route.abort("failed"); });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const map = await openLocator(page);
+  const root = map.locator(".swd-locator-map");
+  // Karte carries relief and sea depth, so it asks for height tiles at once.
+  await expect(root).toHaveAttribute("data-ground", "map");
+  await expect(root).toHaveAttribute("data-globe", "false");
+  await expect.poll(() => asked.dem).toBeGreaterThan(0);
+
+  const choose = async (name: string) => {
+    await map.getByRole("button", { name: "Kartenebene wählen" }).click();
+    const menu = map.getByRole("group", { name: "Kartenebene" });
+    await expect(menu.getByRole("button")).toHaveText(["Karte", "Luftbild", "Globus"]);
+    await menu.getByRole("button", { name, exact: true }).click();
+    await expect(menu).toHaveCount(0);
+  };
+
+  await choose("Luftbild");
+  await expect(root).toHaveAttribute("data-ground", "satellite");
+  await expect.poll(() => asked.imagery).toBeGreaterThan(0);
+
+  // The globe works with either ground: it flies out to the whole earth, and
+  // back to the spot when it is switched off.
+  await choose("Globus");
+  await expect(root).toHaveAttribute("data-globe", "true");
+  await expect(root).toHaveAttribute("data-ground", "satellite");
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeLessThan(3);
+  await choose("Karte");
+  await expect(root).toHaveAttribute("data-ground", "map");
+  await expect(root).toHaveAttribute("data-globe", "true");
+  await choose("Globus");
+  await expect(root).toHaveAttribute("data-globe", "false");
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeGreaterThan(11);
+
+  // The menu also closes with Escape.
+  await map.getByRole("button", { name: "Kartenebene wählen" }).click();
+  await page.keyboard.press("Escape");
+  await expect(map.getByRole("group", { name: "Kartenebene" })).toHaveCount(0);
 });
 
 test("Daten-Seite zeigt Meteogramm und Ausblick", async ({ page }) => {

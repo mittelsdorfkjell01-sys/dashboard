@@ -1,0 +1,24 @@
+name: Production Neon usage
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  usage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Read production project usage
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+          NEON_BUDGET_DATA_TRANSFER_BYTES: ${{ vars.NEON_BUDGET_DATA_TRANSFER_BYTES }}
+          NEON_BUDGET_COMPUTE_TIME_SECONDS: ${{ vars.NEON_BUDGET_COMPUTE_TIME_SECONDS }}
+          NEON_BUDGET_SYNTHETIC_STORAGE_SIZE: ${{ vars.NEON_BUDGET_SYNTHETIC_STORAGE_SIZE }}
+        run: python3 -m scripts.neon_usage_monitor

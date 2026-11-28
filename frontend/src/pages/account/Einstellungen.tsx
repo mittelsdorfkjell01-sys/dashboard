@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { usePrefs } from "../../context/PrefsContext";
 import {
@@ -65,16 +65,41 @@ export default function Einstellungen() {
     (value: boolean) => (value ? markDirty("conditions") : markClean("conditions")),
     [markClean, markDirty]
   );
+  const { user } = useAuth();
+  if (!user) return <GuestSettings />;
   return (
     <AccountPage title={t("settings.pageTitle")}>
       <div className="space-y-10">
-        <SportConditionsSection onDirtyChange={setConditionsDirty} />
+        {/* Units first: the burger menu's "Einstellungen" row leads here for
+            them (2026-11-27). */}
         <UnitsSection />
+        <SportConditionsSection onDirtyChange={setConditionsDirty} />
         <AccountSection onProfileDirty={setProfileDirty} onEmailDirty={setEmailDirty} onPasswordDirty={setPasswordDirty} />
         <PrivacySection onDirtyChange={(dirty) => setDirty("delete-account", dirty)} />
         <NotificationsSection />
+        <SignOutSection />
       </div>
       <UnsavedChangesDialog blocker={blocker} />
+    </AccountPage>
+  );
+}
+
+/** Signed out: the units (stored in this browser) and a way to sign in for
+ *  the rest — sports, account, privacy, notifications. */
+function GuestSettings() {
+  const { t } = useTranslation();
+  const location = useLocation();
+  const signIn = `/anmelden?redirect=${encodeURIComponent(location.pathname)}`;
+  return (
+    <AccountPage title={t("settings.pageTitle")}>
+      <div className="space-y-10">
+        <UnitsSection />
+        <Section title={t("settings.guest.title")} description={t("settings.guest.description")}>
+          <Link to={signIn} className="inline-flex min-h-11 items-center rounded-card bg-ink px-5 text-ui font-semibold text-surface">
+            {t("menu.signIn")}
+          </Link>
+        </Section>
+      </div>
     </AccountPage>
   );
 }
@@ -448,5 +473,26 @@ function NotificationsSection() {
       </>}
       <p className="mt-2 text-caption text-muted">{t("settings.notifications.alertsNote")}</p>
     </Section>
+  );
+}
+
+// --- 6) Sign out -------------------------------------------------------------
+
+/** Signing out lives here since 2026-11-27: the burger menu lost its
+ *  "Abmelden" row when it was redesigned. */
+function SignOutSection() {
+  const { t } = useTranslation();
+  const { logout } = useAuth();
+  const navigate = useNavigate();
+  return (
+    <div className="border-t border-line pt-6">
+      <button
+        type="button"
+        onClick={async () => { await logout(); navigate("/"); }}
+        className="min-h-11 rounded-card border border-line px-5 text-ui font-medium text-ink transition-colors hover:bg-band focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        {t("menu.signOut")}
+      </button>
+    </div>
   );
 }

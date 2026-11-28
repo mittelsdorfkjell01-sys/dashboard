@@ -1,11 +1,8 @@
-import { useMemo } from "react";
+import { lazy, Suspense, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
-import "leaflet/dist/leaflet.css";
 import "../map.css";
-import { pinIcon } from "../lib/mapPin";
-import { cartoTileUrl, CARTO_VOYAGER } from "../lib/basemaps";
+import { framingFor, REGION_FOCUS_ZOOM } from "../weather-map/camera";
 import LandingHeader from "../components/LandingHeader";
 import ScrollBackButton from "../components/ScrollBackButton";
 import SpotCard from "../components/SpotCard";
@@ -21,6 +18,8 @@ import type { RegionInfo } from "../lib/types";
 import { usableMediaUrl } from "../lib/api";
 import { useRegionBySlug, useSpots, useSpotsLive } from "../lib/hooks";
 import DataHelpLink from "../components/DataHelpLink";
+
+const PublicMap = lazy(() => import("../public-map/PublicMap"));
 import {
   filterSpots,
   filtersToSearchParams,
@@ -241,29 +240,12 @@ export default function RegionDetail() {
         {/* Auf der Karte */}
         {withCoords.length > 0 && (
           <SectionBand tone="band" heading={t("region.map")}>
-            <div className="overflow-hidden rounded-card border border-line">
-              <MapContainer
-                center={region.center}
-                zoom={7}
-                zoomControl={false}
-                scrollWheelZoom
-                className="h-[300px] w-full sm:h-[420px]"
-              >
-                <TileLayer
-                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-                  url={cartoTileUrl(CARTO_VOYAGER)}
-                  subdomains="abcd"
-                />
-                {withCoords.map((spot) => (
-                  <Marker key={spot.id} position={spot.coords!} icon={pinIcon}>
-                    <Popup className="spot-popup" closeButton={false}>
-                      <div className="w-[200px]">
-                        <SpotCard spot={spot} compact />
-                      </div>
-                    </Popup>
-                  </Marker>
-                ))}
-              </MapContainer>
+            {/* The site's one map (2026-11-28), Spots only, framed on the
+                region's spots; before, a Leaflet map with Carto tiles. */}
+            <div className="relative h-[300px] w-full overflow-hidden rounded-card sm:h-[420px]" data-lenis-prevent>
+              <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
+                <PublicMap embedded={framingFor(withCoords.map((spot) => spot.coords!)) ?? { center: [region.center[1], region.center[0]], zoom: REGION_FOCUS_ZOOM }} />
+              </Suspense>
             </div>
           </SectionBand>
         )}
