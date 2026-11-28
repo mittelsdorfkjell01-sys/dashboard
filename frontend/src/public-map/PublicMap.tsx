@@ -186,7 +186,10 @@ export default function PublicMap({ embedded }: {
       if (frame) return;
       frame = requestAnimationFrame(() => { frame = 0; setViewTick((value) => value + 1); });
     };
-    ground.on("load", () => {
+    // Start once the STYLE is ready, not on "load": "load" also waits for
+    // every first tile, and a height tile that never answers (blocked
+    // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
+    const start = () => {
       try {
         ground.getCanvas().setAttribute("aria-label", "Interaktive Karte mit Spots, Wind und Wellen");
         layersRef.current.field = new FieldLayer(ground);
@@ -198,7 +201,9 @@ export default function PublicMap({ embedded }: {
       } catch (error) {
         setMapError(error instanceof Error ? error.message : "WebGL ist auf diesem Gerät nicht verfügbar.");
       }
-    });
+    };
+    if (ground.isStyleLoaded()) start();
+    else ground.once("style.load", start);
     ground.on("move", () => {
       // The padding travels too (2026-11-21): `easeTo({ padding })` on a spot
       // tap keeps it on the ground map, and without it the names/coastline
