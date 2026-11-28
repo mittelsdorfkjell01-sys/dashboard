@@ -15,8 +15,14 @@ const sizes = await Promise.all(
     };
   })
 );
-const tooLarge = sizes.filter(({ bytes }) => bytes > 1_000_000);
-const tooLargeCompressed = sizes.filter(({ gzipBytes }) => gzipBytes > 250_000);
+// MapLibre is one vendor chunk, loaded only on map pages; 6.19 grew it to
+// ~1.07 MB raw / ~293 KB gzip (2026-11-28), so it gets 1.2 MB / 300 KB.
+// Every other chunk keeps 1 MB / 250 KB.
+const isMapLibre = (name) => /^maplibre-(?!gl-worker)/.test(name);
+const rawBudget = (name) => (isMapLibre(name) ? 1_200_000 : 1_000_000);
+const gzipBudget = (name) => (isMapLibre(name) ? 300_000 : 250_000);
+const tooLarge = sizes.filter(({ name, bytes }) => bytes > rawBudget(name));
+const tooLargeCompressed = sizes.filter(({ name, gzipBytes }) => gzipBytes > gzipBudget(name));
 const tooLargeSpotDetail = sizes.filter(
   ({ name, gzipBytes }) => /^SpotDetail-/.test(name) && gzipBytes > 100_000
 );
