@@ -77,4 +77,19 @@ i18next.on("languageChanged", (language) => {
  */
 export type TranslationKey = ParseKeys;
 
+/** Leaf keys of the German catalogue whose text needs no `{{value}}`. */
+type PlainLeaves<T, Prefix extends string = ""> = {
+  [K in keyof T & string]: T[K] extends string
+    ? T[K] extends `${string}{{${string}` ? never : `${Prefix}${K}`
+    : PlainLeaves<T[K], `${Prefix}${K}.`>;
+}[keyof T & string];
+
+/**
+ * A key that `t(key)` can render without options. i18next 27 checks a key's
+ * placeholders even when the key comes from a data structure, so a nav table
+ * typed with every key (some need `{{count}}`) no longer type-checks
+ * (2026-11-29). Tables that call `t(key)` bare use this type instead.
+ */
+export type PlainTranslationKey = PlainLeaves<typeof de> & TranslationKey;
+
 export default i18next;

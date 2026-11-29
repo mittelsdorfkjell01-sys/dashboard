@@ -10,7 +10,7 @@ import ThemeToggle from "./ThemeToggle";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { consumeAccountMenuRequest } from "../lib/accountMenuReturn";
 import { usePresence } from "../lib/usePresence";
-import type { TranslationKey } from "../lib/i18n";
+import type { PlainTranslationKey } from "../lib/i18n";
 
 /** The drawer slides in over 300ms and out over 200ms (index.css `.swd-drawer`). */
 const MENU_CLOSE_MS = 200;
@@ -19,7 +19,7 @@ type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
 interface NavItem {
   /** Catalogue key, resolved at render — see lib/i18n/locales/de.ts. */
-  key: TranslationKey;
+  key: PlainTranslationKey;
   to: string;
   icon: Icon;
   /** Only for a signed-in visitor (the pages behind it need an account). */

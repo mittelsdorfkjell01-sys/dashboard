@@ -16,7 +16,7 @@ import { ChevronDownIcon, MenuIcon, SafetyIcon } from "../lib/icons";
 import { getLenis } from "../lib/lenis";
 import PageBackLink from "../components/PageBackLink";
 import ScrollBackButton from "../components/ScrollBackButton";
-import type { TranslationKey } from "../lib/i18n";
+import type { PlainTranslationKey, TranslationKey } from "../lib/i18n";
 import { HELP_ANCHOR, HELP_JUMP } from "../lib/infoSections";
 
 /**
@@ -113,24 +113,24 @@ const RichText = Trans as unknown as (props: {
 
 /** One rendered piece of an answer. Keys only — the text is in the catalogue. */
 type Block =
-  | { kind: "p"; key: TranslationKey }
+  | { kind: "p"; key: PlainTranslationKey }
   /** A paragraph that contains links; rendered through `<Trans>`. */
-  | { kind: "rich"; key: TranslationKey }
-  | { kind: "list"; keys: TranslationKey[] };
+  | { kind: "rich"; key: PlainTranslationKey }
+  | { kind: "list"; keys: PlainTranslationKey[] };
 
 type Item = {
   /** Question, rendered as the `<summary>`. */
-  q: TranslationKey;
+  q: PlainTranslationKey;
   /** Set when the entry is linked from elsewhere and must open on its hash. */
   anchor?: string;
   blocks: Block[];
 };
 
-type Section = { id: string; title: TranslationKey; jump: TranslationKey; items: Item[] };
+type Section = { id: string; title: PlainTranslationKey; jump: PlainTranslationKey; items: Item[] };
 
-const p = (key: TranslationKey): Block => ({ kind: "p", key });
-const rich = (key: TranslationKey): Block => ({ kind: "rich", key });
-const list = (...keys: TranslationKey[]): Block => ({ kind: "list", keys });
+const p = (key: PlainTranslationKey): Block => ({ kind: "p", key });
+const rich = (key: PlainTranslationKey): Block => ({ kind: "rich", key });
+const list = (...keys: PlainTranslationKey[]): Block => ({ kind: "list", keys });
 
 /** The accordion sections, in page order. Safety, project, contact and legal
  *  are laid out by hand below because they are not question/answer lists. */
@@ -599,7 +599,7 @@ function Prose({ children }: { children: ReactNode }) {
   );
 }
 
-function Bullets({ keys }: { keys: TranslationKey[] }) {
+function Bullets({ keys }: { keys: PlainTranslationKey[] }) {
   const { t } = useTranslation();
   return (
     <ul className="mt-3 list-disc space-y-1.5 pl-5 text-ui leading-relaxed text-ink-soft">

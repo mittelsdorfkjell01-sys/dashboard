@@ -18,9 +18,9 @@ import {
 } from "../../lib/account";
 import QuiverEditor, { type QuiverDraft } from "./QuiverEditor";
 import { useTranslation } from "react-i18next";
-import type { TranslationKey } from "../../lib/i18n";
+import type { PlainTranslationKey } from "../../lib/i18n";
 
-const LEVELS: { value: RiderLevel; key: TranslationKey }[] = [
+const LEVELS: { value: RiderLevel; key: PlainTranslationKey }[] = [
   { value: "beginner", key: "setup.levels.beginner" },
   { value: "advanced", key: "setup.levels.advanced" },
   { value: "expert", key: "setup.levels.expert" },
@@ -76,7 +76,7 @@ export default function MeinSetup() {
    *  Resolved in render so the message follows a language change, and so the
    *  load effect does not need `t` in its dependency list. */
   const [message, setMessage] = useState<
-    { kind: "ok" | "error"; text: string; key?: undefined } | { kind: "ok" | "error"; key: TranslationKey; text?: undefined } | null
+    { kind: "ok" | "error"; text: string; key?: undefined } | { kind: "ok" | "error"; key: PlainTranslationKey; text?: undefined } | null
   >(null);
 
   useEffect(() => {
