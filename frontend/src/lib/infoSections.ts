@@ -1,4 +1,4 @@
-import type { TranslationKey } from "./i18n";
+import type { PlainTranslationKey } from "./i18n";
 
 /**
  * The sections of the five info and legal pages, as data.
@@ -38,7 +38,7 @@ export const HELP_ANCHOR = {
  * shows because it has the width for it. Both are what the filters match, so
  * "Gezeiten" finds "Wetter, Wellen & Gezeiten".
  */
-export const HELP_JUMP: { id: string; key: TranslationKey; title: TranslationKey }[] = [
+export const HELP_JUMP: { id: string; key: PlainTranslationKey; title: PlainTranslationKey }[] = [
   { id: HELP_ANCHOR.safety, key: "help.jump.safety", title: "help.section.safety" },
   { id: HELP_ANCHOR.project, key: "help.jump.project", title: "help.section.project" },
   { id: HELP_ANCHOR.spots, key: "help.jump.spots", title: "help.section.spots" },

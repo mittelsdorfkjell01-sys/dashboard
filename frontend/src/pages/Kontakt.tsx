@@ -7,7 +7,7 @@ import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
 import ScrollBackButton from "../components/ScrollBackButton";
 import { CONTACT_TOPICS_ANCHOR } from "../lib/infoSections";
-import type { TranslationKey } from "../lib/i18n";
+import type { PlainTranslationKey, TranslationKey } from "../lib/i18n";
 
 /**
  * "Kontakt" (/kontakt) — the operator mailbox, on its own page again.
@@ -48,7 +48,7 @@ const RichText = Trans as unknown as (props: {
   components: typeof LINK_COMPONENTS;
 }) => ReactElement;
 
-const TOPICS: { term: TranslationKey; body: TranslationKey }[] = [
+const TOPICS: { term: PlainTranslationKey; body: PlainTranslationKey }[] = [
   { term: "help.contact.topics.spotErrorTerm", body: "help.contact.topics.spotErrorBody" },
   { term: "help.contact.topics.accountTerm", body: "help.contact.topics.accountBody" },
   { term: "help.contact.topics.technicalTerm", body: "help.contact.topics.technicalBody" },
