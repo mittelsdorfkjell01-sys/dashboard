@@ -86,17 +86,11 @@ This proves a different job can read the identical mount artifact and cache
 identity. It does not prove host-restart persistence; perform and record a later
 authorised host-restart verification if that guarantee is required.
 
-## Scheduler separation and order
+## Campaign schedules
 
-- `.github/workflows/station-catalog.yml`: daily DWD/DMI metadata refresh.
-- `.github/workflows/live-wind-capture.yml`: every ten minutes, exact GFS/ICON
-  capture first, then DWD/DMI operational observations.
-
-Both workflows are fail-closed behind separate enable variables. The raw
-capture workflow contains no residual, holdout, LiveWind or activation command.
-Enable the catalog schedule first, inspect one successful catalog cycle, then
-manually dispatch raw capture twice in distinct jobs. Confirm the second run is
-idempotent and preserves the first `received_at` before enabling its schedule.
+The Europe campaign catalog and raw-capture schedules have been retired.
+The worker commands and isolation checks below apply to a separately configured
+non-production environment.
 
 ## Status, pause and restart
 
@@ -108,9 +102,8 @@ python -m scripts.station_capture_worker resume
 python -m scripts.station_capture_worker status
 ```
 
-Pause is persistent per DWD/DMI provider cursor. Disabling both scheduler
-variables prevents new jobs; pausing providers prevents observation imports if
-a job is dispatched accidentally. Resume does not backfill or rewrite
+Pause is persistent per DWD/DMI provider cursor and prevents observation imports
+if a job is dispatched accidentally. Resume does not backfill or rewrite
 `received_at`. Catalog and exact model assets remain immutable evidence.
 
 ## First-cycle acceptance record

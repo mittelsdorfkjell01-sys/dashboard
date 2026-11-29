@@ -54,6 +54,20 @@ def test_worldcover_has_all_eleven_classes_and_metric_rings():
     assert rings["250-2000m"]["groups"]["built_up"] == pytest.approx(1 / 3)
 
 
+def test_worldcover_cached_flat_coordinates_are_reshaped(tmp_path):
+    lat, lon = 54.2, 7.9
+    tile = WorldCoverAdapter.tile(lat, lon)
+    target = (tmp_path / WorldCoverAdapter.dataset.key / WorldCoverAdapter.dataset.version
+              / f"{tile}-{lat:.5f}-{lon:.5f}-r2000.npz")
+    target.parent.mkdir(parents=True)
+    np.savez_compressed(target, classes=np.array([[30, 80], [80, 30]]),
+                        xs=np.array([lon, lon + .001, lon, lon + .001]),
+                        ys=np.array([lat, lat, lat + .001, lat + .001]))
+    rings, evidence = WorldCoverAdapter.analyze_remote(lat, lon, cache_root=tmp_path, radius_m=2000)
+    assert evidence["cache_hit"] and evidence["coverage"] == 1
+    assert rings["0-250m"]["original"]["80"] == pytest.approx(.5)
+
+
 def test_dem_water_classes_metrics_and_metadata_validation():
     dem = np.arange(25, dtype=float).reshape(5, 5)
     water = np.zeros((5, 5), dtype=np.uint8)

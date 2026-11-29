@@ -1,8 +1,8 @@
 """Capture exact raw wind assets and persist bounded point evidence.
 
-The hosted ``capture`` schedule may use a job-local raw-asset cache because it
-persists compact point bundles in PostgreSQL. Its companion schedule runs
-``persisted-residuals`` and reads those bundles without the raw cache. The
+The hosted ``capture`` job may use a job-local raw-asset cache because it
+persists compact point bundles in PostgreSQL. The ``persisted-residuals``
+command reads those bundles without the raw cache. The
 legacy direct ``residuals`` path still requires the same read/write cache as the
 capture process. This script never changes public API products.
 """
@@ -15,7 +15,7 @@ import json
 import math
 
 from geoalchemy2 import Geometry
-from sqlalchemy import func, or_, select, text
+from sqlalchemy import func, select, text
 
 from app.config import get_settings
 from app.db.schema import EXPECTED_DB_REVISION
@@ -23,7 +23,6 @@ from app.db.session import SessionLocal
 from app.models import Spot, WeatherStation
 from app.weather.exact_run import ExactRunAssetCache, ExactRunLoader, gfs_tile
 from app.weather.exact_points import persist_exact_point_bundle
-from app.weather.europe_campaign import load_campaign
 from app.weather.model_error import run_station_model_error_analysis
 
 
@@ -34,31 +33,20 @@ def capture_exact_cycle(
     now: datetime,
     limit: int,
     point_limit: int | None = None,
-    campaign_only: bool = False,
 ) -> dict:
     instant = now.astimezone(timezone.utc)
     run_at = instant.replace(hour=instant.hour - instant.hour % 6, minute=0, second=0, microsecond=0) - timedelta(hours=6)
     first = max(0, int((instant-run_at).total_seconds() // 3600))
     hours = tuple(range(first, first + 4))
-    campaign = load_campaign()
-    station_scope = or_(
-        (
-            WeatherStation.approved.is_(True)
-            & WeatherStation.residual_approved.is_(True)
-            & WeatherStation.blocked.is_(False)
-        ),
-        (
-            WeatherStation.campaign_key == campaign.campaign_id
-            if campaign.phase(instant) == "active"
-            else text("false")
-        ),
-    )
     stations = db.execute(select(
         WeatherStation.id, WeatherStation.latitude, WeatherStation.longitude
     ).where(
-        WeatherStation.active.is_(True), station_scope,
+        WeatherStation.active.is_(True),
+        WeatherStation.approved.is_(True),
+        WeatherStation.residual_approved.is_(True),
+        WeatherStation.blocked.is_(False),
     )).all()
-    spots = [] if campaign_only else db.execute(select(
+    spots = db.execute(select(
         Spot.id,
         func.ST_Y(Spot.location.cast(Geometry)),
         func.ST_X(Spot.location.cast(Geometry)),
@@ -160,20 +148,14 @@ def capture_exact_cycle(
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "stage", choices=(
-            "capture", "residuals", "persisted-residuals",
-            "campaign-persisted-residuals",
-        )
-    )
+    parser.add_argument("stage", choices=("capture", "residuals", "persisted-residuals"))
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     cfg = get_settings()
-    if args.stage not in {"persisted-residuals", "campaign-persisted-residuals"} \
-            and not cfg.live_wind_exact_run_cache_dir:
-        raise SystemExit("LIVE_WIND_EXACT_RUN_CACHE_DIR must be a persistent shared mount")
     loader = None
-    if args.stage not in {"persisted-residuals", "campaign-persisted-residuals"}:
+    if args.stage != "persisted-residuals":
+        if not cfg.live_wind_exact_run_cache_dir:
+            raise SystemExit("LIVE_WIND_EXACT_RUN_CACHE_DIR must be a persistent shared mount")
         loader = ExactRunLoader(ExactRunAssetCache(
             cfg.live_wind_exact_run_cache_dir,
             require_persistent=cfg.app_env == "production" or cfg.live_wind_canary_mode,
@@ -201,22 +183,9 @@ def main() -> None:
                 skip_exact_attempted=True,
                 require_exact=True,
             )
-        elif args.stage == "persisted-residuals":
-            from app.weather.exact_points import PersistedStationBaselineLoader
-
-            result = run_station_model_error_analysis(
-                db,
-                PersistedStationBaselineLoader(db),
-                limit=cfg.weather_observation_cron_batch_size,
-                dry_run=args.dry_run,
-                recent_hours=48,
-                skip_exact_attempted=True,
-                require_exact=True,
-            )
         else:
             from app.weather.exact_points import PersistedStationBaselineLoader
 
-            campaign = load_campaign()
             result = run_station_model_error_analysis(
                 db,
                 PersistedStationBaselineLoader(db),
@@ -225,7 +194,6 @@ def main() -> None:
                 recent_hours=48,
                 skip_exact_attempted=True,
                 require_exact=True,
-                campaign_key=campaign.campaign_id,
             )
     print(json.dumps(result, sort_keys=True, default=str))
     if result.get("errors") or result.get("status") == "provider_unavailable":

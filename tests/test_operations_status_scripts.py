@@ -14,7 +14,7 @@ def test_backtest_status_is_read_only_and_parses_latest_run(monkeypatch):
         return SimpleNamespace(
             stdout=json.dumps(
                 [{
-                    "workflowName": "Europe Wind Measurement",
+                    "workflowName": "Weather Forecast Verification",
                     "status": "completed",
                     "conclusion": "success",
                     "createdAt": "2026-10-28T15:23:17Z",
@@ -24,7 +24,7 @@ def test_backtest_status_is_read_only_and_parses_latest_run(monkeypatch):
         )
 
     monkeypatch.setattr(backtest_status.subprocess, "run", run)
-    result = backtest_status.workflow_status("europe-wind-measurement.yml")
+    result = backtest_status.workflow_status("weather-verification.yml")
     assert result["conclusion"] == "success"
     assert calls[0][:3] == ["gh", "run", "list"]
     assert not {"run", "cancel", "rerun", "workflow"} & set(calls[0][3:])
