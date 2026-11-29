@@ -37,14 +37,18 @@ type Mode = "login" | "register";
 // compensates for light text on the dark, photographic surface without adding
 // a shadow or glow.
 const SMALL = "text-caption font-medium leading-snug";
-// Inputs use their real rendered size: 16px on narrow/touch layouts prevents
-// iOS focus zoom, while the desktop breakpoint may use the compact 12px role.
+// Field text matches its label: 12px caption, light weight (user decision
+// 2026-11-29), on every viewport. Below 16px iOS zooms into a focused field,
+// so this page caps the viewport scale on iOS only (`useNoIosFocusZoom`);
+// iOS still allows pinch-zoom with that cap, other browsers never focus-zoom.
 // Never scale text with a transform here; Chromium rasterizes transformed
 // glyphs into a compositing layer and they lose edge sharpness.
 const FIELD_BOX =
   "relative block h-9 w-full overflow-hidden rounded-card border border-white/[0.14] transition-colors hover:border-white/25 focus-within:outline focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-white/70";
 const FIELD =
-  "h-full w-full border-0 bg-transparent pl-10 pr-3 text-body text-on-photo outline-none placeholder:text-on-photo-muted focus-visible:!outline-none sm:text-caption";
+  "auth-field h-full w-full border-0 bg-transparent pl-10 pr-3 text-caption font-light text-on-photo outline-none placeholder:text-on-photo-muted focus-visible:!outline-none";
+// The consent line is small print under the fields, one step below the labels.
+const CONSENT = "text-micro font-medium leading-snug";
 const LABEL = `${SMALL} text-on-photo`;
 const LIGHT_LINK = "text-on-photo underline underline-offset-2 decoration-white/40 hover:decoration-white";
 const SUBMIT =
@@ -103,6 +107,7 @@ export default function Auth() {
     };
   }, []);
   const social = (["google", "apple"] as OAuthProvider[]).filter((p) => providers[p]);
+  useNoIosFocusZoom();
 
   // Shown once the second entry is complete enough to compare, not while the
   // person is still typing it.
@@ -190,7 +195,7 @@ export default function Auth() {
   );
 
   const emailField = (
-    <label className="flex flex-col gap-1">
+    <label className="flex flex-col gap-1.5">
       <span className={LABEL}>E-Mail</span>
       <span className={FIELD_BOX}>
         <FieldGlyph><MailIcon /></FieldGlyph>
@@ -266,9 +271,9 @@ export default function Auth() {
             <div className="pt-4">
               {mode === "login" ? (
                 <form onSubmit={onLogin} className="flex flex-col">
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     {emailField}
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-1.5">
                       <label htmlFor="auth-password" className={LABEL}>Passwort</label>
                       {passwordField("auth-password", password, setPassword, { placeholder: "••••••••", autoComplete: "current-password", toggle: true })}
                       <Link
@@ -287,13 +292,13 @@ export default function Auth() {
                 </form>
               ) : (
                 <form onSubmit={onRegister} className="flex flex-col">
-                  <div className="space-y-3">
+                  <div className="space-y-4">
                     {emailField}
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-1.5">
                       <label htmlFor="auth-new-password" className={LABEL}>Passwort</label>
                       {passwordField("auth-new-password", newPassword, setNewPassword, { placeholder: "Mindestens 8 Zeichen", autoComplete: "new-password", toggle: true })}
                     </div>
-                    <div className="flex flex-col gap-1">
+                    <div className="flex flex-col gap-1.5">
                       <label htmlFor="auth-repeat-password" className={LABEL}>Passwort bestätigen</label>
                       {passwordField("auth-repeat-password", repeatPassword, setRepeatPassword, {
                         placeholder: "Passwort wiederholen",
@@ -307,12 +312,12 @@ export default function Auth() {
                         </span>
                       )}
                     </div>
-                    <label className={`flex items-start gap-2 pt-0.5 ${SMALL} text-on-photo-muted`}>
+                    <label className={`flex items-start gap-2 ${CONSENT} text-on-photo-muted`}>
                       <input
                         type="checkbox"
                         checked={acceptedTerms}
                         onChange={(e) => setAcceptedTerms(e.target.checked)}
-                        className="mt-px h-3.5 w-3.5 shrink-0 accent-[#ECE7DF]"
+                        className="mt-px h-3 w-3 shrink-0 accent-[#ECE7DF]"
                       />
                       <span>
                         Ich akzeptiere die{" "}
@@ -327,7 +332,7 @@ export default function Auth() {
                       </span>
                     </label>
                   </div>
-                  <div className="pt-3">
+                  <div className="pt-4">
                     <button type="submit" disabled={busy || !acceptedTerms} className={SUBMIT}>
                       {busy ? "Bitte warten …" : "Konto erstellen"}
                     </button>
@@ -451,6 +456,23 @@ function SmoothHeight({ children }: { children: ReactNode }) {
       <div ref={inner}>{children}</div>
     </div>
   );
+}
+
+/** Caps the viewport scale on iOS while this page is mounted, so focusing a
+ * 12px field does not zoom the page. iOS keeps pinch-zoom despite the cap;
+ * every other platform is left untouched. */
+function useNoIosFocusZoom() {
+  useEffect(() => {
+    const ios = /iP(hone|ad|od)/.test(navigator.userAgent)
+      || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="viewport"]');
+    if (!ios || !meta) return;
+    const before = meta.content;
+    meta.content = `${before}, maximum-scale=1`;
+    return () => {
+      meta.content = before;
+    };
+  }, []);
 }
 
 function FieldGlyph({ children }: { children: ReactNode }) {

@@ -22,9 +22,10 @@ export const PAGE_BACK_ATTR = "data-page-back";
  * whose top-left corner is otherwise empty) or fall back to a small scroll
  * threshold.
  *
- * The bare glyph (2026-11-21), like the maps' back control — it used to be a
- * white disc with the float shadow, which read as a big button on every page.
- * `onPhoto` sets it white for a page whose ground is a photograph.
+ * The disc (`.back-glyph`, 2026-11-29): the same small solid disc as every
+ * back and close control, flat, no shadow. Between 2026-11-21 and 2026-11-28
+ * it was the bare glyph; before that a white disc with the float shadow.
+ * `onPhoto` switches to the white glyph on a dark disc for a photo ground.
  */
 export default function ScrollBackButton({
   onBack,
@@ -92,9 +93,9 @@ export default function ScrollBackButton({
  * The spot page's back arrow (2026-11-25, "der soll einfach mitscrollen"):
  * ONE arrow. It stands exactly where the header places it over the photo and
  * stays there while the page scrolls — no second arrow sliding in from the
- * edge. Over the photo it is the white glyph; once content runs underneath it
- * sits on a hard-edged disc in the page colour (no shadow, no fade), so it
- * reads on text in both themes.
+ * edge. Over the photo it sits on the translucent dark disc, once content runs
+ * underneath on the themed disc (`.back-glyph`, 2026-11-29), so it reads on
+ * text in both themes.
  *
  * The header keeps a 44px placeholder in its slot; the arrow is placed on that
  * placeholder's spot (measured at the top of the page) and fixed there.
@@ -144,7 +145,7 @@ export function PinnedPageBack({ onBack, photoSelector }: { onBack: () => void; 
         aria-label={t("common.back")}
         data-page-back
         data-scroll-back
-        className={`back-glyph ${onPhoto ? "back-glyph-on-photo" : "back-glyph-disc"} fixed z-header ${place ? "" : "invisible"}`}
+        className={`back-glyph ${onPhoto ? "back-glyph-on-photo" : ""} fixed z-header ${place ? "" : "invisible"}`}
         style={place ? { left: place.left, top: place.top } : undefined}
       >
         <ChevronDownIcon width={24} height={24} className="rotate-90" />

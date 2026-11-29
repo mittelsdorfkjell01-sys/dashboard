@@ -248,14 +248,26 @@ export default function OverlayPanel({
         onPointerUp={onPanelPointerEnd}
         onPointerCancel={onPanelPointerEnd}
       >
-        <div className="sticky top-0 z-10 flex justify-center bg-page px-5 py-3 sm:bg-page/95 sm:px-8 sm:backdrop-blur">
+        {/* Close = the shared disc (2026-11-29), at the right edge. With drag
+            to close, the phone keeps the grab handle in the middle instead. */}
+        <div className={`sticky top-0 z-10 flex bg-page px-5 py-3 sm:bg-page/95 sm:px-8 sm:backdrop-blur ${mobileDragToClose ? "justify-center sm:justify-end" : "justify-end"}`}>
+          {mobileDragToClose && (
+            <button
+              type="button"
+              onClick={requestClose}
+              aria-label="Galerie schließen (oder herunterwischen)"
+              className="flex min-h-11 min-w-11 items-center justify-center sm:hidden"
+            >
+              <span aria-hidden className="h-1 w-10 rounded-full bg-ink" />
+            </button>
+          )}
           <button
             type="button"
             onClick={requestClose}
-            aria-label={mobileDragToClose ? "Galerie schließen (oder herunterwischen)" : undefined}
-            className={`min-h-11 min-w-11 items-center justify-center text-ui font-medium text-muted transition-colors hover:text-ink ${mobileDragToClose ? "flex sm:inline-flex" : "inline-flex gap-1.5"}`}
+            aria-label="Schließen"
+            className={`back-glyph -mr-1 ${mobileDragToClose ? "hidden sm:inline-grid" : ""}`}
           >
-            {mobileDragToClose ? <><span aria-hidden className="h-1 w-10 rounded-full bg-ink sm:hidden" /><span className="hidden items-center gap-1.5 sm:inline-flex"><CloseIcon width={15} height={15} />Schließen</span></> : <><CloseIcon width={15} height={15} />Schließen</>}
+            <CloseIcon />
           </button>
         </div>
         <div className="px-5 pb-8 pt-5 sm:px-8 sm:pb-10 sm:pt-6">{children}</div>

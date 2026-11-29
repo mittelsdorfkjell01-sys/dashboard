@@ -52,7 +52,7 @@ export default function AccountLayout() {
         type="button"
         onClick={goBack}
         aria-label={t("common.back")}
-        // The bare glyph like every back control (2026-11-21), no dark disc.
+        // The disc like every back and close control (2026-11-29).
         className="back-glyph fixed right-2 top-[max(0.75rem,env(safe-area-inset-top))] z-50 sm:right-4"
       >
         <CloseIcon width={24} height={24} />

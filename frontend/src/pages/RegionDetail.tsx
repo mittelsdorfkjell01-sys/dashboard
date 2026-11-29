@@ -162,7 +162,7 @@ export default function RegionDetail() {
             onClick={goBack}
             aria-label="Zurück"
             data-page-back
-            className="back-glyph back-glyph-on-photo pointer-events-auto -ml-3"
+            className="back-glyph back-glyph-on-photo pointer-events-auto -ml-1"
           >
             <ChevronDownIcon width={24} height={24} className="rotate-90" />
           </button>

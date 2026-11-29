@@ -33,6 +33,10 @@
      for both themes has to be measured against the range. Was 4% until
      2026-11-17; halved because the tile read too heavy. */
   --sw-tile: #F3F1ED;
+  /* The disc behind every back arrow and close cross (`.back-glyph`, since
+     2026-11-29): one visible step off page AND surface, opaque, so it also
+     holds over running text. */
+  --sw-disc: #EAE5DD;
   --sw-ink: #241C17;
   --sw-ink-soft: #3D332C;
   --sw-muted: #6B625B;
@@ -104,6 +108,7 @@ html[data-theme="dark"] {
   --sw-band: #14181C;
   --sw-surface: #1A1F24;
   --sw-tile: #131619;
+  --sw-disc: #232A31;
   --sw-ink: #F1EDE7;
   --sw-ink-soft: #C7BFB6;
   --sw-muted: #9B928A;
@@ -280,46 +285,48 @@ html { -webkit-tap-highlight-color: transparent; }
     @apply text-caption font-medium tracking-caps text-ink-soft uppercase;
   }
 
-  /* --- Back / close glyph (2026-11-21) -----------------------------------
-     Every public back control is the bare glyph the maps already use: no
-     circle, no frame, no fill, no label — a 44px tap target around one
-     chevron. A halo keeps it legible over whatever is underneath.
-       .back-glyph            ink, with a halo in the page colour (flips with
-                              the theme along with the tokens)
-       .back-glyph-on-photo   white, with a dark shadow, over photographs */
+  /* --- Back / close disc (2026-11-29, "Scheibe") ---------------------------
+     Every public back arrow and close cross is the same small solid disc: a
+     44px tap target, a 36px hard-edged disc one step off the ground
+     (`--sw-disc`), a 20px glyph. Same look on every page, over text, in
+     sheets and on maps, so it is found at a glance — also in bright sun.
+     No halo, no blur, no shadow.
+     Was the bare glyph with a blurred page-colour halo (2026-11-21 to
+     2026-11-28), with a hard disc only on the spot page over content
+     (`.back-glyph-disc`) and a drop shadow over photos; changed on the user's
+     choice of variant B ("Scheibe") so back and close read as one control.
+       .back-glyph            ink on `--sw-disc` (flips with the theme)
+       .back-glyph-on-photo   white on a translucent dark disc, over photos */
   .back-glyph {
     display: inline-grid;
     place-items: center;
+    flex-shrink: 0;
     width: 2.75rem;
     height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
     color: var(--sw-ink);
-    transition: opacity var(--sw-dur-fast) var(--sw-ease);
     position: relative;
     isolation: isolate;
+    border-radius: 9999px;
   }
-  /* A soft spot of page colour behind the chevron, blurred out to nothing at
-     its rim — no edge, no shadow, so it does not read as a button. The
-     floating control passes over running text while the page scrolls; a
-     halo on the thin stroke alone left the chevron tangled in the letters. */
-  .back-glyph:not(.back-glyph-on-photo)::before {
+  .back-glyph::before {
     content: "";
     position: absolute;
-    inset: 0.375rem;
+    inset: 0.25rem;
     z-index: -1;
     border-radius: 9999px;
-    background: var(--sw-page);
-    filter: blur(6px);
+    background: var(--sw-disc);
+  }
+  .back-glyph > svg {
+    width: 1.25rem;
+    height: 1.25rem;
     transition: opacity var(--sw-dur-fast) var(--sw-ease);
   }
-  /* The spot page's arrow once content runs under it (2026-11-25): a
-     hard-edged disc in the page colour — no blur, no shadow, no fade — so
-     it reads as a round mark on text in both themes instead of a smudge. */
-  .back-glyph-disc::before { inset: 0.25rem; filter: none; }
-  .back-glyph-on-photo {
-    color: #fff;
-    filter: drop-shadow(0 1px 2px rgba(14, 17, 20, 0.55)) drop-shadow(0 0 6px rgba(14, 17, 20, 0.35));
-  }
-  .back-glyph:hover { opacity: 0.7; }
+  .back-glyph:hover > svg { opacity: 0.7; }
+  .back-glyph-on-photo { color: #fff; }
+  .back-glyph-on-photo::before { background: rgba(14, 17, 20, 0.48); }
   .back-glyph-on-photo:focus-visible { outline-color: #fff; }
 
   /* --- Design token: global keyboard focus indicator (WCAG 2.4.7) --------
@@ -420,9 +427,11 @@ html { -webkit-tap-highlight-color: transparent; }
      is reached too — a tablet, or a phone held sideways. There every text
      field takes the reading size instead: the search bar, the shared
      `fieldClass` (login, "Änderung vorschlagen"), the comment fields.
-     `[class]` lifts the selector above the single-class `text-ui` utility. */
+     `[class]` lifts the selector above the single-class `text-ui` utility.
+     Exception `.auth-field`: the sign-in fields stay at 12px like their labels
+     (user decision 2026-11-29); that page caps iOS focus zoom itself. */
   @media (pointer: coarse) {
-    :is(input, textarea, select)[class] {
+    :is(input, textarea, select)[class]:not(.auth-field) {
       font-size: 1rem;
     }
   }

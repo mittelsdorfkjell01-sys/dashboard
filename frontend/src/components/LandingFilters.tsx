@@ -364,7 +364,7 @@ function FilterSheet({
             type="button"
             onClick={onClose}
             aria-label="Schließen"
-            className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-band focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="back-glyph focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink"
           >
             <CloseIcon className="text-body" />
           </button>

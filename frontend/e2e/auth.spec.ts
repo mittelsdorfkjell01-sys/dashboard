@@ -71,7 +71,9 @@ test("form text keeps real font sizes without transformed glyphs", async ({ page
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/anmelden");
-  await expect(email).toHaveCSS("font-size", "16px");
+  // Field text matches its label on every viewport (user decision 2026-11-29).
+  await expect(email).toHaveCSS("font-size", "12px");
+  await expect(email).toHaveCSS("font-weight", "300");
   await expect(email).toHaveCSS("transform", "none");
   await expect(page.getByText("E-Mail", { exact: true })).toHaveCSS("font-size", "12px");
 

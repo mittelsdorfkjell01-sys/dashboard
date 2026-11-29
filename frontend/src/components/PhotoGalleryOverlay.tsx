@@ -273,7 +273,7 @@ function Lightbox({
             type="button"
             onClick={onClose}
             aria-label="Schließen"
-            className="absolute right-4 top-4 grid h-11 w-11 place-items-center rounded-card bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6 sm:top-6"
+            className="back-glyph back-glyph-on-photo absolute right-4 top-4 sm:right-6 sm:top-6"
           >
             <CloseIcon width={20} height={20} />
           </button>

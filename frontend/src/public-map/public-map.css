@@ -352,9 +352,7 @@
 .swd-pm-bar-link { display: flex; height: 44px; align-items: center; gap: 2px; padding: 0 4px 0 8px; white-space: nowrap; }
 .swd-pm-bar-link:hover .swd-pm-bar-link-text { text-decoration: underline; }
 .swd-pm-bar-link:focus-visible,
-.swd-pm-close:focus-visible,
 .swd-pm-hazard-btn:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: -2px; }
-.swd-pm-close { display: grid; flex: none; place-items: center; width: 40px; height: 44px; border-radius: 999px; color: var(--sw-muted); }
 .swd-pm-hazard-btn { position: relative; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 999px; }
 .swd-pm-hazard-btn::before { content: ""; position: absolute; inset: -11px; } /* 44px target */
 .swd-pm-hazard { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 999px; background: var(--sw-danger); color: var(--sw-surface); font-size: 12px; font-weight: 700; line-height: 1; }

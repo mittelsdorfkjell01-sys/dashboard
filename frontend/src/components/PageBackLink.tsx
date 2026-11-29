@@ -36,14 +36,15 @@ export default function PageBackLink({ className = "" }: { className?: string })
   const goBack = usePageBack();
 
   return (
-    // The bare glyph, no label (2026-11-21): the same back control as the
-    // maps and the floating one; the name is kept for screen readers.
+    // The disc, no label (2026-11-29): the same back control as the maps and
+    // the floating one; the name is kept for screen readers. -ml-1 puts the
+    // disc's left edge on the text column (the disc is inset 4px).
     <button
       type="button"
       data-page-back
       onClick={goBack}
       aria-label={t("help.back")}
-      className={`back-glyph -ml-3 ${className}`}
+      className={`back-glyph -ml-1 ${className}`}
     >
       <ChevronDownIcon width={24} height={24} className="rotate-90" />
     </button>

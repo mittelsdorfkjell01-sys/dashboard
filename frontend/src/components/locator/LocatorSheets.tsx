@@ -62,7 +62,7 @@ export function LocatorSheet({
           type="button"
           aria-label="Schließen"
           onClick={onClose}
-          className="absolute right-1 top-1 grid h-11 w-11 place-items-center rounded-card text-muted transition-colors hover:text-ink"
+          className="back-glyph absolute right-1 top-1"
         >
           <CloseIcon width={13} height={13} />
         </button>

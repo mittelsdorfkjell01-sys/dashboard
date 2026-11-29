@@ -658,7 +658,7 @@ export default function LocatorMap({
             type="button"
             aria-label="Vollbild schließen"
             onClick={closeFullscreen}
-            className="swd-locator-control absolute left-3 z-map-control"
+            className="back-glyph absolute left-3 z-map-control"
             style={topOffset}
           >
             <CloseIcon width={18} height={18} />
