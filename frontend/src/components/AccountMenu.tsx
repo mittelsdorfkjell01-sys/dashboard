@@ -134,7 +134,7 @@ function Drawer({
   /** Closing: the drawer is still sliding out and must not take taps. */
   leaving: boolean;
   onClose: () => void;
-  returnFocusRef: React.RefObject<HTMLButtonElement>;
+  returnFocusRef: React.RefObject<HTMLButtonElement | null>;
 }) {
   const { t } = useTranslation();
   const { user } = useAuth();

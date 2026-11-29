@@ -18,8 +18,8 @@ const SWITCH = "240ms cubic-bezier(0.32, 1.6, 0.55, 1)";
  * placement, resizes and reduced motion jump without a transition.
  */
 export function useStretchIndicator(
-  trayRef: RefObject<HTMLElement>,
-  indicatorRef: RefObject<HTMLElement>,
+  trayRef: RefObject<HTMLElement | null>,
+  indicatorRef: RefObject<HTMLElement | null>,
   activeKey: string,
   /** "stretch" (default): leading edge first, trailing edge 70ms later.
    *  "switch": both edges together on the switch curve, like a toggle thumb

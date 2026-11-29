@@ -18,7 +18,7 @@ export default function SpotGalleryTile({
   photos: CommunityImage[];
   onOpenGallery: () => void;
   /** So the overlay can return focus here on close. */
-  galleryTriggerRef?: RefObject<HTMLButtonElement>;
+  galleryTriggerRef?: RefObject<HTMLButtonElement | null>;
 }) {
   const [index, setIndex] = useState(0);
   const photo = photos[index];
