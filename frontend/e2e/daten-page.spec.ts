@@ -1046,7 +1046,8 @@ test("Beim Runterscrollen bleibt oben links ein Zurück-Pfeil, auf Info und Date
     await expect(back).toHaveClass(/back-glyph-on-photo/);
     const top = (await back.boundingBox())!;
     await page.mouse.wheel(0, 1200);
-    await expect(back).toHaveClass(/back-glyph-disc/);
+    // Over content the shared disc (2026-11-29), no longer the photo variant.
+    await expect(back).not.toHaveClass(/back-glyph-on-photo/);
     const scrolled = (await back.boundingBox())!;
     expect(Math.round(scrolled.x)).toBe(Math.round(top.x));
     expect(Math.round(scrolled.y)).toBe(Math.round(top.y));

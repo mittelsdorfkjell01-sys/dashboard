@@ -580,7 +580,7 @@ export default function PublicMap({ embedded }: {
         );
       })()}
 
-      {!embedded && <button type="button" className="swd-pm-glyph swd-pm-back" aria-label="Zurück" onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
+      {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label="Zurück" onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
       {/* A map opened from a spot (`toggle=0`) offers the weather only. */}
       {/* One tab is no choice: the Spots-only map shows no switch. */}
       {!spotsOnly && <ModeSwitch mode={mode} onMode={setMode} modes={weatherOnly ? ["wind", "waves"] : undefined} />}

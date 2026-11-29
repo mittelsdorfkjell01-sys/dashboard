@@ -211,7 +211,7 @@ export default function ForecastTile({
           </Link>
         )}
         {onClose && (
-          <button type="button" className="swd-pm-close" aria-label="Vorhersage schließen" onClick={onClose}>
+          <button type="button" className="back-glyph" aria-label="Vorhersage schließen" onClick={onClose}>
             <CloseIcon className="text-ui" />
           </button>
         )}
@@ -414,7 +414,7 @@ function ForecastMeteogram({
           </Link>
         )}
         {onClose && (
-          <button type="button" className="swd-pm-close" aria-label="Vorhersage schließen" onClick={onClose}>
+          <button type="button" className="back-glyph" aria-label="Vorhersage schließen" onClick={onClose}>
             <CloseIcon className="text-ui" />
           </button>
         )}

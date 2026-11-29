@@ -144,7 +144,7 @@ export default function SuggestEditButton({ spot }: { spot: Spot }) {
                   type="button"
                   onClick={close}
                   aria-label="Schließen"
-                  className="-mr-2 grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink transition-colors hover:bg-band"
+                  className="back-glyph -mr-1"
                 >
                   <CloseIcon width={16} height={16} />
                 </button>

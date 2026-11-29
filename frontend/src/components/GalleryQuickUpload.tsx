@@ -120,7 +120,7 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
                   type="button"
                   onClick={close}
                   aria-label="Abbrechen"
-                  className="grid h-9 w-9 place-items-center rounded-full text-ink transition-colors hover:bg-band"
+                  className="back-glyph -mr-1"
                 >
                   <CloseIcon width={16} height={16} />
                 </button>

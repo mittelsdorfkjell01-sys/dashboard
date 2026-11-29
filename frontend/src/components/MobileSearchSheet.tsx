@@ -486,7 +486,7 @@ export default function MobileSearchSheet({
               // focus-visible only: the sheet moves focus here programmatically
               // on open, and on touch that must NOT paint an outline (the stray
               // "stroke" around the ✕). Keyboard users still get a clear ring.
-              className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-colors hover:bg-band focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              className="back-glyph focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink"
             >
               <CloseIcon className="text-body" />
             </button>
