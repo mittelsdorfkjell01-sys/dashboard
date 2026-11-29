@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
-import Supercluster from "supercluster";
+import Supercluster, { type ClusterProperties, type PointFeature } from "supercluster";
 import type { Spot } from "../lib/types";
 import { spotFeatures, type PublicSpotProperties } from "../lib/publicMap";
 import { EditorialMarkIcon } from "../lib/icons";
@@ -75,7 +75,7 @@ export default function SpotMarks({
   const byId = useMemo(() => new Map(spots.map((spot) => [spot.id, spot])), [spots]);
   const index = useMemo(() => {
     const cluster = new Supercluster<PublicSpotProperties>({ radius: 44, maxZoom: SINGLES_FROM_ZOOM - 1 });
-    cluster.load(spotFeatures(spots) as Supercluster.PointFeature<PublicSpotProperties>[]);
+    cluster.load(spotFeatures(spots) as PointFeature<PublicSpotProperties>[]);
     return cluster;
   }, [spots]);
 
@@ -92,7 +92,7 @@ export default function SpotMarks({
         const [lon, lat] = feature.geometry.coordinates;
         const point = map.project([lon, lat]);
         if (point.x < -60 || point.y < -60 || point.x > width + 60 || point.y > height + 60 || isHidden(map, lon, lat)) return null;
-        const props = feature.properties as Supercluster.ClusterProperties & PublicSpotProperties;
+        const props = feature.properties as ClusterProperties & PublicSpotProperties;
         if (props.cluster) {
           const count = props.point_count;
           const size = count < 10 ? 30 : count < 50 ? 36 : 42;
