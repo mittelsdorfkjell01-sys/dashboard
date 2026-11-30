@@ -12,7 +12,7 @@ shapely==2.2.0
 rasterio==1.4.4
 boto3==1.44.12
 pyproj==3.7.2
-httpx==0.28.1            # Open-Meteo client (Sprint 3 live path) + test client
+httpx==0.29.0            # Open-Meteo client (Sprint 3 live path) + test client
 python-multipart==0.0.34  # multipart/form-data parsing for the hero-image upload
 pillow==13.0.0            # server-side hero-image dimension/format validation
 pillow-avif-plugin==1.6.0 # AVIF encode on upload (falls back to built-in WebP if absent)
