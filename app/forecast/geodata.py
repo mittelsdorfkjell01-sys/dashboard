@@ -125,6 +125,9 @@ class WorldCoverAdapter:
             temporary = target.with_suffix(".part.npz")
             np.savez_compressed(temporary, classes=classes, xs=xs, ys=ys)
             temporary.replace(target)
+        # Rasterio may return flattened coordinates, including in older cached
+        # windows. Restore the pixel grid before applying the metric mask.
+        xs, ys = xs.reshape(classes.shape), ys.reshape(classes.shape)
         crs = analysis_crs(lat, lon)
         transformer = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
         mx, my = transformer.transform(xs, ys)

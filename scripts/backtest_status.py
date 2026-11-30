@@ -13,8 +13,6 @@ import sys
 
 
 WORKFLOWS = (
-    "europe-wind-measurement.yml",
-    "europe-wind-measurement-monitor.yml",
     "tide-worker.yml",
     "weather-verification.yml",
     "weather-shadow.yml",

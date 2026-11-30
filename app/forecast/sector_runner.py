@@ -31,6 +31,11 @@ PRODUCERS = ("gwa", "microscale", "combined")
 
 def _compute(producer: str, spot):
     lat, lon = live_service._spot_coords(spot)
+    return compute_sector_candidate(producer, lat, lon)
+
+
+def compute_sector_candidate(producer: str, lat: float, lon: float):
+    """Compute an offline geography candidate for an explicit coordinate."""
     grid_cell = resolve_grid_cell(lat, lon)["wind"]
     if producer == "gwa":
         from app.forecast.gwa_producer import Era5ReferenceSource, MountedGwaRasterReader, compute_gwa_sectors

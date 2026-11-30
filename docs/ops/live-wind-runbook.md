@@ -456,20 +456,8 @@ Do **not** begin the adaptive Forecast while any of these are true:
 
 # Station capture and catalog scheduling
 
-Non-production raw capture is deliberately separated into two workflows:
-
-```text
-.github/workflows/station-catalog.yml    # DWD/DMI metadata; daily
-.github/workflows/live-wind-capture.yml  # Exact-Run, then DWD/DMI observations; every 10 min
-```
-
-They run the fail-closed `scripts.station_capture_worker` against one explicitly
-named non-production database. The catalog and observation schedules have
-separate enable variables. The observation workflow captures exact GFS/ICON
-assets first and stops on failure; it contains no residual, holdout, LiveWind or
-activation command. Both require a cache-persistence artifact created in a
-different runner job. Bootstrap variables, secrets, pause/restart and first-run
-checks are specified in `docs/ops/live-wind-capture-bootstrap.md`.
+The Europe campaign capture schedules have been retired. The capture worker
+and its isolation checks are documented in `docs/ops/live-wind-capture-bootstrap.md`.
 
 The authenticated `/cron/observations` and `/cron/station-catalog` routes remain
 available to existing deployments, but they are not the proof of a dedicated
