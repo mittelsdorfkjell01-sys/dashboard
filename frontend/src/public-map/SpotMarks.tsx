@@ -87,7 +87,7 @@ export default function SpotMarks({
   const width = container.clientWidth, height = container.clientHeight;
 
   return (
-    <div className="swd-pm-marks" aria-label="Spots auf der Karte">
+    <div className="swd-pm-marks" role="group" aria-label="Spots auf der Karte">
       {features.map((feature) => {
         const [lon, lat] = feature.geometry.coordinates;
         const point = map.project([lon, lat]);

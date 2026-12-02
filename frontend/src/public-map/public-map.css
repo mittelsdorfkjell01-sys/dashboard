@@ -181,6 +181,10 @@
   flex-direction: column;
   gap: 2px;
 }
+/* Plus/minus: on the full-screen map only where a pointer can hover; touch
+   pinches. Embedded maps always show them (two-finger/Ctrl gestures). */
+@media (hover: none) { .swd-pm:not(.is-embedded) .swd-pm-zoom { display: none; } }
+.swd-pm-zoom:disabled { opacity: 0.45; }
 .swd-pm-search { display: grid; place-items: center; width: 44px; height: 44px; color: var(--pm-spot); filter: var(--pm-glyph-halo); }
 .swd-pm-search .swd-inline-search button { width: 44px; height: 44px; border: 0; background: transparent; box-shadow: none; color: inherit; }
 .swd-pm-search .swd-inline-search button svg { width: 22px; height: 22px; }
