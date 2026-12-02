@@ -79,13 +79,20 @@ function visibleBounds(map: MapLibreMap): FieldViewportBounds {
 
 /** Do the drawn field tiles reach every corner of the view? Only when they do
  *  not is a mid-gesture swap worth it (it re-seeds the particles). */
+/** Web-Mercator tile position (fractional) of a longitude / latitude. */
+const tileXf = (lon: number, z: number) => ((lon + 180) / 360) * 2 ** z;
+const tileYf = (lat: number, z: number) => {
+  const rad = (Math.max(-85.0511, Math.min(85.0511, lat)) * Math.PI) / 180;
+  return ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * 2 ** z;
+};
+const tileCol = (lon: number, z: number) => Math.floor(tileXf(lon, z));
+const tileRow = (lat: number, z: number) => Math.floor(tileYf(lat, z));
+
 function coversView(tiles: DecodedFieldTile[], bounds: maplibregl.LngLatBounds): boolean {
   if (!tiles.length) return false;
   const inside = (lon: number, lat: number) => tiles.some(({ header }) => {
-    const n = 2 ** header.z;
-    const x = ((lon + 180) / 360) * n;
-    const rad = (Math.max(-85.0511, Math.min(85.0511, lat)) * Math.PI) / 180;
-    const y = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n;
+    const x = tileXf(lon, header.z);
+    const y = tileYf(lat, header.z);
     return x >= header.x && x <= header.x + 1 && y >= header.y && y <= header.y + 1;
   });
   return inside(bounds.getWest(), bounds.getNorth()) && inside(bounds.getEast(), bounds.getNorth())
@@ -429,8 +436,7 @@ export default function PublicMap({ embedded }: {
       // corners stay uncovered, and re-swapping the same set would re-seed
       // the particles a few times a second.
       const z = source.sourceZoom(map.getZoom());
-      const n = 2 ** z;
-      const key = `${z}/${Math.floor(((bounds.getWest() + 180) / 360) * n)}/${Math.floor(((bounds.getEast() + 180) / 360) * n)}/${Math.round(bounds.getNorth())}/${Math.round(bounds.getSouth())}`;
+      const key = `${z}/${tileCol(bounds.getWest(), z)}-${tileCol(bounds.getEast(), z)}/${tileRow(bounds.getNorth(), z)}-${tileRow(bounds.getSouth(), z)}`;
       if (key === lastKey) return;
       if (source.hasViewportAt(bounds, map.getZoom(), new Date(fieldAt).toISOString(), 0)) { lastKey = key; loadRef.current({ fromCache: true }); }
     };
