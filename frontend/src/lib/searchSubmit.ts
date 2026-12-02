@@ -194,7 +194,16 @@ export function whenLabel(when: WhenValue): string {
     const value = parseCalendarDate(iso);
     return value ? `${value.day}.${value.month}.` : iso;
   };
-  return when.to ? `${fmt(when.from)} – ${fmt(when.to)}` : fmt(when.from);
+  return when.to && when.to !== when.from ? `${fmt(when.from)} – ${fmt(when.to)}` : fmt(when.from);
+}
+
+/**
+ * True once a date range has both ends. The guided search waits for this
+ * before it moves on to the sport step: the first tap is only the start of
+ * the stay, the second its end (tapping the same day twice = one day).
+ */
+export function isCompleteRange(when: WhenValue): boolean {
+  return when?.mode === "range" && !!when.from && !!when.to;
 }
 
 export function searchDateRangeLabel(from?: string | null, to?: string | null): string | null {

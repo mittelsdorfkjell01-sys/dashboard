@@ -14,12 +14,14 @@ import {
   WingIcon,
 } from "../lib/icons";
 import MobileSearchWhen, { WhenToggle, type WhenTab } from "./MobileSearchWhen";
+import { useAdvanceAfterBand } from "./search/RangeBand";
 import { sportLabel } from "../lib/labels";
 import { useRegions, useSpots } from "../lib/hooks";
 import { addRecent } from "../lib/recentSearches";
 import {
   buildSearchParams,
   EMPTY_SEARCH,
+  isCompleteRange,
   loadSearchDraft,
   saveSearchDraft,
   whenLabel,
@@ -100,6 +102,7 @@ export default function MobileSearchSheet({
   const [val, setVal] = useState<SearchValue>(EMPTY_SEARCH);
   // Which accordion section is expanded (null = all collapsed to equal tiles).
   const [section, setSection] = useState<Section>(null);
+  const advance = useAdvanceAfterBand();
   const [whenTab, setWhenTab] = useState<WhenTab>("date");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -170,6 +173,7 @@ export default function MobileSearchSheet({
 
   // Opening always starts a fresh search, fully collapsed (equal-size tiles).
   useEffect(() => {
+    advance.cancel();
     if (open) {
       setVal(loadSearchDraft());
       setSection(null);
@@ -179,7 +183,7 @@ export default function MobileSearchSheet({
       // chunks are recovered centrally by the vite:preloadError handler.
       void import("../pages/SearchResults").catch(() => undefined);
     }
-  }, [open]);
+  }, [open, advance]);
 
   // Mount on open; on close, slide out first and only then unmount and hand
   // focus back to the control that opened the sheet (replaces framer's
@@ -282,14 +286,17 @@ export default function MobileSearchSheet({
 
   // "Alles löschen": clear the search but stay in the sheet (Airbnb-style).
   const reset = () => {
+    advance.cancel();
     setVal(EMPTY_SEARCH);
     saveSearchDraft(null);
     setSection(null);
     setWhenTab("date");
   };
 
-  const toggleSection = (s: Exclude<Section, null>) =>
+  const toggleSection = (s: Exclude<Section, null>) => {
+    advance.cancel(); // a section opened by hand overrides a pending move
     setSection((cur) => (cur === s ? null : s));
+  };
 
   // Switching Datum ↔ flexibel starts that mode fresh (the two are exclusive).
   const changeWhenTab = (t: WhenTab) => {
@@ -607,8 +614,11 @@ export default function MobileSearchSheet({
                   value={val.when}
                   onChange={(when) => {
                     setVal((v) => ({ ...v, when }));
-                    // Guided flow: a concrete date advances to the sport step.
-                    if (when?.mode === "range" && when.from) setSection("which");
+                    // Guided flow: a complete stay (start and end) advances to
+                    // the sport step once its band has run and held a moment;
+                    // the start alone waits for the end.
+                    if (isCompleteRange(when)) advance.schedule(() => setSection("which"));
+                    else advance.cancel();
                   }}
                 />
               </Section>

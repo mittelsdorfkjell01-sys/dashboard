@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import type { WhenValue } from "../lib/searchSubmit";
+import { bandFor, RangeCount, useRangeDrag, useRangeGrow } from "./search/RangeBand";
 
 /**
  * "Wann?" picker for the mobile search sheet (Figma Frames 18/19), controlled
@@ -134,6 +135,10 @@ function DateCalendar({
     return next;
   };
   const weekendStart = addDays(today, (6 - today.getDay() + 7) % 7);
+  const daysInMonth = new Date(year, month0 + 1, 0).getDate();
+  const { handlers, shown, drawn } = useRangeDrag({ from: selectedFrom, to: selectedTo, commit: onPick });
+  const growing = useRangeGrow(selectedFrom, selectedTo, drawn) && !shown.previewing;
+  // Keyboard only: pointer taps and drags are handled on the grid.
   const chooseDate = (iso: string) => {
     if (!selectedFrom || selectedTo) {
       onPick(iso);
@@ -147,7 +152,7 @@ function DateCalendar({
   return (
     <div>
       <div className="mb-4 grid grid-cols-3 gap-2">
-        <button type="button" onClick={() => onPick(dateIso(today))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">Heute</button>
+        <button type="button" onClick={() => onPick(dateIso(today), dateIso(today))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">Heute</button>
         <button type="button" onClick={() => onPick(dateIso(weekendStart), dateIso(addDays(weekendStart, 1)))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">Wochenende</button>
         <button type="button" onClick={() => onPick(dateIso(today), dateIso(addDays(today, 6)))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">7 Tage</button>
       </div>
@@ -180,26 +185,36 @@ function DateCalendar({
               </span>
             ))}
           </div>
-          <div className="grid grid-cols-7">
+          {/* touch-none: a finger pressed on a day slides across the days to
+              draw the stay instead of scrolling the sheet. */}
+          <div className="grid touch-none select-none grid-cols-7" {...handlers}>
             {monthCells(year, month0).map((day, i) => {
                 if (day === null) return <span key={`e-${i}`} />;
                 const iso = isoOf(year, month0, day);
                 const isPast =
                   year === todayY && month0 === todayM && day < todayD;
-                const isSelected = iso === selectedFrom || iso === selectedTo;
-                const isInRange = Boolean(selectedFrom && selectedTo && iso > selectedFrom && iso < selectedTo);
+                const isSelected = iso === shown.from || iso === shown.to;
+                const isInRange = Boolean(shown.from && shown.to && iso > shown.from && iso < shown.to);
+                const { band, day: bandDay } = bandFor({
+                  iso, from: shown.from, to: shown.to, col: i % 7,
+                  firstOfMonth: day === 1, lastOfMonth: day === daysInMonth, growing,
+                });
                 return (
-                  <div key={iso} className="flex justify-center py-0.5">
+                  <div key={iso} className="relative flex justify-center py-0.5">
+                    {band}
                     <button
                       type="button"
+                      data-iso={iso}
                       disabled={isPast}
-                      onClick={() => chooseDate(iso)}
+                      onClick={(event) => { if (event.detail === 0) chooseDate(iso); }}
                       aria-label={`${day}. ${MONTHS_FULL[month0]} ${year}`}
-                      className={`grid h-11 w-11 place-items-center rounded-full text-ui transition-[background-color,color,transform] active:scale-[0.9] ${
+                      aria-pressed={isSelected || isInRange}
+                      style={bandDay.edgeStyle}
+                      className={`relative z-[1] grid h-11 w-11 place-items-center rounded-full text-ui transition-[background-color,color,transform] active:scale-[0.9] ${
                         isSelected
-                          ? "bg-teal font-semibold text-white"
+                          ? `bg-teal font-semibold text-white ${bandDay.arriving ? "swd-range-fill" : ""}`
                           : isInRange
-                            ? "bg-band font-medium text-ink"
+                            ? "font-medium text-ink"
                           : isPast
                             ? "cursor-default text-ink/25 active:scale-100"
                             : "text-ink hover:bg-band"
@@ -211,6 +226,7 @@ function DateCalendar({
                 );
               })}
             </div>
+            <RangeCount from={shown.from} to={shown.to} growing={growing} />
           </div>
     </div>
   );
