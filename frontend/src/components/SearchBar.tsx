@@ -17,12 +17,14 @@ import { addRecent } from "../lib/recentSearches";
 import { useRegions, useSpots } from "../lib/hooks";
 import {
   buildSearchParams,
+  isCompleteRange,
   loadSearchDraft,
   saveSearchDraft,
   whenLabel,
   type SearchValue,
   type WhereSelection,
 } from "../lib/searchSubmit";
+import { useAdvanceAfterBand } from "./search/RangeBand";
 
 type Segment = "where" | "when" | "which";
 
@@ -93,7 +95,10 @@ export default function SearchBar({
     left: number;
     width: number;
   } | null>(null);
-  const [open, setOpen] = useState<Segment>("where");
+  const [open, setOpenNow] = useState<Segment>("where");
+  // A step opened by hand overrides a pending move to "Welche Sportart?".
+  const advance = useAdvanceAfterBand();
+  const setOpen = (seg: Segment) => { advance.cancel(); setOpenNow(seg); };
   const [val, setVal] = useState<SearchValue>(() => loadSearchDraft());
   const [whenTab, setWhenTab] = useState<WhenTab>("date");
 
@@ -545,8 +550,11 @@ export default function SearchBar({
                               value={val.when}
                               onChange={(when) => {
                                 setVal((v) => ({ ...v, when }));
-                                // Guided flow: a concrete date advances to sport.
-                                if (when?.mode === "range" && when.from) setOpen("which");
+                                // Guided flow: a complete stay (start and end)
+                                // advances to sport once its band has run and
+                                // held a moment; the start alone waits for the end.
+                                if (isCompleteRange(when)) advance.schedule(() => setOpenNow("which"));
+                                else advance.cancel();
                               }}
                             />
                           </div>
