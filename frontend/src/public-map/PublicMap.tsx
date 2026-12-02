@@ -33,7 +33,8 @@ import ModeSwitch from "./ModeSwitch";
 import SpotBar from "./SpotBar";
 import SpotMarks, { spotValue } from "./SpotMarks";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
-import { TAP_PIN_SVG } from "../lib/mapMarks";
+import MapPins from "./MapPins";
+import { warmCoarserTiles } from "./tileWarmup";
 import "./public-map.css";
 
 /** Shared URL zoom is Leaflet's 256px convention; MapLibre's world is 512px. */
@@ -74,6 +75,32 @@ function spotSourceLabel(generatedAt?: string): string {
 function visibleBounds(map: MapLibreMap): FieldViewportBounds {
   const bounds = map.getBounds();
   return { west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() };
+}
+
+/** Do the drawn field tiles reach every corner of the view? Only when they do
+ *  not is a mid-gesture swap worth it (it re-seeds the particles). */
+function coversView(tiles: DecodedFieldTile[], bounds: maplibregl.LngLatBounds): boolean {
+  if (!tiles.length) return false;
+  const inside = (lon: number, lat: number) => tiles.some(({ header }) => {
+    const n = 2 ** header.z;
+    const x = ((lon + 180) / 360) * n;
+    const rad = (Math.max(-85.0511, Math.min(85.0511, lat)) * Math.PI) / 180;
+    const y = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * n;
+    return x >= header.x && x <= header.x + 1 && y >= header.y && y <= header.y + 1;
+  });
+  return inside(bounds.getWest(), bounds.getNorth()) && inside(bounds.getEast(), bounds.getNorth())
+    && inside(bounds.getWest(), bounds.getSouth()) && inside(bounds.getEast(), bounds.getSouth());
+}
+
+/** The bounds `factor` times as wide and tall around the same centre. */
+function widen(bounds: maplibregl.LngLatBounds, factor: number): maplibregl.LngLatBounds {
+  const center = bounds.getCenter();
+  const halfLon = ((bounds.getEast() - bounds.getWest()) / 2) * factor;
+  const halfLat = ((bounds.getNorth() - bounds.getSouth()) / 2) * factor;
+  return new maplibregl.LngLatBounds(
+    [Math.max(-180, center.lng - halfLon), Math.max(-85, center.lat - halfLat)],
+    [Math.min(180, center.lng + halfLon), Math.min(85, center.lat + halfLat)],
+  );
 }
 
 function allowsPrefetch(): boolean {
@@ -127,6 +154,8 @@ export default function PublicMap({ embedded }: {
   const initialSpot = useRef(urlQuery.get("spot") ?? undefined);
 
   const [mode, setModeState] = useState<ExplorerMode>(initialUrl.current.mode);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
   const product: "wind" | "waves" = mode === "waves" ? "waves" : "wind";
   const [component, setComponent] = useState<WaveComponent>("total");
   const [layers, setLayers] = useState<Layers>(() => ({
@@ -145,7 +174,6 @@ export default function PublicMap({ embedded }: {
   const maskRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
-  const [viewTick, setViewTick] = useState(0);
   const [viewport, setViewport] = useState<{ center: [number, number]; bounds: FieldViewportBounds }>();
   const layersRef = useRef<{ field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; names?: MapLibreMap; mask?: MapLibreMap }>({});
 
@@ -172,7 +200,9 @@ export default function PublicMap({ embedded }: {
       ground.touchZoomRotate.disableRotation();
       names = new maplibregl.Map({
         container: namesRef.current, style: namesStyle(viewRef.current), ...camera,
-        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, interactive: false, renderWorldCopies: false, fadeDuration: 0,
+        // Names fade in and out as they win or lose their place (2026-12-02;
+        // before 0, so labels blinked on every zoom step).
+        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, interactive: false, renderWorldCopies: false, fadeDuration: 180,
       });
       // Hidden water mask (white = sea) that cuts the wave colour at the real
       // coastline; its pixels are read by the field layer, hence preserved.
@@ -187,11 +217,6 @@ export default function PublicMap({ embedded }: {
     }
     layersRef.current.names = names;
     layersRef.current.mask = mask;
-    let frame = 0;
-    const tick = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => { frame = 0; setViewTick((value) => value + 1); });
-    };
     // Start once the STYLE is ready, not on "load": "load" also waits for
     // every first tile, and a height tile that never answers (blocked
     // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
@@ -216,13 +241,18 @@ export default function PublicMap({ embedded }: {
       // and the water mask sat offset from the ground ("der Umriss verschiebt sich").
       const view = { center: ground.getCenter(), zoom: ground.getZoom(), padding: ground.getPadding() };
       names.jumpTo(view);
-      mask.jumpTo(view);
-      tick();
+      // The water mask only matters on the wave map; elsewhere it stays put
+      // instead of rendering a third map on every frame (2026-12-02). It is
+      // brought to the camera when the wave map opens.
+      if (modeRef.current === "waves") mask.jumpTo(view);
     });
-    const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); names.resize(); mask.resize(); tick(); }));
+    const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); names.resize(); mask.resize(); }));
     resize.observe(groundRef.current);
+    // Coarser ground and relief tiles are fetched ahead while the map idles,
+    // so zooming out finds them in the cache (2026-12-02).
+    const stopWarming = warmCoarserTiles(ground, ["base", "dem", "imagery"], allowsPrefetch);
     return () => {
-      cancelAnimationFrame(frame);
+      stopWarming();
       resize.disconnect();
       layersRef.current.particles?.destroy();
       layersRef.current.arrows?.destroy();
@@ -304,7 +334,7 @@ export default function PublicMap({ embedded }: {
   const tilesRef = useRef<DecodedFieldTile[]>([]);
   const requestRef = useRef<AbortController | null>(null);
   const paintRef = useRef<() => void>(() => undefined);
-  const loadRef = useRef<() => void>(() => undefined);
+  const loadRef = useRef<(options?: { fromCache?: boolean }) => void>(() => undefined);
 
   const drawField = useCallback(() => {
     const { field } = layersRef.current;
@@ -333,13 +363,15 @@ export default function PublicMap({ embedded }: {
     if (matches) arrows?.setData(current, product, component, transitionRef.current);
   };
 
-  loadRef.current = () => {
+  // `fromCache`: a mid-gesture swap — only the tiles of the view itself, all
+  // already decoded, and no prefetching from inside a pan.
+  loadRef.current = ({ fromCache = false } = {}) => {
     if (!map || !source || mode === "spots" || fieldAt === undefined) return;
     requestRef.current?.abort();
     const controller = new AbortController();
     requestRef.current = controller;
     const validAt = new Date(fieldAt).toISOString();
-    const buffer = allowsPrefetch() ? 1 : 0;
+    const buffer = !fromCache && allowsPrefetch() ? 1 : 0;
     const cached = source.hasViewportAt(map.getBounds(), map.getZoom(), validAt, buffer);
     if (!cached) layersRef.current.arrows?.setLoading(true);
     source.loadViewportAt(map.getBounds(), map.getZoom(), validAt, controller.signal, buffer)
@@ -350,8 +382,12 @@ export default function PublicMap({ embedded }: {
         paintRef.current();
         transitionRef.current = "smooth";
         setMapError(null);
+        if (fromCache) return;
         const next = hours.find((hour) => hour > fieldAt);
         if (next && allowsPrefetch()) void source.prefetchViewport(map.getBounds(), map.getZoom(), new Date(next).toISOString(), buffer);
+        // The coarser field for this hour too (2026-12-02): zooming out then
+        // swaps to cached tiles mid-gesture instead of loading after it.
+        if (allowsPrefetch()) for (const step of [1, 2]) void source.prefetchViewport(widen(map.getBounds(), 2 ** step), map.getZoom() - step, validAt, 0);
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
@@ -376,11 +412,40 @@ export default function PublicMap({ embedded }: {
     // has, so the coast cut never trails behind a pan.
     const mask = layersRef.current.mask;
     const onMaskRender = () => { if (mode === "waves") { drawField(); layersRef.current.arrows?.refresh(); } };
-    map.on("move", drawField);
+    // Mid-gesture (2026-12-02): when the tiles for the view under the finger
+    // are already cached (prefetched coarser levels), switch to them right
+    // away instead of after the gesture — no network, a few times a second.
+    let lastSwap = 0;
+    let lastKey = "";
+    const onMove = () => {
+      drawField();
+      if (mode === "spots" || !source || fieldAt === undefined) return;
+      const now = performance.now();
+      if (now - lastSwap < 180) return;
+      lastSwap = now;
+      const bounds = map.getBounds();
+      if (coversView(tilesRef.current, bounds)) return;
+      // Once per distinct set of tiles: at the edge of the model's domain the
+      // corners stay uncovered, and re-swapping the same set would re-seed
+      // the particles a few times a second.
+      const z = source.sourceZoom(map.getZoom());
+      const n = 2 ** z;
+      const key = `${z}/${Math.floor(((bounds.getWest() + 180) / 360) * n)}/${Math.floor(((bounds.getEast() + 180) / 360) * n)}/${Math.round(bounds.getNorth())}/${Math.round(bounds.getSouth())}`;
+      if (key === lastKey) return;
+      if (source.hasViewportAt(bounds, map.getZoom(), new Date(fieldAt).toISOString(), 0)) { lastKey = key; loadRef.current({ fromCache: true }); }
+    };
+    map.on("move", onMove);
     map.on("moveend", onMoveEnd);
     mask?.on("render", onMaskRender);
-    return () => { map.off("move", drawField); map.off("moveend", onMoveEnd); mask?.off("render", onMaskRender); };
-  }, [map, mode, drawField]);
+    return () => { map.off("move", onMove); map.off("moveend", onMoveEnd); mask?.off("render", onMaskRender); };
+  }, [map, mode, drawField, source, fieldAt]);
+
+  // The mask only follows the camera on the wave map; catch it up on entry.
+  useEffect(() => {
+    const mask = layersRef.current.mask;
+    if (!map || !mask || mode !== "waves") return;
+    mask.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), padding: map.getPadding() });
+  }, [map, mode]);
 
   // The overview without a shared camera frames the catalogue once.
   const framed = useRef(false);
@@ -418,8 +483,6 @@ export default function PublicMap({ embedded }: {
     return () => window.removeEventListener("popstate", onPop);
   }, [map]);
 
-  const modeRef = useRef(mode);
-  modeRef.current = mode;
 
   // Karte / Luftbild and the globe: every map of the stack takes the new
   // style (the projection lives in it). The globe flies out to the whole
@@ -553,9 +616,7 @@ export default function PublicMap({ embedded }: {
   const unavailable = mode !== "spots" && !manifest && manifestState.status !== "loading";
   const weather = mode !== "spots";
   const barOpen = mode === "spots" && Boolean(selectedSpot);
-  const userPoint = user && map ? map.project(user) : null;
   const wavesTiles = tilesAre(tiles, product) ? tiles : [];
-  void viewTick;
 
   return (
     <main data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
@@ -578,18 +639,9 @@ export default function PublicMap({ embedded }: {
       <div ref={maskRef} className="swd-pm-mask" aria-hidden="true" />
 
       {map && (
-        <SpotMarks map={map} viewTick={viewTick} spots={spots} mode={mode} selectedId={selectedSpot?.id} originsMixed={originsMixed} onSelect={selectSpot} />
+        <SpotMarks map={map} spots={spots} mode={mode} selectedId={selectedSpot?.id} originsMixed={originsMixed} onSelect={selectSpot} />
       )}
-      {userPoint && <span className="swd-pm-user" style={{ transform: `translate(${userPoint.x}px, ${userPoint.y}px)` }} aria-hidden="true" />}
-
-      {selectedPoint && map && (() => {
-        const at = map.project([selectedPoint.lng, selectedPoint.lat]);
-        return (
-          <span key={`${selectedPoint.lng},${selectedPoint.lat}`} className="swd-pm-tapmark" style={{ transform: `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` }} aria-hidden="true">
-            <span className="swd-mark-tap" dangerouslySetInnerHTML={{ __html: TAP_PIN_SVG }} />
-          </span>
-        );
-      })()}
+      {map && <MapPins map={map} user={user} tapped={selectedPoint} />}
 
       {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label="Zurück" onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
       {/* A map opened from a spot (`toggle=0`) offers the weather only. */}

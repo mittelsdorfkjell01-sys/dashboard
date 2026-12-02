@@ -10,6 +10,7 @@ import { bearingOf, sampleTiles, waveReading, windReading, type WaveComponent } 
 import { CALM_KN } from "./ArrowLayer";
 import { isHidden } from "./mapStyle";
 import { sportGlyphSrc } from "../lib/mapMarks";
+import { useMapFrame } from "./useMapFrame";
 
 /** Groups dissolve into single spots from this shared (Leaflet) zoom on. */
 const SINGLES_FROM_ZOOM = 8;
@@ -56,7 +57,6 @@ export function spotValue(spot: Spot, tiles: DecodedFieldTile[], mode: ExplorerM
  */
 export default function SpotMarks({
   map,
-  viewTick,
   spots,
   mode,
   selectedId,
@@ -64,8 +64,6 @@ export default function SpotMarks({
   onSelect,
 }: {
   map: MapLibreMap;
-  /** Bumped on every camera frame; the marks re-project from it. */
-  viewTick: number;
   spots: Spot[];
   mode: ExplorerMode;
   selectedId?: string;
@@ -79,7 +77,8 @@ export default function SpotMarks({
     return cluster;
   }, [spots]);
 
-  void viewTick;
+  // Re-projects on every camera frame, on its own (2026-12-02).
+  useMapFrame(map);
   const zoom = map.getZoom() + 1; // shared (Leaflet) convention
   const bounds = map.getBounds();
   const container = map.getContainer();
