@@ -231,8 +231,9 @@ test("the forecast tile shows no coordinates or reading line and Jetzt jumps bac
   await expect(now).toHaveAttribute("aria-pressed", "true");
 });
 
-// 2026-11-28: the landing and results pages open the Spots tab only; a spot's
-// Daten tab opens Wind and Wellen only.
+// A spot's Daten tab opens Wind and Wellen only. `only=spots` (what landing
+// and results linked to from 2026-11-28 to 2026-12-01) is still honoured for
+// links shared in that time; new links carry it no longer.
 test("only=spots offers no mode switch; toggle=0 offers Wind and Wellen", async ({ page }) => {
   await mockBackend(page, undefined, true, { validTimes: HOURS });
   await page.goto("/map?mode=spots&only=spots&lat=54&lon=10&z=7");

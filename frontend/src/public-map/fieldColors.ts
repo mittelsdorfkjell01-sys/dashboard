@@ -69,9 +69,16 @@ export const css = (c: RGB) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 // 2026-11-21 ("die Karte ist nicht gut sichtbar … Wellen-Kontrast auf 50 %"):
 // both ramps lowered so coastlines, places and land stay readable through the
 // colour; the wave field covers at most 50 % (was ~90 %).
+// 2026-12-02 ("wenn die Windfarben drüber liegen, sieht es gräulich,
+// grünlich aus"): at 22–47 % the house colours mixed with the sand-grey land
+// into grey (7.5 kn → rgb 171,175,172) and grey-green (17.5 kn → 150,164,141).
+// The field now covers 43–82 % and reaches full strength at 25 kn, so the
+// colour reads as the house colour; relief, coastline and names are drawn
+// ABOVE it (mapStyle namesStyle) so the land stays readable — the reason the
+// ramp had been lowered on 2026-11-21.
 export function windAlpha(knots: number, dark: boolean): number {
-  const share = Math.min(1, Math.max(0, knots) / 35);
-  return Math.round(dark ? 90 + share * 70 : 55 + share * 65);
+  const share = Math.min(1, Math.max(0, knots) / 25);
+  return Math.round(dark ? 125 + share * 90 : 110 + share * 100);
 }
 export function waveAlpha(metres: number, dark: boolean): number {
   const share = Math.min(1, Math.sqrt(Math.max(0, metres) / 4));
