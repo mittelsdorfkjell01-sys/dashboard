@@ -557,9 +557,16 @@ export default function PublicMap({ embedded }: {
   const wavesTiles = tilesAre(tiles, product) ? tiles : [];
   void viewTick;
 
+  // Embedded in a page (landing, results, region) the map is a section of
+  // that page with its own sub-heading; only the full-screen /map is the
+  // page's main landmark with its h1 (2026-12-02: before, an embedded map
+  // added a second <main> and <h1>).
+  const Root = embedded ? "section" : "main";
+  const Title = embedded ? "h2" : "h1";
+
   return (
-    <main data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
-      <h1 id="swd-pm-title" className="sr-only">Karte: Spots, Wind und Wellen</h1>
+    <Root data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
+      <Title id="swd-pm-title" className="sr-only">Karte: Spots, Wind und Wellen</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
       <p id="public-map-help" className="sr-only">
@@ -741,6 +748,6 @@ export default function PublicMap({ embedded }: {
           />
         )}
       </div>
-    </main>
+    </Root>
   );
 }
