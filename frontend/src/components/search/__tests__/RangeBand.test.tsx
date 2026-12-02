@@ -45,20 +45,23 @@ describe("stay band (Z1)", () => {
 });
 
 describe("day count under the calendar", () => {
-  const text = (from?: string, to?: string) => renderToStaticMarkup(<RangeCount from={from} to={to} />).replace(/<[^>]+>/g, "");
+  // The count is the only bold part; the rest of the line follows it.
+  const line = (from?: string, to?: string) => renderToStaticMarkup(<RangeCount from={from} to={to} />);
+  const bold = (n: string) => `tabular-nums text-ink">${n}</span>`;
 
   it("counts both ends of the stay", () => {
-    expect(text("2026-12-04", "2026-12-07")).toBe("4 Tage ausgewählt");
+    expect(line("2026-12-04", "2026-12-07")).toContain(`${bold("4 Tage")} ausgewählt</p>`);
   });
 
   it("says one day for a single day and asks for the departure while it is open", () => {
-    expect(text("2026-12-04", "2026-12-04")).toBe("1 Tag ausgewählt");
-    expect(text("2026-12-04")).toBe("1 Tag ausgewählt · Abreise wählen");
+    expect(line("2026-12-04", "2026-12-04")).toContain(`${bold("1 Tag")} ausgewählt</p>`);
+    expect(line("2026-12-04")).toContain(`${bold("1 Tag")} ausgewählt · Abreise wählen</p>`);
   });
 
   it("keeps its line but says nothing before a day is chosen", () => {
-    expect(text()).toBe("");
-    expect(renderToStaticMarkup(<RangeCount />)).toContain("min-h-6");
+    const empty = line();
+    expect(empty).toContain("min-h-6");
+    expect(empty).not.toContain("ausgewählt");
   });
 
   it("orders a stay dragged backwards", () => {
