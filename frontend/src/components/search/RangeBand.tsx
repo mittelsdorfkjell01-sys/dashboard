@@ -4,7 +4,7 @@
 // (250 ms in all) and the departure fills as the band arrives; the guided
 // search then holds a moment before it opens "Welche Sportart?".
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactElement } from "react";
 
 /** The band's whole run, spread evenly over the days of the stay. */
 export const RANGE_GROW_MS = 250;
@@ -237,7 +237,7 @@ export function bandFor({
   firstOfMonth: boolean;
   lastOfMonth: boolean;
   growing: boolean;
-}): { band: JSX.Element | null; day: BandDay } {
+}): { band: ReactElement | null; day: BandDay } {
   const isFrom = iso === from;
   const isTo = iso === to;
   const day: BandDay = { edge: isFrom || isTo, arriving: false };

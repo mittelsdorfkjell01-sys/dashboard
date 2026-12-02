@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { bandFor, ordered, RangeCount, RANGE_GROW_MS, RANGE_HOLD_MS, rangeAdvanceDelay, stayLength } from "../RangeBand";
 
@@ -7,7 +8,7 @@ import { bandFor, ordered, RangeCount, RANGE_GROW_MS, RANGE_HOLD_MS, rangeAdvanc
 const stay = { from: "2026-12-04", to: "2026-12-07" };
 const at = (iso: string, col: number, growing = false, extra: Partial<Parameters<typeof bandFor>[0]> = {}) =>
   bandFor({ iso, ...stay, col, firstOfMonth: false, lastOfMonth: false, growing, ...extra });
-const html = (el: JSX.Element | null) => (el ? renderToStaticMarkup(el) : "");
+const html = (el: ReactElement | null) => (el ? renderToStaticMarkup(el) : "");
 
 describe("stay band (Z1)", () => {
   it("counts both ends of the stay", () => {
