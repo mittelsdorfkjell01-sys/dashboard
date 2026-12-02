@@ -104,8 +104,9 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }):
   return projection(style, view);
 }
 
-/** Names only, drawn above the field. Country names at low zoom, towns from
- *  6, villages from 10 — sparse, because the spot marks also need room. */
+/** Names only, drawn above the field. Countries at low zoom, cities from
+ *  4.5, towns from 7, villages from 10 (canvas zoom) — sparse, because the
+ *  spot marks also need room. */
 export function namesStyle(view: GroundView = { ground: "map", globe: false }): StyleSpecification {
   const n = NAMES[view.ground];
   const halo = { "text-halo-color": n.halo, "text-halo-width": n.haloWidth };
@@ -128,27 +129,39 @@ export function namesStyle(view: GroundView = { ground: "map", globe: false }): 
       // The coastline ABOVE the colour field, so the land stays readable
       // under a full wind field (2026-11-20).
       { id: "coastline", type: "line", source: "base", "source-layer": "water", paint: { "line-color": n.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 10, 0.8] }, layout: { visibility: "none" } },
+      // Names (2026-12-02, "die Texte sind noch nicht optimal"): a clearer
+      // hierarchy — country < city < town < village — that grows with the
+      // zoom, cities from far out and towns a step later, and the higher-
+      // ranked place wins when two collide (`rank`, OpenMapTiles), so a
+      // capital is never pushed out by a village. Still no halo (2026-11-21).
       {
-        id: "water-name", type: "symbol", source: "base", "source-layer": "water_name", minzoom: 4,
-        layout: { "text-field": NAME, "text-font": FONT_ITALIC, "text-size": 12, "text-max-width": 8 },
+        id: "water-name", type: "symbol", source: "base", "source-layer": "water_name", minzoom: 3,
+        filter: ["any", [">=", ["zoom"], 6], classIn("ocean", "sea")],
+        layout: { "text-field": NAME, "text-font": FONT_ITALIC, "text-size": ["interpolate", ["linear"], ["zoom"], 3, 11, 8, 13], "text-max-width": 8, "text-letter-spacing": 0.04, "text-padding": 6 },
         paint: { "text-color": n.water, ...halo },
       },
       {
         id: "country", type: "symbol", source: "base", "source-layer": "place", maxzoom: 6,
         filter: classIn("country"),
-        layout: { "text-field": NAME, "text-font": FONT, "text-size": 12, "text-transform": "uppercase", "text-letter-spacing": 0.12, "text-max-width": 7 },
+        layout: { "text-field": NAME, "text-font": FONT, "text-size": ["interpolate", ["linear"], ["zoom"], 2, 10, 5, 13], "text-transform": "uppercase", "text-letter-spacing": 0.12, "text-max-width": 7, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 6 },
         paint: { "text-color": n.country, ...halo },
       },
       {
-        id: "town", type: "symbol", source: "base", "source-layer": "place", minzoom: 6,
-        filter: classIn("city", "town"),
-        layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": ["interpolate", ["linear"], ["zoom"], 6, 11, 12, 14], "text-max-width": 8 },
+        id: "city", type: "symbol", source: "base", "source-layer": "place", minzoom: 4.5,
+        filter: classIn("city"),
+        layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": ["interpolate", ["linear"], ["zoom"], 4.5, 11, 8, 14, 12, 16], "text-max-width": 8, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 4 },
+        paint: { "text-color": n.town, ...halo },
+      },
+      {
+        id: "town", type: "symbol", source: "base", "source-layer": "place", minzoom: 7,
+        filter: classIn("town"),
+        layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": ["interpolate", ["linear"], ["zoom"], 7, 11, 12, 14], "text-max-width": 8, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 4 },
         paint: { "text-color": n.town, ...halo },
       },
       {
         id: "village", type: "symbol", source: "base", "source-layer": "place", minzoom: 10,
         filter: classIn("village"),
-        layout: { "text-field": NAME, "text-font": FONT, "text-size": 12, "text-max-width": 8 },
+        layout: { "text-field": NAME, "text-font": FONT, "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 13, 13], "text-max-width": 8, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 4 },
         paint: { "text-color": n.village, ...halo },
       },
     ],
