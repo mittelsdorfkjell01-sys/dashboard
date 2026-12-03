@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import { useTranslation } from "react-i18next";
 import {
@@ -7,6 +7,7 @@ import {
   Outlet,
   RouterProvider,
   type RouteObject,
+  useLocation,
 } from "react-router-dom";
 import "./index.css";
 import { LenisProvider } from "./lib/lenis";
@@ -21,7 +22,7 @@ import { PrefsProvider } from "./context/PrefsContext";
 import { SpotOriginProvider } from "./context/SpotOriginContext";
 import { initializeTheme } from "./lib/theme";
 // Side-effect import: initialises i18next before the first component renders.
-import "./lib/i18n";
+import { DEFAULT_LOCALE, preferredLocale } from "./lib/i18n";
 
 initializeTheme();
 
@@ -81,6 +82,12 @@ function RouteFallback() {
  */
 function LocaleOutlet() {
   const { i18n } = useTranslation();
+  const admin = useLocation().pathname.startsWith("/admin");
+  // The admin answers German; leaving it restores the reader's own language.
+  useEffect(() => {
+    const wanted = admin ? DEFAULT_LOCALE : preferredLocale();
+    if (i18n.resolvedLanguage !== wanted) void i18n.changeLanguage(wanted);
+  }, [admin, i18n]);
   return <Outlet key={i18n.resolvedLanguage} />;
 }
 

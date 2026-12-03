@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ApiError, setCommentUpvote } from "../lib/api";
+import { t } from "i18next";
 
 /** `stacked` puts the count under the arrow, for a vote that stands in its
  *  own column at the right edge of a comment (the way a feed places it). */
@@ -41,7 +42,7 @@ export default function UpvoteButton({ kind, id, count, active, stacked = false 
     } catch (err) {
       setValue(before.value);
       setPressed(before.pressed);
-      setError(err instanceof ApiError ? err.message : "Upvote fehlgeschlagen.");
+      setError(err instanceof ApiError ? err.message : t("ui.upvoteFailed"));
     } finally {
       setBusy(false);
     }

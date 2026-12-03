@@ -1,5 +1,6 @@
 import { isRouteErrorResponse, useRouteError } from "react-router-dom";
 import ErrorFallback from "./ErrorFallback";
+import { t } from "i18next";
 
 /**
  * Route-level error element: React Router renders this instead of a blank screen
@@ -10,11 +11,11 @@ export default function RouteError() {
   const status = isRouteErrorResponse(err) ? err.status : null;
   return (
     <ErrorFallback
-      title={status ? `Fehler ${status}` : "Etwas ist schiefgelaufen"}
+      title={status ? t("ui.errorStatus", { status }) : t("ui.somethingWrong")}
       detail={
         status === 404
-          ? "Diese Seite gibt es nicht."
-          : "Es ist ein unerwarteter Fehler aufgetreten. Bitte lade die Seite neu."
+          ? t("ui.pageMissing")
+          : t("ui.unexpectedReload")
       }
     />
   );

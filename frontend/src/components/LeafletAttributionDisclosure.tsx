@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from "react";
 import { InfoIcon } from "../lib/icons";
+import { t } from "i18next";
 
 type AttributionSource = "carto" | "esri" | "openfreemap";
 
@@ -88,7 +89,7 @@ export default function LeafletAttributionDisclosure({
           )}
           {heights && (
             <>
-              {" "}· Höhen und Meerestiefen:{" "}
+              {t("ui.heights")}
               <a className="underline underline-offset-2" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">
                 Mapzen Terrain Tiles
               </a>
@@ -100,10 +101,10 @@ export default function LeafletAttributionDisclosure({
       <button
         ref={buttonRef}
         type="button"
-        aria-label={open ? "Kartenquellen ausblenden" : "Kartenquellen anzeigen"}
+        aria-label={open ? t("ui.hideSources") : t("ui.showSources")}
         aria-expanded={open}
         aria-controls={panelId}
-        title={open ? "Kartenquellen ausblenden" : "Kartenquellen anzeigen"}
+        title={open ? t("ui.hideSources") : t("ui.showSources")}
         onClick={() => setOpen((current) => !current)}
         className="swd-map-sources-glyph pointer-events-auto grid h-11 w-11 shrink-0 place-items-center rounded-full transition-transform duration-fast active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transform-none"
       >
