@@ -784,6 +784,7 @@ export const de = {
     hideSources: "Kartenquellen ausblenden",
     showSources: "Kartenquellen anzeigen",
     back: "Zurück",
+    legalGermanOnly: "Diese Seite gibt es nur auf Deutsch. Der deutsche Text ist die verbindliche Fassung.",
   },
   gallery: {
     open: "Fotogalerie öffnen",

@@ -3,6 +3,7 @@ import LandingHeader from "../components/LandingHeader";
 import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
 import ScrollBackButton from "../components/ScrollBackButton";
+import LegalLanguageNote from "../components/LegalLanguageNote";
 import { DATENSCHUTZ_SECTIONS, legalTitle, type DatenschutzSectionId } from "../lib/infoSections";
 
 /**
@@ -30,6 +31,7 @@ export default function Datenschutz() {
         <h1 className="break-words text-title font-semibold leading-tight text-ink [hyphens:auto]">
           Datenschutzerklärung
         </h1>
+        <LegalLanguageNote />
         <div className="mt-5 space-y-7 text-ui leading-relaxed text-ink-soft">
           <p>
             Diese Erklärung beschreibt, welche personenbezogenen Daten beim Besuch und bei der Nutzung

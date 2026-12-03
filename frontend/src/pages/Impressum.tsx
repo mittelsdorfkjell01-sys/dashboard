@@ -2,6 +2,7 @@ import LandingHeader from "../components/LandingHeader";
 import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
 import ScrollBackButton from "../components/ScrollBackButton";
+import LegalLanguageNote from "../components/LegalLanguageNote";
 import { IMPRESSUM_SECTIONS, legalTitle } from "../lib/infoSections";
 
 const legal = {
@@ -22,6 +23,7 @@ export default function Impressum() {
         <PageBackLink className="mb-2" />
         <ScrollBackButton />
         <h1 className="text-title font-semibold leading-tight text-ink">Impressum</h1>
+        <LegalLanguageNote />
         <div className="mt-5 space-y-4 text-ui leading-relaxed text-ink-soft">
           <h2 id="angaben" className="scroll-mt-24 text-body font-semibold text-ink">{legalTitle(IMPRESSUM_SECTIONS, "angaben")}</h2>
           <p>

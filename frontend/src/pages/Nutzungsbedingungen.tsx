@@ -5,6 +5,7 @@ import LandingHeader from "../components/LandingHeader";
 import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
 import ScrollBackButton from "../components/ScrollBackButton";
+import LegalLanguageNote from "../components/LegalLanguageNote";
 import { TERMS_ACCESSIBILITY_ANCHOR, TERMS_SECTIONS, legalTitle, type TermsSectionId } from "../lib/infoSections";
 
 /**
@@ -33,6 +34,7 @@ export default function Nutzungsbedingungen() {
         <h1 className="break-words text-title font-semibold leading-tight text-ink [hyphens:auto]">
           Nutzungsbedingungen
         </h1>
+        <LegalLanguageNote />
         <div className="mt-5 space-y-7 text-ui leading-relaxed text-ink-soft">
           <p>
             Diese Nutzungsbedingungen regeln die Nutzung von Surfwinddata, insbesondere des Kontos und

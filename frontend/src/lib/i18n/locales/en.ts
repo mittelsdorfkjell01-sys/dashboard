@@ -533,6 +533,7 @@ export const en = {
     hideSources: "Hide map sources",
     showSources: "Show map sources",
     back: "Back",
+    legalGermanOnly: "This page is available in German only. The German text is the binding version.",
   },
   gallery: {
     open: "Open photo gallery",
