@@ -57,6 +57,10 @@ export function useSpots(
         storageKey: "swd.public-spots.v1",
         maxAgeMs: 7 * 24 * 60 * 60 * 1000,
       } : null,
+    // A catalogue fetched minutes ago is reused when a second view mounts
+    // (2026-12-02: the landing page's embedded map and its "Alle Spots" grid
+    // share one request instead of fetching 500 spots twice).
+    { revalidateOnMount: "stale" },
   );
   const data = useMemo(
     () => (spots.data ? adaptSpots(spots.data, new Map()) : null),

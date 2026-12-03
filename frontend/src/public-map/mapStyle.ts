@@ -120,11 +120,22 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }):
 export function namesStyle(view: GroundView = { ground: "map", globe: false }): StyleSpecification {
   const n = NAMES[view.ground];
   const halo = { "text-halo-color": n.halo, "text-halo-width": n.haloWidth };
+  const sources: StyleSpecification["sources"] = { base: { type: "vector", url: TILES_URL } };
+  const relief: LayerSpecification[] = [];
+  if (view.ground === "map") {
+    // The relief again ABOVE the colour field (2026-12-02), so the terrain
+    // keeps its shape under a strong wind colour. Same tiles as the ground
+    // (browser cache); shadows only, highlights barely, so the colour itself
+    // is not washed out. Wind map only (showCoastline).
+    sources.dem = { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", maxzoom: 12 };
+    relief.push({ id: "relief-over", type: "hillshade", source: "dem", layout: { visibility: "none" }, paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "rgba(40,32,20,0.38)", "hillshade-highlight-color": "rgba(255,255,255,0.1)", "hillshade-accent-color": "rgba(0,0,0,0)" } });
+  }
   return projection({
     version: 8,
     glyphs: GLYPHS_URL,
-    sources: { base: { type: "vector", url: TILES_URL } },
+    sources,
     layers: [
+      ...relief,
       // The coastline ABOVE the colour field, so the land stays readable
       // under a full wind field (2026-11-20).
       { id: "coastline", type: "line", source: "base", "source-layer": "water", paint: { "line-color": n.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 10, 0.8] }, layout: { visibility: "none" } },
@@ -157,8 +168,12 @@ export function namesStyle(view: GroundView = { ground: "map", globe: false }): 
 
 /** The coastline over the field is for the wind map only: on Spots the ground
  *  already shows the coast, on Waves the colour itself stops at it. */
-export function showCoastline(map: MapLibreMap, visible: boolean) {
+export function showCoastline(map: MapLibreMap, visible: boolean, relief = false) {
   if (map.getLayer("coastline")) map.setLayoutProperty("coastline", "visibility", visible ? "visible" : "none");
+  // The relief over the field only on the wind map: there the colour covers
+  // the land. On waves the land stays clear, and a second relief over it
+  // would double the ground's own shading.
+  if (map.getLayer("relief-over")) map.setLayoutProperty("relief-over", "visibility", visible && relief ? "visible" : "none");
 }
 
 /** On the globe a place can sit behind the planet; marks and arrows skip it. */

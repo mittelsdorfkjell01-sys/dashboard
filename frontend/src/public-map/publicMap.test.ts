@@ -89,4 +89,18 @@ describe("flowing field colours", () => {
     expect(waveAlpha(3, true)).toBeGreaterThan(waveAlpha(0.3, true));
     expect(windAlpha(30, true)).toBeGreaterThan(windAlpha(30, false));
   });
+
+  it("keeps the wind colour readable on the sand-grey land (2026-12-02)", () => {
+    // Before, 17.5 kn over the land blended to grey-green (150,164,141).
+    const land = [0xBD, 0xB6, 0xA8];
+    const over = (knots: number) => {
+      const a = windAlpha(knots, false) / 255;
+      return windRgb(knots).map((c, i) => a * c + (1 - a) * land[i]);
+    };
+    const [r, g, b] = over(17.5);
+    expect(g - r).toBeGreaterThan(25);
+    expect(g - b).toBeGreaterThan(20);
+    const [r2, , b2] = over(12.5);
+    expect(b2 - r2).toBeGreaterThan(35);
+  });
 });

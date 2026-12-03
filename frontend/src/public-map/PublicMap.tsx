@@ -98,9 +98,11 @@ function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean
  * slim spot bar and the forecast tile).
  */
 export default function PublicMap({ embedded }: {
-  /** Docked inside a page (the results page, 2026-11-28): Spots only, framed
-   *  on this camera, no back button or search, and it never writes the URL. */
-  embedded?: { center: [number, number]; zoom: number };
+  /** Docked inside a page (results, region, landing): starts on Spots with
+   *  the mode switch (2026-12-02, before Spots only), no back button or
+   *  search, and it never writes the URL. Without a camera it frames the
+   *  whole catalogue (the landing page). */
+  embedded?: { center?: [number, number]; zoom?: number };
 } = {}) {
   const goBack = useMapBack();
   const { units } = usePrefs();
@@ -109,15 +111,19 @@ export default function PublicMap({ embedded }: {
   const embeddedRef = useRef(Boolean(embedded));
   const urlQuery = useRef(new URLSearchParams(embedded ? "" : window.location.search)).current;
   const initialUrl = useRef(embedded
-    ? { ...parseFieldUrlState(""), mode: "spots" as ExplorerMode, center: embedded.center, zoom: embedded.zoom }
+    ? (() => {
+      const base = parseFieldUrlState("");
+      return { ...base, mode: "spots" as ExplorerMode, center: embedded.center ?? base.center, zoom: embedded.zoom ?? base.zoom };
+    })()
     : parseFieldUrlState(window.location.search));
-  // Which tabs the map offers (2026-11-28): from a spot's Daten tab Wind and
-  // Wellen only (`toggle=0`); from the landing page and the results page the
-  // Spots tab only (`only=spots`, and always when embedded).
+  // Which tabs the map offers: from a spot's Daten tab Wind and Wellen only
+  // (`toggle=0`). Landing, results and embedded maps offer all three since
+  // 2026-12-02; `only=spots` (2026-11-28 to 2026-12-01) is still honoured for
+  // links shared in that time.
   const weatherOnly = urlQuery.get("toggle") === "0";
-  const spotsOnly = Boolean(embedded) || urlQuery.get("only") === "spots";
+  const spotsOnly = urlQuery.get("only") === "spots";
   if (spotsOnly) initialUrl.current.mode = "spots";
-  const hasUrlCamera = useRef(Boolean(embedded) || urlQuery.has("lat"));
+  const hasUrlCamera = useRef(embedded ? Boolean(embedded.center) : urlQuery.has("lat"));
   const initialSpot = useRef(urlQuery.get("spot") ?? undefined);
 
   const [mode, setModeState] = useState<ExplorerMode>(initialUrl.current.mode);
@@ -428,7 +434,7 @@ export default function PublicMap({ embedded }: {
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     if (names) {
       names.setStyle(namesStyle(next), { diff: false });
-      names.once("style.load", () => showCoastline(names, modeRef.current !== "spots"));
+      names.once("style.load", () => showCoastline(names, modeRef.current !== "spots", modeRef.current === "wind"));
     }
     if (next.globe === previous.globe) return;
     const duration = reducedMotion() ? 0 : 1600;
@@ -441,8 +447,8 @@ export default function PublicMap({ embedded }: {
   useEffect(() => {
     const names = layersRef.current.names;
     if (!map || !names) return;
-    if (names.isStyleLoaded()) showCoastline(names, mode !== "spots");
-    else names.once("load", () => showCoastline(names, mode !== "spots"));
+    if (names.isStyleLoaded()) showCoastline(names, mode !== "spots", mode === "wind");
+    else names.once("load", () => showCoastline(names, mode !== "spots", mode === "wind"));
   }, [map, mode]);
 
   const selectSpot = useCallback((spot: Spot) => {
@@ -510,6 +516,11 @@ export default function PublicMap({ embedded }: {
   const [user, setUser] = useState<[number, number] | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   useEffect(() => { if (!notice) return; const timer = window.setTimeout(() => setNotice(null), 3200); return () => window.clearTimeout(timer); }, [notice]);
+  const zoomBy = (delta: number) => {
+    if (!map) return;
+    const duration = reducedMotion() ? 0 : 300;
+    if (delta > 0) map.zoomIn({ duration }); else map.zoomOut({ duration });
+  };
   const locate = () => {
     if (!navigator.geolocation) { setNotice("Dein Browser gibt keinen Standort frei."); return; }
     navigator.geolocation.getCurrentPosition(
@@ -546,9 +557,16 @@ export default function PublicMap({ embedded }: {
   const wavesTiles = tilesAre(tiles, product) ? tiles : [];
   void viewTick;
 
+  // Embedded in a page (landing, results, region) the map is a section of
+  // that page with its own sub-heading; only the full-screen /map is the
+  // page's main landmark with its h1 (2026-12-02: before, an embedded map
+  // added a second <main> and <h1>).
+  const Root = embedded ? "section" : "main";
+  const Title = embedded ? "h2" : "h1";
+
   return (
-    <main data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
-      <h1 id="swd-pm-title" className="sr-only">Karte: Spots, Wind und Wellen</h1>
+    <Root data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
+      <Title id="swd-pm-title" className="sr-only">Karte: Spots, Wind und Wellen</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
       <p id="public-map-help" className="sr-only">
@@ -595,6 +613,16 @@ export default function PublicMap({ embedded }: {
         </button>
         <button type="button" className="swd-pm-glyph" aria-label="Ebenen" aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setListOpen(false); }}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
+        </button>
+        {/* Plus/minus (2026-12-02): without them a page-embedded map only
+            zoomed with Ctrl/⌘ + wheel, and a trackpad or mouse without a wheel
+            could not zoom at all. Hidden on touch-only full-screen maps, where
+            pinching is the gesture (CSS). */}
+        <button type="button" className="swd-pm-glyph swd-pm-zoom" aria-label="Vergrößern" disabled={!map} onClick={() => zoomBy(1)}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+        <button type="button" className="swd-pm-glyph swd-pm-zoom" aria-label="Verkleinern" disabled={!map} onClick={() => zoomBy(-1)}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
         </button>
       </div>
 
@@ -720,6 +748,6 @@ export default function PublicMap({ embedded }: {
           />
         )}
       </div>
-    </main>
+    </Root>
   );
 }
