@@ -129,7 +129,7 @@ export function ForecastDayStripSkeleton() {
     <div className="grid grid-cols-10" aria-hidden="true">
       {Array.from({ length: MAX_DAYS }).map((_, index) => (
         <div key={index} className="flex min-w-0 flex-col border-l border-line pb-1 pl-1 pr-px first:border-l-0 sm:pl-1.5">
-          <span className="block text-caption font-semibold leading-tight text-transparent sm:text-ui">Mo</span>
+          <span className="block text-caption font-semibold leading-tight text-transparent sm:text-ui">{"Mo"}</span>
           <span className="block text-micro leading-tight text-transparent sm:text-caption">01.</span>
           <span className="mt-1.5 flex animate-pulse items-end gap-px motion-reduce:animate-none" style={{ height: BAND_H }}>
             {BAR_HOURS.map((hour) => (

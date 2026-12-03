@@ -187,7 +187,7 @@ export default function ForecastTile({
   }
 
   return (
-    <section className="swd-pm-tile" aria-label="Zeit">
+    <section className="swd-pm-tile" aria-label={t("map.time")}>
       <div className="swd-pm-tile-head">
         <p className="min-w-0 flex-1 truncate">
           {value !== undefined && <span className="font-num text-caption tabular-nums text-ink">{timeLabel(value)}</span>}

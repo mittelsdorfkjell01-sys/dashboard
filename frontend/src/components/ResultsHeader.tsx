@@ -4,6 +4,7 @@ import { Wordmark } from "./ui";
 import AccountMenu from "./AccountMenu";
 import { SearchIcon } from "../lib/icons";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
+import { t } from "i18next";
 
 const SearchBar = lazy(() => import("./SearchBar"));
 const MobileSearchSheet = lazy(() => import("./MobileSearchSheet"));
@@ -59,7 +60,7 @@ export default function ResultsHeader() {
           <button
             type="button"
             onClick={(event) => openMobileSearch(event.currentTarget)}
-            aria-label="Suche öffnen"
+            aria-label={t("ui.openSearch")}
             className="absolute left-[max(50%,12.5rem)] top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center text-ink active:scale-[0.97] sm:hidden"
           >
             <SearchIcon className="text-lead" />

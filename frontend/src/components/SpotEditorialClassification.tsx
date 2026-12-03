@@ -23,7 +23,7 @@ export default function SpotEditorialClassification({ spot }: { spot: Spot }) {
         <span className="inline-flex min-w-0 items-center gap-1.5">
           <UserIcon aria-hidden width={15} height={15} className="shrink-0 text-ink-soft" />
           <span className="min-w-0 break-words">
-            Community{spot.contributorName ? ` · ${spot.contributorName}` : ""}
+            {t("ui.community")}{spot.contributorName ? ` · ${spot.contributorName}` : ""}
           </span>
         </span>
       )}

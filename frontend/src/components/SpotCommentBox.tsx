@@ -47,7 +47,7 @@ export default function SpotCommentBox({ spotId, posts, onPosted, onRemoved, onE
           {shown.map(thread => <ThreadRow key={thread.comment.id} thread={thread} spotId={spotId} onPosted={onPosted} onRemoved={onRemoved} onEdited={onEdited} />)}
         </div>}
       </div>
-      {visible < threads.length && <button type="button" onClick={() => setVisible(v => v + PAGE_SIZE)} className="mt-6 min-h-11 self-start text-ui font-medium text-accent transition-colors hover:text-accent-hover">Weitere Kommentare laden ({threads.length - visible})</button>}
+      {visible < threads.length && <button type="button" onClick={() => setVisible(v => v + PAGE_SIZE)} className="mt-6 min-h-11 self-start text-ui font-medium text-accent transition-colors hover:text-accent-hover">{t("ui.moreComments", { count: threads.length - visible })}</button>}
     </div>
     <div className="mx-auto mt-6 w-full max-w-[420px] shrink-0"><InlineTipComposer spotId={spotId} onPosted={onPosted} autoFocus={false} compact draftKey={`spot-comment:${spotId ?? "unknown"}`} /></div>
   </section>;

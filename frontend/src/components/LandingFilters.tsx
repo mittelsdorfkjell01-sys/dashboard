@@ -108,7 +108,7 @@ export default function LandingFilters(props: LandingFiltersProps) {
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-controls={open ? panelId : undefined}
-      aria-label="Filter"
+      aria-label={t("search.filter")}
       onClick={() => setOpen((o) => !o)}
       className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:text-accent"
     >
@@ -131,7 +131,7 @@ export default function LandingFilters(props: LandingFiltersProps) {
             ref={panelRef}
             id={panelId}
             role="dialog"
-            aria-label="Filter"
+            aria-label={t("search.filter")}
             className="absolute right-0 z-40 mt-3 max-h-[70vh] w-[300px] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-card bg-surface p-5 shadow-float ring-1 ring-line"
           >
             <FilterFields {...props} />
@@ -344,7 +344,7 @@ function FilterSheet({
         id={panelId}
         role="dialog"
         aria-modal="true"
-        aria-label="Filter"
+        aria-label={t("search.filter")}
         className="relative flex max-h-[85vh] flex-col rounded-t-card bg-surface"
         style={{
           willChange: "transform",

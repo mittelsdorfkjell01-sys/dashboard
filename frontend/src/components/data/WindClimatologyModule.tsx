@@ -320,7 +320,7 @@ function V3Panel({
 
       <div className={`mt-4 transition-opacity ${switching ? "opacity-60" : ""}`}>
         <WeekChart weeks={data.weeks} monthGroups={monthGroups} currentWeek={currentWeek} selectedWeek={selectedWeek} onSelect={setSelectedWeek} scrollerRef={scroller} />
-        {switching && <p className="mt-1 text-data-caption text-muted">Aktualisiere Auswahl …</p>}
+        {switching && <p className="mt-1 text-data-caption text-muted">{t("climate.v3.switching")}</p>}
       </div>
 
       {week && <WeekDetail week={week} />}

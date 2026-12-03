@@ -261,7 +261,7 @@ function Lightbox({
           key="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label="Foto-Ansicht"
+          aria-label={t("ui.photoView")}
           className="fixed inset-0 z-modal flex items-center justify-center bg-[var(--sw-overlay-strong)] p-4 sm:p-10"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

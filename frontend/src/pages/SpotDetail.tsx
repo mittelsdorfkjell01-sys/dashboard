@@ -352,7 +352,7 @@ export default function SpotDetail() {
                   />
                 </aside>
                   {spot.coords ? (
-                    <section ref={mapSlotRef} aria-label="Lage" className="spot-locator-compact order-3 min-w-0 lg:order-4 lg:col-span-2">
+                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-3 min-w-0 lg:order-4 lg:col-span-2">
                       {mapReady ? (
                         <LocatorMapBoundary coords={spot.coords}>
                           <Suspense fallback={<MapPlaceholder />}>

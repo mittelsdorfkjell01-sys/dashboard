@@ -455,21 +455,21 @@ function RowLabels({ windBandH, hidden = false, focus = "wind" }: { windBandH: n
       {focus === "wave" ? (
         <>
           <RowLabel h={windBandH - WAVE_BAND_TRIM} align="center" label={t("data.wave")} icon={<LabelWave />} />
-          <RowLabel h={PERIOD_ROW_H} align="center" label="Periode" icon={<LabelPeriod />} />
-          <RowLabel h={WAVE_DIR_ROW_H} align="end" label="Wellenrichtung" icon={<LabelCompass />} />
+          <RowLabel h={PERIOD_ROW_H} align="center" label={t("data.period")} icon={<LabelPeriod />} />
+          <RowLabel h={WAVE_DIR_ROW_H} align="end" label={t("data.waveDirection")} icon={<LabelCompass />} />
           <RowLabel h={SWELL_ROW_H} align="center" label={t("data.firstSwell")} icon={<LabelSwell />} />
           <RowLabel h={SWELL_ROW_H} align="center" label={t("data.wind")} icon={<LabelWind />} />
         </>
       ) : (
         <>
           <RowLabel h={windBandH} align="center" label={t("data.wind")} icon={<LabelWind />} />
-          <RowLabel h={RICHT_ROW_H} align="end" label="Richt" icon={<LabelCompass />} />
+          <RowLabel h={RICHT_ROW_H} align="end" label={t("data.directionShort")} icon={<LabelCompass />} />
           <RowLabel h={WAVE_ICON_ROW_H} align="end" label={t("data.wave")} icon={<LabelWave />} />
         </>
       )}
-      <RowLabel h={WETTER_ROW_H} align="center" label="Wetter" icon={<LabelWeather />} />
-      <RowLabel h={TEMP_ROW_H} align="center" label="Temp" icon={<LabelThermo />} />
-      <RowLabel h={ZEIT_ROW_H} align="end" label="Zeit" icon={<LabelClock />} />
+      <RowLabel h={WETTER_ROW_H} align="center" label={t("data.weatherRow")} icon={<LabelWeather />} />
+      <RowLabel h={TEMP_ROW_H} align="center" label={t("data.tempShort")} icon={<LabelThermo />} />
+      <RowLabel h={ZEIT_ROW_H} align="end" label={t("data.time")} icon={<LabelClock />} />
     </div>
   );
 }

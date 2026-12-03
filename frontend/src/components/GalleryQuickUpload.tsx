@@ -120,7 +120,7 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
                 <button
                   type="button"
                   onClick={close}
-                  aria-label="Abbrechen"
+                  aria-label={t("ui.cancel")}
                   className="back-glyph -mr-1"
                 >
                   <CloseIcon width={16} height={16} />

@@ -243,7 +243,7 @@ export default function Climatology({ spot }: { spot: Spot }) {
             <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-[2px]" style={{ background: WINDOW_HEX[key] }} />
             <span aria-hidden="true">
               {text.replace(" kn", "")}
-              <span className="hidden sm:inline"> kn</span>
+              <span className="hidden sm:inline">{" kn"}</span>
             </span>
           </button>
         );
@@ -288,7 +288,7 @@ export default function Climatology({ spot }: { spot: Spot }) {
     )}
 
     <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-2">
-      <p className="text-data-caption text-muted">ERA5 · 10 m · {period} · {t("climate.daylight")}</p>
+      <p className="text-data-caption text-muted">{`ERA5 · 10 m · ${period} · ${t("climate.daylight")}`}</p>
       <button
         type="button"
         onClick={() => setInfoOpen((open) => !open)}

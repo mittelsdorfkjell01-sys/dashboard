@@ -36,7 +36,7 @@ export default function ModeSwitch({
   useStretchIndicator(trayRef, pillRef, mode);
 
   return (
-    <div ref={trayRef} className="swd-pm-modeswitch" role="group" aria-label="Kartenmodus">
+    <div ref={trayRef} className="swd-pm-modeswitch" role="group" aria-label={t("map.mode")}>
       <span ref={pillRef} className="swd-pm-mode-indicator" aria-hidden="true" />
       {options.map(({ mode: key, label, Icon }) => (
         <button key={key} type="button" className="swd-pm-mode" aria-pressed={mode === key} onClick={() => onMode(key)}>

@@ -144,7 +144,7 @@ export default function InlineTipComposer({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      {replyToName && <p className="mb-2 text-caption text-muted">Antwort an {replyToName}</p>}
+      {replyToName && <p className="mb-2 text-caption text-muted">{t("ui.replyTo", { name: replyToName })}</p>}
       {!parentId && !compact && (
         <div className="mb-3">
           <label htmlFor="inline-comment-title" className="text-ui font-medium text-ink">{t("composer.heading")} <span className="text-muted">{t("composer.optional")}</span></label>

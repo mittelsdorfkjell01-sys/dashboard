@@ -304,7 +304,7 @@ export class FieldSource {
     const url = this.seriesUrl(z, x, y);
     if (!url) throw new Error("Diese Publikation enthält noch keine Zeitreihen-Kacheln.");
     const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error(`Forecast-Zeitreihe nicht verfügbar (${response.status}).`);
+    if (!response.ok) throw new Error(t("map.seriesUnavailable", { status: response.status }));
     const entries = decodeFieldSeries(await response.arrayBuffer());
     const samples: Array<{ validAt: string; values: Record<string, number | undefined> }> = [];
     for (const entry of entries) {

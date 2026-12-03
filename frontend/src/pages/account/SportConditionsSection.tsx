@@ -178,7 +178,7 @@ export default function SportConditionsSection({ onDirtyChange }: { onDirtyChang
             <p className="mb-4 text-ui font-semibold text-ink">{sportLabel(active)}</p>
             <div className="grid gap-5 sm:grid-cols-2">
               <fieldset className="space-y-2">
-                <legend className="text-ui font-semibold text-ink">Wind · {WIND_UNIT_SUFFIX[windInputUnit(units.wind)]}</legend>
+                <legend className="text-ui font-semibold text-ink">{t("data.wind")} · {WIND_UNIT_SUFFIX[windInputUnit(units.wind)]}</legend>
                 <div className="grid grid-cols-2 gap-3">
                   <Field label={t("acct.cond.from")}><Input type="number" min={0} max={windToInput(80, units.wind)} step="any" inputMode="decimal" value={current.windMinKn == null ? "" : toInput("windMinKn", current.windMinKn, units)} disabled={busy} onChange={(event) => setCondition(active, "windMinKn", event.target.value)} /></Field>
                   <Field label={t("acct.cond.to")}><Input type="number" min={0} max={windToInput(80, units.wind)} step="any" inputMode="decimal" value={current.windMaxKn == null ? "" : toInput("windMaxKn", current.windMaxKn, units)} disabled={busy} onChange={(event) => setCondition(active, "windMaxKn", event.target.value)} /></Field>

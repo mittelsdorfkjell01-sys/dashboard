@@ -42,7 +42,7 @@ export function ErrorBanner({
           onClick={onRetry}
           className="mt-3 min-h-11 text-ui font-semibold text-ink hover:underline hover:underline-offset-4"
         >
-          Erneut versuchen
+          {t("ui.retry")}
         </button>
       )}
     </div>

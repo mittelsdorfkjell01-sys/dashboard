@@ -119,7 +119,7 @@ export default function DatenPage({
                 onClick={jumpToWindmonate}
                 className="group mt-3 inline-flex items-center gap-1.5 text-ui font-medium text-ink underline decoration-ink/40 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
               >
-                Beste Reisezeit: {formatMonthDayRange(bestSeason.start_date, bestSeason.end_date)}
+                {t("data.bestSeasonLink", { range: formatMonthDayRange(bestSeason.start_date, bestSeason.end_date) })}
                 <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">↓</span>
               </a>
             )}
@@ -143,7 +143,7 @@ export default function DatenPage({
           {/* 1) Meteogram — waves, weather, temperature, wind, direction, time. */}
           <section
             id="spot-meteogramm"
-            aria-label="Meteogramm"
+            aria-label={t("data.meteogramAria")}
             className="mt-4 scroll-mt-6"
           >
             {forecastLoading && <MeteoChartSkeleton />}

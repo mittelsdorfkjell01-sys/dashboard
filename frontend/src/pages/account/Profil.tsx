@@ -108,7 +108,7 @@ export default function Profil() {
         <section className="mt-10">
           <SectionHead
             icon={<SchoolIcon className="text-title" />}
-            title="Gear"
+            title={t("ui.gear")}
             right={
               <Link
                 to="/konto/setup"

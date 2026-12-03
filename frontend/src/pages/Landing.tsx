@@ -247,7 +247,7 @@ export default function Landing() {
                   : "opacity-100 transition-opacity duration-base"
               }`}
             >
-              <MobileSearchTrigger onClick={openSearch} />
+              <MobileSearchTrigger onClick={openSearch} label={t("search.searchNow")} />
             </div>
             <div className="hidden sm:block">
               {desktopSearch && (

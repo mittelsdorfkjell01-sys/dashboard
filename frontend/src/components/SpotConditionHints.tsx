@@ -52,7 +52,7 @@ export default function SpotConditionHints({
 
   return (
     <section
-      aria-label="Sicherheit"
+      aria-label={t("ui.safety")}
       aria-live="polite"
       className="mt-4 sm:mt-5"
     >
@@ -129,7 +129,7 @@ export default function SpotConditionHints({
               // Fades in and settles 4px down (chosen 2026-11-24); see .swd-drop.
               className="swd-drop text-right text-micro leading-snug text-muted"
             >
-              Vorhersage · {timing}
+              {t("ui.forecastValidity", { timing })}
             </p>
           )}
         </div>

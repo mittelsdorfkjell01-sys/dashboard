@@ -68,8 +68,8 @@ export default function WindWindowSlider({ minWindKn, maxWindKn, onChange, disab
         />
       </div>
       <div className="mt-1 flex justify-between text-data-caption text-muted">
-        <span>{WIND_WINDOW_MIN} kn</span>
-        <span>{WIND_WINDOW_MAX}+ kn</span>
+        <span>{`${WIND_WINDOW_MIN} kn`}</span>
+        <span>{`${WIND_WINDOW_MAX}+ kn`}</span>
       </div>
     </div>
   );
