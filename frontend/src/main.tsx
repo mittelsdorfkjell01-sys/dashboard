@@ -20,6 +20,7 @@ import { AuthProvider } from "./context/AuthContext";
 import { PrefsProvider } from "./context/PrefsContext";
 import { SpotOriginProvider } from "./context/SpotOriginContext";
 import { initializeTheme } from "./lib/theme";
+import { registerTileCache } from "./lib/tileCache";
 // Side-effect import: initialises i18next before the first component renders.
 import "./lib/i18n";
 
@@ -188,3 +189,5 @@ async function bootstrap() {
 }
 
 void bootstrap();
+// Map tiles stay in the browser between visits (public/tile-sw.js).
+registerTileCache();

@@ -1,5 +1,6 @@
 import { LngLat } from "maplibre-gl";
 import type { ExpressionSpecification, LayerSpecification, Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
+import { DEM_URL, GLYPHS_URL, IMAGERY_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../lib/mapTileSources";
 
 /**
  * The ground of the public map.
@@ -21,11 +22,6 @@ import type { ExpressionSpecification, LayerSpecification, Map as MapLibreMap, S
 export type MapGround = "map" | "satellite";
 export interface GroundView { ground: MapGround; globe: boolean }
 
-const TILES_URL = "https://tiles.openfreemap.org/planet";
-const GLYPHS_URL = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
-/** Heights and sea depths (terrarium), the same keyless source as the spot map. */
-const DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
-const IMAGERY_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 const FONT = ["Noto Sans Regular"];
 const FONT_BOLD = ["Noto Sans Bold"];
 const FONT_ITALIC = ["Noto Sans Italic"];

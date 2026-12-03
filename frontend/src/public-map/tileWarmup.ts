@@ -23,20 +23,39 @@ const lat2y = (lat: number, z: number) => {
   return Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * 2 ** z);
 };
 
+export type TileView = { west: number; south: number; east: number; north: number; zoom: number };
+type TileSourceInfo = { tileSize?: number; minzoom?: number; maxzoom?: number };
+
 /** Tile URLs of `levels` coarser zooms around a view, nearest level first. */
-export function coarserTileUrls(
-  template: string,
-  view: { west: number; south: number; east: number; north: number; zoom: number },
-  source: { tileSize?: number; minzoom?: number; maxzoom?: number },
-  levels = LEVELS_OUT,
-  limit = MAX_TILES_PER_PASS,
-): string[] {
+export function coarserTileUrls(template: string, view: TileView, source: TileSourceInfo, levels = LEVELS_OUT, limit = MAX_TILES_PER_PASS): string[] {
+  return levelTileUrls(template, view, source, 1, levels, limit);
+}
+
+/** Tile URLs the view itself shows, at its own zoom. */
+export function viewTileUrls(template: string, view: TileView, source: TileSourceInfo, limit = MAX_TILES_PER_PASS): string[] {
+  return levelTileUrls(template, view, source, 0, 0, limit);
+}
+
+/** The view a `width`×`height` CSS-px map shows around a point at a canvas
+ *  (512 px) zoom — for warming a map before it is open. */
+export function viewAround(lng: number, lat: number, zoom: number, width: number, height: number): TileView {
+  const world = 512 * 2 ** zoom;
+  const clamped = Math.max(-85.0511, Math.min(85.0511, lat));
+  const rad = (clamped * Math.PI) / 180;
+  const x = ((lng + 180) / 360) * world;
+  const y = ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * world;
+  const toLng = (px: number) => (px / world) * 360 - 180;
+  const toLat = (py: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * py) / world))) * 180) / Math.PI;
+  return { west: toLng(x - width / 2), east: toLng(x + width / 2), north: toLat(y - height / 2), south: toLat(y + height / 2), zoom };
+}
+
+function levelTileUrls(template: string, view: TileView, source: TileSourceInfo, fromStep: number, levels: number, limit: number): string[] {
   // A 256 px raster tile sits one level deeper than the 512 px map world.
   const offset = (source.tileSize ?? 512) === 256 ? 1 : 0;
   const current = Math.min(source.maxzoom ?? 22, Math.floor(view.zoom) + offset);
   const urls: string[] = [];
   const midLon = (view.west + view.east) / 2, midLat = (view.south + view.north) / 2;
-  for (let step = 1; step <= levels; step += 1) {
+  for (let step = fromStep; step <= levels; step += 1) {
     const z = current - step;
     if (z < (source.minzoom ?? 0)) break;
     // One level out shows twice the span: cover that, centred on the view.
