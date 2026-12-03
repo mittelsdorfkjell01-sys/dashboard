@@ -31,7 +31,10 @@ import { groundStyle, namesStyle, showCoastline, waterMaskStyle, type GroundView
 import { useSiteTheme } from "../lib/theme";
 import ModeSwitch from "./ModeSwitch";
 import SpotBar from "./SpotBar";
-import SpotMarks, { spotValue } from "./SpotMarks";
+import { spotValue } from "./spotValue";
+import SpotKeyList from "./SpotKeyList";
+import { clusterZoom, installSpotLayers, spotMarkAt, updateSpotLayers, type SpotLayerState, type SpotMark } from "./spotLayers";
+import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_FONT } from "./spotImages";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
 import MapPins from "./MapPins";
 import { warmCoarserTiles } from "./tileWarmup";
@@ -183,6 +186,8 @@ export default function PublicMap({ embedded }: {
   const [mapError, setMapError] = useState<string | null>(null);
   const [viewport, setViewport] = useState<{ center: [number, number]; bounds: FieldViewportBounds }>();
   const layersRef = useRef<{ field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; names?: MapLibreMap; mask?: MapLibreMap }>({});
+  const spotNamesRef = useRef(new Map<string, string>());
+  const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", ink: "dark" });
 
   useEffect(() => {
     if (!groundRef.current || !namesRef.current || !maskRef.current) return;
@@ -224,6 +229,30 @@ export default function PublicMap({ embedded }: {
     }
     layersRef.current.names = names;
     layersRef.current.mask = mask;
+    // The spots live in the names map, above the colour field (2026-12-03,
+    // before DOM buttons re-projected per frame). Every style load (Karte /
+    // Luftbild, globe) starts empty, so they are installed again each time;
+    // names and counts are drawn in the house fonts, hence the font wait.
+    const stopSpotImages = drawSpotImagesOnDemand(names, () => spotNamesRef.current);
+    const fonts = document.fonts?.load ? Promise.all([document.fonts.load(NAME_FONT), document.fonts.load("700 13px Manrope")]).catch(() => undefined) : Promise.resolve();
+    const installSpots = () => {
+      void fonts.then(() => {
+        // Not `isStyleLoaded()`: that also waits for every tile. A style
+        // swapped meanwhile throws here and installs on its own style.load.
+        if (names.getSource("swd-spots")) return;
+        try {
+          addStaticSpotImages(names);
+          installSpotLayers(names, spotStateRef.current);
+        } catch {
+          return;
+        }
+        // The chosen spot's disc is loaded from its sport glyph; a new style
+        // dropped it, so draw it again and re-set the source to place it.
+        const chosen = spotStateRef.current.selected;
+        if (chosen) void ensureSelectedImage(names, chosen.spot.sports).then(() => updateSpotLayers(names, spotStateRef.current, { selected: true }));
+      });
+    };
+    names.on("style.load", installSpots);
     // Start once the STYLE is ready, not on "load": "load" also waits for
     // every first tile, and a height tile that never answers (blocked
     // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
@@ -260,6 +289,8 @@ export default function PublicMap({ embedded }: {
     const stopWarming = warmCoarserTiles(ground, ["base", "dem", "imagery"], allowsPrefetch);
     return () => {
       stopWarming();
+      stopSpotImages();
+      names.off("style.load", installSpots);
       resize.disconnect();
       layersRef.current.particles?.destroy();
       layersRef.current.arrows?.destroy();
@@ -468,6 +499,37 @@ export default function PublicMap({ embedded }: {
   const [listOpen, setListOpen] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
   const selectedSpot = selection?.kind === "spot" ? spots.find((spot) => spot.id === selection.id) ?? null : null;
+
+  // --- spot layers (names map) ---------------------------------------------------
+  useEffect(() => {
+    spotNamesRef.current = new Map(spots.map((spot) => [spot.id, spot.name]));
+    spotStateRef.current = { ...spotStateRef.current, spots, originsMixed };
+    const names = layersRef.current.names;
+    if (names) updateSpotLayers(names, spotStateRef.current, { spots: true });
+  }, [map, spots, originsMixed]);
+  useEffect(() => {
+    spotStateRef.current = { ...spotStateRef.current, spotsMode: mode === "spots" };
+    const names = layersRef.current.names;
+    if (names) updateSpotLayers(names, spotStateRef.current, { mode: true });
+  }, [map, mode]);
+  useEffect(() => {
+    const names = layersRef.current.names;
+    if (!selectedSpot) {
+      spotStateRef.current = { ...spotStateRef.current, selected: null };
+      if (names) updateSpotLayers(names, spotStateRef.current, { selected: true });
+      return;
+    }
+    if (!names) return;
+    let current = true;
+    // The disc appears once its sport glyph is drawn; until then the spot
+    // keeps its dot, so it never vanishes.
+    void ensureSelectedImage(names, selectedSpot.sports).then((image) => {
+      if (!current) return;
+      spotStateRef.current = { ...spotStateRef.current, selected: { spot: selectedSpot, image } };
+      updateSpotLayers(names, spotStateRef.current, { selected: true });
+    }).catch(() => undefined);
+    return () => { current = false; };
+  }, [map, selectedSpot]);
   // --- mode -------------------------------------------------------------------
   const setMode = (next: ExplorerMode) => {
     if (next === mode) return;
@@ -499,6 +561,7 @@ export default function PublicMap({ embedded }: {
     viewRef.current = next;
     const { names, mask } = layersRef.current;
     if (!map) return;
+    spotStateRef.current = { ...spotStateRef.current, ink: next.ground === "satellite" ? "light" : "dark" };
     map.setStyle(groundStyle(next), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     if (names) {
@@ -532,19 +595,44 @@ export default function PublicMap({ embedded }: {
     }
   }, [map, mode]);
 
+  const zoomToCluster = useCallback(async (mark: Extract<SpotMark, { kind: "cluster" }>) => {
+    const names = layersRef.current.names;
+    if (!map || !names) return;
+    const zoom = await clusterZoom(names, mark.clusterId).catch(() => map.getZoom() + 2);
+    map.flyTo({ center: mark.lngLat, zoom, duration: reducedMotion() ? 0 : 900 });
+  }, [map]);
+
   // --- tap on the map ------------------------------------------------------------
   useEffect(() => {
     if (!map) return;
     const onClick = (event: maplibregl.MapMouseEvent) => {
       setListOpen(false); setLayersOpen(false);
+      // A tap on a drawn spot or group (2026-12-03: layers, no buttons).
+      const names = layersRef.current.names;
+      const mark = names ? spotMarkAt(names, event.point) : null;
+      if (mark?.kind === "cluster") { void zoomToCluster(mark); return; }
+      const tapped = mark?.kind === "spot" ? spots.find((spot) => spot.id === mark.spotId) : undefined;
+      if (tapped) { selectSpot(tapped); return; }
       // Wind/Wellen (2026-11-21): a tap — finger or mouse — anywhere opens that
       // point's forecast in the time tile. On the Spots map it clears.
       if (mode !== "spots") setSelection({ kind: "point", lng: event.lngLat.lng, lat: event.lngLat.lat });
       else if (selection) setSelection(null);
     };
     map.on("click", onClick);
-    return () => { map.off("click", onClick); };
-  }, [map, selection, mode]);
+    // A pointer over a spot shows the hand, as the buttons did.
+    let frame = 0;
+    const onHover = (event: maplibregl.MapMouseEvent) => {
+      if (frame || event.originalEvent.buttons) return;
+      const point = event.point;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const names = layersRef.current.names;
+        map.getCanvasContainer().style.cursor = names && spotMarkAt(names, point) ? "pointer" : "";
+      });
+    };
+    map.on("mousemove", onHover);
+    return () => { map.off("click", onClick); map.off("mousemove", onHover); cancelAnimationFrame(frame); };
+  }, [map, selection, mode, spots, selectSpot, zoomToCluster]);
 
   // --- the selected place's forecast (wind/waves) ----------------------------------
   const weatherMode = mode !== "spots";
@@ -651,8 +739,8 @@ export default function PublicMap({ embedded }: {
       <div ref={namesRef} className="swd-pm-names" aria-hidden="true" />
       <div ref={maskRef} className="swd-pm-mask" aria-hidden="true" />
 
-      {map && (
-        <SpotMarks map={map} spots={spots} mode={mode} selectedId={selectedSpot?.id} originsMixed={originsMixed} onSelect={selectSpot} />
+      {map && layersRef.current.names && (
+        <SpotKeyList map={layersRef.current.names} spots={spots} selectedId={selectedSpot?.id} originsMixed={originsMixed} onSpot={selectSpot} onCluster={(mark) => void zoomToCluster(mark)} />
       )}
       {map && <MapPins map={map} user={user} tapped={selectedPoint} />}
 

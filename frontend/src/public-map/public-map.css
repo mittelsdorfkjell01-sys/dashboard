@@ -76,69 +76,38 @@
 .swd-pm .swd-pm-arrows { z-index: 4; }
 
 /* --- spot marks -------------------------------------------------------- */
-.swd-pm-marks { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
-
-.swd-pm-spot {
+/* Since 2026-12-03 MapLibre draws the spots (spotLayers.ts / spotImages.ts,
+   which reproduce the former .swd-pm-dot / .swd-pm-cluster / .swd-pm-name
+   pins exactly). Keyboard and screen readers reach them through this list:
+   invisible until one of its buttons has focus, then a small floating panel. */
+.swd-pm-keylist {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  pointer-events: auto;
-}
-.swd-pm-dot {
-  display: grid;
-  place-items: center;
-  width: 14px;
-  height: 14px;
-  border-radius: 999px;
-  background: var(--pm-spot);
-  color: var(--pm-ring);
-  box-shadow: var(--pm-mark-halo), 0 0 0 2px var(--pm-ring);
-  transition: transform 0.18s var(--sw-ease, ease);
-}
-.swd-pm-spot.is-editorial .swd-pm-dot { width: 16px; height: 16px; }
-.swd-pm-spot.is-community .swd-pm-dot { background: var(--pm-ring); box-shadow: var(--pm-mark-halo), inset 0 0 0 3px var(--pm-spot); }
-.swd-pm-spot:hover .swd-pm-dot,
-.swd-pm-spot:focus-visible .swd-pm-dot { transform: scale(1.15); }
-.swd-pm-spot:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: -6px; }
-/* The chosen spot is the shared slate disc with its sport glyph (index.css .swd-mark-selected, 2026-11-28). */
-.swd-pm-spot.is-selected { z-index: 2; }
-.swd-pm-name {
-  position: absolute;
-  top: 34px;
-  /* Centred on whole pixels (a -50% translate lands on half pixels and
-     blurs the text) and without a text-shadow halo (2026-11-21). */
-  left: -78px;
-  width: 200px;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  text-align: center;
-  text-overflow: ellipsis;
+  clip-path: inset(50%);
   white-space: nowrap;
-  color: var(--pm-name-ink);
-  pointer-events: none;
 }
-
-.swd-pm-cluster {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--pm-mark-surface);
-  box-shadow: var(--pm-mark-halo);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--pm-mark-ink);
-  pointer-events: auto;
+.swd-pm-keylist:focus-within {
+  z-index: 9;
+  top: calc(64px + env(safe-area-inset-top, 0px));
+  left: calc(12px + env(safe-area-inset-left, 0px));
+  display: flex;
+  flex-direction: column;
+  width: auto;
+  max-width: 260px;
+  height: auto;
+  max-height: 50%;
+  padding: 8px;
+  overflow-y: auto;
+  clip-path: none;
+  white-space: normal;
+  border-radius: var(--sw-radius);
+  background: var(--sw-surface);
+  box-shadow: var(--sw-shadow-float);
 }
-.swd-pm-cluster::before { content: ""; position: absolute; inset: -8px; border-radius: 999px; } /* 44px target */
-.swd-pm-cluster:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 2px; }
+.swd-pm-keylist-item { min-height: 44px; padding: 0 8px; text-align: left; border-radius: var(--sw-radius); }
+.swd-pm-keylist-item[aria-pressed="true"] { font-weight: 600; }
 
 .swd-pm-user,
 .swd-pm-tapmark { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
