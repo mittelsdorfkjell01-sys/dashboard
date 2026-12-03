@@ -1,5 +1,6 @@
 import { getAdminKey } from "../adminKey";
 import { t } from "i18next";
+import { localizeServerMessage } from "../i18n/serverMessages";
 
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -135,7 +136,7 @@ export async function request<T>(path: string, init?: RequestOptions): Promise<T
             : JSON.stringify(detail.detail)
         : null;
     throw new ApiError(
-      publicApiErrorMessage(response.status, serverMessage),
+      publicApiErrorMessage(response.status, serverMessage && localizeServerMessage(serverMessage)),
       response.status,
       detail,
     );
