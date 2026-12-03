@@ -42,9 +42,20 @@ export const GROUND = {
   satellite: "#2A3A44",
 } as const;
 
-/** Sea depth: pale shallows to slate blue; land (> 0 m) stays clear. */
+/**
+ * Sea depth, a tint for the overview only (2026-12-03). Where the sea IS
+ * comes from the OpenStreetMap water polygons alone (layer "water"), which
+ * follow the real coast. The tint used to start at 0.5 m height and painted
+ * everything below it blue — low land behind dikes (Probstei, Wadden coast,
+ * Dutch polders) showed as sea, and the coarse depth raster drew blocky
+ * false coastlines. Now it fades in from 20 m depth, far out, and fades away
+ * between zoom 7 and 10, where its blocks (some hundred metres at the coast)
+ * would become visible. Exception left: land below -20 m (Dead Sea, Death
+ * Valley) still tints at overview zooms.
+ */
 const SEA_DEPTH: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
-  -6000, "#3B5F7B", -2000, "#4A7391", -200, "#5F8AA6", -30, "#7EA6BE", -5, "#94B7CB", 0, "#A3C2D3", 0.5, "rgba(0,0,0,0)"];
+  -6000, "#3B5F7B", -2000, "#4A7391", -200, "#5F8AA6", -60, "#7EA6BE", -20, "rgba(163,194,211,0)"];
+const SEA_DEPTH_OPACITY: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 7, 1, 10, 0];
 
 const NAMES = {
   map: { water: "#21425A", country: "#4F4940", town: "#2B2722", village: "#4F4940", halo: "rgba(0,0,0,0)", haloWidth: 0, coast: "rgba(43,39,34,0.3)" },
@@ -89,7 +100,7 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }):
       { id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": "rgba(70,56,36,0.42)", "hillshade-highlight-color": "rgba(255,255,255,0.26)", "hillshade-accent-color": "rgba(0,0,0,0)" } },
       { id: "green", type: "fill", source: "base", "source-layer": "landcover", filter: classIn("wood", "forest"), paint: { "fill-color": GROUND.wood, "fill-opacity": 0.6 } },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": GROUND.water } },
-      { id: "depth", type: "color-relief", source: "dem", paint: { "color-relief-color": SEA_DEPTH } },
+      { id: "depth", type: "color-relief", source: "dem", paint: { "color-relief-color": SEA_DEPTH, "color-relief-opacity": SEA_DEPTH_OPACITY } },
       { id: "coast", type: "line", source: "base", "source-layer": "water", paint: { "line-color": GROUND.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 1] } },
       { id: "road", type: "line", source: "base", "source-layer": "transportation", minzoom: 8, filter: classIn("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": GROUND.road, "line-width": roadWidth(0.6, 8) } },
       { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": GROUND.border, "line-width": 0.8, "line-dasharray": [3, 2] } },

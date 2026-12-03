@@ -49,9 +49,20 @@ const MID = {
   halo: "rgba(214,208,195,0.85)",
 };
 
-/** Sea depth, as on /map: pale shallows to slate blue; land stays clear. */
+/**
+ * Sea depth, a tint for the overview only (2026-12-03). Where the sea IS
+ * comes from the OpenStreetMap water polygons alone (layer "water"), which
+ * follow the real coast. The tint used to start at 0.5 m height and painted
+ * everything below it blue — low land behind dikes (Probstei, Wadden coast,
+ * Dutch polders) showed as sea, and the coarse depth raster drew blocky
+ * false coastlines. Now it fades in from 20 m depth, far out, and fades away
+ * between zoom 7 and 10, where its blocks (some hundred metres at the coast)
+ * would become visible. Exception left: land below -20 m (Dead Sea, Death
+ * Valley) still tints at overview zooms.
+ */
 const SEA_DEPTH: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
-  -6000, "#3B5F7B", -2000, "#4A7391", -200, "#5F8AA6", -30, "#7EA6BE", -5, "#94B7CB", 0, "#A3C2D3", 0.5, "rgba(0,0,0,0)"];
+  -6000, "#3B5F7B", -2000, "#4A7391", -200, "#5F8AA6", -60, "#7EA6BE", -20, "rgba(163,194,211,0)"];
+const SEA_DEPTH_OPACITY: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 7, 1, 10, 0];
 
 const roadWidth = (base: number, z18: number): ExpressionSpecification =>
   ["interpolate", ["exponential", 1.6], ["zoom"], 10, base, 18, z18];
@@ -160,7 +171,7 @@ function groundStyle(): StyleSpecification {
         paint: { "fill-color": C.park, "fill-opacity": 0.7 },
       },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": C.water } },
-      { id: "sea-depth", type: "color-relief", source: "dem", paint: { "color-relief-color": SEA_DEPTH } },
+      { id: "sea-depth", type: "color-relief", source: "dem", paint: { "color-relief-color": SEA_DEPTH, "color-relief-opacity": SEA_DEPTH_OPACITY } },
       {
         id: "waterway", type: "line", source: "base", "source-layer": "waterway",
         paint: { "line-color": C.waterLine, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 16, 2.5] },
