@@ -27,6 +27,9 @@ export type Locale = "de" | "en";
 export const LOCALE_STORAGE_KEY = "swd.locale";
 
 function initialLocale(): Locale {
+  // Unit tests assert the German source copy; jsdom reports "en-US" as the
+  // browser language, which would otherwise switch every test to English.
+  if (import.meta.env.MODE === "test") return DEFAULT_LOCALE;
   try {
     const saved = localStorage.getItem(LOCALE_STORAGE_KEY);
     if (saved === "de" || saved === "en") return saved;
@@ -55,11 +58,12 @@ void i18next.use(initReactI18next).init({
   },
 });
 
-document.documentElement.lang = startupLocale;
+// Node-environment unit tests load this module without a DOM.
+if (typeof document !== "undefined") document.documentElement.lang = startupLocale;
 
 i18next.on("languageChanged", (language) => {
   const locale: Locale = language === "en" ? "en" : "de";
-  document.documentElement.lang = locale;
+  if (typeof document !== "undefined") document.documentElement.lang = locale;
   try {
     localStorage.setItem(LOCALE_STORAGE_KEY, locale);
   } catch {

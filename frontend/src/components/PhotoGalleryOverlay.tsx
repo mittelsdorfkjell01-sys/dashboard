@@ -12,6 +12,7 @@ import OverlayPanel from "./OverlayPanel";
 import ImageCredit from "./ImageCredit";
 import { fromGalleryPhoto } from "../lib/imageCredit";
 import { responsiveImageAttributes } from "../lib/heroSource";
+import { t } from "i18next";
 
 /**
  * Fotogalerie overlay (Figma Frame_10) — title left, upload action right, and the
@@ -66,13 +67,13 @@ export default function PhotoGalleryOverlay({
     <>
       <OverlayPanel open={open} onClose={onClose} triggerRef={triggerRef} mobileDragToClose>
         <div className="flex items-center justify-between gap-3">
-          <h2 className="text-heading font-semibold leading-tight text-ink sm:text-heading-lg">Fotogalerie</h2>
+          <h2 className="text-heading font-semibold leading-tight text-ink sm:text-heading-lg">{t("gallery.title")}</h2>
           {lightbox === null && spotId && (
             <button
               type="button"
               onClick={onAdd}
-              aria-label="Foto hinzufügen"
-              title="Foto hinzufügen"
+              aria-label={t("gallery.addPhoto")}
+              title={t("gallery.addPhoto")}
               className="grid h-11 w-11 place-items-center text-ink transition-opacity hover:opacity-65"
             >
               <PlusIcon className="text-heading" />
@@ -90,9 +91,9 @@ export default function PhotoGalleryOverlay({
 
       <CommentAuthChoiceDialog
         open={authOpen}
-        title="Foto hochladen"
-        anonymousText="dein Foto wird ohne Namen veröffentlicht"
-        signInText="melde dich an, um mit deinem Namen hochzuladen"
+        title={t("gallery.uploadTitle")}
+        anonymousText={t("gallery.anonymousText")}
+        signInText={t("gallery.signInText")}
         onAnonymous={() => {
           setAuthOpen(false);
           quickUploadRef.current?.openPicker();
@@ -191,10 +192,9 @@ function GalleryEmptyState({ onAdd }: { onAdd: () => void }) {
           <path d="m14 15 1.8-1.8a2 2 0 0 1 2.8 0L21 15" />
         </svg>
       </span>
-      <p className="mt-4 text-title font-semibold text-ink">Noch keine Fotos von diesem Spot</p>
+      <p className="mt-4 text-title font-semibold text-ink">{t("gallery.emptyTitle")}</p>
       <p className="mt-2 max-w-[42ch] text-body text-muted">
-        Teile deine schönsten Momente — deine Bilder erscheinen hier in der
-        Community-Galerie.
+        {t("gallery.emptyBody")}
       </p>
       <button
         type="button"
@@ -202,7 +202,7 @@ function GalleryEmptyState({ onAdd }: { onAdd: () => void }) {
         className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
       >
         <PlusIcon className="text-lead" />
-        Foto hinzufügen
+        {t("gallery.addPhoto")}
       </button>
     </div>
   );
@@ -272,7 +272,7 @@ function Lightbox({
           <button
             type="button"
             onClick={onClose}
-            aria-label="Schließen"
+            aria-label={t("gallery.close")}
             className="back-glyph back-glyph-on-photo absolute right-4 top-4 sm:right-6 sm:top-6"
           >
             <CloseIcon width={20} height={20} />
@@ -283,7 +283,7 @@ function Lightbox({
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); step(-1); }}
-                aria-label="Vorheriges Bild"
+                aria-label={t("gallery.prev")}
                 className="absolute left-3 grid h-12 w-12 place-items-center rounded-card bg-white/10 text-white transition-colors hover:bg-white/20 sm:left-6"
               >
                 <ChevronLeftIcon width={22} height={22} />
@@ -291,7 +291,7 @@ function Lightbox({
               <button
                 type="button"
                 onClick={(e) => { e.stopPropagation(); step(1); }}
-                aria-label="Nächstes Bild"
+                aria-label={t("gallery.next")}
                 className="absolute right-3 grid h-12 w-12 place-items-center rounded-card bg-white/10 text-white transition-colors hover:bg-white/20 sm:right-6"
               >
                 <ChevronRightIcon width={22} height={22} />

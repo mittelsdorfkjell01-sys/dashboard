@@ -1,6 +1,7 @@
 import { useRef, type KeyboardEvent, type MouseEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import { t } from "i18next";
 
 export interface SpotTab {
   id: string;
@@ -24,7 +25,7 @@ export interface SpotTab {
 export default function SpotTabs({
   tabs,
   activeId,
-  label = "Spot-Ansicht",
+  label = t("spot.tabsLabel"),
   className = "pt-12",
 }: {
   tabs: SpotTab[];

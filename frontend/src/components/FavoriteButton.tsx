@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { isFavorite, toggleFavorite, FAVORITES_EVENT } from "../lib/account";
 import { BookmarkIcon, BookmarkFilledIcon } from "../lib/icons";
 import type { Spot } from "../lib/types";
+import { t } from "i18next";
 
 /** Compact save/bookmark toggle (no label). Logged out → sign-in prompt;
  *  logged in → the real favorites endpoint (`/account/favorites/:id`). */
@@ -34,7 +35,7 @@ export default function FavoriteButton({ spot }: { spot: Spot }) {
     try {
       setFav(await toggleFavorite({ id, name: spot.name, region: spot.region, sports: spot.sports }));
     } catch {
-      setError("Speichern fehlgeschlagen. Erneut versuchen.");
+      setError(t("spot.favorite.failed"));
     } finally {
       setBusy(false);
     }
@@ -47,8 +48,8 @@ export default function FavoriteButton({ spot }: { spot: Spot }) {
       onClick={() => void onClick()}
       disabled={busy}
       aria-pressed={fav}
-      aria-label={fav ? "Aus Favoriten entfernen" : "Zu Favoriten hinzufügen"}
-      title={fav ? "In Favoriten gespeichert" : "Zu Favoriten hinzufügen"}
+      aria-label={fav ? t("spot.favorite.remove") : t("spot.favorite.add")}
+      title={fav ? t("spot.favorite.saved") : t("spot.favorite.add")}
       className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-[background-color,transform] duration-fast hover:bg-band active:scale-[0.97] active:bg-band motion-reduce:active:scale-100 disabled:opacity-60 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
       {/* Both glyphs stay mounted and cross-fade, so saving fills the mark

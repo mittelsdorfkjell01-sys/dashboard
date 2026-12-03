@@ -70,6 +70,20 @@ function RouteFallback() {
   return <div role="status" className="grid min-h-[40vh] place-items-center text-ui text-muted">{t("common.loading")}</div>;
 }
 
+/**
+ * The matched route, remounted when the language changes.
+ *
+ * Components that call `t()` re-render on their own, but plenty of copy is
+ * built outside React (label maps, date formatting) or cached in `useMemo`
+ * without the language as a dependency. Remounting the page once per switch
+ * is what guarantees nothing keeps the previous language; it is a rare,
+ * deliberate action, and data comes back instantly from the SWR cache.
+ */
+function LocaleOutlet() {
+  const { i18n } = useTranslation();
+  return <Outlet key={i18n.resolvedLanguage} />;
+}
+
 // A deploy replaces every hashed chunk file; a tab left open across that
 // deploy still references the old filenames. The next lazy import (a route,
 // or LocatorMap loading as it scrolls into view) 404s, Vite's import()
@@ -162,7 +176,7 @@ async function bootstrap() {
         <>
           <ScrollManager />
           <Suspense fallback={<RouteFallback />}>
-            <Outlet />
+            <LocaleOutlet />
           </Suspense>
         </>
       ),

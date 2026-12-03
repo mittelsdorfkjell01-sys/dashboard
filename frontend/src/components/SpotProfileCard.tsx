@@ -5,6 +5,7 @@ import type { Facility, Spot } from "../lib/types";
 import { ChevronRightIcon } from "../lib/icons";
 import { spotPath } from "../lib/spotRoutes";
 import { formatMonthDayRange } from "../lib/bestSeason";
+import { t } from "i18next";
 
 type Item = { label: string; value: string };
 
@@ -34,11 +35,11 @@ export default function SpotProfileCard({
   className?: string;
 }) {
   const items: Item[] = [
-    { label: "Level", value: (spot.level ?? []).map(levelLabel).join(", ") },
-    { label: "Gewässer", value: (spot.waterTypes ?? []).map(waterTypeLabel).join(", ") },
-    { label: "Untergrund", value: (spot.bottomType ?? []).map(bottomTypeLabel).join(", ") },
+    { label: t("spot.profile.level"), value: (spot.level ?? []).map(levelLabel).join(", ") },
+    { label: t("spot.profile.water"), value: (spot.waterTypes ?? []).map(waterTypeLabel).join(", ") },
+    { label: t("spot.profile.bottom"), value: (spot.bottomType ?? []).map(bottomTypeLabel).join(", ") },
     {
-      label: "Beste Windrichtung",
+      label: t("spot.profile.bestDirection"),
       value: (spot.bestWindDirections ?? []).map(windDirectionLabel).join(", "),
     },
   ].filter((i) => Boolean(i.value));
@@ -52,19 +53,19 @@ export default function SpotProfileCard({
         {bestSeason && (
           <div className="min-w-0">
             <p className="text-caption font-medium uppercase tracking-caps text-muted">
-              Beste Reisezeit
+              {t("spot.profile.bestSeason")}
             </p>
             <p className="mt-1.5 break-words text-lead font-semibold leading-[1.15] text-ink">
               {formatMonthDayRange(bestSeason.start_date, bestSeason.end_date)}
             </p>
             <p className="mt-1 text-caption leading-snug text-muted">
-              Verlässlichste Windzeit im Jahr
+              {t("spot.profile.bestSeasonNote")}
             </p>
             <Link
               to={`${spotPath(spot, "daten")}#windmonate`}
               className="mt-2 inline-flex items-center gap-0.5 text-caption font-medium text-accent transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
-              Windmonate <ChevronRightIcon width={14} height={14} />
+              {t("spot.profile.windMonths")} <ChevronRightIcon width={14} height={14} />
             </Link>
           </div>
         )}
@@ -122,7 +123,7 @@ export default function SpotProfileCard({
       {facilities.length > 0 && (
         <div className="min-w-0 lg:flex-1">
           <h2 className="text-caption font-medium uppercase tracking-caps text-muted">
-            Ausstattung
+            {t("spot.profile.facilities")}
           </h2>
           <div className="mt-2">
             <Facilities items={facilities} variant="table" />

@@ -4,6 +4,7 @@
 // a Google Maps web link in a new tab.
 
 import { isDaytime } from "./sunTimes";
+import { pick } from "./i18n/locale";
 
 const isMobile = () =>
   typeof navigator !== "undefined" && /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -42,8 +43,8 @@ export function isSafari(
 }
 
 /** The maps app the hand-off links open, for their label. */
-export function mapsAppName(): "Apple Karten" | "Google Maps" {
-  return isSafari() ? "Apple Karten" : "Google Maps";
+export function mapsAppName(): string {
+  return isSafari() ? pick("Apple Karten", "Apple Maps") : "Google Maps";
 }
 
 /**

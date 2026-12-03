@@ -5,6 +5,7 @@ import type { Spot } from "../lib/types";
 import { InfoIcon, SafetyIcon } from "../lib/icons";
 import { buildSpotConditionHints, buildSpotFactCells } from "../lib/spotConditionHints";
 import { useOptionalUnits } from "../context/PrefsContext";
+import { t } from "i18next";
 
 /**
  * Safety and location notices, the card the Info column ends on.
@@ -47,7 +48,7 @@ export default function SpotConditionHints({
   const warnings = hints.filter((hint) => hint.kind === "safety" || hint.kind === "wind");
   if (warnings.length === 0 && cells.length === 0) return null;
 
-  const timing = hints.find((hint) => hint.sourceLabel === "Vorhersage" && hint.timing)?.timing;
+  const timing = hints.find((hint) => hint.source === "forecast" && hint.timing)?.timing;
 
   return (
     <section
@@ -118,7 +119,7 @@ export default function SpotConditionHints({
                 ignore it. A neutral marker, same size, no colour. */}
             <InfoIcon aria-hidden width={13} height={13} />
             <span className="sr-only">
-              {timingOpen ? "Gültigkeit der Vorhersage ausblenden" : "Gültigkeit der Vorhersage anzeigen"}
+              {timingOpen ? t("spot.hideValidity") : t("spot.showValidity")}
             </span>
           </button>
           {validity.mounted && (

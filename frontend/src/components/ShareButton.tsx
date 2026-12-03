@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ShareIcon, CheckCircleIcon } from "../lib/icons";
 import type { Spot } from "../lib/types";
+import { t } from "i18next";
 
 /** Compact share toggle (no label), same chassis as the save button next to it.
  *  Uses the native share sheet on phones (`navigator.share`); where that isn't
@@ -37,8 +38,8 @@ export default function ShareButton({ spot }: { spot: Spot }) {
     <button
       type="button"
       onClick={onClick}
-      aria-label="Spot teilen"
-      title={copied ? "Link kopiert" : "Spot teilen"}
+      aria-label={t("spot.share")}
+      title={copied ? t("spot.shareCopied") : t("spot.share")}
       className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-[background-color,transform] duration-fast hover:bg-band active:scale-[0.97] active:bg-band motion-reduce:active:scale-100 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
       {copied ? (

@@ -1,3 +1,4 @@
+import { t } from "i18next";
 /** Shared loading/empty/error states so no page ever shows a blank screen. */
 
 /** A grid of shimmering placeholder cards while spots load. */
@@ -22,7 +23,7 @@ export function SpotGridSkeleton({ count = 10 }: { count?: number }) {
 export function ErrorBanner({
   message,
   onRetry,
-  title = "Daten konnten nicht geladen werden.",
+  title = t("ui.loadFailed"),
 }: {
   message: string;
   onRetry?: () => void;

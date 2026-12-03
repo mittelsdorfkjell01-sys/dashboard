@@ -13,21 +13,22 @@ import {
   styleList,
   waterCharacterLabel,
 } from "./labels";
+import { t } from "i18next";
 
 /** The three category axes (+ sports) as a key/value character sheet. */
 export function spotFactsFrom(spot: Spot): SpotFact[] {
   const facts: SpotFact[] = [];
   if (spot.sports && spot.sports.length)
-    facts.push({ label: "Sportarten", value: spot.sports.map(sportLabel).join(", ") });
+    facts.push({ label: t("spot.facts.sports"), value: spot.sports.map(sportLabel).join(", ") });
   if (spot.level && spot.level.length)
-    facts.push({ label: "Level", value: spot.level.map(levelLabel).join(", ") });
+    facts.push({ label: t("spot.profile.level"), value: spot.level.map(levelLabel).join(", ") });
   if (spot.waterCharacter && spot.waterCharacter.length)
     facts.push({
-      label: "Wasserart",
+      label: t("spot.facts.waterCharacter"),
       value: spot.waterCharacter.map(waterCharacterLabel).join(", "),
     });
   if (spot.style && spot.style.length)
-    facts.push({ label: "Fahrstil", value: styleList(spot.style) });
+    facts.push({ label: t("spot.facts.style"), value: styleList(spot.style) });
   return facts;
 }
 
@@ -38,12 +39,12 @@ export function facilitiesFromMap(map?: FacilityMap | null): Facility[] {
   return FACILITY_KINDS.map((kind) => {
     const entry = map?.[kind];
     if (!entry) {
-      return { kind, title: facilityLabel(kind), note: "Unbekannt", available: null };
+      return { kind, title: facilityLabel(kind), note: t("spot.facilities.unknown"), available: null };
     }
     return {
       kind,
       title: facilityLabel(kind),
-      note: entry.note ?? (entry.available ? "Vorhanden" : "Nicht vorhanden"),
+      note: entry.note ?? (entry.available ? t("spot.facilities.present") : t("spot.facilities.absent")),
       available: entry.available,
     };
   });
