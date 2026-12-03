@@ -17,6 +17,7 @@ import MeteogramWindBar, {
   METEOGRAM_WIND_HEADROOM,
   useMeteogramWindHeight,
 } from "../../forecast/MeteogramWindBar";
+import { t } from "i18next";
 
 const COL_W = METEOGRAM_COLUMN_WIDTH; // 22px bar + 3px gap
 // Wave row: a wave glyph that grows and rolls over with the wave height
@@ -315,7 +316,7 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
   if (!slots.length) {
     return (
       <div className="px-4 py-6 text-ui text-muted">
-        Für diesen Zeitraum sind keine Stundenwerte verfügbar.
+        {t("data.noHourly")}
       </div>
     );
   }
@@ -371,7 +372,7 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
         onPointerMove={(e) => pickAt(e.clientX)}
         onPointerLeave={clearPointerPreview}
         role="group"
-        aria-label="Meteogramm — Zeitpunkt wählen"
+        aria-label={t("data.meteogram")}
       >
         <div className="flex w-max gap-1">
           <RowLabels windBandH={windBandH} hidden={labelsHidden} focus={focus} />
@@ -429,7 +430,12 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
           the meteogram (Heute) shows the same hour for the eye. */}
       <p className="sr-only" aria-live="polite">
         {selectedSlot
-          ? `Ausgewählt ${selectedSlot.localDate} ${selectedSlot.localTime}: ${selectedSlot.air == null ? "Temperatur unbekannt" : `${Math.round(selectedSlot.air)} Grad`}, Wind ${selectedSlot.wind == null ? "unbekannt" : `${formatWind(selectedSlot.wind, windUnit)} ${windUnitLabel(windUnit)}`}.`
+          ? t("data.selected", {
+              date: selectedSlot.localDate,
+              time: selectedSlot.localTime,
+              air: selectedSlot.air == null ? t("data.tempUnknown") : t("data.degrees", { value: Math.round(selectedSlot.air) }),
+              wind: selectedSlot.wind == null ? t("data.unknown") : `${formatWind(selectedSlot.wind, windUnit)} ${windUnitLabel(windUnit)}`,
+            })
           : ""}
       </p>
     </div>
@@ -448,17 +454,17 @@ function RowLabels({ windBandH, hidden = false, focus = "wind" }: { windBandH: n
     >
       {focus === "wave" ? (
         <>
-          <RowLabel h={windBandH - WAVE_BAND_TRIM} align="center" label="Welle" icon={<LabelWave />} />
+          <RowLabel h={windBandH - WAVE_BAND_TRIM} align="center" label={t("data.wave")} icon={<LabelWave />} />
           <RowLabel h={PERIOD_ROW_H} align="center" label="Periode" icon={<LabelPeriod />} />
           <RowLabel h={WAVE_DIR_ROW_H} align="end" label="Wellenrichtung" icon={<LabelCompass />} />
-          <RowLabel h={SWELL_ROW_H} align="center" label="1. Dünung" icon={<LabelSwell />} />
-          <RowLabel h={SWELL_ROW_H} align="center" label="Wind" icon={<LabelWind />} />
+          <RowLabel h={SWELL_ROW_H} align="center" label={t("data.firstSwell")} icon={<LabelSwell />} />
+          <RowLabel h={SWELL_ROW_H} align="center" label={t("data.wind")} icon={<LabelWind />} />
         </>
       ) : (
         <>
-          <RowLabel h={windBandH} align="center" label="Wind" icon={<LabelWind />} />
+          <RowLabel h={windBandH} align="center" label={t("data.wind")} icon={<LabelWind />} />
           <RowLabel h={RICHT_ROW_H} align="end" label="Richt" icon={<LabelCompass />} />
-          <RowLabel h={WAVE_ICON_ROW_H} align="end" label="Welle" icon={<LabelWave />} />
+          <RowLabel h={WAVE_ICON_ROW_H} align="end" label={t("data.wave")} icon={<LabelWave />} />
         </>
       )}
       <RowLabel h={WETTER_ROW_H} align="center" label="Wetter" icon={<LabelWeather />} />
@@ -489,7 +495,7 @@ export function MeteoChartSkeleton() {
   const cols = 40;
   const windH = (i: number) => 0.25 + (((i * 5) % 7) / 7) * 0.6;
   return (
-    <div className="flex min-w-0 gap-1 overflow-hidden pb-1" role="status" aria-label="Meteogramm wird geladen">
+    <div className="flex min-w-0 gap-1 overflow-hidden pb-1" role="status" aria-label={t("data.meteogramLoading")}>
       <RowLabels windBandH={windBandH} />
       <div className="flex animate-pulse motion-reduce:animate-none" aria-hidden="true">
         {Array.from({ length: cols }).map((_, i) => (

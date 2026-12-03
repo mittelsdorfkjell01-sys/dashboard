@@ -1,3 +1,4 @@
+import { t } from "i18next";
 /** Accessible two-handle range slider for the V3 wind-window selection.
  *  Two overlapping native `<input type="range">` elements — full keyboard,
  *  touch and screen-reader support come for free; no new UI dependency. */
@@ -48,8 +49,8 @@ export default function WindWindowSlider({ minWindKn, maxWindKn, onChange, disab
           step={STEP}
           value={minWindKn}
           disabled={disabled}
-          aria-label="Mindestwindgeschwindigkeit"
-          aria-valuetext={`${minWindKn} Knoten`}
+          aria-label={t("climate.slider.min")}
+          aria-valuetext={t("climate.slider.knots", { value: minWindKn })}
           onChange={(e) => setMin(Number(e.target.value))}
         />
         <input
@@ -61,8 +62,8 @@ export default function WindWindowSlider({ minWindKn, maxWindKn, onChange, disab
           step={STEP}
           value={maxPos}
           disabled={disabled}
-          aria-label="Höchstwindgeschwindigkeit"
-          aria-valuetext={maxWindKn == null ? "40 Knoten oder mehr, offen" : `${maxWindKn} Knoten`}
+          aria-label={t("climate.slider.max")}
+          aria-valuetext={maxWindKn == null ? t("climate.slider.open") : t("climate.slider.knots", { value: maxWindKn })}
           onChange={(e) => setMax(Number(e.target.value))}
         />
       </div>

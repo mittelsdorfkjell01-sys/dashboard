@@ -16,6 +16,7 @@ import ForecastDayStrip, { ForecastDayStripSkeleton } from "./ForecastDayStrip";
 import { SPOT_FOCUS_ZOOM } from "../../../weather-map/camera";
 import { windMapHref } from "../../../weather-map/fieldUrlState";
 import TidePanel from "../../TidePanel";
+import { t } from "i18next";
 
 const WindClimatologyModule = lazy(() => import("../WindClimatologyModule"));
 
@@ -98,12 +99,12 @@ export default function DatenPage({
                 <Segmented
                   size="sm"
                   className="shrink-0"
-                  label="Daten ausgelegt für"
+                  label={t("data.layoutFor")}
                   value={focus}
                   onChange={setFocus}
                   options={[
-                    { id: "wind", label: "Wind" },
-                    { id: "wave", label: "Welle" },
+                    { id: "wind", label: t("data.wind") },
+                    { id: "wave", label: t("data.wave") },
                   ]}
                 />
               )}
@@ -148,7 +149,7 @@ export default function DatenPage({
             {forecastLoading && <MeteoChartSkeleton />}
             {!forecastLoading && hasForecast && <div className="swd-fade-in"><MeteoChart forecast={forecast!} focus={focus} /></div>}
             {!forecastLoading && !hasForecast && (
-              <EmptyState message={forecastError ? "Vorhersage momentan nicht verfügbar." : "Keine Vorhersage-Daten."} />
+              <EmptyState message={forecastError ? t("data.forecastUnavailable") : t("data.noForecast")} />
             )}
           </section>
 
@@ -156,7 +157,7 @@ export default function DatenPage({
               (The 10-day confidence list that sat beside it was removed on
               2026-11-24 — the day strip above already covers the ten days.) */}
           {(hasForecast || forecastLoading) && (
-            <section aria-label="Tagesübersicht" className="mt-6 max-w-[900px]">
+            <section aria-label={t("data.daySummary")} className="mt-6 max-w-[900px]">
               {hasForecast ? (
                 <div className="swd-fade-in"><TodaySummary forecast={forecast!} focus={focus} /></div>
               ) : (
@@ -180,7 +181,7 @@ export default function DatenPage({
           {/* 4) Wind months. */}
           {/* Flush to the content column like the meteogram above — no card,
               no stroke, full width; the chart itself handles its own rhythm. */}
-          <section id="windmonate" aria-label="Beste Reisezeit" className="mt-16 scroll-mt-6 [content-visibility:auto] [contain-intrinsic-size:auto_720px]">
+          <section id="windmonate" aria-label={t("data.bestSeason")} className="mt-16 scroll-mt-6 [content-visibility:auto] [contain-intrinsic-size:auto_720px]">
             <Suspense fallback={<div className="h-40 animate-pulse rounded-card bg-band" />}>
               <WindClimatologyModule spot={spot} />
             </Suspense>
