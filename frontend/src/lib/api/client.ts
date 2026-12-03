@@ -1,6 +1,6 @@
 import { getAdminKey } from "../adminKey";
 import { t } from "i18next";
-import { localizeServerMessage } from "../i18n/serverMessages";
+import { currentLocale } from "../i18n/locale";
 
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -86,6 +86,9 @@ export async function request<T>(path: string, init?: RequestOptions): Promise<T
   };
   const method = (fetchInit.method ?? "GET").toUpperCase();
   addAuthHeaders(path, method, headers);
+  // The API answers error messages in this language (app/public_messages.py);
+  // on /admin currentLocale() is always German.
+  headers["Accept-Language"] ??= currentLocale();
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -136,7 +139,7 @@ export async function request<T>(path: string, init?: RequestOptions): Promise<T
             : JSON.stringify(detail.detail)
         : null;
     throw new ApiError(
-      publicApiErrorMessage(response.status, serverMessage && localizeServerMessage(serverMessage)),
+      publicApiErrorMessage(response.status, serverMessage),
       response.status,
       detail,
     );

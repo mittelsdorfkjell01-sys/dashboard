@@ -6,6 +6,7 @@ import {
   IMPRESSUM_SECTIONS,
   TERMS_ACCESSIBILITY_ANCHOR,
   TERMS_SECTIONS,
+  legalTitle,
 } from "./infoSections";
 
 /**
@@ -81,10 +82,10 @@ export function buildMenuSearchIndex(t: (key: TranslationKey) => string): MenuSe
     to: `/kontakt#${CONTACT_TOPICS_ANCHOR}`,
   });
   for (const s of IMPRESSUM_SECTIONS) {
-    entries.push({ id: `i:${s.id}`, label: s.title, context: imprint, to: `/impressum#${s.id}` });
+    entries.push({ id: `i:${s.id}`, label: legalTitle(IMPRESSUM_SECTIONS, s.id), context: imprint, to: `/impressum#${s.id}` });
   }
   for (const s of TERMS_SECTIONS) {
-    entries.push({ id: `t:${s.id}`, label: stripNumber(s.title), context: terms, to: `/nutzungsbedingungen#${s.id}` });
+    entries.push({ id: `t:${s.id}`, label: stripNumber(legalTitle(TERMS_SECTIONS, s.id)), context: terms, to: `/nutzungsbedingungen#${s.id}` });
   }
   entries.push({
     id: "t:accessibility",
@@ -93,7 +94,7 @@ export function buildMenuSearchIndex(t: (key: TranslationKey) => string): MenuSe
     to: `/nutzungsbedingungen#${TERMS_ACCESSIBILITY_ANCHOR}`,
   });
   for (const s of DATENSCHUTZ_SECTIONS) {
-    entries.push({ id: `d:${s.id}`, label: stripNumber(s.title), context: privacy, to: `/datenschutz#${s.id}` });
+    entries.push({ id: `d:${s.id}`, label: stripNumber(legalTitle(DATENSCHUTZ_SECTIONS, s.id)), context: privacy, to: `/datenschutz#${s.id}` });
   }
   return entries;
 }

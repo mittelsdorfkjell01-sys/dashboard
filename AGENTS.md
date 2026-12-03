@@ -38,6 +38,7 @@ Never just guess; if something is unclear, ask for clarification, and always pro
 - Never expose `.env` values or connect a development process to a remote database for writes. Prefer the local Docker Postgres/PostGIS database.
 - Do not edit an existing migration after it may have shipped; add a new Alembic revision.
 - Keep API schemas and frontend types synchronized when a response contract changes.
+- The public site exists in German and English; the admin back office stays German. Public UI copy goes through `frontend/src/lib/i18n` (enforced by ESLint). API messages are written in German; every message a visitor can see needs an English entry in `app/public_messages.py`, which `tests/test_public_messages.py` enforces.
 - Prefer focused tests first. Run a broad suite only for cross-cutting changes or before a release.
 - Do not commit generated `frontend/tsconfig.tsbuildinfo`.
 
