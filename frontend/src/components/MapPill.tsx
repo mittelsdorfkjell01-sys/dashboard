@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, type LinkProps } from "react-router-dom";
 import { MapIcon } from "../lib/icons";
+import { t } from "i18next";
 
 /**
  * The floating "Karte" pill, bottom-centre, that opens the one weather map from
@@ -64,7 +65,7 @@ export default function MapPill({
     <Link
       to={to}
       state={state}
-      aria-label="Karte öffnen"
+      aria-label={t("map.openMap")}
       style={{ bottom: `calc(1.5rem + ${lift}px)` }}
       // Centred by margin, not translate(-50%) — no half-pixel offset, so the
       // label stays sharp. Rises in from the bottom edge once (.swd-pill-rise).
@@ -72,7 +73,7 @@ export default function MapPill({
         ground === "band" ? "bg-band" : "bg-page"
       } ${className}`}
     >
-      Karte <MapIcon className="text-body" />
+      {t("map.pill")} <MapIcon className="text-body" />
     </Link>
   );
 }

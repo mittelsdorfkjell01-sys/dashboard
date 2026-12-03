@@ -1,3 +1,4 @@
+import { t } from "i18next";
 export interface FieldTileHeader {
   schema: "swd-field-tile-v2";
   width: number;
@@ -23,7 +24,7 @@ export interface FieldSeriesEntry {
 
 async function ungzip(payload: ArrayBuffer): Promise<ArrayBuffer> {
   if (!("DecompressionStream" in globalThis)) {
-    throw new Error("Dieser Browser unterstützt die Windfeld-Dekomprimierung nicht.");
+    throw new Error(t("map.noDecompress"));
   }
   const stream = new Blob([payload]).stream().pipeThrough(new DecompressionStream("gzip"));
   return new Response(stream).arrayBuffer();

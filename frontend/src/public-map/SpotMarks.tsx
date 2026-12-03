@@ -10,6 +10,7 @@ import { bearingOf, sampleTiles, waveReading, windReading, type WaveComponent } 
 import { CALM_KN } from "./ArrowLayer";
 import { isHidden } from "./mapStyle";
 import { sportGlyphSrc } from "../lib/mapMarks";
+import { t } from "i18next";
 
 /** Groups dissolve into single spots from this shared (Leaflet) zoom on. */
 const SINGLES_FROM_ZOOM = 8;
@@ -87,7 +88,7 @@ export default function SpotMarks({
   const width = container.clientWidth, height = container.clientHeight;
 
   return (
-    <div className="swd-pm-marks" aria-label="Spots auf der Karte">
+    <div className="swd-pm-marks" aria-label={t("map.onMap")}>
       {features.map((feature) => {
         const [lon, lat] = feature.geometry.coordinates;
         const point = map.project([lon, lat]);
@@ -102,7 +103,7 @@ export default function SpotMarks({
               type="button"
               className="swd-pm-cluster font-num"
               style={{ width: size, height: size, transform: `translate(${Math.round(point.x - size / 2)}px, ${Math.round(point.y - size / 2)}px)` }}
-              aria-label={`${count} Spots. Heranzoomen`}
+              aria-label={t("map.clusterZoom", { count })}
               onClick={(event) => {
                 event.stopPropagation();
                 const next = Math.min(index.getClusterExpansionZoom(props.cluster_id), SINGLES_FROM_ZOOM);
@@ -125,7 +126,7 @@ export default function SpotMarks({
             type="button"
             className={`swd-pm-spot${selected ? " is-selected" : ""}${community ? " is-community" : ""}${editorial ? " is-editorial" : ""}`}
             style={{ transform: `translate(${Math.round(point.x)}px, ${Math.round(point.y)}px)` }}
-            aria-label={community ? `${spot.name}, von der Community eingetragen` : spot.name}
+            aria-label={community ? t("map.byCommunity", { name: spot.name }) : spot.name}
             aria-pressed={selected}
             onClick={(event) => { event.stopPropagation(); onSelect(spot); }}
           >

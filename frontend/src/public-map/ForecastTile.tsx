@@ -5,15 +5,15 @@ import { windValue, waveValue, type WaveUnit, type WindUnit } from "../lib/units
 import { css, waveRgb, windRgb } from "./fieldColors";
 import { CalmMark, TravelArrow } from "./TravelArrow";
 import { CALM_KN } from "./ArrowLayer";
+import { t } from "i18next";
+import { intlLocale } from "../lib/i18n/locale";
 
 export const COLUMN_PX = 30;
 const HOUR_MS = 3_600_000;
-const WEEKDAY = new Intl.DateTimeFormat("de-DE", { weekday: "short" });
-const TIME = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit" });
-const weekday = (at: number) => WEEKDAY.format(new Date(at)).replace(".", "");
+const weekday = (at: number) => new Intl.DateTimeFormat(intlLocale(), { weekday: "short" }).format(new Date(at)).replace(".", "");
 
 export function timeLabel(at: number): string {
-  return `${weekday(at)} ${TIME.format(new Date(at))}`;
+  return `${weekday(at)} ${new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(new Date(at))}`;
 }
 
 /** One hour of the selected place's forecast, as the tile draws it. */
@@ -191,7 +191,7 @@ export default function ForecastTile({
       <div className="swd-pm-tile-head">
         <p className="min-w-0 flex-1 truncate">
           {value !== undefined && <span className="font-num text-caption tabular-nums text-ink">{timeLabel(value)}</span>}
-          {loading && <span className="ml-2 text-caption text-muted">Vorhersage lädt …</span>}
+          {loading && <span className="ml-2 text-caption text-muted">{t("map.forecastLoading")}</span>}
         </p>
         {nowAt !== undefined && (
           <button
@@ -200,18 +200,18 @@ export default function ForecastTile({
             aria-pressed={isNow}
             onClick={() => { userUntil.current = 0; onChange(hours.reduce((best, hour) => (Math.abs(hour - nowAt) < Math.abs(best - nowAt) ? hour : best), nowAt), { scrub: false }); }}
           >
-            Jetzt
+            {t("map.now")}
           </button>
         )}
         {spotHref && (
-          <Link to={spotHref} className="swd-pm-bar-link text-caption font-medium text-accent" aria-label={spotName ? `Zum Spot ${spotName}, Daten` : "Zum Spot, Daten"}>
+          <Link to={spotHref} className="swd-pm-bar-link text-caption font-medium text-accent" aria-label={spotName ? t("map.toSpotData", { name: spotName }) : t("map.toSpotDataAnon")}>
             {spotName && <span className="swd-pm-tile-spot truncate text-ink">{spotName}</span>}
-            <span>Zum Spot</span>
+            <span>{t("map.toSpot")}</span>
             <ChevronRightIcon className="text-ui" />
           </Link>
         )}
         {onClose && (
-          <button type="button" className="back-glyph" aria-label="Vorhersage schließen" onClick={onClose}>
+          <button type="button" className="back-glyph" aria-label={t("map.closeForecast")} onClick={onClose}>
             <CloseIcon className="text-ui" />
           </button>
         )}
@@ -227,7 +227,7 @@ export default function ForecastTile({
           onPointerCancel={endDrag}
           onTouchMove={markUser}
           tabIndex={0}
-          aria-label="Durch die Stunden wischen"
+          aria-label={t("map.swipeHours")}
           onKeyDown={(event) => {
             if (value === undefined) return;
             if (event.key === "ArrowRight") { event.preventDefault(); onChange(Math.min(last, Math.round(value / HOUR_MS) * HOUR_MS + HOUR_MS), { scrub: false }); }
@@ -357,13 +357,13 @@ function ForecastMeteogram({
   );
 
   const windRows: Row[] = [
-    { key: "wind", h: 30, icon: <WindIcon />, label: "Wind", cell: (d) => <span className="swd-pm-tile-bars">{windBars(d)}</span> },
-    { key: "wind-v", h: 13, icon: null, label: "Wind in Knoten", cell: (d) => <span className="font-num text-micro font-semibold text-ink">{d?.wind != null ? windValue(d.wind, windUnit) : ""}</span> },
+    { key: "wind", h: 30, icon: <WindIcon />, label: t("map.wind"), cell: (d) => <span className="swd-pm-tile-bars">{windBars(d)}</span> },
+    { key: "wind-v", h: 13, icon: null, label: t("map.windKnots"), cell: (d) => <span className="font-num text-micro font-semibold text-ink">{d?.wind != null ? windValue(d.wind, windUnit) : ""}</span> },
     { key: "wind-d", h: 14, icon: null, label: "Windrichtung", cell: (d) => windArrow(d) },
     ...(scale.hasWave ? [
       // Height over period: the same total height as the wave layout, so
       // switching Wind ↔ Wellen never resizes the tile (2026-11-25).
-      { key: "wave-v", h: 28, icon: <WaveIcon />, label: "Welle", cell: (d: TileHour | undefined) => (
+      { key: "wave-v", h: 28, icon: <WaveIcon />, label: t("map.wave"), cell: (d: TileHour | undefined) => (
         <span className="flex flex-col items-center leading-none">
           <span className="font-num text-micro text-ink" style={{ height: 13 }}>{d?.wave != null ? waveValue(d.wave, waveUnit) : ""}</span>
           <span className="font-num text-micro text-muted" style={{ height: 13 }}>{d?.period != null ? `${Math.round(d.period)}s` : ""}</span>
@@ -373,11 +373,11 @@ function ForecastMeteogram({
     ] : []),
   ];
   const waveRows: Row[] = [
-    { key: "wave", h: 30, icon: <WaveIcon />, label: "Welle", cell: (d) => <span className="swd-pm-tile-bars">{waveBar(d)}</span> },
-    { key: "wave-v", h: 13, icon: null, label: "Wellenhöhe", cell: (d) => <span className="font-num text-micro font-semibold text-ink">{d?.wave != null ? waveValue(d.wave, waveUnit) : ""}</span> },
-    { key: "period", h: 13, icon: <PeriodIcon />, label: "Periode", cell: (d) => <span className="font-num text-micro text-muted">{d?.period != null ? `${Math.round(d.period)}s` : ""}</span> },
+    { key: "wave", h: 30, icon: <WaveIcon />, label: t("map.wave"), cell: (d) => <span className="swd-pm-tile-bars">{waveBar(d)}</span> },
+    { key: "wave-v", h: 13, icon: null, label: t("map.waveHeight"), cell: (d) => <span className="font-num text-micro font-semibold text-ink">{d?.wave != null ? waveValue(d.wave, waveUnit) : ""}</span> },
+    { key: "period", h: 13, icon: <PeriodIcon />, label: t("map.period"), cell: (d) => <span className="font-num text-micro text-muted">{d?.period != null ? `${Math.round(d.period)}s` : ""}</span> },
     { key: "wave-d", h: 14, icon: null, label: "Wellenrichtung", cell: (d) => waveArrow(d) },
-    { key: "wind-v", h: 13, icon: <WindIcon />, label: "Wind", cell: (d) => <span className="font-num text-micro text-ink">{d?.wind != null ? windValue(d.wind, windUnit) : ""}</span> },
+    { key: "wind-v", h: 13, icon: <WindIcon />, label: t("map.wind"), cell: (d) => <span className="font-num text-micro text-ink">{d?.wind != null ? windValue(d.wind, windUnit) : ""}</span> },
     { key: "wind-d", h: 14, icon: null, label: "Windrichtung", cell: (d) => windArrow(d) },
   ];
   const rows = waveFocus ? waveRows : windRows;
@@ -394,7 +394,7 @@ function ForecastMeteogram({
   };
 
   return (
-    <section className="swd-pm-tile has-forecast" aria-label="Vorhersage und Zeit">
+    <section className="swd-pm-tile has-forecast" aria-label={t("map.forecastAndTime")}>
       {/* Minimal head (2026-11-28): no time (the strip shows it), no
           coordinates and no spelled-out reading — "Jetzt", the spot link and
           the close cross. The chosen time stays readable for screen readers. */}
@@ -402,19 +402,19 @@ function ForecastMeteogram({
         <p className="sr-only" role="status">{value !== undefined ? timeLabel(value) : ""}</p>
         <div className="flex min-w-0 flex-1 items-center gap-2">
           {nowAt !== undefined && (
-            <button type="button" className="swd-pm-now text-caption font-medium" aria-pressed={isNow} onClick={jumpToNow}>Jetzt</button>
+            <button type="button" className="swd-pm-now text-caption font-medium" aria-pressed={isNow} onClick={jumpToNow}>{t("map.now")}</button>
           )}
-          {loading && <span className="text-caption text-muted">Vorhersage lädt …</span>}
+          {loading && <span className="text-caption text-muted">{t("map.forecastLoading")}</span>}
         </div>
         {spotHref && (
-          <Link to={spotHref} className="swd-pm-bar-link text-caption font-medium text-accent" aria-label={spotName ? `Zum Spot ${spotName}, Daten` : "Zum Spot, Daten"}>
+          <Link to={spotHref} className="swd-pm-bar-link text-caption font-medium text-accent" aria-label={spotName ? t("map.toSpotData", { name: spotName }) : t("map.toSpotDataAnon")}>
             {spotName && <span className="swd-pm-tile-spot truncate text-ink">{spotName}</span>}
-            <span>Zum Spot</span>
+            <span>{t("map.toSpot")}</span>
             <ChevronRightIcon className="text-ui" />
           </Link>
         )}
         {onClose && (
-          <button type="button" className="back-glyph" aria-label="Vorhersage schließen" onClick={onClose}>
+          <button type="button" className="back-glyph" aria-label={t("map.closeForecast")} onClick={onClose}>
             <CloseIcon className="text-ui" />
           </button>
         )}
@@ -423,7 +423,7 @@ function ForecastMeteogram({
         ref={strip}
         className="swd-pm-tile-strip swd-pm-meteo no-scrollbar"
         tabIndex={0}
-        aria-label="Stunde wählen"
+        aria-label={t("map.pickHour")}
         onKeyDown={(event) => {
           if (index < 0) return;
           if (event.key === "ArrowRight" && index < hours.length - 1) { event.preventDefault(); onChange(hours[index + 1], { scrub: false }); }

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ApiError } from "../lib/api";
 import { getActiveWaveField, getActiveWindField } from "./api";
 import type { ActiveFieldResponse, FieldViewportBounds } from "./contracts";
+import { t } from "i18next";
 
 export type FieldManifestState =
   | { status: "loading"; data?: ActiveFieldResponse }
@@ -69,13 +70,13 @@ export function useFieldManifest(
           setState({
             status: "unavailable",
             message: product === "waves"
-              ? "Aktuell ist noch keine aktive Wellenprognose verfügbar."
-              : "Das Wetterfeld wird gerade vorbereitet. Die Spotkarte bleibt verfügbar.",
+              ? t("map.noWaveForecast")
+              : t("map.fieldPreparing"),
           });
           return;
         }
         if (!hasUsableManifest(data, product)) {
-          setState({ status: "error", message: `Das veröffentlichte ${product === "waves" ? "Wellenfeld" : "Windfeld"} ist unvollständig oder nicht kompatibel.` });
+          setState({ status: "error", message: t("map.fieldIncompatible", { field: product === "waves" ? t("map.waveField") : t("map.windField") }) });
           return;
         }
         const freshness = data.status;
@@ -96,8 +97,8 @@ export function useFieldManifest(
           message: offline
             ? "Du bist offline. Bereits geladene Kartendaten bleiben sichtbar."
             : unavailable
-              ? "Das Wetterfeld wird gerade vorbereitet. Die Spotkarte bleibt verfügbar."
-              : `Das ${product === "waves" ? "Wellenfeld" : "Windfeld"} konnte nicht geladen werden.`,
+              ? t("map.fieldPreparing")
+              : t("map.fieldFailed", { field: product === "waves" ? t("map.waveField") : t("map.windField") }),
           data: current.data,
         }));
       });
@@ -107,7 +108,7 @@ export function useFieldManifest(
   useEffect(() => {
     const markOffline = () => setState((current) => ({
       status: "offline",
-      message: "Du bist offline. Bereits geladene Kartendaten bleiben sichtbar.",
+      message: t("map.offlineNote"),
       data: current.data,
     }));
     const markOnline = () => setNonce((value) => value + 1);

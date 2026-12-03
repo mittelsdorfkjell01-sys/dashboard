@@ -2,6 +2,7 @@ import type { LngLatBounds } from "maplibre-gl";
 import type { FieldManifest } from "./contracts";
 import { resolveFieldAssetUrl } from "./api";
 import { decodeFieldSeries, decodeFieldTile, type DecodedFieldTile } from "./fieldTile";
+import { t } from "i18next";
 
 const MAX_CACHE_TILES = 320;
 
@@ -149,7 +150,7 @@ export class FieldSource {
     const token = Symbol(key);
     const promise = fetch(this.url(validAt, z, x, y), { signal })
       .then((response) => {
-        if (!response.ok) throw new Error(`Windfeld-Tile nicht verfügbar (${response.status}).`);
+        if (!response.ok) throw new Error(t("map.tileUnavailable", { status: response.status }));
         return response.arrayBuffer();
       })
       .then((payload) => decodeFieldTile(key, payload))
@@ -179,7 +180,7 @@ export class FieldSource {
     if (!tiles.length && tasks.length) {
       const reason = settled.find((result) => result.status === "rejected");
       const error = reason && reason.status === "rejected" ? reason.reason : undefined;
-      throw error instanceof Error ? error : new Error("Windfeld konnte nicht geladen werden.");
+      throw error instanceof Error ? error : new Error(t("map.windFieldFailed"));
     }
     return tiles;
   }

@@ -35,6 +35,8 @@ import SpotMarks, { spotValue } from "./SpotMarks";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
 import { TAP_PIN_SVG } from "../lib/mapMarks";
 import "./public-map.css";
+import { t } from "i18next";
+import { intlLocale } from "../lib/i18n/locale";
 
 /** Shared URL zoom is Leaflet's 256px convention; MapLibre's world is 512px. */
 const toCanvasZoom = (shared: number) => shared - 1;
@@ -67,8 +69,8 @@ function clockTimes(times: string[], now = Date.now()): string[] {
  *  with its timestamp instead of an internal model key. */
 function spotSourceLabel(generatedAt?: string): string {
   const at = generatedAt ? new Date(generatedAt) : null;
-  const stamp = at && !Number.isNaN(at.getTime()) ? ` · Stand ${new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(at)}` : "";
-  return `Spot-Vorhersage surfwind data${stamp}`;
+  const stamp = at && !Number.isNaN(at.getTime()) ? t("map.stamp", { at: new Intl.DateTimeFormat(intlLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(at) }) : "";
+  return t("map.spotSource", { stamp });
 }
 
 function visibleBounds(map: MapLibreMap): FieldViewportBounds {
@@ -158,9 +160,9 @@ export default function PublicMap({ embedded }: {
         // map takes Ctrl/⌘ + wheel and two fingers (2026-11-28).
         cooperativeGestures: embeddedRef.current,
         locale: {
-          "CooperativeGesturesHandler.WindowsHelpText": "Strg + Mausrad zum Zoomen der Karte",
-          "CooperativeGesturesHandler.MacHelpText": "⌘ + Mausrad zum Zoomen der Karte",
-          "CooperativeGesturesHandler.MobileHelpText": "Mit zwei Fingern die Karte bewegen",
+          "CooperativeGesturesHandler.WindowsHelpText": t("map.ctrlWheel"),
+          "CooperativeGesturesHandler.MacHelpText": t("map.cmdWheel"),
+          "CooperativeGesturesHandler.MobileHelpText": t("map.twoFingers"),
         },
       });
       ground.touchZoomRotate.disableRotation();
@@ -176,7 +178,7 @@ export default function PublicMap({ embedded }: {
         canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
       });
     } catch (error) {
-      setMapError(error instanceof Error ? error.message : "Die Karte konnte nicht gestartet werden.");
+      setMapError(error instanceof Error ? error.message : t("map.startFailed"));
       return;
     }
     layersRef.current.names = names;
@@ -191,7 +193,7 @@ export default function PublicMap({ embedded }: {
     // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
     const start = () => {
       try {
-        ground.getCanvas().setAttribute("aria-label", "Interaktive Karte mit Spots, Wind und Wellen");
+        ground.getCanvas().setAttribute("aria-label", t("map.canvasLabel"));
         layersRef.current.field = new FieldLayer(ground);
         layersRef.current.particles = new ParticleLayer(ground);
         layersRef.current.arrows = new ArrowLayer(ground);
@@ -199,7 +201,7 @@ export default function PublicMap({ embedded }: {
         const center = ground.getCenter();
         setViewport({ center: [center.lng, center.lat], bounds: visibleBounds(ground) });
       } catch (error) {
-        setMapError(error instanceof Error ? error.message : "WebGL ist auf diesem Gerät nicht verfügbar.");
+        setMapError(error instanceof Error ? error.message : t("map.noWebgl"));
       }
     };
     if (ground.isStyleLoaded()) start();
@@ -350,7 +352,7 @@ export default function PublicMap({ embedded }: {
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         layersRef.current.arrows?.setLoading(false);
-        setMapError(error instanceof Error ? error.message : "Kartendaten konnten nicht geladen werden.");
+        setMapError(error instanceof Error ? error.message : t("map.dataFailed"));
       });
   };
 
@@ -518,7 +520,7 @@ export default function PublicMap({ embedded }: {
         setUser(at);
         map?.easeTo({ center: at, zoom: Math.max(map.getZoom(), toCanvasZoom(9)), duration: reducedMotion() ? 0 : 650 });
       },
-      () => setNotice("Standort nicht verfügbar. Erlaube den Zugriff in den Browser-Einstellungen."),
+      () => setNotice(t("map.locationUnavailable")),
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 300_000 },
     );
   };
@@ -548,11 +550,11 @@ export default function PublicMap({ embedded }: {
 
   return (
     <main data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
-      <h1 id="swd-pm-title" className="sr-only">Karte: Spots, Wind und Wellen</h1>
+      <h1 id="swd-pm-title" className="sr-only">{t("map.title")}</h1>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
       <p id="public-map-help" className="sr-only">
-        Pfeiltasten verschieben die Karte, Plus und Minus zoomen. Die Spots sind per Tastatur erreichbar und öffnen eine Leiste mit dem Weg zum Spot.
+        {t("map.help")}
       </p>
       <div
         ref={groundRef}
@@ -560,7 +562,7 @@ export default function PublicMap({ embedded }: {
         // A named surface needs a role, also before (or without) WebGL —
         // axe flagged the bare labelled div in Firefox (2026-11-28).
         role="region"
-        aria-label={mode === "spots" ? "Surfspot-Karte" : mode === "waves" ? "Wellenkarte" : "Windkarte"}
+        aria-label={mode === "spots" ? t("map.spotMap") : mode === "waves" ? t("map.waveMap") : t("map.windMap")}
         aria-describedby="public-map-help"
       />
       <div ref={namesRef} className="swd-pm-names" aria-hidden="true" />
@@ -580,51 +582,51 @@ export default function PublicMap({ embedded }: {
         );
       })()}
 
-      {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label="Zurück" onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
+      {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label={t("map.back")} onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
       {/* A map opened from a spot (`toggle=0`) offers the weather only. */}
       {/* One tab is no choice: the Spots-only map shows no switch. */}
       {!spotsOnly && <ModeSwitch mode={mode} onMode={setMode} modes={weatherOnly ? ["wind", "waves"] : undefined} />}
 
       <div className="swd-pm-glyphs">
         {!embedded && <div className="swd-pm-search"><Header whereOnly onResolve={resolvePlace} /></div>}
-        <button type="button" className="swd-pm-glyph" aria-label="Mein Standort" aria-pressed={Boolean(user)} onClick={locate}>
+        <button type="button" className="swd-pm-glyph" aria-label={t("map.myLocation")} aria-pressed={Boolean(user)} onClick={locate}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
         </button>
-        <button type="button" className="swd-pm-glyph" aria-label="Spots im Ausschnitt" aria-pressed={listOpen} aria-expanded={listOpen} onClick={() => { setListOpen(!listOpen); setLayersOpen(false); }}>
+        <button type="button" className="swd-pm-glyph" aria-label={t("map.spotsInView")} aria-pressed={listOpen} aria-expanded={listOpen} onClick={() => { setListOpen(!listOpen); setLayersOpen(false); }}>
           <ListIcon className="text-title" />
         </button>
-        <button type="button" className="swd-pm-glyph" aria-label="Ebenen" aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setListOpen(false); }}>
+        <button type="button" className="swd-pm-glyph" aria-label={t("map.layers")} aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setListOpen(false); }}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
         </button>
       </div>
 
       {layersOpen && (
-        <section className="swd-pm-pop" aria-label="Ebenen">
-          <h2 className="text-ui font-semibold text-ink">Ebenen</h2>
-          <div className="swd-pm-segment" role="radiogroup" aria-label="Grundkarte">
-            {([["map", "Karte"], ["satellite", "Luftbild"]] as Array<[MapGround, string]>).map(([key, label]) => (
+        <section className="swd-pm-pop" aria-label={t("map.layers")}>
+          <h2 className="text-ui font-semibold text-ink">{t("map.layers")}</h2>
+          <div className="swd-pm-segment" role="radiogroup" aria-label={t("map.baseMap")}>
+            {([["map", t("map.mapGround")], ["satellite", t("map.satellite")]] as Array<[MapGround, string]>).map(([key, label]) => (
               <button key={key} type="button" role="radio" aria-checked={view.ground === key} className="text-caption" onClick={() => { if (view.ground !== key) applyView({ ...view, ground: key }); }}>
                 {label}
               </button>
             ))}
           </div>
           <label className="swd-pm-switch text-ui text-ink" htmlFor="swd-pm-layer-globe">
-            <span>Globus</span>
+            <span>{t("map.globe")}</span>
             <input id="swd-pm-layer-globe" type="checkbox" checked={view.globe} onChange={(event) => applyView({ ...view, globe: event.target.checked })} />
           </label>
           {weather && <>
           <label className="swd-pm-switch text-ui text-ink" htmlFor="swd-pm-layer-field">
-            <span>Farbfläche</span>
+            <span>{t("map.colourField")}</span>
             <input id="swd-pm-layer-field" type="checkbox" checked={fieldOn} onChange={(event) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: event.target.checked } } : { ...current, waves: { ...current.waves, field: event.target.checked } })} />
           </label>
           {mode === "wind" ? (
-            <div className="swd-pm-segment" role="radiogroup" aria-label="Wind zeichnen als">
+            <div className="swd-pm-segment" role="radiogroup" aria-label={t("map.drawWindAs")}>
               {(["particles", "arrows"] as const).map((key) => {
                 const disabled = key === "particles" && reducedMotion();
                 const checked = (reducedMotion() ? "arrows" : layers.wind.display) === key;
                 return (
                   <button key={key} type="button" role="radio" aria-checked={checked} disabled={disabled} className="text-caption" onClick={() => setLayers((current) => ({ ...current, wind: { ...current.wind, display: key } }))}>
-                    {key === "particles" ? "Partikel" : "Pfeile"}
+                    {key === "particles" ? t("map.particles") : t("map.arrows")}
                   </button>
                 );
               })}
@@ -632,34 +634,34 @@ export default function PublicMap({ embedded }: {
           ) : (
             <>
               <label className="swd-pm-switch text-ui text-ink" htmlFor="swd-pm-layer-arrows">
-                <span>Pfeile (Laufrichtung)</span>
+                <span>{t("map.arrowsDirection")}</span>
                 <input id="swd-pm-layer-arrows" type="checkbox" checked={layers.waves.arrows} onChange={(event) => setLayers((current) => ({ ...current, waves: { ...current.waves, arrows: event.target.checked } }))} />
               </label>
               {components.length > 1 && (
-                <div className="swd-pm-segment" role="radiogroup" aria-label="Wellenanteil">
+                <div className="swd-pm-segment" role="radiogroup" aria-label={t("map.waveComponent")}>
                   {components.map((key) => (
                     <button key={key} type="button" role="radio" aria-checked={component === key} className="text-caption" onClick={() => setComponent(key)}>
-                      {{ total: "Gesamt", swell: "Dünung", sea: "Windsee" }[key]}
+                      {{ total: t("map.total"), swell: t("map.swell"), sea: t("map.windSea") }[key]}
                     </button>
                   ))}
                 </div>
               )}
             </>
           )}
-          {mode === "wind" && reducedMotion() && <p className="text-caption text-muted">Reduzierte Bewegung ist an: Der Wind wird als Pfeile gezeichnet.</p>}
+          {mode === "wind" && reducedMotion() && <p className="text-caption text-muted">{t("map.reducedMotion")}</p>}
           </>}
           <p className="text-micro text-muted">
-            {view.ground === "satellite" ? "Luftbild © Esri, Vantor, Earthstar Geographics · " : "Höhen und Meerestiefen: Mapzen Terrain Tiles · "}
-            Karte © OpenFreeMap, OpenMapTiles · Daten © OpenStreetMap-Mitwirkende
+            {view.ground === "satellite" ? t("map.creditSatellite") : t("map.creditTerrain")}
+            {t("map.creditMap")}
           </p>
         </section>
       )}
 
       {listOpen && (
-        <section className="swd-pm-pop is-list" aria-label="Spots im Ausschnitt">
-          <h2 className="text-ui font-semibold text-ink">Spots im Ausschnitt</h2>
+        <section className="swd-pm-pop is-list" aria-label={t("map.spotsInView")}>
+          <h2 className="text-ui font-semibold text-ink">{t("map.spotsInView")}</h2>
           {listSpots.length === 0 ? (
-            <p className="text-caption text-muted">Hier liegt kein Spot. Zoome heraus oder verschiebe die Karte.</p>
+            <p className="text-caption text-muted">{t("map.noSpotHere")}</p>
           ) : (
             <ul>
               {listSpots.map((spot) => {
@@ -685,10 +687,10 @@ export default function PublicMap({ embedded }: {
       {(mapError || unavailable || (spotsError && !spots.length)) && (
         <div className="swd-pm-message" role="alert">
           <strong className="text-ui font-semibold text-ink">
-            {spotsError && !spots.length ? "Spots konnten nicht geladen werden." : mapError ? "Kartendaten fehlen gerade." : manifestState.status === "offline" ? "Offline" : `${mode === "waves" ? "Wellenkarte" : "Windkarte"} noch nicht verfügbar`}
+            {spotsError && !spots.length ? t("map.spotsFailed") : mapError ? t("map.dataMissing") : manifestState.status === "offline" ? t("map.offline") : t("map.notYet", { map: mode === "waves" ? t("map.waveMap") : t("map.windMap") })}
           </strong>
-          <p className="text-caption text-muted">{spotsError && !spots.length ? spotsError : mapError ?? ("message" in manifestState ? manifestState.message : "Die Karte wird vorbereitet.")}</p>
-          <button type="button" className="text-caption font-semibold text-accent" onClick={() => { setMapError(null); if (spotsError) reloadSpots(); reloadManifest(); }}>Erneut versuchen</button>
+          <p className="text-caption text-muted">{spotsError && !spots.length ? spotsError : mapError ?? ("message" in manifestState ? manifestState.message : t("map.preparing"))}</p>
+          <button type="button" className="text-caption font-semibold text-accent" onClick={() => { setMapError(null); if (spotsError) reloadSpots(); reloadManifest(); }}>{t("map.retry")}</button>
         </div>
       )}
       {notice && <p className="swd-pm-notice text-caption" role="status">{notice}</p>}
