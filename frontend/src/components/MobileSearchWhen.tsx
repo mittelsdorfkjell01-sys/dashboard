@@ -2,6 +2,8 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import type { WhenValue } from "../lib/searchSubmit";
 import { bandFor, RangeCount, useRangeDrag, useRangeGrow } from "./search/RangeBand";
+import { t } from "i18next";
+import { pick, monthNames, weekdayShort, dayMonthYear, monthAbbr } from "../lib/i18n/locale";
 
 /**
  * "Wann?" picker for the mobile search sheet (Figma Frames 18/19), controlled
@@ -13,15 +15,6 @@ import { bandFor, RangeCount, useRangeDrag, useRangeGrow } from "./search/RangeB
 
 export type WhenTab = "date" | "flex";
 
-const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const MONTHS_FULL = [
-  "Januar", "Februar", "März", "April", "Mai", "Juni",
-  "Juli", "August", "September", "Oktober", "November", "Dezember",
-];
-const MONTHS_ABBR = [
-  "JAN", "FEB", "MÄR", "APR", "MAI", "JUN",
-  "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ",
-];
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const isoOf = (y: number, m0: number, d: number) => `${y}-${pad(m0 + 1)}-${pad(d)}`;
@@ -71,7 +64,7 @@ export function WhenToggle({
               tab === t ? "text-ink" : "text-on-photo"
             }`}
           >
-            {t === "date" ? "Datum" : "flexibel"}
+            {t === "date" ? pick("Datum", "Dates") : pick("flexibel", "flexible")}
           </span>
         </button>
       ))}
@@ -152,9 +145,9 @@ function DateCalendar({
   return (
     <div>
       <div className="mb-4 grid grid-cols-3 gap-2">
-        <button type="button" onClick={() => onPick(dateIso(today), dateIso(today))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">Heute</button>
-        <button type="button" onClick={() => onPick(dateIso(weekendStart), dateIso(addDays(weekendStart, 1)))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">Wochenende</button>
-        <button type="button" onClick={() => onPick(dateIso(today), dateIso(addDays(today, 6)))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">7 Tage</button>
+        <button type="button" onClick={() => onPick(dateIso(today), dateIso(today))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">{t("search.today")}</button>
+        <button type="button" onClick={() => onPick(dateIso(weekendStart), dateIso(addDays(weekendStart, 1)))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">{t("search.weekend")}</button>
+        <button type="button" onClick={() => onPick(dateIso(today), dateIso(addDays(today, 6)))} className="min-h-11 rounded-card border border-line px-2 text-caption font-medium text-ink">{t("search.sevenDays")}</button>
       </div>
       <div className="mb-2 flex items-center justify-between gap-3">
         <button
@@ -163,10 +156,10 @@ function DateCalendar({
           onClick={() => setMonthOffset((value) => Math.max(0, value - 1))}
           className="min-h-11 rounded-card px-3 text-ui font-semibold text-ink disabled:opacity-30"
         >
-          Zurück
+          {t("search.back")}
         </button>
         <p aria-live="polite" className="text-center text-body font-semibold text-ink">
-          {MONTHS_FULL[month0]} {year}
+          {monthNames()[month0]} {year}
         </p>
         <button
           type="button"
@@ -174,12 +167,12 @@ function DateCalendar({
           onClick={() => setMonthOffset((value) => Math.min(11, value + 1))}
           className="min-h-11 rounded-card px-3 text-ui font-semibold text-ink disabled:opacity-30"
         >
-          Weiter
+          {t("search.next")}
         </button>
       </div>
       <div>
           <div className="grid grid-cols-7 text-center text-caption font-medium text-muted">
-            {WEEKDAYS.map((w) => (
+            {weekdayShort().map((w) => (
               <span key={w} className="pb-1">
                 {w}
               </span>
@@ -207,7 +200,7 @@ function DateCalendar({
                       data-iso={iso}
                       disabled={isPast}
                       onClick={(event) => { if (event.detail === 0) chooseDate(iso); }}
-                      aria-label={`${day}. ${MONTHS_FULL[month0]} ${year}`}
+                      aria-label={dayMonthYear(day, month0, year)}
                       aria-pressed={isSelected || isInRange}
                       style={bandDay.edgeStyle}
                       className={`relative z-[1] grid h-11 w-11 place-items-center rounded-full text-ui transition-[background-color,color,transform] active:scale-[0.9] ${
@@ -253,9 +246,9 @@ function FlexPicker({
 
   return (
     <div>
-      <p className="text-ui font-medium text-muted">Monat</p>
+      <p className="text-ui font-medium text-muted">{t("search.month")}</p>
       <div className="mt-2 grid grid-cols-4 gap-2">
-        {MONTHS_ABBR.map((label, i) => {
+        {monthAbbr().map((label, i) => {
           const m = i + 1;
           const active = month === m;
           return (

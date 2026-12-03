@@ -20,6 +20,7 @@ import {
 } from "../lib/filters";
 import { Chip } from "./ui";
 import Radio from "./ui/Radio";
+import { t } from "i18next";
 
 /**
  * "Sortieren" button that opens a filter + sort panel. Filters by the three
@@ -105,7 +106,7 @@ export default function SortDropdown({
         className="-my-2 flex min-h-11 items-center gap-2 text-body text-ink transition-colors hover:text-accent"
       >
         <SortIcon className="text-lead" />
-        Sortieren & Filtern
+        {t("search.sortAndFilter")}
         {count > 0 && (
           <span className="grid h-5 min-w-5 place-items-center rounded-card bg-ink px-1.5 text-caption font-semibold text-white">
             {count}
@@ -119,13 +120,13 @@ export default function SortDropdown({
           data-shown={panel.shown}
           id={panelId}
           role="dialog"
-          aria-label="Sortieren und filtern"
+          aria-label={t("search.sortAndFilterAria")}
           className="swd-drop absolute right-0 z-30 mt-3 w-[300px] rounded-card bg-surface p-5 ring-1 ring-line"
         >
           {/* Sortierung */}
           <fieldset>
             <legend className="text-caption font-semibold uppercase tracking-wide text-muted">
-              Sortierung
+              {t("search.sorting")}
             </legend>
             <div className="mt-2 space-y-1">
               {SORT_OPTIONS.map((o) => (
@@ -137,7 +138,7 @@ export default function SortDropdown({
           {/* Level */}
           <fieldset className="mt-4">
             <legend className="text-caption font-semibold uppercase tracking-wide text-muted">
-              Level
+              {t("search.level")}
             </legend>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {LEVELS.map((l) => (
@@ -151,7 +152,7 @@ export default function SortDropdown({
           {/* Wasserart */}
           <fieldset className="mt-4">
             <legend className="text-caption font-semibold uppercase tracking-wide text-muted">
-              Wasserart
+              {t("search.waterType")}
             </legend>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {WATER_CHARACTERS.map((w) => (
@@ -169,7 +170,7 @@ export default function SortDropdown({
           {/* Fahrstil (Mehrfachauswahl) */}
           <fieldset className="mt-4">
             <legend className="text-caption font-semibold uppercase tracking-wide text-muted">
-              Fahrstil
+              {t("search.style")}
             </legend>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {STYLES.map((s) => (
@@ -186,7 +187,7 @@ export default function SortDropdown({
 
           <fieldset className="mt-4">
             <legend className="text-caption font-semibold uppercase tracking-wide text-muted">
-              Untergrund
+              {t("search.bottom")}
             </legend>
             <div className="mt-2 flex flex-wrap gap-1.5">
               {BOTTOM_TYPES.map((bottom) => (
@@ -208,7 +209,7 @@ export default function SortDropdown({
               disabled={count === 0}
               className="text-ui font-medium text-ink underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:text-muted disabled:no-underline"
             >
-              Zurücksetzen
+              {t("search.reset")}
             </button>
             <button
               type="button"
@@ -218,7 +219,7 @@ export default function SortDropdown({
               }}
               className="min-h-11 px-3 py-1.5 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
             >
-              Fertig
+              {t("search.done")}
             </button>
           </div>
         </div>

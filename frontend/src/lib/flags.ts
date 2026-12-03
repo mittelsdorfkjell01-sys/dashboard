@@ -1,3 +1,5 @@
+import { currentLocale } from "./i18n/locale";
+
 // German country name → flag emoji, for the search "Wohin?" panel. Unknown
 // countries fall back to a neutral pin so nothing renders broken.
 
@@ -51,5 +53,26 @@ const COUNTRY_NAMES: Record<string, string> = {
   PL: "Polen",
 };
 
-export const countryName = (code?: string | null): string | undefined =>
-  code ? COUNTRY_NAMES[code] ?? code : undefined;
+const englishNames = (() => {
+  let names: Intl.DisplayNames | null | undefined;
+  return () => {
+    if (names === undefined) {
+      try { names = new Intl.DisplayNames(["en-GB"], { type: "region" }); } catch { names = null; }
+    }
+    return names;
+  };
+})();
+
+export const countryName = (code?: string | null): string | undefined => {
+  if (!code) return undefined;
+  if (currentLocale() === "en") {
+    try {
+      const name = englishNames()?.of(code);
+      if (name && name !== code) return name;
+    } catch {
+      // invalid code: fall through to the raw code
+    }
+    return code;
+  }
+  return COUNTRY_NAMES[code] ?? code;
+};

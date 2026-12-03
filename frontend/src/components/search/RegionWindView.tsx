@@ -6,9 +6,10 @@ import { sportLabelShort } from "../../lib/labels";
 import { spotPath } from "../../lib/spotRoutes";
 import { windColor } from "../../lib/windScale";
 import Segmented from "../ui/Segmented";
+import { t } from "i18next";
+import { monthNames } from "../../lib/i18n/locale";
 
 const MONTHS_SHORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
-const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 
 type Floor = "10" | "15" | "20";
 const FLOOR_WINDOWS: Record<Floor, api.WindWindowKey[]> = {
@@ -125,22 +126,22 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
     <div className="mt-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Segmented<Floor>
-          label="Wind ab"
+          label={t("search.windFrom")}
           value={floor}
           onChange={setFloor}
           options={[
-            { id: "10", label: "ab 10 kn" },
-            { id: "15", label: "ab 15 kn" },
-            { id: "20", label: "ab 20 kn" },
+            { id: "10", label: t("search.fromKn", { value: 10 }) },
+            { id: "15", label: t("search.fromKn", { value: 15 }) },
+            { id: "20", label: t("search.fromKn", { value: 20 }) },
           ]}
         />
         <Segmented<"month" | "name">
-          label="Sortieren"
+          label={t("search.sort")}
           value={sort}
           onChange={setSort}
           options={[
-            { id: "month", label: `${MONTHS[month - 1]}-Wind` },
-            { id: "name", label: "Name" },
+            { id: "month", label: t("search.monthWind", { month: monthNames()[month - 1] }) },
+            { id: "name", label: t("search.name") },
           ]}
         />
       </div>
@@ -150,7 +151,7 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
           <section key={region} aria-label={region}>
             <div className="flex items-baseline justify-between gap-3 border-b border-line pb-2">
               <h2 className="text-lead font-semibold text-ink">{region}</h2>
-              <span className="text-caption text-muted">{list.length} {list.length === 1 ? "Spot" : "Spots"}</span>
+              <span className="text-caption text-muted">{list.length === 1 ? t("search.spotCountOne") : t("search.spotCount", { count: list.length })}</span>
             </div>
             <div className="mt-1 grid gap-0.5">
               {list.map((spot) => {
@@ -169,7 +170,7 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
                     </span>
                     <span className="col-span-2 row-start-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1">
                       {s.state === "ready" ? (
-                        <span className="grid grid-cols-12 gap-0.5" role="img" aria-label={`Windanteil ab ${floor} kn je Monat, ${MONTHS[month - 1]} ${value == null ? "ohne Wert" : `${Math.round(value)} Prozent`}`}>
+                        <span className="grid grid-cols-12 gap-0.5" role="img" aria-label={t("search.windShareAria", { floor, month: monthNames()[month - 1], value: value == null ? t("search.noValue") : t("search.percentValue", { value: Math.round(value) }) })}>
                           {s.months.map((v, i) => (
                             <span
                               key={i}
@@ -182,7 +183,7 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
                         <span className={`block h-5 rounded-[4px] bg-band ${s.state === "loading" ? "animate-pulse" : ""}`} aria-hidden={s.state === "loading"}>
                           {s.state !== "loading" && (
                             <span className="flex h-full items-center px-2 text-caption text-muted">
-                              {s.state === "missing" ? "Windmonate noch nicht berechnet" : "Windmonate nicht verfügbar"}
+                              {s.state === "missing" ? t("search.climateMissing") : t("search.climateUnavailable")}
                             </span>
                           )}
                         </span>
@@ -193,7 +194,7 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
                     </span>
                     <span className="text-right sm:col-start-3 sm:row-start-1">
                       <span className="block font-figures text-lead font-bold tabular-nums text-ink">{value == null ? "–" : `${Math.round(value)} %`}</span>
-                      <span className="block text-micro text-muted">im {MONTHS[month - 1]}</span>
+                      <span className="block text-micro text-muted">{t("search.inMonth", { month: monthNames()[month - 1] })}</span>
                     </span>
                   </Link>
                 );
@@ -204,7 +205,7 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
       </div>
 
       <p className="mt-6 text-data-caption text-muted">
-        Farbtiefe = Anteil der Tageslichtstunden mit Wind ab {floor} kn, je Monat · umrandet = {MONTHS[month - 1]} · ERA5, 10 m. Windrichtung und lokale Bedingungen sind nicht berücksichtigt.
+        {t("search.windLegend", { floor, month: monthNames()[month - 1] })}
       </p>
     </div>
   );
