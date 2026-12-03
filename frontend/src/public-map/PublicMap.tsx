@@ -38,6 +38,7 @@ import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
 import MapPins from "./MapPins";
 import { warmCoarserTiles } from "./tileWarmup";
+import { allowsPrefetch } from "../lib/mapPrefetch";
 import "./public-map.css";
 
 /** Shared URL zoom is Leaflet's 256px convention; MapLibre's world is 512px. */
@@ -113,10 +114,6 @@ function widen(bounds: maplibregl.LngLatBounds, factor: number): maplibregl.LngL
   );
 }
 
-function allowsPrefetch(): boolean {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return !connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType ?? "");
-}
 
 /** Does a set of decoded tiles belong to the product on screen? */
 function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean {

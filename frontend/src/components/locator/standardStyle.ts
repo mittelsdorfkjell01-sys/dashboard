@@ -1,4 +1,5 @@
 import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
+import { DEM_URL, GLYPHS_URL, IMAGERY_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../../lib/mapTileSources";
 
 /**
  * The spot map's ground (2026-11-28: the same look as /map, "Schiefer und
@@ -17,8 +18,6 @@ import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
  * not drawn: the map's own pins (OpenStreetMap via Overpass) are the only
  * places on it.
  */
-const TILES_URL = "https://tiles.openfreemap.org/planet";
-const GLYPHS_URL = "https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf";
 
 const FONT = ["Noto Sans Regular"];
 const FONT_BOLD = ["Noto Sans Bold"];
@@ -75,8 +74,6 @@ const roadClass = (...classes: string[]): ExpressionSpecification =>
 export type MapGround = "map" | "satellite";
 export interface MapView { ground: MapGround; globe: boolean }
 
-const DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
-const IMAGERY_URL = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}";
 
 export function standardStyle(view: MapView = { ground: "map", globe: false }): StyleSpecification {
   const style = view.ground === "satellite" ? satelliteStyle() : groundStyle();

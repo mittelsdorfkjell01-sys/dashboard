@@ -18,3 +18,21 @@ describe("coarserTileUrls", () => {
     expect(urls.every((url) => [8, 7].includes(Number(url.split("/")[0])))).toBe(true);
   });
 });
+
+describe("viewTileUrls / viewAround", () => {
+  it("covers a phone-sized view at its own zoom, 256 px rasters one level deeper", async () => {
+    const { viewAround, viewTileUrls } = await import("./tileWarmup");
+    const view = viewAround(10, 54, 10, 400, 800);
+    expect(view.west).toBeLessThan(10);
+    expect(view.east).toBeGreaterThan(10);
+    expect(view.north).toBeGreaterThan(54);
+    const vector = viewTileUrls("{z}/{x}/{y}", view, { tileSize: 512 });
+    expect(vector.length).toBeGreaterThan(0);
+    expect(vector.length).toBeLessThanOrEqual(6);
+    expect(vector.every((url) => url.startsWith("10/"))).toBe(true);
+    const dem = viewTileUrls("{z}/{x}/{y}", view, { tileSize: 256, maxzoom: 15 });
+    expect(dem.every((url) => url.startsWith("11/"))).toBe(true);
+    // The spot's own tile is among them (x = 540 at z10 for 10 E).
+    expect(vector.some((url) => url.startsWith("10/540/"))).toBe(true);
+  });
+});
