@@ -27,6 +27,7 @@ import {
   MoreIcon,
   SearchIcon,
 } from "../../lib/icons";
+import { t } from "i18next";
 
 /**
  * Profile — a full-bleed screen matching Figma Frame 77: a hero band with the
@@ -82,22 +83,22 @@ export default function Profil() {
             {initialsOf(user.displayName, user.email)}
           </span>
           <div className="flex items-center gap-5 pb-1">
-            <StatLink to="/konto/favoriten" count={savedCount} label="gespeichert" icon={<BookmarkIcon className="text-lead" />} />
-            <StatLink to="/konto/spots" count={addedCount} label="hinzugefügt" icon={<SpotAddIcon className="text-lead" />} />
-            <StatLink to="/konto/besucht" count={visitedCount} label="besucht" icon={<PinIcon className="text-lead" />} />
+            <StatLink to="/konto/favoriten" count={savedCount} label={t("auth.profile.saved")} icon={<BookmarkIcon className="text-lead" />} />
+            <StatLink to="/konto/spots" count={addedCount} label={t("auth.profile.added")} icon={<SpotAddIcon className="text-lead" />} />
+            <StatLink to="/konto/besucht" count={visitedCount} label={t("auth.profile.visited")} icon={<PinIcon className="text-lead" />} />
           </div>
         </div>
 
         {/* Identity */}
         <div className="mt-4">
-          <h1 className="truncate text-title font-semibold text-ink">{user.displayName || "Willkommen"}</h1>
+          <h1 className="truncate text-title font-semibold text-ink">{user.displayName || t("auth.profile.welcome")}</h1>
           {sports.length > 0 ? (
             <p className="mt-1 text-ui text-muted">{sports.map(sportLabel).join(" · ")}</p>
           ) : (
             <p className="mt-1 text-ui text-muted">
-              Welche Sportarten interessieren dich?{" "}
+              {t("auth.profile.whichSports")}{" "}
               <Link to="/konto/einstellungen" className="font-semibold text-ink underline underline-offset-4 hover:opacity-70">
-                Sportarten wählen
+                {t("auth.profile.pickSports")}
               </Link>
             </p>
           )}
@@ -111,20 +112,20 @@ export default function Profil() {
             right={
               <Link
                 to="/konto/setup"
-                aria-label="Mein Setup bearbeiten"
-                title="Mein Setup bearbeiten"
+                aria-label={t("auth.profile.editSetup")}
+                title={t("auth.profile.editSetup")}
                 className="grid h-11 w-11 place-items-center rounded-full text-muted transition-colors hover:bg-band hover:text-ink"
               >
                 <MoreIcon className="text-lead" />
               </Link>
             }
           />
-          <p className="mt-1 text-ui text-muted">Deine Kites und dein Board verwalten</p>
+          <p className="mt-1 text-ui text-muted">{t("auth.profile.gearLede")}</p>
           <Link
             to="/konto/setup"
             className="mt-4 inline-flex min-h-11 items-center rounded-card border border-line bg-surface px-4 text-ui font-semibold text-ink transition-colors hover:bg-band"
           >
-            Setup öffnen
+            {t("auth.profile.openSetup")}
           </Link>
         </section>
 
@@ -132,13 +133,13 @@ export default function Profil() {
         <section className="mt-10">
           <SectionHead
             icon={<PinIcon className="text-title" />}
-            title="Spotsammlung"
+            title={t("auth.profile.collection")}
             right={
               <Link
                 to="/konto/besucht"
                 className="text-ui font-medium text-muted underline underline-offset-4 transition-opacity hover:opacity-70"
               >
-                mehr ansehen
+                {t("auth.profile.seeMore")}
               </Link>
             }
           />
@@ -149,13 +150,13 @@ export default function Profil() {
                   <li key={visit.id}><Link to={spotPath({ id: visit.spotId, name: visit.name })} className="text-ui font-semibold text-ink underline underline-offset-4">{visit.name}</Link></li>
                 ))}
               </ul>
-            ) : <p className="max-w-[46ch] text-ui text-muted">Die Spots, an denen du wirklich warst, sammeln sich hier.</p>}
+            ) : <p className="max-w-[46ch] text-ui text-muted">{t("auth.profile.visitedEmpty")}</p>}
             <Link
               to="/search"
               className="mt-4 inline-flex items-center gap-2 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
             >
               <SearchIcon className="text-body" />
-              Spots entdecken
+              {t("auth.profile.discover")}
             </Link>
           </PlannedBox>
         </section>
@@ -193,7 +194,7 @@ function PlannedBox({ children }: { children: ReactNode }) {
   return (
     <div className="mt-3 rounded-card border border-dashed border-line bg-surface px-5 py-8">
       <span className="inline-block rounded-card bg-band px-2.5 py-1 text-caption font-semibold uppercase tracking-wide text-muted">
-        Geplant
+        {t("auth.profile.planned")}
       </span>
       <div className="mt-3 max-w-[46ch] text-ui text-muted">{children}</div>
     </div>

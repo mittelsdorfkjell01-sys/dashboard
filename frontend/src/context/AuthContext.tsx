@@ -8,6 +8,7 @@ import {
 } from "react";
 import * as account from "../lib/account";
 import type { Account } from "../lib/account";
+import { t } from "i18next";
 
 interface AuthValue {
   /** Signed-in account, or null when logged out. */
@@ -45,7 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       setUser(await account.fetchSession());
     } catch {
-      setSessionError("Dein Kontostatus konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.");
+      setSessionError(t("auth.sessionFailed"));
     } finally {
       setReady(true);
     }

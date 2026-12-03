@@ -6,6 +6,7 @@ import { Wordmark } from "../components/ui";
 import HeroImage from "../components/HeroImage";
 import ScrollBackButton from "../components/ScrollBackButton";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
+import { t } from "i18next";
 
 type Mode = "login" | "register";
 
@@ -56,11 +57,11 @@ const SUBMIT =
 const SOCIAL =
   "flex h-9 w-full items-center justify-center gap-2 rounded-card border border-white/[0.14] text-caption text-on-photo transition-colors hover:border-white/25 hover:bg-white/[0.04] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white/70";
 
-const OAUTH_ERRORS: Record<string, string> = {
-  denied: "Die Anmeldung wurde abgebrochen.",
-  expired: "Die Anmeldung hat zu lange gedauert. Bitte versuche es noch einmal.",
-  failed: "Die Anmeldung konnte nicht bestätigt werden. Bitte versuche es noch einmal.",
-  account: "Mit diesem Konto ist keine Anmeldung möglich: Der Anbieter hat keine bestätigte E-Mail-Adresse übermittelt, oder das Konto ist nicht aktiv.",
+const OAUTH_ERRORS: Record<string, () => string> = {
+  denied: () => t("auth.oauthDenied"),
+  expired: () => t("auth.oauthExpired"),
+  failed: () => t("auth.oauthFailed"),
+  account: () => t("auth.oauthAccount"),
 };
 
 /**
@@ -93,7 +94,7 @@ export default function Auth() {
   const [newPassword, setNewPassword] = useState("");
   const [repeatPassword, setRepeatPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [error, setError] = useState<string | null>(() => OAUTH_ERRORS[params.get("oauth_error") ?? ""] ?? null);
+  const [error, setError] = useState<string | null>(() => OAUTH_ERRORS[params.get("oauth_error") ?? ""]?.() ?? null);
   const [notice, setNotice] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [acceptedTerms, setAcceptedTerms] = useState(false);
@@ -127,7 +128,7 @@ export default function Auth() {
       await login(email, password);
       navigate(redirect, { replace: true });
     } catch (err) {
-      setError(err instanceof AccountError ? err.message : "Etwas ist schiefgelaufen.");
+      setError(err instanceof AccountError ? err.message : t("auth.genericError"));
     } finally {
       setBusy(false);
     }
@@ -137,11 +138,11 @@ export default function Auth() {
     e.preventDefault();
     setError(null);
     if (newPassword !== repeatPassword) {
-      setError("Die beiden Passwörter stimmen nicht überein.");
+      setError(t("auth.passwordsDiffer"));
       return;
     }
     if (!acceptedTerms) {
-      setError("Bitte akzeptiere die Nutzungsbedingungen.");
+      setError(t("auth.acceptTerms"));
       return;
     }
     setBusy(true);
@@ -153,10 +154,10 @@ export default function Auth() {
       setNewPassword("");
       setRepeatPassword("");
       setNotice(
-        "Fast geschafft: Öffne den Bestätigungslink in deinem E-Mail-Postfach. In diesem Browser bist du danach direkt angemeldet.",
+        t("auth.almostDone"),
       );
     } catch (err) {
-      setError(err instanceof AccountError ? err.message : "Etwas ist schiefgelaufen.");
+      setError(err instanceof AccountError ? err.message : t("auth.genericError"));
     } finally {
       setBusy(false);
     }
@@ -166,7 +167,7 @@ export default function Auth() {
     <button
       type="button"
       onClick={() => setShowPassword((v) => !v)}
-      aria-label={showPassword ? "Passwort verbergen" : "Passwort anzeigen"}
+      aria-label={showPassword ? t("auth.hidePassword") : t("auth.showPassword")}
       aria-pressed={showPassword}
       className="absolute right-0 top-0 z-10 grid h-full w-9 place-items-center rounded-card text-on-photo-muted hover:text-on-photo focus-visible:outline focus-visible:outline-2 focus-visible:outline-white/70"
     >
@@ -196,14 +197,14 @@ export default function Auth() {
 
   const emailField = (
     <label className="flex flex-col gap-1.5">
-      <span className={LABEL}>E-Mail</span>
+      <span className={LABEL}>{t("auth.email")}</span>
       <span className={FIELD_BOX}>
         <FieldGlyph><MailIcon /></FieldGlyph>
         <input
           type="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="du@beispiel.de"
+          placeholder={t("auth.emailPlaceholder")}
           autoComplete="email"
           required
           className={FIELD}
@@ -243,7 +244,7 @@ export default function Auth() {
             <Wordmark size="sm" />
           </Link>
 
-          <h1 className="sr-only">{mode === "login" ? "Willkommen zurück" : "Konto erstellen"}</h1>
+          <h1 className="sr-only">{mode === "login" ? t("auth.welcomeBack") : t("auth.createAccount")}</h1>
 
           <div className="mt-2 grid grid-cols-2 border-b border-white/[0.12]">
             {(["login", "register"] as Mode[]).map((m) => (
@@ -262,7 +263,7 @@ export default function Auth() {
                     : "text-on-photo-muted hover:text-on-photo"
                 }`}
               >
-                {m === "login" ? "Anmelden" : "Registrieren"}
+                {m === "login" ? t("auth.signIn") : t("auth.register")}
               </button>
             ))}
           </div>
@@ -274,19 +275,19 @@ export default function Auth() {
                   <div className="space-y-4">
                     {emailField}
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="auth-password" className={LABEL}>Passwort</label>
+                      <label htmlFor="auth-password" className={LABEL}>{t("auth.password")}</label>
                       {passwordField("auth-password", password, setPassword, { placeholder: "••••••••", autoComplete: "current-password", toggle: true })}
                       <Link
                         to="/passwort-zuruecksetzen"
                         className={`ml-auto inline-flex min-h-7 items-center ${SMALL} ${LIGHT_LINK}`}
                       >
-                        Passwort vergessen?
+                        {t("auth.forgotPassword")}
                       </Link>
                     </div>
                   </div>
                   <div className="pt-2">
                     <button type="submit" disabled={busy} className={SUBMIT}>
-                      {busy ? "Bitte warten …" : "Anmelden"}
+                      {busy ? t("auth.pleaseWait") : t("auth.signIn")}
                     </button>
                   </div>
                 </form>
@@ -295,20 +296,20 @@ export default function Auth() {
                   <div className="space-y-4">
                     {emailField}
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="auth-new-password" className={LABEL}>Passwort</label>
-                      {passwordField("auth-new-password", newPassword, setNewPassword, { placeholder: "Mindestens 8 Zeichen", autoComplete: "new-password", toggle: true })}
+                      <label htmlFor="auth-new-password" className={LABEL}>{t("auth.password")}</label>
+                      {passwordField("auth-new-password", newPassword, setNewPassword, { placeholder: t("auth.minChars"), autoComplete: "new-password", toggle: true })}
                     </div>
                     <div className="flex flex-col gap-1.5">
-                      <label htmlFor="auth-repeat-password" className={LABEL}>Passwort bestätigen</label>
+                      <label htmlFor="auth-repeat-password" className={LABEL}>{t("auth.confirmPassword")}</label>
                       {passwordField("auth-repeat-password", repeatPassword, setRepeatPassword, {
-                        placeholder: "Passwort wiederholen",
+                        placeholder: t("auth.repeatPassword"),
                         autoComplete: "new-password",
                         invalid: mismatch,
                         describedBy: mismatch ? "auth-repeat-password-hint" : undefined,
                       })}
                       {mismatch && (
                         <span id="auth-repeat-password-hint" className={`${SMALL} text-[#F7C1B8]`}>
-                          Die Passwörter stimmen nicht überein.
+                          {t("auth.passwordsMismatch")}
                         </span>
                       )}
                     </div>
@@ -320,13 +321,13 @@ export default function Auth() {
                         className="mt-px h-3 w-3 shrink-0 accent-[#ECE7DF]"
                       />
                       <span>
-                        Ich akzeptiere die{" "}
+                        {t("auth.iAccept")}{" "}
                         <Link to="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer" className={LIGHT_LINK}>
-                          Nutzungsbedingungen
+                          {t("auth.termsLink")}
                         </Link>{" "}
-                        und kenne die{" "}
+                        {t("auth.andKnow")}{" "}
                         <Link to="/datenschutz" target="_blank" rel="noopener noreferrer" className={LIGHT_LINK}>
-                          Datenschutzerklärung
+                          {t("auth.privacyLink")}
                         </Link>
                         .
                       </span>
@@ -334,7 +335,7 @@ export default function Auth() {
                   </div>
                   <div className="pt-4">
                     <button type="submit" disabled={busy || !acceptedTerms} className={SUBMIT}>
-                      {busy ? "Bitte warten …" : "Konto erstellen"}
+                      {busy ? t("auth.pleaseWait") : t("auth.createAccount")}
                     </button>
                   </div>
                 </form>
@@ -355,7 +356,7 @@ export default function Auth() {
                 <div className="mt-4">
                   <div className={`flex items-center gap-3 ${SMALL} text-on-photo-muted`}>
                     <span aria-hidden className="h-px flex-1 bg-white/[0.12]" />
-                    oder weiter mit
+                    {t("auth.orContinue")}
                     <span aria-hidden className="h-px flex-1 bg-white/[0.12]" />
                   </div>
                   <div className="mt-3 space-y-2">
@@ -375,7 +376,7 @@ export default function Auth() {
                         className={`${SOCIAL} ${locked ? "pointer-events-none opacity-50" : ""}`}
                       >
                         {p === "google" ? <GoogleIcon /> : <AppleIcon />}
-                        Mit {p === "google" ? "Google" : "Apple"} fortfahren
+                        {t("auth.continueWith", { provider: p === "google" ? "Google" : "Apple" })}
                       </a>
                       );
                     })}
@@ -385,22 +386,22 @@ export default function Auth() {
                       before the click — on the sign-in tab. Registering already
                       asks for it with the box above. */}
                   {mode === "login" && <p className={`mt-2.5 text-center ${SMALL} text-on-photo-muted`}>
-                    Damit akzeptierst du die{" "}
-                    <Link to="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer" className={LIGHT_LINK}>Nutzungsbedingungen</Link>{" "}
-                    und kennst die{" "}
-                    <Link to="/datenschutz" target="_blank" rel="noopener noreferrer" className={LIGHT_LINK}>Datenschutzerklärung</Link>.
+                    {t("auth.youAccept")}{" "}
+                    <Link to="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer" className={LIGHT_LINK}>{t("auth.termsLink")}</Link>{" "}
+                    {t("auth.andYouKnow")}{" "}
+                    <Link to="/datenschutz" target="_blank" rel="noopener noreferrer" className={LIGHT_LINK}>{t("auth.privacyLink")}</Link>.
                   </p>}
                 </div>
               )}
 
               <p className={`mt-3 text-center ${SMALL} text-on-photo-muted`}>
-                {mode === "login" ? "Noch kein Konto? " : "Schon ein Konto? "}
+                {mode === "login" ? t("auth.noAccount") : t("auth.haveAccount")}
                 <button
                   type="button"
                   onClick={() => switchMode(mode === "login" ? "register" : "login")}
                   className="inline-flex min-h-7 items-center font-medium text-on-photo hover:underline"
                 >
-                  {mode === "login" ? "Registrieren" : "Anmelden"}
+                  {mode === "login" ? t("auth.register") : t("auth.signIn")}
                 </button>
               </p>
             </div>
@@ -409,11 +410,11 @@ export default function Auth() {
       </main>
 
       <footer className="mt-auto px-4 py-3 text-center text-caption text-on-photo-muted">
-        <Link to="/impressum" className="inline-flex min-h-11 items-center px-1 text-on-photo hover:underline">Impressum</Link>
+        <Link to="/impressum" className="inline-flex min-h-11 items-center px-1 text-on-photo hover:underline">{t("siteLinks.imprint")}</Link>
         <span aria-hidden> · </span>
-        <Link to="/datenschutz" className="inline-flex min-h-11 items-center px-1 text-on-photo hover:underline">Datenschutz</Link>
+        <Link to="/datenschutz" className="inline-flex min-h-11 items-center px-1 text-on-photo hover:underline">{t("siteLinks.privacy")}</Link>
         <span aria-hidden> · </span>
-        <Link to="/nutzungsbedingungen" className="inline-flex min-h-11 items-center px-1 text-on-photo hover:underline">Nutzungsbedingungen</Link>
+        <Link to="/nutzungsbedingungen" className="inline-flex min-h-11 items-center px-1 text-on-photo hover:underline">{t("siteLinks.terms")}</Link>
       </footer>
     </div>
   );
