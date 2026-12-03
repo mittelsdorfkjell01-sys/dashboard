@@ -239,6 +239,11 @@ def validate_best_wind_directions(values: Iterable[str] | None) -> list[str]:
     return _validate_multi(values, WIND_DIRECTIONS, "best_wind_directions")
 
 
+SAFETY_NOTICE_KEYS = ("safety_notice", "safety_notice_en")
+# Editorial keys a ``None`` value removes instead of storing.
+CLEARABLE_EDITORIAL_KEYS = SAFETY_NOTICE_KEYS
+
+
 def validate_editorial(value: dict | None) -> dict | None:
     """Validate typed editorial fields while preserving the open metadata blob."""
     if value is None:
@@ -249,15 +254,26 @@ def validate_editorial(value: dict | None) -> dict | None:
     offshore = cleaned.get("beginner_offshore_ok")
     if offshore is not None and not isinstance(offshore, bool):
         raise ValueError("editorial.beginner_offshore_ok must be a boolean")
-    if "safety_notice" in cleaned:
-        notice = cleaned["safety_notice"]
+    # German is the source text; ``*_en`` carries the English version of the
+    # same content (see AGENTS.md, "Spot texts"). Both safety fields share
+    # one normalisation so neither language can drift into a longer format.
+    for key in SAFETY_NOTICE_KEYS:
+        if key not in cleaned:
+            continue
+        notice = cleaned[key]
         if notice is not None and not isinstance(notice, str):
-            raise ValueError("editorial.safety_notice must be a string or null")
+            raise ValueError(f"editorial.{key} must be a string or null")
         if isinstance(notice, str):
             notice = " ".join(notice.split())
             if len(notice) > 2_000:
-                raise ValueError("editorial.safety_notice must be at most 2000 characters")
-            cleaned["safety_notice"] = notice or None
+                raise ValueError(f"editorial.{key} must be at most 2000 characters")
+            cleaned[key] = notice or None
+    if "description_en" in cleaned:
+        text = cleaned["description_en"]
+        if text is not None and not isinstance(text, str):
+            raise ValueError("editorial.description_en must be a string or null")
+        if isinstance(text, str):
+            cleaned["description_en"] = text.strip() or None
     # Legacy rows may still contain this retired field, but new writes must not
     # restore it through the open editorial metadata object.
     cleaned.pop("classification_reason", None)

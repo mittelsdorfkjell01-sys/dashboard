@@ -155,6 +155,8 @@ export const GAP_LABELS: Record<string, string> = {
     "Text nennt Einsteiger, strukturiertes Level jedoch nicht",
   "content.description.known_geography_conflict":
     "Bestätigter Ortskonflikt im Beschreibungstext",
+  "content.translation.description_en_missing": "Englische Beschreibung fehlt",
+  "content.translation.safety_notice_en_missing": "Englischer Sicherheitshinweis fehlt",
 };
 export const gapLabel = (k: string) => GAP_LABELS[k] ?? k;
 export const GAP_ANCHORS: Record<string, string> = {
@@ -163,6 +165,8 @@ export const GAP_ANCHORS: Record<string, string> = {
   level: "f-level",
   water_character: "f-water_character",
   "editorial.description": "f-description",
+  "content.translation.description_en_missing": "f-description-en",
+  "content.translation.safety_notice_en_missing": "f-safety-notice-en",
   climatology: "f-operations",
   image: "f-hero",
 };

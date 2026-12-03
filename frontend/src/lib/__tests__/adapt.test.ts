@@ -107,6 +107,34 @@ describe("adaptSpot", () => {
     const detail = { ...summary(), editorial: { description: "n/a" } } as unknown as SpotRead;
     expect(adaptSpot(detail, region).description).toBeUndefined();
   });
+
+  it("uses the English texts for an English reader", () => {
+    const detail = {
+      ...summary(),
+      editorial: {
+        description: "Sandiger Beachbreak.",
+        description_en: "Sandy beach break.",
+        safety_notice: "Starke Strömung.",
+        safety_notice_en: "Strong current.",
+      },
+    } as unknown as SpotRead;
+    const en = adaptSpot(detail, region, "en");
+    expect(en.description).toBe("Sandy beach break.");
+    expect(en.safetyNotice).toBe("Strong current.");
+    const de = adaptSpot(detail, region, "de");
+    expect(de.description).toBe("Sandiger Beachbreak.");
+    expect(de.safetyNotice).toBe("Starke Strömung.");
+  });
+
+  it("falls back to German when a translation is missing", () => {
+    const detail = {
+      ...summary(),
+      editorial: { description: "Sandiger Beachbreak.", safety_notice: "Starke Strömung.", safety_notice_en: " " },
+    } as unknown as SpotRead;
+    const en = adaptSpot(detail, region, "en");
+    expect(en.description).toBe("Sandiger Beachbreak.");
+    expect(en.safetyNotice).toBe("Starke Strömung.");
+  });
 });
 
 describe("regionLabel", () => {

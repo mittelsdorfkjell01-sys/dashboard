@@ -41,6 +41,29 @@ Never just guess; if something is unclear, ask for clarification, and always pro
 - Prefer focused tests first. Run a broad suite only for cross-cutting changes or before a release.
 - Do not commit generated `frontend/tsconfig.tsbuildinfo`.
 
+## Spot texts: description and safety notice
+
+Every spot carries two editorial texts in `spots.editorial`: `description` and `safety_notice`, each in German (source) plus English (`description_en`, `safety_notice_en`). They apply to every spot and every tier, and to admin input, imports and seeds alike.
+
+Both fields:
+- Exist in German and English with the same content. English is a faithful translation in British English, not a separate text. No English version, no publication. The page falls back to German, and the admin readiness check flags `content.translation.*_en_missing`.
+- Are plain text: one paragraph, no Markdown, no line breaks, no lists.
+- Inform without judging. No superlatives or marketing ("ideal", "perfekt", "hervorragend", "beeindruckend", "spektakulär", "einzigartig", "beste Welle …"). No suitability judgement or advice about who should ride ("für erfahrene Surfer geeignet", "Einsteiger sollten …", "ausschließlich für …"). Level belongs in the structured `level` field. No closing summary ("Insgesamt verbindet …").
+- State nothing twice: not within a text, and not across the two fields.
+- Use verifiable facts only, such as events, the World Surfing Reserve or official zoning. Name the source for rules ("laut RIDE", "die niederländische Kitesurfvereinigung nennt …"). Sport terms may stay in English (Beachbreak, Reefbreak, Chop, Bump-and-Jump).
+
+`description` describes the spot:
+- Typical order, skipping what is unknown: location → why wind/swell work here (directions, tide, local acceleration, season) → water (flat, chop, waves; bottom type named neutrally) → sections or zones and how they differ → entry and facilities.
+- Length can vary with what is known, from 1–2 sentences up to about 200 words. Never pad.
+- Contains no hazards: no currents, rips, rocks as danger, offshore drift, crowds, traffic, closures, rescue or "check before" instructions. Those go only in the safety notice.
+- Offshore wind is allowed in the description only where it shapes surfing waves. For kite, windsurf and wing it is a drift hazard and belongs in the safety notice.
+- A short scope note on the rating is allowed ("Die World-Class-Einstufung bezieht sich auf das Wellenreiten.").
+
+`safety_notice` names the hazards:
+- Covers currents and rips, shallow or sharp bottom, rocks and structures, offshore or gusty wind and drift, boat and ferry traffic, crowding and collisions, tide effects, closures and zones, rescue cover, and concrete checks to make on site ("… vor dem Start prüfen").
+- Is factual and short: 1–4 sentences, normally 15–60 words, at most 2000 characters (enforced).
+- Does not tell people to stay away and does not assess ability ("nicht kiten", "Expertenrevier"). It describes the hazard, and the reader decides.
+
 ## Common commands
 
 ```powershell
