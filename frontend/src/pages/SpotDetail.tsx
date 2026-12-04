@@ -30,6 +30,7 @@ import { facilitiesFromMap } from "../lib/spotView";
 import { mapLinkProps } from "../lib/mapLinks";
 import { spotPath } from "../lib/spotRoutes";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
+import { prefetchSpotMaps } from "../lib/mapPrefetch";
 
 const SPOT_INFO_GRID = "lg:grid-cols-[minmax(320px,1fr)_minmax(420px,560px)_minmax(320px,1fr)]";
 const LocatorMap = lazy(() => import("../components/LocatorMap"));
@@ -141,6 +142,21 @@ export default function SpotDetail() {
     observer.observe(slot);
     return () => observer.disconnect();
   }, [activeTab, loading, mapReady]);
+
+  // Warm the two maps this page leads to (Lage, /map from Daten) once the
+  // page is idle, so opening them shows the ground at once (2026-12-03).
+  const spotLng = spot?.coords?.[1];
+  const spotLat = spot?.coords?.[0];
+  useEffect(() => {
+    if (loading || spotLng === undefined || spotLat === undefined) return;
+    const start = () => { void prefetchSpotMaps(spotLng, spotLat); };
+    if (typeof window.requestIdleCallback === "function") {
+      const handle = window.requestIdleCallback(start, { timeout: 4000 });
+      return () => window.cancelIdleCallback(handle);
+    }
+    const timer = window.setTimeout(start, 1500);
+    return () => window.clearTimeout(timer);
+  }, [loading, spotLng, spotLat]);
 
   // From a spot page the back arrow always returns to the landing page,
   // regardless of the active tab (Info/Daten) or how the visitor arrived.

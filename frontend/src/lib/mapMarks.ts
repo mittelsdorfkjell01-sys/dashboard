@@ -6,7 +6,7 @@ import wingIconSrc from "../assets/icons/wing.png";
 /**
  * The map pins, one family for every map (2026-11-28, "J · Ruhiger Punkt,
  * lauter Tippunkt"):
- *  - a spot is a quiet small dot (`.swd-pm-dot` / `.swd-locator-dot` /
+ *  - a spot is a quiet small dot (/map: public-map/spotImages.ts; `.swd-locator-dot` /
  *    `.swd-mark-dot`), editorial with the house mark, community open;
  *  - the chosen spot becomes a slate disc with the white glyph of its sport
  *    (`.swd-mark-selected`);

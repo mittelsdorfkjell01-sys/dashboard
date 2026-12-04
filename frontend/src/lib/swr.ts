@@ -279,11 +279,12 @@ export function usePersistentSwr<T>(
   key: string | null,
   fetcher: () => Promise<T>,
   options: PersistentSwrOptions | null,
+  swrOptions: SwrOptions = {},
 ): SwrState<T> {
   if (key && options) hydratePersistent<T>(key, options);
   return useSwr(key, async () => {
     const data = await fetcher();
     if (options) persistPublicData(options, data);
     return data;
-  });
+  }, swrOptions);
 }

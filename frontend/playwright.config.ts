@@ -14,6 +14,10 @@ export default defineConfig({
     // ON; 1.65 honours it and turned every transition to 0 s. Specs that need
     // reduced motion opt in with `page.emulateMedia` (2026-11-28).
     reducedMotion: "no-preference",
+    // The map tile cache (public/tile-sw.js, 2026-12-03) would answer tile
+    // requests before `page.route` mocks see them. Specs run without it;
+    // e2e/tile-cache.spec.ts allows it to test the cache itself.
+    serviceWorkers: "block",
   },
   projects: [
     { name: "chromium-desktop", use: { ...devices["Desktop Chrome"] } },

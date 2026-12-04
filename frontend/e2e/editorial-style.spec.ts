@@ -77,22 +77,23 @@ test("results keep their editorial page structure on mobile", async ({ page }) =
   expect(Math.round(footer!.y + footer!.height)).toBeGreaterThanOrEqual(851);
 });
 
-test("the results page shows the one map, Spots only, framed on the hits", async ({ page }) => {
+test("the results page shows the one map, on Spots with the mode switch, framed on the hits", async ({ page }) => {
   // Since 2026-11-28 what sits beside the results from lg up is the site's one
-  // map (public-map/), embedded and in its Spots tab only: no mode switch, no
-  // back button and no second search inside it. Before, the old wind map.
+  // map (public-map/), embedded: no back button and no second search inside
+  // it. Since 2026-12-02 it starts on Spots with Wind and Wellen one tap away
+  // (2026-11-28 to 12-01 Spots only). Before, the old wind map.
   await mockSearch(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/search?q=Tarifa");
   await expect(page.getByText("Valdevaqueros", { exact: true }).first()).toBeVisible();
 
   await expect(page.locator(".leaflet-container")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Vergrößern" })).toHaveCount(0);
 
   const map = page.locator(".swd-pm.is-embedded");
   await expect(map).toBeVisible();
   await expect(map).toHaveClass(/is-spots/);
-  await expect(map.getByRole("group", { name: "Kartenmodus" })).toHaveCount(0);
+  await expect(map.getByRole("group", { name: "Kartenmodus" }).getByRole("button")).toHaveText([/Spots/, /Wind/, /Wellen/]);
+  await expect(map.getByRole("button", { name: "Vergrößern" })).toBeVisible();
   await expect(map.getByRole("button", { name: "Zurück" })).toHaveCount(0);
 
   // The result column keeps its own measure beside the map rather than
@@ -113,9 +114,9 @@ test("on mobile the results page offers the map as a framed link, not a second m
   const link = page.getByRole("link", { name: "Karte öffnen" });
   await expect(link).toBeVisible();
   const href = await link.getAttribute("href");
-  // The full map opens on the Spots tab only (2026-11-28).
+  // The full map opens on the Spots tab, with the mode switch (2026-12-02).
   expect(href).toContain("mode=spots");
-  expect(href).toContain("only=spots");
+  expect(href).not.toContain("only=spots");
   expect(href).toMatch(/lat=-?\d/);
 });
 

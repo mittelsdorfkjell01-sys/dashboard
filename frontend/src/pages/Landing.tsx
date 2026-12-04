@@ -34,6 +34,46 @@ function isoWeek(date: Date): number {
 
 const SearchBar = lazy(() => import("../components/SearchBar"));
 const MobileSearchSheet = lazy(() => import("../components/MobileSearchSheet"));
+const PublicMap = lazy(() => import("../public-map/PublicMap"));
+
+/**
+ * The site's one map, embedded on the landing page (2026-12-02): all spots,
+ * with Spots / Wind / Wellen. MapLibre and its tiles are heavy, so the map
+ * only mounts once its frame comes near the viewport; until then the frame
+ * holds its height, so nothing below jumps.
+ */
+function LandingMap({ title }: { title: string }) {
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || near) return;
+    if (!("IntersectionObserver" in window)) { setNear(true); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { setNear(true); observer.disconnect(); }
+    }, { rootMargin: "400px 0px" });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [near]);
+  return (
+    <section className="mx-auto w-full max-w-page px-4 pt-12 sm:px-8" aria-label={title}>
+      <h2 className="text-lead font-semibold text-ink">{title}</h2>
+      <div
+        ref={frameRef}
+        className="relative mt-6 h-[440px] overflow-hidden rounded-card border border-line sm:h-[560px]"
+        data-lenis-prevent
+      >
+        {near ? (
+          <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
+            <PublicMap embedded={{}} />
+          </Suspense>
+        ) : (
+          <div className="h-full w-full bg-band" />
+        )}
+      </div>
+    </section>
+  );
+}
 // "Alle Spots anzeigen" used to jump the grid from 20 to the full catalogue
 // (up to 500 cards) in a single render — a long synchronous mount/layout that
 // froze the tap for a second or more. Reveal one screen's worth at a time
@@ -354,6 +394,8 @@ export default function Landing() {
             </>
           )}
         </div>
+
+        <LandingMap title={t("recommendations.map")} />
 
         <div className="mx-auto max-w-page px-4 pb-16 pt-12 sm:px-8">
           <h2 className="text-lead font-semibold text-ink">{t("recommendations.allSpots")}</h2>

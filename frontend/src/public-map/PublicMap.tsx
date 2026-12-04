@@ -31,9 +31,14 @@ import { groundStyle, namesStyle, showCoastline, waterMaskStyle, type GroundView
 import { useSiteTheme } from "../lib/theme";
 import ModeSwitch from "./ModeSwitch";
 import SpotBar from "./SpotBar";
-import SpotMarks, { spotValue } from "./SpotMarks";
+import { spotValue } from "./spotValue";
+import SpotKeyList from "./SpotKeyList";
+import { clusterZoom, installSpotLayers, spotMarkAt, updateSpotLayers, type SpotLayerState, type SpotMark } from "./spotLayers";
+import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_FONT } from "./spotImages";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
-import { TAP_PIN_SVG } from "../lib/mapMarks";
+import MapPins from "./MapPins";
+import { warmCoarserTiles } from "./tileWarmup";
+import { allowsPrefetch } from "../lib/mapPrefetch";
 import "./public-map.css";
 import { t } from "i18next";
 import { intlLocale } from "../lib/i18n/locale";
@@ -78,10 +83,39 @@ function visibleBounds(map: MapLibreMap): FieldViewportBounds {
   return { west: bounds.getWest(), south: bounds.getSouth(), east: bounds.getEast(), north: bounds.getNorth() };
 }
 
-function allowsPrefetch(): boolean {
-  const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return !connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType ?? "");
+/** Do the drawn field tiles reach every corner of the view? Only when they do
+ *  not is a mid-gesture swap worth it (it re-seeds the particles). */
+/** Web-Mercator tile position (fractional) of a longitude / latitude. */
+const tileXf = (lon: number, z: number) => ((lon + 180) / 360) * 2 ** z;
+const tileYf = (lat: number, z: number) => {
+  const rad = (Math.max(-85.0511, Math.min(85.0511, lat)) * Math.PI) / 180;
+  return ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * 2 ** z;
+};
+const tileCol = (lon: number, z: number) => Math.floor(tileXf(lon, z));
+const tileRow = (lat: number, z: number) => Math.floor(tileYf(lat, z));
+
+function coversView(tiles: DecodedFieldTile[], bounds: maplibregl.LngLatBounds): boolean {
+  if (!tiles.length) return false;
+  const inside = (lon: number, lat: number) => tiles.some(({ header }) => {
+    const x = tileXf(lon, header.z);
+    const y = tileYf(lat, header.z);
+    return x >= header.x && x <= header.x + 1 && y >= header.y && y <= header.y + 1;
+  });
+  return inside(bounds.getWest(), bounds.getNorth()) && inside(bounds.getEast(), bounds.getNorth())
+    && inside(bounds.getWest(), bounds.getSouth()) && inside(bounds.getEast(), bounds.getSouth());
 }
+
+/** The bounds `factor` times as wide and tall around the same centre. */
+function widen(bounds: maplibregl.LngLatBounds, factor: number): maplibregl.LngLatBounds {
+  const center = bounds.getCenter();
+  const halfLon = ((bounds.getEast() - bounds.getWest()) / 2) * factor;
+  const halfLat = ((bounds.getNorth() - bounds.getSouth()) / 2) * factor;
+  return new maplibregl.LngLatBounds(
+    [Math.max(-180, center.lng - halfLon), Math.max(-85, center.lat - halfLat)],
+    [Math.min(180, center.lng + halfLon), Math.min(85, center.lat + halfLat)],
+  );
+}
+
 
 /** Does a set of decoded tiles belong to the product on screen? */
 function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean {
@@ -100,9 +134,11 @@ function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean
  * slim spot bar and the forecast tile).
  */
 export default function PublicMap({ embedded }: {
-  /** Docked inside a page (the results page, 2026-11-28): Spots only, framed
-   *  on this camera, no back button or search, and it never writes the URL. */
-  embedded?: { center: [number, number]; zoom: number };
+  /** Docked inside a page (results, region, landing): starts on Spots with
+   *  the mode switch (2026-12-02, before Spots only), no back button or
+   *  search, and it never writes the URL. Without a camera it frames the
+   *  whole catalogue (the landing page). */
+  embedded?: { center?: [number, number]; zoom?: number };
 } = {}) {
   const goBack = useMapBack();
   const { units } = usePrefs();
@@ -111,18 +147,24 @@ export default function PublicMap({ embedded }: {
   const embeddedRef = useRef(Boolean(embedded));
   const urlQuery = useRef(new URLSearchParams(embedded ? "" : window.location.search)).current;
   const initialUrl = useRef(embedded
-    ? { ...parseFieldUrlState(""), mode: "spots" as ExplorerMode, center: embedded.center, zoom: embedded.zoom }
+    ? (() => {
+      const base = parseFieldUrlState("");
+      return { ...base, mode: "spots" as ExplorerMode, center: embedded.center ?? base.center, zoom: embedded.zoom ?? base.zoom };
+    })()
     : parseFieldUrlState(window.location.search));
-  // Which tabs the map offers (2026-11-28): from a spot's Daten tab Wind and
-  // Wellen only (`toggle=0`); from the landing page and the results page the
-  // Spots tab only (`only=spots`, and always when embedded).
+  // Which tabs the map offers: from a spot's Daten tab Wind and Wellen only
+  // (`toggle=0`). Landing, results and embedded maps offer all three since
+  // 2026-12-02; `only=spots` (2026-11-28 to 2026-12-01) is still honoured for
+  // links shared in that time.
   const weatherOnly = urlQuery.get("toggle") === "0";
-  const spotsOnly = Boolean(embedded) || urlQuery.get("only") === "spots";
+  const spotsOnly = urlQuery.get("only") === "spots";
   if (spotsOnly) initialUrl.current.mode = "spots";
-  const hasUrlCamera = useRef(Boolean(embedded) || urlQuery.has("lat"));
+  const hasUrlCamera = useRef(embedded ? Boolean(embedded.center) : urlQuery.has("lat"));
   const initialSpot = useRef(urlQuery.get("spot") ?? undefined);
 
   const [mode, setModeState] = useState<ExplorerMode>(initialUrl.current.mode);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
   const product: "wind" | "waves" = mode === "waves" ? "waves" : "wind";
   const [component, setComponent] = useState<WaveComponent>("total");
   const [layers, setLayers] = useState<Layers>(() => ({
@@ -141,9 +183,10 @@ export default function PublicMap({ embedded }: {
   const maskRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
-  const [viewTick, setViewTick] = useState(0);
   const [viewport, setViewport] = useState<{ center: [number, number]; bounds: FieldViewportBounds }>();
   const layersRef = useRef<{ field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; names?: MapLibreMap; mask?: MapLibreMap }>({});
+  const spotNamesRef = useRef(new Map<string, string>());
+  const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", ink: "dark" });
 
   useEffect(() => {
     if (!groundRef.current || !namesRef.current || !maskRef.current) return;
@@ -168,7 +211,9 @@ export default function PublicMap({ embedded }: {
       ground.touchZoomRotate.disableRotation();
       names = new maplibregl.Map({
         container: namesRef.current, style: namesStyle(viewRef.current), ...camera,
-        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, interactive: false, renderWorldCopies: false, fadeDuration: 0,
+        // Names fade in and out as they win or lose their place (2026-12-02;
+        // before 0, so labels blinked on every zoom step).
+        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, interactive: false, renderWorldCopies: false, fadeDuration: 180,
       });
       // Hidden water mask (white = sea) that cuts the wave colour at the real
       // coastline; its pixels are read by the field layer, hence preserved.
@@ -183,11 +228,30 @@ export default function PublicMap({ embedded }: {
     }
     layersRef.current.names = names;
     layersRef.current.mask = mask;
-    let frame = 0;
-    const tick = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => { frame = 0; setViewTick((value) => value + 1); });
+    // The spots live in the names map, above the colour field (2026-12-03,
+    // before DOM buttons re-projected per frame). Every style load (Karte /
+    // Luftbild, globe) starts empty, so they are installed again each time;
+    // names and counts are drawn in the house fonts, hence the font wait.
+    const stopSpotImages = drawSpotImagesOnDemand(names, () => spotNamesRef.current);
+    const fonts = document.fonts?.load ? Promise.all([document.fonts.load(NAME_FONT), document.fonts.load("700 13px Manrope")]).catch(() => undefined) : Promise.resolve();
+    const installSpots = () => {
+      void fonts.then(() => {
+        // Not `isStyleLoaded()`: that also waits for every tile. A style
+        // swapped meanwhile throws here and installs on its own style.load.
+        if (names.getSource("swd-spots")) return;
+        try {
+          addStaticSpotImages(names);
+          installSpotLayers(names, spotStateRef.current);
+        } catch {
+          return;
+        }
+        // The chosen spot's disc is loaded from its sport glyph; a new style
+        // dropped it, so draw it again and re-set the source to place it.
+        const chosen = spotStateRef.current.selected;
+        if (chosen) void ensureSelectedImage(names, chosen.spot.sports).then(() => updateSpotLayers(names, spotStateRef.current, { selected: true }));
+      });
     };
+    names.on("style.load", installSpots);
     // Start once the STYLE is ready, not on "load": "load" also waits for
     // every first tile, and a height tile that never answers (blocked
     // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
@@ -212,13 +276,20 @@ export default function PublicMap({ embedded }: {
       // and the water mask sat offset from the ground ("der Umriss verschiebt sich").
       const view = { center: ground.getCenter(), zoom: ground.getZoom(), padding: ground.getPadding() };
       names.jumpTo(view);
-      mask.jumpTo(view);
-      tick();
+      // The water mask only matters on the wave map; elsewhere it stays put
+      // instead of rendering a third map on every frame (2026-12-02). It is
+      // brought to the camera when the wave map opens.
+      if (modeRef.current === "waves") mask.jumpTo(view);
     });
-    const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); names.resize(); mask.resize(); tick(); }));
+    const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); names.resize(); mask.resize(); }));
     resize.observe(groundRef.current);
+    // Coarser ground and relief tiles are fetched ahead while the map idles,
+    // so zooming out finds them in the cache (2026-12-02).
+    const stopWarming = warmCoarserTiles(ground, ["base", "dem", "imagery"], allowsPrefetch);
     return () => {
-      cancelAnimationFrame(frame);
+      stopWarming();
+      stopSpotImages();
+      names.off("style.load", installSpots);
       resize.disconnect();
       layersRef.current.particles?.destroy();
       layersRef.current.arrows?.destroy();
@@ -300,7 +371,7 @@ export default function PublicMap({ embedded }: {
   const tilesRef = useRef<DecodedFieldTile[]>([]);
   const requestRef = useRef<AbortController | null>(null);
   const paintRef = useRef<() => void>(() => undefined);
-  const loadRef = useRef<() => void>(() => undefined);
+  const loadRef = useRef<(options?: { fromCache?: boolean }) => void>(() => undefined);
 
   const drawField = useCallback(() => {
     const { field } = layersRef.current;
@@ -329,13 +400,15 @@ export default function PublicMap({ embedded }: {
     if (matches) arrows?.setData(current, product, component, transitionRef.current);
   };
 
-  loadRef.current = () => {
+  // `fromCache`: a mid-gesture swap — only the tiles of the view itself, all
+  // already decoded, and no prefetching from inside a pan.
+  loadRef.current = ({ fromCache = false } = {}) => {
     if (!map || !source || mode === "spots" || fieldAt === undefined) return;
     requestRef.current?.abort();
     const controller = new AbortController();
     requestRef.current = controller;
     const validAt = new Date(fieldAt).toISOString();
-    const buffer = allowsPrefetch() ? 1 : 0;
+    const buffer = !fromCache && allowsPrefetch() ? 1 : 0;
     const cached = source.hasViewportAt(map.getBounds(), map.getZoom(), validAt, buffer);
     if (!cached) layersRef.current.arrows?.setLoading(true);
     source.loadViewportAt(map.getBounds(), map.getZoom(), validAt, controller.signal, buffer)
@@ -346,8 +419,12 @@ export default function PublicMap({ embedded }: {
         paintRef.current();
         transitionRef.current = "smooth";
         setMapError(null);
+        if (fromCache) return;
         const next = hours.find((hour) => hour > fieldAt);
         if (next && allowsPrefetch()) void source.prefetchViewport(map.getBounds(), map.getZoom(), new Date(next).toISOString(), buffer);
+        // The coarser field for this hour too (2026-12-02): zooming out then
+        // swaps to cached tiles mid-gesture instead of loading after it.
+        if (allowsPrefetch()) for (const step of [1, 2]) void source.prefetchViewport(widen(map.getBounds(), 2 ** step), map.getZoom() - step, validAt, 0);
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
@@ -372,11 +449,39 @@ export default function PublicMap({ embedded }: {
     // has, so the coast cut never trails behind a pan.
     const mask = layersRef.current.mask;
     const onMaskRender = () => { if (mode === "waves") { drawField(); layersRef.current.arrows?.refresh(); } };
-    map.on("move", drawField);
+    // Mid-gesture (2026-12-02): when the tiles for the view under the finger
+    // are already cached (prefetched coarser levels), switch to them right
+    // away instead of after the gesture — no network, a few times a second.
+    let lastSwap = 0;
+    let lastKey = "";
+    const onMove = () => {
+      drawField();
+      if (mode === "spots" || !source || fieldAt === undefined) return;
+      const now = performance.now();
+      if (now - lastSwap < 180) return;
+      lastSwap = now;
+      const bounds = map.getBounds();
+      if (coversView(tilesRef.current, bounds)) return;
+      // Once per distinct set of tiles: at the edge of the model's domain the
+      // corners stay uncovered, and re-swapping the same set would re-seed
+      // the particles a few times a second.
+      const z = source.sourceZoom(map.getZoom());
+      const key = `${z}/${tileCol(bounds.getWest(), z)}-${tileCol(bounds.getEast(), z)}/${tileRow(bounds.getNorth(), z)}-${tileRow(bounds.getSouth(), z)}`;
+      if (key === lastKey) return;
+      if (source.hasViewportAt(bounds, map.getZoom(), new Date(fieldAt).toISOString(), 0)) { lastKey = key; loadRef.current({ fromCache: true }); }
+    };
+    map.on("move", onMove);
     map.on("moveend", onMoveEnd);
     mask?.on("render", onMaskRender);
-    return () => { map.off("move", drawField); map.off("moveend", onMoveEnd); mask?.off("render", onMaskRender); };
-  }, [map, mode, drawField]);
+    return () => { map.off("move", onMove); map.off("moveend", onMoveEnd); mask?.off("render", onMaskRender); };
+  }, [map, mode, drawField, source, fieldAt]);
+
+  // The mask only follows the camera on the wave map; catch it up on entry.
+  useEffect(() => {
+    const mask = layersRef.current.mask;
+    if (!map || !mask || mode !== "waves") return;
+    mask.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), padding: map.getPadding() });
+  }, [map, mode]);
 
   // The overview without a shared camera frames the catalogue once.
   const framed = useRef(false);
@@ -393,6 +498,37 @@ export default function PublicMap({ embedded }: {
   const [listOpen, setListOpen] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
   const selectedSpot = selection?.kind === "spot" ? spots.find((spot) => spot.id === selection.id) ?? null : null;
+
+  // --- spot layers (names map) ---------------------------------------------------
+  useEffect(() => {
+    spotNamesRef.current = new Map(spots.map((spot) => [spot.id, spot.name]));
+    spotStateRef.current = { ...spotStateRef.current, spots, originsMixed };
+    const names = layersRef.current.names;
+    if (names) updateSpotLayers(names, spotStateRef.current, { spots: true });
+  }, [map, spots, originsMixed]);
+  useEffect(() => {
+    spotStateRef.current = { ...spotStateRef.current, spotsMode: mode === "spots" };
+    const names = layersRef.current.names;
+    if (names) updateSpotLayers(names, spotStateRef.current, { mode: true });
+  }, [map, mode]);
+  useEffect(() => {
+    const names = layersRef.current.names;
+    if (!selectedSpot) {
+      spotStateRef.current = { ...spotStateRef.current, selected: null };
+      if (names) updateSpotLayers(names, spotStateRef.current, { selected: true });
+      return;
+    }
+    if (!names) return;
+    let current = true;
+    // The disc appears once its sport glyph is drawn; until then the spot
+    // keeps its dot, so it never vanishes.
+    void ensureSelectedImage(names, selectedSpot.sports).then((image) => {
+      if (!current) return;
+      spotStateRef.current = { ...spotStateRef.current, selected: { spot: selectedSpot, image } };
+      updateSpotLayers(names, spotStateRef.current, { selected: true });
+    }).catch(() => undefined);
+    return () => { current = false; };
+  }, [map, selectedSpot]);
   // --- mode -------------------------------------------------------------------
   const setMode = (next: ExplorerMode) => {
     if (next === mode) return;
@@ -414,8 +550,6 @@ export default function PublicMap({ embedded }: {
     return () => window.removeEventListener("popstate", onPop);
   }, [map]);
 
-  const modeRef = useRef(mode);
-  modeRef.current = mode;
 
   // Karte / Luftbild and the globe: every map of the stack takes the new
   // style (the projection lives in it). The globe flies out to the whole
@@ -426,11 +560,12 @@ export default function PublicMap({ embedded }: {
     viewRef.current = next;
     const { names, mask } = layersRef.current;
     if (!map) return;
+    spotStateRef.current = { ...spotStateRef.current, ink: next.ground === "satellite" ? "light" : "dark" };
     map.setStyle(groundStyle(next), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     if (names) {
       names.setStyle(namesStyle(next), { diff: false });
-      names.once("style.load", () => showCoastline(names, modeRef.current !== "spots"));
+      names.once("style.load", () => showCoastline(names, modeRef.current !== "spots", modeRef.current === "wind"));
     }
     if (next.globe === previous.globe) return;
     const duration = reducedMotion() ? 0 : 1600;
@@ -443,8 +578,8 @@ export default function PublicMap({ embedded }: {
   useEffect(() => {
     const names = layersRef.current.names;
     if (!map || !names) return;
-    if (names.isStyleLoaded()) showCoastline(names, mode !== "spots");
-    else names.once("load", () => showCoastline(names, mode !== "spots"));
+    if (names.isStyleLoaded()) showCoastline(names, mode !== "spots", mode === "wind");
+    else names.once("load", () => showCoastline(names, mode !== "spots", mode === "wind"));
   }, [map, mode]);
 
   const selectSpot = useCallback((spot: Spot) => {
@@ -459,19 +594,44 @@ export default function PublicMap({ embedded }: {
     }
   }, [map, mode]);
 
+  const zoomToCluster = useCallback(async (mark: Extract<SpotMark, { kind: "cluster" }>) => {
+    const names = layersRef.current.names;
+    if (!map || !names) return;
+    const zoom = await clusterZoom(names, mark.clusterId).catch(() => map.getZoom() + 2);
+    map.flyTo({ center: mark.lngLat, zoom, duration: reducedMotion() ? 0 : 900 });
+  }, [map]);
+
   // --- tap on the map ------------------------------------------------------------
   useEffect(() => {
     if (!map) return;
     const onClick = (event: maplibregl.MapMouseEvent) => {
       setListOpen(false); setLayersOpen(false);
+      // A tap on a drawn spot or group (2026-12-03: layers, no buttons).
+      const names = layersRef.current.names;
+      const mark = names ? spotMarkAt(names, event.point) : null;
+      if (mark?.kind === "cluster") { void zoomToCluster(mark); return; }
+      const tapped = mark?.kind === "spot" ? spots.find((spot) => spot.id === mark.spotId) : undefined;
+      if (tapped) { selectSpot(tapped); return; }
       // Wind/Wellen (2026-11-21): a tap — finger or mouse — anywhere opens that
       // point's forecast in the time tile. On the Spots map it clears.
       if (mode !== "spots") setSelection({ kind: "point", lng: event.lngLat.lng, lat: event.lngLat.lat });
       else if (selection) setSelection(null);
     };
     map.on("click", onClick);
-    return () => { map.off("click", onClick); };
-  }, [map, selection, mode]);
+    // A pointer over a spot shows the hand, as the buttons did.
+    let frame = 0;
+    const onHover = (event: maplibregl.MapMouseEvent) => {
+      if (frame || event.originalEvent.buttons) return;
+      const point = event.point;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const names = layersRef.current.names;
+        map.getCanvasContainer().style.cursor = names && spotMarkAt(names, point) ? "pointer" : "";
+      });
+    };
+    map.on("mousemove", onHover);
+    return () => { map.off("click", onClick); map.off("mousemove", onHover); cancelAnimationFrame(frame); };
+  }, [map, selection, mode, spots, selectSpot, zoomToCluster]);
 
   // --- the selected place's forecast (wind/waves) ----------------------------------
   const weatherMode = mode !== "spots";
@@ -512,6 +672,11 @@ export default function PublicMap({ embedded }: {
   const [user, setUser] = useState<[number, number] | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   useEffect(() => { if (!notice) return; const timer = window.setTimeout(() => setNotice(null), 3200); return () => window.clearTimeout(timer); }, [notice]);
+  const zoomBy = (delta: number) => {
+    if (!map) return;
+    const duration = reducedMotion() ? 0 : 300;
+    if (delta > 0) map.zoomIn({ duration }); else map.zoomOut({ duration });
+  };
   const locate = () => {
     if (!navigator.geolocation) { setNotice("Dein Browser gibt keinen Standort frei."); return; }
     navigator.geolocation.getCurrentPosition(
@@ -544,13 +709,18 @@ export default function PublicMap({ embedded }: {
   const unavailable = mode !== "spots" && !manifest && manifestState.status !== "loading";
   const weather = mode !== "spots";
   const barOpen = mode === "spots" && Boolean(selectedSpot);
-  const userPoint = user && map ? map.project(user) : null;
   const wavesTiles = tilesAre(tiles, product) ? tiles : [];
-  void viewTick;
+
+  // Embedded in a page (landing, results, region) the map is a section of
+  // that page with its own sub-heading; only the full-screen /map is the
+  // page's main landmark with its h1 (2026-12-02: before, an embedded map
+  // added a second <main> and <h1>).
+  const Root = embedded ? "section" : "main";
+  const Title = embedded ? "h2" : "h1";
 
   return (
-    <main data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
-      <h1 id="swd-pm-title" className="sr-only">{t("map.title")}</h1>
+    <Root data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
+      <Title id="swd-pm-title" className="sr-only">{t("map.title")}</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
       <p id="public-map-help" className="sr-only">
@@ -568,19 +738,10 @@ export default function PublicMap({ embedded }: {
       <div ref={namesRef} className="swd-pm-names" aria-hidden="true" />
       <div ref={maskRef} className="swd-pm-mask" aria-hidden="true" />
 
-      {map && (
-        <SpotMarks map={map} viewTick={viewTick} spots={spots} mode={mode} selectedId={selectedSpot?.id} originsMixed={originsMixed} onSelect={selectSpot} />
+      {map && layersRef.current.names && (
+        <SpotKeyList map={layersRef.current.names} spots={spots} selectedId={selectedSpot?.id} originsMixed={originsMixed} onSpot={selectSpot} onCluster={(mark) => void zoomToCluster(mark)} />
       )}
-      {userPoint && <span className="swd-pm-user" style={{ transform: `translate(${userPoint.x}px, ${userPoint.y}px)` }} aria-hidden="true" />}
-
-      {selectedPoint && map && (() => {
-        const at = map.project([selectedPoint.lng, selectedPoint.lat]);
-        return (
-          <span key={`${selectedPoint.lng},${selectedPoint.lat}`} className="swd-pm-tapmark" style={{ transform: `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)` }} aria-hidden="true">
-            <span className="swd-mark-tap" dangerouslySetInnerHTML={{ __html: TAP_PIN_SVG }} />
-          </span>
-        );
-      })()}
+      {map && <MapPins map={map} user={user} tapped={selectedPoint} />}
 
       {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label={t("map.back")} onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
       {/* A map opened from a spot (`toggle=0`) offers the weather only. */}
@@ -597,6 +758,16 @@ export default function PublicMap({ embedded }: {
         </button>
         <button type="button" className="swd-pm-glyph" aria-label={t("map.layers")} aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setListOpen(false); }}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
+        </button>
+        {/* Plus/minus (2026-12-02): without them a page-embedded map only
+            zoomed with Ctrl/⌘ + wheel, and a trackpad or mouse without a wheel
+            could not zoom at all. Hidden on touch-only full-screen maps, where
+            pinching is the gesture (CSS). */}
+        <button type="button" className="swd-pm-glyph swd-pm-zoom" aria-label={t("locator.zoomIn")} disabled={!map} onClick={() => zoomBy(1)}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        </button>
+        <button type="button" className="swd-pm-glyph swd-pm-zoom" aria-label={t("locator.zoomOut")} disabled={!map} onClick={() => zoomBy(-1)}>
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
         </button>
       </div>
 
@@ -722,6 +893,6 @@ export default function PublicMap({ embedded }: {
           />
         )}
       </div>
-    </main>
+    </Root>
   );
 }
