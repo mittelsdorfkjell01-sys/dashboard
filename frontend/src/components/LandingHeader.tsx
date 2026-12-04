@@ -159,17 +159,21 @@ export default function LandingHeader({
 
   // "Zur Lupe falten": on dock, an inert copy of the hero search folds onto the
   // header target (mobile lupe / desktop pill). The target itself shows at once
-  // — label and lupe never wait for the motion — and the copy folds in *under*
-  // it (the fold layer sits below the row). Un-docking is instant both ways —
+  // and the copy folds in *under* it (the fold layer sits below the row); only
+  // the desktop pill's text label waits until the fold has landed. Un-docking is instant both ways —
   // no copy, target hidden — so the wordmark gliding back to centre never
   // crosses a visible control. Reduced motion, a reload mid-page or a hard
   // flick past the bar skip the fold.
   const foldLayerRef = useRef<HTMLDivElement>(null);
   const mobileTargetRef = useRef<HTMLButtonElement>(null);
   const desktopTargetRef = useRef<HTMLDivElement>(null);
+  const [foldLanded, setFoldLanded] = useState(false);
   useEffect(() => {
     if (!sticky) return;
-    if (!docked) return;
+    if (!docked) {
+      setFoldLanded(false);
+      return;
+    }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let live = true;
     let frame = 0;
@@ -192,11 +196,16 @@ export default function LandingHeader({
       );
       fold =
         !reduce && layer && target && source ? playSearchFold(layer, source, target, desktop ? "pill" : "glyph") : null;
-      if (!fold) return;
+      if (!fold) {
+        setFoldLanded(true);
+        return;
+      }
       const landed = fold;
       landed.finished.then(
         () => {
-          if (live) landed.handOff();
+          if (!live) return;
+          setFoldLanded(true);
+          landed.handOff();
         },
         () => undefined,
       );
@@ -349,7 +358,14 @@ export default function LandingHeader({
                 (`progress > 0`) so it is not a second, hidden "Suchen" control
                 sitting in the DOM while the hero is at rest. */}
             {sticky && desktop && progress > 0 && (
-              <div ref={desktopTargetRef} className="absolute hidden sm:block" style={targetStyle()}>
+              <div
+                ref={desktopTargetRef}
+                // The pill's label waits for the fold to land, then fades in.
+                className={`absolute hidden sm:block [&_[data-fold-label]]:transition-opacity ${
+                  foldLanded ? "" : "[&_[data-fold-label]]:opacity-0"
+                }`}
+                style={targetStyle()}
+              >
                 <Suspense fallback={<div aria-hidden className="h-10 w-48 rounded-card bg-surface shadow-card" />}>
                   <SearchBar variant="pill" />
                 </Suspense>

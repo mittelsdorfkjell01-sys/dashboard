@@ -193,6 +193,8 @@ test("desktop hero search folds into the header pill", async ({ page }, testInfo
   await expect(headerPill).toBeVisible();
   await expect(headerPill.locator("xpath=..")).toHaveCSS("opacity", "1");
   await expect(page.locator("[data-landing-search-fold-ghost]")).toHaveCount(0);
+  // The pill's label only appears once the fold has landed.
+  await expect(headerPill.locator("[data-fold-label]")).toHaveCSS("opacity", "1");
 
   // Back on the hero: the bar returns at once and the header pill unmounts.
   await page.evaluate(() => window.scrollTo(0, 0));
