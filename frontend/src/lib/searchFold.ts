@@ -9,15 +9,15 @@
  *   4. its chrome settles into the target's (bare glyph on mobile, the compact
  *      pill's card shadow on desktop).
  *
- * The real header control only appears once the fold has landed, so to the
- * visitor it reads as one object travelling into the header. Like the rest of
+ * The real header control shows at once and the copy folds in underneath it,
+ * so the bar reads as sliding into the control that is already there. Like the rest of
  * the header hardening it is *triggered and time-based*, never scroll-linked:
  * it looks the same whether the page is scrolled slowly or flicked.
  */
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-/** Stagger in ms. Exported so the header can keep its own timing in step. */
+/** Stagger in ms. */
 export const FOLD_TIMING = {
   label: 120,
   shrinkDelay: 90,

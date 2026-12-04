@@ -14,7 +14,7 @@ import { SearchIcon } from "../lib/icons";
 import { Wordmark } from "./ui";
 import AccountMenu from "./AccountMenu";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
-import { FOLD_TIMING, playSearchFold } from "../lib/searchFold";
+import { playSearchFold } from "../lib/searchFold";
 import { useTranslation } from "react-i18next";
 
 const SearchBar = lazy(() => import("./SearchBar"));
@@ -158,21 +158,18 @@ export default function LandingHeader({
   }, [docked, onDockedChange]);
 
   // "Zur Lupe falten": on dock, an inert copy of the hero search folds onto the
-  // header target (mobile lupe / desktop pill), which only shows once the fold
-  // has landed. Un-docking is instant both ways — no copy, target hidden — so
-  // the wordmark gliding back to centre never crosses a visible control.
-  // Reduced motion, a reload mid-page or a hard flick past the bar skip the
-  // fold and show the target directly.
+  // header target (mobile lupe / desktop pill). The target itself shows at once
+  // — label and lupe never wait for the motion — and the copy folds in *under*
+  // it (the fold layer sits below the row). Un-docking is instant both ways —
+  // no copy, target hidden — so the wordmark gliding back to centre never
+  // crosses a visible control. Reduced motion, a reload mid-page or a hard
+  // flick past the bar skip the fold.
   const foldLayerRef = useRef<HTMLDivElement>(null);
   const mobileTargetRef = useRef<HTMLButtonElement>(null);
   const desktopTargetRef = useRef<HTMLDivElement>(null);
-  const [folded, setFolded] = useState(false);
   useEffect(() => {
     if (!sticky) return;
-    if (!docked) {
-      setFolded(false);
-      return;
-    }
+    if (!docked) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let live = true;
     let frame = 0;
@@ -195,16 +192,11 @@ export default function LandingHeader({
       );
       fold =
         !reduce && layer && target && source ? playSearchFold(layer, source, target, desktop ? "pill" : "glyph") : null;
-      if (!fold) {
-        setFolded(true);
-        return;
-      }
+      if (!fold) return;
       const landed = fold;
       landed.finished.then(
         () => {
-          if (!live) return;
-          setFolded(true);
-          landed.handOff();
+          if (live) landed.handOff();
         },
         () => undefined,
       );
@@ -216,13 +208,11 @@ export default function LandingHeader({
       fold?.cancel();
     };
   }, [sticky, docked, desktop]);
-  // Target visibility: shown once the fold has landed; clickable as soon as
-  // the bar is docked (a click mid-fold still opens search); gone instantly on
-  // un-dock.
+  // Target visibility: instant both ways — shown and clickable the moment the
+  // bar docks, gone the moment it un-docks.
   const targetStyle = (): CSSProperties => ({
-    opacity: folded ? 1 : 0,
+    opacity: docked ? 1 : 0,
     pointerEvents: docked ? "auto" : "none",
-    transition: folded ? `opacity ${FOLD_TIMING.handOff}ms ease` : "opacity 0s",
   });
 
   // The frosted surface: desktop ramps with `progress`; mobile is a 0/1 driven
