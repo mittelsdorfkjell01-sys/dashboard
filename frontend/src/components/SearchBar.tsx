@@ -340,6 +340,7 @@ export default function SearchBar({
           }`}
         >
           <span
+            data-fold-label
             className={`flex-1 truncate text-body ${
               summary ? "font-medium text-ink" : "text-muted"
             }`}
