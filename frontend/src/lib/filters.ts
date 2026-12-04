@@ -4,15 +4,16 @@
 import type { Spot } from "./types";
 import type { SpotQuery } from "./api";
 import { LEVELS } from "./labels";
+import { pick } from "./i18n/locale";
 
 export type SortKey = "default" | "name-asc" | "name-desc" | "level-asc" | "level-desc";
 
 export const SORT_OPTIONS: { key: SortKey; label: string }[] = [
-  { key: "default", label: "Standard" },
+  { key: "default", get label() { return pick("Standard", "Default"); } },
   { key: "name-asc", label: "Name A–Z" },
   { key: "name-desc", label: "Name Z–A" },
-  { key: "level-asc", label: "Level: Anfänger → Experte" },
-  { key: "level-desc", label: "Level: Experte → Anfänger" },
+  { key: "level-asc", get label() { return pick("Level: Anfänger → Experte", "Level: beginner → expert"); } },
+  { key: "level-desc", get label() { return pick("Level: Experte → Anfänger", "Level: expert → beginner"); } },
 ];
 
 export const DEFAULT_SORT: SortKey = "default";

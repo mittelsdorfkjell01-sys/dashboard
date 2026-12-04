@@ -267,7 +267,7 @@ export default function Landing() {
         <LandingHero spots={spots} />
 
         <h1 className="sr-only">
-          surfwind data · die beste Sammlung von Surfspots und Windspots
+          {t("search.landingH1")}
         </h1>
 
         <div className="flex-1" />
@@ -287,7 +287,7 @@ export default function Landing() {
                   : "opacity-100 transition-opacity duration-base"
               }`}
             >
-              <MobileSearchTrigger onClick={openSearch} />
+              <MobileSearchTrigger onClick={openSearch} label={t("search.searchNow")} />
             </div>
             <div className="hidden sm:block">
               {desktopSearch && (
@@ -334,7 +334,7 @@ export default function Landing() {
                 <Link
                   to={spotMapHref()}
                   state={{ from }}
-                  aria-label="Karte öffnen"
+                  aria-label={t("search.openMap")}
                   className="hidden min-h-11 shrink-0 items-center gap-2 px-2 text-body font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70 lg:inline-flex"
                 >
                   <MapIcon className="text-lead" />
@@ -403,7 +403,7 @@ export default function Landing() {
           {spotsError && spots.length === 0 && (
             <div className="mt-6 max-w-2xl">
               <ErrorBanner
-                title="Die Spots sind gerade nicht erreichbar."
+                title={t("search.spotsUnreachable")}
                 message={spotsError}
                 onRetry={reloadSpots}
               />
@@ -419,7 +419,7 @@ export default function Landing() {
           )}
 
           {anyFilterActive && gridSpots.length === 0 && spots.length > 0 && (
-            <p className="mt-6 text-body text-muted">Keine Spots für diese Auswahl.</p>
+            <p className="mt-6 text-body text-muted">{t("search.noSpotsForSelection")}</p>
           )}
 
           {!spotsLoading && !browseAll && catalogueTotal > visibleSpotLimit && (
@@ -432,7 +432,7 @@ export default function Landing() {
                 }}
                 className="min-h-11 px-5 py-2.5 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
               >
-                Alle Spots anzeigen
+                {t("search.showAllSpots")}
               </button>
             </div>
           )}

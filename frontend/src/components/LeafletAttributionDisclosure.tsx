@@ -1,5 +1,6 @@
 import { useId, useRef, useState } from "react";
 import { InfoIcon } from "../lib/icons";
+import { t } from "i18next";
 
 type AttributionSource = "carto" | "esri" | "openfreemap";
 
@@ -40,7 +41,7 @@ export default function LeafletAttributionDisclosure({
       {open && (
         <aside
           id={panelId}
-          aria-label="Kartenquellen"
+          aria-label={t("ui.mapSources")}
           className={`pointer-events-auto max-w-[280px] rounded-card border px-2.5 py-1.5 text-micro leading-relaxed shadow-card ${
             overlay
               ? "border-white/20 bg-black/85 text-white"
@@ -51,46 +52,46 @@ export default function LeafletAttributionDisclosure({
             <>
               ©{" "}
               <a className="underline underline-offset-2" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-                OpenStreetMap
+                {"OpenStreetMap"}
               </a>{" "}
               ©{" "}
               <a className="underline underline-offset-2" href="https://carto.com/attributions" target="_blank" rel="noreferrer">
-                CARTO
+                {"CARTO"}
               </a>
             </>
           ) : source === "openfreemap" ? (
             <>
-              Karte ©{" "}
+              {t("ui.attrMap")}{" "}
               <a className="underline underline-offset-2" href="https://openfreemap.org" target="_blank" rel="noreferrer">
-                OpenFreeMap
+                {"OpenFreeMap"}
               </a>{" "}
               ©{" "}
               <a className="underline underline-offset-2" href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">
-                OpenMapTiles
+                {"OpenMapTiles"}
               </a>{" "}
-              · Daten und Orte ©{" "}
+              {t("ui.attrData")}{" "}
               <a className="underline underline-offset-2" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-                OpenStreetMap-Mitwirkende
+                {t("ui.osmContributors")}
               </a>
             </>
           ) : (
             <>
-              Tiles ©{" "}
+              {"Tiles ©"}{" "}
               <a className="underline underline-offset-2" href="https://www.esri.com/" target="_blank" rel="noreferrer">
-                Esri
+                {"Esri"}
               </a>{" "}
-              · Bildquellen: Esri, Vantor, Earthstar Geographics und die GIS User Community
-              · Referenzdaten: Esri, HERE, Garmin und{" "}
+              {t("ui.attrImagery")}{" "}
+              {t("ui.attrReference")}{" "}
               <a className="underline underline-offset-2" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
-                OpenStreetMap
+                {"OpenStreetMap"}
               </a>
             </>
           )}
           {heights && (
             <>
-              {" "}· Höhen und Meerestiefen:{" "}
+              {t("ui.heights")}
               <a className="underline underline-offset-2" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">
-                Mapzen Terrain Tiles
+                {"Mapzen Terrain Tiles"}
               </a>
             </>
           )}
@@ -100,10 +101,10 @@ export default function LeafletAttributionDisclosure({
       <button
         ref={buttonRef}
         type="button"
-        aria-label={open ? "Kartenquellen ausblenden" : "Kartenquellen anzeigen"}
+        aria-label={open ? t("ui.hideSources") : t("ui.showSources")}
         aria-expanded={open}
         aria-controls={panelId}
-        title={open ? "Kartenquellen ausblenden" : "Kartenquellen anzeigen"}
+        title={open ? t("ui.hideSources") : t("ui.showSources")}
         onClick={() => setOpen((current) => !current)}
         className="swd-map-sources-glyph pointer-events-auto grid h-11 w-11 shrink-0 place-items-center rounded-full transition-transform duration-fast active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink motion-reduce:transform-none"
       >

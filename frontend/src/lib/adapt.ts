@@ -6,6 +6,7 @@ import type { Spot } from "./types";
 import { usableMediaUrl, type Region, type SpotRead, type SpotSummary } from "./api";
 import { fromImageRecord } from "./imageCredit";
 import { countryName } from "./flags";
+import type { Locale } from "./i18n";
 
 export function regionLabel(region?: Region): string {
   if (!region) return "";
@@ -28,10 +29,34 @@ function spotRegionLabel(s: SpotSummary | SpotRead, region?: Region): string {
   return [name, country].filter(Boolean).join(", ");
 }
 
+/** A usable editorial string, or undefined for empty and "n/a". */
+function editorialText(value: unknown): string | undefined {
+  if (typeof value !== "string") return undefined;
+  const text = value.trim();
+  return text && text.toLowerCase() !== "n/a" ? text : undefined;
+}
+
+/** The editorial text in the reader's language.
+ *
+ * German is the source text; `<key>_en` carries the English version of the same
+ * content. A missing translation falls back to German rather than to nothing:
+ * a safety notice must never disappear just because it has not been translated.
+ */
+export function localizedEditorialText(
+  editorial: Record<string, unknown> | null | undefined,
+  key: "description" | "safety_notice",
+  locale: Locale,
+): string | undefined {
+  const german = editorialText(editorial?.[key]);
+  if (locale !== "en") return german;
+  return editorialText(editorial?.[`${key}_en`]) ?? german;
+}
+
 /** Map a backend spot (+ its region) into the frontend `Spot`. */
 export function adaptSpot(
   s: SpotSummary | SpotRead,
-  region?: Region
+  region?: Region,
+  locale: Locale = "de",
 ): Spot {
   const coords: [number, number] | undefined = s.location
     ? [s.location.lat, s.location.lon]
@@ -48,16 +73,8 @@ export function adaptSpot(
   // SpotRead (single-spot detail) doesn't, so it falls back to the same
   // wind_range midpoint computed above.
   const summary = s as SpotSummary;
-  const description =
-    typeof editorial?.description === "string" &&
-    editorial.description.trim() &&
-    editorial.description.trim().toLowerCase() !== "n/a"
-      ? editorial.description.trim()
-      : undefined;
-  const safetyNotice =
-    typeof editorial?.safety_notice === "string" && editorial.safety_notice.trim()
-      ? editorial.safety_notice.trim()
-      : undefined;
+  const description = localizedEditorialText(editorial, "description", locale);
+  const safetyNotice = localizedEditorialText(editorial, "safety_notice", locale);
 
   return {
     id: s.id, // backend UUID — also the route id

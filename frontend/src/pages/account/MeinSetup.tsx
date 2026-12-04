@@ -83,7 +83,7 @@ export default function MeinSetup() {
     let active = true;
     getGearCatalog("kite")
       .then((items) => active && setCatalog(items))
-      .catch(() => active && setCatalogError("Der Produktkatalog ist gerade nicht verfügbar. Freie Größenangaben bleiben möglich."));
+      .catch(() => active && setCatalogError(t("auth.setup.catalogUnavailable")));
     Promise.all([getRiderProfile(), getRiderSportProfile("kitesurf"), getGear("kitesurf")])
       .then(([base, kite, items]) => {
         if (!active) return;
@@ -98,7 +98,7 @@ export default function MeinSetup() {
       ))
       .finally(() => active && setLoading(false));
     return () => { active = false; };
-  }, []);
+  }, [t]);
 
   const complete = useMemo(() => (
     profile.weightKg !== null
@@ -126,13 +126,13 @@ export default function MeinSetup() {
     event.preventDefault();
     setMessage(null);
     if (!complete) {
-      setMessage({ kind: "error", text: "Ergänze Gewicht, Level und mindestens einen Kite." });
+      setMessage({ kind: "error", text: t("auth.setup.missing") });
       return;
     }
     if (profile.homeLocation && (
       !Number.isFinite(profile.homeLocation.lat) || !Number.isFinite(profile.homeLocation.lon)
     )) {
-      setMessage({ kind: "error", text: "Prüfe die Koordinaten deines Heimatorts." });
+      setMessage({ kind: "error", text: t("auth.setup.checkHome") });
       return;
     }
 
@@ -164,7 +164,7 @@ export default function MeinSetup() {
       setProfile(saved.profile);
       setSport(saved.sportProfile);
       setGear(drafts(saved.gear));
-      setMessage({ kind: "ok", text: "Dein Setup wurde gespeichert." });
+      setMessage({ kind: "ok", text: t("auth.setup.saved") });
     } catch (error) {
       setMessage({
         kind: "error",

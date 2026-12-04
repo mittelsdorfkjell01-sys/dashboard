@@ -14,6 +14,7 @@ from app.admin.constants import (
     STATUS_DRAFT,
     STATUS_LIVE,
     parent_sport,
+    CLEARABLE_EDITORIAL_KEYS,
     validate_editorial,
     validate_bottom_types,
     validate_best_wind_directions,
@@ -296,7 +297,7 @@ def update_spot(
         for key, value in (validate_editorial(data["editorial"]) or {}).items():
             if key in ("wind_danger", "hazards"):
                 continue
-            if key == "safety_notice" and value is None:
+            if key in CLEARABLE_EDITORIAL_KEYS and value is None:
                 merged.pop(key, None)
             else:
                 merged[key] = value
@@ -353,7 +354,7 @@ def update_spot_metadata(
     for key, value in (validate_editorial(editorial) or {}).items():
         if key in ("wind_danger", "hazards"):
             continue  # explicitly dropped
-        if key == "safety_notice" and value is None:
+        if key in CLEARABLE_EDITORIAL_KEYS and value is None:
             merged.pop(key, None)
         else:
             merged[key] = value

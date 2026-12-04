@@ -218,7 +218,7 @@ export default function LandingHeader({
               </span>
               <Link
                 to="/"
-                aria-label="surfwind data"
+                aria-label={"surfwind data"}
                 data-landing-wordmark-glider
                 className={`pointer-events-auto absolute inset-y-0 left-0 z-10 flex items-center whitespace-nowrap leading-none before:absolute before:inset-x-0 before:-inset-y-4 before:content-[''] ${heroInk}`}
                 style={{

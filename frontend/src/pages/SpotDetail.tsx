@@ -1,5 +1,7 @@
 import { Component, lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ErrorInfo, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import i18next from "i18next";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import LandingHeader from "../components/LandingHeader";
 import { PinnedPageBack } from "../components/ScrollBackButton";
@@ -35,6 +37,7 @@ const LocatorMap = lazy(() => import("../components/LocatorMap"));
 
 export default function SpotDetail() {
   const { spotName } = useParams();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const activeTab = location.pathname.endsWith("/daten") ? "daten" : "info";
@@ -178,19 +181,19 @@ export default function SpotDetail() {
       <div className="grid min-h-screen place-items-center bg-page px-6 text-center">
         <div>
           <h1 className="text-title font-semibold text-ink">
-            {notFound ? "Spot nicht gefunden" : "Spot momentan nicht verfügbar"}
+            {notFound ? t("spot.notFound") : t("spot.unavailable")}
           </h1>
           {error && (
             <div className="mt-4 max-w-md">
               <ErrorBanner
-                title={notFound ? "Prüfe den Namen oder kehre zur Übersicht zurück." : "Die Spotdaten konnten nicht geladen werden."}
+                title={notFound ? t("spot.notFoundHint") : t("spot.loadFailed")}
                 message={error}
                 onRetry={reload}
               />
             </div>
           )}
           <Link to="/" className="mt-4 inline-flex min-h-11 items-center text-body text-ink underline underline-offset-4">
-            Zurück zur Übersicht
+            {t("spot.backOverview")}
           </Link>
         </div>
       </div>
@@ -207,8 +210,8 @@ export default function SpotDetail() {
   // post isn't a "comment", and its absence triggers the write-first prompt.
 
   const tabs = [
-    { id: "info", label: "Info", href: spotPath(spot, "info") },
-    { id: "daten", label: "Daten", href: spotPath(spot, "daten") },
+    { id: "info", label: t("spot.tabs.info"), href: spotPath(spot, "info") },
+    { id: "daten", label: t("spot.tabs.data"), href: spotPath(spot, "daten") },
   ];
 
   return (
@@ -274,7 +277,7 @@ export default function SpotDetail() {
                     released: the description has taken the safety card's space
                     and must be allowed to run past the tile. */}
                 <section
-                  aria-label="Spotbeschreibung und Hinweise"
+                  aria-label={t("spot.descriptionSection")}
                   className={`order-1 flex min-w-0 flex-col ${
                     descriptionExpanded
                       ? "self-start"
@@ -302,7 +305,7 @@ export default function SpotDetail() {
                   )}
 
                   <SpotDescription
-                    text={spot.description || "Für diesen Spot gibt es noch keine Beschreibung."}
+                    text={spot.description || t("spot.noDescription")}
                     onExpandedChange={setDescriptionExpanded}
                   />
                   {/* The column has one pool of height to share. Collapsed,
@@ -353,7 +356,7 @@ export default function SpotDetail() {
                     page, so it also carries the action row — see the gallery
                     above for why the row lives in only one of the two. */}
                 <aside
-                  aria-label="Spotprofil und Ausstattung"
+                  aria-label={t("spot.profileSection")}
                   className="order-2 flex min-w-0 flex-col lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
                 >
                   {!desktopLayout && <SpotActions spot={spot} spotId={spotId} className="mb-5" />}
@@ -365,7 +368,7 @@ export default function SpotDetail() {
                   />
                 </aside>
                   {spot.coords ? (
-                    <section ref={mapSlotRef} aria-label="Lage" className="spot-locator-compact order-3 min-w-0 lg:order-4 lg:col-span-2">
+                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-3 min-w-0 lg:order-4 lg:col-span-2">
                       {mapReady ? (
                         <LocatorMapBoundary coords={spot.coords}>
                           <Suspense fallback={<MapPlaceholder />}>
@@ -452,7 +455,7 @@ export default function SpotDetail() {
 }
 
 function MapPlaceholder() {
-  return <div role="status" aria-label="Karte wird geladen" className="h-[clamp(20rem,55svh,27.5rem)] w-full animate-pulse rounded-card bg-band lg:h-full" />;
+  return <div role="status" aria-label={i18next.t("spot.mapLoading")} className="h-[clamp(20rem,55svh,27.5rem)] w-full animate-pulse rounded-card bg-band lg:h-full" />;
 }
 
 class LocatorMapBoundary extends Component<
@@ -476,15 +479,15 @@ class LocatorMapBoundary extends Component<
     return (
       <div className="grid h-[clamp(20rem,55svh,27.5rem)] place-items-center bg-band px-6 text-center lg:h-full lg:min-h-[360px]">
         <div>
-          <p className="text-ui font-semibold text-ink">Karte momentan nicht verfügbar</p>
-          <p className="mt-2 text-ui text-muted">Die übrigen Spotinformationen funktionieren weiterhin.</p>
+          <p className="text-ui font-semibold text-ink">{i18next.t("spot.mapUnavailable")}</p>
+          <p className="mt-2 text-ui text-muted">{i18next.t("spot.mapUnavailableRest")}</p>
           <a
             href={link.href}
             target={link.target}
             rel={link.rel}
             className="mt-4 inline-flex min-h-11 items-center px-4 py-2 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
           >
-            In externer Karte öffnen
+            {i18next.t("spot.openExternalMap")}
           </a>
         </div>
       </div>

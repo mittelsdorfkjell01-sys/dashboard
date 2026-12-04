@@ -96,6 +96,7 @@ export default defineConfig(({ command, mode }) => {
     },
     test: {
       exclude: ["e2e/**", "node_modules/**"],
+      setupFiles: ["src/testSetup.ts"],
       coverage: {
         provider: "v8",
         reporter: ["text", "json-summary", "lcov"],

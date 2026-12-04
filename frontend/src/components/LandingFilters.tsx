@@ -6,6 +6,7 @@ import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import Chip from "./ui/Chip";
 import Checkbox from "./ui/Checkbox";
 import Radio from "./ui/Radio";
+import { t } from "i18next";
 
 export type LandingSort = "recommended" | "az";
 
@@ -107,7 +108,7 @@ export default function LandingFilters(props: LandingFiltersProps) {
       aria-haspopup="dialog"
       aria-expanded={open}
       aria-controls={open ? panelId : undefined}
-      aria-label="Filter"
+      aria-label={t("search.filter")}
       onClick={() => setOpen((o) => !o)}
       className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:text-accent"
     >
@@ -130,7 +131,7 @@ export default function LandingFilters(props: LandingFiltersProps) {
             ref={panelRef}
             id={panelId}
             role="dialog"
-            aria-label="Filter"
+            aria-label={t("search.filter")}
             className="absolute right-0 z-40 mt-3 max-h-[70vh] w-[300px] max-w-[calc(100vw-2rem)] overflow-y-auto rounded-card bg-surface p-5 shadow-float ring-1 ring-line"
           >
             <FilterFields {...props} />
@@ -171,7 +172,7 @@ function FilterFields({
       {/* Sortierung */}
       <fieldset>
         <legend className="text-caption font-semibold uppercase tracking-wide text-muted">
-          Sortierung
+          {t("search.sorting")}
         </legend>
         <div className="mt-2 space-y-1">
           {(
@@ -188,11 +189,11 @@ function FilterFields({
       {/* Sportart */}
       <fieldset className="mt-4">
         <legend className="text-caption font-semibold uppercase tracking-wide text-muted">
-          Sportart
+          {t("search.sport")}
         </legend>
         <div className="mt-2 flex flex-wrap gap-1.5">
           <Chip active={sport === ""} onClick={() => onSport("")}>
-            Alle
+            {t("search.all")}
           </Chip>
           {SPORTS.map((s) => (
             <Chip key={s} active={sport === s} onClick={() => onSport(s)}>
@@ -206,11 +207,11 @@ function FilterFields({
       {countries.length > 0 && (
         <fieldset className="mt-4">
           <legend className="text-caption font-semibold uppercase tracking-wide text-muted">
-            Land
+            {t("search.country")}
           </legend>
           <div className="mt-2 flex flex-wrap gap-1.5">
             <Chip active={country === ""} onClick={() => onCountry("")}>
-              Alle
+              {t("search.all")}
             </Chip>
             {countries.map((c) => (
               <Chip key={c.code} active={country === c.code} onClick={() => onCountry(c.code)}>
@@ -224,11 +225,11 @@ function FilterFields({
       {/* Level */}
       <fieldset className="mt-4">
         <legend className="text-caption font-semibold uppercase tracking-wide text-muted">
-          Level
+          {t("search.level")}
         </legend>
         <div className="mt-2 flex flex-wrap gap-1.5">
           <Chip active={level === ""} onClick={() => onLevel("")}>
-            Alle
+            {t("search.all")}
           </Chip>
           {LEVELS.map((l) => (
             <Chip key={l} active={level === l} onClick={() => onLevel(l)}>
@@ -239,7 +240,7 @@ function FilterFields({
       </fieldset>
 
       {showPersonalization && (
-        <Checkbox layout="row" className="mt-4 -mx-2" checked={ignorePersonalization} onChange={(e) => onIgnorePersonalization(e.target.checked)}>Personalisierung ignorieren</Checkbox>
+        <Checkbox layout="row" className="mt-4 -mx-2" checked={ignorePersonalization} onChange={(e) => onIgnorePersonalization(e.target.checked)}>{t("search.ignorePersonalization")}</Checkbox>
       )}
     </>
   );
@@ -263,14 +264,14 @@ function FilterFooter({
         disabled={count === 0}
         className="text-ui font-medium text-ink underline-offset-2 hover:underline disabled:cursor-not-allowed disabled:text-muted disabled:no-underline"
       >
-        Zurücksetzen
+        {t("search.reset")}
       </button>
       <button
         type="button"
         onClick={onDone}
         className="min-h-11 px-3 py-1.5 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
       >
-        Fertig
+        {t("search.done")}
       </button>
     </div>
   );
@@ -330,7 +331,7 @@ function FilterSheet({
       {/* Scrim */}
       <button
         type="button"
-        aria-label="Schließen"
+        aria-label={t("search.close")}
         tabIndex={-1}
         onClick={onClose}
         className={`absolute inset-0 bg-ink/40 transition-opacity duration-slow ${
@@ -343,7 +344,7 @@ function FilterSheet({
         id={panelId}
         role="dialog"
         aria-modal="true"
-        aria-label="Filter"
+        aria-label={t("search.filter")}
         className="relative flex max-h-[85vh] flex-col rounded-t-card bg-surface"
         style={{
           willChange: "transform",
@@ -358,12 +359,12 @@ function FilterSheet({
 
         {/* Header — title + close ✕ */}
         <div className="flex items-center justify-between gap-3 px-5 py-3">
-          <span className="text-body font-semibold text-ink">Filter</span>
+          <span className="text-body font-semibold text-ink">{t("search.filter")}</span>
           <button
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            aria-label="Schließen"
+            aria-label={t("search.close")}
             className="back-glyph focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-ink"
           >
             <CloseIcon className="text-body" />

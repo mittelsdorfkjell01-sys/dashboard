@@ -10,6 +10,7 @@ import {
 import { DEFAULT_UNITS, normalizeWindUnit, type Units } from "../lib/units";
 import { useAuth } from "./AuthContext";
 import { updatePreferences } from "../lib/account";
+import { t } from "i18next";
 
 interface PrefsValue {
   units: Units;
@@ -74,7 +75,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
       setUnits(user.preferences.units);
     } else {
       void updatePreferences({ units }).then(setUser).catch(() => {
-        setError("Einheiten konnten nicht mit deinem Konto synchronisiert werden.");
+        setError(t("ui.unitsSyncFailed"));
       });
     }
   }, [user, setUser, units]);
@@ -107,7 +108,7 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
           }
         }).catch(() => {
           if (activeUserId.current === accountId && version === saveVersion.current) {
-            setError("Einheiten konnten nicht gespeichert werden. Versuche es erneut.");
+            setError(t("ui.unitsSaveFailed"));
           }
         }).finally(() => {
           pendingSaves.current -= 1;

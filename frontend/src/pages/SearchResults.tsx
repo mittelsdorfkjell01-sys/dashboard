@@ -21,15 +21,13 @@ import type { Spot } from "../lib/types";
 import { trackEvent } from "../lib/events";
 import { useTranslation } from "react-i18next";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
+import { t } from "i18next";
+import { monthNames } from "../lib/i18n/locale";
 
 // The one weather map, docked beside the results. Lazily imported: a result
 // column read on a phone never pays for MapLibre.
 const PublicMap = lazy(() => import("../public-map/PublicMap"));
 
-const MONTHS = [
-  "Januar", "Februar", "März", "April", "Mai", "Juni",
-  "Juli", "August", "September", "Oktober", "November", "Dezember",
-];
 
 
 // --- shared bits -----------------------------------------------------------
@@ -42,9 +40,9 @@ function ResultHead({ heading }: { heading: string }) {
     <>
       <nav className="text-caption font-medium text-muted">
         {/* py/-my: a 44px tap target without moving the breadcrumb line. */}
-        <Link to="/" className="-my-3.5 inline-block py-3.5 hover:underline">Übersicht</Link>
+        <Link to="/" className="-my-3.5 inline-block py-3.5 hover:underline">{t("search.overview")}</Link>
         <span className="mx-1.5 text-muted">›</span>
-        <span className="text-ink">Suche</span>
+        <span className="text-ink">{t("search.search")}</span>
       </nav>
       <h1 className="mt-2 text-heading font-semibold leading-tight text-balance text-ink">{heading}</h1>
     </>
@@ -361,28 +359,28 @@ export default function SearchResults() {
     }
 
     run
-      .catch((e) => alive && setError(e instanceof api.ApiError ? e.message : "Suche fehlgeschlagen."))
+      .catch((e) => alive && setError(e instanceof api.ApiError ? e.message : t("search.failed")))
       .finally(() => alive && setLoading(false));
     return () => {
       alive = false;
     };
-  }, [q, sport, week, weeks, month, spotId, regionId, discovery, showWeeks, showBestRegions, retry]);
+  }, [q, sport, week, weeks, month, spotId, regionId, discovery, showWeeks, showBestRegions, retry, t]);
 
-  const monthName = month ? MONTHS[Number(month) - 1] : null;
+  const monthName = month ? monthNames()[Number(month) - 1] : null;
   const geocodeName = result?.geocode?.name;
   const nearby = result?.resolved === "point" || result?.resolved === "area";
 
   const heading = showWeeks
-    ? `Beste Wochen für „${q}“`
+    ? t("search.bestWeeksFor", { q })
     : discovery
-    ? "Entdecken"
+    ? t("search.discover")
     : showBestRegions
     ? dateRangeLabel
-      ? `Beste Reviere · ${dateRangeLabel}`
-      : monthName ? `Beste Reviere im ${monthName}` : "Beste Reviere"
+      ? t("search.bestRegionsRange", { range: dateRangeLabel })
+      : monthName ? t("search.bestRegionsMonth", { month: monthName }) : t("search.bestRegions")
     : nearby && geocodeName
-    ? result?.resolved === "area" ? `Spots in ${geocodeName}` : `Spots in der Nähe von ${geocodeName}`
-    : q ? `Ergebnisse für „${q}“` : "Suche";
+    ? result?.resolved === "area" ? t("search.spotsIn", { name: geocodeName }) : t("search.spotsNear", { name: geocodeName })
+    : q ? t("search.resultsFor", { q }) : t("search.search");
   const pageLoading = loading || (discovery && catalogueLoading && !catalogue);
   const criticalError = error ?? (discovery && !catalogue ? catalogueError : null);
   const partialError = criticalError ? null : catalogueError ?? topSpotsError ?? regionsError;
@@ -421,10 +419,10 @@ export default function SearchResults() {
     const right = new URLSearchParams(params);
     right.set("view", "regionen");
     return [
-      { id: "uebersicht", label: "Übersicht", href: `/search?${left.toString()}` },
-      { id: "regionen", label: "Nach Region", href: `/search?${right.toString()}` },
+      { id: "uebersicht", label: t("search.overview"), href: `/search?${left.toString()}` },
+      { id: "regionen", label: t("search.byRegion"), href: `/search?${right.toString()}` },
     ];
-  }, [params]);
+  }, [params, t]);
   // The month the wind strips outline: the searched one, else the month of
   // the searched dates or weeks, else the current month.
   const focusMonth = useMemo(() => {
@@ -483,7 +481,7 @@ export default function SearchResults() {
           <div className="mx-auto w-full max-w-page px-4 pt-2 sm:px-8">
             <ResultHead heading={heading} />
             <div className="mt-8">
-              <ErrorBanner title="Die Suche ist gerade nicht verfügbar." message={criticalError} onRetry={retryAll} />
+              <ErrorBanner title={t("search.unavailable")} message={criticalError} onRetry={retryAll} />
             </div>
           </div>
         )}
@@ -498,7 +496,7 @@ export default function SearchResults() {
         )}
 
         {!pageLoading && !criticalError && showSearch && viewSpots.length > 0 && (
-          <SpotTabs tabs={viewTabs} activeId={view} label="Ergebnis-Ansicht" className="pb-4" />
+          <SpotTabs tabs={viewTabs} activeId={view} label={t("search.resultView")} className="pb-4" />
         )}
 
         {!pageLoading && !criticalError && showSearch && view === "regionen" && viewSpots.length > 0 && (
@@ -515,23 +513,23 @@ export default function SearchResults() {
             )}
             {partialError && (
               <ErrorBanner
-                title="Ein Teil der Ergebnisse konnte nicht geladen werden."
+                title={t("search.partialFailed")}
                 message={partialError}
                 onRetry={retryAll}
               />
             )}
             {showSearch && (
               <>
-                <RegionRow title="Direkte Treffer" regions={directRegions} />
+                <RegionRow title={t("search.directHits")} regions={directRegions} />
                 <SpotRow
-                  title={directRegions.length ? "Spots" : "Direkte Treffer"}
+                  title={directRegions.length ? t("search.spots") : t("search.directHits")}
                   spots={directSpots}
                   live={live}
                 />
                 {directSpots.length === 0 && directRegions.length === 0 && (
-                  <EmptyState message="Keine direkten Treffer. Versuche einen anderen Ort oder Spotnamen." />
+                  <EmptyState message={t("search.noDirectHits")} />
                 )}
-                <SpotRow title="Weitere Spots" spots={similar} live={live} />
+                <SpotRow title={t("search.moreSpots")} spots={similar} live={live} />
               </>
             )}
 
@@ -564,13 +562,13 @@ function OriginFacet({
   onChange: (next: api.SpotOrigin | null) => void;
 }) {
   const options: { value: api.SpotOrigin | null; label: string }[] = [
-    { value: null, label: "Alle Spots" },
-    { value: "editorial", label: "Von der Redaktion" },
-    { value: "community", label: "Von der Community" },
+    { value: null, label: t("search.allSpots") },
+    { value: "editorial", label: t("search.fromEditorial") },
+    { value: "community", label: t("search.fromCommunity") },
   ];
   return (
     <div>
-      <div role="group" aria-label="Herkunft der Spots" className="flex flex-wrap gap-2">
+      <div role="group" aria-label={t("search.originGroup")} className="flex flex-wrap gap-2">
         {options.map((option) => (
           <Chip
             key={option.label}
@@ -582,7 +580,7 @@ function OriginFacet({
         ))}
       </div>
       <p className="mt-2 text-caption text-muted">
-        Beide gehen durch dieselbe Freigabe — die Herkunft sagt nur, wer den Spot eingetragen hat.
+        {t("search.originNote")}
       </p>
     </div>
   );
@@ -599,11 +597,11 @@ function BestRegionsRow({
 }) {
   const ranking = data?.regions ?? [];
   if (ranking.length === 0) {
-    return <EmptyState message="Noch keine Saisondaten (Klimatologie fehlt für die veröffentlichten Spots)." />;
+    return <EmptyState message={t("search.noSeasonData")} />;
   }
   return (
     <RegionRow
-      title="Direkte Treffer"
+      title={t("search.directHits")}
       regions={ranking.map((r) => {
         const m = r.id ? meta.get(r.id) : undefined;
         return {
@@ -640,7 +638,7 @@ function DiscoveryRegions() {
   if (ranking.length === 0) return null;
   return (
     <RegionRow
-      title="Top-Regionen"
+      title={t("search.topRegions")}
       regions={ranking.map((r) => {
         const m = r.id ? meta.get(r.id) : undefined;
         return {
@@ -660,19 +658,19 @@ function DiscoveryRegions() {
 function BestWeeksList({ data, place }: { data: api.BestWeeksResponse; place: string }) {
   const weeks = (data.weeks ?? []).slice(0, 12);
   if (weeks.length === 0) {
-    return <EmptyState message="Noch keine Saisondaten für diesen Ort (Klimatologie fehlt)." />;
+    return <EmptyState message={t("search.noSeasonDataPlace")} />;
   }
   const best = weeks[0]?.week;
   return (
     <section>
-      <p className="mb-4 max-w-measure text-body text-muted">Die besten Wochen für {place || "diesen Ort"}.</p>
+      <p className="mb-4 max-w-measure text-body text-muted">{t("search.bestWeeksLede", { place: place || t("search.thisPlace") })}</p>
       <ul className="space-y-2">
         {weeks.map((w) => {
           const isBest = w.week === best;
           return (
             <li key={w.week} className="flex items-center gap-3 rounded-card border border-line bg-surface px-4 py-3">
               <span className={`h-2 w-2 rounded-full ${isBest ? "bg-orange" : "bg-teal"}`} />
-              <span className="font-medium text-ink">KW {w.week}</span>
+              <span className="font-medium text-ink">{t("search.calendarWeek", { week: w.week })}</span>
             </li>
           );
         })}

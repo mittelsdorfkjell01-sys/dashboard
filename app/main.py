@@ -35,6 +35,7 @@ from app.config import get_settings
 from app.csrf import CSRFMiddleware
 from app.db.schema import EXPECTED_DB_FINGERPRINT
 from app.safety import RemoteWriteGuardMiddleware
+from app.public_messages import PublicMessageLocaleMiddleware
 from app.security_headers import SecurityHeadersMiddleware
 from app.health import check_database, check_redis
 from app.spatial_fields.static import ImmutableFieldStaticFiles
@@ -60,6 +61,11 @@ async def _publish_admin_changes(request: Request, call_next):
     ):
         await run_in_threadpool(bump_revision)
     return response
+
+
+# Added last, so it wraps every other layer: CSRF rejections and exception
+# handlers reach English readers in English too (see app.public_messages).
+app.add_middleware(PublicMessageLocaleMiddleware)
 
 
 @app.exception_handler(SQLAlchemyError)

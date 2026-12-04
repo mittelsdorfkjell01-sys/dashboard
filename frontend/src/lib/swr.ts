@@ -6,9 +6,10 @@
 
 import { useCallback, useEffect, useSyncExternalStore } from "react";
 import { ApiError } from "./api";
+import { t } from "i18next";
 
 const errMessage = (e: unknown) =>
-  e instanceof ApiError ? e.message : "Unerwarteter Fehler.";
+  e instanceof ApiError ? e.message : t("ui.api.unexpected");
 
 interface Entry<T> {
   data?: T;

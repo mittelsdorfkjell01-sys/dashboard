@@ -69,22 +69,40 @@ export default tseslint.config(
     },
   },
   {
-    // i18n regression guard, scoped to the surfaces already migrated to
-    // react-i18next (see src/lib/i18n/). The extraction runs in tranches, so a
-    // repository-wide rule would fire in the ~125 files still holding their
-    // German copy inline and make CI unusable. Instead this list grows with
-    // each tranche: once a file is on it, hard-coded German cannot come back,
-    // which is the part that actually decays without enforcement.
-    files: [
-      "src/main.tsx",
-      "src/components/AccountMenu.tsx",
-      "src/components/SpotCommunity.tsx",
-      "src/components/Footer.tsx",
-      "src/pages/Fragen.tsx",
-      "src/components/Header.tsx",
-      "src/pages/account/AccountLayout.tsx",
-      "src/pages/account/Einstellungen.tsx",
-      "src/pages/account/MeinSetup.tsx",
+    // i18n regression guard for the public site, which exists in German and
+    // English. Every public component is covered, so new files are guarded
+    // from the start. Left out: the admin back office (German by decision),
+    // the legal pages (German-only prose, the German text is binding) and the
+    // superseded data components that no route renders any more.
+    files: ["src/**/*.tsx"],
+    ignores: [
+      "src/**/*.test.tsx",
+      "src/**/__tests__/**",
+      "src/pages/Admin*.tsx",
+      "src/pages/admin/**",
+      "src/components/admin/**",
+      "src/admin/**",
+      "src/adminRoutes.tsx",
+      "src/pages/Datenschutz.tsx",
+      "src/pages/Nutzungsbedingungen.tsx",
+      "src/pages/Impressum.tsx",
+      // Admin-only components outside the admin folders.
+      "src/components/AdminShell.tsx",
+      "src/components/RequireAuth.tsx",
+      "src/components/ImageUpload.tsx",
+      "src/components/ImageFocalEditor.tsx",
+      "src/components/SpotOpsPanel.tsx",
+      "src/components/SpotMapEditor.tsx",
+      // Superseded data components (the Daten tab now renders components/data/daten).
+      "src/components/data/Meteogram*.tsx",
+      "src/components/data/DirectionCompass.tsx",
+      "src/components/data/LiveRow.tsx",
+      "src/components/data/SunArc.tsx",
+      "src/components/data/WeatherDetailsTable.tsx",
+      "src/components/data/ForecastDataTable.tsx",
+      "src/components/data/SpotDataHeader.tsx",
+      "src/components/data/MapForecastChart.tsx",
+      "src/components/data/daten/OverlayForecastStrip.tsx",
     ],
     rules: {
       "no-restricted-syntax": [

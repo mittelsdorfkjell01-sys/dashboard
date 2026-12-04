@@ -1,5 +1,7 @@
 import { Button, Field, Input, Select } from "../../components/ui";
 import type { BoardType, GearCatalogClaim, GearCatalogItem, GearKind, SportKey } from "../../lib/account";
+import { t } from "i18next";
+import { pick } from "../../lib/i18n/locale";
 
 export interface QuiverDraft {
   clientId: string;
@@ -21,6 +23,7 @@ const BOARD_LABELS: Record<BoardType, string> = {
   foil: "Foilboard",
   bigair_twintip: "Big-Air-Twintip",
 };
+const BOARD_LABELS_EN: Record<BoardType, string> = { ...BOARD_LABELS, bigair_twintip: "Big Air twintip" };
 
 function draftId(): string {
   return typeof crypto !== "undefined" && "randomUUID" in crypto
@@ -99,14 +102,14 @@ export default function QuiverEditor({
         {kites.map((kite, index) => (
           <div key={kite.clientId} className="border-b border-line pb-6 last:border-b-0">
             <div className="grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-              <Field label={`Kite ${index + 1}`} hint="Katalogprodukt oder freie Größe">
+              <Field label={t("acct.kiteN", { n: index + 1 })} hint={t("acct.catalogOrFree")}>
                 <Select
-                  aria-label={`Produkt für Kite ${index + 1}`}
+                  aria-label={t("acct.productForKite", { n: index + 1 })}
                   value={kite.catalogSizeVariantId ?? ""}
                   disabled={disabled || catalog.length === 0}
                   onChange={(event) => selectCatalogItem(kite.clientId, event.target.value || null)}
                 >
-                  <option value="">Freie Größenangabe</option>
+                  <option value="">{t("acct.freeSize")}</option>
                   {catalog.map((entry) => (
                     <option key={entry.catalogSizeVariantId} value={entry.catalogSizeVariantId}>
                       {entry.brand.name} {entry.name} · {entry.season} · {entry.size.label}
@@ -118,17 +121,17 @@ export default function QuiverEditor({
                 variant="ghost"
                 disabled={disabled}
                 onClick={() => removeKite(kite.clientId)}
-                aria-label={`Kite ${index + 1} entfernen`}
+                aria-label={t("acct.removeKite", { n: index + 1 })}
               >
-                Entfernen
+                {t("acct.remove")}
               </Button>
             </div>
             {!kite.catalogSizeVariantId && (
               <div className="mt-3 max-w-48">
-                <Field label="Größe">
+                <Field label={t("acct.size")}>
                   <div className="relative">
                     <Input
-                      aria-label={`Größe Kite ${index + 1} in Quadratmetern`}
+                      aria-label={t("acct.sizeAria", { n: index + 1 })}
                       type="number" min="1" max="30" step="0.5" inputMode="decimal"
                       value={kite.size ?? ""} disabled={disabled}
                       onChange={(event) => updateKite(
@@ -153,22 +156,22 @@ export default function QuiverEditor({
           </div>
         ))}
         {kites.length === 0 && (
-          <p className="text-ui text-muted">Füge mindestens einen Kite hinzu.</p>
+          <p className="text-ui text-muted">{t("acct.addOneKite")}</p>
         )}
         {catalogError && <p role="status" className="text-ui text-warning">{catalogError}</p>}
         <Button variant="secondary" disabled={disabled} onClick={addKite}>
-          Kite hinzufügen
+          {t("acct.addKite")}
         </Button>
       </div>
 
-      <Field label="Board-Typ" hint="Optional">
+      <Field label={t("acct.boardType")} hint={t("acct.optional")}>
         <Select
           value={board?.boardType ?? ""}
           disabled={disabled}
           onChange={(event) => setBoard((event.target.value || null) as BoardType | null)}
         >
-          <option value="">Nicht angegeben</option>
-          {Object.entries(BOARD_LABELS).map(([value, label]) => (
+          <option value="">{t("acct.notGiven")}</option>
+          {Object.entries(pick(BOARD_LABELS, BOARD_LABELS_EN)).map(([value, label]) => (
             <option key={value} value={value}>{label}</option>
           ))}
         </Select>
@@ -184,7 +187,7 @@ function claimValue(claim: GearCatalogClaim): string {
   if ("code" in claim.value && "name" in claim.value) {
     return `${claim.value.code} · ${claim.value.name}`;
   }
-  return `${claim.value.value ?? "Unbekannt"}${claim.unit ? ` ${claim.unit}` : ""}`;
+  return `${claim.value.value ?? pick("Unbekannt", "Unknown")}${claim.unit ? ` ${claim.unit}` : ""}`;
 }
 
 const CLAIM_LABELS: Record<string, string> = {
@@ -217,14 +220,14 @@ const CLAIM_LABELS: Record<string, string> = {
 };
 
 const CLAIM_GROUPS: Array<{ key: GearCatalogClaim["group"]; label: string }> = [
-  { key: "identity", label: "Modell" },
-  { key: "dimensions", label: "Maße und Gewicht" },
-  { key: "geometry", label: "Geometrie" },
-  { key: "construction", label: "Konstruktion" },
-  { key: "performance", label: "Fahreigenschaften" },
-  { key: "compatibility", label: "Kompatibilität" },
-  { key: "appearance", label: "Ausführung" },
-  { key: "other", label: "Weitere Angaben" },
+  { key: "identity", get label() { return pick("Modell", "Model"); } },
+  { key: "dimensions", get label() { return pick("Maße und Gewicht", "Dimensions and weight"); } },
+  { key: "geometry", get label() { return pick("Geometrie", "Geometry"); } },
+  { key: "construction", get label() { return pick("Konstruktion", "Construction"); } },
+  { key: "performance", get label() { return pick("Fahreigenschaften", "Riding characteristics"); } },
+  { key: "compatibility", get label() { return pick("Kompatibilität", "Compatibility"); } },
+  { key: "appearance", get label() { return pick("Ausführung", "Finish"); } },
+  { key: "other", get label() { return pick("Weitere Angaben", "Further details"); } },
 ];
 
 const CATEGORY_LABELS: Record<string, string> = {
@@ -254,6 +257,39 @@ const RELATION_LABELS: Record<string, string> = {
   incompatible: "nicht kompatibel",
 };
 
+const CLAIM_LABELS_EN: Record<string, string> = {
+  model_year: "Model year", weight_without_bag: "Weight without bag", intended_use: "Use",
+  available_size: "Available size", edition: "Edition", strut_count: "Struts", aspect_ratio: "Aspect ratio",
+  kite_shape: "Kite shape", profile_depth: "Profile depth", projected_area: "Projected area",
+  flat_span: "Flat span", projected_span: "Projected span", arc_ratio: "Arc ratio", chord_depth: "Chord depth",
+  tip_sweep: "Tip sweep", leading_edge_diameter: "Leading-edge diameter", bar_pressure: "Bar pressure",
+  depower: "Depower", skill_level: "Skill level", canopy_material: "Canopy material",
+  leading_edge_material: "Leading-edge material", valve_system: "Valve system", one_pump_system: "One-pump system",
+  bar_compatibility: "Bar compatibility", line_length: "Line length", colorway: "Colourway",
+};
+const CATEGORY_LABELS_EN: Record<string, string> = {
+  kite: "Kite", bar: "Bar", line_set: "Line set", kiteboard: "Kiteboard",
+  surfboard: "Surfboard", harness: "Harness", wetsuit: "Wetsuit",
+  wing: "Wing", foil: "Foil", foil_component: "Foil component",
+};
+const DISCIPLINE_LABELS_EN: Record<string, string> = {
+  all_round: "All-round", freeride: "Freeride", big_air: "Big Air", wave: "Wave",
+  freestyle: "Freestyle", foil: "Foil", race: "Race", school: "School",
+};
+const CONDITION_LABELS_EN: Record<string, string> = {
+  all_conditions: "all conditions", light_wind: "light wind",
+  moderate_wind: "moderate wind", strong_wind: "strong wind", waves: "waves",
+  flat_water: "flat water", gusty: "gusty wind",
+};
+const SUITABILITY_LABELS_EN: Record<string, string> = {
+  designed_for: "designed for it", suitable: "suitable", limited: "limited",
+  not_recommended: "not recommended",
+};
+const RELATION_LABELS_EN: Record<string, string> = {
+  requires: "requires", compatible: "compatible", recommended: "recommended",
+  incompatible: "not compatible",
+};
+
 function CatalogSelection({
   entry,
   selectedColorId,
@@ -266,7 +302,7 @@ function CatalogSelection({
   disabled: boolean;
 }) {
   if (!entry) {
-    return <p role="status" className="mt-3 text-ui text-warning">Produktdetails fehlen. Die Auswahl bleibt gespeichert, bis der Katalog wieder verfügbar ist.</p>;
+    return <p role="status" className="mt-3 text-ui text-warning">{t("acct.detailsMissing")}</p>;
   }
   const sources = Array.from(new Map(
     [
@@ -292,19 +328,19 @@ function CatalogSelection({
               <p className="mt-1 text-ui text-muted">{entry.season} · {entry.size.label}</p>
             </div>
             <span className="rounded-full bg-surface px-3 py-1 text-caption font-semibold text-muted">
-              {CATEGORY_LABELS[entry.category] ?? entry.category}
+              {pick(CATEGORY_LABELS, CATEGORY_LABELS_EN)[entry.category] ?? entry.category}
             </span>
           </div>
 
           {entry.colors.length > 0 && (
             <div className="mt-5 max-w-64">
-              <Field label="Farbvariante" hint="Optional">
+              <Field label={t("acct.colourway")} hint={t("acct.optional")}>
                 <Select
                   value={selectedColorId ?? ""}
                   disabled={disabled}
                   onChange={(event) => onColorChange(event.target.value || null)}
                 >
-                  <option value="">Nicht angegeben</option>
+                  <option value="">{t("acct.notGiven")}</option>
                   {entry.colors.map((color) => (
                     <option key={color.id} value={color.id}>{color.code}{color.name ? ` · ${color.name}` : ""}</option>
                   ))}
@@ -315,13 +351,13 @@ function CatalogSelection({
 
           {entry.useProfiles.length > 0 && (
             <section className="mt-5" aria-labelledby="gear-use-profiles">
-              <h4 id="gear-use-profiles" className="text-caption font-semibold text-muted">Einsatzbereiche</h4>
+              <h4 id="gear-use-profiles" className="text-caption font-semibold text-muted">{t("acct.useProfiles")}</h4>
               <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                 {entry.useProfiles.map((profile) => (
                   <li key={`${profile.sport}-${profile.discipline}-${profile.condition}`} className="text-ui text-ink">
-                    <span className="font-semibold">{DISCIPLINE_LABELS[profile.discipline] ?? profile.discipline}</span>
-                    {` · ${CONDITION_LABELS[profile.condition] ?? profile.condition}`}
-                    {` · ${SUITABILITY_LABELS[profile.suitability] ?? profile.suitability}`}
+                    <span className="font-semibold">{pick(DISCIPLINE_LABELS, DISCIPLINE_LABELS_EN)[profile.discipline] ?? profile.discipline}</span>
+                    {` · ${pick(CONDITION_LABELS, CONDITION_LABELS_EN)[profile.condition] ?? profile.condition}`}
+                    {` · ${pick(SUITABILITY_LABELS, SUITABILITY_LABELS_EN)[profile.suitability] ?? profile.suitability}`}
                   </li>
                 ))}
               </ul>
@@ -330,16 +366,16 @@ function CatalogSelection({
 
           {entry.compatibility.length > 0 && (
             <section className="mt-5" aria-labelledby="gear-compatibility">
-              <h4 id="gear-compatibility" className="text-caption font-semibold text-muted">Kompatibilität</h4>
+              <h4 id="gear-compatibility" className="text-caption font-semibold text-muted">{t("acct.compatibility")}</h4>
               <ul className="mt-2 grid gap-2 sm:grid-cols-2">
                 {entry.compatibility.map((item) => (
                   <li key={`${item.targetCategory}-${item.relation}`} className="text-ui text-ink">
                     <span className="font-semibold">
                       {item.targetProduct
                         ? `${item.targetProduct.brand.name} ${item.targetProduct.name} ${item.targetProduct.season}`
-                        : CATEGORY_LABELS[item.targetCategory] ?? item.targetCategory}
+                        : pick(CATEGORY_LABELS, CATEGORY_LABELS_EN)[item.targetCategory] ?? item.targetCategory}
                     </span>
-                    {` · ${RELATION_LABELS[item.relation] ?? item.relation}`}
+                    {` · ${pick(RELATION_LABELS, RELATION_LABELS_EN)[item.relation] ?? item.relation}`}
                     {typeof item.specification.system === "string" && ` · ${item.specification.system}`}
                   </li>
                 ))}
@@ -357,7 +393,7 @@ function CatalogSelection({
                   <dl className="mt-2 grid gap-x-6 gap-y-3 sm:grid-cols-2">
                     {group.claims.map((claim) => (
                       <div key={`${claim.field}-${claim.source.url}`}>
-                        <dt className="text-caption text-muted">{CLAIM_LABELS[claim.field] ?? claim.field}</dt>
+                        <dt className="text-caption text-muted">{pick(CLAIM_LABELS, CLAIM_LABELS_EN)[claim.field] ?? claim.field}</dt>
                         <dd className="text-ui font-semibold text-ink">{claimValue(claim)}</dd>
                       </div>
                     ))}
@@ -366,11 +402,11 @@ function CatalogSelection({
               ))}
             </div>
           ) : (
-            <p className="mt-5 text-ui text-muted">Noch keine geprüften technischen Angaben.</p>
+            <p className="mt-5 text-ui text-muted">{t("acct.noSpecs")}</p>
           )}
 
           <div className="mt-5 border-t border-line pt-4">
-            <p className="text-caption text-muted">Quellen geprüft; Herstellerbilder und Logos wurden nicht übernommen.</p>
+            <p className="text-caption text-muted">{t("acct.sourcesChecked")}</p>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
               {sources.map((source) => (
                 <a

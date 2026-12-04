@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { heroManifest } from "../heroManifest";
 import { hostedSrcSet, hotlinkSrcSet, objectPosition } from "../lib/heroSource";
 import { useImageReveal } from "../lib/useImageReveal";
+import { t } from "i18next";
 
 /** Below this breakpoint the mobile focal (if set) applies. Matches Tailwind's
  *  `sm` — the same break at which the region hero switches to a portrait crop
@@ -121,10 +122,10 @@ export default function HeroImage({
     return (
       <div
         role="img"
-        aria-label={alt || "Bild nicht verfügbar"}
+        aria-label={alt || t("image.unavailable")}
         className={`${className ?? ""} grid place-items-center bg-ink px-4 text-center text-caption text-on-photo`}
       >
-        Bild nicht verfügbar
+        {t("image.unavailable")}
       </div>
     );
   }

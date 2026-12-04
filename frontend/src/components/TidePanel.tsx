@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { getSpotTides, type PublicTides, type PublicTideSeriesPoint } from "../lib/api/tides";
+import { t } from "i18next";
+import { intlLocale } from "../lib/i18n/locale";
 
 export { formatTideTime } from "../lib/tideTime";
 
@@ -9,21 +11,9 @@ const SPAN_HOURS = 7 * 24;
 const VB_W = 1000;
 const VB_H = 160;
 
-const PHASE_LABELS: Record<PublicTides["phase"], string> = {
-  rising: "Steigend",
-  high: "Hochwasser",
-  falling: "Fallend",
-  low: "Niedrigwasser",
-  unavailable: "Nicht verfügbar",
-};
+const phaseLabel = (phase: PublicTides["phase"]) => t(`tide.phase.${phase}`);
 
-const QUALITY_LABELS: Record<PublicTides["quality"], string> = {
-  unavailable: "Nicht verfügbar",
-  model_only: "Modell",
-  reviewed_anchor: "Geprüfter Modellpunkt",
-  manual_calibrated: "Lokal kalibriert",
-  gauge_calibrated: "Messstation-kalibriert",
-};
+const qualityLabel = (quality: PublicTides["quality"]) => t(`tide.quality.${quality}`);
 
 type Chart = {
   path: string;
@@ -70,7 +60,7 @@ function buildChart(series: PublicTideSeriesPoint[] | undefined, timezone: strin
   const yTicks = metres
     ? [hi, (hi + lo) / 2, lo].map((v) => ({
         // `+ 0` turns -0 into 0, so the axis never prints "-0,0".
-        label: (Math.round(v * 10) / 10 + 0).toLocaleString("de-DE", { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
+        label: (Math.round(v * 10) / 10 + 0).toLocaleString(intlLocale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
         top: (y(v) / VB_H) * 100,
       }))
     : [
@@ -79,8 +69,8 @@ function buildChart(series: PublicTideSeriesPoint[] | undefined, timezone: strin
       ];
 
   // Local midnights inside the span, labelled with the weekday.
-  const dayFmt = new Intl.DateTimeFormat("de-DE", { weekday: "short", timeZone: timezone });
-  const hourFmt = new Intl.DateTimeFormat("de-DE", { hour: "2-digit", hourCycle: "h23", timeZone: timezone });
+  const dayFmt = new Intl.DateTimeFormat(intlLocale(), { weekday: "short", timeZone: timezone });
+  const hourFmt = new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", hourCycle: "h23", timeZone: timezone });
   const days: Chart["days"] = [];
   for (const p of pts) {
     const t = +new Date(p.time);
@@ -96,7 +86,7 @@ function buildChart(series: PublicTideSeriesPoint[] | undefined, timezone: strin
       top: (y(v) / VB_H) * 100,
       // Metres to the centimetre; the relative curve as a share of its range.
       label: metres
-        ? `${(Math.round(v * 100) / 100 + 0).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m`
+        ? `${(Math.round(v * 100) / 100 + 0).toLocaleString(intlLocale(), { minimumFractionDigits: 2, maximumFractionDigits: 2 })} m`
         : `${Math.round(v * 100)} %`,
       time: t,
     };
@@ -138,19 +128,19 @@ export default function TidePanel({ spotId }: { spotId: string }) {
   if (loading) return <TideSkeleton />;
   if (!data?.available || !data.timezone || !chart) {
     return (
-      <section aria-label="Gezeitenvorhersage nicht verfügbar" className="mt-12 border-t border-line pt-8">
-        <h2 className="text-lead font-semibold text-ink">Gezeiten</h2>
+      <section aria-label={t("tide.unavailableSection")} className="mt-12 border-t border-line pt-8">
+        <h2 className="text-lead font-semibold text-ink">{t("tide.title")}</h2>
         <p className="mt-2 max-w-2xl text-ui text-muted">
-          {data?.message ?? "Für diesen Küstenpunkt liegen derzeit keine belastbaren Modelldaten vor."}
+          {data?.message ?? t("tide.noData")}
         </p>
       </section>
     );
   }
 
   const isAstronomical = data.product_type === "astronomical_tide";
-  const title = isAstronomical ? "Astronomische Tide" : "Modellierter Meeresspiegel";
-  const phase = PHASE_LABELS[data.phase].toLowerCase();
-  const timeFmt = new Intl.DateTimeFormat("de-DE", { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: data.timezone });
+  const title = isAstronomical ? t("tide.astronomical") : t("tide.modelled");
+  const phase = phaseLabel(data.phase).toLowerCase();
+  const timeFmt = new Intl.DateTimeFormat(intlLocale(), { weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: data.timezone });
   const scrubbed = scrub == null ? null : chart.points[scrub] ?? null;
   const pickAt = (clientX: number) => {
     const rect = plotRef.current?.getBoundingClientRect();
@@ -170,13 +160,13 @@ export default function TidePanel({ spotId }: { spotId: string }) {
   };
 
   return (
-    <section aria-label="Gezeitenvorhersage" className="swd-fade-in mt-12 border-t border-line pt-8">
+    <section aria-label={t("tide.section")} className="swd-fade-in mt-12 border-t border-line pt-8">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h2 className="text-lead font-semibold text-ink">{title}</h2>
         <p className="text-data-caption text-muted">
-          Jetzt {phase} · {QUALITY_LABELS[data.quality]} ·{" "}
+          {t("tide.now", { phase })} · {qualityLabel(data.quality)} ·{" "}
           <Link to="/fragen" className="underline decoration-muted/50 underline-offset-4 hover:text-ink">
-            Wie entsteht der Wert?
+            {t("tide.how")}
           </Link>
         </p>
       </div>
@@ -188,11 +178,11 @@ export default function TidePanel({ spotId }: { spotId: string }) {
             className="relative h-40 cursor-crosshair touch-pan-y focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
             role="slider"
             tabIndex={0}
-            aria-label={`${title}, Verlauf der nächsten 7 Tage, aktuell ${phase}. Pfeiltasten wählen eine Stunde.`}
+            aria-label={t("tide.sliderLabel", { title, phase })}
             aria-valuemin={0}
             aria-valuemax={chart.points.length - 1}
             aria-valuenow={scrub ?? 0}
-            aria-valuetext={scrubbed ? `${timeFmt.format(scrubbed.time)} Uhr, ${scrubbed.label}` : `jetzt, ${chart.points[0]?.label ?? ""}`}
+            aria-valuetext={scrubbed ? t("tide.valueAt", { time: timeFmt.format(scrubbed.time), value: scrubbed.label }) : t("tide.valueNow", { value: chart.points[0]?.label ?? "" })}
             onPointerDown={(e) => pickAt(e.clientX)}
             onPointerMove={(e) => {
               if (e.pointerType === "mouse" || e.buttons === 1) pickAt(e.clientX);
@@ -264,7 +254,7 @@ export default function TidePanel({ spotId }: { spotId: string }) {
           </div>
           {/* X axis: "jetzt" at the start, then one label per day at its midnight. */}
           <div className="relative mt-1.5 h-5 text-data-caption tabular-nums text-muted" aria-hidden="true">
-            <span className="absolute left-0">jetzt</span>
+            <span className="absolute left-0">{t("tide.axisNow")}</span>
             {/* A midnight right after "jetzt" keeps its gridline but not its label. */}
             {chart.days.filter((day) => day.left > 8).map((day) => (
               <span key={day.left} className="absolute whitespace-nowrap pl-1" style={{ left: `${day.left}%` }}>
@@ -284,8 +274,8 @@ export default function TidePanel({ spotId }: { spotId: string }) {
  */
 function TideSkeleton() {
   return (
-    <section role="status" aria-label="Gezeiten werden geladen" className="mt-12 border-t border-line pt-8">
-      <h2 className="text-lead font-semibold text-transparent">Gezeiten</h2>
+    <section role="status" aria-label={t("tide.loading")} className="mt-12 border-t border-line pt-8">
+      <h2 className="text-lead font-semibold text-transparent">{t("tide.title")}</h2>
       <div className="mt-8 h-40 animate-pulse rounded-card bg-line-soft motion-reduce:animate-none" />
       <div className="mt-1.5 h-5" />
     </section>

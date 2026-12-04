@@ -160,7 +160,7 @@ export default function RegionDetail() {
           <button
             type="button"
             onClick={goBack}
-            aria-label="Zurück"
+            aria-label={t("ui.back")}
             data-page-back
             className="back-glyph back-glyph-on-photo pointer-events-auto -ml-1"
           >

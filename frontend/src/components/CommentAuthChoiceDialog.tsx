@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CloseIcon, UserIcon } from "../lib/icons";
 import { useFocusTrap } from "../lib/useFocusTrap";
+import { t } from "i18next";
 
 /**
  * Auth choice shown when someone submits a comment while signed out
@@ -16,9 +17,9 @@ export default function CommentAuthChoiceDialog({
   onAnonymous,
   onSignIn,
   onCancel,
-  title = "Wie möchtest du kommentieren?",
-  anonymousText = "dein Kommentar wird ohne Namen veröffentlicht",
-  signInText = "melde dich an, um mit deinem Namen zu kommentieren",
+  title = t("composer.authTitle"),
+  anonymousText = t("authChoice.anonymousText"),
+  signInText = t("authChoice.signInText"),
 }: {
   open: boolean;
   onAnonymous: () => void;
@@ -65,13 +66,13 @@ export default function CommentAuthChoiceDialog({
             transition={{ duration: reduce ? 0 : 0.22, ease: "easeOut" }}
           >
             <h2 className="text-title font-semibold text-ink">{title}</h2>
-            <p className="mt-1 text-body text-muted">Dein Entwurf bleibt bei beiden Optionen erhalten.</p>
+            <p className="mt-1 text-body text-muted">{t("authChoice.draftKept")}</p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <ChoiceCard onClick={onSignIn} icon={<UserIcon width={26} height={26} className="text-accent" />} title="Anmelden" primary>
+              <ChoiceCard onClick={onSignIn} icon={<UserIcon width={26} height={26} className="text-accent" />} title={t("authChoice.signIn")} primary>
                 {signInText}
               </ChoiceCard>
-              <ChoiceCard onClick={onAnonymous} icon={<ThinProfileIcon />} title="Anonym weitermachen">
+              <ChoiceCard onClick={onAnonymous} icon={<ThinProfileIcon />} title={t("authChoice.anonymous")}>
                 {anonymousText}
               </ChoiceCard>
             </div>
@@ -83,7 +84,7 @@ export default function CommentAuthChoiceDialog({
                 className="inline-flex min-h-11 items-center gap-1.5 rounded-card px-3 text-ui font-medium text-muted transition-colors hover:bg-band hover:text-ink"
               >
                 <CloseIcon width={15} height={15} />
-                Schließen
+                {t("authChoice.close")}
               </button>
             </div>
           </motion.div>

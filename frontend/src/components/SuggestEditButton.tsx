@@ -8,6 +8,7 @@ import { useFocusTrap } from "../lib/useFocusTrap";
 import { useVisualViewportBox } from "../lib/useVisualViewportBox";
 import { SPOT_EDIT_TARGETS, spotEditTargetLabel } from "../lib/spotEditTargets";
 import type { Spot } from "../lib/types";
+import { t } from "i18next";
 
 // The backend's bounds for the message (app/community/service.py).
 const MIN_MESSAGE = 3;
@@ -80,7 +81,7 @@ export default function SuggestEditButton({ spot }: { spot: Spot }) {
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     if (website) return; // honeypot
-    if (trimmed.length < MIN_MESSAGE) return setError("Bitte beschreibe kurz die Änderung.");
+    if (trimmed.length < MIN_MESSAGE) return setError(t("suggest.tooShort"));
     setBusy(true);
     setError(null);
     try {
@@ -100,7 +101,7 @@ export default function SuggestEditButton({ spot }: { spot: Spot }) {
       });
       setDone(true);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Senden fehlgeschlagen. Bitte versuche es noch einmal.");
+      setError(err instanceof ApiError ? err.message : t("suggest.failed"));
     } finally {
       setBusy(false);
     }
@@ -111,8 +112,8 @@ export default function SuggestEditButton({ spot }: { spot: Spot }) {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Änderung vorschlagen"
-        title="Änderung vorschlagen"
+        aria-label={t("suggest.title")}
+        title={t("suggest.title")}
         className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-[background-color,transform] duration-fast hover:bg-band active:scale-[0.97] active:bg-band motion-reduce:active:scale-100 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
       >
         <PencilIcon className="text-lead" />
@@ -137,13 +138,13 @@ export default function SuggestEditButton({ spot }: { spot: Spot }) {
             >
               <div className="flex shrink-0 items-start justify-between gap-3 px-5 pt-4 sm:px-6 sm:pt-5">
                 <div className="min-w-0 pt-2">
-                  <h2 id={titleId} className="text-title font-semibold text-ink">Änderung vorschlagen</h2>
+                  <h2 id={titleId} className="text-title font-semibold text-ink">{t("suggest.title")}</h2>
                   <p className="mt-0.5 truncate text-ui text-muted">{spot.name}</p>
                 </div>
                 <button
                   type="button"
                   onClick={close}
-                  aria-label="Schließen"
+                  aria-label={t("suggest.close")}
                   className="back-glyph -mr-1"
                 >
                   <CloseIcon width={16} height={16} />
@@ -153,40 +154,40 @@ export default function SuggestEditButton({ spot }: { spot: Spot }) {
               {done ? (
                 <div className="px-5 pb-5 pt-3 sm:px-6 sm:pb-6">
                   <p role="status" className="text-body text-ink">
-                    Danke! Dein Vorschlag ist eingegangen. Wir prüfen ihn und passen den Spot an, wenn er stimmt.
+                    {t("suggest.thanks")}
                   </p>
                   <div className="mt-5 flex justify-end">
-                    <Button variant="secondary" onClick={close}>Schließen</Button>
+                    <Button variant="secondary" onClick={close}>{t("suggest.close")}</Button>
                   </div>
                 </div>
               ) : (
                 <form onSubmit={submit} onFocus={keepFocusedVisible} className="flex min-h-0 flex-1 flex-col" noValidate>
                   <div className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-5 pb-5 pt-3 sm:px-6">
                     <p className="text-ui text-muted">
-                      Stimmt etwas nicht oder fehlt eine Info? Wähle den Bereich und beschreibe, was sich ändern sollte. Wir prüfen jeden Vorschlag, bevor er auf die Seite kommt.
+                      {t("suggest.intro")}
                     </p>
 
-                    <Field label="Welcher Bereich?">
+                    <Field label={t("suggest.area")}>
                       <Select value={target} onChange={(e) => setTarget(e.target.value)}>
-                        {SPOT_EDIT_TARGETS.map((t) => (
-                          <option key={t.key} value={t.key}>
-                            {t.label}
+                        {SPOT_EDIT_TARGETS.map((target) => (
+                          <option key={target.key} value={target.key}>
+                            {spotEditTargetLabel(target.key)}
                           </option>
                         ))}
                       </Select>
                     </Field>
 
                     <Field
-                      label="Deine Änderung"
+                      label={t("suggest.change")}
                       required
-                      hint={`${trimmed.length} / ${MAX_MESSAGE} Zeichen`}
-                      error={tooShort ? `Mindestens ${MIN_MESSAGE} Zeichen.` : undefined}
+                      hint={t("suggest.chars", { count: trimmed.length, max: MAX_MESSAGE })}
+                      error={tooShort ? t("suggest.minChars", { min: MIN_MESSAGE }) : undefined}
                     >
                       <Textarea
                         required
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        placeholder="Was sollte geändert oder ergänzt werden?"
+                        placeholder={t("suggest.placeholder")}
                         maxLength={MAX_MESSAGE}
                         rows={4}
                         className="resize-y"
@@ -195,14 +196,14 @@ export default function SuggestEditButton({ spot }: { spot: Spot }) {
 
                     {user ? (
                       <p className="text-caption text-muted">
-                        Du sendest als {user.displayName || "angemeldete Person"}. Der Vorschlag wird deinem Konto zugeordnet.
+                        {t("suggest.sendingAs", { name: user.displayName || t("suggest.signedInPerson") })}
                       </p>
                     ) : (
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <Field label="Name (optional)">
+                        <Field label={t("suggest.name")}>
                           <Input value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" enterKeyHint="next" />
                         </Field>
-                        <Field label="E-Mail (optional)" hint="Nur für Rückfragen zu deinem Vorschlag.">
+                        <Field label={t("suggest.email")} hint={t("suggest.emailHint")}>
                           <Input
                             type="email"
                             inputMode="email"
@@ -232,9 +233,9 @@ export default function SuggestEditButton({ spot }: { spot: Spot }) {
                   {/* Pinned to the card's bottom edge, so it rides above the
                       keyboard while the fields scroll. */}
                   <div className="flex shrink-0 items-center justify-end gap-2 border-t border-line px-5 py-3 sm:px-6">
-                    <Button variant="ghost" onClick={close}>Abbrechen</Button>
+                    <Button variant="ghost" onClick={close}>{t("suggest.cancel")}</Button>
                     <Button type="submit" loading={busy} disabled={trimmed.length < MIN_MESSAGE}>
-                      Vorschlag senden
+                      {t("suggest.submit")}
                     </Button>
                   </div>
                 </form>

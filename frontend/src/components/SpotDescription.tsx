@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { t } from "i18next";
 
 /**
  * Spot description that starts collapsed and only offers a toggle when the
@@ -113,7 +114,7 @@ export default function SpotDescription({
           aria-expanded={expanded}
           className="mt-2 inline-flex min-h-11 items-center text-ui font-semibold text-ink underline underline-offset-4 transition-opacity hover:opacity-70"
         >
-          {expanded ? "Weniger anzeigen" : "Mehr anzeigen"}
+          {expanded ? t("spot.showLess") : t("spot.showMore")}
         </button>
       )}
     </div>

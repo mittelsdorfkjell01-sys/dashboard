@@ -11,11 +11,12 @@
 // without cluttering the hero with a provider brand.
 
 import { creditParts, type CreditSource } from "../lib/imageCredit";
+import { t } from "i18next";
 
 export default function ImageCredit({
   source,
   className = "",
-  prefix = "Foto: ",
+  prefix = t("image.photoPrefix"),
 }: {
   source: CreditSource | null;
   /** Positioning is the caller's business; the inner styling is not. */
@@ -42,7 +43,7 @@ export default function ImageCredit({
           photographer.label
         )
       ) : (
-        <span className="italic text-current/70">unbekannt</span>
+        <span className="italic text-current/70">{t("image.unknown")}</span>
       )}
       {license && (
         <>

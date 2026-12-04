@@ -8,8 +8,10 @@ import { useOptionalUnits } from "../../../context/PrefsContext";
 import { headlineWaveM } from "../../../lib/waveReading";
 import type { DatenFocus } from "./datenFocus";
 import { scrollMeteogramToDay } from "./scrollMeteogramToDay";
+import { t } from "i18next";
+import { intlLocale, pick } from "../../../lib/i18n/locale";
 
-const WEEKDAY = new Intl.DateTimeFormat("de-DE", { weekday: "short", timeZone: "UTC" });
+const weekdayFormat = () => new Intl.DateTimeFormat(intlLocale(), { weekday: "short", timeZone: "UTC" });
 
 // One bar per local hour of the spot window, 06 to 20 — fifteen per day.
 const BAR_HOURS = Array.from({ length: 15 }, (_, i) => 6 + i);
@@ -55,7 +57,7 @@ export default function ForecastDayStrip({ forecast, focus = "wind" }: { forecas
     <div
       className="relative grid grid-cols-10"
       role="group"
-      aria-label="Tagesübersicht — Tag im Stundenforecast anzeigen"
+      aria-label={t("data.dayStrip")}
     >
       {/* One tint for the chosen day that glides to the next choice (200 ms,
           chosen 2026-11-25, "Markierung gleitet") instead of jumping. */}
@@ -69,8 +71,11 @@ export default function ForecastDayStrip({ forecast, focus = "wind" }: { forecas
       {days.map((day, index) => {
         const date = day.local_date ?? day.date;
         const d = new Date(`${date}T12:00:00Z`);
-        const weekday = WEEKDAY.format(d).replace(".", "");
-        const dayMonth = `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.`;
+        const weekday = weekdayFormat().format(d).replace(".", "");
+        const dayMonth = pick(
+          `${String(d.getUTCDate()).padStart(2, "0")}.${String(d.getUTCMonth() + 1).padStart(2, "0")}.`,
+          `${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`,
+        );
         const dayOfMonth = `${String(d.getUTCDate()).padStart(2, "0")}.`;
         const bars = dayBars[index];
         const peak = bars.reduce<number | null>((max, w) => (w == null ? max : max == null ? w : Math.max(max, w)), null);
@@ -81,8 +86,8 @@ export default function ForecastDayStrip({ forecast, focus = "wind" }: { forecas
             key={date}
             type="button"
             aria-pressed={selected}
-            aria-label={`${weekday} ${dayMonth}${peak == null ? "" : `, bis ${waveFocus ? formatWave(peak, units.wave) : formatWind(peak, windUnit)}`} — im Stundenforecast anzeigen`}
-            title="Im Stundenforecast anzeigen"
+            aria-label={`${weekday} ${dayMonth}${peak == null ? "" : t("data.dayPeak", { value: waveFocus ? formatWave(peak, units.wave) : formatWind(peak, windUnit) })}${t("data.showInHourlySuffix")}`}
+            title={t("data.showInHourly")}
             onClick={() => selectDay(day)}
             className="relative flex min-w-0 flex-col border-l border-line pb-1 pl-1 pr-px text-left transition-colors duration-fast first:border-l-0 hover:bg-line-soft focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-teal motion-reduce:transition-none sm:pl-1.5"
           >
@@ -124,7 +129,7 @@ export function ForecastDayStripSkeleton() {
     <div className="grid grid-cols-10" aria-hidden="true">
       {Array.from({ length: MAX_DAYS }).map((_, index) => (
         <div key={index} className="flex min-w-0 flex-col border-l border-line pb-1 pl-1 pr-px first:border-l-0 sm:pl-1.5">
-          <span className="block text-caption font-semibold leading-tight text-transparent sm:text-ui">Mo</span>
+          <span className="block text-caption font-semibold leading-tight text-transparent sm:text-ui">{"Mo"}</span>
           <span className="block text-micro leading-tight text-transparent sm:text-caption">01.</span>
           <span className="mt-1.5 flex animate-pulse items-end gap-px motion-reduce:animate-none" style={{ height: BAND_H }}>
             {BAR_HOURS.map((hour) => (

@@ -26,7 +26,16 @@ export const DEFAULT_LOCALE = "de" as const;
 export type Locale = "de" | "en";
 export const LOCALE_STORAGE_KEY = "swd.locale";
 
-function initialLocale(): Locale {
+/** The admin back office stays German by decision, whatever the reader chose. */
+export function isAdminPath(): boolean {
+  return typeof window !== "undefined" && window.location.pathname.startsWith("/admin");
+}
+
+/** The reader's language for the public site: their saved choice, else the browser's. */
+export function preferredLocale(): Locale {
+  // Unit tests assert the German source copy; jsdom reports "en-US" as the
+  // browser language, which would otherwise switch every test to English.
+  if (import.meta.env.MODE === "test") return DEFAULT_LOCALE;
   try {
     const saved = localStorage.getItem(LOCALE_STORAGE_KEY);
     if (saved === "de" || saved === "en") return saved;
@@ -35,7 +44,7 @@ function initialLocale(): Locale {
   }
   return navigator.language.toLowerCase().startsWith("de") ? "de" : "en";
 }
-const startupLocale = initialLocale();
+const startupLocale: Locale = isAdminPath() ? DEFAULT_LOCALE : preferredLocale();
 
 export const resources = { de: { translation: de }, en: { translation: en } } as const;
 
@@ -55,11 +64,15 @@ void i18next.use(initReactI18next).init({
   },
 });
 
-document.documentElement.lang = startupLocale;
+// Node-environment unit tests load this module without a DOM.
+if (typeof document !== "undefined") document.documentElement.lang = startupLocale;
 
 i18next.on("languageChanged", (language) => {
   const locale: Locale = language === "en" ? "en" : "de";
-  document.documentElement.lang = locale;
+  if (typeof document !== "undefined") document.documentElement.lang = locale;
+  // Entering the admin switches to German for the visit only; the reader's
+  // own choice for the public site stays saved.
+  if (isAdminPath()) return;
   try {
     localStorage.setItem(LOCALE_STORAGE_KEY, locale);
   } catch {

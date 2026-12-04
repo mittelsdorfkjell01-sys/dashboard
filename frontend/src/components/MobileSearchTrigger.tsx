@@ -7,7 +7,7 @@ import { SearchIcon } from "../lib/icons";
  */
 export default function MobileSearchTrigger({
   onClick,
-  label = "Jetzt suchen",
+  label = "",
   compact = false,
   iconOnly = false,
 }: {

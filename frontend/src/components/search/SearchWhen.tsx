@@ -9,13 +9,9 @@ import type { SVGProps } from "react";
 import type { WhenValue } from "../../lib/searchSubmit";
 import type { WhenTab } from "../MobileSearchWhen";
 import { bandFor, RangeCount, useRangeDrag, useRangeGrow } from "./RangeBand";
+import { t } from "i18next";
+import { monthNames, weekdayShort, dayMonthYear, monthAbbr } from "../../lib/i18n/locale";
 
-const WEEKDAYS = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
-const MONTHS_SHORT = ["JAN", "FEB", "MÄR", "APR", "MAI", "JUN", "JUL", "AUG", "SEP", "OKT", "NOV", "DEZ"];
-const MONTHS_LONG = [
-  "Januar", "Februar", "März", "April", "Mai", "Juni",
-  "Juli", "August", "September", "Oktober", "November", "Dezember",
-];
 
 const chev = {
   width: "1em",
@@ -119,25 +115,25 @@ export default function SearchWhen({
                 type="button"
                 disabled={anchor.y === today.getFullYear() && anchor.m === today.getMonth()}
                 onClick={() => setAnchor(addMonth(anchor, -1))}
-                aria-label="Vorheriger Monat"
+                aria-label={t("search.prevMonth")}
                 className={`grid h-11 w-11 place-items-center rounded-card text-ink transition-colors hover:bg-band disabled:opacity-30 ${idx === 0 ? "" : "invisible"}`}
               >
                 <ChevL className="text-lead" />
               </button>
               <span className="text-ui font-semibold text-ink">
-                {MONTHS_LONG[mm.m]} {mm.y}
+                {monthNames()[mm.m]} {mm.y}
               </span>
               <button
                 type="button"
                 onClick={() => setAnchor(addMonth(anchor, 1))}
-                aria-label="Nächster Monat"
+                aria-label={t("search.nextMonth")}
                 className={`grid h-11 w-11 place-items-center rounded-card text-ink transition-colors hover:bg-band ${idx === months.length - 1 ? "" : "invisible"}`}
               >
                 <ChevR className="text-lead" />
               </button>
             </div>
             <div className="grid grid-cols-7 gap-y-0.5">
-              {WEEKDAYS.map((w) => (
+              {weekdayShort().map((w) => (
                 <span key={w} className="pb-1 text-center text-caption font-medium text-muted">
                   {w}
                 </span>
@@ -158,7 +154,7 @@ export default function SearchWhen({
                       data-iso={toISO(d)}
                       disabled={d < today}
                       onClick={(event) => { if (event.detail === 0) clickDay(d); }}
-                      aria-label={`${d.getDate()}. ${MONTHS_LONG[d.getMonth()]} ${d.getFullYear()}`}
+                      aria-label={dayMonthYear(d.getDate(), d.getMonth(), d.getFullYear())}
                       aria-pressed={inRange(d)}
                       style={day.edgeStyle}
                       className={`relative z-[1] grid h-11 w-11 place-items-center rounded-full text-ui transition-colors disabled:cursor-default disabled:text-ink/25 ${
@@ -190,9 +186,9 @@ export default function SearchWhen({
     }`;
   return (
     <div>
-      <p className="mb-2 text-ui font-medium text-muted">Monat</p>
+      <p className="mb-2 text-ui font-medium text-muted">{t("search.month")}</p>
       <div className="grid grid-cols-6 gap-2">
-        {MONTHS_SHORT.map((mon, i) => (
+        {monthAbbr().map((mon, i) => (
           <button key={mon} type="button" onClick={() => pickMonth(i + 1)} className={monthChip(selMonth === i + 1)}>
             {mon}
           </button>

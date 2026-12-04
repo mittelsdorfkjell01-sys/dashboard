@@ -5,6 +5,7 @@
 // search then holds a moment before it opens "Welche Sportart?".
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactElement } from "react";
+import { t } from "i18next";
 
 /** The band's whole run, spread evenly over the days of the stay. */
 export const RANGE_GROW_MS = 250;
@@ -205,8 +206,8 @@ export function RangeCount({ from, to, growing = false }: { from?: string; to?: 
     <p aria-live="polite" className="mt-3 min-h-6 text-center text-ui text-muted">
       {n > 0 && (
         <>
-          <span className="font-semibold tabular-nums text-ink">{n} {n === 1 ? "Tag" : "Tage"}</span> ausgewählt
-          {from && !to && " · Abreise wählen"}
+          <span className="font-semibold tabular-nums text-ink">{n === 1 ? t("search.day", { count: n }) : t("search.days", { count: n })}</span>{t("search.selected")}
+          {from && !to && t("search.pickDeparture")}
         </>
       )}
     </p>

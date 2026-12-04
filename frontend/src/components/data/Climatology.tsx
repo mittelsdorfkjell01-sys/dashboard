@@ -6,6 +6,8 @@ import { InfoIcon } from "../../lib/icons";
 import type { Spot } from "../../lib/types";
 import { windColor } from "../../lib/windScale";
 import YearRangeSlider from "./YearRangeSlider";
+import { t } from "i18next";
+import { intlLocale, pick as pickLocale } from "../../lib/i18n/locale";
 
 type YearWindow = { fromYear: number; toYear: number };
 type Unit = "percent" | "hours";
@@ -45,8 +47,15 @@ function writeSession(key: string, value: string) {
   }
 }
 
-const MONTHS = ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
-const MONTHS_LONG = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const monthsShort = () => pickLocale(
+  ["Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"],
+  ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+);
+const monthsLong = () => pickLocale(
+  ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+  ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+);
+const decimalSep = () => pickLocale(",", ".");
 const WINDOWS: [WindWindowKey, string][] = [["10_15", "10–15 kn"], ["15_20", "15–20 kn"], ["20_30", "20–30 kn"], ["30_plus", "30+ kn"]];
 /** One hue per wind window, taken from the site's wind scale at the window's
  *  lower edge, so the Windmonate speak the same colours as the meteogram. */
@@ -79,14 +88,15 @@ function niceCeiling(value: number, unit: Unit): number {
 
 function formatValue(value: number | null, unit: Unit): string {
   if (value == null) return "–";
-  if (unit === "hours") return `${value.toFixed(1).replace(".", ",")} h`;
-  const rounded = value > 0 && value < 1 ? value.toFixed(1).replace(".", ",") : String(Math.round(value));
+  if (unit === "hours") return `${value.toFixed(1).replace(".", decimalSep())} h`;
+  const rounded = value > 0 && value < 1 ? value.toFixed(1).replace(".", decimalSep()) : String(Math.round(value));
   return `${rounded} %`;
 }
 
 /** Short, readable label for a quarter-month: "1.–7.", "24.–Ende". */
 function sectionLabel(section: WindClimatologySection): string {
-  return `${section.day_start}.–${section.day_end === "month_end" ? "Ende" : `${section.day_end}.`}`;
+  const dot = pickLocale(".", "");
+  return `${section.day_start}${dot}–${section.day_end === "month_end" ? t("climate.monthEnd") : `${section.day_end}${dot}`}`;
 }
 
 /** Index of the quarter-month that contains today, or -1 if none matches. */
@@ -175,7 +185,7 @@ export default function Climatology({ spot }: { spot: Spot }) {
   const chosen = sections[current];
   const readout = chosen
     ? {
-        when: `${sectionLabel(chosen)} ${MONTHS_LONG[chosen.month - 1]}`,
+        when: `${sectionLabel(chosen)} ${monthsLong()[chosen.month - 1]}`,
         percent: formatValue(metricValue(chosen, windowKey, "percent"), "percent"),
         hours: formatValue(metricValue(chosen, windowKey, "hours"), "hours"),
       }
@@ -187,32 +197,32 @@ export default function Climatology({ spot }: { spot: Spot }) {
         as two small symbol toggles beside the heading; the wind windows as
         colour chips above the chart — the legend is the choice. */}
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <h3 className="text-lead font-semibold tracking-tight text-ink">Windmonate</h3>
+      <h3 className="text-lead font-semibold tracking-tight text-ink">{t("climate.title")}</h3>
       <div className="flex items-center gap-2">
         <IconToggle<View>
-          label="Ansicht"
+          label={t("climate.view")}
           value={view}
           onChange={(next) => { setView(next); writeSession("wind-view", next); }}
           options={[
-            { id: "raster", label: "Raster", icon: <RasterIcon /> },
-            { id: "kurve", label: "Kurve", icon: <CurveIcon /> },
-            { id: "uhr", label: "Jahresuhr", icon: <DialIcon /> },
+            { id: "raster", label: t("climate.raster"), icon: <RasterIcon /> },
+            { id: "kurve", label: t("climate.curve"), icon: <CurveIcon /> },
+            { id: "uhr", label: t("climate.dial"), icon: <DialIcon /> },
           ]}
         />
         <IconToggle<Unit>
-          label="Einheit"
+          label={t("climate.unit")}
           value={unit}
           onChange={(next) => { setUnit(next); writeSession("wind-unit", next); }}
           options={[
-            { id: "percent", label: "Prozent der Tageslichtstunden", icon: <span className="font-figures text-caption font-bold">%</span> },
-            { id: "hours", label: "Stunden pro Tag", icon: <span className="font-figures text-caption font-bold">h</span> },
+            { id: "percent", label: t("climate.percentOfDaylight"), icon: <span className="font-figures text-caption font-bold">%</span> },
+            { id: "hours", label: t("climate.hoursPerDay"), icon: <span className="font-figures text-caption font-bold">h</span> },
           ]}
         />
       </div>
     </div>
     {/* All four windows always in one row: equal shares of the width, the
         "kn" dropped on narrow screens so they fit side by side on a phone. */}
-    <div className="mt-3 grid grid-cols-4 gap-1.5" role="group" aria-label="Windfenster">
+    <div className="mt-3 grid grid-cols-4 gap-1.5" role="group" aria-label={t("climate.windows")}>
       {WINDOWS.map(([key, text]) => {
         const on = key === windowKey;
         return (
@@ -233,19 +243,19 @@ export default function Climatology({ spot }: { spot: Spot }) {
             <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-[2px]" style={{ background: WINDOW_HEX[key] }} />
             <span aria-hidden="true">
               {text.replace(" kn", "")}
-              <span className="hidden sm:inline"> kn</span>
+              <span className="hidden sm:inline">{" kn"}</span>
             </span>
           </button>
         );
       })}
     </div>
-    {active.refresh_status && <p className="mt-3 text-caption text-muted">Eine aktualisierte Berechnung läuft; angezeigt bleibt die letzte vollständige Version.</p>}
+    {active.refresh_status && <p className="mt-3 text-caption text-muted">{t("climate.refreshing")}</p>}
 
     {/* Year-range window selector — start year only; the end is always "today". */}
     {availableYears && fromYear != null && availableYears.max > availableYears.min && (
       <div className="mt-4 max-w-sm">
         <div className="mb-1 flex items-center justify-between">
-          <span className="text-data-label font-medium uppercase text-muted">Zeitraum</span>
+          <span className="text-data-label font-medium uppercase text-muted">{t("climate.period")}</span>
           <span className="text-data-value tabular-nums text-ink">{fromYear}–{availableYears.max}</span>
         </div>
         <YearRangeSlider fromYear={fromYear} min={availableYears.min} max={availableYears.max} onChange={onYearChange} />
@@ -267,25 +277,25 @@ export default function Climatology({ spot }: { spot: Spot }) {
         moving label on the curve's axis); screen readers get it here. */}
     {readout && (
       <p className="sr-only" aria-live="polite">
-        {readout.when}, {selectedLabel}: {readout.percent} der Tageslichtstunden, {readout.hours} pro Tag
+        {t("climate.readout", { when: readout.when, window: selectedLabel, percent: readout.percent, hours: readout.hours })}
       </p>
     )}
 
     {!hasPositiveValue && (
       <p className="mt-3 text-ui text-muted" role="status">
-        Für {selectedLabel} wurden im gewählten Zeitraum keine Windstunden ermittelt.
+        {t("climate.noHours", { window: selectedLabel })}
       </p>
     )}
 
     <div className="mt-3 flex items-center justify-between gap-3 border-t border-line pt-2">
-      <p className="text-data-caption text-muted">ERA5 · 10 m · {period} · Tageslicht</p>
+      <p className="text-data-caption text-muted">{`ERA5 · 10 m · ${period} · ${t("climate.daylight")}`}</p>
       <button
         type="button"
         onClick={() => setInfoOpen((open) => !open)}
         aria-expanded={infoOpen}
         aria-controls="climatology-info"
-        aria-label={infoOpen ? "Methodische Hinweise ausblenden" : "Methodische Hinweise anzeigen"}
-        title={infoOpen ? "Methodische Hinweise ausblenden" : "Methodische Hinweise anzeigen"}
+        aria-label={infoOpen ? t("climate.hideMethod") : t("climate.showMethod")}
+        title={infoOpen ? t("climate.hideMethod") : t("climate.showMethod")}
         className="-m-1.5 flex h-11 w-11 items-center justify-center rounded-full text-muted transition-colors hover:text-ink"
       >
         <InfoIcon className="h-5 w-5" />
@@ -293,8 +303,8 @@ export default function Climatology({ spot }: { spot: Spot }) {
     </div>
     {infoOpen && (
       <div id="climatology-info" className="swd-view-in">
-        <p className="text-caption leading-relaxed text-muted">Anteil der Tageslichtstunden, in denen der Wind im gewählten Fenster lag. Windrichtung und lokale Bedingungen sind nicht berücksichtigt. Die Stunden müssen nicht zusammenhängend auftreten.</p>
-        <p className="mt-2 text-caption text-muted">ERA5 · 10-Meter-Wind · {period} · Tageslichtstunden · ca. {active.grid?.resolution_degrees}° Raster · {active.updated_at ? new Date(active.updated_at).toLocaleDateString("de-DE") : ""} · Open-Meteo / ERA5</p>
+        <p className="text-caption leading-relaxed text-muted">{t("climate.methodText")}</p>
+        <p className="mt-2 text-caption text-muted">{t("climate.sourceLine", { period, grid: active.grid?.resolution_degrees ?? "–", updated: active.updated_at ? new Date(active.updated_at).toLocaleDateString(intlLocale()) : "" })}</p>
       </div>
     )}
   </div>;
@@ -341,7 +351,7 @@ function Raster({
     const mix = value == null ? 0 : Math.round(14 + share * 86);
     // Dark figures on the light yellow of 20–30 kn once it is saturated.
     const ink = value == null ? "var(--sw-muted)" : windowKey === "20_30" && mix > 45 ? "var(--sw-page)" : mix < 30 ? "var(--sw-ink-soft)" : "var(--sw-ink)";
-    const number = value == null ? "–" : unit === "hours" ? value.toFixed(1).replace(".", ",") : value > 0 && value < 1 ? value.toFixed(1).replace(".", ",") : Math.round(value);
+    const number = value == null ? "–" : unit === "hours" ? value.toFixed(1).replace(".", decimalSep()) : value > 0 && value < 1 ? value.toFixed(1).replace(".", decimalSep()) : Math.round(value);
     const isCurrent = index === current;
     return (
       <button
@@ -350,7 +360,7 @@ function Raster({
         data-index={index}
         tabIndex={isCurrent ? 0 : -1}
         aria-pressed={isCurrent}
-        aria-label={`${sectionLabel(section)} ${MONTHS_LONG[section.month - 1]}: ${formatValue(value, unit)}`}
+        aria-label={`${sectionLabel(section)} ${monthsLong()[section.month - 1]}: ${formatValue(value, unit)}`}
         onClick={() => onPick(index)}
         onKeyDown={(event) => onKeyDown(event, index)}
         className={`grid h-8 place-items-center rounded-[6px] font-figures text-micro font-semibold tabular-nums transition-[background-color] duration-base sm:h-9 sm:text-caption ${
@@ -371,7 +381,7 @@ function Raster({
     const own = values.slice(month * 4, month * 4 + 4).filter((v): v is number => v != null);
     if (!own.length) return "–";
     const mean = own.reduce((a, b) => a + b, 0) / own.length;
-    return unit === "hours" ? mean.toFixed(1).replace(".", ",") : Math.round(mean);
+    return unit === "hours" ? mean.toFixed(1).replace(".", decimalSep()) : Math.round(mean);
   };
 
   return (
@@ -379,21 +389,21 @@ function Raster({
       <div
         data-wind-raster
         role="group"
-        aria-label={`Windmonate als Raster, ${unit === "percent" ? "Prozent der Tageslichtstunden" : "Stunden pro Tag"}`}
+        aria-label={t("climate.rasterLabel", { unit: unit === "percent" ? t("climate.percentOfDaylight") : t("climate.hoursPerDay") })}
         className="grid grid-cols-[2.25rem_repeat(12,minmax(0,1fr))] gap-0.5 sm:grid-cols-[3.5rem_repeat(12,minmax(0,1fr))] sm:gap-1"
       >
         <span aria-hidden="true" />
-        {MONTHS.map((month) => (
+        {monthsShort().map((month) => (
           <span key={month} aria-hidden="true" className="pb-1 text-center text-micro text-muted sm:text-data-caption">{month}</span>
         ))}
         {quarters.map((quarter, q) => (
           <div key={quarter.section} className="contents">
             <span aria-hidden="true" className="flex items-center text-micro tabular-nums text-muted sm:text-data-caption">{sectionLabel(quarter)}</span>
-            {MONTHS.map((_, month) => cell(month * 4 + q))}
+            {monthsShort().map((_, month) => cell(month * 4 + q))}
           </div>
         ))}
-        <span aria-hidden="true" className="border-t border-line pt-1.5 text-micro text-muted sm:text-data-caption">Mittel</span>
-        {MONTHS.map((month, i) => (
+        <span aria-hidden="true" className="border-t border-line pt-1.5 text-micro text-muted sm:text-data-caption">{t("climate.mean")}</span>
+        {monthsShort().map((month, i) => (
           <span key={month} aria-hidden="true" className="border-t border-line pt-1.5 text-center font-figures text-caption font-bold tabular-nums text-ink sm:text-data-value">{monthMean(i)}</span>
         ))}
       </div>
@@ -401,7 +411,7 @@ function Raster({
         <span className="font-figures tabular-nums">{formatValue(min, unit)}</span>
         <span className="h-2 w-32 rounded-full" style={{ background: `linear-gradient(90deg, color-mix(in oklab, ${hex} 14%, var(--sw-band)), ${hex})` }} />
         <span className="font-figures tabular-nums">{formatValue(max, unit)}</span>
-        <span>· Unterstrich = heute</span>
+        <span>{t("climate.underlineToday")}</span>
       </div>
     </div>
   );
@@ -463,7 +473,7 @@ function Curve({
   const hi = valid.reduce((best, p) => (p[0] > best[0] ? p : best), valid[0] ?? [0, 0]);
   const lo = valid.reduce((best, p) => (p[0] < best[0] ? p : best), valid[0] ?? [0, 0]);
   const axis = [0, 0.5, 1].map((f) => scaleMax * f);
-  const axisLabel = (v: number) => (unit === "hours" ? (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",")) : String(Math.round(v)));
+  const axisLabel = (v: number) => (unit === "hours" ? (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", decimalSep())) : String(Math.round(v)));
 
   const indexAt = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -491,7 +501,7 @@ function Curve({
         }}
       >
         {label} <span className="font-figures font-semibold tabular-nums text-ink">{formatValue(value, unit)}</span>
-        <span className="hidden sm:inline">{" · "}{sectionLabel(sections[index])} {MONTHS[sections[index].month - 1]}</span>
+        <span className="hidden sm:inline">{" · "}{sectionLabel(sections[index])} {monthsShort()[sections[index].month - 1]}</span>
       </span>
     );
   };
@@ -501,7 +511,7 @@ function Curve({
       <div
         role="slider"
         tabIndex={0}
-        aria-label="Windmonate als Kurve, Viertelmonat wählen"
+        aria-label={t("climate.curveLabel")}
         aria-valuemin={1}
         aria-valuemax={count}
         aria-valuenow={current + 1}
@@ -543,20 +553,20 @@ function Curve({
             className="pointer-events-none absolute left-0 rounded-[6px] bg-ink px-1.5 py-0.5 font-figures text-data-caption font-bold leading-none tabular-nums text-page"
             style={{ top: `calc(${yDrawn(current)}% - 0.6rem)` }}
           >
-            {unit === "hours" ? currentValue.toFixed(1).replace(".", ",") : Math.round(currentValue)}
+            {unit === "hours" ? currentValue.toFixed(1).replace(".", decimalSep()) : Math.round(currentValue)}
           </span>
         )}
         {today >= 0 && (
           <div className="pointer-events-none absolute inset-y-0 border-l border-dashed border-muted" style={{ left: `${x(today)}%` }} aria-hidden="true">
-            <span className={`absolute -top-5 whitespace-nowrap text-data-caption text-muted ${x(today) > 85 ? "right-1" : "left-1"}`}>heute</span>
+            <span className={`absolute -top-5 whitespace-nowrap text-data-caption text-muted ${x(today) > 85 ? "right-1" : "left-1"}`}>{t("climate.today")}</span>
           </div>
         )}
         {valid.length > 0 && (
           <div aria-hidden="true">
             <span className="pointer-events-none absolute -ml-[4.5px] -mt-[4.5px] h-[9px] w-[9px] rounded-full bg-page ring-2 ring-ink" style={{ left: `${x(hi[1])}%`, top: `${yDrawn(hi[1])}%` }} />
             <span className="pointer-events-none absolute -ml-[4.5px] -mt-[4.5px] h-[9px] w-[9px] rounded-full bg-page ring-2 ring-ink" style={{ left: `${x(lo[1])}%`, top: `${yDrawn(lo[1])}%` }} />
-            {annotation(hi[1], hi[0], "Höchstwert", true)}
-            {hi[1] !== lo[1] && annotation(lo[1], lo[0], "Tiefstwert", false)}
+            {annotation(hi[1], hi[0], t("climate.highest"), true)}
+            {hi[1] !== lo[1] && annotation(lo[1], lo[0], t("climate.lowest"), false)}
           </div>
         )}
         <div className="pointer-events-none absolute inset-y-0 w-px bg-ink" style={{ left: `${x(current)}%` }} aria-hidden="true" />
@@ -569,7 +579,7 @@ function Curve({
         )}
       </div>
       <div className="grid grid-cols-12 text-micro text-muted sm:text-data-caption" aria-hidden="true">
-        {MONTHS.map((month) => <span key={month} className="border-l border-line pl-0.5 sm:pl-1">{month}</span>)}
+        {monthsShort().map((month) => <span key={month} className="border-l border-line pl-0.5 sm:pl-1">{month}</span>)}
       </div>
     </div>
   );
@@ -712,7 +722,7 @@ function Dial({
     ? wedgePath(current, count, radius(values[current] as number) + DIAL_GROW * chosenGrowth, DIAL_GAP * (1 - chosenGrowth) - 0.006 * chosenGrowth)
     : null;
   // Month boundaries as spokes, month names at the middle of their quarters.
-  const months = MONTHS.map((label, m) => {
+  const months = monthsShort().map((label, m) => {
     const own = sections.map((s, i) => (s.month === m + 1 ? i : -1)).filter((i) => i >= 0);
     if (!own.length) return null;
     const mid = dialAngle((own[0] + own[own.length - 1] + 1) / 2, count);
@@ -729,7 +739,7 @@ function Dial({
   const currentValue = values[current];
   const chosen = sections[current];
   const ringLabel = (v: number, top: boolean) =>
-    `${unit === "hours" ? (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", ",")) : String(Math.round(v))}${top ? (unit === "hours" ? " h" : " %") : ""}`;
+    `${unit === "hours" ? (Number.isInteger(v) ? String(v) : v.toFixed(1).replace(".", decimalSep())) : String(Math.round(v))}${top ? (unit === "hours" ? " h" : " %") : ""}`;
 
   const indexAt = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -751,7 +761,7 @@ function Dial({
     <div className="min-w-0">
       <span className="block text-data-label font-medium uppercase text-muted">{label}</span>
       <span className="mt-1 block font-figures text-data-value font-semibold tabular-nums text-ink">{formatValue(point[0], unit)}</span>
-      <span className="block text-data-caption text-ink-soft">{sectionLabel(sections[point[1]])} {MONTHS_LONG[sections[point[1]].month - 1]}</span>
+      <span className="block text-data-caption text-ink-soft">{sectionLabel(sections[point[1]])} {monthsLong()[sections[point[1]].month - 1]}</span>
     </div>
   );
 
@@ -760,7 +770,7 @@ function Dial({
       <div
         role="slider"
         tabIndex={0}
-        aria-label="Windmonate als Jahresuhr, Viertelmonat wählen"
+        aria-label={t("climate.dialLabel")}
         aria-valuemin={1}
         aria-valuemax={count}
         aria-valuenow={current + 1}
@@ -821,16 +831,16 @@ function Dial({
       </div>
       {chosen && (
         <p className="mt-2 text-center text-data-caption text-muted" aria-hidden="true">
-          {sectionLabel(chosen)} {MONTHS_LONG[chosen.month - 1]}{current === today ? " · heute" : ""}
+          {sectionLabel(chosen)} {monthsLong()[chosen.month - 1]}{current === today ? t("climate.todaySuffix") : ""}
         </p>
       )}
       {valid.length > 0 && (
         <div className="mt-4 grid grid-cols-2 gap-4">
-          {stat("Höchstwert", hi)}
-          {stat("Tiefstwert", lo)}
+          {stat(t("climate.highest"), hi)}
+          {stat(t("climate.lowest"), lo)}
         </div>
       )}
-      <p className="mt-3 text-data-caption text-muted" aria-hidden="true">Ein Segment je Viertelmonat, Januar oben · Strich außen = heute</p>
+      <p className="mt-3 text-data-caption text-muted" aria-hidden="true">{t("climate.dialHint")}</p>
     </div>
   );
 }
@@ -840,15 +850,15 @@ function ClimatologyEmptyState({ state, onRetry }: {
   onRetry?: () => void;
 }) {
   const copy = {
-    loading: "Windmonate werden geladen …",
-    pending: "Die historischen Winddaten werden gerade berechnet.",
-    unavailable: "Für diesen Spot liegen noch keine historischen Winddaten vor.",
-    error: "Die Windmonate konnten nicht geladen werden.",
+    loading: t("climate.loading"),
+    pending: t("climate.pending"),
+    unavailable: t("climate.unavailable"),
+    error: t("climate.error"),
   }[state];
 
   return (
     <div aria-live="polite">
-      <h3 className="text-lead font-semibold tracking-tight text-ink">Windmonate</h3>
+      <h3 className="text-lead font-semibold tracking-tight text-ink">{t("climate.title")}</h3>
       <div className="mt-5 grid grid-cols-12 gap-0.5 sm:gap-1" aria-hidden="true">
         {Array.from({ length: 48 }).map((_, i) => (
           <span
@@ -862,7 +872,7 @@ function ClimatologyEmptyState({ state, onRetry }: {
         <p className="text-ui text-muted">{copy}</p>
         {state === "error" && onRetry && (
           <button type="button" onClick={onRetry} className="text-ui font-medium text-teal underline decoration-teal/40 underline-offset-4 hover:text-teal-hover">
-            Erneut laden
+            {t("climate.retry")}
           </button>
         )}
       </div>

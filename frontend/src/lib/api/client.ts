@@ -1,4 +1,6 @@
 import { getAdminKey } from "../adminKey";
+import { t } from "i18next";
+import { currentLocale } from "../i18n/locale";
 
 const LOOPBACK_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -33,17 +35,17 @@ export class ApiError extends Error {
 }
 
 export function publicApiErrorMessage(status: number, fallback?: string | null): string {
-  if (status === 0) return fallback || "Verbindung zum Datendienst fehlgeschlagen.";
+  if (status === 0) return fallback || t("ui.api.connection");
   if (status === 404) {
     return fallback && !/not found/i.test(fallback)
       ? fallback
-      : "Der angeforderte Inhalt wurde nicht gefunden.";
+      : t("ui.api.notFound");
   }
-  if (status === 429) return "Zu viele Anfragen auf einmal. Bitte warte kurz und versuche es erneut.";
+  if (status === 429) return t("ui.api.tooMany");
   if (status >= 500) {
-    return "Unser Datendienst ist gerade nicht erreichbar. Bitte versuche es in Kürze erneut.";
+    return t("ui.api.down");
   }
-  return fallback || `Anfrage fehlgeschlagen (${status}).`;
+  return fallback || t("ui.api.failed", { status });
 }
 
 const REQUEST_TIMEOUT_MS = 15_000;
@@ -84,6 +86,9 @@ export async function request<T>(path: string, init?: RequestOptions): Promise<T
   };
   const method = (fetchInit.method ?? "GET").toUpperCase();
   addAuthHeaders(path, method, headers);
+  // The API answers error messages in this language (app/public_messages.py);
+  // on /admin currentLocale() is always German.
+  headers["Accept-Language"] ??= currentLocale();
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -106,10 +111,10 @@ export async function request<T>(path: string, init?: RequestOptions): Promise<T
     const offline = typeof navigator !== "undefined" && navigator.onLine === false;
     throw new ApiError(
       aborted
-        ? "Zeitüberschreitung — der Server hat nicht rechtzeitig geantwortet."
+        ? t("ui.api.timeout")
         : offline
-          ? "Du bist offline. Prüfe deine Verbindung und versuche es erneut."
-          : "Verbindung zum Datendienst fehlgeschlagen. Bitte versuche es erneut.",
+          ? t("ui.api.offline")
+          : t("ui.api.connectionRetry"),
       0,
       error,
     );

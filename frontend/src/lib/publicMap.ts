@@ -1,5 +1,6 @@
 import type { Spot } from "./types";
 import { haversineKm } from "./mapLinks";
+import { t } from "i18next";
 
 /**
  * Every spot dot on both public maps, in one colour: the dark house mark, a
@@ -73,5 +74,5 @@ export function sortViewportSpots(spots: Spot[], center: [number, number], selec
 }
 
 export function spotCountLabel(count: number): string {
-  return count === 1 ? "1 Spot im Kartenausschnitt" : `${count} Spots im Kartenausschnitt`;
+  return count === 1 ? t("map.countOne") : t("map.count", { count });
 }

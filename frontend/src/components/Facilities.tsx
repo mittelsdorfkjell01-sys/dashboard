@@ -9,6 +9,7 @@ import {
   SurfSchoolIcon,
   ToiletIcon,
 } from "../lib/icons";
+import { t } from "i18next";
 
 const facilityIcon: Record<FacilityKind, (p: { width?: number; height?: number; className?: string }) => JSX.Element> = {
   parking: ParkingIcon,
@@ -48,11 +49,11 @@ export default function Facilities({
 
   if (variant === "table") {
     return (
-      <table className="w-full" aria-label="Ausstattung am Spot">
+      <table className="w-full" aria-label={t("spot.facilities.table")}>
         <thead className="sr-only">
           <tr>
-            <th scope="col">Ausstattung</th>
-            <th scope="col">Status</th>
+            <th scope="col">{t("spot.facilities.colFacility")}</th>
+            <th scope="col">{t("spot.facilities.colStatus")}</th>
           </tr>
         </thead>
         {/* Spacing, not rules: six rows of the same kind read as a list on
@@ -62,7 +63,7 @@ export default function Facilities({
             const Icon = facilityIcon[f.kind];
             const absent = f.available === false;
             const unknown = f.available === null;
-            const status = f.available === true ? "Vorhanden" : absent ? "Nicht vorhanden" : "Unbekannt";
+            const status = f.available === true ? t("spot.facilities.present") : absent ? t("spot.facilities.absent") : t("spot.facilities.unknown");
             return (
               <tr key={f.kind} className="flex min-w-0 items-center justify-between gap-3">
                 <th scope="row" className="min-w-0 text-left font-normal">
@@ -159,7 +160,7 @@ export default function Facilities({
                   {f.title}
                 </p>
                 <p className={`${compact ? "mt-0.5" : "mt-1"} text-caption leading-snug ${absent || unknown ? "text-muted" : "text-ink-soft"}`}>
-                  {absent ? "Nicht vorhanden" : f.note}
+                  {absent ? t("spot.facilities.absent") : f.note}
                 </p>
               </div>
             </li>
@@ -172,7 +173,7 @@ export default function Facilities({
   if (variant === "rail") {
     return (
       <div>
-        <p className="text-data-label uppercase text-ink">Vor Ort</p>
+        <p className="text-data-label uppercase text-ink">{t("spot.facilities.onSite")}</p>
         <dl className="mt-4 divide-y divide-line">
           {items.map((f) => {
             const Icon = facilityIcon[f.kind];

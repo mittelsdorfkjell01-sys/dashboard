@@ -4,6 +4,7 @@ import Button from "./Button";
 import Input from "./Input";
 import ConfirmDialog from "./ConfirmDialog";
 import { useFormDirty } from "../../lib/useUnsavedChangesGuard";
+import { t } from "i18next";
 
 /**
  * Reusable single-input dialog — the accessible replacement for
@@ -90,7 +91,7 @@ export default function PromptDialog({
       />
       <div className="mt-5 flex items-center justify-end gap-2">
         <Button variant="ghost" onClick={requestCancel} disabled={busy}>
-          Abbrechen
+          {t("ui.cancel")}
         </Button>
         <Button onClick={submit} disabled={busy || (!allowEmpty && !value.trim())}>
           {busy ? "…" : confirmText}
@@ -99,9 +100,9 @@ export default function PromptDialog({
     </Modal>
     <ConfirmDialog
       open={discardOpen}
-      title="Eingabe verwerfen?"
-      message="Die noch nicht gespeicherte Eingabe geht verloren."
-      confirmText="Verwerfen"
+      title={t("ui.discardTitle")}
+      message={t("ui.discardMessage")}
+      confirmText={t("ui.discard")}
       variant="danger"
       onCancel={() => setDiscardOpen(false)}
       onConfirm={() => {

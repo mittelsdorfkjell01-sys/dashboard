@@ -3,6 +3,7 @@ import SpotImage from "./SpotImage";
 import { usableMediaUrl, type ImageRecord } from "../lib/api";
 import { countryName } from "../lib/flags";
 import { sportLabel } from "../lib/labels";
+import { t } from "i18next";
 
 /**
  * Region result tile — the region counterpart of SpotCard, built to the same
@@ -60,7 +61,7 @@ export default function RegionTile({
           <p className="min-w-0 truncate text-body font-semibold text-ink">{name}</p>
           {typeof spotCount === "number" && (
             <span className="shrink-0 whitespace-nowrap text-ui font-semibold text-ink">
-              {spotCount} {spotCount === 1 ? "Spot" : "Spots"}
+              {spotCount === 1 ? t("ui.spotCountOne") : t("ui.spotCount", { count: spotCount })}
             </span>
           )}
         </div>

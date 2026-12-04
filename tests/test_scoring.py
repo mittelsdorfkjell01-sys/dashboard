@@ -115,6 +115,23 @@ def test_safety_notice_is_normalized_and_bounded():
         validate_editorial({"safety_notice": "x" * 2_001})
 
 
+def test_english_editorial_texts_share_the_german_normalisation():
+    import pytest
+
+    from app.admin.constants import validate_editorial
+
+    assert validate_editorial(
+        {"safety_notice_en": "  Strong  current.\n", "description_en": "  Sandy beach. "}
+    ) == {"safety_notice_en": "Strong current.", "description_en": "Sandy beach."}
+    assert validate_editorial({"safety_notice_en": " "}) == {"safety_notice_en": None}
+    with pytest.raises(ValueError):
+        validate_editorial({"safety_notice_en": 12})
+    with pytest.raises(ValueError):
+        validate_editorial({"safety_notice_en": "x" * 2_001})
+    with pytest.raises(ValueError):
+        validate_editorial({"description_en": ["not", "text"]})
+
+
 def test_kite_night_is_no():
     res = _kite(20, daylight=False)
     assert res["rating"] == NO

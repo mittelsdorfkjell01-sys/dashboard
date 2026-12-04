@@ -25,6 +25,7 @@ import {
   type WhereSelection,
 } from "../lib/searchSubmit";
 import { useAdvanceAfterBand } from "./search/RangeBand";
+import { t } from "i18next";
 
 type Segment = "where" | "when" | "which";
 
@@ -324,7 +325,7 @@ export default function SearchBar({
             expanded || exiting ? "invisible" : ""
           }`}
         >
-          <span className="truncate">{summary || "Suchen"}</span>
+          <span className="truncate">{summary || t("search.searchVerb")}</span>
           <span className="grid h-7 w-7 shrink-0 place-items-center text-ink">
             <SearchIcon className="text-ui" />
           </span>
@@ -343,7 +344,7 @@ export default function SearchBar({
               summary ? "font-medium text-ink" : "text-muted"
             }`}
           >
-            {summary || "Jetzt suchen"}
+            {summary || t("search.searchNow")}
           </span>
           <span className="grid h-12 w-12 shrink-0 place-items-center text-ink">
             <SearchIcon className="text-lead" />
@@ -358,7 +359,7 @@ export default function SearchBar({
               key="overlay"
               role="dialog"
               aria-modal="true"
-              aria-label="Suche"
+              aria-label={t("search.search")}
               // Header searches rise to the top. In the landing hero the open
               // stack ends exactly at the collapsed bar's former bottom edge:
               // search shell first, active panel directly underneath.
@@ -421,7 +422,7 @@ export default function SearchBar({
                           transition={reduce ? { duration: 0.05 } : PANEL_TRANSITION}
                         />
                       )}
-                      <span className="relative z-10 text-caption font-semibold leading-tight text-accent">Wohin?</span>
+                      <span className="relative z-10 text-caption font-semibold leading-tight text-accent">{t("search.where")}</span>
                       <input
                         ref={whereInputRef}
                         value={val.whereText}
@@ -432,8 +433,8 @@ export default function SearchBar({
                           if (open !== "where") setOpen("where");
                         }}
                         onKeyDown={onWhereKeyDown}
-                        placeholder="Region oder Spot suchen"
-                        aria-label="Region oder Spot suchen"
+                        placeholder={t("search.wherePlaceholder")}
+                        aria-label={t("search.wherePlaceholder")}
                         // Combobox semantics so a screen reader announces the
                         // row the arrow keys highlight (the list stays DOM-
                         // focused on the input, as ↑/↓/Enter expect).
@@ -451,8 +452,8 @@ export default function SearchBar({
                     {!whereOnly && (
                       <>
                         <SegmentButton
-                          label="Wann?"
-                          placeholder="Datum wählen"
+                          label={t("search.when")}
+                          placeholder={t("search.pickDate")}
                           value={whenLabel(val.when)}
                           active={open === "when"}
                           reduceMotion={Boolean(reduce)}
@@ -460,8 +461,8 @@ export default function SearchBar({
                         />
 
                         <SegmentButton
-                          label="Welche Sportart?"
-                          placeholder="Sportart wählen"
+                          label={t("search.which")}
+                          placeholder={t("search.pickSport")}
                           value={sportText}
                           active={open === "which"}
                           reduceMotion={Boolean(reduce)}
@@ -473,7 +474,7 @@ export default function SearchBar({
                     <button
                       type="button"
                       onClick={submit}
-                      aria-label="Suchen"
+                      aria-label={t("search.searchVerb")}
                       className="my-auto flex h-12 w-12 shrink-0 items-center justify-center rounded-card bg-teal text-white transition-colors hover:bg-teal-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                     >
                       <SearchIcon className="text-lead" />
@@ -515,17 +516,17 @@ export default function SearchBar({
                       >
                         {open === "where" && (
                           placeLoading ? (
-                            <p role="status" className="py-4 text-ui text-muted">Orte werden geladen …</p>
+                            <p role="status" className="py-4 text-ui text-muted">{t("search.placesLoading")}</p>
                           ) : placeError && spotItems.length === 0 && regionItems.length === 0 ? (
                             <div role="alert" className="rounded-card bg-band px-4 py-3 text-ui text-ink">
-                              <p className="font-semibold">Orte konnten nicht geladen werden.</p>
+                              <p className="font-semibold">{t("search.placesFailed")}</p>
                               <p className="mt-1 text-muted">{placeError}</p>
                               <button
                                 type="button"
                                 onClick={() => { reloadSpots(); reloadRegions(); }}
                                 className="mt-2 min-h-11 font-semibold text-accent underline underline-offset-4"
                               >
-                                Erneut versuchen
+                                {t("search.retry")}
                               </button>
                             </div>
                           ) : (

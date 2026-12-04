@@ -7,12 +7,17 @@ import { formatMonthDayRange } from "../../lib/bestSeason";
 import { ChevronDownIcon } from "../../lib/icons";
 import WindWindowSlider, { WIND_WINDOW_MAX, WIND_WINDOW_MIN, formatWindWindow } from "./WindWindowSlider";
 import YearRangeSlider from "./YearRangeSlider";
+import { t } from "i18next";
+import { intlLocale, pick } from "../../lib/i18n/locale";
 
 type YearWindow = { fromYear: number; toYear: number };
 
 const ClimatologyV2 = lazy(() => import("./Climatology"));
 
-const MONTHS = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+const months = () => pick(
+  ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"],
+  ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+);
 const DEFAULT_SELECTION: WindClimatologyV3Selection = { minWindKn: 15, maxWindKn: 20, directionMode: "all" };
 const PRESETS: [string, number, number | null][] = [["10–15 kn", 10, 15], ["15–20 kn", 15, 20], ["20–30 kn", 20, 30], ["30+ kn", 30, null]];
 const STORAGE_KEY = "swd.wind-climatology-v3-selection.v1";
@@ -137,7 +142,7 @@ export default function WindClimatologyModule({ spot }: { spot: Spot }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selection.minWindKn, selection.maxWindKn, selection.directionMode]);
 
-  if (v3.notFound) return <Suspense fallback={<div className="h-40 animate-pulse bg-band" role="status" aria-label="Datenansicht wird geladen" />}><ClimatologyV2 spot={spot} /></Suspense>;
+  if (v3.notFound) return <Suspense fallback={<div className="h-40 animate-pulse bg-band" role="status" aria-label={t("climate.v3.loadingAria")} />}><ClimatologyV2 spot={spot} /></Suspense>;
 
   if (!v3.ready && !v3.data) {
     if (v3.error) return <V3ErrorState message={v3.error} />;
@@ -161,7 +166,7 @@ export default function WindClimatologyModule({ spot }: { spot: Spot }) {
 
 function V3Skeleton() {
   return (
-    <div className="py-2" role="status" aria-label="Windzuverlässigkeit wird geladen">
+    <div className="py-2" role="status" aria-label={t("climate.v3.skeleton")}>
       <div className="h-5 w-36 animate-pulse rounded bg-line" />
       <div className="mt-4 flex h-28 items-end gap-1">
         {Array.from({ length: 52 }).map((_, i) => (
@@ -175,8 +180,8 @@ function V3Skeleton() {
 function V3ErrorState({ message }: { message: string }) {
   return (
     <div className="py-2" role="alert">
-      <h3 className="text-lg font-semibold text-ink">Windmonate</h3>
-      <p className="mt-2 text-sm text-muted">Die Windzuverlässigkeit konnte nicht geladen werden. {message}</p>
+      <h3 className="text-lg font-semibold text-ink">{t("climate.title")}</h3>
+      <p className="mt-2 text-sm text-muted">{t("climate.v3.error")} {message}</p>
     </div>
   );
 }
@@ -207,13 +212,13 @@ function V3Panel({
   // Announce completed variant switches only — not every slider tick.
   useEffect(() => {
     if (!switching && liveRegionRef.current) {
-      liveRegionRef.current.textContent = `${formatWindWindow(data.selection.min_wind_kn, data.selection.max_wind_kn)}, ${data.direction.selected_mode === "usable" ? "passende Richtung" : "alle Richtungen"} geladen.`;
+      liveRegionRef.current.textContent = t("climate.v3.loaded", { window: formatWindWindow(data.selection.min_wind_kn, data.selection.max_wind_kn), direction: data.direction.selected_mode === "usable" ? t("climate.v3.usableDir") : t("climate.v3.allDirs") });
     }
   }, [data, switching]);
 
   const week = data.weeks.find((w) => w.week === selectedWeek) ?? null;
   const monthGroups = groupByMonth(data.weeks);
-  const directionSummary = data.direction.selected_mode === "usable" ? "passende Richtung" : "alle Richtungen";
+  const directionSummary = data.direction.selected_mode === "usable" ? t("climate.v3.usableDir") : t("climate.v3.allDirs");
 
   // Year-range window: only the start year moves; the end is always the present.
   // Re-aggregated server-side from stored per-year data.
@@ -230,10 +235,10 @@ function V3Panel({
 
       <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h3 className="text-lg font-semibold text-ink">Windmonate</h3>
+          <h3 className="text-lg font-semibold text-ink">{t("climate.title")}</h3>
           {data.best_season && (
             <p className="text-sm font-medium text-orange">
-              Beste Zeit: {formatMonthDayRange(data.best_season.start_date, data.best_season.end_date)}
+              {t("climate.v3.bestTime")} {formatMonthDayRange(data.best_season.start_date, data.best_season.end_date)}
             </p>
           )}
         </div>
@@ -243,7 +248,7 @@ function V3Panel({
       </div>
 
       <div className="mt-3">
-        <div className="flex flex-wrap items-center gap-2" aria-label="Windfenster">
+        <div className="flex flex-wrap items-center gap-2" aria-label={t("climate.windows")}>
           {PRESETS.map(([label, min, max]) => (
             <button
               key={label}
@@ -262,7 +267,7 @@ function V3Panel({
             onClick={() => setCustomOpen((open) => !open)}
             className="inline-flex min-h-11 items-center gap-1 rounded-full border border-line px-3 py-1 text-label text-muted hover:border-line-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal"
           >
-            Anpassen
+            {t("climate.v3.customise")}
             <ChevronDownIcon className={`transition-transform ${customOpen ? "rotate-180" : ""}`} width={14} height={14} />
           </button>
         </div>
@@ -270,7 +275,7 @@ function V3Panel({
         {customOpen && (
           <div id={customControlsId} className="mt-3 grid grid-cols-1 gap-4 border-t border-line-soft pt-3 sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <span className="text-data-label font-medium uppercase tracking-wider text-muted">Genaues Fenster</span>
+              <span className="text-data-label font-medium uppercase tracking-wider text-muted">{t("climate.v3.exactWindow")}</span>
               <div className="mt-2 max-w-md">
                 <WindWindowSlider
                   minWindKn={selection.minWindKn}
@@ -281,7 +286,7 @@ function V3Panel({
             </div>
 
             <div className="sm:min-w-[220px]">
-              <span className="text-data-label font-medium uppercase tracking-wider text-muted">Windrichtung</span>
+              <span className="text-data-label font-medium uppercase tracking-wider text-muted">{t("climate.v3.direction")}</span>
               <label className="mt-2 flex min-h-[44px] items-center gap-2 text-data-value text-ink-soft">
                 <input
                   type="checkbox"
@@ -290,18 +295,18 @@ function V3Panel({
                   onChange={(e) => onSelectionChange({ ...selection, directionMode: e.target.checked ? "usable" : "all" })}
                   className="h-4 w-4"
                 />
-                Passende Windrichtung berücksichtigen
+                {t("climate.v3.useDirection")}
               </label>
               {data.direction.usable_available ? (
-                <p className="mt-1 text-data-caption text-muted">Freigegeben: {data.direction.description}</p>
+                <p className="mt-1 text-data-caption text-muted">{t("climate.v3.released", { description: data.direction.description ?? "–" })}</p>
               ) : (
-                <p className="mt-1 text-data-caption text-muted">Für diesen Spot sind noch keine geprüften Windrichtungen hinterlegt.</p>
+                <p className="mt-1 text-data-caption text-muted">{t("climate.v3.noDirections")}</p>
               )}
             </div>
             {availableYears && fromYear != null && availableYears.max > availableYears.min && (
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-data-label font-medium uppercase tracking-wider text-muted">Zeitraum</span>
+                  <span className="text-data-label font-medium uppercase tracking-wider text-muted">{t("climate.period")}</span>
                   <span className="text-data-value tabular-nums text-ink">{fromYear}–{availableYears.max}</span>
                 </div>
                 <div className="mt-2">
@@ -315,17 +320,17 @@ function V3Panel({
 
       <div className={`mt-4 transition-opacity ${switching ? "opacity-60" : ""}`}>
         <WeekChart weeks={data.weeks} monthGroups={monthGroups} currentWeek={currentWeek} selectedWeek={selectedWeek} onSelect={setSelectedWeek} scrollerRef={scroller} />
-        {switching && <p className="mt-1 text-data-caption text-muted">Aktualisiere Auswahl …</p>}
+        {switching && <p className="mt-1 text-data-caption text-muted">{t("climate.v3.switching")}</p>}
       </div>
 
       {week && <WeekDetail week={week} />}
 
       <details className="mt-3 border-t border-line-soft pt-2 text-data-caption text-muted">
         <summary className="min-h-11 cursor-pointer py-3 font-medium text-ink-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal">
-          Methodik und Datenquelle
+          {t("climate.v3.method")}
         </summary>
         <p className="max-w-measure pb-2 leading-relaxed">
-          Historische Orientierung, keine Vorhersage. ERA5 · 10-Meter-Wind · {data.period[0]}–{data.period[1]} · Tageslichtstunden · Drei-Stunden-Sessionregel · erfolgreiche Woche = mindestens zwei brauchbare Windtage · ca. {data.grid_resolution_degrees}° Raster · {data.updated_at ? new Date(data.updated_at).toLocaleDateString("de-DE") : "–"} · {data.attribution}. Lokale Thermik, Gelände und kleinräumige Effekte können abweichen. {data.direction.selected_mode === "usable" ? "Es zählen nur die für diesen Spot freigegebenen Windrichtungen." : "Die Windrichtung ist nicht eingeschränkt."}
+          {t("climate.v3.methodText", { period: `${data.period[0]}–${data.period[1]}`, grid: data.grid_resolution_degrees, updated: data.updated_at ? new Date(data.updated_at).toLocaleDateString(intlLocale()) : "–", attribution: data.attribution })} {data.direction.selected_mode === "usable" ? t("climate.v3.onlyUsable") : t("climate.v3.anyDirection")}
         </p>
       </details>
     </div>
@@ -345,13 +350,13 @@ export function WeekChart({
   scrollerRef: RefObject<HTMLDivElement>;
 }) {
   if (weeks.length !== 52) {
-    return <p role="alert" className="text-sm text-muted">Unerwartete Anzahl Wochen ({weeks.length}) — Darstellung übersprungen.</p>;
+    return <p role="alert" className="text-sm text-muted">{t("climate.v3.unexpectedWeeks", { count: weeks.length })}</p>;
   }
   const selectedIndex = Math.max(0, weeks.findIndex((week) => week.week === selectedWeek));
   const selected = weeks[selectedIndex];
   const selectedLabel = selected.reliability_percent == null
-    ? `${formatDateRange(selected)}: keine ausreichende Datenbasis`
-    : `${formatDateRange(selected)}: ${selected.reliability_percent}% Zuverlässigkeit`;
+    ? t("climate.v3.insufficient", { date: formatDateRange(selected) })
+    : t("climate.v3.reliability", { date: formatDateRange(selected), percent: selected.reliability_percent });
 
   const selectIndex = (index: number) => {
     const bounded = Math.min(weeks.length - 1, Math.max(0, index));
@@ -361,7 +366,7 @@ export function WeekChart({
   return (
     <div>
       <div className="flex justify-end text-data-caption text-muted">
-        <span>Chance auf mindestens zwei brauchbare Windtage</span>
+        <span>{t("climate.v3.chance")}</span>
       </div>
       <div className="mt-2 flex gap-2">
         <div aria-hidden="true" className="flex h-28 w-8 shrink-0 flex-col justify-between text-right text-data-caption leading-none text-muted">
@@ -377,7 +382,7 @@ export function WeekChart({
             <div
               role="slider"
               tabIndex={0}
-              aria-label="52 Wochen Windzuverlässigkeit, Januar bis Dezember"
+              aria-label={t("climate.v3.chartLabel")}
               aria-valuemin={1}
               aria-valuemax={52}
               aria-valuenow={selected.week}
@@ -427,18 +432,18 @@ export function WeekChart({
             <div aria-hidden="true" className="mt-1 flex">
               {monthGroups.map((group, monthIndex) => (
                 <span
-                  key={MONTHS[monthIndex]}
+                  key={months()[monthIndex]}
                   className="min-w-0 text-center text-sz-10 uppercase leading-tight text-muted sm:text-data-caption sm:tracking-wider"
                   style={{ flexBasis: 0, flexGrow: group.length }}
                 >
-                  {MONTHS[monthIndex].slice(0, 3)}
+                  {months()[monthIndex].slice(0, 3)}
                 </span>
               ))}
             </div>
           </div>
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-data-caption text-muted" aria-label="Legende Windzuverlässigkeit">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-data-caption text-muted" aria-label={t("climate.v3.legend")}>
         {[
           ["bg-reliability-0", "0–29 %"],
           ["bg-reliability-1", "30–49 %"],
@@ -452,11 +457,11 @@ export function WeekChart({
         ))}
         <span className="inline-flex items-center gap-1.5">
           <span aria-hidden="true" className="h-2.5 w-2.5 border-t border-dashed border-muted" />
-          Keine Daten
+          {t("climate.v3.noData")}
         </span>
         <span className="inline-flex items-center gap-1.5">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-orange" />
-          Aktuelle Woche
+          {t("climate.v3.currentWeek")}
         </span>
       </div>
     </div>
@@ -469,8 +474,8 @@ export function WeekBar({ week, isCurrent, isSelected }: { week: WindClimatology
   const band = reliabilityBand(week.reliability_percent);
   const dateLabel = formatDateRange(week);
   const label = missing
-    ? `${dateLabel}: keine ausreichende Datenbasis (${week.sample_years} Jahre)`
-    : `${dateLabel}: ${week.reliability_percent}% Zuverlässigkeit, ${week.successful_years} von ${week.sample_years} Jahren erfolgreich`;
+    ? t("climate.v3.barInsufficient", { date: dateLabel, years: week.sample_years })
+    : t("climate.v3.barValue", { date: dateLabel, percent: week.reliability_percent ?? "–", successful: week.successful_years, years: week.sample_years });
 
   return (
     <span
@@ -494,11 +499,11 @@ export function WeekBar({ week, isCurrent, isSelected }: { week: WindClimatology
 
 export function WeekDetail({ week }: { week: WindClimatologyV3Week }) {
   const rows: [string, string][] = [
-    ["Zeitraum", formatDateRange(week)],
-    ["Zuverlässigkeit", week.reliability_percent == null ? "keine ausreichende Datenbasis" : `${week.reliability_percent}%`],
-    ["Windtage", week.median_usable_days == null ? "–" : `${week.median_usable_days} im Median`],
-    ["Sessionstunden", week.median_session_hours == null ? "–" : `${week.median_session_hours} h im Median`],
-    ["Datenbasis", `${week.successful_years}/${week.sample_years} erfolgreiche Jahre`],
+    [t("climate.period"), formatDateRange(week)],
+    [t("climate.v3.rowReliability"), week.reliability_percent == null ? t("climate.v3.notEnough") : `${week.reliability_percent}%`],
+    [t("climate.v3.rowWindDays"), week.median_usable_days == null ? "–" : t("climate.v3.medianDays", { value: week.median_usable_days })],
+    [t("climate.v3.rowSessionHours"), week.median_session_hours == null ? "–" : t("climate.v3.medianHours", { value: week.median_session_hours })],
+    [t("climate.v3.rowBasis"), t("climate.v3.basisValue", { successful: week.successful_years, years: week.sample_years })],
   ];
   return (
     <div className="mt-3 border-t border-line-soft pt-3">
@@ -512,7 +517,7 @@ export function WeekDetail({ week }: { week: WindClimatologyV3Week }) {
       </dl>
       {week.quality_status !== "high" && (
         <p className="mt-2 text-data-caption text-muted">
-          {week.quality_status === "insufficient" ? "Zu wenige vollständige Jahre für eine belastbare Aussage." : "Eingeschränkte Datenqualität — Werte mit Vorsicht interpretieren."}
+          {week.quality_status === "insufficient" ? t("climate.v3.tooFewYears") : t("climate.v3.limitedQuality")}
         </p>
       )}
     </div>

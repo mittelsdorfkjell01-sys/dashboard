@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import type { Spot } from "../lib/types";
 import { visibleSpotMarks, type SpotMark } from "./spotLayers";
+import { t } from "i18next";
 
 /**
  * The spots on the map for keyboard and screen readers (2026-12-03). Since
@@ -52,12 +53,12 @@ export default function SpotKeyList({
   }, [map]);
 
   return (
-    <div className="swd-pm-keylist" role="group" aria-label="Spots auf der Karte">
+    <div className="swd-pm-keylist" role="group" aria-label={t("map.onMap")}>
       {marks.map((mark) => {
         if (mark.kind === "cluster") {
           return (
             <button key={`c${mark.clusterId}`} type="button" className="swd-pm-keylist-item text-ui text-ink" onClick={() => onCluster(mark)}>
-              {`${mark.count} Spots. Heranzoomen`}
+              {t("map.clusterZoom", { count: mark.count })}
             </button>
           );
         }
@@ -69,7 +70,7 @@ export default function SpotKeyList({
             key={spot.id}
             type="button"
             className="swd-pm-keylist-item text-ui text-ink"
-            aria-label={community ? `${spot.name}, von der Community eingetragen` : spot.name}
+            aria-label={community ? t("map.byCommunity", { name: spot.name }) : spot.name}
             aria-pressed={spot.id === selectedId}
             onClick={() => onSpot(spot)}
           >

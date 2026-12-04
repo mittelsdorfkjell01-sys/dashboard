@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { t } from "i18next";
 
 /**
  * The editorial lede — a wide, comfortable reading column for the spot/region
@@ -11,7 +12,7 @@ export default function Lede({ children }: { children?: ReactNode }) {
       {children ? (
         children
       ) : (
-        <span className="text-muted">Noch keine Beschreibung hinterlegt.</span>
+        <span className="text-muted">{t("ui.noDescription")}</span>
       )}
     </div>
   );
