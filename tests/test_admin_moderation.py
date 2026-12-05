@@ -99,6 +99,8 @@ def spot_id(client):
         "name": f"Mod Spot {suffix}", "slug": f"mod-spot-{suffix}",
         "region_id": rid, "lat": 54.41, "lon": 10.22, "sports": ["kitesurf"],
         "water_type": ["sea"], "bottom_type": ["sand"], "level": ["beginner"],
+        # Shares coordinates with seeded/other test spots (2 km duplicate rule).
+        "allow_duplicate": True,
         "water_character": ["chop"],
         "editorial": {"description": "Test spot for automated coverage."},
     }).json()["id"]

@@ -156,8 +156,10 @@ def test_import_is_dry_run_safe_and_idempotent(db, tmp_path):
                     "slug": spot_slug,
                     "name": f"Import Spot {token}",
                     "region_slug": region.slug,
-                    "lat": 54.4,
-                    "lon": 10.2,
+                    # Open South Pacific, away from seeded spots: the importer's
+                    # 2 km duplicate rule is not what this test is about.
+                    "lat": -55 + int(token[:4], 16) / 65535 * 5,
+                    "lon": -130 + int(token[4:8], 16) / 65535 * 20,
                     "sports": ["wing"],
                     "aliases": [f"Import Beach {token}"],
                 },

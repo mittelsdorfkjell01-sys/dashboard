@@ -232,6 +232,29 @@ def test_spot_duplicate_check_runs_for_coordinate_change(admin, region_id):
     assert response.json()["detail"]["code"] == "likely_duplicate"
 
 
+def test_editing_a_spot_near_another_does_not_trigger_the_duplicate_check(admin, region_id):
+    """The 2 km rule guards new identities, not ordinary edits: a spot that
+    already sits next to another must stay editable without an override."""
+    base = _create_spot(admin, region_id, lat=-30.0, lon=-100.0)
+    neighbour = _create_spot(
+        admin, region_id, lat=-30.0 + 0.005, lon=-100.0 + 0.005, allow_duplicate=True,
+    )
+    edited = admin.patch(
+        f"/admin/spots/{neighbour['id']}",
+        json={"editorial": {"description": "Neue Beschreibung ohne Identitätswechsel."}},
+    )
+    assert edited.status_code == 200, edited.text
+
+    moved = admin.patch(
+        f"/admin/spots/{neighbour['id']}",
+        json={"lat": -30.0 + 0.004, "lon": -100.0 + 0.004},
+    )
+    assert moved.status_code == 409, moved.text
+    assert any(
+        item["id"] == base["id"] for item in moved.json()["detail"]["candidates"]
+    )
+
+
 def test_spot_duplicate_check_runs_for_region_change(admin, region_id):
     other = _create_region(
         admin,
