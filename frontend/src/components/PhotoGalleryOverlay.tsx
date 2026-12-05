@@ -33,7 +33,7 @@ export default function PhotoGalleryOverlay({
 }: {
   open: boolean;
   onClose: () => void;
-  triggerRef: RefObject<HTMLElement>;
+  triggerRef: RefObject<HTMLElement | null>;
   photos: CommunityImage[];
   /** Spot id the upload posts to (same id the photos are read from). */
   spotId?: string;
@@ -110,7 +110,7 @@ export default function PhotoGalleryOverlay({
 }
 
 /** Measures a container's content width, kept in sync via ResizeObserver. */
-function useContainerWidth<T extends HTMLElement>(): [RefObject<T>, number] {
+function useContainerWidth<T extends HTMLElement>(): [RefObject<T | null>, number] {
   const ref = useRef<T>(null);
   const [width, setWidth] = useState(() => {
     if (typeof window === "undefined") return 0;

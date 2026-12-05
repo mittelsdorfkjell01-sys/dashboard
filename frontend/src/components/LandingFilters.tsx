@@ -292,7 +292,7 @@ function FilterSheet({
   onClose,
 }: {
   panelId: string;
-  panelRef: React.RefObject<HTMLDivElement>;
+  panelRef: React.RefObject<HTMLDivElement | null>;
   count: number;
   fields: ReactNode;
   onReset: () => void;

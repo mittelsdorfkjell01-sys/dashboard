@@ -34,7 +34,7 @@ export default function OverlayPanel({
 }: {
   open: boolean;
   onClose: () => void;
-  triggerRef: RefObject<HTMLElement>;
+  triggerRef: RefObject<HTMLElement | null>;
   children: ReactNode;
   mobileDragToClose?: boolean;
 }) {

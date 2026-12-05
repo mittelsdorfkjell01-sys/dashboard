@@ -11,6 +11,8 @@ import {
 } from "../lib/icons";
 import { t } from "i18next";
 
+import type { JSX } from "react";
+
 const facilityIcon: Record<FacilityKind, (p: { width?: number; height?: number; className?: string }) => JSX.Element> = {
   parking: ParkingIcon,
   school: SurfSchoolIcon,

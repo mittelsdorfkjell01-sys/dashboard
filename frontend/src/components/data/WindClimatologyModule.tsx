@@ -347,7 +347,7 @@ export function WeekChart({
   currentWeek: number;
   selectedWeek: number;
   onSelect: (week: number) => void;
-  scrollerRef: RefObject<HTMLDivElement>;
+  scrollerRef: RefObject<HTMLDivElement | null>;
 }) {
   if (weeks.length !== 52) {
     return <p role="alert" className="text-sm text-muted">{t("climate.v3.unexpectedWeeks", { count: weeks.length })}</p>;
