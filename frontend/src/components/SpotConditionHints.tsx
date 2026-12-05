@@ -8,17 +8,18 @@ import { useOptionalUnits } from "../context/PrefsContext";
 import { t } from "i18next";
 
 /**
- * Safety and location notices, the card the Info column ends on.
+ * Safety and location notices. Since 2026-12-05 they head the Info tab's
+ * profile column, above the spot's level/water/bottom/wind facts.
  *
- * No panel, no fill, no heading. The block steps in from the body's left edge
- * — it is a note about the column above it, not another paragraph in it — and
- * the hazard glyph sits in the space that step opens up.
+ * No panel, no fill, no heading. With `inset` the block steps in from the
+ * body's left edge — a note about the text above it, not another paragraph in
+ * it — and the hazard glyph sits in the space that step opens up.
  *   1. The warnings (editorial safety notice, offshore wind) lead — each one
  *      factual sentence, marked by a single red hazard glyph. No grading, no
  *      traffic light, no per-line source label, and no word "Sicherheit" over
  *      the top: the glyph already says it. Small type on a narrow measure, so
  *      it reads as a note, not as a second paragraph.
- *   2. The plain readings — air, water, bottom — follow, set apart and a step
+ *   2. The plain readings — air and water — follow, set apart and a step
  *      larger, because they are what people come to look up.
  *   3. The forecast's validity is folded away behind a small marker in the
  *      bottom right corner. It belongs on the page — a reading without its
@@ -32,9 +33,16 @@ import { t } from "i18next";
 export default function SpotConditionHints({
   spot,
   forecast,
+  inset = true,
+  className = "mt-4 sm:mt-5",
 }: {
   spot: Spot;
   forecast?: ForecastSummaryRead | null;
+  /** Step in from the column's left edge (a note under a body of text). Off
+   *  where the block heads its own column, as in the Info tab's profile
+   *  column since 2026-12-05 — there is no text above it to step in from. */
+  inset?: boolean;
+  className?: string;
 }) {
   // Temperature follows the visitor's unit preference like every other reading.
   const units = useOptionalUnits();
@@ -48,13 +56,14 @@ export default function SpotConditionHints({
   const warnings = hints.filter((hint) => hint.kind === "safety" || hint.kind === "wind");
   if (warnings.length === 0 && cells.length === 0) return null;
 
+  const indent = inset ? "pl-6 sm:pl-8" : "";
   const timing = hints.find((hint) => hint.source === "forecast" && hint.timing)?.timing;
 
   return (
     <section
       aria-label={t("ui.safety")}
       aria-live="polite"
-      className="mt-4 sm:mt-5"
+      className={className}
     >
       {warnings.length > 0 && (
         <ul className="space-y-1.5">
@@ -69,7 +78,7 @@ export default function SpotConditionHints({
                   The measure sits on the paragraph, because `ch` resolves
                   against the element's own font size; on a wrapper it would be
                   read at the inherited 14px, three times wider than meant. */}
-              <div className="flex min-w-0 gap-2 pl-6 sm:pl-8">
+              <div className={`flex min-w-0 gap-2 ${indent}`}>
                 <SafetyIcon
                   aria-hidden
                   width={15}
@@ -89,7 +98,7 @@ export default function SpotConditionHints({
         /* Set apart from the warning above: these are plain readings of the
            place, not a caution, and at 12px they are the most legible thing in
            the block — which is right, because they are what gets looked up. */
-        <dl className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 pl-6 sm:pl-8">
+        <dl className={`mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 ${indent}`}>
           {cells.map((cell) => (
             <div key={cell.id} className="flex min-w-0 items-baseline gap-1.5">
               <dt className="text-micro font-medium uppercase tracking-caps text-muted">

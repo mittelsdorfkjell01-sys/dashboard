@@ -20,6 +20,7 @@ import { LocationSheet, PickSheet, PoiSheet, RouteRows, SpotSheet, type LocateSt
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
 import { standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
 import { t } from "i18next";
+import { windDirectionLabel } from "../lib/labels";
 
 const INITIAL_ZOOM = 12;
 const MAX_ZOOM = 18.5;
@@ -76,6 +77,41 @@ function poiElement(poi: MapPoi): HTMLButtonElement {
   return button;
 }
 
+const COMPASS_KEYS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"] as const;
+
+/** The ring around the page's own spot: a circle with one arrowhead on it,
+ *  sitting on the side the wind comes FROM and pointing in at the spot, the
+ *  way the wind blows (2026-12-05). `dir` is the forecast summary's current
+ *  hour, meteorological "comes from" degrees. */
+const WIND_RING_SVG =
+  '<svg viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">' +
+  '<circle cx="44" cy="44" r="34" fill="none" stroke="#FFFFFF" stroke-width="2"/>' +
+  '<path d="M44 21 L36.5 5 L51.5 5 Z" fill="#2F475A" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>' +
+  "</svg>";
+
+function applyWindRing(button: HTMLElement, dir: number | null | undefined, name: string) {
+  const spotLabel = t("locator.spotLabel", { name });
+  let ring = button.querySelector<HTMLElement>(".swd-locator-wind");
+  if (dir == null || !Number.isFinite(dir)) {
+    ring?.remove();
+    button.setAttribute("aria-label", spotLabel);
+    button.removeAttribute("title");
+    return;
+  }
+  if (!ring) {
+    ring = document.createElement("span");
+    ring.className = "swd-locator-wind";
+    ring.setAttribute("aria-hidden", "true");
+    ring.innerHTML = WIND_RING_SVG;
+    button.prepend(ring);
+  }
+  ring.style.transform = `rotate(${((dir % 360) + 360) % 360}deg)`;
+  const key = COMPASS_KEYS[Math.round((((dir % 360) + 360) % 360) / 22.5) % 16];
+  const wind = t("locator.windNow", { dir: windDirectionLabel(key) });
+  button.setAttribute("aria-label", `${spotLabel}. ${wind}`);
+  button.setAttribute("title", wind);
+}
+
 /**
  * "Lage" — the spot's map, modelled on Apple Maps' standard map: a soft
  * vector ground, small round category icons that appear as you zoom in and
@@ -91,6 +127,7 @@ export default function LocatorMap({
   sports,
   name = "Spot",
   timeZone,
+  windDir = null,
 }: {
   coords: [number, number];
   /** Herkunft des Spots — variiert nur die Füllung des Pins. */
@@ -100,6 +137,8 @@ export default function LocatorMap({
   name?: string;
   /** IANA-Zeitzone des Spots — für „Geöffnet/Geschlossen“ in der Ortskachel. */
   timeZone?: string | null;
+  /** Aktuelle Windrichtung laut Vorhersage (Grad, „kommt aus“); null = kein Ring. */
+  windDir?: number | null;
 }) {
   const [lat, lng] = coords;
   const originsMixed = useSpotOriginsMixed();
@@ -117,6 +156,8 @@ export default function LocatorMap({
   const mapRef = useRef<MapLibreMap | null>(null);
   const poiMarkersRef = useRef(new Map<string, { marker: maplibregl.Marker; element: HTMLButtonElement; poi: MapPoi }>());
   const userMarkerRef = useRef<maplibregl.Marker | null>(null);
+  const spotElementRef = useRef<HTMLButtonElement | null>(null);
+  const windDirRef = useRef<number | null>(windDir);
   const poiAbortRef = useRef<AbortController | null>(null);
   const poiRequestedRef = useRef(false);
   const selectedIdRef = useRef<string | null>(null);
@@ -223,6 +264,13 @@ export default function LocatorMap({
   }, [lat, lng]);
 
   // --- The map itself -------------------------------------------------------
+  // Declared before the map effect, so the ref holds the direction by the
+  // time that effect builds the spot marker; later changes restyle it here.
+  useEffect(() => {
+    windDirRef.current = windDir;
+    if (spotElementRef.current) applyWindRing(spotElementRef.current, windDir, name);
+  }, [windDir, name]);
+
   useEffect(() => {
     const container = containerRef.current;
     const root = rootRef.current;
@@ -309,6 +357,8 @@ export default function LocatorMap({
     // The page's own spot is the chosen spot: the slate disc with its sport
     // glyph, as on /map (2026-11-28).
     spotElement.innerHTML = selectedSpotHtml(sports);
+    applyWindRing(spotElement, windDirRef.current, name);
+    spotElementRef.current = spotElement;
     spotElement.addEventListener("click", (event) => {
       event.stopPropagation();
       setSheet({ kind: "spot" });
@@ -328,6 +378,7 @@ export default function LocatorMap({
       resizeObserver.disconnect();
       poiMarkers.clear();
       userMarkerRef.current = null;
+      spotElementRef.current = null;
       map.remove();
       mapRef.current = null;
       setReady(false);

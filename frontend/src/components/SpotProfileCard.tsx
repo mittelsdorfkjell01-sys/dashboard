@@ -10,18 +10,18 @@ import { t } from "i18next";
 type Item = { label: string; value: string };
 
 /**
- * The Info tab's spec column, beside the community gallery.
+ * The Info tab's profile column, beside the community gallery.
  *
- * Not one sheet any more: the specs are separate cards, each a label and its
- * value, so a missing fact leaves no empty row in a shared table and each one
- * can be read on its own. They sit top-aligned in the upper half of the
- * column; the facilities card takes the lower half. The halves are `flex-1`
- * against the gallery height the page passes down, so the split lands on the
- * gallery's midpoint at any gallery size instead of a guessed pixel value.
+ * Read from the foot up (2026-12-05): the facilities end flush with the
+ * gallery's bottom edge, the four spec cards (level, water, bottom, best wind
+ * direction) stand directly above them, and the safety notices — rendered by
+ * the page above this card — head the column. From `lg` the card takes the
+ * column height left under the notices and pushes its specs + facilities
+ * block down with `mt-auto`, so the bottom edge holds at any gallery size.
  *
- * "Beste Reisezeit" keeps its own card above the specs when the spot has a
- * climatology for it — it is a different kind of statement (a derived window,
- * with a link into the chart), not another label/value pair.
+ * "Beste Reisezeit" keeps its own block at the top of the card when the spot
+ * has a climatology for it — it is a different kind of statement (a derived
+ * window, with a link into the chart), not another label/value pair.
  */
 export default function SpotProfileCard({
   spot,
@@ -48,28 +48,28 @@ export default function SpotProfileCard({
 
   return (
     <div className={`flex min-w-0 flex-col gap-4 ${className}`}>
-      {/* Upper half: the separate spec cards, aligned to the top. */}
-      <div className="flex min-w-0 flex-col gap-2.5 lg:flex-1">
-        {bestSeason && (
-          <div className="min-w-0">
-            <p className="text-caption font-medium uppercase tracking-caps text-muted">
-              {t("spot.profile.bestSeason")}
-            </p>
-            <p className="mt-1.5 break-words text-lead font-semibold leading-[1.15] text-ink">
-              {formatMonthDayRange(bestSeason.start_date, bestSeason.end_date)}
-            </p>
-            <p className="mt-1 text-caption leading-snug text-muted">
-              {t("spot.profile.bestSeasonNote")}
-            </p>
-            <Link
-              to={`${spotPath(spot, "daten")}#windmonate`}
-              className="mt-2 inline-flex items-center gap-0.5 text-caption font-medium text-accent transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              {t("spot.profile.windMonths")} <ChevronRightIcon width={14} height={14} />
-            </Link>
-          </div>
-        )}
+      {bestSeason && (
+        <div className="min-w-0">
+          <p className="text-caption font-medium uppercase tracking-caps text-muted">
+            {t("spot.profile.bestSeason")}
+          </p>
+          <p className="mt-1.5 break-words text-lead font-semibold leading-[1.15] text-ink">
+            {formatMonthDayRange(bestSeason.start_date, bestSeason.end_date)}
+          </p>
+          <p className="mt-1 text-caption leading-snug text-muted">
+            {t("spot.profile.bestSeasonNote")}
+          </p>
+          <Link
+            to={`${spotPath(spot, "daten")}#windmonate`}
+            className="mt-2 inline-flex items-center gap-0.5 text-caption font-medium text-accent transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {t("spot.profile.windMonths")} <ChevronRightIcon width={14} height={14} />
+          </Link>
+        </div>
+      )}
 
+      {/* Specs and facilities, hung from the column's foot. */}
+      <div className="flex min-w-0 flex-col gap-6 lg:mt-auto">
         {/* Phones put the four facts side by side as one band of tiles, label
             over value: on a narrow screen the column is the whole page width,
             and four full-width rows cost four scroll-lengths for twelve words.
@@ -113,23 +113,24 @@ export default function SpotProfileCard({
             </dl>
           ))}
         </div>
-      </div>
 
-      {/* Lower half: facilities. No frame, no fill, no rules between the rows
-          — a heading and a list, standing on the page like the rest of the
-          column (DESIGN.md, The No Tile Background Rule / The Earned Line
-          Rule). Six amenities of the same kind need spacing to be read as a
-          list, not a grid drawn around them. */}
-      {facilities.length > 0 && (
-        <div className="min-w-0 lg:flex-1">
-          <h2 className="text-caption font-medium uppercase tracking-caps text-muted">
-            {t("spot.profile.facilities")}
-          </h2>
-          <div className="mt-2">
-            <Facilities items={facilities} variant="table" />
+        {/* Facilities, the column's last block, flush with the gallery's
+            bottom edge. No frame, no fill, no rules between the rows — a
+            heading and a list, standing on the page like the rest of the
+            column (DESIGN.md, The No Tile Background Rule / The Earned Line
+            Rule). Six amenities of the same kind need spacing to be read as
+            a list, not a grid drawn around them. */}
+        {facilities.length > 0 && (
+          <div className="min-w-0">
+            <h2 className="text-caption font-medium uppercase tracking-caps text-muted">
+              {t("spot.profile.facilities")}
+            </h2>
+            <div className="mt-2">
+              <Facilities items={facilities} variant="table" />
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   );
 }

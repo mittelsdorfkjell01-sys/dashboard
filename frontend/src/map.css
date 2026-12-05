@@ -281,6 +281,29 @@
 .swd-locator-spot:hover .swd-locator-dot { transform: scale(1.15); }
 .swd-locator-spot:focus-visible { outline: 2px solid var(--map-selection); outline-offset: -4px; }
 
+/* Current wind (forecast) around the page's spot: a white ring with one
+   slate arrowhead on the upwind side, pointing in at the spot (2026-12-05).
+   It is drawn in the same two colours as the spot mark — white edge on slate —
+   so it reads as part of the mark, not as a halo. Behind the mark
+   (z-index -1 stays inside the marker's own stacking context, which
+   MapLibre's transform creates) and never takes a tap; centred with margins,
+   not translate, so the rotation is its only transform. */
+.swd-locator-wind {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: -1;
+  width: 88px;
+  height: 88px;
+  margin: -44px 0 0 -44px;
+  line-height: 0;
+  pointer-events: none;
+  transition: transform var(--sw-dur-base) var(--sw-ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-locator-wind { transition: none; }
+}
+
 /* The rider's own position, as Apple draws it: a blue dot in a white ring
    inside a soft blue halo. */
 .swd-locator-user {

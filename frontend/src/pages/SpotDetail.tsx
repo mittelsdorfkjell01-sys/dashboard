@@ -29,7 +29,6 @@ import { useCommunityFeed } from "../lib/communityHooks";
 import { facilitiesFromMap } from "../lib/spotView";
 import { mapLinkProps } from "../lib/mapLinks";
 import { spotPath } from "../lib/spotRoutes";
-import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { prefetchSpotMaps } from "../lib/mapPrefetch";
 
 const SPOT_INFO_GRID = "lg:grid-cols-[minmax(320px,1fr)_minmax(420px,560px)_minmax(320px,1fr)]";
@@ -106,10 +105,6 @@ export default function SpotDetail() {
   const [galleryRightInset, setGalleryRightInset] = useState(0);
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const mapSlotRef = useRef<HTMLDivElement>(null);
-  // `lg` — the breakpoint at which the Info tab becomes three columns and the
-  // gallery stops being the fourth block down the page. The action row follows
-  // this switch (see the grid below), so the JS and the CSS cannot drift.
-  const desktopLayout = useDesktopViewport("(min-width: 1024px)");
   const [mapReady, setMapReady] = useState(false);
 
   useEffect(() => {
@@ -308,23 +303,13 @@ export default function SpotDetail() {
                     text={spot.description || t("spot.noDescription")}
                     onExpandedChange={setDescriptionExpanded}
                   />
-                  {/* The column has one pool of height to share. Collapsed,
-                      the description takes what is left above this card and
-                      the card closes the column flush with the gallery.
-                      Expanded, the text needs that space, so the card fades
-                      out and gives it up — it comes back on "Weniger
-                      anzeigen", and `aria-hidden` keeps it from being read
-                      while it is invisible. */}
-                  <div
-                    aria-hidden={descriptionExpanded}
-                    className={`transition-opacity duration-base motion-reduce:transition-none ${
-                      descriptionExpanded
-                        ? "pointer-events-none h-0 overflow-hidden opacity-0"
-                        : "opacity-100"
-                    }`}
-                  >
-                    <SpotConditionHints spot={spot} forecast={forecastSummary} />
-                  </div>
+                  {/* Save, share, visited, trip, edit — under the text they
+                      act on, at every width (2026-12-05). Collapsed, the
+                      description takes what is left of the column and this
+                      row closes it flush with the gallery's bottom edge;
+                      expanded, the row simply follows the text. One copy,
+                      never a CSS-hidden second one (see SpotActions). */}
+                  <SpotActions spot={spot} spotId={spotId} className="mt-5" />
                 </section>
 
                 <div
@@ -338,33 +323,22 @@ export default function SpotDetail() {
                     onOpenGallery={() => setGalleryOpen(true)}
                     galleryTriggerRef={galleryTriggerRef}
                   />
-                  {/* The spot's actions belong to the spot, not to the spec
-                      column they used to head. Centred under the gallery they
-                      sit on the page's middle axis and stop competing with the
-                      column's own heading.
-
-                      Desktop only: the gallery is the fourth block on a phone,
-                      below the map, and the actions must not travel that far
-                      down with it. Below `lg` they render at the head of the
-                      profile column instead — the same single row, moved, not
-                      a second copy hidden with CSS. */}
-                  {desktopLayout && <SpotActions spot={spot} spotId={spotId} className="mt-4" />}
                 </div>
 
-                {/* Profile column: the spec cards, running the gallery's full
-                    height on desktop. On a phone it is the second block on the
-                    page, so it also carries the action row — see the gallery
-                    above for why the row lives in only one of the two. */}
+                {/* Profile column, running the gallery's full height on
+                    desktop (2026-12-05): the safety notices head it, the
+                    level/water/bottom/wind facts and the facilities hang from
+                    its foot, so the facilities end flush with the gallery. */}
                 <aside
                   aria-label={t("spot.profileSection")}
-                  className="order-2 flex min-w-0 flex-col lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
+                  className="order-2 flex min-w-0 flex-col gap-6 lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
                 >
-                  {!desktopLayout && <SpotActions spot={spot} spotId={spotId} className="mb-5" />}
+                  <SpotConditionHints spot={spot} forecast={forecastSummary} inset={false} className="" />
                   <SpotProfileCard
                     spot={spot}
                     bestSeason={bestSeason}
                     facilities={facilities}
-                    className="lg:h-full"
+                    className="lg:flex-1"
                   />
                 </aside>
                   {spot.coords ? (
@@ -372,7 +346,7 @@ export default function SpotDetail() {
                       {mapReady ? (
                         <LocatorMapBoundary coords={spot.coords}>
                           <Suspense fallback={<MapPlaceholder />}>
-                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} />
+                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} windDir={forecastSummary?.hour?.dir ?? null} />
                           </Suspense>
                         </LocatorMapBoundary>
                       ) : (

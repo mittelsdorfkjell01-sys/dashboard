@@ -10,12 +10,12 @@ import type { Spot } from "../lib/types";
 /**
  * The spot's own actions: save, share, visited, plan a trip, suggest an edit.
  *
- * One row, rendered in exactly one place at a time — on desktop under the
- * community gallery, on phones at the head of the profile column. The page
- * picks the place with `useDesktopViewport`; this component is deliberately
- * NOT duplicated behind `hidden lg:flex` / `lg:hidden`, because a CSS-hidden
- * copy keeps its listeners and has already cost this app a bug where an
- * invisible desktop control swallowed taps meant for the mobile one.
+ * One row, rendered once: under the description in the Info tab's left
+ * column, at every width (2026-12-05 — before that it sat under the gallery
+ * on desktop and at the head of the profile column on phones). Never
+ * duplicate it behind `hidden lg:flex` / `lg:hidden`: a CSS-hidden copy keeps
+ * its listeners and has already cost this app a bug where an invisible
+ * desktop control swallowed taps meant for the mobile one.
  */
 export default function SpotActions({
   spot,
@@ -28,7 +28,7 @@ export default function SpotActions({
 }) {
   const { t } = useTranslation();
   return (
-    <div className={`flex flex-wrap items-center justify-center gap-2 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       <FavoriteButton spot={spot} />
       <ShareButton spot={spot} />
       {spotId && <VisitedButton spotId={spotId} />}
