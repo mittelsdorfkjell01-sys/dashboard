@@ -9,6 +9,7 @@
 # Keep this in sync with the runtime imports of app/ (minus the above).
 
 fastapi==0.165.0
+opentelemetry-api<1.46  # FastAPI 0.165 uses positional get_logger arguments.
 sqlalchemy==2.1.9
 geoalchemy2==0.21.0
 psycopg[binary]==3.3.9
