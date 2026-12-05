@@ -37,8 +37,8 @@ async function open(page: Page, query: string, withWaves = false) {
   await page.route(/\/spots\/[^/]+\/forecast(\?.*)?$/, (route) => route.fulfill({ json: forecastFromNow() }));
   await page.goto(`/map?${query}`);
   await expect(page.getByRole("group", { name: "Kartenmodus" })).toBeVisible();
-  // The field canvas exists once the map has loaded and listens for taps.
-  await expect(page.locator(".swd-pm .swd-pm-field")).toHaveCount(1);
+  // The map is ready once its style has loaded and it listens for taps.
+  await expect(page.locator(".swd-pm-ground[data-map-ready]")).toHaveCount(1);
   return errors;
 }
 
@@ -59,7 +59,8 @@ test("the wind opens as field and particles, a bare time slider and no legend", 
   const errors = await open(page, "mode=wind&lat=54&lon=10&z=9");
   await expect(page.getByRole("button", { name: "Wind", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".swd-pm-legend-float")).toHaveCount(0);
-  await expect(page.locator(".swd-pm-particles")).toHaveCount(1);
+  // Since 2026-12-05 field and particles are layers inside the map.
+  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", "field particles");
   await expect(page.getByRole("region", { name: "Zeit" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Abspielen" })).toHaveCount(0);
   // No values over the spots: the drawn marks carry none, nor does the list.
@@ -147,7 +148,7 @@ test("on the wind map a spot puts \"Zum Spot\" (Daten) into the tile, and a tap 
 
 test("waves are colour plus arrows in the direction of travel, without a legend", async ({ page }) => {
   await open(page, "mode=waves&lat=54&lon=5&z=8", true);
-  await expect(page.locator(".swd-pm-arrows")).toHaveCount(1);
+  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", "field arrows");
   // 2026-11-21: the wave legend is gone too.
   await expect(page.locator(".swd-pm-legend-float")).toHaveCount(0);
   await page.getByRole("button", { name: "Ebenen" }).click();
@@ -280,7 +281,7 @@ test("the forecast tile shows no coordinates or reading line and Jetzt jumps bac
 test("only=spots offers no mode switch; toggle=0 offers Wind and Wellen", async ({ page }) => {
   await mockBackend(page, undefined, true, { validTimes: HOURS });
   await page.goto("/map?mode=spots&only=spots&lat=54&lon=10&z=7");
-  await expect(page.locator(".swd-pm .swd-pm-field")).toHaveCount(1);
+  await expect(page.locator(".swd-pm-ground[data-map-ready]")).toHaveCount(1);
   await expect(page.getByRole("group", { name: "Kartenmodus" })).toHaveCount(0);
   await expect(page.locator("main.swd-pm")).toHaveClass(/is-spots/);
   // A wind link with only=spots still lands on the spots.
