@@ -53,27 +53,11 @@
 /* `.swd-pm` in front: maplibre-gl.css (6.19) sets `.maplibregl-map
    { position: relative }` and can load after this file; at equal weight it
    won, the surfaces collapsed to no height and no spot was drawn. */
-.swd-pm .swd-pm-ground,
-.swd-pm .swd-pm-names { position: absolute; inset: 0; }
-.swd-pm-names { pointer-events: none; z-index: 5; }
-.swd-pm-names .maplibregl-canvas { background: transparent; }
+.swd-pm .swd-pm-ground { position: absolute; inset: 0; }
 /* The water mask renders off-screen-ish: laid out (MapLibre needs a size)
-   but never seen or hit. */
+   but never seen or hit. Colour field, particles and arrows are no canvases
+   of their own since stage 2 (2026-12-05): custom layers in the ground map. */
 .swd-pm .swd-pm-mask { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
-
-/* The field canvases live inside the ground map's container, in this order. */
-.swd-pm .swd-pm-field,
-.swd-pm .swd-pm-particles,
-.swd-pm .swd-pm-arrows {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.swd-pm .swd-pm-field { z-index: 2; }
-.swd-pm .swd-pm-particles { z-index: 3; }
-.swd-pm .swd-pm-arrows { z-index: 4; }
 
 /* --- spot marks -------------------------------------------------------- */
 /* Since 2026-12-03 MapLibre draws the spots (spotLayers.ts / spotImages.ts,

@@ -3,10 +3,11 @@ import type { Spot } from "../lib/types";
 import { clusterSize } from "./spotImages";
 
 /**
- * The spots as MapLibre layers in the names map (2026-12-03), above the
- * colour field and below nothing. Until then they were DOM buttons that
+ * The spots as MapLibre layers (2026-12-03), above the colour field and
+ * the place names and below nothing. Before they were DOM buttons that
  * React re-projected on every camera frame (SpotMarks); MapLibre now moves
- * them with the map on its own. Keyboard and screen readers reach them
+ * them with the map on its own. Until 2026-12-05 they lived in a second,
+ * transparent names map; since stage 2 in the one map. Keyboard and screen readers reach them
  * through SpotKeyList, which lists what these layers show.
  *
  * Same behaviour as before: groups dissolve into single spots from shared

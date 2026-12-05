@@ -4,7 +4,7 @@ import { sportGlyphSrc } from "../lib/mapMarks";
 /**
  * The One Pin Rule's marks as map images (2026-12-03). Until then the spots
  * were DOM buttons re-projected on every camera frame; now MapLibre draws
- * them in the names map, and these canvases reproduce the former CSS pins
+ * them in the map itself, and these canvases reproduce the former CSS pins
  * exactly (`.swd-pm-dot`, `.swd-pm-cluster`, `.swd-pm-name`, removed from
  * public-map.css; `.swd-mark-selected` in index.css stays for the other maps).
  *
