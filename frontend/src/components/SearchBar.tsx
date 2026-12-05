@@ -325,7 +325,7 @@ export default function SearchBar({
             expanded || exiting ? "invisible" : ""
           }`}
         >
-          <span className="truncate">{summary || t("search.searchVerb")}</span>
+          <span data-fold-label className="truncate">{summary || t("search.searchVerb")}</span>
           <span className="grid h-7 w-7 shrink-0 place-items-center text-ink">
             <SearchIcon className="text-ui" />
           </span>
@@ -340,6 +340,7 @@ export default function SearchBar({
           }`}
         >
           <span
+            data-fold-label
             className={`flex-1 truncate text-body ${
               summary ? "font-medium text-ink" : "text-muted"
             }`}

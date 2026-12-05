@@ -14,6 +14,7 @@ import { SearchIcon } from "../lib/icons";
 import { Wordmark } from "./ui";
 import AccountMenu from "./AccountMenu";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
+import { playSearchFold } from "../lib/searchFold";
 import { useTranslation } from "react-i18next";
 
 const SearchBar = lazy(() => import("./SearchBar"));
@@ -23,8 +24,9 @@ const SearchBar = lazy(() => import("./SearchBar"));
  * hero (spot/region pages keep this). With `sticky`, it's fixed and turns into a
  * solid, slightly smaller sticky bar once the hero is scrolled past (~half a
  * viewport) — a translucent surface appears and the padding tightens. On the
- * landing, once scrolled a compact search entry docks in where the wordmark was:
- * a full-screen sheet on mobile, the expanding SearchBar overlay on desktop.
+ * landing, once scrolled the hero search folds into the header ("Zur Lupe
+ * falten", see lib/searchFold): the bare lupe on mobile (opens the full-screen
+ * sheet), the compact SearchBar pill on desktop (opens the expanding overlay).
  */
 export default function LandingHeader({
   left,
@@ -34,6 +36,7 @@ export default function LandingHeader({
   onMobileSearch,
   onLight = false,
   showMenu = false,
+  onDockedChange,
 }: {
   left?: ReactNode;
   /** `"body"` snaps the bar to the 1180px content column (spot page). */
@@ -51,6 +54,9 @@ export default function LandingHeader({
    *  error/not-found states). Switches the white hero tagline to a readable
    *  ink token so it doesn't vanish and fail colour contrast. */
   onLight?: boolean;
+  /** Landing only: reports the single dock point, so the page hides its hero
+   *  search at the exact moment the fold into the header begins. */
+  onDockedChange?: (docked: boolean) => void;
 }) {
   const { t } = useTranslation();
   // The hardening is a *triggered, time-based* animation, not coupled to scroll
@@ -147,6 +153,77 @@ export default function LandingHeader({
     };
   }, [sticky]);
 
+  useEffect(() => {
+    onDockedChange?.(docked);
+  }, [docked, onDockedChange]);
+
+  // "Zur Lupe falten": on dock, an inert copy of the hero search folds onto the
+  // header target (mobile lupe / desktop pill). The target itself shows at once
+  // and the copy folds in *under* it (the fold layer sits below the row); only
+  // the desktop pill's text label waits until the fold has landed. Un-docking is instant both ways —
+  // no copy, target hidden — so the wordmark gliding back to centre never
+  // crosses a visible control. Reduced motion, a reload mid-page or a hard
+  // flick past the bar skip the fold.
+  const foldLayerRef = useRef<HTMLDivElement>(null);
+  const mobileTargetRef = useRef<HTMLButtonElement>(null);
+  const desktopTargetRef = useRef<HTMLDivElement>(null);
+  const [foldLanded, setFoldLanded] = useState(false);
+  useEffect(() => {
+    if (!sticky) return;
+    if (!docked) {
+      setFoldLanded(false);
+      return;
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let live = true;
+    let frame = 0;
+    let tries = 0;
+    let fold: ReturnType<typeof playSearchFold> = null;
+    const start = () => {
+      frame = 0;
+      const layer = foldLayerRef.current;
+      const target = desktop ? desktopTargetRef.current : mobileTargetRef.current;
+      // The desktop pill is lazy and mounts with the dock on a direct jump, so
+      // its first frame can still be the Suspense placeholder. Wait a few
+      // frames for the real pill (a button) so the fold lands on its size.
+      if (desktop && !target?.querySelector("button") && tries < 10) {
+        tries += 1;
+        frame = window.requestAnimationFrame(start);
+        return;
+      }
+      const source = [...document.querySelectorAll<HTMLElement>("[data-landing-search-fold] button")].find(
+        (button) => button.getBoundingClientRect().width > 0,
+      );
+      fold =
+        !reduce && layer && target && source ? playSearchFold(layer, source, target, desktop ? "pill" : "glyph") : null;
+      if (!fold) {
+        setFoldLanded(true);
+        return;
+      }
+      const landed = fold;
+      landed.finished.then(
+        () => {
+          if (!live) return;
+          setFoldLanded(true);
+          landed.handOff();
+        },
+        () => undefined,
+      );
+    };
+    start();
+    return () => {
+      live = false;
+      if (frame) window.cancelAnimationFrame(frame);
+      fold?.cancel();
+    };
+  }, [sticky, docked, desktop]);
+  // Target visibility: instant both ways — shown and clickable the moment the
+  // bar docks, gone the moment it un-docks.
+  const targetStyle = (): CSSProperties => ({
+    opacity: docked ? 1 : 0,
+    pointerEvents: docked ? "auto" : "none",
+  });
+
   // The frosted surface: desktop ramps with `progress`; mobile is a 0/1 driven
   // by `docked` and eased by the touch-only CSS transition on the element.
   const surfaceOpacity = desktop ? Math.min(1, progress * 3) : docked ? 1 : 0;
@@ -191,6 +268,10 @@ export default function LandingHeader({
           data-mobile-solid-header
         />
       )}
+      {/* Fold layer: holds the short-lived copy of the hero search while it
+          folds into the bar. Under the row, so the gliding wordmark (z-10)
+          passes over it. */}
+      {sticky && <div ref={foldLayerRef} aria-hidden className="pointer-events-none absolute inset-0" />}
 
       <div
         className={`relative mx-auto px-4 ${innerWidth} ${
@@ -271,20 +352,19 @@ export default function LandingHeader({
               </Link>
             )}
 
-            {/* Desktop: the compact search fades into the centre once docked,
-                after the wordmark has glided clear — the same triggered, time-
-                based hand-off the mobile lupe uses (see below), so the desktop
-                and mobile motion match. Only mounted once the hero starts
-                receding (`progress > 0`) so it is not a second, hidden "Suchen"
-                control sitting in the DOM while the hero is at rest. */}
+            {/* Desktop: the hero bar folds into this compact pill in the centre
+                once docked (see the fold above); the pill itself only shows
+                when the fold lands. Only mounted once the hero starts receding
+                (`progress > 0`) so it is not a second, hidden "Suchen" control
+                sitting in the DOM while the hero is at rest. */}
             {sticky && desktop && progress > 0 && (
               <div
-                className="absolute hidden sm:block"
-                style={{
-                  opacity: docked ? 1 : 0,
-                  pointerEvents: docked ? "auto" : "none",
-                  transition: docked ? "opacity 260ms ease 140ms" : "opacity 0s",
-                }}
+                ref={desktopTargetRef}
+                // The pill's label waits for the fold to land, then fades in.
+                className={`absolute hidden sm:block [&_[data-fold-label]]:transition-opacity ${
+                  foldLanded ? "" : "[&_[data-fold-label]]:opacity-0"
+                }`}
+                style={targetStyle()}
               >
                 <Suspense fallback={<div aria-hidden className="h-10 w-48 rounded-card bg-surface shadow-card" />}>
                   <SearchBar variant="pill" />
@@ -295,22 +375,15 @@ export default function LandingHeader({
 
           {/* Mobile: a bare magnifying-glass icon — same de-chromed treatment as
               ResultsHeader's (no teal fill/box), in the ink token so it stays
-              readable on the hardened white bar — fades in where the wordmark
-              was as the bar hardens. */}
+              readable on the hardened white bar. The hero pill folds into it on
+              dock (see the fold above); it shows once the fold lands. */}
           {onMobileSearch && (
             <button
+              ref={mobileTargetRef}
               type="button"
               onClick={(event) => onMobileSearch(event.currentTarget)}
               aria-label={t("header.openSearch")}
-              // Docking: fade in after a short delay, once the wordmark has
-              // begun gliding clear of centre. Un-docking: disappear instantly,
-              // so the slow wordmark returning to centre never passes over a
-              // still-visible lupe (it sits behind the z-10 wordmark).
-              style={{
-                opacity: docked ? 1 : 0,
-                pointerEvents: docked ? "auto" : "none",
-                transition: docked ? "opacity 260ms ease 140ms" : "opacity 0s",
-              }}
+              style={targetStyle()}
               className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center text-ink active:scale-[0.97] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:hidden"
             >
               <SearchIcon className="text-lead" />

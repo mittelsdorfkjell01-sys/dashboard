@@ -135,9 +135,10 @@ export default function Landing() {
   // opening: the visitor stays exactly where they were and, on close, keeps
   // scrolling from that same point.
   const [searchOpen, setSearchOpen] = useState(false);
-  // Mobile: once the hero search pill reaches the header line it must vanish —
-  // the docked header lupe takes over — instead of scrolling up over the fixed
-  // bar. Triggered at the same sentinel/point as the header hardening.
+  // Once the hero search reaches the header line it hands over to the header:
+  // it folds into the lupe (mobile) / compact pill (desktop) instead of
+  // scrolling up over the fixed bar. The header reports its single dock point
+  // (`onDockedChange`), so the hide and the fold start in the same commit.
   const [heroSearchDocked, setHeroSearchDocked] = useState(false);
   const [mobileSearchLoaded, setMobileSearchLoaded] = useState(false);
   const mobileSearchTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -165,21 +166,6 @@ export default function Landing() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Mobile only: watch the same header sentinel and fade the hero search pill
-  // out the moment it reaches the header line, so it disappears into the
-  // hardening bar (which shows the lupe) instead of scrolling up over it.
-  useEffect(() => {
-    const nativeTouch = window.matchMedia("(pointer: coarse) and (hover: none)").matches;
-    if (!nativeTouch || !("IntersectionObserver" in window)) return;
-    const sentinel = document.querySelector<HTMLElement>("[data-landing-header-sentinel]");
-    if (!sentinel) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setHeroSearchDocked(!entry.isIntersecting),
-      { rootMargin: "-84px 0px 0px 0px", threshold: 0 },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, []);
   // First paint is a bounded bundle: 24 alphabetic cards plus any curated hero
   // records. The 500-row catalogue is fetched only after the visitor asks to
   // browse/filter/sort it, keeping payload, DB serialization and React work off
@@ -251,7 +237,7 @@ export default function Landing() {
     // only (see index.css) — the start page's dark type is the switch blue,
     // every other page keeps the warm near-black.
     <div className="landing-ink relative">
-      <LandingHeader sticky showMenu onMobileSearch={openSearch} />
+      <LandingHeader sticky showMenu onMobileSearch={openSearch} onDockedChange={setHeroSearchDocked} />
 
       {/* 1 — Hero screen. The hero image sits at z-0 (a positioned descendant, so
           it paints above the page's white background but below the search bar).
@@ -278,9 +264,11 @@ export default function Landing() {
         <div className="flex justify-center px-4 pb-32 sm:absolute sm:inset-0 sm:items-center sm:px-6 sm:pb-0">
           <div id="landing-search" className="relative z-modal w-full max-w-content">
             <span data-landing-header-sentinel aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" />
-            {/* Mobile pill; hidden (kept in layout) while the sheet is open. It
-                disappears immediately at the header line so it cannot overlap it. */}
+            {/* Mobile pill; hidden (kept in layout) while the sheet is open. At
+                the header line it disappears at once and an inert copy folds
+                into the header lupe (`data-landing-search-fold`, LandingHeader). */}
             <div
+              data-landing-search-fold
               className={`sm:hidden ${searchOpen ? "invisible" : ""} ${
                 heroSearchDocked
                   ? "invisible pointer-events-none opacity-0"
@@ -289,7 +277,13 @@ export default function Landing() {
             >
               <MobileSearchTrigger onClick={openSearch} label={t("search.searchNow")} />
             </div>
-            <div className="hidden sm:block">
+            {/* Desktop bar: same hand-off, folding into the header pill. */}
+            <div
+              data-landing-search-fold
+              className={`hidden sm:block ${
+                heroSearchDocked ? "invisible pointer-events-none" : ""
+              }`}
+            >
               {desktopSearch && (
                 <Suspense fallback={<div aria-hidden className="h-14 w-full rounded-card bg-surface/90 shadow-float" />}>
                   <SearchBar />

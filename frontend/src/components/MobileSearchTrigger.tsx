@@ -38,7 +38,7 @@ export default function MobileSearchTrigger({
       className={`flex min-h-11 w-full items-center justify-center gap-2.5 rounded-card border border-line bg-surface text-ink shadow-float transition-transform active:scale-[0.99] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${compact ? "px-4 py-2.5" : "px-6 py-4"}`}
     >
       <SearchIcon className={`shrink-0 ${compact ? "text-body" : "text-lead"}`} />
-      <span className={`font-medium ${compact ? "text-ui" : "text-body"}`}>{label}</span>
+      <span data-fold-label className={`font-medium ${compact ? "text-ui" : "text-body"}`}>{label}</span>
     </button>
   );
 }
