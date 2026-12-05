@@ -1,0 +1,348 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "galicia",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "galicia-laxe-soesto",
+        "name": "Laxe – Praia de Soesto",
+        "location": [
+          -9.02023,
+          43.21421
+        ],
+        "best_wind_directions": [
+          "SE"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen an der Freizeitanlage beim Rego de Soesto."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut nationalem Strandprofil."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Toiletten laut nationalem Strandprofil. Saisonbetrieb prüfen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Soesto",
+            "Praia de Soesto",
+            "Playa de Soesto"
+          ],
+          "description": "Soesto fängt Nordwestdünung an der offenen Costa da Morte auf. Über den Sandbänken entstehen kräftige Links- und Rechtswellen, die bei leichtem Südostwind sauberer laufen können. Wenn die Dünung an geschützteren Stränden klein bleibt, kann Soesto noch Wellen haben. Der Kartenpunkt liegt am sandseitigen Ende des Zugangs vom Parkplatz am Rego de Soesto.",
+          "description_en": "Soesto picks up northwesterly swell on the exposed Costa da Morte. Powerful lefts and rights break over the sandbanks and may clean up in a light southeasterly. Soesto can still have waves when more sheltered beaches are small. The pin marks where the access from the car park by the Rego de Soesto reaches the sand.",
+          "safety_notice": "Soesto hat Sandgrund und kräftige Brandung. In der Bucht treten Strömungen auf. Je nach Wasserstand ändern sich flache Sandbänke und der verfügbare Ausstieg. Abstand zu anderen Surfenden und zu den felsigen Buchträndern halten. Vor dem Einstieg die Sets und den Rückweg beobachten.",
+          "safety_notice_en": "Soesto has a sandy bottom and powerful surf. Currents occur in the bay, and the tide changes shallow sandbanks and available exits. Keep clear of the rocky ends of the bay and give other surfers room. Watch the sets and identify your way back before entering."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/LaxePraiaSoeste_2014-09.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:LaxePraiaSoeste_2014-09.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Mussklprozz",
+          "delivery": "hotlinked",
+          "width": 4288,
+          "height": 2650,
+          "focal": {
+            "x": 50,
+            "y": 52
+          },
+          "focal_mobile": {
+            "x": 51,
+            "y": 55
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T23:53:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://turismolaxe.gal/mar/playas/?lang=es",
+          "title": "Soesto im Strandprofil von Laxe",
+          "publisher": "Turismo de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Amtlicher Name Soesto.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://turismolaxe.gal/mar/playas/?lang=es",
+          "title": "Soesto im Strandprofil von Laxe",
+          "publisher": "Turismo de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Soesto gehört zu Laxe in Galicien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://turismolaxe.gal/mar/playas/?lang=es",
+          "title": "Soesto im Strandprofil von Laxe",
+          "publisher": "Turismo de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Die Stadt führt den Strand als Playa de Soesto.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://turismolaxe.gal/mar/playas/?lang=es",
+          "title": "Soesto im Strandprofil von Laxe",
+          "publisher": "Turismo de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Stadt nennt Surf und Bodyboard ganzjährig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://turismolaxe.gal/mar/playas/?lang=es",
+          "title": "Soesto im Strandprofil von Laxe",
+          "publisher": "Turismo de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Atlantikbucht an der Costa da Morte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://turismolaxe.gal/mar/playas/?lang=es",
+          "title": "Soesto im Strandprofil von Laxe",
+          "publisher": "Turismo de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Stadt beschreibt die Wellen als oft kräftig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://turismolaxe.gal/mar/playas/?lang=es",
+          "title": "Soesto im Strandprofil von Laxe",
+          "publisher": "Turismo de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Stadtprofil belegt stärkere offene Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://blog.turismo.gal/as-mellores-praias-para-practicar-surf-en-galicia/",
+          "title": "As mellores praias para practicar surf en Galicia",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Regionale Tourismusbehörde nennt Soesto eines der konstantesten Wellenreviere der Costa da Morte und hebt die kräftigen Wellen hervor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://blog.turismo.gal/as-mellores-praias-para-practicar-surf-en-galicia/",
+          "title": "As mellores praias para practicar surf en Galicia",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Kräftige Wellen auf einem exponierten Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://blog.turismo.gal/as-mellores-praias-para-practicar-surf-en-galicia/",
+          "title": "As mellores praias para practicar surf en Galicia",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Feiner Sand am offenen Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://blog.turismo.gal/as-mellores-praias-para-practicar-surf-en-galicia/",
+          "title": "As mellores praias para practicar surf en Galicia",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Offene Bucht und vergleichsweise konstante kräftige Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://blog.turismo.gal/as-mellores-praias-para-practicar-surf-en-galicia/",
+          "title": "As mellores praias para practicar surf en Galicia",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Regionaler Beleg für den sportlichen Charakter in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://turismolaxe.gal/wp-content/uploads/2018/08/LIBRO-SENDERISMO-1.pdf#page=17",
+          "title": "Senderismo en el Ayuntamiento de Laxe – Soesto",
+          "publisher": "Concello de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Gemeindeführer dokumentiert Zugang bei Freizeitanlage, Rego und Holzweg. Die Sandkante wurde im Luftbild abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://turismolaxe.gal/wp-content/uploads/2018/08/LIBRO-SENDERISMO-1.pdf#page=17",
+          "title": "Senderismo en el Ayuntamiento de Laxe – Soesto",
+          "publisher": "Concello de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Gemeindeführer warnt ausdrücklich vor Strömungen und beschreibt den hohen Zuspruch durch Surfer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://turismolaxe.gal/wp-content/uploads/2018/08/LIBRO-SENDERISMO-1.pdf#page=17",
+          "title": "Senderismo en el Ayuntamiento de Laxe – Soesto",
+          "publisher": "Concello de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Der Gemeindeführer stützt die Hinweise auf Strömungen und gemeinsame Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://turismolaxe.gal/wp-content/uploads/2018/08/LIBRO-SENDERISMO-1.pdf#page=17",
+          "title": "Senderismo en el Ayuntamiento de Laxe – Soesto",
+          "publisher": "Concello de Laxe",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Die unabhängig publizierte Ansicht zeigt denselben Buchtbogen und dieselbe Landzunge von der Gegenseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9.025,43.2105,-9.016,43.2175&bboxSR=4326&imageSR=4326&size=900,700&format=jpg&f=image",
+          "title": "Luftbild Soesto – Zugang am Rego",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Der Marker liegt dort, wo der kurze Weg vom Parkplatz über den Bach auf die Sandfläche führt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9.025,43.2105,-9.016,43.2175&bboxSR=4326&imageSR=4326&size=900,700&format=jpg&f=image",
+          "title": "Luftbild Soesto – Zugang am Rego",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Bucht, Rego und Uferwiese gleichen die sichtbaren Landschaftsmerkmale des Fotos ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.spain.info/es/playa/soesto/",
+          "title": "Playa de Soesto",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Nationales Strandprofil bestätigt öffentlichen Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/es/playa/soesto/",
+          "title": "Playa de Soesto",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Duschen sind gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/es/playa/soesto/",
+          "title": "Playa de Soesto",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Toiletten sind gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://surf-seeker.com/spots/soesto-laxe",
+          "title": "Soesto – Break info",
+          "publisher": "Surf Seeker",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Der Guide nennt Südost als günstigen ablandigen Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://surf-seeker.com/spots/soesto-laxe",
+          "title": "Soesto – Break info",
+          "publisher": "Surf Seeker",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Kräftige Wellen und Strömung stützen die Einstufung für Fortgeschrittene.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://surf-seeker.com/spots/soesto-laxe",
+          "title": "Soesto – Break info",
+          "publisher": "Surf Seeker",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Dokumentiert linke und rechte Sandbankwellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-seeker.com/spots/soesto-laxe",
+          "title": "Soesto – Break info",
+          "publisher": "Surf Seeker",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Nordwestdünung, Südostwind und Linke/Rechte sind dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-seeker.com/spots/soesto-laxe",
+          "title": "Soesto – Break info",
+          "publisher": "Surf Seeker",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Beleg für Wellenrichtung und Südostwind in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-seeker.com/spots/soesto-laxe",
+          "title": "Soesto – Break info",
+          "publisher": "Surf Seeker",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Guide nennt Strömungen und flache Stellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-seeker.com/spots/soesto-laxe",
+          "title": "Soesto – Break info",
+          "publisher": "Surf Seeker",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Guide belegt Strömungen und flache Stellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:LaxePraiaSoeste_2014-09.jpg",
+          "title": "LaxePraiaSoeste 2014-09.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Eigenes Foto von Mussklprozz, CC BY-SA 4.0. Erkennbar sind Buchtrundung, Rego und Punta do Catasol.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

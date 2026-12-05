@@ -1,0 +1,393 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cantabria-los-locos",
+        "name": "Suances – Los Locos",
+        "region_slug": "cantabria",
+        "location": [
+          -4.04617,
+          43.44015
+        ],
+        "sports": [
+          "surf"
+        ],
+        "facing": 290,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "E",
+          "SE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true
+          },
+          "shower": {
+            "available": true
+          },
+          "food": {
+            "available": true
+          },
+          "school": {
+            "available": true,
+            "note": "Escuela de Surf Los Locos auf der Landzunge zwischen Los Locos und La Concha."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Los Locos",
+            "Playa de los Locos",
+            "Los Locos Suances"
+          ],
+          "description": "Los Locos liegt unter den Klippen von Suances und öffnet sich nach Westnordwest. Nordwestdünung bildet über wechselnden Sandbänken mehrere linke und rechte Peaks. An den Rändern liegen Felsplatten. Ost- bis Südostwind kommt vom Land. Revierführer nennen niedrigen bis mittleren Wasserstand, wobei die passende Tide von der Lage der Sandbänke abhängt. Im Herbst und Winter trifft häufiger kräftige Dünung auf den Strand. Die Haupttreppe liegt beim Restaurant El Caserío. Oberhalb gibt es Parkplätze und eine Surfschule.",
+          "description_en": "Los Locos lies below the cliffs of Suances and faces west-northwest. Northwest swell produces several lefts and rights over shifting sandbanks. There are rock shelves along the edges. Easterly to southeasterly winds blow from the land. Spot guides list low to mid tide, though the best tide depends on where the sandbanks are. Stronger swell reaches the beach more often in autumn and winter. The main stairs are by the El Caserío restaurant. Parking and a surf school are above the beach.",
+          "safety_notice": "Bei kräftiger Brandung können starke Rück- und Querströmungen entstehen. Zwischen den Sandflächen und an den Klippenrändern liegen Felsen. Bei Hochwasser kann der Strand in zwei Abschnitte geteilt sein. Gute Wellen ziehen viele Surfende an. Flaggen, täglich markierte Bade- und Schulzonen und den Rückweg zur Haupttreppe vor dem Einstieg prüfen.",
+          "safety_notice_en": "Strong surf can create powerful rips and cross-currents. Rocks lie between patches of sand and along the cliff edges. At high tide the beach can split into two sections. Good waves draw many surfers. Before entering, check the flags, the bathing and lesson zones marked that day, and the route back to the main stairs."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Playa_de_los_Locos_-_Suances_-_Spain.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_los_Locos_-_Suances_-_Spain.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Javier Perez Montes",
+          "delivery": "hotlinked",
+          "width": 4308,
+          "height": 2872,
+          "focal": {
+            "x": 65,
+            "y": 51
+          },
+          "focal_mobile": {
+            "x": 66,
+            "y": 52
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T16:12:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://turismo.suances.es/nuestras-playas/los-locos/",
+          "title": "Playa de Los Locos und Surfreserve",
+          "publisher": "Turismo Suances",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Amtlicher Name des Strandes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://turismo.suances.es/nuestras-playas/los-locos/",
+          "title": "Playa de Los Locos und Surfreserve",
+          "publisher": "Turismo Suances",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Playa de Los Locos ist der amtliche Kurzname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://turismo.suances.es/nuestras-playas/los-locos/",
+          "title": "Playa de Los Locos und Surfreserve",
+          "publisher": "Turismo Suances",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Als Surfreserve geführt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://turismo.suances.es/nuestras-playas/los-locos/",
+          "title": "Playa de Los Locos und Surfreserve",
+          "publisher": "Turismo Suances",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Surfreserve mit mehreren eigenständigen Sandbank-Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://turismo.suances.es/nuestras-playas/los-locos/",
+          "title": "Playa de Los Locos und Surfreserve",
+          "publisher": "Turismo Suances",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Surfstrand mit Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/es/playa/locos/",
+          "title": "Inventar der Playa de Los Locos",
+          "publisher": "Spain.info / Turespaña",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Kantabrische Küste am Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.spain.info/es/playa/locos/",
+          "title": "Inventar der Playa de Los Locos",
+          "publisher": "Spain.info / Turespaña",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Offener Strand mit kräftigem Wellengang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.spain.info/es/playa/locos/",
+          "title": "Inventar der Playa de Los Locos",
+          "publisher": "Spain.info / Turespaña",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Strandparkplätze im Inventar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/es/playa/locos/",
+          "title": "Inventar der Playa de Los Locos",
+          "publisher": "Spain.info / Turespaña",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Duschen und Fußduschen im Inventar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.049,43.437,-4.042,43.442&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Los Locos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Punkt am Fuß des nördlichen Zugangs im Vergleich mit örtlicher Hauptzugangsangabe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.049,43.437,-4.042,43.442&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Los Locos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Westnordwest aus Strandverlauf im Orthofoto, etwa 290°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://cadenaser.com/cantabria/2026/07/10/el-ayuntamiento-de-suances-cierra-uno-de-los-accesos-a-la-playa-de-los-locos-ser-torrelavega/",
+          "title": "Bürgermeister zum Hauptzugang El Caserío",
+          "publisher": "Cadena SER",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Der Bürgermeister bezeichnet die Treppe neben El Caserío als Hauptzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://cadenaser.com/cantabria/2026/07/10/el-ayuntamiento-de-suances-cierra-uno-de-los-accesos-a-la-playa-de-los-locos-ser-torrelavega/",
+          "title": "Bürgermeister zum Hauptzugang El Caserío",
+          "publisher": "Cadena SER",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Treppenzugang neben El Caserío.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://cadenaser.com/cantabria/2026/07/10/el-ayuntamiento-de-suances-cierra-uno-de-los-accesos-a-la-playa-de-los-locos-ser-torrelavega/",
+          "title": "Bürgermeister zum Hauptzugang El Caserío",
+          "publisher": "Cadena SER",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "The mayor identifies the stairs by El Caserío as the main access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://suances.es/la-playa-de-los-locos-mejora-sus-accesos-con-unas-nuevas-escaleras/",
+          "title": "Gemeindemitteilung zu den Treppen und Hochwasser",
+          "publisher": "Ayuntamiento de Suances",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Bei Hochwasser kann der Strand in zwei Teile getrennt sein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://suances.es/la-playa-de-los-locos-mejora-sus-accesos-con-unas-nuevas-escaleras/",
+          "title": "Gemeindemitteilung zu den Treppen und Hochwasser",
+          "publisher": "Ayuntamiento de Suances",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "At high tide the beach can split in two.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/los-locos",
+          "title": "Revierprofil Los Locos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Wechselnde Sandbänke, Felsplatten separat mit Luftbild und Spotführer abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/los-locos",
+          "title": "Revierprofil Los Locos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Unter anderem Südostwind und NW-Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/los-locos",
+          "title": "Revierprofil Los Locos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "NW-Dünung und mehrere linke und rechte Sandbank-Peaks. Tidewirkung abhängig von den Bänken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/los-locos",
+          "title": "Revierprofil Los Locos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Multiple left and right sandbank peaks and the influence of the tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/los-locos",
+          "title": "Revierprofil Los Locos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Hohe Auslastung bei guten Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://surf-cams.com/spot/los-locos",
+          "title": "Wellen, Wind, Tide und Gefahren",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Sand und Felsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://surf-cams.com/spot/los-locos",
+          "title": "Wellen, Wind, Tide und Gefahren",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Ost bis Süd werden genannt. Schnittmenge der Details mit weiteren Guides: E und SE.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/los-locos",
+          "title": "Wellen, Wind, Tide und Gefahren",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Geringer bis mittlerer Tidenstand und Wind aus östlichem bis südlichem Sektor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/los-locos",
+          "title": "Wellen, Wind, Tide und Gefahren",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Low to mid tide and offshore winds from easterly to southerly directions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/los-locos",
+          "title": "Wellen, Wind, Tide und Gefahren",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Rückströmung, Fels und hohes Aufkommen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/los-locos",
+          "title": "Wellen, Wind, Tide und Gefahren",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Rips, rocks and crowds.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfseek.co/surf/spain/suances-and-the-west/los-locos",
+          "title": "Saison und Bedingungen in Los Locos",
+          "publisher": "Surfseek",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Guide dokumentiert das Saisonfenster September bis April und SE-Offshore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfseek.co/surf/spain/suances-and-the-west/los-locos",
+          "title": "Saison und Bedingungen in Los Locos",
+          "publisher": "Surfseek",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "September to April and southeast offshore wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://transparencia.aytosuances.com/wp-content/uploads/2026/09/Ordenanza-reguladora-del-Uso-y-Aprovechamiento-de-las-Playas-del-termino-municipal-de-Suances-2026-BOC-NUM-164.pdf#page=14",
+          "title": "Strandordnung 2026 für Bade- und Surfzonen",
+          "publisher": "Boletín Oficial de Cantabria",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Täglich markierte Bade- und Schulzonen und flaggenabhängige Regelung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://transparencia.aytosuances.com/wp-content/uploads/2026/09/Ordenanza-reguladora-del-Uso-y-Aprovechamiento-de-las-Playas-del-termino-municipal-de-Suances-2026-BOC-NUM-164.pdf#page=14",
+          "title": "Strandordnung 2026 für Bade- und Surfzonen",
+          "publisher": "Boletín Oficial de Cantabria",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Flag-dependent rules and marked bathing and lesson zones in the 2026 bylaw.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://surfloslocos.com/localizacion/",
+          "title": "Standort der Surfschule",
+          "publisher": "Escuela de Surf Los Locos",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Anbieter befindet sich auf der Landzunge zwischen den beiden Stränden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://caserio.com/?page_id=482",
+          "title": "Restaurant am Hauptzugang",
+          "publisher": "El Caserío",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Restaurant mit Adresse unmittelbar oberhalb des Einstiegs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_los_Locos_-_Suances_-_Spain.jpg",
+          "title": "Originalaufnahme von Playa de Los Locos",
+          "publisher": "Wikimedia Commons / Javier Perez Montes",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Motiv und Urheber überprüft. CC BY-SA 4.0. Foto zeigt den tatsächlichen Strand mit Felsblöcken am Klippenfuß und Blick über die Brandung.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

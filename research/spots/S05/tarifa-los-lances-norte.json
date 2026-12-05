@@ -1,0 +1,387 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "tarifa-los-lances-norte",
+        "name": "Tarifa – Los Lances Norte",
+        "region_slug": "tarifa",
+        "location": [
+          -5.63774,
+          36.04504
+        ],
+        "facing": 215,
+        "sports": [
+          "kitesurf",
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "W",
+          "WSW",
+          "SW"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Öffentlicher Parkplatz Los Carriles an der N-340."
+          },
+          "food": {
+            "available": true,
+            "note": "Strandlokal Agua am Zugang Los Carriles."
+          },
+          "school": {
+            "available": true,
+            "note": "Ausgewiesene Schulbereiche am Nordstrand. Saison und Anbieter vorab prüfen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Los Lances Norte",
+            "Playa de los Lances Norte",
+            "Los Lances – Agua",
+            "Los Carriles"
+          ],
+          "description": "Los Lances Norte ist der offene Sandstrand nordwestlich von Tarifa zwischen der Mündung des Río Jara und Arte Vida. Vor dem nach Südwesten ausgerichteten Strand bringt Poniente vom Atlantik Kabbel und bei Dünung Brandung. Bei östlichem Levante kann das Wasser glatter sein, während der Wind seitlich ablandig einfällt. Der Zugang bei Agua führt vom Parkplatz Los Carriles über einen Steg zum Sand. Der kommunale Strandplan teilt den Küstenabschnitt in Bade-, Schul- und Wassersportbereiche ein. Das Strandlokal Agua liegt am Zugang.",
+          "description_en": "Los Lances Norte is the exposed sandy beach northwest of Tarifa, between the mouth of the Río Jara and Arte Vida. In front of this southwest-facing beach, an Atlantic Poniente brings chop and, when there is swell, breaking waves. In an easterly Levante, the water can be smoother while the wind blows cross-offshore. A boardwalk leads from Los Carriles car park to the sand by Agua. The municipal beach plan divides this stretch into swimming, school and watersports areas. The Agua beach bar is by the access point.",
+          "safety_notice": "Levante kann böig vom Land aufs Meer wehen. Bei ablandigem Wind ohne abgesicherte Rückkehr an Land bleiben. Bei Atlantikdünung auf Uferbrandung und Strömung achten. Wenn viele Kites und Schulen am Wasser sind, Start- und Landebereiche mit Abstand passieren. Bade- und ausschließliche Schulzonen freihalten und die aktuell ausgeschilderte Ein- und Ausfahrt nutzen. In der geschützten Lagune ist Wassersport verboten.",
+          "safety_notice_en": "The Levante can blow offshore in gusts. Stay ashore in offshore wind unless you have a safe means of returning. In an Atlantic swell, watch for shorebreak and currents. When many kiters and schools are on the water, keep clear of launch and landing areas. Stay out of swimming and school-only zones and use the currently signed access channel. Watersports are prohibited in the protected lagoon."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Zugang zum Strand bei Agua vom Parkplatz Los Carriles. Ein- und Ausfahrt ausschließlich über den aktuell ausgeschilderten Kite-Bereich. Schulzonen freihalten.",
+            "hazards": "Böiger ablandiger Levante, Uferbrandung, Strömung und reger Schul- und Kitebetrieb.",
+            "local_rules": "Nur im ausgeschilderten Bereich für freies Kiten. In der Lagune ist Wassersport verboten."
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Sandzugänge an Los Lances Norte. Der Strandplan führt getrennte Kanäle. Freigabe am gewählten Abschnitt prüfen.",
+            "hazards": "Ablandiger Levante und Uferbrandung, Bade- und Wassersportbetrieb."
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=7",
+          "title": "Plan de Playas 2024–2027 – Los Lances Norte",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Amtlicher Strandname Los Lances Norte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=7",
+          "title": "Plan de Playas 2024–2027 – Los Lances Norte",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Los Lances Norte, Agua und Los Carriles.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=7",
+          "title": "Plan de Playas 2024–2027 – Los Lances Norte",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Amtlich beschriebener Zugang a15 bei Agua am Parkplatz Los Carriles. UTM ins WGS84 übertragen und Marker am Sand anhand des Orthofotos gesetzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=7",
+          "title": "Plan de Playas 2024–2027 – Los Lances Norte",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Öffentlicher Parkplatz Los Carriles.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=7",
+          "title": "Plan de Playas 2024–2027 – Los Lances Norte",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Chiringuito Agua am Zugang a15.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=7",
+          "title": "Plan de Playas 2024–2027 – Los Lances Norte",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Zugang a15 mit Steg und Parkplatz Los Carriles.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=7",
+          "title": "Plan de Playas 2024–2027 – Los Lances Norte",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Boardwalk a15 and Los Carriles public car park.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=11",
+          "title": "Plan de Playas 2024–2027 – Lances Norte, Zonierung",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Ausgewiesene Schulbereiche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=11",
+          "title": "Plan de Playas 2024–2027 – Lances Norte, Zonierung",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Der Plan führt einen Kanal für Windsurfschulen und getrennte Nutzungen. Keine pauschale Freigabe für den Zugang bei Agua.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=11",
+          "title": "Plan de Playas 2024–2027 – Lances Norte, Zonierung",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Strandplan unterscheidet Schul- und Wassersportbereiche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=11",
+          "title": "Plan de Playas 2024–2027 – Lances Norte, Zonierung",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Beach plan distinguishes school and watersports areas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=11",
+          "title": "Plan de Playas 2024–2027 – Lances Norte, Zonierung",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Ausgewiesene Schulbereiche und getrennte Kanäle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=11",
+          "title": "Plan de Playas 2024–2027 – Lances Norte, Zonierung",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Designated school areas and separate channels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-5.644,36.039,-5.631,36.052&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Zugangs Los Carriles",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Sandseitiger Orientierungspunkt am Zugang Agua. Kein amtlicher Kanalmarker.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-5.644,36.039,-5.631,36.052&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Zugangs Los Carriles",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Ufernormale etwa 215°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/playa-de-los-lances-4/255035",
+          "title": "Playa de los Lances – Nutzungen und Schutz",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Atlantikstrand an der Straße von Gibraltar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/playa-de-los-lances-4/255035",
+          "title": "Playa de los Lances – Nutzungen und Schutz",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Feiner weißer Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/playa-de-los-lances-4/255035",
+          "title": "Playa de los Lances – Nutzungen und Schutz",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Behördlich beschriebene Wind- und Kitesurfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/playa-de-los-lances-4/255035",
+          "title": "Playa de los Lances – Nutzungen und Schutz",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Wassersport im Bereich der Lagune untersagt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/playa-de-los-lances-4/255035",
+          "title": "Playa de los Lances – Nutzungen und Schutz",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Watersports prohibited in the lagoon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.juntadeandalucia.es/medioambiente/portal/web/ventanadelvisitante/detalle-buscador-mapa/-/asset_publisher/Jlbxh2qB3NwR/content/playa-de-los-lances-4/255035",
+          "title": "Playa de los Lances – Nutzungen und Schutz",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Verbot in der geschützten Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://matos-tarifa.com/es/guia-tarifa/spots-kitesurf/",
+          "title": "Guía de los Spots de Kitesurf",
+          "publisher": "Matos Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Freeride am Nordstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://matos-tarifa.com/es/guia-tarifa/spots-kitesurf/",
+          "title": "Guía de los Spots de Kitesurf",
+          "publisher": "Matos Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Bei variablem Wind und gemeinsam genutzten Zugängen redaktionell Advanced für selbstständige Fahrende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://matos-tarifa.com/es/guia-tarifa/spots-kitesurf/",
+          "title": "Guía de los Spots de Kitesurf",
+          "publisher": "Matos Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Wellen- und Freeridebedingungen am breiten Nordstrand bei atlantischem Poniente.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://matos-tarifa.com/es/guia-tarifa/spots-kitesurf/",
+          "title": "Guía de los Spots de Kitesurf",
+          "publisher": "Matos Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Lokaler Revierführer verortet Trennung zwischen freier Praxis und Schulen bei Agua.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://kiteandrolltarifa.com/en/kitesurfing-tarifa/spots/los-lances/",
+          "title": "Spot Los Lances",
+          "publisher": "Kite and Roll Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Poniente vom Meer. Den ablandigen Levante nicht als bevorzugte Richtung übernommen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://kiteandrolltarifa.com/en/kitesurfing-tarifa/spots/los-lances/",
+          "title": "Spot Los Lances",
+          "publisher": "Kite and Roll Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Glatte Abschnitte bei Levante, bewegtes Wasser bei Poniente.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://kiteandrolltarifa.com/en/kitesurfing-tarifa/spots/los-lances/",
+          "title": "Spot Los Lances",
+          "publisher": "Kite and Roll Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Ablandiger Levante, Schulbetrieb und mögliche Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://kiteandrolltarifa.com/en/kitesurfing-tarifa/spots/los-lances/",
+          "title": "Spot Los Lances",
+          "publisher": "Kite and Roll Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Lage zwischen Río Jara und Arte Vida, Wind und Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://kiteandrolltarifa.com/en/kitesurfing-tarifa/spots/los-lances/",
+          "title": "Spot Los Lances",
+          "publisher": "Kite and Roll Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Location between Río Jara and Arte Vida, winds and waves.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteandrolltarifa.com/en/kitesurfing-tarifa/spots/los-lances/",
+          "title": "Spot Los Lances",
+          "publisher": "Kite and Roll Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Windwinkel und Schulbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://kiteandrolltarifa.com/en/kitesurfing-tarifa/spots/los-lances/",
+          "title": "Spot Los Lances",
+          "publisher": "Kite and Roll Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Wind angle and school activity.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2026/09/Anuncio-limitacion-numero-escuelas-deportivas-ensenanza-kitesurf.pdf#page=9",
+          "title": "Kitesurf-Schulzonen, Beschluss 2026",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:17:30+01:00",
+          "note": "Kartierte Bereiche für Schulen. Aktuelle Markierung für freies Kiten lokal bestätigen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

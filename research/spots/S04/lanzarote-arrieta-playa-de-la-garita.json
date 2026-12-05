@@ -1,0 +1,427 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lanzarote-arrieta-playa-de-la-garita",
+        "name": "Arrieta – Playa de la Garita",
+        "region_slug": "lanzarote",
+        "location": [
+          -13.46459,
+          29.12832
+        ],
+        "facing": 110,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "chop",
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NW"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandparkplatz südlich von Arrieta."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie am Strand und im Ort."
+          },
+          "toilet": {
+            "available": true
+          },
+          "shower": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa de la Garita",
+            "La Garita (Arrieta)",
+            "Arrieta"
+          ],
+          "description": "La Garita liegt südlich von Arrieta an der nach Ostsüdost geöffneten Atlantikküste. Der Grund besteht aus Sand, Geröll und Felsplatten. Ein Tal hinter dem Strand kann Nord- bis Nordwestwind verstärken. Nordwestwind kommt schräg vom Land. An windigen Tagen ist Freeride auf kabbeligem Wasser möglich. Kräftige Norddünung kann um die Bucht laufen und am Strand brechen. Die Zufahrt zweigt vor Arrieta von der LZ-1 ab. Vom Parkplatz geht es direkt auf den Sand. Am Strand und im Ort gibt es Gastronomie.",
+          "description_en": "La Garita lies south of Arrieta on an east-southeast-facing stretch of Atlantic coast. The bottom consists of sand, pebbles and rock shelves. A valley behind the beach can accelerate northerly to northwesterly winds. Northwesterly wind blows side-offshore. On windy days, freeriding is possible in choppy water. Strong north swell can wrap into the bay and break on the beach. The access road turns off the LZ-1 before Arrieta. The car park gives direct access to the sand. Food is available at the beach and in the village.",
+          "safety_notice": "Bei kräftiger Dünung bricht die Brandung dicht am Ufer. Bei Hochwasser kann sie direkt über flache Steine laufen. Rückströmung kann in Richtung der Felsbereiche ziehen. Bei ablandigem Nordwestwind kann die Rückkehr durch Böen erschwert werden. Vor dem Einstieg Wasserstand, Brandung und freien Ausstieg am Sandstrand prüfen, Badebereiche freihalten und Sperren an der beschädigten Seepromenade beachten.",
+          "safety_notice_en": "In strong swell, waves break close to shore. At high tide, they can break directly over flat rocks. Rip currents can pull towards the rocky areas. Gusty offshore northwesterlies can make returning harder. Before entering, check the water level, shorebreak and a clear exit on the sandy beach, stay clear of swimming areas, and respect closures at the damaged seafront walkway."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "wind_directions": [
+              [315, 360]
+            ],
+            "entry": "Vom Parkplatz südlich von Arrieta über den Sandstrand. Die Zufahrt zweigt vor dem Ort von der LZ-1 ab.",
+            "hazards": "Verstärkter Nordwind, schräg ablandiger Nordwestwind, kräftige Uferbrandung und Steine bei Hochwasser."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Arrieta_%28Har%C3%ADa%29%2C_the_beach_%22Playa_de_la_Garita%22.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Arrieta_(Har%C3%ADa),_the_beach_%22Playa_de_la_Garita%22.JPG",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Dguendel",
+          "delivery": "hotlinked",
+          "width": 4272,
+          "height": 2848,
+          "focal": {
+            "x": 51,
+            "y": 57
+          },
+          "focal_mobile": {
+            "x": 56,
+            "y": 59
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T18:07:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Amtliche Revierbezeichnung Playa de La Garita – Arrieta.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "La Garita und Arrieta sind die benutzten Ortsnamen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Windsurfen und Freeride ausdrücklich dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Freeride unter den gelisteten Windsurfdisziplinen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Sand und Fels, flache Steine im Uferbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Anfahrt vom Abzweig der LZ-1 vor Arrieta. Der QR-Kartenpunkt und die Fußspur im Luftbild bilden den Zugang ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Strand südlich von Arrieta und Zufahrt über die LZ-1.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Beach south of Arrieta and access from the LZ-1.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Kräftiger Uferbruch, bei Hochwasser über flachen Steinen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Powerful shorebreak over flat rocks at high tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Landseitige Zufahrt über die Piste vor Arrieta.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Uferbrandung über Stein bei Hochwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Freeride gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=16",
+          "title": "Offizieller Windsurf- und Kitesurf-Revierführer La Garita",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Windsurf belegt, Strandbruch und Fels schränken den Zugang ein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/los-charcos-las-cucharas-and-co-the-best-windsurfing-spots-on-lanzarote/",
+          "title": "Vor-Ort-Windsurfbericht zur Talverstärkung",
+          "publisher": "SURF Magazin",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Ausweichrevier zum Windsurfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/los-charcos-las-cucharas-and-co-the-best-windsurfing-spots-on-lanzarote/",
+          "title": "Vor-Ort-Windsurfbericht zur Talverstärkung",
+          "publisher": "SURF Magazin",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Nord bis Nordwest bei Talverstärkung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.wind_directions",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/los-charcos-las-cucharas-and-co-the-best-windsurfing-spots-on-lanzarote/",
+          "title": "Vor-Ort-Windsurfbericht zur Talverstärkung",
+          "publisher": "SURF Magazin",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Nord und Nordwest sind der im Fahrbericht belegte Windsektor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/los-charcos-las-cucharas-and-co-the-best-windsurfing-spots-on-lanzarote/",
+          "title": "Vor-Ort-Windsurfbericht zur Talverstärkung",
+          "publisher": "SURF Magazin",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Windverstärkung liefert sportliche Freeride-Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/los-charcos-las-cucharas-and-co-the-best-windsurfing-spots-on-lanzarote/",
+          "title": "Vor-Ort-Windsurfbericht zur Talverstärkung",
+          "publisher": "SURF Magazin",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Eigenständiges Windsurf-Fenster durch Bündelung von Nord- bis Nordwestwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/los-charcos-las-cucharas-and-co-the-best-windsurfing-spots-on-lanzarote/",
+          "title": "Vor-Ort-Windsurfbericht zur Talverstärkung",
+          "publisher": "SURF Magazin",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Tal hinter der Garita beschleunigt Nord- bis Nordwestwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/los-charcos-las-cucharas-and-co-the-best-windsurfing-spots-on-lanzarote/",
+          "title": "Vor-Ort-Windsurfbericht zur Talverstärkung",
+          "publisher": "SURF Magazin",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "A valley behind the beach can accelerate northerly to northwesterly winds.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.470,29.123,-13.459,29.132&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Garita",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Punkt am sandseitigen Übergang vom Parkplatz, vom früheren Steg getrennt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.470,29.123,-13.459,29.132&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Garita",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Zentraler Strand etwa 110°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.470,29.123,-13.459,29.132&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Garita",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Atlantik an Lanzarotes Ostküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.470,29.123,-13.459,29.132&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Garita",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Blickrichtung nach Süden auf die dunkle Landzunge und die Kurve des Strandes stimmen mit geokodiertem Foto überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.livinglanzarote.com/es/spiagge/la-garita/",
+          "title": "Zugang und Einrichtungen",
+          "publisher": "Living Lanzarote",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Parken am Strand südlich des Orts.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.livinglanzarote.com/es/spiagge/la-garita/",
+          "title": "Zugang und Einrichtungen",
+          "publisher": "Living Lanzarote",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Toiletten verzeichnet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.livinglanzarote.com/es/spiagge/la-garita/",
+          "title": "Zugang und Einrichtungen",
+          "publisher": "Living Lanzarote",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Duschen verzeichnet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.livinglanzarote.com/es/spiagge/la-garita/",
+          "title": "Zugang und Einrichtungen",
+          "publisher": "Living Lanzarote",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Gastronomie in Arrieta am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/arrieta-la-garita",
+          "title": "Ergänzendes Revierprofil zu Dünung und Strömung",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Norddünung kann in die Bucht laufen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/arrieta-la-garita",
+          "title": "Ergänzendes Revierprofil zu Dünung und Strömung",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "North swell can wrap into the bay.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/arrieta-la-garita",
+          "title": "Ergänzendes Revierprofil zu Dünung und Strömung",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Rückströmung in Richtung Fels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/arrieta-la-garita",
+          "title": "Ergänzendes Revierprofil zu Dünung und Strömung",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "A rip can push towards the rocks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ayuntamientodeharia.com/haria/el-ayuntamiento-de-haria-apuesta-por-recuperar-la-pasarela-de-arrieta/",
+          "title": "Aktueller kommunaler Stand der beschädigten Pasarela",
+          "publisher": "Ayuntamiento de Haría",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Gemeinde bestätigt Wiederherstellungsbedarf der Pasarela; öffentlicher Sandzugang liegt getrennt davon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ayuntamientodeharia.com/haria/el-ayuntamiento-de-haria-apuesta-por-recuperar-la-pasarela-de-arrieta/",
+          "title": "Aktueller kommunaler Stand der beschädigten Pasarela",
+          "publisher": "Ayuntamiento de Haría",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Municipality reports walkway rehabilitation plans; the beach access is separate.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Arrieta_(Har%C3%ADa),_the_beach_%22Playa_de_la_Garita%22.JPG",
+          "title": "Geokodiertes Originalfoto der Playa de la Garita",
+          "publisher": "Wikimedia Commons / Dguendel",
+          "checked_at": "2026-12-04T18:07:00+01:00",
+          "note": "Metadaten und Bildmotiv bestätigen die Playa de la Garita in Haría. CC BY 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

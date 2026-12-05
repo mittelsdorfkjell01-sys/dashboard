@@ -1,0 +1,318 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "asturias",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "asturias-vega-berbes",
+        "name": "Ribadesella – Playa de Vega / Berbes",
+        "location": [
+          -5.1348212,
+          43.4802298
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz am östlichen Zugang."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Strandtoiletten laut regionalem Strandführer."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut regionalem Strandführer."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie am Strandzugang."
+          },
+          "school": {
+            "available": true,
+            "note": "Surfunterricht von La Rosca in Vega."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Vega / Berbes",
+            "Playa de Vega",
+            "Playa de Berbes"
+          ],
+          "description": "Der offene Sandstrand westlich von Ribadesella hat mehrere Sandbank-Peaks. Bei West- bis Nordwestswell brechen die Wellen je nach Sandbank in beide Richtungen. Der lokal als Supermán bekannte Peak ist ein Grund, hierherzufahren. Der kartierte Zugang führt im Osten über einen Holzsteg durch die Dünen.",
+          "safety_notice": "Bei kräftigem Seegang können am offenen Strand Rückströmungskanäle entstehen und Wellen über größere Abschnitte gleichzeitig brechen. Am östlichen Rand liegt neben der Bachmündung eine Felszone. Einstieg und Ausstieg vor dem Paddeln ansehen, Abstand zu Felsen halten und Strandflaggen beachten."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Playa_de_Vega_%2C_Ribadesella._-_panoramio.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "McBodes",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Vega_,_Ribadesella._-_panoramio.jpg",
+          "retrieved_at": "2026-12-03T16:43:57+01:00",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 3000,
+          "focal": {
+            "x": 54,
+            "y": 49
+          },
+          "focal_mobile": {
+            "x": 54,
+            "y": 49
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-vega-berbes",
+          "title": "Playa de Vega",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offizielles Strandprofil mit Lage und lokalem Namen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-vega-berbes",
+          "title": "Playa de Vega",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offizielles Strandprofil mit Lage und lokalem Namen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_slug",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-vega-berbes",
+          "title": "Playa de Vega",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offizielles Strandprofil mit Lage und lokalem Namen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-vega-berbes",
+          "title": "Playa de Vega",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offizielles Strandprofil mit Lage und lokalem Namen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-vega-berbes",
+          "title": "Playa de Vega",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offizielles Strandprofil mit Lage und lokalem Namen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/363523405",
+          "title": "Holzsteg an der Playa de Vega",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Strandseitiges Ende des südlichen Querstegs bei 43.4802298, −5.1348212. Verlauf im Esri-Luftbild bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.asturias.es/documents/4911212/4919838/Tomo1B_MemoriaMEC.pdf/af1935cb-3346-2c14-f3f7-4a337b126ea4#page=36",
+          "title": "Playa de Vega – Karte im Küstenraumplan",
+          "publisher": "Principado de Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Karte zeigt Dünen, Bach und Küstenverlauf am Ostzugang. Abgleich mit dem geokodierten Bild.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.asturias.es/documents/4911212/4919838/Tomo1B_MemoriaMEC.pdf/af1935cb-3346-2c14-f3f7-4a337b126ea4#page=36",
+          "title": "Playa de Vega – Karte im Küstenraumplan",
+          "publisher": "Principado de Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Karte zeigt Dünen, Bach und Küstenverlauf am Ostzugang. Abgleich mit dem geokodierten Bild.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.asturias.es/documents/4911212/4919838/Tomo1B_MemoriaMEC.pdf/af1935cb-3346-2c14-f3f7-4a337b126ea4#page=36",
+          "title": "Playa de Vega – Karte im Küstenraumplan",
+          "publisher": "Principado de Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Karte zeigt Dünen, Bach und Küstenverlauf am Ostzugang. Abgleich mit dem geokodierten Bild.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ayto-ribadesella.es/en/geografia-y-naturaleza",
+          "title": "Küste von Ribadesella",
+          "publisher": "Ayuntamiento de Ribadesella",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliche Zuordnung von Sandstrand, Dünen und östlichem Felsabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ayto-ribadesella.es/en/geografia-y-naturaleza",
+          "title": "Küste von Ribadesella",
+          "publisher": "Ayuntamiento de Ribadesella",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliche Zuordnung von Sandstrand, Dünen und östlichem Felsabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.campingplayadevega.com/component/content/article/18-surf-camp-camping-playa-de-vega-asturias/57-surf-camp-camping-playa-de-vega-asturias?Itemid=302",
+          "title": "Surf an der Playa de Vega / Berbes",
+          "publisher": "Camping Playa de Vega",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Lokaler Betreiber beschreibt die variablen Peaks und nennt Supermán.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.campingplayadevega.com/component/content/article/18-surf-camp-camping-playa-de-vega-asturias/57-surf-camp-camping-playa-de-vega-asturias?Itemid=302",
+          "title": "Surf an der Playa de Vega / Berbes",
+          "publisher": "Camping Playa de Vega",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Lokaler Betreiber beschreibt die variablen Peaks und nennt Supermán.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.campingplayadevega.com/component/content/article/18-surf-camp-camping-playa-de-vega-asturias/57-surf-camp-camping-playa-de-vega-asturias?Itemid=302",
+          "title": "Surf an der Playa de Vega / Berbes",
+          "publisher": "Camping Playa de Vega",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Lokaler Betreiber beschreibt die variablen Peaks und nennt Supermán.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.campingplayadevega.com/component/content/article/18-surf-camp-camping-playa-de-vega-asturias/57-surf-camp-camping-playa-de-vega-asturias?Itemid=302",
+          "title": "Surf an der Playa de Vega / Berbes",
+          "publisher": "Camping Playa de Vega",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Lokaler Betreiber beschreibt die variablen Peaks und nennt Supermán.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://simplewavesearch.com/playas/playa-de-vega/guia",
+          "title": "Surfguide Playa de Vega",
+          "publisher": "Simple Wave Search",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "West bis Nord ist das günstigste Swellfenster des Guides.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://simplewavesearch.com/playas/playa-de-vega/guia",
+          "title": "Surfguide Playa de Vega",
+          "publisher": "Simple Wave Search",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "West bis Nord ist das günstigste Swellfenster des Guides.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/playa-de-vega",
+          "title": "Vega – Spotguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Beschreibt Rückströmungskanäle bei starkem Seegang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-vega-berbes",
+          "title": "Playa de Vega – Strandservice",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliche Strandservices am Hauptzugang. Gebühren und Betriebszeiten offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-vega-berbes",
+          "title": "Playa de Vega – Strandservice",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliche Strandservices am Hauptzugang. Gebühren und Betriebszeiten offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-vega-berbes",
+          "title": "Playa de Vega – Strandservice",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliche Strandservices am Hauptzugang. Gebühren und Betriebszeiten offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-vega-berbes",
+          "title": "Playa de Vega – Strandservice",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliche Strandservices am Hauptzugang. Gebühren und Betriebszeiten offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.ribadesella.es/index.php/es/escuela-de-surf-la-rosca",
+          "title": "Escuela de Surf La Rosca",
+          "publisher": "Ayuntamiento de Ribadesella",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Kommunaler Betriebseintrag der Surfschule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Vega_,_Ribadesella._-_panoramio.jpg",
+          "title": "Playa de Vega , Ribadesella. – panoramio",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "McBodes, CC BY 3.0. Aufnahme 43.480001, −5.134478. Vorschau geprüft, Dünensteg und Bach vor Sandstrand sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Vega_,_Ribadesella._-_panoramio.jpg",
+          "title": "Playa de Vega , Ribadesella. – panoramio",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "McBodes, CC BY 3.0. Aufnahme 43.480001, −5.134478. Vorschau geprüft, Dünensteg und Bach vor Sandstrand sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Vega_,_Ribadesella._-_panoramio.jpg",
+          "title": "Playa de Vega , Ribadesella. – panoramio",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "McBodes, CC BY 3.0. Aufnahme 43.480001, −5.134478. Vorschau geprüft, Dünensteg und Bach vor Sandstrand sichtbar.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

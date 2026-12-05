@@ -1,0 +1,293 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "asturias-la-espasa-caravia",
+        "name": "Caravia – Playa de La Espasa",
+        "region_slug": "asturias",
+        "location": [
+          -5.2124027,
+          43.4740669
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "bottom_type": [
+          "sand"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "facing": 0,
+        "best_wind_directions": [
+          "S",
+          "SW"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Öffentliche Strandparkflächen. Kommunale Nachtbeschränkungen für Campingfahrzeuge beachten."
+          },
+          "school": {
+            "available": true,
+            "note": "Escuela Marejada am Strand. Kurse und Materialverleih."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "La Espasa",
+            "Playa Espasa"
+          ],
+          "description": "La Espasa ist ein offener Sandstrand zwischen Caravia und Colunga. Auf den wandernden Sandbänken verteilen sich die Wellen auf mehrere Peaks, darunter eine Linke nahe der Bachmündung. Bei moderatem Seegang erlaubt der offene Beachbreak einen Wechsel zwischen verschiedenen Peaks. Der örtliche Guide beschreibt zusätzlich eine Abschwächung von Südwind durch das Hinterland.",
+          "safety_notice": "An diesem offenen Sandstrand können bei größerem Seegang kräftige Rückströmungen auftreten, besonders die Wasserbewegung vor dem Einstieg und an der Bachmündung beobachten. Bei hohem Wasserstand kann die Brandung nahe am Ufer brechen. Strandflaggen und die Abgrenzung des Badebereichs beachten.",
+          "usable_swell_directions": {
+            "min": 303.75,
+            "max": 326.25
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Playa_de_Moracey_and_Playa_de_La_Espasa_-_Caravia%2C_Spain_-_July_23%2C_2024.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Giorgio Galeotti",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Moracey_and_Playa_de_La_Espasa_-_Caravia,_Spain_-_July_23,_2024.jpg",
+          "retrieved_at": "2026-12-03T16:34:31+01:00",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 1868,
+          "focal": {
+            "x": 50,
+            "y": 54
+          },
+          "focal_mobile": {
+            "x": 80,
+            "y": 54
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.aytocaravia.com/playa-la-espasa",
+          "title": "Playa La Espasa",
+          "publisher": "Ayuntamiento de Caravia",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizieller Name des Strands in Caravia an der Grenze zu Colunga.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.aytocaravia.com/playa-la-espasa",
+          "title": "Playa La Espasa",
+          "publisher": "Ayuntamiento de Caravia",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizieller Name des Strands in Caravia an der Grenze zu Colunga.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.aytocaravia.com/playa-la-espasa",
+          "title": "Playa La Espasa",
+          "publisher": "Ayuntamiento de Caravia",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizieller Name des Strands in Caravia an der Grenze zu Colunga.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/127881475",
+          "title": "Kartierter Weg / Küstenabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Zugang über den kartierten Paseo Playa Espasa, Übergang von Calle La Arena auf die Strandpromenade bei 43.4740669, −5.2124027. Kommunalprofil bestätigt Rampen und Stege; der Pin bezeichnet den Fußzugang, nicht den Peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.aytocaravia.com/playa-la-espasa",
+          "title": "Playa La Espasa",
+          "publisher": "Ayuntamiento de Caravia",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Die Gemeinde listet mehrere Rampen und Stege zur Playa Espasa auf. Kartenpunkt am tatsächlichen Fußzugang gesetzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://escuelamarejada.com/escuela-de-surf-2/",
+          "title": "Escuela de Surf en La Espasa",
+          "publisher": "Escuela Marejada",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schule am Strand belegt Wellenreiten, Kurse mehrerer Niveaus und Materialverleih. Beginner gilt hier nur bei passenden Bedingungen, ggf. mit Unterricht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://escuelamarejada.com/escuela-de-surf-2/",
+          "title": "Escuela de Surf en La Espasa",
+          "publisher": "Escuela Marejada",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schule am Strand belegt Wellenreiten, Kurse mehrerer Niveaus und Materialverleih. Beginner gilt hier nur bei passenden Bedingungen, ggf. mit Unterricht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://escuelamarejada.com/escuela-de-surf-2/",
+          "title": "Escuela de Surf en La Espasa",
+          "publisher": "Escuela Marejada",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schule am Strand belegt Wellenreiten, Kurse mehrerer Niveaus und Materialverleih. Beginner gilt hier nur bei passenden Bedingungen, ggf. mit Unterricht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://escuelamarejada.com/escuela-de-surf-2/",
+          "title": "Escuela de Surf en La Espasa",
+          "publisher": "Escuela Marejada",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schule am Strand belegt Wellenreiten, Kurse mehrerer Niveaus und Materialverleih. Beginner gilt hier nur bei passenden Bedingungen, ggf. mit Unterricht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.turismocolunga.es/interes/255-zona-surf-espasa/",
+          "title": "Zona de surf La Espasa",
+          "publisher": "Ayuntamiento de Colunga",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Kommunaler Surfguide nennt sandigen Beachbreak am offenen Kantabrischen Meer. Annähernd nördliche Ausrichtung anhand annähernd ost-westlich verlaufender OSM-Küste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.turismocolunga.es/interes/255-zona-surf-espasa/",
+          "title": "Zona de surf La Espasa",
+          "publisher": "Ayuntamiento de Colunga",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Kommunaler Surfguide nennt sandigen Beachbreak am offenen Kantabrischen Meer. Annähernd nördliche Ausrichtung anhand annähernd ost-westlich verlaufender OSM-Küste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.turismocolunga.es/interes/255-zona-surf-espasa/",
+          "title": "Zona de surf La Espasa",
+          "publisher": "Ayuntamiento de Colunga",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Kommunaler Surfguide nennt sandigen Beachbreak am offenen Kantabrischen Meer. Annähernd nördliche Ausrichtung anhand annähernd ost-westlich verlaufender OSM-Küste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.turismocolunga.es/interes/255-zona-surf-espasa/",
+          "title": "Zona de surf La Espasa",
+          "publisher": "Ayuntamiento de Colunga",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtlicher Surfguide nennt S/SW und NW-Swell. Gradfenster bildet den Kompasssektor NW ab, keine vermessenen Grenzen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.usable_swell_directions",
+          "url": "https://www.turismocolunga.es/interes/255-zona-surf-espasa/",
+          "title": "Zona de surf La Espasa",
+          "publisher": "Ayuntamiento de Colunga",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtlicher Surfguide nennt S/SW und NW-Swell. Gradfenster bildet den Kompasssektor NW ab, keine vermessenen Grenzen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://surf-cams.com/spot/la-espasa",
+          "title": "La Espasa Surfguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Mehrere Beachbreak-Peaks und moderater Seegang als günstige Größe. Großer Swell und der landnahe Break bei Hochwasser sind separat zu beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/la-espasa",
+          "title": "La Espasa Surfguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Mehrere Beachbreak-Peaks und moderater Seegang als günstige Größe. Großer Swell und der landnahe Break bei Hochwasser sind separat zu beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://simplewavesearch.com/en/playas/la-espasa/guia",
+          "title": "La Espasa – örtliche Surfbedingungen",
+          "publisher": "Simple Wave Search",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Unterschied zu benachbarten Revieren: hinterlandbedingte Abschwächung südlichen Winds und breiterer nutzbarer Swellkorridor als Ribadesella. Redaktionelle Gegenprüfung offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/la-espasa",
+          "title": "La Espasa Surfguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Kräftige Strömung bei großem Swell und Shorebreak bei Hochwasser. Verlauf an einzelnen Peaks nicht kartiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://www.turismocolunga.es/interes/255-zona-surf-espasa/",
+          "title": "Zona de surf La Espasa",
+          "publisher": "Ayuntamiento de Colunga",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Kommunaler Guide nennt mittlere bis hohe Tide. Das widerspricht dem bevorzugten Fenster im SurfCams-Guide; ungeklärt, ob dieselbe Sandbank gemeint ist.",
+          "verification_status": "conflict"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://surf-cams.com/spot/la-espasa",
+          "title": "La Espasa Surfguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Surfguide nennt niedrige bis mittlere Tide und Shorebreak bei Hochwasser. Das widerspricht dem kommunalen Guide; kein Tidefenster gespeichert.",
+          "verification_status": "conflict"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.aytocaravia.com/playa-la-espasa",
+          "title": "Playa La Espasa",
+          "publisher": "Ayuntamiento de Caravia",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Strandparkflächen und Nachtbeschränkung für Campingfahrzeuge gemäß kommunalem Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Moracey_and_Playa_de_La_Espasa_-_Caravia,_Spain_-_July_23,_2024.jpg",
+          "title": "Wikimedia-Dateibeschreibung",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Geokodierter Blick von Osten bei 43.475144, −5.203756. Das Foto zeigt Moracey im Vordergrund und das Revier La Espasa dahinter. CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.openstreetmap.org/way/144635798",
+          "title": "Kartierter Weg / Küstenabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Landmarkenabgleich: ost-westlicher Strandbogen, Geländeabsatz zwischen Espasa und Moracey und Annäherung des Wegs stimmen mit der Karte überein.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

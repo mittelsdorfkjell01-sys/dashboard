@@ -1,0 +1,384 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cadiz-el-puerto-valdelagrana",
+        "name": "El Puerto de Santa María – Valdelagrana",
+        "region_slug": "cadiz-andalucia",
+        "location": [
+          -6.2274,
+          36.5806
+        ],
+        "sports": [
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "best_wind_directions": [
+          "SW",
+          "WSW",
+          "W"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am Strand laut Provinz-Strandführer."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Strandtoiletten laut Provinz-Strandführer."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa de Valdelagrana",
+            "Valdelagrana",
+            "Valdelakiters – Valdelagrana"
+          ],
+          "description": "Valdelagrana liegt auf der Südseite der Guadalete-Mündung in der Bucht von Cádiz. Bei Poniente aus West bis Südwest kommt der Wind vom Wasser herein. Die geschützte Bucht und der breite Sandstrand bieten dann Platz für Freeride. Der Zugang zur markierten Wassersportzone liegt im nördlichen Strandabschnitt nahe dem Wellenbrecher.",
+          "description_en": "Valdelagrana lies on the south side of the Guadalete estuary in the Bay of Cádiz. The west to southwest Poniente comes in from the water. The sheltered bay and broad sand beach provide space for freeriding. Access to the marked water sports area is near the breakwater at the northern end of the beach.",
+          "safety_notice": "Levante aus Ost bis Südost weht ablandig. Auf dem Sandstrand nur in der markierten Kitezone starten und Abstand zum Wellenbrecher aus Stein, zur Hafenzufahrt des Guadalete und zu Badenden halten. Bei Südwind mit Sturm sind kräftige Böen und Wellen möglich. Die Gemeinde verlangte in der Badesaison 2026 für die Nutzung der Kitezone eine gültige Verbandslizenz oder einen Unfall- und Haftpflichtschutz.",
+          "safety_notice_en": "The east to southeast Levante blows offshore. Launch only within the marked kite area and keep clear of the rock breakwater, Guadalete harbour channel and swimmers. Southerly storms can bring strong gusts and waves. In the 2026 bathing season the town required a valid federation licence or accident and liability insurance for the kite area."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Von der nördlichen Strandpromenade auf den Sand bei der markierten Wassersportzone in Richtung Guadalete-Wellenbrecher. Der Kartenpunkt zeigt den strandseitigen Zugang. Einstieg ins Wasser nur im aktuell markierten Korridor.",
+            "launch_area": "Markierter Wassersportbereich am nördlichen Strandabschnitt. Bojen und Beschilderung vor Ort prüfen.",
+            "hazards": "Ablandiger Levante, steinerner Wellenbrecher, benachbarte Hafenzufahrt, Badende sowie Böen und Wellen bei Südwind mit Sturm.",
+            "local_rules": "Die Gemeinde beschränkte Kitesurfen während der Badesaison 2026 auf die markierte Nautikzone und verlangte Lizenz oder Unfall- und Haftpflichtschutz. Strandplan für die laufende Saison und aktuelle örtliche Schilder beachten.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "freeride"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Playa_de_Valdelagrana_%289269732489%29.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Valdelagrana_%289269732489%29.jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "credit": "Emilio J. Rodríguez Posada (Emijrp)",
+          "delivery": "hotlinked",
+          "width": 4194,
+          "height": 2361,
+          "focal": {
+            "x": 60,
+            "y": 57
+          },
+          "focal_mobile": {
+            "x": 64,
+            "y": 58
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:15:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://cadizturismo.com/playas/valdelagrana",
+          "title": "Valdelagrana – amtliches Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Amtliches Strandprofil von Valdelagrana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://cadizturismo.com/playas/valdelagrana",
+          "title": "Valdelagrana – amtliches Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Amtliche Zuordnung zu El Puerto de Santa María in Cádiz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://cadizturismo.com/playas/valdelagrana",
+          "title": "Valdelagrana – amtliches Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Die Strandbezeichnung Playa de Valdelagrana ist im Provinzprofil dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://cadizturismo.com/playas/valdelagrana",
+          "title": "Valdelagrana – amtliches Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Die Provinz führt Kitesurfen als typische Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://cadizturismo.com/playas/valdelagrana",
+          "title": "Valdelagrana – amtliches Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Der Strand liegt an der Atlantikbucht Bahía de Cádiz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://cadizturismo.com/playas/valdelagrana",
+          "title": "Valdelagrana – amtliches Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Breiter Sandstrand in der Bucht von Cádiz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://cadizturismo.com/playas/valdelagrana",
+          "title": "Valdelagrana – amtliches Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Sandstrand südlich der Guadalete-Mündung mit Promenade und ruhigem Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.dipucadiz.es/export/sites/default/transicion-ecologica-y-desarrollo-urbano-sostenible/.galeria_de_ficheros/docu_playas/CATALOGO-DE-PLAYAS-2016.pdf#page=62",
+          "title": "Strandkatalog Cádiz – Valdelagrana",
+          "publisher": "Diputación de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Parken als Strandservice aufgeführt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.dipucadiz.es/export/sites/default/transicion-ecologica-y-desarrollo-urbano-sostenible/.galeria_de_ficheros/docu_playas/CATALOGO-DE-PLAYAS-2016.pdf#page=62",
+          "title": "Strandkatalog Cádiz – Valdelagrana",
+          "publisher": "Diputación de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "WC als Strandservice aufgeführt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Erfahrungsbericht zur markierten Zone am Wellenbrecher und Poniente aus West bis Südwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Erfahrungsbericht beschreibt ablandigen Levante und Böen mit Wellen bei Südwind mit Sturm.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Lokaler Bericht nennt West bis Südwest als sauberen Poniente.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Kitesurf-Freeride in der geschützten Bucht bei geeignetem Poniente.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Beschreibt den Wellenbrecher-Bereich getrennt vom südlichen Mirador.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Erfahrungsbericht nennt den markierten Bereich nahe dem Wellenbrecher.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Ablandiger Levante, instabiler Nordwestwind und stürmischer Südwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Geschütztes Wasser und gleichmäßiger Poniente als Freeride-Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://transparencia.elpuertodesantamaria.es/uploads/2026/ele_80_Bando_Playas_2026_DECRETO_2026-3477.pdf#page=4",
+          "title": "Bando Municipal de Playas 2026, Art. 12 und 16",
+          "publisher": "Ayuntamiento de El Puerto de Santa María",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Art. 12 und 16 schreiben Trennung von Badebereichen, Nutzung der markierten Kitezone und Lizenz oder Versicherung vor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://transparencia.elpuertodesantamaria.es/uploads/2026/ele_80_Bando_Playas_2026_DECRETO_2026-3477.pdf#page=4",
+          "title": "Bando Municipal de Playas 2026, Art. 12 und 16",
+          "publisher": "Ayuntamiento de El Puerto de Santa María",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Saison 2026 vom 1. Juni bis 30. September. Art. 16–17 differenzieren zwischen Valdelagrana und Playa de Levante.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://transparencia.elpuertodesantamaria.es/uploads/2026/ele_80_Bando_Playas_2026_DECRETO_2026-3477.pdf#page=4",
+          "title": "Bando Municipal de Playas 2026, Art. 12 und 16",
+          "publisher": "Ayuntamiento de El Puerto de Santa María",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Eingeschränkte Eignung wegen örtlicher Korridor- und Nachweispflicht sowie ablandigem Levante.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://transparencia.elpuertodesantamaria.es/uploads/2026/ele_80_Bando_Playas_2026_DECRETO_2026-3477.pdf#page=4",
+          "title": "Bando Municipal de Playas 2026, Art. 12 und 16",
+          "publisher": "Ayuntamiento de El Puerto de Santa María",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Amtliche Vorgabe einer autorisierten und signalisierten Wassersportzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://www.elpuertodesantamaria.es/index.php?art_id=13351",
+          "title": "Sicherheitsregeln der Wassersportzone",
+          "publisher": "Ayuntamiento de El Puerto de Santa María",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Amtlicher Zonenaushang beschreibt strenge Beschränkung für ablandigen Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://www.elpuertodesantamaria.es/index.php?art_id=13351",
+          "title": "Sicherheitsregeln der Wassersportzone",
+          "publisher": "Ayuntamiento de El Puerto de Santa María",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Redaktionelle Einstufung für selbstständige Kiter angesichts Korridornutzung, Richtungsbeschränkung und Abdriftrisiko.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.elpuertodesantamaria.es/index.php?art_id=13351",
+          "title": "Sicherheitsregeln der Wassersportzone",
+          "publisher": "Ayuntamiento de El Puerto de Santa María",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Redaktionelle Einstufung für selbstständige Kiter im beschriebenen Korridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-6.243,36.5735,-6.217,36.5917&bboxSR=4326&imageSR=4326&size=1000,870&format=jpg&f=image",
+          "title": "Luftbild – Valdelagrana Nord und Guadalete",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Strandseitiger Zugang zwischen nördlichem Ende der Promenade und Sand. Der Punkt markiert keine Boje und keinen tidefesten Wasserlinienpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-6.243,36.5735,-6.217,36.5917&bboxSR=4326&imageSR=4326&size=1000,870&format=jpg&f=image",
+          "title": "Luftbild – Valdelagrana Nord und Guadalete",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Luftbild trennt Steinwellenbrecher, Mündung mit Hafenzufahrt und Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Valdelagrana_%289269732489%29.jpg",
+          "title": "Playa de Valdelagrana – georeferenziertes Original und Lizenz",
+          "publisher": "Emilio J. Rodríguez Posada / Wikimedia Commons",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Geokodierte Aufnahme an der Promenade mit Blick nach Süden über Strand und Bucht. Zeigt das Revier, die heutige Markierung der Startzone ist nicht abgebildet. CC BY-SA 2.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://cadizturismo.com/playas/valdelagrana",
+          "title": "Valdelagrana – amtliches Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Sandstrand südlich der Guadalete-Mündung mit Promenade und ruhigem Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Erfahrungsbericht zur markierten Zone am Wellenbrecher und Poniente aus West bis Südwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://buscokite.com/spot-kitesurf-el-puerto-de-santa-maria-playa-de-valdelagrana-cadiz/",
+          "title": "Valdelagrana – Erfahrungsbericht aus der lokalen Kite-Szene",
+          "publisher": "Buscokite / lokale Kite-Szene",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Erfahrungsbericht beschreibt ablandigen Levante und Böen mit Wellen bei Südwind mit Sturm.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://transparencia.elpuertodesantamaria.es/uploads/2026/ele_80_Bando_Playas_2026_DECRETO_2026-3477.pdf#page=4",
+          "title": "Bando Municipal de Playas 2026, Art. 12 und 16",
+          "publisher": "Ayuntamiento de El Puerto de Santa María",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Art. 12 und 16 schreiben Trennung von Badebereichen, Nutzung der markierten Kitezone und Lizenz oder Versicherung vor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-6.243,36.5735,-6.217,36.5917&bboxSR=4326&imageSR=4326&size=1000,870&format=jpg&f=image",
+          "title": "Luftbild – Valdelagrana Nord und Guadalete",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Luftbild trennt Steinwellenbrecher, Mündung mit Hafenzufahrt und Sandstrand.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

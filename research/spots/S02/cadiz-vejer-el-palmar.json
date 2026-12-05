@@ -1,0 +1,328 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cadiz-vejer-el-palmar",
+        "name": "Vejer de la Frontera – El Palmar",
+        "region_slug": "cadiz-andalucia",
+        "location": [
+          -6.0719046,
+          36.232791
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "mixed"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am Revier. Gebühren und Saisonbetrieb offen."
+          },
+          "shower": {
+            "available": true,
+            "note": "Duschen laut Provinz-Strandführer."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Strandtoiletten laut Provinz-Strandführer."
+          },
+          "school": {
+            "available": true,
+            "note": "Surfschulen an der Promenade, darunter 9 Pies und South Coast."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "El Palmar",
+            "Playa de El Palmar",
+            "El Palmar de Vejer"
+          ],
+          "description": "El Palmar ist der offene Atlantikstrand von Vejer. Entlang des Sandstrands brechen mehrere wechselnde Peaks nach links und rechts. Bei kleiner Dünung findet dort auch Surfunterricht statt. Bei größerer Dünung bieten die unterschiedlichen Abschnitte mehr Auswahl. Der erfasste Zugang liegt am Holzsteg nördlich der Torre Nueva.",
+          "description_en": "El Palmar is Vejer’s open Atlantic beach. Several shifting peaks break left and right along the sand. Surf schools use the beach when the swell is small. A larger swell gives surfers more sections to choose from. The marked access is the boardwalk north of Torre Nueva.",
+          "safety_notice": "Bei kräftiger Brandung können an den Sandbänken Rückströmungen entstehen. An der Torre Nueva sind Felsplatten im Uferbereich sichtbar, die bei höherem Wasserstand verdeckt sein können. Einzelne Peaks sind bei guten Bedingungen dicht besetzt. Strandflaggen und die markierten Bade- und Surfbereiche beachten.",
+          "safety_notice_en": "Heavy surf can generate rip currents around the sandbanks. Rock slabs near Torre Nueva can be hidden at higher tide. Some peaks become crowded in good conditions. Follow beach flags and the marked bathing and surfing zones."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Conil12_El_Palmar_075gm.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Conil12_El_Palmar_075gm.jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "credit": "Martin Haisch",
+          "retrieved_at": "2026-12-03T18:16:42+01:00",
+          "delivery": "hotlinked",
+          "width": 3072,
+          "height": 2304,
+          "focal": {
+            "x": 26,
+            "y": 48
+          },
+          "focal_mobile": {
+            "x": 26,
+            "y": 47
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.cadizturismo.com/playas/el-palmar",
+          "title": "El Palmar – Provinz-Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Amtliche Zuordnung zu Vejer, offener Atlantikstrand und aufgeführte Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.cadizturismo.com/playas/el-palmar",
+          "title": "El Palmar – Provinz-Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Amtliche Zuordnung zu Vejer, offener Atlantikstrand und aufgeführte Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.cadizturismo.com/playas/el-palmar",
+          "title": "El Palmar – Provinz-Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Amtliche Zuordnung zu Vejer, offener Atlantikstrand und aufgeführte Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.cadizturismo.com/playas/el-palmar",
+          "title": "El Palmar – Provinz-Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Amtliche Zuordnung zu Vejer, offener Atlantikstrand und aufgeführte Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.cadizturismo.com/playas/el-palmar",
+          "title": "El Palmar – Provinz-Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Amtliche Zuordnung zu Vejer, offener Atlantikstrand und aufgeführte Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.cadizturismo.com/playas/el-palmar",
+          "title": "El Palmar – Provinz-Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Amtliche Zuordnung zu Vejer, offener Atlantikstrand und aufgeführte Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.cadizturismo.com/playas/el-palmar",
+          "title": "El Palmar – Provinz-Strandprofil",
+          "publisher": "Patronato Provincial de Turismo de Cádiz",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Amtliche Zuordnung zu Vejer, offener Atlantikstrand und aufgeführte Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/294654947",
+          "title": "Holzsteg nördlich der Torre Nueva",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Strandseitiges Ende bei 36.232791, −6.0719046. Steg und Übergang in den Sand im Luftbild geprüft; die Wasserlinie hängt vom Wasserstand ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.guiadecadiz.com/sites/default/files/Del-30-de-abril-al-1-de-mayo-de-2026.pdf#page=19",
+          "title": "Vejer – kommunale Wochenagenda",
+          "publisher": "Ayuntamiento de Vejer",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Verortet das Surfumfeld gegenüber der Torre und weist mehrere Schulen aus.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.guiadecadiz.com/sites/default/files/Del-30-de-abril-al-1-de-mayo-de-2026.pdf#page=19",
+          "title": "Vejer – kommunale Wochenagenda",
+          "publisher": "Ayuntamiento de Vejer",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Verortet das Surfumfeld gegenüber der Torre und weist mehrere Schulen aus.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.southcoast.es/donde-hacemos-surf/",
+          "title": "South Coast – El Palmar Surf",
+          "publisher": "South Coast Surf School",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Ortsansässige Schule belegt mehrere linke und rechte Peaks über Sand als Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.southcoast.es/donde-hacemos-surf/",
+          "title": "South Coast – El Palmar Surf",
+          "publisher": "South Coast Surf School",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Ortsansässige Schule belegt mehrere linke und rechte Peaks über Sand als Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.southcoast.es/donde-hacemos-surf/",
+          "title": "South Coast – El Palmar Surf",
+          "publisher": "South Coast Surf School",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Ortsansässige Schule belegt mehrere linke und rechte Peaks über Sand als Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.southcoast.es/donde-hacemos-surf/",
+          "title": "South Coast – El Palmar Surf",
+          "publisher": "South Coast Surf School",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Ortsansässige Schule belegt mehrere linke und rechte Peaks über Sand als Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.escueladesurf9pies.com/es/preguntas-frecuentes-cursos-de-surf",
+          "title": "9 Pies – Surf und örtliche Hinweise",
+          "publisher": "9 Pies Escuela El Palmar",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Kleinere Sommerwellen, belegter Andrang an guten Tagen und Hinweis auf die ausgewiesene Sommer-Surfzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.escueladesurf9pies.com/es/preguntas-frecuentes-cursos-de-surf",
+          "title": "9 Pies – Surf und örtliche Hinweise",
+          "publisher": "9 Pies Escuela El Palmar",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Kleinere Sommerwellen, belegter Andrang an guten Tagen und Hinweis auf die ausgewiesene Sommer-Surfzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://santakillasurf.com/",
+          "title": "Santa Killa Surf El Palmar",
+          "publisher": "Santa Killa Surf School",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Die örtliche Schule nennt wechselnde Strömung und Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-6.074,36.2302,-6.069,36.2342&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild El Palmar an der Torre Nueva",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Überwiegend Sand. Felsplatten am Ufer nördlich und südlich des Turms sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-6.074,36.2302,-6.069,36.2342&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild El Palmar an der Torre Nueva",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Überwiegend Sand. Felsplatten am Ufer nördlich und südlich des Turms sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.vejer.es/es/ayuntamiento/urbanismo/category/274-fichas-catalogos?download=1324%3Acatalogo-69#page=1",
+          "title": "Torre Nueva – amtliches Bauwerksinventar",
+          "publisher": "Ayuntamiento de Vejer",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Unabhängiger Bildabgleich über den Turm, seine Form und Lage am strandnahen Rand der Siedlung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Conil12_El_Palmar_075gm.jpg",
+          "title": "Conil12 El Palmar 075gm.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Martin Haisch, CC BY-SA 2.0. Vorschau mit Torre Nueva, Sandstrand, Uferfelsen und Dünenzugängen geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Conil12_El_Palmar_075gm.jpg",
+          "title": "Conil12 El Palmar 075gm.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Martin Haisch, CC BY-SA 2.0. Vorschau mit Torre Nueva, Sandstrand, Uferfelsen und Dünenzugängen geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Conil12_El_Palmar_075gm.jpg",
+          "title": "Conil12 El Palmar 075gm.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Martin Haisch, CC BY-SA 2.0. Vorschau mit Torre Nueva, Sandstrand, Uferfelsen und Dünenzugängen geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.southcoast.es/donde-hacemos-surf/",
+          "title": "South Coast – El Palmar Surf",
+          "publisher": "South Coast Surf School",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Ortsansässige Schule belegt mehrere linke und rechte Peaks über Sand als Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.escueladesurf9pies.com/es/preguntas-frecuentes-cursos-de-surf",
+          "title": "9 Pies – Surf und örtliche Hinweise",
+          "publisher": "9 Pies Escuela El Palmar",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Kleinere Sommerwellen, belegter Andrang an guten Tagen und Hinweis auf die ausgewiesene Sommer-Surfzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://santakillasurf.com/",
+          "title": "Santa Killa Surf El Palmar",
+          "publisher": "Santa Killa Surf School",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Die örtliche Schule nennt wechselnde Strömung und Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-6.074,36.2302,-6.069,36.2342&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild El Palmar an der Torre Nueva",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T18:16:42+01:00",
+          "note": "Überwiegend Sand. Felsplatten am Ufer nördlich und südlich des Turms sichtbar.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

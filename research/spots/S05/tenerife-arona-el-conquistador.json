@@ -1,0 +1,309 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "tenerife-arona-el-conquistador",
+        "name": "Las Américas – El Conquistador",
+        "region_slug": "tenerife",
+        "location": [
+          -16.73631,
+          28.05703
+        ],
+        "facing": 263,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "reef",
+          "rock",
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "E"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "food": {
+            "available": true,
+            "note": "Gastronomie an der Promenade beim Hotel Conquistador."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "El Conquistador",
+            "Playa del Conquistador (Arona)"
+          ],
+          "description": "El Conquistador liegt vor der Promenade von Playa de las Américas auf Höhe des gleichnamigen Hotels. Über dem Felsriff mit Sand- und Steinabschnitten bilden sich linke und rechte Wellen. Dünung aus Süd bis Südwest erreicht den Abschnitt auch dann, wenn andere Peaks der Küste weniger davon abbekommen. Bei Ostwind weht es hier vom Land aufs Meer. Revierberichte nennen die steigende mittlere Tide als günstiges Fenster. Der Zugang führt von der Promenade direkt zum felsigen Ufer. An der Promenade gibt es Gastronomie.",
+          "description_en": "El Conquistador lies off the Playa de las Américas promenade by the hotel of the same name. Lefts and rights break over a rocky reef with patches of sand and stone. Swell from south to southwest reaches this section even when it is less exposed at other peaks along the coast. An easterly blows offshore here. Surf guides report that a rising mid tide is a favourable window. The promenade leads straight to the rocky shore. There are places to eat along the seafront.",
+          "safety_notice": "Am Einstieg liegen runde Steine und vulkanischer Fels. Über dem Riff und an der Uferkante auf freiliegendes Gestein und auslaufende Wellen achten. Vor dem Einstieg mehrere Sets beobachten und den Rückweg festlegen. Bei guten Bedingungen kann der Peak mit vielen Surfenden besetzt sein. Abstand halten und den ausgeschilderten Surfregeln folgen.",
+          "safety_notice_en": "Rounded stones and volcanic rock lie at the entry. Watch for exposed rocks and waves washing across the reef and shore. Observe several sets and plan an exit before entering. The peak can get crowded in good conditions. Give others space and follow the posted surf rules.",
+          "usable_swell_directions": [
+            {
+              "min": 180,
+              "max": 225
+            }
+          ],
+          "tide": "Steigende mittlere Tide laut Surf-Forecast. Die nutzbare Tide kann mit der Dünung variieren."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "El Conquistador vor dem gleichnamigen Hotel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "El Conquistador an der Küste von Arona.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Surfen am Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Felsiger Peak mit Links- und Rechtswelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Surf mit getrennten Wellenrichtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Eigenständiger Süd- und Südwestdünungs-Break, separate Welle südlich von La Izquierda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Peak vor dem Hotel mit Links- und Rechtswellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Peak in front of the hotel with lefts and rights.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Fels und stark frequentierter Peak bei passenden Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/tenerife/el-conquistador",
+          "title": "El Conquistador",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Rocky bottom and a busy peak in favourable conditions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.surf-forecast.com/breaks/El-Conquistador",
+          "title": "El Conquistador Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-forecast.com/breaks/El-Conquistador",
+          "title": "El Conquistador Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Offene Wellen über Riff und Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-forecast.com/breaks/El-Conquistador",
+          "title": "El Conquistador Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Ostwind ablandig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surf-forecast.com/breaks/El-Conquistador",
+          "title": "El Conquistador Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Redaktionell Advanced bei Einstieg über Fels und selbstständiger Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.usable_swell_directions",
+          "url": "https://www.surf-forecast.com/breaks/El-Conquistador",
+          "title": "El Conquistador Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Süd und Südwest als dokumentierte Kernrichtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://www.surf-forecast.com/breaks/El-Conquistador",
+          "title": "El Conquistador Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Steigende mittlere Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-forecast.com/breaks/El-Conquistador",
+          "title": "El Conquistador Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Süd-/Südwestdünung, Ostwind, Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-forecast.com/breaks/El-Conquistador",
+          "title": "El Conquistador Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "South to southwest swell, easterly winds and tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://aftersurfguide.com/spots.php?lang=es&spot=playa-las-americas",
+          "title": "Playa de Las Américas – El Conquistador",
+          "publisher": "AfterSurf Guide",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Fels, Steine und Sand am El Conquistador.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://aftersurfguide.com/spots.php?lang=es&spot=playa-las-americas",
+          "title": "Playa de Las Américas – El Conquistador",
+          "publisher": "AfterSurf Guide",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Steine und Fels am Einstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://aftersurfguide.com/spots.php?lang=es&spot=playa-las-americas",
+          "title": "Playa de Las Américas – El Conquistador",
+          "publisher": "AfterSurf Guide",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Stones and rock at the entry.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.742,28.054,-16.727,28.068&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild vor dem Hotel El Conquistador",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Punkt am uferseitigen Zugang vor dem Hotel, getrennt vom rund 600 m nördlich gelegenen La Izquierda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.742,28.054,-16.727,28.068&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild vor dem Hotel El Conquistador",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Vor dem Einstieg ungefähr westlich ausgerichtet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://arona.travel/Portals/0/documentos/20230112_86414_45751.pdf#page=5",
+          "title": "Zona de Surf de Playa de las Américas",
+          "publisher": "Turismo de Arona",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Gastronomie im Promenadenbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://arona.travel/Portals/0/documentos/20230112_86414_45751.pdf#page=5",
+          "title": "Zona de Surf de Playa de las Américas",
+          "publisher": "Turismo de Arona",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Küstenbereich mit mehreren unterschiedlich genutzten Surfpeaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://arona.travel/Portals/0/documentos/20230112_86414_45751.pdf#page=5",
+          "title": "Zona de Surf de Playa de las Américas",
+          "publisher": "Turismo de Arona",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Several surf peaks used in different ways along the coast.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.webtenerife.com/-/media/files/galeria-multimedia/mapas/bookletgalleries/mapas-de-olas-y-vientos/doc/mapa-olas-y-viento-tenerife-def.pdf#page=2",
+          "title": "Mapa de olas y vientos – Playa de las Américas",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:25:52+01:00",
+          "note": "Karte führt Las Palmeras und die Wellen unter dem Namen Conquistador getrennt.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

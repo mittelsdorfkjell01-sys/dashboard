@@ -1,0 +1,237 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "hendaye-grande-plage-spot-du-casino",
+        "name": "Hendaye – Grande Plage, Spot du Casino",
+        "region_slug": "basque-country",
+        "location": [
+          -1.7725,
+          43.3738
+        ],
+        "facing": 0,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "school": {
+            "available": true,
+            "note": "Gold Coast Surf School gegenüber dem ehemaligen Casino."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Spot du Casino",
+            "Grande Plage Hendaye",
+            "Hendaye Plage",
+            "Ondarraitz",
+            "Hendaye Casino"
+          ],
+          "description": "Der Spot du Casino liegt am Sandstrand von Hendaye vor der Résidence Croisière, dem ehemaligen Casino. Die Bucht öffnet sich nach Norden. Bei Atlantikdünung kann der Beachbreak kleinere Wellen behalten, wenn offenere Strände der baskischen Küste bereits kräftige Brandung haben. Wellenlaufen ist je nach Seegang bei verschiedenen Tiden möglich. Der Zugang führt über den Boulevard de la Mer. Gegenüber dem ehemaligen Casino gibt es eine Surfschule.",
+          "description_en": "The Casino surf spot is on Hendaye’s sandy beach in front of Résidence Croisière, the former casino. The bay opens north. In Atlantic swell the beach break can stay smaller when more exposed beaches along the Basque coast already have powerful surf. Depending on the sea state, it can be surfed at different stages of the tide. Access is from Boulevard de la Mer. There is a surf school opposite the former casino.",
+          "safety_notice": "Der zentrale Strand hat Sandboden. Bei Schul- und Badebetrieb sind viele Menschen im Wasser. Abstand halten und nur die mit Schachbrettflaggen markierten Surfzonen nutzen. Am ehemaligen Casino liegen die Teilzonen B1 und B2. Die überwachten Badezonen freihalten und die vorgeschriebene Leash tragen. Bei kräftiger Dünung die Brandung, die lokale Beschilderung und den geplanten Rückweg prüfen.",
+          "safety_notice_en": "The central beach has a sandy bottom. Many people share the water when surf lessons and swimming are in progress. Give others room and use only the surf zones marked with chequered flags. Sub-zones B1 and B2 meet by the former casino. Keep clear of the supervised swimming zones and wear the required leash. In strong swell, check the surf, local signs and your planned exit."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Amtliches Spotprofil mit Name des ehemaligen Casinos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Veröffentlichte Lage am Boulevard de la Mer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Nordausrichtung der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Wellenreiten am Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Atlantikbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Sandiger Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Geschützteres Revier, das kleinere Wellen ermöglicht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Surf im Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Einsteiger und Fortgeschrittene im Aufbau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Nordwärts geöffneter Ausweichspot bei kräftiger Atlantikdünung an exponierten Stränden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Spot du Casino und Hendaye Plage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Revier, Sand, Tidefenster und Boulevard de la Mer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.hendaye-tourisme.fr/activites/LOIAQU064V5018NZ-spot-du-casino/",
+          "title": "Spot du Casino",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Surf break, sand, tides and Boulevard de la Mer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.hendaye-tourisme.fr/plage-plaisance/infos-plages/",
+          "title": "Infos plages",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Regelung 2026 mit Surfzonen, Flaggen, Badezonen und Schulbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.hendaye-tourisme.fr/plage-plaisance/infos-plages/",
+          "title": "Infos plages",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "2026 beach information on surf zones, flags, swimming zones and schools.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.hendaye-tourisme.fr/wp-content/uploads/2025/07/2025-dagr-0595-arrete-portant-reglement-police-de-la-plage.pdf#page=4",
+          "title": "Arrêté 2025-DAGR-0595, art. 7",
+          "publisher": "Ville d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Leash-Pflicht sowie Abgrenzung der Teilzonen am ehemaligen Casino.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.hendaye-tourisme.fr/wp-content/uploads/2025/07/2025-dagr-0595-arrete-portant-reglement-police-de-la-plage.pdf#page=4",
+          "title": "Arrêté 2025-DAGR-0595, art. 7",
+          "publisher": "Ville d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Leash requirement and boundaries of surf sub-zones by the former casino.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.hendaye-tourisme.fr/en/activities/ASCAQU064FS000HD-gold-coast-ecole-de-surf/",
+          "title": "Gold Coast – école de surf",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Surfschule gegenüber dem ehemaligen Casino.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.hendaye-tourisme.fr/en/activities/ASCAQU064FS000HD-gold-coast-ecole-de-surf/",
+          "title": "Gold Coast – école de surf",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Lage der Surfschule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.hendaye-tourisme.fr/en/activities/ASCAQU064FS000HD-gold-coast-ecole-de-surf/",
+          "title": "Gold Coast – école de surf",
+          "publisher": "Office de Tourisme d’Hendaye",
+          "checked_at": "2026-12-05T01:42:06+01:00",
+          "note": "Location of the surf school.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

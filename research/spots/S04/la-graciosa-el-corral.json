@@ -1,0 +1,305 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "la-graciosa",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "la-graciosa-el-corral",
+        "name": "La Graciosa – El Corral",
+        "location": [
+          -13.52822,
+          29.25207
+        ],
+        "facing": 290,
+        "best_wind_directions": [
+          "SE",
+          "S"
+        ],
+        "editorial": {
+          "aliases": [
+            "Playa del Corral",
+            "Playa de El Corral",
+            "Baja del Corral"
+          ],
+          "description": "El Corral liegt an der Westküste von La Graciosa. West- bis Nordwestdünung bildet über der Vulkanplattform eine lange Linke mit zwei hohlen Abschnitten. Südostwind kommt vom Land. Der örtliche Revierbericht beschreibt mittleren, steigenden Wasserstand als günstiges Fenster. Bei sehr hohem Wasser verliert die Welle an Form. Von Órzola fährt die Fähre nach Caleta del Sebo. Von dort führt die markierte Route über das Llano del Corral an die Felsküste. Direkt am Spot gibt es weder Trinkwasser noch einen Unterstand.",
+          "description_en": "El Corral lies on the west coast of La Graciosa. West to northwest swell forms a long left with two hollow sections over the volcanic shelf. Southeasterly wind blows offshore. The local surf report describes mid, rising tide as a favourable window. At very high tide the wave loses shape. The ferry runs from Órzola to Caleta del Sebo. From there a marked trail crosses the Llano del Corral to the rocky shore. There is no drinking water or shelter at the spot itself.",
+          "safety_notice": "Bei sehr niedrigem Wasser liegt das unebene Lavariff teilweise frei. Seitliche Strömung kann von der Einstiegsstelle weg in schwer zugängliche Uferabschnitte ziehen. Einzelne Wellenserien können größer ausfallen als die vorherigen. Am abgelegenen Riff vor dem Einstieg Strömung, Wassertiefe und einen erreichbaren Rückweg beobachten.",
+          "safety_notice_en": "At very low tide the uneven lava reef is partly exposed. Lateral currents can carry surfers away from the entry towards parts of the shore that are hard to reach. Some sets can be larger than those that came before. At this remote reef, observe the currents and water depth and identify a return route you can reach before entering."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierführer benennt Playa del Corral auf La Graciosa.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Offizieller Name Playa del Corral.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Koordinaten 29°15′07.46″ N, 13°31′41.61″ W in Dezimalgrad übertragen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Als Surf- und Bodyboardwelle kartiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Atlantik vor La Graciosa.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Der Revierführer kennzeichnet den Felsboden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Kraftvolle lange Linke mit zwei tubulären Abschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierführer bewertet die Welle für fortgeschrittene und erfahrene Surfende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wellenreiten über Vulkanfels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sprint-Kategorie Worth a Trip; langer Riffbreak mit zwei hohlen Abschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Süd und Südost werden im Guide unterstützt und vom örtlichen Bericht bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lange Linke und zwei Tubesektionen. West und Nordwest liegen im Dünungsfenster.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=22",
+          "title": "Surf & SUP Lanzarote – Playa del Corral",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official guide documents a long left with two hollow sections and west to northwest swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/centros-fincas/graciosa/lgra_folleto_ruta_02_tcm30-281434.pdf#page=2",
+          "title": "Ruta del Corral – Punta del Pobre",
+          "publisher": "Organismo Autónomo Parques Nacionales",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtliche Wegekarte bezeichnet den Küstenabschnitt als Baja del Corral.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/centros-fincas/graciosa/lgra_folleto_ruta_02_tcm30-281434.pdf#page=2",
+          "title": "Ruta del Corral – Punta del Pobre",
+          "publisher": "Organismo Autónomo Parques Nacionales",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Markierte Route ab Caleta del Sebo über Llano del Corral zum Küstenbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/centros-fincas/graciosa/lgra_folleto_ruta_02_tcm30-281434.pdf#page=2",
+          "title": "Ruta del Corral – Punta del Pobre",
+          "publisher": "Organismo Autónomo Parques Nacionales",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Maps the marked path from Caleta del Sebo to the coast by Llano del Corral.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/centros-fincas/graciosa/lgra_folleto_ruta_02_tcm30-281434.pdf#page=2",
+          "title": "Ruta del Corral – Punta del Pobre",
+          "publisher": "Organismo Autónomo Parques Nacionales",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Die Parkverwaltung dokumentiert prägende Meeresströmungen im Surfbereich der Baja del Corral.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/parques-nacionales-oapn/centros-fincas/graciosa/lgra_folleto_ruta_02_tcm30-281434.pdf#page=2",
+          "title": "Ruta del Corral – Punta del Pobre",
+          "publisher": "Organismo Autónomo Parques Nacionales",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Park authority confirms currents in the break at Baja del Corral.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://todosurfcanarias.com/es/blog/nuestras-playas/playa-de-el-corral---la-graciosa",
+          "title": "Playa de El Corral – La Graciosa",
+          "publisher": "Todo Surf Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Örtlich verwendete Form Playa de El Corral.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://todosurfcanarias.com/es/blog/nuestras-playas/playa-de-el-corral---la-graciosa",
+          "title": "Playa de El Corral – La Graciosa",
+          "publisher": "Todo Surf Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Örtlicher Revierbericht nennt mittlere steigende Tide und weniger definierte Welle um Hochwasser; kein Trinkwasser oder Unterstand vor Ort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://todosurfcanarias.com/es/blog/nuestras-playas/playa-de-el-corral---la-graciosa",
+          "title": "Playa de El Corral – La Graciosa",
+          "publisher": "Todo Surf Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Documents mid rising tide, reduced shape at very high tide and a lack of shelter or drinking water.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://todosurfcanarias.com/es/blog/nuestras-playas/playa-de-el-corral---la-graciosa",
+          "title": "Playa de El Corral – La Graciosa",
+          "publisher": "Todo Surf Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Unebenes Lavariff bei Niedrigwasser, kräftigere Sets, seitliche Strömung und abgelegener Ausstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://todosurfcanarias.com/es/blog/nuestras-playas/playa-de-el-corral---la-graciosa",
+          "title": "Playa de El Corral – La Graciosa",
+          "publisher": "Todo Surf Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Documents low-tide exposure, uneven lava, larger sets, lateral currents and limited exits.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://todosurfcanarias.com/es/blog/nuestras-playas/playa-de-el-corral---la-graciosa",
+          "title": "Playa de El Corral – La Graciosa",
+          "publisher": "Todo Surf Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Steiler Take-off und anspruchsvolles Lava-Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.lineasromero.com/es/schedules/lanzarote-la-graciosa",
+          "title": "Horario ferry Lanzarote – La Graciosa",
+          "publisher": "Líneas Romero",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Fähre verbindet Órzola mit Caleta del Sebo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.lineasromero.com/es/schedules/lanzarote-la-graciosa",
+          "title": "Horario ferry Lanzarote – La Graciosa",
+          "publisher": "Líneas Romero",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Ferry operator confirms embarkation in Órzola and arrival at Caleta del Sebo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.533,29.248,-13.524,29.256&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – Baja del Corral",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Punkt aus dem offiziellen Revierführer liegt an der Vulkanplattform der Baja. Er markiert das Revier; ein eigener sicherer Wassereinstieg ist im Luftbild nicht belegbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.533,29.248,-13.524,29.256&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – Baja del Corral",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Uferausrichtung lokal etwa WNW an der Westseite der Felsplatte.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

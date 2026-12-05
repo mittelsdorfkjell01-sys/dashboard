@@ -1,0 +1,379 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "gran-canaria-las-palmas-la-barra",
+        "name": "Las Palmas – La Barra",
+        "region_slug": "gran-canaria",
+        "location": [
+          -15.44025,
+          28.13579
+        ],
+        "sports": [
+          "surf"
+        ],
+        "facing": 315,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "reef",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "level": [
+          "expert"
+        ],
+        "best_wind_directions": [
+          "E",
+          "SE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "food": {
+            "available": true,
+            "note": "Gastronomie an der Strandpromenade von Las Canteras."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "La Barra",
+            "La Barra de Las Canteras",
+            "Las Canteras – La Barra"
+          ],
+          "description": "La Barra ist das vorgelagerte Sandsteinriff vor Las Canteras in Las Palmas. Auf seiner Atlantikseite brechen bei West- und Nordwestdünung mehrere kurze, schnelle Peaks. Die Wellen können bei höherem Wasser hohl werden. Bei Niedrigwasser ragen Teile des Riffs aus dem Wasser. Ost- und Südostwind kommen vom Land. Der Zugang führt über die Strandtreppe an der Calle Gravina auf den Sand, von dort liegt das Riff vor der Badebucht. An der Promenade gibt es Gastronomie.",
+          "description_en": "La Barra is the offshore sandstone reef in front of Las Canteras in Las Palmas. Several short, fast peaks break on its Atlantic side with west and northwest swell. The waves can become hollow at higher water. Parts of the reef emerge at low tide. Easterlies and southeasterlies blow from the land. The steps at Calle Gravina lead down to the sand, with the reef beyond the bathing bay. There are places to eat along the promenade.",
+          "safety_notice": "Über dem flachen Riff können Stürze zu Kontakt mit Fels und Seeigeln führen. Zwischen Los Lisos und der Barra Grande zieht eine Rückströmung durch die Rifföffnung aufs offene Meer. Bei hohem Wasser kann die Brandung am Mauerende der Calle Gravina den Strandzugang treffen. Bei guten Bedingungen kann es am Peak eng werden. Vor dem Einstieg Strömung, Wasserstand und einen Rückweg prüfen. Auf Badende, markierte Zonen und örtliche Flaggen achten.",
+          "safety_notice_en": "Falls over the shallow reef can lead to contact with rocks and sea urchins. Between Los Lisos and Barra Grande, a rip current runs through a gap in the reef towards the open sea. At high tide, breaking waves can reach the beach access by the seawall at the end of Calle Gravina. The peak can get crowded in good conditions. Before entering, check the current, water level and an exit route. Watch for swimmers and follow marked zones and local flags."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Las_Canteras_Beach_-_La_Barra_-_Las_Palmas_Gran_Canaria.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Las_Canteras_Beach_-_La_Barra_-_Las_Palmas_Gran_Canaria.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Pepelopex",
+          "delivery": "hotlinked",
+          "width": 2240,
+          "height": 1488,
+          "focal": {
+            "x": 50,
+            "y": 41
+          },
+          "focal_mobile": {
+            "x": 46,
+            "y": 39
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T15:54:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Eigenständiger Surfbereich La Barra vor Las Canteras. Die Stadt trennt ihn von La Cícer, El Lloret und El Confital.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Der Surfspot gehört zu Las Palmas de Gran Canaria.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Behördliche Surfseite nennt Wellenreiter an der Außenseite von La Barra.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "La Barra bezeichnet im Surfkontext den Break an der Außenseite der Riffbarriere.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Der Break liegt auf der offenen Atlantikseite der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Der städtische Guide beschreibt niedrige Wellen direkt auf der Barra und stärkere brechende Wellen an der Außenseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Mehrere eigenständige Riffpeaks ergänzen die Strandwellen von La Cícer. La Barra und El Lloret werden als verschiedene Reviere dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://accedacris.ulpgc.es/bitstream/10553/124058/1/remotesensing-15-02968.pdf#page=3",
+          "title": "Geomorphologie des Riffs von Las Canteras",
+          "publisher": "Universidad de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Die Geländestudie ordnet La Barra als Sandsteinriff ein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://accedacris.ulpgc.es/bitstream/10553/124058/1/remotesensing-15-02968.pdf#page=3",
+          "title": "Geomorphologie des Riffs von Las Canteras",
+          "publisher": "Universidad de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Belegt Sandsteinriff und die Öffnung zum Atlantik auf der Nordwestseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://accedacris.ulpgc.es/bitstream/10553/124058/1/remotesensing-15-02968.pdf#page=3",
+          "title": "Geomorphologie des Riffs von Las Canteras",
+          "publisher": "Universidad de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Belegt Sandsteinriff und die Öffnung zum Atlantik auf der Nordwestseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surfmarket.org/en/spots/europe/canarias/gran-canaria/la-barra",
+          "title": "La Barra – Wellen und Bedingungen",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Revierführer nennt Ost und Südost als günstige Winde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surfmarket.org/en/spots/europe/canarias/gran-canaria/la-barra",
+          "title": "La Barra – Wellen und Bedingungen",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Kurze schnelle Tube, flaches Riff und fortgeschrittene Wellenbedingungen begründen Experteneinstufung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfmarket.org/en/spots/europe/canarias/gran-canaria/la-barra",
+          "title": "La Barra – Wellen und Bedingungen",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Dokumentiert kurze, schnelle Riffwellen und mehrere Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmarket.org/en/spots/europe/canarias/gran-canaria/la-barra",
+          "title": "La Barra – Wellen und Bedingungen",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Belegt mehrere kurze, schnelle Peaks und West- bis Nordwestdünung. Höherer Wasserstand steht in der Textbeschreibung, die Kurztabelle nennt als abweichenden Anhaltspunkt Niedrigwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfmarket.org/en/spots/europe/canarias/gran-canaria/la-barra",
+          "title": "La Barra – Wellen und Bedingungen",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Belegt mehrere kurze, schnelle Peaks und West- bis Nordwestdünung. Höherer Wasserstand steht in der Textbeschreibung, die Kurztabelle nennt als abweichenden Anhaltspunkt Niedrigwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/en/spots/europe/canarias/gran-canaria/la-barra",
+          "title": "La Barra – Wellen und Bedingungen",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Lokaler Guide belegt eine hohe Auslastung im kleinen Line-up bei guten Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfmarket.org/en/spots/europe/canarias/gran-canaria/la-barra",
+          "title": "La Barra – Wellen und Bedingungen",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Lokaler Guide belegt eine hohe Auslastung im kleinen Line-up bei guten Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surfmarket.org/en/spots/europe/canarias/gran-canaria/la-barra",
+          "title": "La Barra – Wellen und Bedingungen",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Mehrere kurze, hohle Riffpeaks sind der sportliche Reisegrund, die engere Tide-/Dünungskombination bleibt zur Ortsprüfung vermerkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/20190531_Anex1.2_P_PLAN-DE-SALVAMENTO-LAS-CANTERAS-V0.0-Sign-1.pdf#page=15",
+          "title": "Städtisches Rettungs- und Zugangskonzept",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Der Sicherheitsplan listet die Strandtreppe auf den Sand wenige Meter neben dem Zugang Calle Gravina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/20190531_Anex1.2_P_PLAN-DE-SALVAMENTO-LAS-CANTERAS-V0.0-Sign-1.pdf#page=15",
+          "title": "Städtisches Rettungs- und Zugangskonzept",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Belegt öffentlichen Zugang über die Treppe an der Calle Gravina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/20190531_Anex1.2_P_PLAN-DE-SALVAMENTO-LAS-CANTERAS-V0.0-Sign-1.pdf#page=15",
+          "title": "Städtisches Rettungs- und Zugangskonzept",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Belegt öffentlichen Zugang über die Treppe an der Calle Gravina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/20190531_Anex1.2_P_PLAN-DE-SALVAMENTO-LAS-CANTERAS-V0.0-Sign-1.pdf#page=32",
+          "title": "Gefahren am äußeren Riff und beim Mauerende Gravina",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Rückströmung im Durchlass Los Lisos–Barra Grande, Fels, Seeigel in den Felssektoren und Brandung auf den Uferweg bei Gravina belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/20190531_Anex1.2_P_PLAN-DE-SALVAMENTO-LAS-CANTERAS-V0.0-Sign-1.pdf#page=32",
+          "title": "Gefahren am äußeren Riff und beim Mauerende Gravina",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Rückströmung im Durchlass Los Lisos–Barra Grande, Fels, Seeigel in den Felssektoren und Brandung auf den Uferweg bei Gravina belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/Reglamento-Municipal-de-playas-y-costas-de-las-Palmas-de-Gran-Canaria-vs-2019.pdf#page=14",
+          "title": "Gemeindeordnung zu Sport, Surfbreaks und Badezonen",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Art. 82 und 84 schützen Badegäste und regeln die Nutzung der Surfbreaks. Der für Kite genannte Übergang in Höhe Gravina bestätigt die räumliche Verbindung zum Außenriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/Reglamento-Municipal-de-playas-y-costas-de-las-Palmas-de-Gran-Canaria-vs-2019.pdf#page=14",
+          "title": "Gemeindeordnung zu Sport, Surfbreaks und Badezonen",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Art. 82 und 84 schützen Badegäste und regeln die Nutzung der Surfbreaks. Der für Kite genannte Übergang in Höhe Gravina bestätigt die räumliche Verbindung zum Außenriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/37180288",
+          "title": "Fußweg Calle de Gravina bis zum Paseo",
+          "publisher": "OpenStreetMap-Mitwirkende",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Der Fußweg endet am Paseo. Die Stadt nennt eine unmittelbar benachbarte Treppe auf den Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.4409,28.1348,-15.4390,28.1363&bboxSR=4326&imageSR=4326&size=1000,790&format=jpg&f=image",
+          "title": "Orthofoto der Strandtreppe bei Gravina",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Luftbild stimmt mit dem städtischen Treppenzugang überein. Marker am Übergang auf den Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.4409,28.1348,-15.4390,28.1363&bboxSR=4326&imageSR=4326&size=1000,790&format=jpg&f=image",
+          "title": "Orthofoto der Strandtreppe bei Gravina",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Die Strandkante und das Außenriff öffnen sich etwa nach Nordwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://lpamar.laspalmasgc.es/las-playas/las-canteras/",
+          "title": "Offizielles Strandprofil Las Canteras",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Das städtische Strandprofil belegt Gastronomie und Freizeitangebote an der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lpamar.laspalmasgc.es/las-playas/las-canteras/",
+          "title": "Offizielles Strandprofil Las Canteras",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Promenade und Gastronomie im Umfeld des Zugangs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lpamar.laspalmasgc.es/las-playas/las-canteras/",
+          "title": "Offizielles Strandprofil Las Canteras",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Promenade und Gastronomie im Umfeld des Zugangs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Las_Canteras_Beach_-_La_Barra_-_Las_Palmas_Gran_Canaria.jpg",
+          "title": "Las Canteras Beach – La Barra",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Eigenes Foto von Pepelopex unter CC BY-SA 3.0. Das Foto zeigt die aus dem Wasser ragende Riffbarriere, die weiße Außenbrandung und den gegenüberliegenden Küstenhang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.445,28.133,-15.436,28.141&bboxSR=4326&imageSR=4326&size=1000,889&format=jpg&f=image",
+          "title": "Ausrichtung des Außenriffs vor Las Canteras",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:54:00+01:00",
+          "note": "Vergleich von Riffverlauf, vorgelagerter Brandung und Sandbucht bestätigt die Motivzuordnung zur Barra von Las Canteras.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

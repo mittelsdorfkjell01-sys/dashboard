@@ -1,0 +1,388 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "murcia-los-narejos",
+        "name": "Los Alcázares – Playa de Los Narejos",
+        "region_slug": "murcia",
+        "location": [
+          -0.83774,
+          37.75299
+        ],
+        "facing": 160,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "lagoon"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach"
+        ],
+        "best_wind_directions": [
+          "E"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "food": {
+            "available": true,
+            "note": "Strandbars an der Promenade."
+          },
+          "toilet": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Los Narejos",
+            "Playa de los Narejos",
+            "Los Narejos Beach"
+          ],
+          "description": "Los Narejos liegt am westlichen Ufer des Mar Menor in Los Alcázares. Die Küste öffnet sich hier nach Südsüdost. Der Sandstrand geht in flaches Lagunenwasser über, das bei Levante aus Osten schräg auflandig angeströmt wird. Der lange, geschützte Uferabschnitt bietet Platz für Windsurfen auf überwiegend flachem Wasser. Von der Promenade führen Zugänge auf den Sand. Am Sportzentrum Infanta Cristina liegen ein Steg und eine Bootszufahrt. Entlang der Promenade gibt es Strandbars und Toiletten.",
+          "description_en": "Los Narejos lies on the western shore of the Mar Menor in Los Alcázares. Here the coast faces south-southeast. The sandy beach gives way to shallow lagoon water, with the easterly Levante blowing side-onshore. The long, sheltered shoreline offers room for windsurfing on mostly flat water. Access points lead from the promenade onto the sand. There is a jetty and a boat access channel at the Infanta Cristina sports centre. Along the promenade there are beach bars and toilets.",
+          "safety_notice": "Im flachen Uferwasser kann die Finne aufsetzen. Am Steg des Sportzentrums mit Booten rechnen und Abstand vom Bauwerk halten. Der Strand wird auch zum Baden genutzt. Bei saisonaler Betonnung den ausgewiesenen Sportkorridor nutzen und vor dem Start prüfen, wo Badezone und Bootszufahrt beginnen.",
+          "safety_notice_en": "The fin can hit the bottom in the shallow water near shore. Expect boats by the sports centre jetty and keep clear of the structure. The beach is also used for swimming. When seasonal buoys are in place, use the designated sports corridor and check where the swimming area and boat channel start before launching."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride"
+            ],
+            "wind_directions": [
+              [
+                90,
+                90
+              ]
+            ],
+            "entry": "Strandzugänge von der Promenade in der Nähe des CAR Infanta Cristina. Bei Betonnung vor Ort nach dem ausgeschilderten Sportkorridor richten.",
+            "hazards": "Flaches Uferwasser, Badebetrieb und Bootsverkehr am Steg.",
+            "local_rules": "Die Strandordnung sieht während der Badesaison eigens markierte und autorisierte Zonen für Wassersport vor. Beachte die Beschilderung und Betonnung vor Ort."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Playa_de_Los_Narejos_en_Los_Alc%C3%A1zares.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Los_Narejos_en_Los_Alc%C3%A1zares.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Polosureste",
+          "delivery": "hotlinked",
+          "width": 2592,
+          "height": 1443,
+          "focal": {
+            "x": 45,
+            "y": 61
+          },
+          "focal_mobile": {
+            "x": 35,
+            "y": 64
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:08:57+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtliches Strandprofil Playa de los Narejos in Los Alcázares.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Strandname und Ortsbezeichnung für Los Narejos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf und Wassersportschule als Nutzung dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Strand am Mar Menor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sandstrand mit flachen Lagunenwasserbereichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Geringe Tiefe und geschütztes Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtliches Strandprofil nennt Windsurf und flaches Wasser, zusätzlich sind Kurse und Training im Revier belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtlich belegt sind Sand, flaches Lagunenwasser, Promenade und Stranddienste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official profile confirms sand, sheltered shallow water, promenade and facilities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Chiringuitos an der Strandpromenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Öffentliche Strandtoiletten im Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurfen und Wassersportschule am geschützten Lagunenstrand dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-de-los-narejos-661/",
+          "title": "Playa de los Narejos",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Flaches Wasser und gleichzeitiger Badebetrieb im Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://marmenor.es/guias",
+          "title": "Guías del Mar Menor – Manual del Viento",
+          "publisher": "MarMenor.es",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Levante als Revierrichtung für Freeride in Los Narejos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://marmenor.es/guias",
+          "title": "Guías del Mar Menor – Manual del Viento",
+          "publisher": "MarMenor.es",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Levante aus Ost wird für Los Narejos als seitlich auflandig beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.wind_directions",
+          "url": "https://marmenor.es/guias",
+          "title": "Guías del Mar Menor – Manual del Viento",
+          "publisher": "MarMenor.es",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Belegte Richtung Ost als Einzelrichtung erfasst.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://marmenor.es/guias",
+          "title": "Guías del Mar Menor – Manual del Viento",
+          "publisher": "MarMenor.es",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Der Revierführer beschreibt Windsurf-Freeride auf flachem Lagunenwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://marmenor.es/guias",
+          "title": "Guías del Mar Menor – Manual del Viento",
+          "publisher": "MarMenor.es",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Die durch die Sprintliste gesetzte Kategorie stützt sich sportlich auf das Flachwasser und den Levante.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://marmenor.es/guias",
+          "title": "Guías del Mar Menor – Manual del Viento",
+          "publisher": "MarMenor.es",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Ostwind ist am Revier seitlich auflandig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://marmenor.es/guias",
+          "title": "Guías del Mar Menor – Manual del Viento",
+          "publisher": "MarMenor.es",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Local wind guide describes easterly Levante as side-onshore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://itrem.carm.es/es/puerto_deportivo/centro-de-alto-rendimiento-deportivo-mar-menor-infanta-cristina-1272/",
+          "title": "Centro de Alto Rendimiento Deportivo Mar Menor Infanta Cristina",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Nautisches Sportzentrum mit Steg und Bootszufahrt im Strandbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://itrem.carm.es/es/puerto_deportivo/centro-de-alto-rendimiento-deportivo-mar-menor-infanta-cristina-1272/",
+          "title": "Centro de Alto Rendimiento Deportivo Mar Menor Infanta Cristina",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official listing documents the sports centre, boat channel and jetty.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://itrem.carm.es/es/puerto_deportivo/centro-de-alto-rendimiento-deportivo-mar-menor-infanta-cristina-1272/",
+          "title": "Centro de Alto Rendimiento Deportivo Mar Menor Infanta Cristina",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Steg und maritime Zufahrt belegen möglichen Bootsverkehr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://itrem.carm.es/es/puerto_deportivo/centro-de-alto-rendimiento-deportivo-mar-menor-infanta-cristina-1272/",
+          "title": "Centro de Alto Rendimiento Deportivo Mar Menor Infanta Cristina",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official marina details document a boat channel and waiting jetty.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://itrem.carm.es/es/puerto_deportivo/centro-de-alto-rendimiento-deportivo-mar-menor-infanta-cristina-1272/",
+          "title": "Centro de Alto Rendimiento Deportivo Mar Menor Infanta Cristina",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Aktive nautische Infrastruktur im Strandabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://turismo.losalcazares.es/wp-content/uploads/2023/07/Ordenanza-Playas-Los-Alcazares_2023-666.pdf#page=11",
+          "title": "Ordenanza reguladora de uso de las playas",
+          "publisher": "Ayuntamiento de Los Alcázares",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Gemeinde sieht in der Badesaison ausgewiesene markierte und autorisierte Sportzonen vor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://turismo.losalcazares.es/wp-content/uploads/2023/07/Ordenanza-Playas-Los-Alcazares_2023-666.pdf#page=11",
+          "title": "Ordenanza reguladora de uso de las playas",
+          "publisher": "Ayuntamiento de Los Alcázares",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Municipal rules call for marked, authorised sport areas in the bathing season.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://turismo.losalcazares.es/wp-content/uploads/2023/07/Ordenanza-Playas-Los-Alcazares_2023-666.pdf#page=11",
+          "title": "Ordenanza reguladora de uso de las playas",
+          "publisher": "Ayuntamiento de Los Alcázares",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Saisonale Sportbereiche und Signalisation nach der Strandordnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.843,37.747,-0.826,37.758&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – Playa de Los Narejos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Punkt am Strand unmittelbar nordöstlich des CAR-Stegs. Kein Korridorstandort behauptet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.843,37.747,-0.826,37.758&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – Playa de Los Narejos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lokale Küstenlinie aus dem Luftbild abgeleitet, etwa SSE.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.843,37.747,-0.826,37.758&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – Playa de Los Narejos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Promenadenzustieg auf öffentlichen Strand und CAR-Steg im Luftbild sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Los_Narejos_en_Los_Alc%C3%A1zares.jpg",
+          "title": "Playa de Los Narejos en Los Alcázares",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Dateiseite weist Originalfoto des Strands, Urheber Polosureste und Lizenz CC BY-SA 3.0 aus. Das Originalbild wurde geprüft.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

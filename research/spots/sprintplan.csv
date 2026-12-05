@@ -1,0 +1,834 @@
+﻿Sprint;Spot;Region;Land;Sportarten_Vorschlag;Kategorie_Vorschlag;Herkunft;Lat_Naeherung;Lon_Naeherung;Positionsgenauigkeit;Hinweis_Quelle
+S01;El Ejido – Almerimar;Almería, Andalusien;Spanien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;36.7763;-2.8146;Ortslage;
+S01;Punta Entinas-Sabinar;Almería, Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;36.69;-2.7;geschätzt;
+S01;Roquetas de Mar – Blue Surf Center;Almería, Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;36.7642;-2.6147;Ortslage;
+S01;Almería – Retamar;Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;36.85;-2.31;geschätzt;
+S01;Cádiz – Cortadura;Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;36.5;-6.27;geschätzt;
+S01;La Yerbabuena (Barbate);Andalusien;Spanien;Surfen;Worth a Trip;aus Liste;36.19;-5.92;geschätzt;
+S01;Caravia – Playa de La Espasa;Asturien;Spanien;Surfen;Worth a Trip;aus Liste;43.47;-5.18;geschätzt;
+S01;Castropol – Playa de Penarronda;Asturien;Spanien;Surfen;Worth a Trip;aus Liste;43.55;-6.98;geschätzt;
+S01;El Mongol;Asturien;Spanien;Surfen;Worth a Trip;aus Liste;43.54;-5.67;geschätzt;
+S01;La Roca;Asturien;Spanien;Surfen;Worth a Trip;aus Liste;43.55;-5.92;geschätzt;
+S01;Navia – Playa de Frexulfe;Asturien;Spanien;Surfen;Worth a Trip;aus Liste;43.5354;-6.7194;Ortslage;
+S01;Salinas;Asturien;Spanien;Surfen;Worth a Trip;aus Liste;43.58;-5.96;geschätzt;
+S01;Tapia de Casariego;Asturien;Spanien;Surfen;Worth a Trip;neu (Runde 2);43.5702;-6.9438;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S01;Vega / Berbes;Asturien;Spanien;Surfen;Worth a Trip;aus Liste;43.48;-5.13;geschätzt;
+S01;Xagó;Asturien;Spanien;Surfen;Worth a Trip;aus Liste;43.6;-5.92;geschätzt;
+S01;Barbate;Barbate;Spanien;Windsurfen;Worth a Trip;aus Liste;36.18;-5.93;geschätzt;
+S01;Canos de Meca;Barbate;Spanien;Windsurfen;Worth a Trip;aus Liste;36.19;-6.04;geschätzt;
+S01;Aizkorri;Baskenland;Spanien;Surfen;Worth a Trip;aus Liste;43.38;-3.01;geschätzt;
+S01;Bakio Beach;Baskenland;Spanien;Surfen;Worth a Trip;aus Liste;43.4292;-2.8088;Ortslage;
+S01;Izaro;Baskenland;Spanien;Surfen;Worth a Trip;aus Liste;43.43;-2.68;geschätzt;
+S01;La Galea;Baskenland;Spanien;Surfen;Worth a Trip;aus Liste;43.37;-3.03;geschätzt;
+S01;Laida – Mundaka;Baskenland;Spanien;Kitesurfen;Worth a Trip;aus Liste;43.408;-2.6985;Ortslage;World-Class-Abgleich: Laida ist der Kite-Strand gegenüber von Mundaka (World Class), eigener Spot
+S01;Meñakoz;Baskenland;Spanien;Surfen;Worth a Trip;neu (Runde 2);43.4;-2.99;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S01;Ogella;Baskenland;Spanien;Surfen;Worth a Trip;aus Liste;43.44;-2.63;geschätzt;
+S01;Plentzia;Baskenland;Spanien;Surfen;Worth a Trip;aus Liste;43.4053;-2.9479;Ortslage;
+S02;Roka Puta (Orrua);Baskenland;Spanien;Surfen;Worth a Trip;aus Liste;43.43;-2.7;geschätzt;
+S02;Sopelana;Baskenland;Spanien;Surfen;Worth a Trip;neu;43.39;-2.99;geschätzt;Bilbaos Surf-Zentrum, Klippenkulisse
+S02;Zurriola;Baskenland;Spanien;Surfen;Worth a Trip;neu (Runde 2);43.33;-1.98;geschätzt;Quelle geprüft
+S02;Conil de la Frontera – Río Salado;Conil de la Frontera;Spanien;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;36.2772;-6.0885;Ortslage;
+S02;Moraira;Costa Blanca, Valencia;Spanien;Kitesurfen;Worth a Trip;aus Liste;38.6887;0.1348;Ortslage;
+S02;Ampuriabrava;Costa Brava, Katalonien;Spanien;Windsurfen;Worth a Trip;aus Liste;42.25;3.14;geschätzt;
+S02;Chiclana – Sancti Petri;Cádiz, Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;36.39;-6.21;geschätzt;
+S02;El Palmar (Vejer de la Frontera);Cádiz, Andalusien;Spanien;Surfen;Worth a Trip;neu (Deep Research);36.2446;-5.9695;Ortslage;Bekanntester Sand-Beachbreak Andalusiens, im Winter konstant, gut für Einsteiger und Fortgeschrittene. Quelle: https://thesurfatlas.com/surfing-spain/el-palmar/
+S02;El Puerto de Santa María – Valdelagrana;Cádiz, Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;36.5939;-6.233;Ortslage;
+S02;Rota – Playa de la Costilla;Cádiz, Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;36.6255;-6.3622;Ortslage;
+S02;S'Estany des Peix;Formentera, Balearen;Spanien;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);38.72;1.42;geschätzt;Geschlossene, wellenfreie Lagune am Fährhafen, Trainingsbasis für Racer. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/
+S02;Acid Drop;Fuerteventura;Spanien;Surfen;Worth a Trip;aus Liste;28.74;-13.92;geschätzt;World-Class-Abgleich: Acid Drop liegt an der Nordküste nahe Majanicho (World Class) – Koordinaten prüfen
+S02;Caleta de Fuste – El Castillo;Fuerteventura;Spanien;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);28.4;-13.86;geschätzt;"Kleine Bucht südlich des Flughafens, ideal für Freeride und Foil; seltener Ostküsten-Windspot. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/sotavento-northshore-and-co-the-best-windsurfing-spots-on-fuerteventura/"
+S02;Corralejo – Glass Beach;Fuerteventura;Spanien;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;neu (Deep Research);28.7308;-13.8675;Ortslage;"Sehr gut bei NW-Wind, Wave-Alternative nahe Flag Beach; oft voll. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/sotavento-northshore-and-co-the-best-windsurfing-spots-on-fuerteventura/"
+S02;Costa Calma – Matas Blancas;Fuerteventura;Spanien;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);28.18;-14.15;geschätzt;Ablandiger Wind und sehr glattes Wasser, Speed-/Freeride-Spot nördlich von Sotavento. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/sotavento-northshore-and-co-the-best-windsurfing-spots-on-fuerteventura/
+S02;Fuerteventura – Sotavento;Fuerteventura;Spanien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu;28.12;-14.23;geschätzt;Riesige Lagune, PWA-Standort
+S02;Los Lobos;Fuerteventura;Spanien;Surfen;Worth a Trip;aus Liste;28.75;-13.82;geschätzt;
+S02;North Shore – Bubble;Fuerteventura;Spanien;Surfen;Worth a Trip;neu (Deep Research);28.74;-13.93;geschätzt;Einer der härtesten Riffbreaks der Insel, schnelle Right für Fortgeschrittene und Profis. Quelle: https://www.surfertoday.com/travel/the-best-surf-spots-in-fuerteventura
+S02;North Shore – El Hierro;Fuerteventura;Spanien;Surfen;Worth a Trip;neu (Deep Research);28.73;-13.97;geschätzt;"Weltbekanntes Riff mit zwei Peaks, A-Frames und Barrels; Winter, mittel/fortgeschritten. Quelle: https://www.surfertoday.com/travel/the-best-surf-spots-in-fuerteventura"
+S02;Puerto del Rosario;Fuerteventura;Spanien;Surfen;Worth a Trip;aus Liste;28.5004;-13.8627;Ortslage;
+S02;A Coruña – Orzán / O Matadeiro;Galicien;Spanien;Surfen;Worth a Trip;neu (Deep Research);43.3713;-8.396;Ortslage;Stadtstrand, Klassiker des Wintersurfens mit mehreren Peaks. Quelle: https://blog.turismo.gal/?p=13694
+S02;A Laracha – Caión;Galicien;Spanien;Surfen;Worth a Trip;neu (Deep Research);43.2537;-8.5854;Ortslage;Referenzspot der Surfer aus A Coruña mit mehreren Peaks. Quelle: https://blog.turismo.gal/?p=13694
+S02;Barreiros – Oliñas;Galicien;Spanien;Surfen;Worth a Trip;neu (Deep Research);43.5332;-7.2334;Ortslage;Winterklassiker in Lugo mit mehreren Peaks und großen Tubes, nur für sehr Erfahrene. Quelle: https://blog.turismo.gal/?p=13694
+S02;Bergondo – Ponte Pedrido / Ondalonga;Galicien;Spanien;Surfen;Worth a Trip;neu (Deep Research);43.3167;-8.2333;Ortslage;Längste Welle Galiciens, beliebt bei Longboardern. Quelle: https://blog.turismo.gal/?p=13694
+S02;Carballo – Razo-Baldaio;Galicien;Spanien;Kitesurfen;Worth a Trip;aus Liste;43.213;-8.691;Ortslage;
+S03;Coprino's left;Galicien;Spanien;Surfen;Worth a Trip;aus Liste;42.95;-9.27;geschätzt;
+S03;Ferrol – Doniños / Outeiro;Galicien;Spanien;Surfen;Worth a Trip;aus Liste;43.4832;-8.2369;Ortslage;
+S03;Foz – Areoura / A Machacona;Galicien;Spanien;Surfen;Worth a Trip;neu (Deep Research);43.5692;-7.2544;Ortslage;Berühmte schnelle, hohle Welle über Fels für Könner an der Küste von Lugo. Quelle: https://blog.turismo.gal/?p=13694
+S03;Laxe – Soesto;Galicien;Spanien;Surfen;Worth a Trip;neu (Deep Research);43.2202;-9.0063;Ortslage;Einer der konstantesten Strände der Costa da Morte, kraftvolle Wellen. Quelle: https://blog.turismo.gal/?p=13694
+S03;Lourido – Poio;Galicien;Spanien;Kitesurfen;Worth a Trip;aus Liste;42.4442;-8.7148;Ortslage;
+S03;Muxía – Nemiña;Galicien;Spanien;Surfen;Worth a Trip;neu (Deep Research);43.01;-9.25;geschätzt;Abgelegene Qualitätswelle an der Costa da Morte, zieht Surfer aus ganz Europa an. Quelle: https://blog.turismo.gal/?p=13694
+S03;O Grove – Praia da Lanzada;Galicien;Spanien;Surfen;Worth a Trip;aus Liste;42.4944;-8.865;Ortslage;
+S03;O Vao – Vigo;Galicien;Spanien;Kitesurfen;Worth a Trip;aus Liste;42.19;-8.8;geschätzt;
+S03;Pantín;Galicien;Spanien;Surfen;Worth a Trip;neu;43.63;-8.1;geschätzt;Galiciens Contest-Beachbreak
+S03;Patos;Galicien;Spanien;Kitesurfen;Worth a Trip;aus Liste;42.15;-8.82;geschätzt;
+S03;Punta dos Picos;Galicien;Spanien;Surfen;Worth a Trip;aus Liste;43.13;-9.18;geschätzt;
+S03;Bahía de Formas / Arinaga;Gran Canaria;Spanien;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);27.85;-15.39;geschätzt;Flachwasser-Speed- und Slalomspot neben Pozo, Rückzugsort wenn Pozo zu stark ist. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/
+S03;Derecha del Castillo;Gran Canaria;Spanien;Surfen;Worth a Trip;aus Liste;28.13;-15.44;geschätzt;
+S03;El Confital;Gran Canaria;Spanien;Surfen;Worth a Trip;aus Liste;28.17;-15.44;geschätzt;
+S03;El Frontón;Gran Canaria;Spanien;Surfen;Worth a Trip;aus Liste;28.15;-15.66;geschätzt;
+S03;El Lloret;Gran Canaria;Spanien;Surfen;Worth a Trip;aus Liste;28.14;-15.44;geschätzt;
+S03;La Barra;Gran Canaria;Spanien;Surfen;Worth a Trip;aus Liste;28.14;-15.44;geschätzt;
+S03;La Guancha;Gran Canaria;Spanien;Surfen;Worth a Trip;aus Liste;28.15;-15.67;geschätzt;
+S03;Ojos de Garza;Gran Canaria;Spanien;Windsurfen;Worth a Trip;neu (Deep Research);27.95;-15.37;geschätzt;"Bei nördlicherem Passat oft größere Wellen als Pozo; Wave für Könner. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/"
+S03;Playa de Jinámar;Gran Canaria;Spanien;Kitesurfen;Worth a Trip;neu (Deep Research);28.06;-15.41;geschätzt;"Laut Kanaren-Tourismus einer der besten Kite-/Wave-Spots der Insel; starke Strömung, Erfahrung nötig. Quelle: https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-jinamar-beach"
+S03;Playa del Águila;Gran Canaria;Spanien;Windsurfen;Worth a Trip;neu (Deep Research);27.77;-15.53;geschätzt;Entspanntes Sideshore-Winterfreeride am Dunkerbeck-Center, laut Tourismus für jedes Niveau. Quelle: https://www.grancanaria.com/turismo/en/nautical/surf-bodyboard-windsurf-y-kitesurf/surfing-and-windsurfing-spots/
+S03;Vargas;Gran Canaria;Spanien;Windsurfen;Worth a Trip;neu (Runde 2);27.89;-15.39;geschätzt;Quelle geprüft
+S03;Embalse de Rules;Granada, Andalusien;Spanien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;36.86;-3.49;geschätzt;
+S03;Ayamonte – Isla Canela;Huelva, Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;37.2099;-7.4027;Ortslage;
+S03;El Portil;Huelva, Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;37.21;-7.05;geschätzt;
+S04;Isla Cristina;Huelva, Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;37.2;-7.3167;Ortslage;
+S04;Isla Santa Marina;Kantabrien;Spanien;Surfen;Worth a Trip;aus Liste;43.39;-4.52;geschätzt;
+S04;Los Caballos;Kantabrien;Spanien;Surfen;Worth a Trip;aus Liste;43.44;-3.93;geschätzt;
+S04;Los Locos;Kantabrien;Spanien;Surfen;Worth a Trip;aus Liste;43.43;-4.03;geschätzt;
+S04;Playa de Oyambre;Kantabrien;Spanien;Surfen;Worth a Trip;neu (Deep Research);43.39;-4.33;geschätzt;Langer offener Beachbreak im Naturpark, Lonely-Planet-„Top Choice“. Quelle: https://www.surf-forecast.com/breaks/Playade-Oyambre
+S04;San Vicente de la Barquera – Playa de Merón;Kantabrien;Spanien;Surfen;Worth a Trip;aus Liste;43.3851;-4.3993;Ortslage;
+S04;Santoña – Playa de Berria / El Brusco;Kantabrien;Spanien;Surfen;Worth a Trip;aus Liste;43.4439;-3.4576;Ortslage;
+S04;Valdearenas – Liencres;Kantabrien;Spanien;Surfen;Worth a Trip;aus Liste;43.46;-3.96;geschätzt;
+S04;Altafulla;Katalonien;Spanien;Kitesurfen;Worth a Trip;aus Liste;41.1429;1.3727;Ortslage;
+S04;Castelldefels;Katalonien;Spanien;Kitesurfen;Worth a Trip;aus Liste;41.2779;1.9703;Ortslage;
+S04;Delta de l’Ebre – Platja de l’Eucaliptus;Katalonien;Spanien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;40.65;0.76;geschätzt;
+S04;La Pineda;Katalonien;Spanien;Kitesurfen;Worth a Trip;aus Liste;41.0763;1.1851;Ortslage;
+S04;L’Estartit;Katalonien;Spanien;Kitesurfen;Worth a Trip;aus Liste;42.05;3.2;geschätzt;
+S04;Arrieta – Playa de la Garita;Lanzarote;Spanien;Windsurfen;Worth a Trip;neu (Deep Research);29.13;-13.46;geschätzt;Alternative bei N/NW-Wind, Talverstärkung bringt Power-Freeride. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/los-charcos-las-cucharas-and-co-the-best-windsurfing-spots-on-lanzarote/
+S04;Caleta de Famara;Lanzarote;Spanien;"Surfen; Kitesurfen";Worth a Trip;aus Liste;29.12;-13.56;geschätzt;
+S04;Costa Teguise;Lanzarote;Spanien;"Windsurfen; Wingfoil";Worth a Trip;neu (Runde 2);29.0605;-13.564;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S04;El Corral;Lanzarote;Spanien;Surfen;Worth a Trip;aus Liste;29.14;-13.55;geschätzt;
+S04;El Risco;Lanzarote;Spanien;Surfen;Worth a Trip;aus Liste;29.2;-13.53;geschätzt;
+S04;Jameos del Agua;Lanzarote;Spanien;Surfen;Worth a Trip;aus Liste;29.16;-13.43;geschätzt;
+S04;La Santa / El Quemao;Lanzarote;Spanien;Surfen;Worth a Trip;aus Liste;29.12;-13.65;geschätzt;
+S04;Playa Honda;Lanzarote;Spanien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);28.95;-13.56;geschätzt;"Ausweichspot bei zu viel Wind in Las Cucharas, beliebt für Slalom und Foil; Abstand zum Flughafen halten. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/los-charcos-las-cucharas-and-co-the-best-windsurfing-spots-on-lanzarote/"
+S04;Puerto del Carmen – Matagorda;Lanzarote;Spanien;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);28.9231;-13.6658;Ortslage;Breiter Sandstrand mit glattem Wasser, wichtigster einsteigerfreundlicher Kitestrand der Insel. Quelle: https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/matagorda-lanzarote-islas-canarias.html
+S04;San Juan;Lanzarote;Spanien;Surfen;Worth a Trip;aus Liste;29.12;-13.6;geschätzt;
+S04;Los Narejos;Los Alcázares;Spanien;Windsurfen;Worth a Trip;aus Liste;37.7443;-0.8504;Ortslage;
+S04;Badia de Pollença;Mallorca, Balearen;Spanien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;39.8768;3.0163;Ortslage;Region korrigiert: „Region ungeklärt“ → „Mallorca, Balearen“
+S05;Can Pastilla (Bucht von Palma);Mallorca, Balearen;Spanien;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);39.5694;2.6502;Ortslage;Bekannter Strand am Flughafen mit Thermik und Verleih, gut für Kurztrips. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/
+S05;Sa Ràpita;Mallorca, Balearen;Spanien;Kitesurfen;Worth a Trip;aus Liste;39.36;2.95;geschätzt;
+S05;Son Serra de Marina;Mallorca, Balearen;Spanien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;39.73;3.23;geschätzt;Region korrigiert: „Region ungeklärt“ → „Mallorca, Balearen“
+S05;Cabopino;Marbella;Spanien;Windsurfen;Worth a Trip;aus Liste;36.49;-4.74;geschätzt;
+S05;Cala Tirant;Menorca, Balearen;Spanien;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);40.05;4.08;geschätzt;"Nordbucht mit Swell, bei Tramontana masthohe Tage; Codolar-Ende nur für Könner. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/"
+S05;Fornells Bay;Menorca, Balearen;Spanien;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);40.05;4.13;geschätzt;"Geschützte Nordküstenbucht für alle Niveaus, Windsurfzentrum Menorcas; Kiteregeln prüfen. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/"
+S05;Son Bou;Menorca, Balearen;Spanien;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);39.9;4.08;geschätzt;Langer Südküstenstrand mit Sommerthermik für Freeride und Foil vor Dünenkulisse. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/
+S05;Mar Menor – Isla del Ciervo;Murcia;Spanien;Kitesurfen;Worth a Trip;aus Liste;37.65;-0.73;geschätzt;
+S05;Marbella – Playa de los Monteros;Málaga, Andalusien;Spanien;Kitesurfen;Worth a Trip;aus Liste;36.5;-4.85;geschätzt;
+S05;Torremolinos;Málaga, Andalusien;Spanien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;36.6204;-4.4998;Ortslage;Region korrigiert: „Region ungeklärt“ → „Málaga, Andalusien“
+S05;Pals;Pals;Spanien;Windsurfen;Worth a Trip;aus Liste;41.971;3.1481;Ortslage;
+S05;Palmones / Getares;San Roque;Spanien;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;36.17;-5.43;geschätzt;
+S05;St. Pere Pescador;Sant Pere Pescador;Spanien;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;42.1881;3.0821;Ortslage;
+S05;Bucht von Bolonia;Tarifa;Spanien;Windsurfen;Worth a Trip;aus Liste;36.08;-5.77;geschätzt;
+S05;Tarifa – Los Lances;Tarifa;Spanien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Runde 2);36.0139;-5.607;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S05;L'Hospitalet de l'Infant – Platja de l'Arenal;Tarragona, Katalonien;Spanien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;40.99;0.92;geschätzt;Region korrigiert: „Region ungeklärt“ → „Tarragona, Katalonien“
+S05;Anaga – Almáciga;Teneriffa;Spanien;Surfen;Worth a Trip;neu (Deep Research);28.57;-16.2;geschätzt;Schwarzer Sandstrand mit Barrels und Walls für alle Niveaus, vom offiziellen Tourismus genannt. Quelle: https://www.webtenerife.co.uk/blog/2025/05/tenerife-the-perfect-destination-for-surf-lovers/
+S05;Bajamar;Teneriffa;Spanien;Surfen;Worth a Trip;aus Liste;28.56;-16.35;geschätzt;
+S05;El Chalet;Teneriffa;Spanien;Surfen;Worth a Trip;aus Liste;28.08;-16.75;geschätzt;
+S05;El Conquistador;Teneriffa;Spanien;Surfen;Worth a Trip;aus Liste;28.1;-16.74;geschätzt;
+S05;Guía de Isora – Punta Blanca;Teneriffa;Spanien;Surfen;Worth a Trip;neu (Deep Research);28.2115;-16.7795;Ortslage;Riff an der Westküste, fordert selbst erfahrene Surfer. Quelle: https://www.webtenerife.co.uk/blog/2025/05/tenerife-the-perfect-destination-for-surf-lovers/
+S05;La Tejita;Teneriffa;Spanien;Kitesurfen;Worth a Trip;aus Liste;28.03;-16.55;geschätzt;World-Class-Abgleich: La Tejita ist der Kite-Strand neben El Médano (World Class), eigener Spot
+S05;Las Américas – La Izquierda;Teneriffa;Spanien;Surfen;Worth a Trip;neu (Runde 2);28.07;-16.73;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S05;Los Realejos – El Socorro;Teneriffa;Spanien;Surfen;Worth a Trip;neu (Deep Research);28.3674;-16.5833;Ortslage;Nordküstenstrand, ganzjährig und bekannt für gute Lefts und Rights (nicht El Socorro/Güímar). Quelle: https://www.spain.info/en/beach/socorro-realejos/
+S05;Castelló – Platja del Pinar;Valencia;Spanien;Kitesurfen;Worth a Trip;aus Liste;39.99;0.04;geschätzt;
+S06;Dénia – Les Deveses;Valencia;Spanien;Kitesurfen;Worth a Trip;aus Liste;38.8408;0.1057;Ortslage;
+S06;Elche – Arenales del Sol;Valencia;Spanien;Kitesurfen;Worth a Trip;aus Liste;38.2622;-0.7011;Ortslage;
+S06;Oliva – Platja de Terranova;Valencia;Spanien;Kitesurfen;Worth a Trip;aus Liste;38.9197;-0.1193;Ortslage;
+S06;València – El Saler;Valencia;Spanien;Kitesurfen;Worth a Trip;aus Liste;39.36;-0.31;geschätzt;
+S06;Anglet - Chambre d'Amour;Baskenland;Frankreich;Surfen;Worth a Trip;aus Liste;43.4766;-1.5135;Ortslage;
+S06;Anglet – Les Cavaliers;Baskenland;Frankreich;Surfen;Worth a Trip;neu (Deep Research);43.4766;-1.5135;Ortslage;Kraftvoller, hohler Beachbreak, Referenzspot von Anglet mit zahlreichen Pro-Contests. Quelle: https://www.en-pays-basque.fr/en/activity/spot-des-cavaliers/
+S06;Belharra;Baskenland;Frankreich;Surfen;Worth a Trip;neu (Runde 2);43.42;-1.62;geschätzt;Bekannter Spot – nicht einzeln recherchiert (Big Wave, nur Tow-in/Profis)
+S06;Biarritz – Côte des Basques;Baskenland;Frankreich;Surfen;Worth a Trip;neu;43.4801;-1.5556;Ortslage;Wiege des europäischen Surfens, Surfstadt
+S06;Biarritz – Ilbarritz;Baskenland;Frankreich;Surfen;Worth a Trip;neu (Deep Research);43.4801;-1.5556;Ortslage;Konstantester Spot von Biarritz, Ausweichspot zur Côte des Basques. Quelle: https://www.ultimatefrance.com/surfing/south-west-france
+S06;Bidart – Erretegia;Baskenland;Frankreich;Surfen;Worth a Trip;neu (Deep Research);43.4376;-1.5913;Ortslage;Wildester der fünf Bidart-Spots, Felsplatten, am besten bei auflaufender Tide. Quelle: https://www.ultimatefrance.com/surfing/south-west-france
+S06;Erromardie;Baskenland;Frankreich;Surfen;Worth a Trip;aus Liste;43.4;-1.64;geschätzt;
+S06;Guéthary – Parlementia;Baskenland;Frankreich;Surfen;Worth a Trip;neu;43.4228;-1.6107;Ortslage;Big-Wave-Reef mit Dorf-Charme
+S06;Hendaye;Baskenland;Frankreich;Surfen;Worth a Trip;neu (Runde 2);43.3717;-1.7738;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S06;Lafitenia;Baskenland;Frankreich;Surfen;Worth a Trip;neu (Runde 2);43.4;-1.62;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S06;Les Deux Jumeaux;Baskenland;Frankreich;Surfen;Worth a Trip;aus Liste;43.38;-1.79;geschätzt;
+S06;Plage de Mayarco;Baskenland;Frankreich;Surfen;Worth a Trip;aus Liste;43.39;-1.66;geschätzt;
+S06;Audierne - La Gamelle;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;48.0164;-4.5384;Ortslage;
+S06;Belle-Île-en-Mer – Plage de Donnant;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;47.33;-3.24;geschätzt;
+S06;Bénodet – Lagune du Letty;Bretagne;Frankreich;Kitesurfen;Worth a Trip;neu (Deep Research);47.8753;-4.1058;Ortslage;Geschützte, flache Lagune. Quelle: https://brittanytourism.com/matching-what-i-want/ideas/five-kite-surfing-spots-in-brittany
+S06;Cap de la Chèvre;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;48.18;-4.55;geschätzt;
+S06;Crozon – La Palue;Bretagne;Frankreich;Surfen;Worth a Trip;neu (Deep Research);48.2464;-4.4899;Ortslage;Laut Brest Tourismus wichtigster Spot der Halbinsel Crozon, kraftvoll und exponiert, Baden verboten. Quelle: https://www.brest-metropole-tourisme.fr/en/explorer-brest-metropole/nos-tops/spot-surf-brest/
+S06;Crozon – Plage de Goulien;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;48.2464;-4.4899;Ortslage;
+S06;Dame Jouanne;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;46.12;-1.36;geschätzt;
+S06;Erdeven – Kerhilio;Bretagne;Frankreich;Kitesurfen;Worth a Trip;neu (Deep Research);47.6421;-3.1571;Ortslage;Breiter Strand mit stetiger Dünung, der Wassersportspot bei Quiberon für alle Niveaus. Quelle: https://brittanytourism.com/matching-what-i-want/ideas/five-kite-surfing-spots-in-brittany
+S06;Guidel-Plages;Bretagne;Frankreich;Surfen;Worth a Trip;neu (Runde 2);47.77;-3.5;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S07;L'île aux vaches - Lervily;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;48.01;-4.65;geschätzt;
+S07;La Torche;Bretagne;Frankreich;"Surfen; Windsurfen; Kitesurfen";Worth a Trip;neu;47.84;-4.35;geschätzt;Bretagnes Surf- und Wave-Hotspot
+S07;Landéda – Dunes des Abers (Sainte-Marguerite / Tréompan);Bretagne;Frankreich;Kitesurfen;Worth a Trip;neu (Deep Research);48.5873;-4.571;Ortslage;"Flache Lagune für Einsteiger, Wellen in Tréompan; Natura-2000-Gebiet. Quelle: https://brittanytourism.com/matching-what-i-want/ideas/five-kite-surfing-spots-in-brittany"
+S07;Le Conquet – Les Blancs Sablons;Bretagne;Frankreich;"Surfen; Kitesurfen";Worth a Trip;neu (Deep Research);48.3605;-4.7709;Ortslage;2 km Strand gegenüber Ouessant, bei allen Tiden surfbar, am besten Niedrig- bis Mittelwasser. Quelle: https://www.brest-metropole-tourisme.fr/en/explorer-brest-metropole/nos-tops/spot-surf-brest/
+S07;Le Petit Minou (Plouzané);Bretagne;Frankreich;Surfen;Worth a Trip;neu (Deep Research);48.3833;-4.6167;Ortslage;"Hausspot von Brest am Leuchtturm: Westseite für Einsteiger, Ostseite für Erfahrene; starke Strömung. Quelle: https://www.brest-metropole-tourisme.fr/en/explorer-brest-metropole/nos-tops/spot-surf-brest/"
+S07;Les Roches Blanches - le Leyde;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;47.86;-4.1;geschätzt;
+S07;Penthièvre;Bretagne;Frankreich;"Kitesurfen; Windsurfen";Worth a Trip;neu (Runde 2);47.54;-3.15;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S07;Plovan;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;47.9;-4.37;geschätzt;
+S07;Pointe de Dinan;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;48.24;-4.56;geschätzt;
+S07;Pointe du Toulinguet;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;48.28;-4.62;geschätzt;
+S07;Pors Théolen;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;47.97;-4.58;geschätzt;
+S07;Port Goret (Treveneuc);Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;48.67;-2.89;geschätzt;
+S07;Quiberon – Côte Sauvage;Bretagne;Frankreich;Surfen;Worth a Trip;neu (Runde 2);47.4841;-3.1196;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S07;Saint-Malo – Plage du Sillon;Bretagne;Frankreich;Kitesurfen;Worth a Trip;neu (Deep Research);48.65;-2.0167;Ortslage;Rund 2 km Strand unter der Altstadt: innen flach für Einsteiger, weiter draußen Wellen. Quelle: https://brittanytourism.com/matching-what-i-want/ideas/five-kite-surfing-spots-in-brittany
+S07;Saint-Michel-en-Grève – Lieue de Grève;Bretagne;Frankreich;Kitesurfen;Worth a Trip;neu (Deep Research);48.68;-3.57;geschätzt;4 km lange, sehr sichere Bucht für Einsteiger mit Schulen. Quelle: https://brittanytourism.com/matching-what-i-want/ideas/five-kite-surfing-spots-in-brittany
+S07;Santec – Plage du Dossen;Bretagne;Frankreich;Surfen;Worth a Trip;aus Liste;48.7;-4.0333;Ortslage;
+S07;Port-Saint-Louis – Plage Napoléon;Camargue;Frankreich;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);43.36;4.83;geschätzt;"Abgelegener, flacher Offener-Meer-Strand: Glattwasser bei NW, saubere Wellen bei W; starke Strömung. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/"
+S07;Saintes-Maries-de-la-Mer;Camargue;Frankreich;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);43.4521;4.4291;Ortslage;"Flaches Speedwasser bei NW-Mistral, Sprungwellen bei SE-Wind; mittel/fortgeschritten. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/"
+S07;Salin-de-Giraud – Piémanson;Camargue;Frankreich;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);43.36;4.73;geschätzt;Flaches Freestyle-Wasser bei NW, Sprünge bei W. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/
+S07;Beauduc;Camargue, Provence-Alpes-Côte d’Azur;Frankreich;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;43.44;4.53;geschätzt;
+S07;Port-Saint-Louis-du-Rhône – Anse de Carteau;Camargue, Provence-Alpes-Côte d’Azur;Frankreich;Windsurfen;Worth a Trip;aus Liste;43.3873;4.8261;Ortslage;
+S07;Aytre - Lopette Beach;Charente-Maritime;Frankreich;Surfen;Worth a Trip;aus Liste;46.1357;-1.1145;Ortslage;
+S07;Ile de Re - Le Gouyot;Charente-Maritime;Frankreich;Surfen;Worth a Trip;aus Liste;46.21;-1.55;geschätzt;
+S07;Ile de Re - Le Lizay;Charente-Maritime;Frankreich;Surfen;Worth a Trip;aus Liste;46.23;-1.52;geschätzt;
+S07;Oléron - Chassiron;Charente-Maritime;Frankreich;Surfen;Worth a Trip;aus Liste;46.05;-1.41;geschätzt;
+S08;Oléron – Vert-Bois / Grand Village Plage;Charente-Maritime;Frankreich;Surfen;Worth a Trip;neu (Deep Research);45.84;-1.24;geschätzt;Meistgesurfter Bereich der Insel für alle Niveaus, im Winter etwas geschützter. Quelle: https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html
+S08;La Palmyre – Baie de Bonne Anse;Charente-Maritime, Nouvelle-Aquitaine;Frankreich;Windsurfen;Worth a Trip;aus Liste;45.69;-1.22;geschätzt;
+S08;Cap Blanc Nez;Côte d’Opale, Hauts-de-France;Frankreich;Surfen;Worth a Trip;aus Liste;50.93;1.71;geschätzt;Region korrigiert: „Normandy“ → „Côte d’Opale, Hauts-de-France“
+S08;Cap Griz Nez;Côte d’Opale, Hauts-de-France;Frankreich;Surfen;Worth a Trip;aus Liste;50.87;1.58;geschätzt;Region korrigiert: „Normandy“ → „Côte d’Opale, Hauts-de-France“
+S08;Wimereux plage;Côte d’Opale, Hauts-de-France;Frankreich;Surfen;Worth a Trip;aus Liste;50.7696;1.6114;Ortslage;Region korrigiert: „Normandy“ → „Côte d’Opale, Hauts-de-France“
+S08;Cap Ferret / Le Truc Vert;Gironde;Frankreich;Surfen;Worth a Trip;neu (Deep Research);44.73;-1.25;geschätzt;"Wandernde Sandbänke, schnelle hohle Wellen, starke Strömungen; beste Zeit Herbst. Quelle: https://www.ultimatefrance.com/surfing/south-west-france"
+S08;Lacanau Océan;Gironde;Frankreich;Surfen;Worth a Trip;neu;44.9778;-1.0762;Ortslage;Klassischer Surfort, lange Beachbreaks
+S08;Mascaret St Pardon;Gironde;Frankreich;Surfen;Worth a Trip;aus Liste;44.87;-0.32;geschätzt;
+S08;Ajaccio Nouveau cimetière;Korsika;Frankreich;Surfen;Worth a Trip;aus Liste;41.9272;8.7346;Ortslage;
+S08;Bonifacio – Piantarella;Korsika;Frankreich;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);41.3874;9.1594;Ortslage;"Türkises Flachwasser mit Stehbank; ≥12 kn an rund 60 % der Tage im Frühjahr und Herbst; erster Korsika-Windspot der DB. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/france/piantarella-in-corsica-the-windsurfing-spot-of-the-month/"
+S08;Roca Punta;Korsika;Frankreich;Surfen;Worth a Trip;aus Liste;41.95;8.62;geschätzt;
+S08;Vardiolla;Korsika;Frankreich;Surfen;Worth a Trip;aus Liste;42.7;9.25;geschätzt;
+S08;Vauville;La Hague;Frankreich;Windsurfen;Worth a Trip;aus Liste;49.62;-1.85;geschätzt;
+S08;La Palme;La Palme;Frankreich;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;42.96;3.02;geschätzt;
+S08;Lancieux;Lancieux;Frankreich;Windsurfen;Worth a Trip;aus Liste;48.6077;-2.1503;Ortslage;
+S08;Biscarrosse Plage;Landes;Frankreich;Surfen;Worth a Trip;neu (Deep Research);44.3945;-1.1672;Ortslage;Exzellenter Beachbreak mit schnellen Barrels bei ablandigem Wind, im Sommer voll. Quelle: https://www.ultimatefrance.com/surfing/south-west-france
+S08;Capbreton – Santocha;Landes;Frankreich;Surfen;Worth a Trip;neu (Runde 2);43.6422;-1.4282;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S08;Hossegor – La Nord / Les Culs Nus;Landes;Frankreich;Surfen;Worth a Trip;neu (Runde 2);43.67;-1.45;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S08;La Piste;Landes;Frankreich;Surfen;Worth a Trip;aus Liste;43.65;-1.44;geschätzt;
+S08;Labenne-Océan;Landes;Frankreich;Surfen;Worth a Trip;neu (Deep Research);43.6;-1.47;geschätzt;Sehr exponiert, kräftige Shorebreak-Barrels für Könner. Quelle: https://www.ultimatefrance.com/surfing/south-west-france
+S08;Le Penon;Landes;Frankreich;Surfen;Worth a Trip;aus Liste;43.7;-1.44;geschätzt;
+S08;Les Estagnots;Landes;Frankreich;Surfen;Worth a Trip;aus Liste;43.69;-1.44;geschätzt;
+S08;Messanges;Landes;Frankreich;Surfen;Worth a Trip;neu (Deep Research);43.81;-1.4;geschätzt;Surfdorf mit A-Frame-Peaks, weitere Peaks an Messanges Sud. Quelle: https://www.ultimatefrance.com/surfing/south-west-france
+S08;Mimizan;Landes;Frankreich;Surfen;Worth a Trip;neu (Runde 2);44.2006;-1.2289;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S08;Moliets;Landes;Frankreich;Surfen;Worth a Trip;neu (Runde 2);43.85;-1.39;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S09;Ondres-Plage;Landes;Frankreich;Surfen;Worth a Trip;neu (Deep Research);43.57;-1.48;geschätzt;Schnelle, hohle Welle ab 1 m, außerhalb der Hochsaison wenig Andrang. Quelle: https://www.ultimatefrance.com/surfing/south-west-france
+S09;Plage des Casernes;Landes;Frankreich;Surfen;Worth a Trip;aus Liste;43.71;-1.44;geschätzt;
+S09;Seignosse – Les Bourdaines;Landes;Frankreich;Surfen;Worth a Trip;neu (Runde 2);43.6877;-1.37;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S09;Vielle-Saint-Girons – Saint-Girons Plage;Landes;Frankreich;Surfen;Worth a Trip;neu (Deep Research);43.95;-1.3;Ortslage;Bei internationalen Surfern beliebt, von steilen Barrels bis zu sanften Walls. Quelle: https://www.ultimatefrance.com/surfing/south-west-france
+S09;Vieux-Boucau;Landes;Frankreich;Surfen;Worth a Trip;neu (Deep Research);43.79;-1.41;geschätzt;Wandernde Sandbänke mit Walls bis 3 m, viele Surfschulen. Quelle: https://www.surf-forecast.com/breaks/Vieux-Boucau/reviews
+S09;Fleury d'Aude – Saint-Pierre-la-Mer;Languedoc (Aude);Frankreich;"Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);43.2;3.23;geschätzt;Großer Strand mit Kitezone, Austragungsort der GKA/IKA Youth-Freestyle-WM. Quelle: https://www.gkakiteworldtour.com/?p=1794
+S09;Le Grau-du-Roi – L'Espiguette;Languedoc (Gard);Frankreich;Kitesurfen;Worth a Trip;neu (Deep Research);43.5388;4.1356;Ortslage;"Großer, flacher Strand gut für Einsteiger; 600 m Dünenweg, auf ablandige Winddreher achten. Quelle: https://ultimatefrance.com/kitesurfing/south-france"
+S09;Cap de la Hève;Le Havre;Frankreich;Windsurfen;Worth a Trip;aus Liste;49.51;0.07;geschätzt;
+S09;Le Lavandou;Le Lavandou;Frankreich;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;43.137;6.366;Ortslage;
+S09;Cap St Louis Left;Les Lecques, Var;Frankreich;Surfen;Worth a Trip;aus Liste;43.18;5.68;geschätzt;Region korrigiert: „Mediterranean“ → „Les Lecques, Var“
+S09;Morgat – Plage de Morgat;Morgat;Frankreich;Windsurfen;Worth a Trip;aus Liste;48.22;-4.5;geschätzt;
+S09;Anse du Brick;Normandie;Frankreich;Surfen;Worth a Trip;aus Liste;49.69;-1.47;geschätzt;
+S09;Etretat;Normandie;Frankreich;Surfen;Worth a Trip;aus Liste;49.7067;0.2052;Ortslage;
+S09;Yport;Normandie;Frankreich;Surfen;Worth a Trip;aus Liste;49.7372;0.3154;Ortslage;
+S09;Arcachon – La Salie;Nouvelle-Aquitaine;Frankreich;Kitesurfen;Worth a Trip;aus Liste;44.55;-1.25;geschätzt;
+S09;Gruissan;Okzitanien;Frankreich;Kitesurfen;Worth a Trip;aus Liste;43.1076;3.0865;Ortslage;
+S09;La Tranche-sur-Mer;Pays de la Loire;Frankreich;Kitesurfen;Worth a Trip;aus Liste;46.343;-1.437;Ortslage;
+S09;Marignane – Le Jaï (Étang de Berre);Provence;Frankreich;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);43.416;5.2145;Ortslage;Geschützte Lagune, beliebt bei Einsteigern und Ausweichspot bei rauer See. Quelle: https://ultimatefrance.com/kitesurfing/south-france
+S09;Marseille – Pointe Rouge / Prado;Provence;Frankreich;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);43.297;5.3811;Ortslage;"Stadtspot für Einsteiger bis Fortgeschrittene, böiger Mistral bringt Wellen; Wasserqualität und Sommerregeln beachten. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/"
+S09;Carro (Martigues);Provence (Côte Bleue);Frankreich;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;neu (Deep Research);43.4074;5.0553;Ortslage;"Einer der Top-Wavespots Frankreichs, Riff, nur für Fortgeschrittene; als Surfriff swellsicher. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/"
+S09;Siouville;Siouville-Hague;Frankreich;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;49.56;-1.85;geschätzt;
+S09;Sète – Étang de Thau;Sète;Frankreich;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;43.4028;3.6928;Ortslage;
+S09;Le manège;Var, Provence-Alpes-Côte d’Azur;Frankreich;Surfen;Worth a Trip;aus Liste;43.1;5.81;geschätzt;Region korrigiert: „Mediterranean“ → „Var, Provence-Alpes-Côte d’Azur“
+S09;L’Almanarre – Hyères;Var, Provence-Alpes-Côte d’Azur;Frankreich;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Runde 2);43.1195;6.139;Ortslage;Quelle geprüft
+S09;Six-Fours – Brutal Beach;Var, Provence-Alpes-Côte d’Azur;Frankreich;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;neu (Runde 2);43.08;5.8;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S10;Bretignolles-sur-Mer – La Sauzaie;Vendée;Frankreich;Surfen;Worth a Trip;neu (Deep Research);46.6333;-1.8667;Ortslage;Wannasurf-„Regional Classic“: Riff mit hohlen, sehr kraftvollen Lefts und Rights bis 3 m+, nur für Erfahrene. Quelle: https://en.wannasurf.com/spot/Europe/France/Vendee/La_Sauzaie
+S10;La Govelle;Vendée;Frankreich;Surfen;Worth a Trip;aus Liste;46.69;-1.95;geschätzt;
+S10;La Terriere;Vendée;Frankreich;Surfen;Worth a Trip;aus Liste;46.37;-1.47;geschätzt;
+S10;Le Phare du Grouin du Cou;Vendée;Frankreich;"Surfen; Windsurfen";Worth a Trip;aus Liste;46.36;-1.48;geschätzt;
+S10;Wissant;Wissant;Frankreich;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;50.8853;1.6626;Ortslage;
+S10;Rhosneigr;Anglesey, Wales;Vereinigtes Königreich;"Kitesurfen; Windsurfen; Surfen";Worth a Trip;neu (Deep Research);53.23;-4.52;geschätzt;Laut windsurf.co.uk einige der besten Wave- und Freeride-Bedingungen des Landes, gut bei Südwind. Quelle: https://www.redbull.com/gb-en/10-top-uk-kitesurfing-spots
+S10;Troon;Ayrshire, Schottland;Vereinigtes Königreich;Kitesurfen;Worth a Trip;neu (Deep Research);55.5436;-4.6634;Ortslage;Flacheres Wasser und kleinere Wellen, einsteigerfreundlich an Schottlands Westküste. Quelle: https://www.redbull.com/gb-en/10-top-uk-kitesurfing-spots
+S10;Coldingham Bay;Berwickshire, Schottland;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);55.89;-2.13;geschätzt;Sanfte, konstante Wellen, Lifeguards im Sommer, Surfshop und Schule. Quelle: https://www.countryfile.com/go-outdoors/get-active/britains-best-surfing-beaches
+S10;Pendine Sands;Carmarthenshire, Wales;Vereinigtes Königreich;Kitesurfen;Worth a Trip;neu (Deep Research);51.75;-4.55;geschätzt;Riesiger Strand, die ersten ~30 m seicht, sehr einsteigerfreundlich. Quelle: https://www.redbull.com/gb-en/10-top-uk-kitesurfing-spots
+S10;Bude – Summerleaze / Crooklets;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Runde 2);50.8244;-4.5413;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S10;Daymer Bay (Camel Estuary);Cornwall;Vereinigtes Königreich;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);50.56;-4.92;geschätzt;Ästuar-Flachwasser, von windsurf.co.uk neben Marazion empfohlen. Quelle: https://www.windsurf.co.uk/featured/rule-britannia-best-of-british/25/
+S10;Downderry Schoolhouse;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.36;-4.37;geschätzt;
+S10;Gwithian Towans;Cornwall;Vereinigtes Königreich;"Surfen; Kitesurfen; Windsurfen";Worth a Trip;aus Liste;50.23;-5.4;geschätzt;Sportarten ergänzt (Kite/Windsurf)
+S10;Holywell Bay;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);50.39;-5.15;geschätzt;Für Einsteiger und Könner, vom National Trust anerkannte Surfschulen. Quelle: https://www.nationaltrust.org.uk/visit/outdoor-activities/top-spots-for-surfing
+S10;Marazion (Mount's Bay);Cornwall;Vereinigtes Königreich;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);50.1256;-5.4751;Ortslage;Große flache Bucht unter St Michael's Mount, Winterwellen, Wave und Freestyle. Quelle: https://www.redbull.com/gb-en/10-top-uk-kitesurfing-spots
+S10;Marsland Point (left);Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.92;-4.55;geschätzt;
+S10;Mousehole Reef;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.08;-5.53;geschätzt;
+S10;Perranporth;Cornwall;Vereinigtes Königreich;"Surfen; Kitesurfen";Worth a Trip;aus Liste;50.3438;-5.1556;Ortslage;
+S10;Polzeath;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Runde 2);50.5696;-4.9176;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S10;Porthleven;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.0862;-5.315;Ortslage;
+S10;Rusey Beach - Pengold;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.7;-4.65;geschätzt;
+S10;Sennen Cove;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.0778;-5.7012;Ortslage;
+S10;Stanbury Mouth;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.88;-4.55;geschätzt;
+S10;The Strangles;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.71;-4.65;geschätzt;
+S10;Tolcarne, The Wedge;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.42;-5.08;geschätzt;
+S11;Tremoutha Haven (Unmaxibles);Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.72;-4.65;geschätzt;
+S11;Watergate Bay;Cornwall;Vereinigtes Königreich;"Surfen; Kitesurfen";Worth a Trip;neu (Runde 2);50.44;-5.04;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S11;Welcombe Mouth;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.94;-4.53;geschätzt;
+S11;Whitsand Bay – Sharrow;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);50.35;-4.25;geschätzt;Kilometerlanger Sandstrand mit RNLI-Lifeguards, nächster guter Surf für Plymouth. Quelle: https://www.nationaltrust.org.uk/visit/outdoor-activities/top-spots-for-surfing
+S11;Zorbas Reef;Cornwall;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.07;-5.53;geschätzt;
+S11;Bantham;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Runde 2);50.28;-3.88;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S11;Beer Point;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.69;-3.1;geschätzt;
+S11;Buck's Mill;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.99;-4.32;geschätzt;
+S11;Challaborough;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.28;-3.9;geschätzt;
+S11;Croyde;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;neu;51.13;-4.24;geschätzt;Bester Beachbreak Nord-Devons
+S11;Exmouth (Duckpond / Seafront);Devon;Vereinigtes Königreich;"Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);50.6172;-3.4023;Ortslage;Duckpond als großer seichter Anfängerbereich, Seafront für Fortgeschrittene hinter Sandbank. Quelle: https://eola.co/blog/places-to-kitesurf-on-the-south-coast-uk
+S11;Greencliffs;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.03;-4.25;geschätzt;
+S11;Hartland Quay;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.99;-4.53;geschätzt;
+S11;Oyster Falls;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.02;-4.39;geschätzt;
+S11;Saunton Sands;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.11;-4.22;geschätzt;
+S11;Speke's Mill Mouth;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.96;-4.53;geschätzt;
+S11;Woolacombe;Devon;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Runde 2);51.17;-4.21;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S11;Bournemouth Pier;Dorset / Hampshire;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.7205;-1.8795;Ortslage;
+S11;Compton;Dorset / Hampshire;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.65;-1.47;geschätzt;
+S11;Durlston Point;Dorset / Hampshire;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.59;-1.95;geschätzt;
+S11;Kimmeridge Bay (Bench);Dorset / Hampshire;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;50.61;-2.12;geschätzt;
+S11;Poole Harbour (Sandbanks);Dorset, England;Vereinigtes Königreich;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);50.68;-1.95;geschätzt;Flaches, seichtes Hafenwasser ideal zum Lernen, plus Seefront. Quelle: https://eola.co/blog/places-to-kitesurf-on-the-south-coast-uk
+S11;Portland Harbour;Dorset, England;Vereinigtes Königreich;Kitesurfen;Worth a Trip;aus Liste;50.5675;-2.4447;Ortslage;
+S11;Belhaven Bay (Dunbar);East Lothian, Schottland;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);56.0006;-2.5142;Ortslage;Flacher, felsfreier Sandstrand, ideal für Einsteiger, Surfschule. Quelle: https://theculturetrip.com/europe/united-kingdom/scotland/articles/the-best-surfing-spots-in-scotland
+S11;Camber Sands;East Sussex, England;Vereinigtes Königreich;Kitesurfen;Worth a Trip;aus Liste;50.93;0.8;geschätzt;
+S12;Southend-on-Sea – East Beach (Shoeburyness);Essex, England;Vereinigtes Königreich;Kitesurfen;Worth a Trip;neu (Deep Research);51.5378;0.7143;Ortslage;Starke Kite-Community mit Schule, Verleih und ausgewiesener Launch-Area. Quelle: https://www.redbull.com/gb-en/10-top-uk-kitesurfing-spots
+S12;Langland Bay;Gower;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);51.57;-4.01;geschätzt;Points, Reefs und Beachbreak-Peaks innerhalb einer Tide bei Sturmswell. Quelle: https://www.visitwales.com/things-do/adventure-and-activities/watersports/best-spots-wales-experienced-surfers
+S12;Llangennith;Gower;Vereinigtes Königreich;Surfen;Worth a Trip;neu;51.6;-4.29;geschätzt;Gower-Klassiker
+S12;Calshot;Hampshire, England;Vereinigtes Königreich;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);50.82;-1.31;geschätzt;Landzunge an Southampton Water, Solent-Thermik bringt oft Wind. Quelle: https://eola.co/blog/places-to-kitesurf-on-the-south-coast-uk
+S12;Hayling Island;Hampshire, England;Vereinigtes Königreich;Kitesurfen;Worth a Trip;aus Liste;50.7838;-0.9687;Ortslage;
+S12;Isle of Lewis – Dalmore;Hebriden;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);58.3;-6.73;geschätzt;"Klares Wasser, gut geformter Beachbreak, Top-Spot von Lewis; Rip beachten. Quelle: https://theculturetrip.com/europe/united-kingdom/scotland/articles/the-best-surfing-spots-in-scotland"
+S12;Tiree;Hebriden;Vereinigtes Königreich;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;neu;56.5;-6.88;geschätzt;Tiree Wave Classic, Hebriden-Kulisse
+S12;St Ouen’s Bay;Jersey (Kanalinseln);Vereinigtes Königreich;Surfen;Worth a Trip;neu (Runde 2);49.22;-2.24;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S12;Guernsey - Fort Le Marchant;Kanalinseln;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;49.42;-2.66;geschätzt;
+S12;Machrihanish;Kintyre, Schottland;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Runde 2);55.43;-5.73;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S12;Lytham St Annes – St Annes Beach;Lancashire, England;Vereinigtes Königreich;Kitesurfen;Worth a Trip;neu (Deep Research);53.7426;-2.997;Ortslage;Laut Red Bull ideal zum Tricks-Lernen für Fortgeschrittene, belebter Treffpunkt. Quelle: https://www.redbull.com/gb-en/10-top-uk-kitesurfing-spots
+S12;Hell's Mouth / Porth Neigwl;Llŷn, Wales;Vereinigtes Königreich;"Surfen; Kitesurfen";Worth a Trip;neu (Deep Research);52.8;-4.55;geschätzt;"Konstantester Surfspot Nordwales, 4-Meilen-Bucht; Rip an der SO-Klippe, keine Lifeguards. Quelle: https://www.visitwales.com/things-do/adventure-and-activities/watersports/best-spots-wales-experienced-surfers"
+S12;Porthor (Whistling Sands);Llŷn, Wales;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);52.85;-4.73;geschätzt;"Abgelegene Bucht mit hohlen, tubenden Wellen bei passenden Bedingungen; Felsen. Quelle: https://www.nationaltrust.org.uk/visit/outdoor-activities/top-spots-for-surfing"
+S12;West Kirby (Marine Lake / Dee);Merseyside, England;Vereinigtes Königreich;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);53.373;-3.1842;Ortslage;Spiegelglattes Speedrevier, laut windsurf.co.uk einer der schnellsten Speedspots der Welt. Quelle: https://www.windsurf.co.uk/featured/rule-britannia-best-of-british/25/
+S12;Benone Strand / Magilligan;Nordirland;Vereinigtes Königreich;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);55.16;-6.89;geschätzt;"Fest etablierter Wavespot der nordirischen Szene, beste Winde WSW; Teilsperrungen bei Schießübungen. Quelle: https://windsurf.co.uk/featured/causeway-coast-benone/8"
+S12;Portballintrae;Nordirland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;55.21;-6.55;geschätzt;Land korrigiert: Irland → Vereinigtes Königreich (Nordirland)
+S12;Portstewart Strand;Nordirland;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);55.1813;-6.714;Ortslage;3-km-Strand mit den sanftesten Wellen Nordirlands, am Ostende lange Right für Fortgeschrittene. Quelle: https://www.nationaltrust.org.uk/visit/outdoor-activities/top-spots-for-surfing
+S12;Hartley Reef;Nordostengland / Borders;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;55.08;-1.45;geschätzt;
+S12;Pease Bay;Nordostengland / Borders;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;55.94;-2.35;geschätzt;
+S12;Fraserburgh;Nordostschottland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;57.6874;-2.0184;Ortslage;
+S12;Phingask;Nordostschottland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;57.69;-2.18;geschätzt;
+S12;Wisemans;Nordostschottland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;57.7;-2.48;geschätzt;
+S12;Brimms Ness;Nordschottland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;58.6;-3.62;geschätzt;
+S12;Sandside;Nordschottland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;58.57;-3.79;geschätzt;
+S12;Sandwood Bay;Nordschottland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;58.54;-5.07;geschätzt;
+S13;Hunstanton;Norfolk, England;Vereinigtes Königreich;Kitesurfen;Worth a Trip;neu (Deep Research);52.95;0.5;Ortslage;Gut bei Niedrigwasser, Austragungsort der British Kitesurfing Championships 2015. Quelle: https://www.redbull.com/gb-en/10-top-uk-kitesurfing-spots
+S13;Saltburn-by-the-Sea;North Yorkshire, England;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);54.5824;-0.9737;Ortslage;Ursprüngliches Surfzentrum des Nordostens, Breaks für alle Niveaus am Pier. Quelle: https://www.countryfile.com/go-outdoors/get-active/britains-best-surfing-beaches
+S13;Admirals;Ostengland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;52.93;1.3;geschätzt;
+S13;East Runton;Ostengland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;52.94;1.27;geschätzt;
+S13;Primrose Valley;Ostengland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;54.19;-0.3;geschätzt;
+S13;Staithes;Ostengland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;54.56;-0.79;geschätzt;
+S13;Freshwater West;Pembrokeshire;Vereinigtes Königreich;Surfen;Worth a Trip;neu;51.65;-5.06;geschätzt;Konstantester Spot in Wales
+S13;Newgale – Niwgwl;Pembrokeshire;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.81;-5.12;geschätzt;
+S13;Whitesands / Porth Mawr;Pembrokeshire;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.89;-5.3;geschätzt;
+S13;East Strand;Portrush, Nordirland;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;55.1959;-6.6493;Ortslage;Land korrigiert: Irland → Vereinigtes Königreich (Portrush, Nordirland)
+S13;Aberavon;Südwales;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Deep Research);51.59;-3.82;geschätzt;Konstant mit Big-Day-Potenzial, große Peaks und bekannte Lefts. Quelle: https://www.visitwales.com/things-do/adventure-and-activities/watersports/best-spots-wales-experienced-surfers
+S13;Boiler Reef;Südwales;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.58;-3.77;geschätzt;
+S13;Llantwit Major;Südwales;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.4107;-3.4863;Ortslage;
+S13;Rest Bay – Porthcawl;Südwales;Vereinigtes Königreich;Surfen;Worth a Trip;neu (Runde 2);51.479;-3.7036;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S13;The Esp;Südwales;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.47;-3.27;geschätzt;
+S13;Bracklesham Bay (The Witterings);West Sussex, England;Vereinigtes Königreich;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);50.76;-0.85;geschätzt;Langer, flach abfallender Sandstrand, anfängerfreundlich. Quelle: https://eola.co/blog/places-to-kitesurf-on-the-south-coast-uk
+S13;Lancing;West Sussex, England;Vereinigtes Königreich;"Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);50.8288;-0.3225;Ortslage;Markierte Zonen für Schulung/Freeride, regelmäßige Events. Quelle: https://www.redbull.com/gb-en/10-top-uk-kitesurfing-spots
+S13;Broughton;Westwales;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.62;-4.27;geschätzt;
+S13;Frainslake Sands;Westwales;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.65;-5.07;geschätzt;
+S13;Jeffs Left;Westwales;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;52.24;-4.32;geschätzt;
+S13;Manorbier;Westwales;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;51.6461;-4.799;Ortslage;
+S13;The Trap - Aberystwyth;Westwales;Vereinigtes Königreich;Surfen;Worth a Trip;aus Liste;52.4155;-4.0829;Ortslage;
+S13;Ahrenshoop;Ahrenshoop;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.38;12.42;geschätzt;
+S13;Alpsee - Bühl;Allgäu, Bayern;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;47.58;10.16;geschätzt;
+S13;Alperstedter See;Alperstedt;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;51.0924;11.0453;Ortslage;
+S14;Altmühlsee - Schlungenhof;Altmühlsee, Bayern;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;49.13;10.73;geschätzt;
+S14;Ammersee - Aidenried;Ammersee, Bayern;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;48.01;11.15;geschätzt;
+S14;Tegernsee - Gmund West;Bad Wiessee;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;47.75;11.73;geschätzt;
+S14;Baltrum;Baltrum;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.7333;7.3667;Ortslage;
+S14;Aartalsee;Bischoffen;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;50.7;8.45;Ortslage;
+S14;Sehlendorf;Blekendorf;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.31;10.67;geschätzt;
+S14;Bodensee - Allensbach;Bodensee, Baden-Württemberg;Deutschland;"Windsurfen; Wingfoil";Worth a Trip;aus Liste;51.6;10.1333;Ortslage;
+S14;Bodensee - Konstanz Schmugglerbucht;Bodensee, Baden-Württemberg;Deutschland;Windsurfen;Worth a Trip;aus Liste;51.6;10.1333;Ortslage;
+S14;Bodensee - Überlingen;Bodensee, Baden-Württemberg;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;51.6;10.1333;Ortslage;
+S14;Darß - Born;Born a. Darß;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;54.3854;12.5305;Ortslage;
+S14;Büsum;Büsum;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.134;8.8576;Ortslage;
+S14;Chiemsee - Chieming;Chiemsee, Bayern;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;47.8667;12.4167;Ortslage;
+S14;Cuxhaven - Grimmeshörner Bucht;Cuxhaven;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;53.8718;8.6909;Ortslage;
+S14;Dagebüll;Dagebüll;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.7293;8.7008;Ortslage;
+S14;Dahmeshöved;Dahme;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.2167;11.0833;Ortslage;
+S14;Damp – Nordstrand / Fischleger;Damp;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.5833;9.9833;Ortslage;
+S14;Eckernförde – Südstrand;Eckernförde;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.4685;9.8382;Ortslage;
+S14;Fehmarn - Altenteil;Fehmarn;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.4378;11.1935;Ortslage;
+S14;Fehmarn – Grüner Brink;Fehmarn;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);54.4378;11.1935;Ortslage;Etablierter Kitespot an Fehmarns Nordküste, in mehreren Spotguides. Quelle: https://www.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/gruener-brink-fehmarn-fehmarn-germany.html
+S14;Fehmarn – Orther Reede;Fehmarn;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.4378;11.1935;Ortslage;
+S14;Flügger Strand;Fehmarn;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.45;11.03;geschätzt;
+S14;Gahlendorf;Fehmarn;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.42;11.23;geschätzt;
+S14;Presen;Fehmarn;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.48;11.26;geschätzt;
+S14;Strukkamphuk;Fehmarn;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.41;11.1;geschätzt;
+S14;Geierswalder See;Geierswalde;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;51.52;14.12;geschätzt;
+S15;Wackerballig;Gelting;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.76;9.85;geschätzt;
+S15;Großenbrode - Ost;Großenbrode;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.37;11.1;geschätzt;
+S15;Grömitz;Grömitz;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.15;10.9667;Ortslage;
+S15;Heiligenhafen – Graswarder;Heiligenhafen;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.3696;10.9802;Ortslage;
+S15;Hohenfelde;Hohenfelde;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.3667;10.5;Ortslage;
+S15;Hohwacht;Hohwacht;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.32;10.68;geschätzt;
+S15;Insel Poel – Timmendorf;Insel Poel;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.0;11.38;geschätzt;
+S15;Juist - Hafen;Juist;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.6833;7.0;Ortslage;
+S15;Groß Schwansee;Kalkhorst;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.97;10.98;geschätzt;
+S15;Usedom - Karlshagen;Karlshagen;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.11;13.83;geschätzt;
+S15;Kellenhusen – Nordstrand;Kellenhusen;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.1934;11.0617;Ortslage;
+S15;Kiel – Falkensteiner Strand;Kiel;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.3213;10.1349;Ortslage;
+S15;Kochelsee - Mittenwalderstrasse;Kochel am See;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;47.65;11.35;geschätzt;
+S15;Walchensee - Galerie;Kochel am See;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;47.59;11.33;geschätzt;
+S15;Kühlungsborn;Kühlungsborn;Deutschland;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;aus Liste;54.15;11.75;geschätzt;
+S15;Langeoog;Langeoog;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;53.75;7.4833;Ortslage;
+S15;Bodensee - Lindau Insel;Lindau (Bodensee);Deutschland;Windsurfen;Worth a Trip;aus Liste;47.55;9.68;geschätzt;
+S15;Loissin;Loissin;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.12;13.51;geschätzt;
+S15;Lubmin;Lubmin;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.1351;13.6169;Ortslage;
+S15;Meldorf - Nordseeseite;Meldorf;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.0918;9.0687;Ortslage;
+S15;Starnberger See - St. Heinrich;Münsing;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;47.89;11.35;geschätzt;
+S15;Pelzerhaken;Neustadt in Holstein;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.08;10.88;geschätzt;
+S15;Föhr - Nieblum;Nieblum;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.6919;8.4909;Ortslage;
+S15;Dümmer – Hüde;Niedersachsen;Deutschland;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);52.51;8.31;geschätzt;Zentrum der lokalen Szene mit Surfcenter, max. 1,5 m tief, erwärmt sich früh, einsteigertauglich. Quelle: https://www.surf-magazin.de/en/spots-and-areas/lakes/spot-guide-the-best-windsurfing-spots-at-steinhuder-meer-and-duemmer/
+S15;Steinhuder Meer – Mardorf (Weiße Düne);Niedersachsen;Deutschland;"Windsurfen; Wingfoil; Kitesurfen";Worth a Trip;neu (Deep Research);52.48;9.32;geschätzt;"Bestausgestatteter Spot am größten See Niedersachsens: flacher Einstieg, Flachwasser, viele Schulen; Kiten eingeschränkt. Quelle: https://www.surf-magazin.de/en/spots-and-areas/lakes/spot-guide-the-best-windsurfing-spots-at-steinhuder-meer-and-duemmer/"
+S16;Lindhöft;Noer;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.4667;10.0;Ortslage;
+S16;Bostalsee;Nohfelden;Deutschland;"Windsurfen; Wingfoil";Worth a Trip;aus Liste;49.56;7.07;geschätzt;
+S16;Amrum - Norddorf;Norddorf;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.6797;8.333;Ortslage;
+S16;Norddeich;Norden;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;53.62;7.15;geschätzt;
+S16;Norderney - Kaiserwiese;Norderney;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.7083;7.1582;Ortslage;
+S16;Borkum – Nordstrand;Ostfriesische Inseln, Niedersachsen;Deutschland;"Surfen; Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.5809;6.6915;Ortslage;Region korrigiert: „Germany“ → „Ostfriesische Inseln, Niedersachsen“
+S16;Wustrow;Ostseebad Wustrow;Deutschland;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;54.35;12.4;geschätzt;
+S16;Pepelow;Pepelow;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.04;11.6;geschätzt;
+S16;Brombachsee - Allmannsdorf;Pleinfeld;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;49.12;10.93;geschätzt;
+S16;Prerow;Prerow;Deutschland;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;54.45;12.58;geschätzt;
+S16;Rerik - Haffseite;Rerik;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.09;11.62;geschätzt;
+S16;Warnemünde;Rostock, Mecklenburg-Vorpommern;Deutschland;"Surfen; Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);54.18;12.08;geschätzt;Kultstatus durch Fährwellen etwa alle 2 Stunden, sideshore bei W und NE, Surfschule. Quelle: https://www.visit-mv.com/destinations/a-surfspot-and-kitespot-warnemuende
+S16;Rügen – Dranske / Wieker Bodden;Rügen, Mecklenburg-Vorpommern;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);54.6312;13.2283;Ortslage;"Beliebtes Flachwasser mit großem Stehbereich und Schule; gegenüber Wiek mit auflandigem Westwind für Speed. Quelle: https://www.visit-mv.com/destinations/a-surfspot-dranske"
+S16;Rügen – Kreptitz (Wittow);Rügen, Mecklenburg-Vorpommern;Deutschland;"Windsurfen; Surfen";Worth a Trip;neu (Deep Research);54.67;13.25;geschätzt;"Einer der wenigen deutschen Ostsee-Wavespots bei SW–WSW; Steilküstenzugang, nur für Könner. Quelle: https://www.visit-mv.com/destinations/a-surfspot-kreptitz"
+S16;Rügen – Suhrendorf (Ummanz);Rügen, Mecklenburg-Vorpommern;Deutschland;"Windsurfen; Wingfoil; Kitesurfen";Worth a Trip;neu (Deep Research);54.39;13.15;geschätzt;Laut surf-magazin Deutschlands größter Stehbereich, Wasser auch bei Sturm glatt. Quelle: https://www.surf-magazin.de/en/spots-and-areas/baltic-sea/germany-s-largest-standing-area-ummanz-on-ruegen-the-up-and-coming-windsurfing-spot-of-the-month/
+S16;Rügen – Thiessow;Rügen, Mecklenburg-Vorpommern;Deutschland;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;neu (Deep Research);54.28;13.71;geschätzt;Szenespot: Windwellen bei SW–W, Flachwasser bei Ost, bis ~2 m Welle in Thiessow Ost bei NNE–NE. Quelle: https://www.surf-magazin.de/spots-und-reviere/ostsee/spot-guide-die-besten-windsurf-spots-auf-ruegen/
+S16;Saal;Saal;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.3105;12.4993;Ortslage;
+S16;Rügen - Neu Mukran;Sassnitz;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.48;13.58;geschätzt;
+S16;Förmitztalsperre - West;Schwarzenbach an der Saale;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;50.19;11.85;geschätzt;
+S16;Brasilien – Mittelstrand;Schönberg an der Ostsee;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.42;10.38;geschätzt;
+S16;Senftenberger See;Senftenberg;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;51.5252;14.0016;Ortslage;
+S16;Spiekeroog;Spiekeroog;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.7701;7.6948;Ortslage;
+S16;St. Peter Ording - Hauptstrand;St. Peter Ording;Deutschland;"Kitesurfen; Windsurfen; Surfen";Worth a Trip;aus Liste;54.31;8.6;geschätzt;
+S16;Rottachsee - Moosbach;Sulzberg;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;47.65;10.33;geschätzt;
+S16;Sylt - Wenningstedt;Sylt, Schleswig-Holstein;Deutschland;Surfen;Worth a Trip;aus Liste;54.94;8.31;geschätzt;Region korrigiert: „Germany“ → „Sylt, Schleswig-Holstein“
+S17;Sylt – Hörnum Ost;Sylt, Schleswig-Holstein;Deutschland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);54.76;8.3;geschätzt;Beliebtestes Windsurfrevier der Insel, bei jeder Tide, durch Amrum/Föhr vor Swell geschützt. Quelle: https://www.surf-magazin.de/en/spots-and-areas/north-sea/spot-guide-windsurfing-on-sylt-the-flat-water-and-wave-spots-at-a-glance/
+S17;Sylt – List / Königshafen (Ellenbogen);Sylt, Schleswig-Holstein;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);55.0192;8.4313;Ortslage;"Glattes Flachwasser bei Hochwasser, großer Stehbereich; Strömung und Zonen im Naturschutzgebiet. Quelle: https://www.surf-magazin.de/en/spots-and-areas/north-sea/spot-guide-windsurfing-on-sylt-the-flat-water-and-wave-spots-at-a-glance/"
+S17;Tegernsee - Bad Wiessee;Tegernsee, Bayern;Deutschland;Windsurfen;Worth a Trip;aus Liste;47.71;11.72;geschätzt;
+S17;Weißenhaus;Wangels;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.31;10.83;geschätzt;
+S17;Hooksiel;Wangerland;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.64;8.08;geschätzt;
+S17;Schillig;Wangerland;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.7038;8.0217;Ortslage;
+S17;Wangerooge - Surfstrand;Wangerooge;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;53.79;7.8994;Ortslage;
+S17;Bodensee - Wasserburg;Wasserburg (Bodensee);Deutschland;"Windsurfen; Wingfoil";Worth a Trip;aus Liste;47.57;9.63;geschätzt;
+S17;Sylt - Brandenburger Strand;Westerland;Deutschland;"Kitesurfen; Windsurfen; Surfen; Wingfoil";Worth a Trip;aus Liste;54.9079;8.3033;Ortslage;
+S17;Heidkate;Wisch;Deutschland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.43;10.32;geschätzt;
+S17;Dorumer Neufeld;Wurster Nordseeküste;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.73;8.51;geschätzt;
+S17;Wremen;Wurster Nordseeküste;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.65;8.5167;Ortslage;
+S17;Darß - Zingst;Zingst;Deutschland;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.4357;12.6888;Ortslage;
+S17;Grado – Pineta;Adriatische Küste, Friaul-Julisch Venetien;Italien;Windsurfen;Worth a Trip;aus Liste;45.6777;13.4032;Ortslage;
+S17;Lago di Santa Croce – Farra / Sarathei;Alpago – Lago di Santa Croce;Italien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;46.12;12.35;geschätzt;
+S17;Brindisi – Apani;Apulien;Italien;Kitesurfen;Worth a Trip;aus Liste;40.6322;17.9361;Ortslage;
+S17;Margherita di Savoia;Apulien;Italien;Kitesurfen;Worth a Trip;aus Liste;41.3717;16.1528;Ortslage;
+S17;Porto Cesareo – Torre Lapillo;Apulien;Italien;Kitesurfen;Worth a Trip;aus Liste;40.2623;17.899;Ortslage;
+S17;Ugento – Torre Mozza;Apulien;Italien;Kitesurfen;Worth a Trip;aus Liste;39.9272;18.1583;Ortslage;
+S17;Vieste – Scialmarino;Apulien;Italien;Kitesurfen;Worth a Trip;aus Liste;41.8821;16.1714;Ortslage;
+S17;Vignola;Baia Vignola;Italien;Windsurfen;Worth a Trip;aus Liste;41.11;9.06;geschätzt;
+S17;Funtana Meiga;Cabras, Sardinien;Italien;Windsurfen;Worth a Trip;aus Liste;39.96;8.42;geschätzt;
+S17;Capo Testa;Capo Testa;Italien;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;41.24;9.15;geschätzt;
+S17;Colico;Comer See, Lombardei;Italien;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;46.14;9.37;geschätzt;
+S17;Cremia;Comer See, Lombardei;Italien;Windsurfen;Worth a Trip;aus Liste;46.0865;9.2711;Ortslage;
+S18;Dervio;Comer See, Lombardei;Italien;Windsurfen;Worth a Trip;aus Liste;46.077;9.3066;Ortslage;
+S18;Gera Lario;Comer See, Lombardei;Italien;Windsurfen;Worth a Trip;aus Liste;46.17;9.3674;Ortslage;
+S18;Lago di Cavazzo;Friaul-Julisch Venetien;Italien;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);46.33;13.07;geschätzt;Morgens Alpen-Nordwind, nachmittags leichte Südthermik für Einsteiger und Foiler. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/italy/lake-garda-the-best-lake-garda-alternatives/
+S18;Lignano Sabbiadoro – Isola delle Conchiglie;Friaul-Julisch Venetien;Italien;Kitesurfen;Worth a Trip;aus Liste;45.6759;13.1173;Ortslage;
+S18;Monfalcone – Marina Julia;Friaul-Julisch Venetien;Italien;Kitesurfen;Worth a Trip;aus Liste;45.8005;13.5378;Ortslage;
+S18;Campione del Garda;Gardasee, Lombardei;Italien;"Windsurfen; Wingfoil";Worth a Trip;aus Liste;45.75;10.75;geschätzt;
+S18;Malcesine – Navene;Gardasee, Venetien;Italien;"Kitesurfen; Wingfoil";Worth a Trip;aus Liste;45.8;10.85;geschätzt;
+S18;Crotone – Wind Life Sport Center;Kalabrien;Italien;Kitesurfen;Worth a Trip;aus Liste;39.0823;17.11;Ortslage;
+S18;Gizzeria Lido – Hang Loose Beach;Kalabrien;Italien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;38.9802;16.2067;Ortslage;
+S18;Punta Pellaro;Kalabrien;Italien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;38.03;15.63;geschätzt;
+S18;Fregene;Latium;Italien;Kitesurfen;Worth a Trip;aus Liste;41.8505;12.1967;Ortslage;
+S18;Sabaudia;Latium;Italien;Kitesurfen;Worth a Trip;aus Liste;41.3002;13.0282;Ortslage;
+S18;Santa Marinella – Banzai;Latium;Italien;Surfen;Worth a Trip;neu (Deep Research);42.0471;11.8724;Ortslage;Riffbreak bei solidem SW-Swell, rund 20 km Riffküste mit Ausweichspots. Quelle: https://redbull.com/au-en/best-surf-spots-italy
+S18;Andora;Ligurien;Italien;Kitesurfen;Worth a Trip;aus Liste;43.9551;8.1412;Ortslage;
+S18;Arma di Taggia;Ligurien;Italien;Kitesurfen;Worth a Trip;aus Liste;43.8461;7.8522;Ortslage;
+S18;Bogliasco;Ligurien;Italien;Surfen;Worth a Trip;aus Liste;44.3807;9.0693;Ortslage;Region korrigiert: „Mainland“ → „Ligurien“
+S18;Levanto;Ligurien;Italien;Surfen;Worth a Trip;neu (Deep Research);44.1742;9.6167;Ortslage;Bucht mit mehreren Peaks über unterschiedlichem Untergrund, Wellen fast bis 4 m. Quelle: https://www.italia.it/en/liguria/things-to-do/surf-italy
+S18;Marinella di Sarzana;Ligurien;Italien;Surfen;Worth a Trip;aus Liste;44.04;10.02;geschätzt;Region korrigiert: „Mainland“ → „Ligurien“
+S18;Moneglia;Ligurien;Italien;Surfen;Worth a Trip;aus Liste;44.239;9.4908;Ortslage;Region korrigiert: „Mainland“ → „Ligurien“
+S18;Varazze;Ligurien;Italien;Surfen;Worth a Trip;neu (Deep Research);44.3641;8.5963;Ortslage;"A-Frames über künstlichem Riff, hält großen Swell; Favorit Erfahrener bei Libeccio im Winter. Quelle: https://redbull.com/au-en/best-surf-spots-italy"
+S18;Voltri;Ligurien;Italien;Kitesurfen;Worth a Trip;aus Liste;44.42;8.75;geschätzt;
+S18;Capo Marina;Ligurien (bei Genua);Italien;Surfen;Worth a Trip;aus Liste;44.39;8.97;geschätzt;Region korrigiert: „Mainland“ → „Ligurien (bei Genua)“
+S18;Cannobio – Lido;Piemont;Italien;Kitesurfen;Worth a Trip;aus Liste;46.0623;8.6963;Ortslage;
+S18;Baia Verde;Salento, Apulien;Italien;Kitesurfen;Worth a Trip;aus Liste;40.03;18.0;geschätzt;
+S18;Melendugno – San Foca;Salento, Apulien;Italien;Kitesurfen;Worth a Trip;aus Liste;40.2725;18.338;Ortslage;
+S19;Otranto – Alimini;Salento, Apulien;Italien;Kitesurfen;Worth a Trip;aus Liste;40.1479;18.4868;Ortslage;
+S19;San Teodoro – La Cinta;Santu Diadòru/San Teodoro;Italien;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;40.78;9.68;geschätzt;
+S19;Porto Botte – Sant’Antioco;Sant’Antioco, Sardinien;Italien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;39.03;8.57;geschätzt;World-Class-Abgleich: Porto Botte liegt in derselben Lagune wie Punta Trettu (World Class), eigener Spot
+S19;Badesi – Li Junchi;Sardinien;Italien;Kitesurfen;Worth a Trip;aus Liste;40.9646;8.8824;Ortslage;
+S19;Buggerru;Sardinien;Italien;Surfen;Worth a Trip;neu (Deep Research);39.3983;8.4019;Ortslage;Konstanter Spot für alle Niveaus mit hohlen Wedges im Winter, beste Wellen am Pier. Quelle: https://thesurfatlas.com/surfing-in-italy/surfing-in-sardinia/
+S19;Capoterra – La Maddalena Spiaggia;Sardinien;Italien;Kitesurfen;Worth a Trip;aus Liste;39.1752;8.972;Ortslage;
+S19;Chia – Su Giudeu;Sardinien;Italien;"Surfen; Kitesurfen";Worth a Trip;aus Liste;38.89;8.86;geschätzt;
+S19;Guroneddu;Sardinien;Italien;Surfen;Worth a Trip;aus Liste;39.1;8.4;geschätzt;
+S19;Il Convento;Sardinien;Italien;Surfen;Worth a Trip;aus Liste;39.35;8.45;geschätzt;
+S19;Maresciallo;Sardinien;Italien;Surfen;Worth a Trip;aus Liste;40.88;8.35;geschätzt;
+S19;Piscinas (Costa Verde);Sardinien;Italien;Surfen;Worth a Trip;neu (Deep Research);39.0744;8.6663;Ortslage;Swellmagnet mit vielen Peaks, läuft oft wenn Capo Mannu flach ist. Quelle: https://redbull.com/au-en/best-surf-spots-italy
+S19;Porto Ferro;Sardinien;Italien;Surfen;Worth a Trip;neu (Deep Research);40.68;8.2;geschätzt;Große Bucht mit Lefts und Rights: bei kleinem Swell für Einsteiger, bei größerem schnelle hohle Rights. Quelle: https://thesurfatlas.com/surfing-in-italy/surfing-in-sardinia/
+S19;Porto Paglia;Sardinien;Italien;Surfen;Worth a Trip;aus Liste;39.23;8.4;geschätzt;
+S19;Rena Majore;Sardinien;Italien;Surfen;Worth a Trip;aus Liste;41.06;9.03;geschätzt;
+S19;S'Archittu;Sardinien;Italien;Surfen;Worth a Trip;neu (Deep Research);40.08;8.49;geschätzt;Lange rechte Pointbreak, läuft ab etwa 3 ft. Quelle: https://thesurfatlas.com/surfing-in-italy/surfing-in-sardinia/
+S19;Sassari – Platamona;Sardinien;Italien;Kitesurfen;Worth a Trip;aus Liste;40.81;8.47;geschätzt;
+S19;Scivu;Sardinien;Italien;Surfen;Worth a Trip;aus Liste;39.5;8.42;geschätzt;
+S19;Stintino – Le Saline;Sardinien;Italien;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);40.952;8.2198;Ortslage;"Hüfttiefer Sandeinstieg, Speedrevier parallel zum Strand; Saison April–November. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/italy/italy-windsurfing-spot-saline-in-sardinia/"
+S19;Villasimius – Campulongu / Porto Giunco;Sardinien;Italien;Kitesurfen;Worth a Trip;neu (Deep Research);39.1448;9.5182;Ortslage;Zwei Spots: Campulongu für Könner (Felsen), Porto Giunco einsteigerfreundlich. Quelle: https://www.sardegnaturismo.it/en/kitesurfing-spotlight-sardinia
+S19;Cornino;Sizilien;Italien;Surfen;Worth a Trip;aus Liste;38.14;12.67;geschätzt;
+S19;Isola Delle Femmine(PA)-LA BAIA (Sicily);Sizilien;Italien;Surfen;Worth a Trip;aus Liste;38.1912;13.2469;Ortslage;
+S19;Marina di Ragusa;Sizilien;Italien;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);36.7858;14.5547;Ortslage;Wave-Riding bei Mistral mit cross-off Wind, Sandeinstieg. Quelle: https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/marina-di-ragusa-regione-siciliana-italy.html
+S19;Mazara del Vallo – Capo Feto;Sizilien;Italien;Kitesurfen;Worth a Trip;aus Liste;37.6542;12.593;Ortslage;
+S19;Palermo – Mondello;Sizilien;Italien;Kitesurfen;Worth a Trip;aus Liste;38.132;13.3356;Ortslage;
+S19;Wizard - Torre Muzza;Sizilien;Italien;Surfen;Worth a Trip;aus Liste;38.17;13.07;geschätzt;
+S20;Reschensee (Graun);Südtirol;Italien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);46.79;10.53;geschätzt;"Verlässliche Thermik auf 1.498 m, beste Monate Juni/Juli, Kiteschule; im Winter Snowkite. Quelle: https://www.suedtirolerland.it/de/freizeit-aktiv/wassersport/kitesurfen/"
+S20;Castiglione della Pescaia;Toskana;Italien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;42.7685;10.8775;Ortslage;
+S20;Marina di Grosseto;Toskana;Italien;Kitesurfen;Worth a Trip;aus Liste;42.7191;10.9814;Ortslage;
+S20;Orbetello – Giannella;Toskana;Italien;Kitesurfen;Worth a Trip;aus Liste;42.4416;11.2214;Ortslage;
+S20;Pisa – Calambrone;Toskana;Italien;Kitesurfen;Worth a Trip;aus Liste;43.62;10.3;geschätzt;
+S20;Puntone di Scarlino;Toskana;Italien;Kitesurfen;Worth a Trip;aus Liste;42.908;10.8515;Ortslage;
+S20;Talamone;Toskana;Italien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;42.56;11.13;geschätzt;
+S20;Viareggio;Toskana;Italien;Surfen;Worth a Trip;neu (Deep Research);43.8715;10.2558;Ortslage;Beachbreak mit kräftigen Peaks bei SW-Swell und wenig Wind. Quelle: https://redbull.com/au-en/best-surf-spots-italy
+S20;Caldonazzosee – Valcanover / Augsburgerhof;Trentino;Italien;Windsurfen;Worth a Trip;aus Liste;45.99;11.24;geschätzt;
+S20;Lago di Cavedine – Windvalley Surfcenter;Trentino;Italien;"Windsurfen; Wingfoil";Worth a Trip;aus Liste;45.9952;10.9736;Ortslage;
+S20;Lago di Garda – Torbole / Riva;Trentino;Italien;"Windsurfen; Wingfoil";Worth a Trip;neu;45.87;10.87;geschätzt;Pelèr/Ora, Europas Windsurf-Ikone
+S20;Castiglione del Lago – Lido;Umbrien;Italien;Kitesurfen;Worth a Trip;aus Liste;43.1246;12.0398;Ortslage;
+S20;Chioggia – Sottomarina;Venetien;Italien;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;45.2186;12.2777;Ortslage;
+S20;Almograve;Alentejo;Portugal;Surfen;Worth a Trip;neu (Deep Research);37.65;-8.8;geschätzt;Wenig besuchter Alentejo-Strand, von Visit Alentejo genannt. Quelle: https://www.visitalentejo.pt/en/blog/the-next-big-surf-destination-is-the-atlantic-coast-of-the-alentejo/
+S20;Burrinho;Alentejo;Portugal;Surfen;Worth a Trip;aus Liste;37.83;-8.79;geschätzt;
+S20;Canal;Alentejo;Portugal;Surfen;Worth a Trip;aus Liste;37.8;-8.8;geschätzt;
+S20;Canal das Barcas;Alentejo;Portugal;Surfen;Worth a Trip;aus Liste;37.85;-8.79;geschätzt;
+S20;Praia de São Torpes;Alentejo;Portugal;Kitesurfen;Worth a Trip;aus Liste;37.93;-8.8;geschätzt;
+S20;Santo André – Praia do Pego;Alentejo;Portugal;Kitesurfen;Worth a Trip;aus Liste;38.1;-8.8;geschätzt;
+S20;Vila Nova de Milfontes;Alentejo;Portugal;Kitesurfen;Worth a Trip;aus Liste;37.7238;-8.7828;Ortslage;
+S20;Zambujeira do Mar;Alentejo;Portugal;Surfen;Worth a Trip;neu (Deep Research);37.52;-8.79;geschätzt;Klippenstrand im Naturpark Vicentina, von Visit Alentejo genannt. Quelle: https://thesurfatlas.com/surfing-portugal/zambujeira-do-mar/
+S20;Aljezur – Praia da Amoreira;Algarve;Portugal;Surfen;Worth a Trip;neu (Deep Research);37.3192;-8.8033;Ortslage;Flussmündungsstrand mit kräftigen A-Frames für sichere Mittelstufe und Fortgeschrittene. Quelle: https://thesurfatlas.com/surfing-portugal/beaches-in-the-algarve/
+S20;Alvor – Ria de Alvor;Algarve;Portugal;Kitesurfen;Worth a Trip;aus Liste;37.1299;-8.5917;Ortslage;
+S20;Carrapateira – Amado / Bordeira;Algarve;Portugal;Surfen;Worth a Trip;aus Liste;37.18;-8.9;geschätzt;
+S20;Ilha de Faro – Ria Formosa;Algarve;Portugal;Kitesurfen;Worth a Trip;aus Liste;37.0;-7.97;geschätzt;
+S21;Lagos – Meia Praia;Algarve;Portugal;Surfen;Worth a Trip;neu (Deep Research);37.102;-8.6742;Ortslage;Wenig besuchte, keilförmige A-Frames im Winter an der Südküste (Kitenutzung nicht verifiziert). Quelle: https://thesurfatlas.com/surfing-portugal/beaches-in-the-algarve/
+S21;Ponta Ruiva;Algarve;Portugal;Surfen;Worth a Trip;aus Liste;37.1;-8.95;geschätzt;
+S21;Praia da Arrifana;Algarve;Portugal;Surfen;Worth a Trip;aus Liste;37.29;-8.87;geschätzt;
+S21;Praia do Castelejo;Algarve;Portugal;Surfen;Worth a Trip;neu (Deep Research);37.1;-8.94;geschätzt;Konstanter, oft kraftvoller Westküsten-Beachbreak, oft ideal für Mittelstufe. Quelle: https://thesurfatlas.com/surfing-portugal/beaches-in-the-algarve/
+S21;Praia do Telheiro;Algarve;Portugal;Surfen;Worth a Trip;aus Liste;37.05;-8.98;geschätzt;
+S21;Praia do Zavial;Algarve;Portugal;Surfen;Worth a Trip;neu (Deep Research);37.04;-8.86;geschätzt;Hochwertige Right an der Südküste, Option wenn die Westküste zu groß oder auflandig ist. Quelle: https://thesurfatlas.com/surfing-portugal/beaches-in-the-algarve/
+S21;Sagres – Tonel / Beliche;Algarve;Portugal;Surfen;Worth a Trip;neu;37.0086;-8.9431;Ortslage;Swell aus zwei Richtungen, Kap-Kulisse
+S21;Odeceixe;Algarve / Alentejo;Portugal;Surfen;Worth a Trip;neu (Runde 2);37.44;-8.8;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S21;Murtosa – Ria de Aveiro;Aveiro;Portugal;Kitesurfen;Worth a Trip;aus Liste;40.737;-8.6377;Ortslage;
+S21;Anjos;Azoren (Ostgruppe);Portugal;Surfen;Worth a Trip;aus Liste;36.99;-25.15;geschätzt;
+S21;Baixa da Viola;Azoren (Ostgruppe);Portugal;Surfen;Worth a Trip;aus Liste;37.76;-25.4;geschätzt;
+S21;Rabo de Peixe;Azoren (Ostgruppe);Portugal;Surfen;Worth a Trip;aus Liste;37.8;-25.5833;Ortslage;
+S21;Santa Iria;Azoren (Ostgruppe);Portugal;Surfen;Worth a Trip;aus Liste;37.82;-25.55;geschätzt;
+S21;Baixa da Vila Nova;Azoren (Zentralgruppe);Portugal;Surfen;Worth a Trip;aus Liste;38.7;-27.27;geschätzt;
+S21;Contendas;Azoren (Zentralgruppe);Portugal;Surfen;Worth a Trip;aus Liste;38.65;-27.08;geschätzt;
+S21;Faja da Caldeira de Santo Cristo;Azoren (Zentralgruppe);Portugal;Surfen;Worth a Trip;aus Liste;38.59;-27.92;geschätzt;
+S21;Faja dos Cubres;Azoren (Zentralgruppe);Portugal;Surfen;Worth a Trip;aus Liste;38.63;-28.0;geschätzt;
+S21;Lagoa;Azoren (Zentralgruppe);Portugal;Surfen;Worth a Trip;aus Liste;37.74;-25.57;geschätzt;
+S21;Ponta Dos Capelinhos;Azoren (Zentralgruppe);Portugal;Surfen;Worth a Trip;aus Liste;38.6;-28.83;geschätzt;
+S21;Santa Catarina;Azoren (Zentralgruppe);Portugal;Surfen;Worth a Trip;aus Liste;38.73;-27.06;geschätzt;
+S21;Buarcos;Beira Litoral;Portugal;Surfen;Worth a Trip;aus Liste;40.166;-8.8768;Ortslage;
+S21;Cabo Mondego;Beira Litoral;Portugal;Surfen;Worth a Trip;aus Liste;40.18;-8.9;geschätzt;
+S21;Figueira da Foz – Cabedelo;Coimbra;Portugal;Kitesurfen;Worth a Trip;aus Liste;40.1508;-8.8618;Ortslage;
+S21;Crazy Left;Ericeira;Portugal;Surfen;Worth a Trip;aus Liste;39.01;-9.43;geschätzt;
+S21;Matadouro;Ericeira;Portugal;Surfen;Worth a Trip;aus Liste;39.0;-9.42;geschätzt;
+S22;Pedra Branca;Ericeira;Portugal;Surfen;Worth a Trip;neu (Runde 2);38.97;-9.42;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S22;Reef;Ericeira;Portugal;Surfen;Worth a Trip;aus Liste;38.99;-9.42;geschätzt;
+S22;Lagoa de Óbidos – Bom Sucesso;Leiria;Portugal;Kitesurfen;Worth a Trip;aus Liste;39.41;-9.22;geschätzt;
+S22;Bafureira;Lissabon;Portugal;Surfen;Worth a Trip;aus Liste;38.69;-9.33;geschätzt;
+S22;Cabo Girão;Madeira;Portugal;Surfen;Worth a Trip;aus Liste;32.66;-17.0;geschätzt;
+S22;Jardim do Mar;Madeira;Portugal;Surfen;Worth a Trip;neu;32.74;-17.21;geschätzt;Madeiras legendäre Right
+S22;Madalena do Mar;Madeira;Portugal;Surfen;Worth a Trip;aus Liste;32.7;-17.13;geschätzt;
+S22;Paul do Mar;Madeira;Portugal;Surfen;Worth a Trip;aus Liste;32.76;-17.23;geschätzt;
+S22;Porto Santo;Madeira;Portugal;Surfen;Worth a Trip;aus Liste;33.06;-16.35;geschätzt;
+S22;Esposende – Ofir;Minho;Portugal;Kitesurfen;Worth a Trip;aus Liste;41.5361;-8.782;Ortslage;
+S22;Viana do Castelo – Cabedelo;Minho;Portugal;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;41.6932;-8.8329;Ortslage;
+S22;Fuseta;Olhão, Algarve;Portugal;Kitesurfen;Worth a Trip;aus Liste;37.05;-7.74;geschätzt;
+S22;Lagide;Peniche;Portugal;Surfen;Worth a Trip;aus Liste;39.37;-9.33;geschätzt;World-Class-Abgleich: Lagide ist ein Reef am Baleal (World Class „Baleal“) – nur behalten, wenn „Baleal“ den Strand meint
+S22;Peniche – Molhe Leste;Peniche;Portugal;Surfen;Worth a Trip;neu (Runde 2);39.3558;-9.3811;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S22;Porto Batel;Peniche;Portugal;Surfen;Worth a Trip;aus Liste;39.35;-9.38;geschätzt;
+S22;Cabedelo do Douro;Porto;Portugal;Kitesurfen;Worth a Trip;aus Liste;41.14;-8.67;geschätzt;
+S22;Cavalos de fão;Porto;Portugal;Surfen;Worth a Trip;aus Liste;41.52;-8.79;geschätzt;
+S22;Espinho – Praia da Baía;Porto;Portugal;Surfen;Worth a Trip;neu (Runde 2);41.0076;-8.6412;Ortslage;Quelle geprüft
+S22;Matosinhos;Porto;Portugal;Surfen;Worth a Trip;neu (Runde 2);41.1821;-8.6891;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S22;Lagoa de Albufeira;Setúbal;Portugal;Kitesurfen;Worth a Trip;aus Liste;38.51;-9.17;geschätzt;
+S22;Moinhos – Alcochete;Setúbal;Portugal;Kitesurfen;Worth a Trip;aus Liste;38.7553;-8.9609;Ortslage;
+S22;Praia da Fonte da Telha;Setúbal;Portugal;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;38.57;-9.2;geschätzt;
+S22;Costa da Caparica;Setúbal / Lissabon-Küste;Portugal;Surfen;Worth a Trip;neu (Runde 2);38.6667;-9.2;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S22;Ponta Delgada – Populo;São Miguel, Azoren;Portugal;Surfen;Worth a Trip;neu (Deep Research);37.7333;-25.6667;Ortslage;Südküstenstrand für alle Niveaus nahe Ponta Delgada, gut für Kurztrips (oft voll). Quelle: https://thesurfatlas.com/surfing-portugal/sao-miguel-surf/
+S22;Santa Bárbara – Ribeira Grande;São Miguel, Azoren;Portugal;Surfen;Worth a Trip;neu;37.82;-25.53;geschätzt;Azoren-Hauptspot, Contest-Standort
+S23;São Miguel – Mosteiros;São Miguel, Azoren;Portugal;Surfen;Worth a Trip;neu (Deep Research);37.89;-25.82;geschätzt;Westlichster Surfspot der Insel: rechte Pointbreak plus Hafenpeaks. Quelle: https://thesurfatlas.com/surfing-portugal/sao-miguel-surf/
+S23;Vila Franca do Campo;São Miguel, Azoren;Portugal;Surfen;Worth a Trip;neu (Deep Research);37.7167;-25.4333;Ortslage;Eine der längsten und sanftesten Lefts der Insel, für alle Niveaus. Quelle: https://thesurfatlas.com/surfing-portugal/sao-miguel-surf/
+S23;Drepano – Faros;Achaia, Westgriechenland;Griechenland;Windsurfen;Worth a Trip;aus Liste;38.33;21.84;geschätzt;Region korrigiert: „Δημοτική Ενότητα Ρίου“ → „Achaia, Westgriechenland“
+S23;Attika – Anavyssos;Attika;Griechenland;Windsurfen;Worth a Trip;neu (Deep Research);37.7341;23.9439;Ortslage;Flaches, geschütztes Wasser bei Sommer-NE-Thermik, Winterwellen bei SW. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-mainland-the-best-windsurfing-spots-around-athens-and-the-peloponnese/
+S23;Attika – Galazia Akti;Attika;Griechenland;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);37.85;23.93;geschätzt;Secret Spot bei NW/W mit langen Downwind-Strecken, nur für Könner. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-mainland-the-best-windsurfing-spots-around-athens-and-the-peloponnese/
+S23;Attika – Lavrio / Thorikos;Attika;Griechenland;Windsurfen;Worth a Trip;neu (Deep Research);37.7144;24.0565;Ortslage;Wavespot ab Bft 6 bei E–SE, weicher Sandeinstieg. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-mainland-the-best-windsurfing-spots-around-athens-and-the-peloponnese/
+S23;Attika – Marathon / Schinias;Attika;Griechenland;Windsurfen;Worth a Trip;neu (Deep Research);38.15;24.03;geschätzt;ENE-Wind mit langem Stehbereich für Slalom und Freeride, SE-Swell für Wave. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-mainland-the-best-windsurfing-spots-around-athens-and-the-peloponnese/
+S23;Attika – Nissakia / Loutsa;Attika;Griechenland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);38.05;24.01;geschätzt;Windsurfzentrum Athens: viele Windrichtungen, Wave/Freestyle/Slalom gleichzeitig an verschiedenen Seiten der Landzunge. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-mainland-the-best-windsurfing-spots-around-athens-and-the-peloponnese/
+S23;Attika – Varkiza;Attika;Griechenland;Windsurfen;Worth a Trip;neu (Deep Research);37.81;23.81;geschätzt;Nächster Spot zu Athen, viele Windrichtungen, NE ideal, Wellen bei Süd. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-mainland-the-best-windsurfing-spots-around-athens-and-the-peloponnese/
+S23;Karpathos – Afiartis;Dodekanes;Griechenland;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;35.43;27.15;geschätzt;
+S23;Apollonas, Naxos;Griechische Inseln;Griechenland;Surfen;Worth a Trip;aus Liste;37.1056;25.3764;Ortslage;
+S23;Evia - Hiliadou-Metohi;Griechische Inseln;Griechenland;Surfen;Worth a Trip;aus Liste;38.83;23.55;geschätzt;
+S23;Ikaria - Kyparissi Beach;Griechische Inseln;Griechenland;Surfen;Worth a Trip;aus Liste;37.58;26.25;geschätzt;
+S23;Kos - Agios Theologos;Griechische Inseln;Griechenland;Surfen;Worth a Trip;aus Liste;36.72;26.97;geschätzt;
+S23;Mykonos - Merchia;Griechische Inseln;Griechenland;Surfen;Worth a Trip;aus Liste;37.4453;25.3287;Ortslage;
+S23;Amoudia Beach (Left);Ionische Inseln;Griechenland;Surfen;Worth a Trip;aus Liste;39.24;20.47;geschätzt;
+S23;Ligia Reef;Ionische Inseln;Griechenland;Surfen;Worth a Trip;aus Liste;38.73;20.73;geschätzt;
+S23;Mitikas reef;Ionische Inseln;Griechenland;Surfen;Worth a Trip;aus Liste;38.67;20.96;geschätzt;
+S23;Chalikounas;Korfu, Ionische Inseln;Griechenland;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;39.42;19.92;geschätzt;
+S23;Kefalos;Kos, Dodekanes;Griechenland;Windsurfen;Worth a Trip;aus Liste;36.7453;26.9589;Ortslage;Region korrigiert: „Κέφαλος“ → „Kos, Dodekanes“
+S23;Kos – Mastichari / Troulos;Kos, Dodekanes;Griechenland;Kitesurfen;Worth a Trip;neu (Deep Research);36.8933;27.2889;Ortslage;Beliebter Kite-Hub mit Station zwischen Marmari und Kefalos. Quelle: https://greeka.com/greece-sports/kitesurfing
+S23;Marmari;Kos, Dodekanes;Griechenland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;36.87;27.14;geschätzt;Region korrigiert: „Πυλί“ → „Kos, Dodekanes“
+S23;Falasarna Reef (Limeniskos);Kreta;Griechenland;"Surfen; Windsurfen";Worth a Trip;aus Liste;35.51;23.57;geschätzt;Windsurfen ergänzt
+S23;Kountoura;Kreta;Griechenland;Surfen;Worth a Trip;aus Liste;35.24;23.68;geschätzt;
+S23;Kouremenos – Palekastro;Kreta;Griechenland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;neu (Runde 2);35.1979;26.2543;Ortslage;Quelle geprüft
+S24;Kreta – Faneromeni;Kreta;Griechenland;Windsurfen;Worth a Trip;neu (Deep Research);35.1;26.15;geschätzt;Hier brechen die größten Meltemi-Wellen Griechenlands. Quelle: https://kite-and-windsurfing-guide.com/en/continents/countries/regions/crete
+S24;Agios Ioannis / Myloi;Lefkada;Griechenland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;38.86;20.72;geschätzt;
+S24;Lefkada – Vassiliki;Lefkada;Griechenland;"Windsurfen; Wingfoil";Worth a Trip;neu;38.63;20.61;geschätzt;Thermik-Bucht, Windsurf-Legende
+S24;Lesvos – Sigri;Lesvos;Griechenland;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);39.21;25.85;geschätzt;Beliebtester Kite-Treffpunkt auf Lesvos, Fischerdorf ohne Massentourismus. Quelle: https://greeka.com/eastern-aegean/lesvos/sports/kitesurfing
+S24;Limnos – Aliki;Limnos;Griechenland;"Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);39.88;25.31;geschätzt;4,6 km Bucht nördlich von Keros am Salzsee, morgens beliebt bei Kitern und Foilern. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-the-best-windsurfing-spots-on-limnos/
+S24;Limnos – Gomati;Limnos;Griechenland;Windsurfen;Worth a Trip;neu (Deep Research);39.96;25.09;geschätzt;"Big-Wave-Spot der Insel, „Hookipa des Mittelmeers“; ab 22 kn Meltemi, Wellen bis 4 m. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-the-best-windsurfing-spots-on-limnos/"
+S24;Limnos – Red Rock (Poliochni);Limnos;Griechenland;Windsurfen;Worth a Trip;neu (Deep Research);39.85;25.31;geschätzt;15–20 kn mit ~1,5 m Welle, gut zum Wave-Lernen, Schule vor Ort. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-the-best-windsurfing-spots-on-limnos/
+S24;Mykonos – Ftelia;Mykonos, Kykladen;Griechenland;Windsurfen;Worth a Trip;aus Liste;37.47;25.39;geschätzt;Region korrigiert: „Κλουβάς“ → „Mykonos, Kykladen“
+S24;Mykonos – Korfos Bay;Mykonos, Kykladen;Griechenland;Kitesurfen;Worth a Trip;neu (Deep Research);37.42;25.33;geschätzt;Gilt als bester Kitespot von Mykonos, rund 2,5 km von der Stadt. Quelle: https://greeka.com/greece-sports/kitesurfing
+S24;Agios Georgios Lagoon;Naxos;Griechenland;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;37.1;25.37;geschätzt;
+S24;Paros – Golden Beach;Paros, Kykladen;Griechenland;Windsurfen;Worth a Trip;aus Liste;37.01;25.24;geschätzt;Region korrigiert: „Δρυός“ → „Paros, Kykladen“
+S24;Agamemnon/Kouloura Island;Peloponnes;Griechenland;Surfen;Worth a Trip;aus Liste;37.42;23.4;unsicher;
+S24;Gythio;Peloponnes;Griechenland;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);36.76;22.57;geschätzt;"Sanfte Südwinde morgens, verlässlich 15–20 kn West am Nachmittag; Foil, Slalom, Freestyle. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-mainland-the-best-windsurfing-spots-around-athens-and-the-peloponnese/"
+S24;Kokkino Limanaki;Peloponnes;Griechenland;Surfen;Worth a Trip;aus Liste;37.25;21.62;geschätzt;
+S24;Krokala;Peloponnes;Griechenland;Surfen;Worth a Trip;aus Liste;36.95;22.48;geschätzt;
+S24;Lakouvardos;Peloponnes;Griechenland;Surfen;Worth a Trip;aus Liste;36.72;22.13;geschätzt;
+S24;Xylokastro;Peloponnes;Griechenland;Windsurfen;Worth a Trip;neu (Deep Research);38.0776;22.6317;Ortslage;"Starke Westwinde von Bump & Jump bis kraftvolle Wellen; Strömung, nicht für Einsteiger. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/greece/spot-guide-greece-mainland-the-best-windsurfing-spots-around-athens-and-the-peloponnese/"
+S24;Fanes;Rhodos, Dodekanes;Griechenland;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;36.32;27.93;geschätzt;
+S24;Rhodos – Ixia;Rhodos, Dodekanes;Griechenland;Windsurfen;Worth a Trip;aus Liste;36.41;28.15;geschätzt;Region korrigiert: „Ιαλυσός“ → „Rhodos, Dodekanes“
+S24;Theologos;Rhodos, Dodekanes;Griechenland;Windsurfen;Worth a Trip;aus Liste;36.38;27.95;geschätzt;Region korrigiert: „Θεολόγος“ → „Rhodos, Dodekanes“
+S24;Samos – Kokkari;Samos, Nordägäis;Griechenland;Windsurfen;Worth a Trip;aus Liste;37.78;26.89;geschätzt;Region korrigiert: „Δημοτική Ενότητα Βαθέος“ → „Samos, Nordägäis“
+S24;Skiathos - Small King;Ägäis;Griechenland;Surfen;Worth a Trip;aus Liste;39.1623;23.4909;Ortslage;
+S24;Tinos - Kolimbithra;Ägäis;Griechenland;Surfen;Worth a Trip;aus Liste;37.63;25.13;geschätzt;
+S24;Almere-Haven;Almere;Niederlande;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;52.34;5.22;geschätzt;
+S24;Breskens;Breskens;Niederlande;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;51.4;3.55;geschätzt;
+S25;Castricum aan Zee;Castricum;Niederlande;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;52.5483;4.6694;Ortslage;
+S25;Schellinkhout;Drechterland;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;52.65;5.1;geschätzt;
+S25;Egmond aan Zee;Egmond aan Zee;Niederlande;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;52.6204;4.627;Ortslage;
+S25;Ameland – Noordzeestrand;Friesland;Niederlande;"Kitesurfen; Windsurfen; Surfen";Worth a Trip;neu (Deep Research);53.47;5.73;geschätzt;Watteninseln mit den einzigen sauberen Cross-shore-Wavespots der NL bei Westwind, mehr Wind als am Festland. Quelle: https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/noordzeestrand-ameland-groningen-friesland-netherlands.html
+S25;Terschelling – Midsland aan Zee;Friesland;Niederlande;"Kitesurfen; Windsurfen; Surfen";Worth a Trip;neu (Deep Research);53.4;5.3;geschätzt;Gleiche Watteninsel-Wave-Logik wie Ameland. Quelle: https://www.kite-and-windsurfing-guide.com/en/continents/countries/regions/groningen--friesland
+S25;Vlieland;Friesland (Waddeninseln);Niederlande;Surfen;Worth a Trip;aus Liste;53.3;5.05;geschätzt;Region korrigiert: „Netherlands“ → „Friesland (Waddeninseln)“
+S25;Hindeloopen;Friesland / IJsselmeer;Niederlande;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;52.94;5.39;geschätzt;
+S25;Makkum;Friesland / IJsselmeer;Niederlande;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;53.0951;5.6795;Ortslage;
+S25;Mirns;Friesland / IJsselmeer;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;52.86;5.47;geschätzt;Region korrigiert: „Region ungeklärt“ → „Friesland / IJsselmeer“
+S25;Stavoren;Friesland / IJsselmeer;Niederlande;Windsurfen;Worth a Trip;aus Liste;52.89;5.36;geschätzt;
+S25;Workum;Friesland / IJsselmeer;Niederlande;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;52.9797;5.4471;Ortslage;
+S25;Lauwersoog;Groningen;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);53.41;6.21;geschätzt;Wichtigster Kitespot an der Wattenküste von Groningen. Quelle: https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/lauwersoog-waddenzee-groningen-friesland-netherlands.html
+S25;Harderwijk – Strand Horst;Harderwijk;Niederlande;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;52.3417;5.6208;Ortslage;
+S25;Hellevoetsluis – Quackstrand;Hellevoetsluis;Niederlande;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;51.8333;4.1333;Ortslage;
+S25;Hoek van Holland;Hoek van Holland;Niederlande;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;51.9775;4.1333;Ortslage;
+S25;Westerland – Lutjestrand;Hollands Kroon;Niederlande;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;52.92;4.75;geschätzt;
+S25;Ijmuiden;Ijmuiden;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;52.47;4.58;geschätzt;World-Class-Abgleich: IJmuiden liegt direkt am Noordpier (World Class „Wijk aan Zee / Noordpier“) – Koordinaten prüfen
+S25;Roompot;Kamperland;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;51.6;3.72;geschätzt;
+S25;Katwijk aan Zee;Katwijk;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;52.2033;4.3986;Ortslage;
+S25;Nieuwvliet-Bad;Nieuwvliet;Niederlande;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;51.38;3.45;geschätzt;
+S25;Camperduin;Noord-Holland;Niederlande;Surfen;Worth a Trip;aus Liste;52.73;4.64;geschätzt;Region korrigiert: „Netherlands“ → „Noord-Holland“
+S25;Noordwijk aan Zee;Noordwijk;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;52.25;4.42;geschätzt;
+S25;Langevelderslag;Noordwijkerhout;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;52.29;4.49;geschätzt;
+S25;Texel;Nordholland;Niederlande;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;53.07;4.75;geschätzt;
+S25;Oostvoorne – Slag Bergeend;Oostvoorne;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;51.92;4.05;geschätzt;
+S26;Ouddorp – Langedijk;Ouddorp;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;51.8117;3.9347;Ortslage;
+S26;Rockanje;Rockanje;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;51.86;4.05;geschätzt;
+S26;Maasvlakte;Rotterdam, Zuid-Holland;Niederlande;"Surfen; Windsurfen; Kitesurfen";Worth a Trip;aus Liste;51.96;4.02;geschätzt;Region korrigiert: „Netherlands“ → „Rotterdam, Zuid-Holland“
+S26;Breezanddijk;Súdwest-Fryslân;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;53.02;5.2;geschätzt;
+S26;Scheveningen;The Hague;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;52.1046;4.2756;Ortslage;
+S26;Wassenaar – Wassenaarseslag;Wassenaar;Niederlande;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;52.1458;4.4028;Ortslage;
+S26;Westkapelle – Joossesweg;Westkapelle;Niederlande;Windsurfen;Worth a Trip;aus Liste;51.53;3.43;geschätzt;
+S26;Zandvoort;Zandvoort;Niederlande;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;52.3749;4.5341;Ortslage;
+S26;Cadzand-Bad;Zeeland;Niederlande;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;aus Liste;51.38;3.38;geschätzt;
+S26;Domburg – Trommelweg;Zeeland;Niederlande;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;51.57;3.49;geschätzt;
+S26;Neeltje Jans;Zeeland;Niederlande;Kitesurfen;Worth a Trip;aus Liste;51.63;3.69;geschätzt;
+S26;Vrouwenpolder;Zeeland;Niederlande;Kitesurfen;Worth a Trip;aus Liste;51.59;3.62;geschätzt;
+S26;'s-Gravenzande;Zuid-Holland;Niederlande;Surfen;Worth a Trip;aus Liste;52.0017;4.1653;Ortslage;Region korrigiert: „Netherlands“ → „Zuid-Holland“
+S26;Kijkduin;Zuid-Holland;Niederlande;Surfen;Worth a Trip;aus Liste;52.06;4.22;geschätzt;Region korrigiert: „Netherlands“ → „Zuid-Holland“
+S26;Tversted Strand;Bindslev;Dänemark;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;57.59;10.2;geschätzt;
+S26;Bjerregård;Bjerregård;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.08;8.13;geschätzt;
+S26;Gammelmark;Broager;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.87;9.69;geschätzt;
+S26;Bulbjerg;Frøstrup;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;57.12;9.02;geschätzt;
+S26;Ristinge Strand;Fünen / Langeland;Dänemark;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;54.83;10.63;geschätzt;
+S26;Hamborg;Hanstholm;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;57.13;8.68;geschätzt;
+S26;Vigsø;Hanstholm;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;57.1;8.75;geschätzt;
+S26;Bork Havn;Hemmet;Dänemark;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;55.85;8.27;geschätzt;
+S26;Henne Strand;Henne Strand;Dänemark;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;55.73;8.17;geschätzt;
+S26;Lynæs;Hundested;Dänemark;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;55.94;11.86;geschätzt;
+S26;Tranum Strand;Jammerbugt;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;57.15;9.44;geschätzt;
+S27;Klitmøller – Bucht;Klitmøller;Dänemark;"Surfen; Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;57.04;8.48;geschätzt;
+S27;Trend;Limfjord, Vesthimmerland (Nordjütland);Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.84;9.22;geschätzt;Region korrigiert: „Region ungeklärt“ → „Limfjord, Vesthimmerland (Nordjütland)“
+S27;Mommark;Mommark;Dänemark;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.93;10.05;geschätzt;
+S27;Klintholm Havn – Møns Klint;Møn;Dänemark;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.97;12.53;geschätzt;
+S27;Gjøl (Limfjord);Nordjütland;Dänemark;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);57.07;9.71;geschätzt;Flaches, glattes Limfjord-Wasser für Freestyle und Speed, selten voll. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/denmark/spot-guide-denmark-the-best-windsurfing-spots-between-lokken-and-skagen/
+S27;Hanstholm – Middles;Nordjütland;Dänemark;Windsurfen;Worth a Trip;aus Liste;57.1167;8.6167;Ortslage;
+S27;Hirtshals – Kjul Strand;Nordjütland;Dänemark;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);57.5881;9.9592;Ortslage;"Exponiert bei W–NW, draußen Wellen über 2 m, leichter Einstieg; Sturmtagspot. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/denmark/spot-guide-denmark-the-best-windsurfing-spots-between-lokken-and-skagen/"
+S27;Løkken;Nordjütland;Dänemark;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;neu (Deep Research);57.37;9.71;geschätzt;Badeort mit Wellenbrecher, bei SSW–WSW 1–2 m Welle über flachem Strand. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/denmark/spot-guide-denmark-the-best-windsurfing-spots-between-lokken-and-skagen/
+S27;Nørre Vorupør – Lille Mole;Nordjütland;Dänemark;Surfen;Worth a Trip;aus Liste;56.95;8.37;geschätzt;
+S27;Vandet Sø – Ostufer;Nordjütland;Dänemark;Windsurfen;Worth a Trip;aus Liste;56.97;8.53;geschätzt;
+S27;Hornbaek;Nordseeland;Dänemark;Surfen;Worth a Trip;aus Liste;56.0854;12.4505;Ortslage;Region korrigiert: „Denmark“ → „Nordseeland“
+S27;Kloster (Søndervig);Ringkøbing Fjord, Westjütland;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.11;8.2;geschätzt;Region korrigiert: „Region ungeklärt“ → „Ringkøbing Fjord, Westjütland“
+S27;Amager Strandpark – Øresund;Seeland;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;55.66;12.65;geschätzt;
+S27;Havstokken;Solrød (Jersie Strand), Seeland;Dänemark;Surfen;Worth a Trip;aus Liste;55.51;12.21;geschätzt;Region korrigiert: „Denmark“ → „Solrød (Jersie Strand), Seeland“
+S27;Stenbjerg;Stenbjerg;Dänemark;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;56.93;8.33;geschätzt;
+S27;Rødvig;Stevns, Seeland;Dänemark;Surfen;Worth a Trip;aus Liste;55.25;12.38;geschätzt;Region korrigiert: „Denmark“ → „Stevns, Seeland“
+S27;Hørup Hav;Sydals;Dänemark;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;54.9;9.96;geschätzt;World-Class-Abgleich: Hørup Hav grenzt an Kegnæs (World Class „Kegnaes“) – Koordinaten prüfen
+S27;Kragesand;Sønderborg;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;54.88;9.83;geschätzt;
+S27;Fanø – Rindby Strand;Südwestjütland;Dänemark;Kitesurfen;Worth a Trip;neu (Deep Research);55.37;8.38;geschätzt;"Laut VisitDenmark ruhiger als die restliche Westküste, breiter steinfreier Sandstrand, einsteigertauglich; Vogelschutzzeiten. Quelle: https://www.visitdenmark.com/denmark/plan-your-trip/kitesurf-spot-on-rindby-beach-fano-gdk1125027"
+S27;Agger;Thisted;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.77;8.24;geschätzt;
+S27;Thisted Fjord;Thisted;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.9552;8.6949;Ortslage;
+S27;Vangsa;Thisted;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.98;8.39;geschätzt;
+S27;Thorsminde;Thorsminde;Dänemark;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;56.35;8.12;geschätzt;
+S27;Bunkers;Thy / Cold Hawaii, Nordjütland;Dänemark;"Surfen; Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;57.02;8.46;geschätzt;Region korrigiert: „Denmark“ → „Thy / Cold Hawaii, Nordjütland“
+S27;Krik Vig;Vestervig;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.68;8.24;geschätzt;
+S28;Blåvand;Westjütland;Dänemark;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;55.56;8.08;geschätzt;
+S28;Borsmose;Westjütland;Dänemark;Surfen;Worth a Trip;aus Liste;55.69;8.2;geschätzt;Region korrigiert: „Denmark“ → „Westjütland“
+S28;Hvide Sande – Sydmolen / Südstrand;Westjütland;Dänemark;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.0045;8.1294;Ortslage;
+S28;Vejers Strand;Westjütland;Dänemark;"Surfen; Windsurfen; Kitesurfen";Worth a Trip;aus Liste;55.62;8.12;geschätzt;Region korrigiert: „Denmark“ → „Westjütland“
+S28;Fanore Beach;County Clare;Irland;Surfen;Worth a Trip;aus Liste;53.11;-9.29;geschätzt;
+S28;Spanish Point Beach;County Clare;Irland;Surfen;Worth a Trip;aus Liste;52.85;-9.43;geschätzt;
+S28;Crab Island;County Clare (Doolin);Irland;Surfen;Worth a Trip;aus Liste;53.02;-9.4;geschätzt;Land/Region korrigiert: lag fälschlich unter South Wales
+S28;Garrettstown (Kinsale);County Cork;Irland;Surfen;Worth a Trip;neu (Deep Research);51.64;-8.59;geschätzt;Beachbreak für alle Niveaus, wichtigster Surfstrand rund um Cork. Quelle: https://en.wikipedia.org/wiki/Surfing_in_Ireland
+S28;Ballybunion;County Kerry;Irland;Surfen;Worth a Trip;neu (Deep Research);52.51;-9.68;geschätzt;Geräumige Breaks vor Klippen- und Burgkulisse. Quelle: https://discoverireland.ie/guides/guide-surfing-ireland
+S28;Brandon Bay – Magharees;County Kerry;Irland;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;neu;52.27;-10.02;geschätzt;Weltklasse-Wave-Windsurf
+S28;Inch Beach / Inch Reef – Dingle Peninsula;County Kerry;Irland;"Surfen; Kitesurfen";Worth a Trip;aus Liste;52.1408;-10.2689;Ortslage;
+S28;Achill Island – Keel Strand / Keel Lough;County Mayo;Irland;"Kitesurfen; Surfen";Worth a Trip;neu (Deep Research);53.97;-10.08;geschätzt;Wellen am Strand plus Flachwasser auf dem nahen See, IKSURF-Rating 4,5. Quelle: https://www.iksurfmag.com/travel-guides/europe/ireland
+S28;Belmullet – Elly Bay / Belderra Strand;County Mayo;Irland;Surfen;Worth a Trip;neu (Deep Research);54.225;-9.9908;Ortslage;Leere Strände, klares Wasser, raue Küste auf der Mullet-Halbinsel. Quelle: https://discoverireland.ie/guides/guide-surfing-ireland
+S28;Carrowniskey Strand (Louisburgh);County Mayo;Irland;Surfen;Worth a Trip;neu (Deep Research);53.75;-9.86;geschätzt;Zuverlässiger Ganzjahres-Surf. Quelle: https://discoverireland.ie/guides/guide-surfing-ireland
+S28;Bundoran – Tullan Strand;Donegal;Irland;Surfen;Worth a Trip;neu (Deep Research);54.4778;-8.2809;Ortslage;Langer Sandstrand mit sanften Wellen und viel Platz, eigener Beachbreak neben The Peak. Quelle: https://discoverireland.ie/guides/guide-surfing-ireland
+S28;Rossnowlagh;Donegal;Irland;Surfen;Worth a Trip;aus Liste;54.56;-8.21;geschätzt;
+S28;Dublin – Dollymount Strand (Bull Island);Dublin;Irland;"Kitesurfen; Wingfoil";Worth a Trip;neu (Deep Research);53.37;-6.15;geschätzt;~5 km Sandstrand mit seichtem Flachwasser und Kite-Launch, Hauptspot der Dubliner Kiteschulen. Quelle: https://visitdublin.com/guides/kitesurfing-dublin
+S28;Black Spot;Nordwestirland;Irland;Surfen;Worth a Trip;aus Liste;54.43;-8.66;geschätzt;
+S28;Brinlack Point (Bloody Foreland);Nordwestirland;Irland;Surfen;Worth a Trip;aus Liste;55.15;-8.28;geschätzt;
+S28;Dunmoran;Nordwestirland;Irland;Surfen;Worth a Trip;aus Liste;54.24;-8.75;geschätzt;
+S28;Lislary;Nordwestirland;Irland;Surfen;Worth a Trip;aus Liste;54.45;-8.53;geschätzt;
+S28;Magheraroarty Reef;Nordwestirland;Irland;Surfen;Worth a Trip;aus Liste;55.17;-8.15;geschätzt;
+S28;PMPA (Pampa);Nordwestirland;Irland;Surfen;Worth a Trip;aus Liste;54.48;-8.28;geschätzt;
+S28;Tullaghan (Left & Right);Nordwestirland;Irland;Surfen;Worth a Trip;aus Liste;54.47;-8.33;geschätzt;
+S28;Magheramore;Ostirland;Irland;Surfen;Worth a Trip;aus Liste;54.98;-6.4;geschätzt;
+S29;Easkey;Sligo;Irland;Surfen;Worth a Trip;neu;54.29;-8.96;geschätzt;Klassische Reefs links und rechts
+S29;Enniscrone;Sligo;Irland;Surfen;Worth a Trip;neu (Runde 2);54.21;-9.1;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S29;Mullaghmore Head;Sligo;Irland;Surfen;Worth a Trip;neu;54.47;-8.45;geschätzt;Big-Wave-Spot, nur Profis/Tow-in
+S29;Strandhill;Sligo;Irland;Surfen;Worth a Trip;neu (Runde 2);54.2719;-8.5933;Ortslage;Quelle geprüft
+S29;Gary William Point;Südwestirland;Irland;Surfen;Worth a Trip;aus Liste;51.85;-10.33;geschätzt;
+S29;Inchydoney;Südwestirland;Irland;Surfen;Worth a Trip;aus Liste;51.6;-8.86;geschätzt;
+S29;Tramore;Waterford;Irland;Surfen;Worth a Trip;neu (Runde 2);52.16;-7.14;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S29;Aileens;Westirland;Irland;Surfen;Worth a Trip;aus Liste;52.97;-9.43;geschätzt;
+S29;Barrtrá;Westirland;Irland;Surfen;Worth a Trip;aus Liste;52.98;-9.42;geschätzt;
+S29;Cream Point;Westirland;Irland;Surfen;Worth a Trip;aus Liste;52.92;-9.39;geschätzt;
+S29;Doolin Point;Westirland;Irland;Surfen;Worth a Trip;aus Liste;53.02;-9.41;geschätzt;
+S29;Doonbeg Castle;Westirland;Irland;Surfen;Worth a Trip;aus Liste;52.73;-9.53;geschätzt;
+S29;Gnisvärd;Gotland;Schweden;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;57.32;18.12;geschätzt;
+S29;Apelviken;Halland;Schweden;"Surfen; Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;57.09;12.25;geschätzt;
+S29;Halmstad – Tylösand;Halland;Schweden;"Windsurfen; Kitesurfen; Surfen";Worth a Trip;neu (Deep Research);56.6745;12.8568;Ortslage;Bekannter Strand bei Halmstad, bei Westwind swellgeschützt, gut für Slalom und Freeride. Quelle: https://www.destinationhalmstad.se/en/experience/beach-and-coast/surfing-in-halmstad
+S29;Mellbystrand;Halland;Schweden;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);56.5167;12.9333;Ortslage;Langer, befahrbarer Strand, Flachwasser bei Ostwind, sonst Slalom/Freeride. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/sweden/spot-guide-sweden-the-best-windsurfing-spots-on-the-west-coast/
+S29;Olofsbo;Halland;Schweden;Kitesurfen;Worth a Trip;aus Liste;56.96;12.36;geschätzt;
+S29;Ringenäs / Vilshärad;Halland;Schweden;"Windsurfen; Surfen; Kitesurfen";Worth a Trip;neu (Deep Research);56.73;12.7;geschätzt;"Landzunge: WSW–W bringt Sprung- und Abreitwellen, SSW großen Swell in Vilshärad; Stein nahe Strand. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/sweden/spot-guide-sweden-the-best-windsurfing-spots-on-the-west-coast/"
+S29;Ringsegård;Halland;Schweden;Kitesurfen;Worth a Trip;aus Liste;57.15;12.21;geschätzt;
+S29;Stråvalla;Halland;Schweden;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;57.42;12.05;geschätzt;
+S29;Torkelstorp;Halland;Schweden;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;57.1;12.27;geschätzt;
+S29;Trönninge;Halland;Schweden;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;57.06;12.33;geschätzt;
+S29;Ugglarp;Halland;Schweden;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.97;12.33;geschätzt;
+S29;Varberg – Träslövsläge (Läjet);Halland;Schweden;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);57.1056;12.2508;Ortslage;Große Sandbucht für S–SE-Wind, Alternative zu Apelviken. Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/sweden/spot-guide-sweden-the-best-windsurfing-spots-on-the-west-coast/
+S29;Åsa / Rågelund;Halland;Schweden;"Surfen; Kitesurfen";Worth a Trip;aus Liste;57.35;12.12;geschätzt;Region korrigiert: „Sweden“ → „Halland“
+S30;Torö Stenstrand;Nynäshamn, Stockholm;Schweden;Surfen;Worth a Trip;aus Liste;58.81;17.84;geschätzt;Region korrigiert: „Sweden“ → „Nynäshamn, Stockholm“
+S30;Brantevik;Skåne;Schweden;Surfen;Worth a Trip;aus Liste;55.42;14.35;geschätzt;Region korrigiert: „Sweden“ → „Skåne“
+S30;Habo Ljung;Skåne;Schweden;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;55.85;13.0;geschätzt;
+S30;Klagshamn;Skåne;Schweden;"Surfen; Kitesurfen; Windsurfen";Worth a Trip;aus Liste;55.52;12.89;geschätzt;
+S30;Kåseberga;Skåne;Schweden;Surfen;Worth a Trip;aus Liste;55.38;14.07;geschätzt;Region korrigiert: „Sweden“ → „Skåne“
+S30;Lomma;Skåne;Schweden;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;55.6724;13.0685;Ortslage;
+S30;Mölle / Skälderviken (Kullaberg);Skåne;Schweden;"Surfen; Windsurfen";Worth a Trip;neu (Deep Research);56.25;12.52;geschätzt;Laut Visit Skåne Wellenspot, an dem bei Wind auch im Sommer hohe Wellen an Felswänden brechen. Quelle: https://visitskane.com/outdoors-adventure/surfing-skane
+S30;Skanör / Falsterbo;Skåne;Schweden;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Runde 2);55.4;12.83;geschätzt;Quelle geprüft
+S30;Haga Park;Öland;Schweden;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;56.86;16.83;geschätzt;
+S30;Kristiansand – Hamresanden;Agder;Norwegen;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);58.19;8.08;geschätzt;Von Visit Norway hervorgehobener 3 km langer, windiger Kitestrand an der Südküste. Quelle: https://www.visitnorway.com/things-to-do/outdoor-activities/water-kiting/
+S30;Borestranda;Jæren, Rogaland;Norwegen;"Kitesurfen; Surfen";Worth a Trip;aus Liste;58.68;5.55;geschätzt;
+S30;Hellestø;Jæren, Rogaland;Norwegen;Kitesurfen;Worth a Trip;aus Liste;58.84;5.56;geschätzt;
+S30;Kvassheim;Jæren, Rogaland;Norwegen;Surfen;Worth a Trip;aus Liste;58.55;5.67;geschätzt;Region korrigiert: „Norway“ → „Jæren, Rogaland“
+S30;Solastranden;Jæren, Rogaland;Norwegen;"Kitesurfen; Surfen";Worth a Trip;aus Liste;58.88;5.6;geschätzt;
+S30;Skallneset;Kvæfjord, Troms;Norwegen;Surfen;Worth a Trip;aus Liste;68.78;16.3;geschätzt;Region korrigiert: „Norway“ → „Kvæfjord, Troms“
+S30;Saltstein;Larvik, Vestfold;Norwegen;Surfen;Worth a Trip;aus Liste;59.0;10.05;geschätzt;Region korrigiert: „Norway“ → „Larvik, Vestfold“
+S30;Lomsesanden;Lista, Agder;Norwegen;Kitesurfen;Worth a Trip;aus Liste;58.08;6.67;geschätzt;
+S30;Flakstad;Lofoten;Norwegen;Surfen;Worth a Trip;neu (Runde 2);68.1;13.27;geschätzt;Bekannter Spot – nicht einzeln recherchiert
+S30;Unstad;Lofoten;Norwegen;Surfen;Worth a Trip;neu;68.27;13.58;geschätzt;Arktisches Surfen, ikonische Kulisse
+S30;Gimsøya;Lofoten, Nordland;Norwegen;Kitesurfen;Worth a Trip;aus Liste;68.33;14.13;geschätzt;
+S30;Ulla;Møre og Romsdal;Norwegen;Surfen;Worth a Trip;aus Liste;62.73;6.52;geschätzt;Region korrigiert: „Norway“ → „Møre og Romsdal“
+S30;Jæren – Brusand;Rogaland;Norwegen;"Kitesurfen; Surfen";Worth a Trip;neu (Deep Research);58.62;5.58;geschätzt;Einer der Jæren-Strände mit offizieller Kiteerlaubnis (Mai–Sept.). Quelle: https://fjordnorway.com/en/see-and-do/brusand-beach
+S30;Karmøy – Sandvesanden / Åkrasanden;Rogaland;Norwegen;"Kitesurfen; Surfen";Worth a Trip;neu (Deep Research);59.2;5.17;geschätzt;Von Visit Norway für kräftigen Wind, offenes Meer und leichtes Parken genannt. Quelle: https://www.visitnorway.com/things-to-do/outdoor-activities/water-kiting/
+S30;Ervika;Stadlandet, Vestland;Norwegen;Surfen;Worth a Trip;aus Liste;62.17;5.11;geschätzt;Region korrigiert: „Norway“ → „Stadlandet, Vestland“
+S30;Hoddevik;Stadlandet, Vestland;Norwegen;Surfen;Worth a Trip;neu (Runde 2);62.12;5.17;geschätzt;Quelle geprüft
+S31;Flø;Ulstein, Møre og Romsdal;Norwegen;Surfen;Worth a Trip;aus Liste;62.38;5.7;geschätzt;Region korrigiert: „Norway“ → „Ulstein, Møre og Romsdal“
+S31;Bol – Zlatni Rat;Bol;Kroatien;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;43.2619;16.655;Ortslage;
+S31;Ližnjan;Istrien;Kroatien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;44.83;13.96;geschätzt;
+S31;Medulin;Istrien;Kroatien;"Kitesurfen; Wingfoil";Worth a Trip;aus Liste;44.8225;13.935;Ortslage;
+S31;Premantura – Kap Kamenjak;Istrien;Kroatien;"Kitesurfen; Wingfoil";Worth a Trip;aus Liste;44.79;13.91;geschätzt;
+S31;Umag / Savudrija;Istrien;Kroatien;Windsurfen;Worth a Trip;neu (Deep Research);45.4314;13.5239;Ortslage;"Umag: kräftige Wellen am Leuchtturm bei Südwind; Savudrija: borageschützt, Bump & Jump. Quelle: https://web.kite-and-windsurfing-guide.com/en/europe/croatia.html"
+S31;Krk – Baška;Kvarner;Kroatien;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);44.97;14.75;geschätzt;Schon bei leichtem NE gleitfähig, starke Bora bringt gute Sprungrampen. Quelle: https://web.kite-and-windsurfing-guide.com/en/europe/croatia.html
+S31;Krk – Punat;Kvarner;Kroatien;Windsurfen;Worth a Trip;neu (Deep Research);45.02;14.63;geschätzt;Hügel verstärken die Bora um etwa eine Beaufort-Stufe. Quelle: https://web.kite-and-windsurfing-guide.com/en/europe/croatia.html
+S31;Nin – Ždrijac / Queen's Beach;Nin;Kroatien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;44.2333;15.1833;Ortslage;
+S31;Pag – Šimuni;Pag;Kroatien;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);44.46;14.97;geschätzt;Sichere, flache Sandbucht für Freerider und Einsteiger. Quelle: https://web.kite-and-windsurfing-guide.com/en/europe/croatia.html
+S31;Viganj;Pelješac, Dalmatien;Kroatien;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;aus Liste;42.98;17.1;geschätzt;
+S31;Omiš;Split-Dalmatien;Kroatien;"Kitesurfen; Wingfoil";Worth a Trip;aus Liste;43.4447;16.6886;Ortslage;
+S31;Valbandon;Valbandon;Kroatien;Windsurfen;Worth a Trip;aus Liste;44.91;13.81;geschätzt;
+S31;Jadrija;Šibenik, Dalmatien;Kroatien;Kitesurfen;Worth a Trip;aus Liste;43.72;15.85;geschätzt;
+S31;Primošten;Šibenik-Knin, Dalmatien;Kroatien;Kitesurfen;Worth a Trip;aus Liste;43.5863;15.923;Ortslage;
+S31;Achensee – Seewiese Buchau;Achensee;Österreich;Windsurfen;Worth a Trip;aus Liste;47.48;11.7;geschätzt;
+S31;Neusiedl am See – Mole West;Neusiedler See, Burgenland;Österreich;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Runde 2);47.949;16.8417;Ortslage;Bekannter Spot – nicht einzeln recherchiert
+S31;Weiden am See;Neusiedler See, Burgenland;Österreich;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);47.9253;16.869;Ortslage;Funktioniert bei fast allen Windrichtungen, Freestyle/Freeride/Slalom (Quelle 2017, Regeln prüfen). Quelle: https://www.surf-magazin.de/en/spots-and-areas/international/other-europe/spot-guide-austria-lake-neusiedl-and-lake-zicksee-these-are-the-best-windsurfing-spots/
+S31;Podersdorf;Podersdorf am See;Österreich;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;47.8541;16.8371;Ortslage;
+S31;Mattsee Surfwiese;Salzburg;Österreich;"Windsurfen; Wingfoil; Kitesurfen";Worth a Trip;aus Liste;47.9667;13.1;Ortslage;
+S31;Mondsee – Scharfling;Salzkammergut;Österreich;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);47.8565;13.3491;Ortslage;Laut surf-magazin bester Spot des Sees. Quelle: https://www.surf-magazin.de/en/spots-and-areas/lakes/traunsee-mondsee-wolfgangsee-and-co-the-best-windsurfing-spots-in-the-salzkammergut-region/
+S31;Wolfgangsee – Gamsjaga / Lueg;Salzkammergut;Österreich;"Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);47.74;13.43;geschätzt;Gamsjaga beliebtester, kostenloser Spot (Kaltfront-Nordwind), Lueg Föhnspot im Herbst. Quelle: https://www.surf-magazin.de/en/spots-and-areas/lakes/traunsee-mondsee-wolfgangsee-and-co-the-best-windsurfing-spots-in-the-salzkammergut-region/
+S31;Grundlsee – Ostufer;Steirisches Salzkammergut;Österreich;Windsurfen;Worth a Trip;neu (Deep Research);47.63;13.88;geschätzt;Bergkulisse, W/NW-Wind bei Kaltfronten im Frühjahr, Thermik im Sommer. Quelle: https://www.surf-magazin.de/en/spots-and-areas/lakes/traunsee-mondsee-wolfgangsee-and-co-the-best-windsurfing-spots-in-the-salzkammergut-region/
+S31;Traunsee – Rindbach;Traunsee;Österreich;"Windsurfen; Wingfoil";Worth a Trip;aus Liste;47.85;13.8;geschätzt;
+S31;Ahtony;Burgas;Bulgarien;Surfen;Worth a Trip;aus Liste;42.1;27.95;geschätzt;Region korrigiert: „Bulgaria“ → „Burgas“
+S32;Arkutino;Burgas;Bulgarien;Surfen;Worth a Trip;aus Liste;42.33;27.73;geschätzt;Region korrigiert: „Bulgaria“ → „Burgas“
+S32;Chernomorets – Vromos Bay;Burgas;Bulgarien;Kitesurfen;Worth a Trip;aus Liste;42.4459;27.6383;Ortslage;
+S32;Pomorie;Burgas;Bulgarien;Kitesurfen;Worth a Trip;aus Liste;42.5588;27.6439;Ortslage;
+S32;Primorsko South Beach;Burgas;Bulgarien;Kitesurfen;Worth a Trip;aus Liste;42.2667;27.7667;Ortslage;
+S32;Krapets;Dobrich;Bulgarien;Kitesurfen;Worth a Trip;aus Liste;43.63;28.57;geschätzt;
+S32;Byala;Varna;Bulgarien;Surfen;Worth a Trip;aus Liste;42.8833;27.8833;Ortslage;Region korrigiert: „Bulgaria“ → „Varna“
+S32;Shkorpilovtsi;Varna;Bulgarien;Kitesurfen;Worth a Trip;aus Liste;42.96;27.89;geschätzt;
+S32;Evan's Reef;Reykjanes;Island;Surfen;Worth a Trip;aus Liste;63.88;-22.71;geschätzt;Region korrigiert: „Iceland“ → „Reykjanes“
+S32;Garður;Reykjanes;Island;Surfen;Worth a Trip;aus Liste;64.07;-22.66;geschätzt;Region korrigiert: „Iceland“ → „Reykjanes“
+S32;Grindavik Lighthouse;Reykjanes;Island;Surfen;Worth a Trip;aus Liste;63.8385;-22.4393;Ortslage;Region korrigiert: „Iceland“ → „Reykjanes“
+S32;Hafnir;Reykjanes;Island;Surfen;Worth a Trip;aus Liste;63.93;-22.69;geschätzt;Region korrigiert: „Iceland“ → „Reykjanes“
+S32;Sandvik;Reykjanes;Island;Surfen;Worth a Trip;aus Liste;63.84;-22.68;geschätzt;Region korrigiert: „Iceland“ → „Reykjanes“
+S32;Grótta;Seltjarnarnes, Hauptstadtregion;Island;Surfen;Worth a Trip;aus Liste;64.1531;-21.995;Ortslage;Region korrigiert: „Iceland“ → „Seltjarnarnes, Hauptstadtregion“
+S32;Breidavik;Snæfellsnes, Westisland;Island;Surfen;Worth a Trip;aus Liste;64.8;-23.93;geschätzt;Region korrigiert: „Iceland“ → „Snæfellsnes, Westisland“
+S32;Thorlakshofn;Südisland (Suðurland);Island;Surfen;Worth a Trip;aus Liste;63.85;-21.38;geschätzt;Region korrigiert: „Iceland“ → „Südisland (Suðurland)“
+S32;Berlingen;Berlingen;Schweiz;Windsurfen;Worth a Trip;aus Liste;47.67;9.02;geschätzt;
+S32;Bodensee – Altnau;Bodensee, Thurgau;Schweiz;Windsurfen;Worth a Trip;aus Liste;47.6116;9.2591;Ortslage;
+S32;Davosersee – Surfcenter Strandbad;Davosersee;Schweiz;"Windsurfen; Wingfoil";Worth a Trip;aus Liste;46.81;9.84;geschätzt;
+S32;Silvaplana;Engadin, Graubünden;Schweiz;"Windsurfen; Kitesurfen; Wingfoil";Worth a Trip;aus Liste;46.4581;9.7951;Ortslage;
+S32;Urnersee – Isleten;Urnersee;Schweiz;"Windsurfen; Wingfoil; Kitesurfen";Worth a Trip;aus Liste;46.94;8.61;geschätzt;
+S32;Neuenburgersee (Neuchâtel / Yverdon-les-Bains);Westschweiz;Schweiz;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);46.9918;6.931;Ortslage;Größter rein schweizerischer See, bekanntes Starkwindrevier bei Bise-Sturm. Quelle: https://www.surf-magazin.de/reisen/seen/bisensturm-in-der-schweiz-die-besten-bilder-vom-neuenburger-see/
+S32;Kakumäe;Harjumaa;Estland;Kitesurfen;Worth a Trip;aus Liste;59.45;24.62;geschätzt;
+S32;Hiiumaa – Surf Paradise;Hiiumaa;Estland;Kitesurfen;Worth a Trip;aus Liste;58.98;22.47;geschätzt;
+S32;Haapsalu Bay;Läänemaa;Estland;Kitesurfen;Worth a Trip;aus Liste;58.9431;23.5414;Ortslage;
+S32;Pärnu Beach;Pärnumaa;Estland;Kitesurfen;Worth a Trip;aus Liste;58.3859;24.4971;Ortslage;
+S33;Harilaid Peninsula – Saaremaa;Saaremaa;Estland;Kitesurfen;Worth a Trip;aus Liste;58.48;21.84;geschätzt;
+S33;Kalajoki;Nordösterbotten;Finnland;Kitesurfen;Worth a Trip;aus Liste;64.25;23.95;Ortslage;
+S33;Nallikari – Oulu;Nordösterbotten;Finnland;Kitesurfen;Worth a Trip;aus Liste;65.0124;25.4682;Ortslage;
+S33;Yyteri;Satakunta;Finnland;Kitesurfen;Worth a Trip;aus Liste;61.57;21.53;geschätzt;
+S33;Hanko – Silversand / Tuuliniemi;Uusimaa;Finnland;Kitesurfen;Worth a Trip;aus Liste;59.8333;22.95;Ortslage;
+S33;Kallvik – Helsinki;Uusimaa;Finnland;Kitesurfen;Worth a Trip;aus Liste;60.1695;24.9354;Ortslage;
+S33;Bucht von Lalzi;Durrës;Albanien;Kitesurfen;Worth a Trip;aus Liste;41.45;19.45;geschätzt;
+S33;Sektor Rinia;Durrës;Albanien;"Kitesurfen; Wingfoil; Windsurfen";Worth a Trip;aus Liste;41.31;19.48;geschätzt;
+S33;Divjakë – Karavasta;Fier;Albanien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;40.9967;19.5294;Ortslage;
+S33;Zvërnec – Narta-Lagune;Vlora;Albanien;"Kitesurfen; Windsurfen";Worth a Trip;aus Liste;40.49;19.42;geschätzt;
+S33;De Panne;West-Vlaanderen;Belgien;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);51.0979;2.5937;Ortslage;Gelisteter Kite-/Windsurfspot an der französischen Grenze, klassischer Strandsegler-Strand. Quelle: https://kite-and-windsurfing-guide.com/en/continents/countries/regions/flanders
+S33;Knokke-Heist (Duinbergen);West-Vlaanderen;Belgien;"Kitesurfen; Surfen; Windsurfen";Worth a Trip;neu (Deep Research);51.35;3.2667;Ortslage;Ausgewiesene Kite- und Windsurfzonen, von der Gemeinde als Surfziel für alle Niveaus geführt. Quelle: https://knokkeheist.com/en/cat/surfing
+S33;Oostende;West-Vlaanderen;Belgien;"Surfen; Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu (Deep Research);51.23;2.92;geschätzt;"Bekannteste Surfstadt Belgiens; Surfclub Outside am offenen Meer plus geschützte Spuikom-Lagune für Einsteiger und Foil. Quelle: https://oostende.org/en/cat/surfing"
+S33;Westende (Middelkerke);West-Vlaanderen;Belgien;"Kitesurfen; Windsurfen; Surfen";Worth a Trip;neu (Deep Research);51.1853;2.8208;Ortslage;Heimat des Surfclubs De Kwinte mit Surfen, Windsurfen, Kiten. Quelle: https://westende.com/en/surfing.php
+S33;Gozo - Marsalforn;Gozo;Malta;Surfen;Worth a Trip;aus Liste;36.07;14.26;geschätzt;Region korrigiert: „Malta“ → „Gozo“
+S33;Bahar ic-Caghaq;Malta;Malta;Surfen;Worth a Trip;aus Liste;35.95;14.45;geschätzt;Region korrigiert: „Malta“ → „Malta (Nordküste)“
+S33;Mellieħa Bay (Għadira);Malta;Malta;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);35.97;14.35;geschätzt;"Maltas Lieblings-Kitespot: breite, flache Bucht, Oktober–Mai; Sommerverbot an den meisten Stränden. Quelle: https://rove.me/to/malta/kitesurfing-and-windsurfing"
+S33;St. Julian's – Għallis Rock;Malta;Malta;Windsurfen;Worth a Trip;neu (Deep Research);35.94;14.44;geschätzt;Profispot bei starkem NW, viele Felsen, nicht für Einsteiger. Quelle: https://rove.me/to/malta/kitesurfing-and-windsurfing
+S33;Chałupy – Hel-Halbinsel;Pommern;Polen;"Kitesurfen; Windsurfen; Wingfoil";Worth a Trip;neu;54.75;18.5;geschätzt;Riesiges Stehrevier, Kite-Szene
+S33;Dębki (Küste Karwia–Rowy);Pommern;Polen;"Surfen; Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);54.83;18.07;geschätzt;Beste Wellenküste Polens: Westwind mit über 100 km Fetch bringt Wellen bis masthoch. Quelle: https://kite-and-windsurfing-guide.com/en/continents/countries/regions/pomerania--
+S33;Puck;Puck;Polen;Windsurfen;Worth a Trip;aus Liste;54.7179;18.4084;Ortslage;
+S33;Rewa;Puck Bay, Pommern;Polen;"Windsurfen; Kitesurfen";Worth a Trip;aus Liste;54.63;18.51;geschätzt;
+S33;Limassol – Lady's Mile (Akrotiri);Limassol;Zypern;"Kitesurfen; Windsurfen";Worth a Trip;neu (Deep Research);34.62;33.0;geschätzt;"Bekanntester Kitespot Zyperns: West = Flachwasser, Ost = Wellen; Mai–Oktober, Gefahr bei ablandigem Wind. Quelle: https://www.unplug-kitesurf.com/spots/ladies-mile-cyprus"
+S33;Pissouri;Limassol;Zypern;Surfen;Worth a Trip;aus Liste;34.6694;32.7013;Ortslage;Region korrigiert: „Cyprus“ → „Limassol“
+S33;Potima Point;Paphos;Zypern;Surfen;Worth a Trip;aus Liste;34.88;32.31;geschätzt;Region korrigiert: „Cyprus“ → „Paphos“
+S34;Liepāja – Nordmole / Karosta;Kurzeme;Lettland;"Surfen; Kitesurfen";Worth a Trip;neu (Deep Research);56.5167;21.0167;Ortslage;Nordmole unter den besten Surfspots Lettlands, zusätzlich Kitespot mit Windstation. Quelle: https://nomadsurfers.com/?p=415162
+S34;Pāvilosta;Kurzeme;Lettland;"Surfen; Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);56.8879;21.1859;Ortslage;Laut Lettland-Tourismus Hauptzentrum für Extremwassersport mit Wellen zum Lernen und Fortschreiten. Quelle: https://www.latvia.travel/en/article/wind-sports
+S34;Klaipėda – Nordmole;Klaipėda;Litauen;"Surfen; Kitesurfen";Worth a Trip;neu (Deep Research);55.73;21.08;geschätzt;Bester Wellenspot Litauens an der Hafeneinfahrt, S/SW-Wind bringt durch die Mole geschützte saubere Wellen. Quelle: https://www.goworldtravel.com/surfing-lithuania/
+S34;Švencelė (Kurisches Haff);Klaipėda;Litauen;"Kitesurfen; Wingfoil; Windsurfen";Worth a Trip;neu (Deep Research);55.51;21.25;geschätzt;"Kite-Zentrum Litauens: zonierte flache Lagune, viele Schulen und Unterkünfte; Kintai (~10 km) als Teilspot führen. Quelle: https://www.ikointl.com/destinations/kitesurfing-lithuania"
+S34;Velika Plaža – Ulcinj;Ulcinj;Montenegro;"Kitesurfen; Windsurfen";Worth a Trip;neu (Runde 2);41.86;19.33;geschätzt;Quelle geprüft
+S34;Constanța – Mamaia;Constanța (Schwarzes Meer);Rumänien;Kitesurfen;Worth a Trip;neu (Deep Research);44.25;28.63;geschätzt;"Wichtigster IKO-Spot Rumäniens, 8 km Strand mit Beachbreak; Kazeboo südlich als Teilspot, nicht separat. Quelle: https://www.ikointl.com/de/destinationen/kitesurfing-romania"
+S34;Izola;Slowenische Istrien;Slowenien;"Windsurfen; Kitesurfen";Worth a Trip;neu (Deep Research);45.5369;13.6619;Ortslage;"Bester Spot Sloweniens bei Bora, cross-shore und weniger böig am Leuchtturm; Riff luvseitig. Quelle: https://web.kite-and-windsurfing-guide.com/en/europe/croatia.html"
+S34;Istanbul – Kilyos;Istanbul (Schwarzes Meer);Türkei;"Kitesurfen; Surfen";Worth a Trip;neu (Deep Research);41.25;29.03;geschätzt;Etablierter Kitestrand Istanbuls, sommerlicher Nordwind am Nachmittag mit Sprungwellen, Schulen Mai–Oktober. Quelle: https://hurriyetdailynews.com/kilyos-shores-emerge-as-premier-spot-for-kitesurfers-197889

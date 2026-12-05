@@ -1,0 +1,368 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-ferrol-doninos-outeiro",
+        "name": "Ferrol – Doniños / Outeiro",
+        "region_slug": "galicia",
+        "location": [
+          -8.31918,
+          43.50274
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "NE",
+          "E"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Großer Parkplatz beim nördlichen Zugang in Outeiro."
+          },
+          "school": {
+            "available": true,
+            "note": "Spot Surf School liegt am Camiño Trasouteiro."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut kommunalem Strandprofil."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Praia de Doniños",
+            "Doniños",
+            "Doninos",
+            "O Outeiro"
+          ],
+          "description": "Outeiro liegt am Nordende des Atlantikstrands Doniños. Die offene Bucht nimmt viel Dünung auf. Über wechselnden Sandbänken brechen linke und rechte Wellen. Die längere Linke an La Caseta ist der bekannteste Peak im Norden. Östliche bis nordöstliche Winde können die Wellen glätten. Der Kartenpunkt liegt am sandseitigen Zugang beim Parkplatz Outeiro.",
+          "description_en": "Outeiro is at the north end of Doniños, a beach open to Atlantic swell. Shifting sandbanks produce both lefts and rights. The longer left at La Caseta is the best-known peak at the north end. Easterly and northeasterly winds can clean up the waves. The pin marks the sandy beach access by the Outeiro car park.",
+          "safety_notice": "Der Zugang bei Outeiro führt auf Sand. Am Nordrand liegen Felsen und eine Rinne mit Rückströmung. Bei größerer Atlantikdünung kann die Brandung kräftig werden. La Caseta ist bei guten Bedingungen dicht besetzt. Auf andere Surfende achten, freie Ausstiege prüfen und Strandflaggen und Hinweise der Aufsicht beachten.",
+          "safety_notice_en": "The Outeiro access leads onto sand. There are rocks and a rip channel near the north edge. Larger Atlantic swell can bring powerful surf. La Caseta gets crowded in good conditions. Give other surfers room, check exit options and follow beach flags and lifeguard instructions."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Doninos-1650488.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Doninos-1650488.jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Carlossoy",
+          "delivery": "hotlinked",
+          "width": 3264,
+          "height": 2448,
+          "focal": {
+            "x": 50,
+            "y": 47
+          },
+          "focal_mobile": {
+            "x": 51,
+            "y": 48
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:50:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Doniños mit Zugang Outeiro im Norden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Amtliche Zuordnung zu Ferrol in Galicien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Die Stadt führt Doniños und Outeiro als Strand und nördlichen Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Die Gemeinde dokumentiert den nördlichen Zugang am Parkplatz Outeiro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Die Stadt dokumentiert Surfnutzung am offenen Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Der Strand liegt an der offenen Atlantikküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Das Strandprofil nennt Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Großer Parkplatz am Zugang Outeiro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Strandduschen laut kommunalem Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Kommunales Profil beschreibt kräftige Brandung, hohe Nutzung und Rettungsdienst.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Amtlicher Beleg zu Brandung und Nutzungsaufkommen in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://maps.ferrol.gal/es/mapa-global/resource/r/playa-de-doniNos",
+          "title": "Playa de Doniños – Ortsprofil",
+          "publisher": "Concello de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Bucht, Lagune und Felskap Punta do Castro gleichen das aus südlicher Richtung aufgenommene Foto räumlich ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.3245,43.499,-8.3105,43.508&bboxSR=4326&imageSR=4326&size=1120,720&format=jpg&f=image",
+          "title": "Luftbild Doniños – Zugang Outeiro",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Der Marker liegt am sandseitigen Ende des Hauptzugangs vom Parkplatz. Die Brechungszone und die Wasserlinie liegen separat.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.costadasondas.surf/es/listing/doninhos/",
+          "title": "Doniños – Wellen und Zugang",
+          "publisher": "Mancomunidade de Concellos da Comarca de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Offener Sandstrand mit mehreren Peaks, unterschiedliche Bedingungen je nach Sandbank und Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.costadasondas.surf/es/listing/doninhos/",
+          "title": "Doniños – Wellen und Zugang",
+          "publisher": "Mancomunidade de Concellos da Comarca de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Nordost und Ost sind belegt. Nord wird im regionalen Guide genannt, der lokale Bericht begrenzt ihn auf schwächere Stärke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.costadasondas.surf/es/listing/doninhos/",
+          "title": "Doniños – Wellen und Zugang",
+          "publisher": "Mancomunidade de Concellos da Comarca de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Dokumentiert linke und rechte Sandbank-Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.costadasondas.surf/es/listing/doninhos/",
+          "title": "Doniños – Wellen und Zugang",
+          "publisher": "Mancomunidade de Concellos da Comarca de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Felsnahe Rinne und kräftige offene Atlantikbrandung stützen die Einstufung für Fortgeschrittene.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.costadasondas.surf/es/listing/doninhos/",
+          "title": "Doniños – Wellen und Zugang",
+          "publisher": "Mancomunidade de Concellos da Comarca de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Wechselnde Sandbank-Peaks und örtliche Windrichtungen für den nördlichen Strandabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.costadasondas.surf/es/listing/doninhos/",
+          "title": "Doniños – Wellen und Zugang",
+          "publisher": "Mancomunidade de Concellos da Comarca de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Regionaler Guide zu Wellen und Wind in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.costadasondas.surf/es/listing/doninhos/",
+          "title": "Doniños – Wellen und Zugang",
+          "publisher": "Mancomunidade de Concellos da Comarca de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Auf der Outeiro-Seite liegt die Rinne am felsigen Rand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.costadasondas.surf/es/listing/doninhos/",
+          "title": "Doniños – Wellen und Zugang",
+          "publisher": "Mancomunidade de Concellos da Comarca de Ferrol",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Regionaler Guide belegt felsnahe Rinne im englischen Hinweis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://margruesa.com/playa-doninos-galicia-surf/",
+          "title": "Doniños – La Caseta und die weiteren Peaks",
+          "publisher": "Pablo Romero und Jesús Busto, Mar Gruesa",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Lokaler Revierbericht belegt ein breites Spektrum an Wellen und insbesondere die lange, kräftige Linke am Peak La Caseta als Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://margruesa.com/playa-doninos-galicia-surf/",
+          "title": "Doniños – La Caseta und die weiteren Peaks",
+          "publisher": "Pablo Romero und Jesús Busto, Mar Gruesa",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "La Caseta ist die charakteristische Linke in Outeiro. Ostkomponente und Nordost werden beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://margruesa.com/playa-doninos-galicia-surf/",
+          "title": "Doniños – La Caseta und die weiteren Peaks",
+          "publisher": "Pablo Romero und Jesús Busto, Mar Gruesa",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Lokaler Fahrbericht zu La Caseta und Wind in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://margruesa.com/playa-doninos-galicia-surf/",
+          "title": "Doniños – La Caseta und die weiteren Peaks",
+          "publisher": "Pablo Romero und Jesús Busto, Mar Gruesa",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Stärker besuchter Peak La Caseta und kräftige Schlusssektion.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://margruesa.com/playa-doninos-galicia-surf/",
+          "title": "Doniños – La Caseta und die weiteren Peaks",
+          "publisher": "Pablo Romero und Jesús Busto, Mar Gruesa",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Der lokale Bericht belegt die höhere Auslastung am Peak La Caseta.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/doninos",
+          "title": "Ferrol – Doniños, Revierführer",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Der Guide beschreibt Rückströmung in der Rinne am Nordrand mit Felsen und viel Betrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/doninos",
+          "title": "Ferrol – Doniños, Revierführer",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Beleg zur Rückströmung im englischen Hinweis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.spotsurfschool.com/es",
+          "title": "Spot Surf School – Doniños",
+          "publisher": "Spot Surf School",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Anbieter bestätigt Schulbetrieb in Doniños mit Adresse am Camiño Trasouteiro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.youtube.com/watch?v=9k79PVkIwnI",
+          "title": "Cabreiroá Junior Pro Ferrol, Doniños",
+          "publisher": "World Surf League",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Video der World Surf League belegt einen ausgetragenen internationalen Juniorenwettkampf und zeigt die Qualität der Wellen. Der Spot bleibt als Worth a Trip zur Gegenprüfung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Doninos-1650488.jpg",
+          "title": "Doninos-1650488.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T22:50:00+01:00",
+          "note": "Panorama vom Monteventoso zeigt Lagune, Brandung und nördlichen Strandbogen von Doniños. Carlossoy, CC0 1.0, mit archiviertem Lizenznachweis bei Wikimedia Commons.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

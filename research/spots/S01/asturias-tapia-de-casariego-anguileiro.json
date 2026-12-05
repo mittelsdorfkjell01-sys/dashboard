@@ -1,0 +1,286 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "asturias-tapia-de-casariego-anguileiro",
+        "name": "Tapia de Casariego – Playa de Anguileiro",
+        "region_slug": "asturias",
+        "location": [
+          -6.9478381,
+          43.5667759
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "facing": 325,
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Öffentlicher Strandparkplatz laut Gemeinde."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut Gemeinde."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Hygieneeinrichtungen am Strand laut Gemeinde."
+          },
+          "food": {
+            "available": true,
+            "note": "Kioske in der Saison."
+          },
+          "school": {
+            "available": true,
+            "note": "Picante Surf in Tapia. Kursbetrieb nach Bedingungen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Tapia de Casariego",
+            "Playa del Anguileiro",
+            "Playa de Los Campos",
+            "La Grande"
+          ],
+          "description": "Los Campos ist der surfbare Stadtstrand an der Mündung des Anguileiro. Die Sandbucht zwischen La Reburdia und dem Ortsrand ist der Austragungsort der traditionsreichen Surfwettbewerbe von Tapia. Sie verbindet eine klar begrenzte Strandbucht mit einem wettkampferprobten Beachbreak und Angeboten für unterschiedliche Könnensstufen.",
+          "safety_notice": "Sandgrund im Hauptabschnitt, mit felsigen Rändern und der Anguileiro-Mündung im Strandbereich. Gerade bei gutem Seegang und im Sommer teilen sich viele Surfer und Badende die Bucht. Die kommunale Strandordnung trennt Surf- und Badebereiche. Aktuelle Markierungen, Flaggen und den geschützten Abschnitt A Baxa beachten. Lokale Strömungsverläufe sind offen."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/59/Tapia_de_Casariego_DSC02057.jpg",
+          "source": "Wikimedia Commons",
+          "license": "Public Domain",
+          "credit": "Sunny1992",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Tapia_de_Casariego_DSC02057.jpg",
+          "retrieved_at": "2026-12-03T16:34:31+01:00",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 3000,
+          "focal": {
+            "x": 50,
+            "y": 53
+          },
+          "focal_mobile": {
+            "x": 60,
+            "y": 53
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde belegt den Stadtstrand unter den Namen Anguileiro, La Grande und Los Campos, Sandgrund, Atlantiklage und aktive Surfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde belegt den Stadtstrand unter den Namen Anguileiro, La Grande und Los Campos, Sandgrund, Atlantiklage und aktive Surfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde belegt den Stadtstrand unter den Namen Anguileiro, La Grande und Los Campos, Sandgrund, Atlantiklage und aktive Surfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde belegt den Stadtstrand unter den Namen Anguileiro, La Grande und Los Campos, Sandgrund, Atlantiklage und aktive Surfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde belegt den Stadtstrand unter den Namen Anguileiro, La Grande und Los Campos, Sandgrund, Atlantiklage und aktive Surfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde belegt den Stadtstrand unter den Namen Anguileiro, La Grande und Los Campos, Sandgrund, Atlantiklage und aktive Surfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/361964604",
+          "title": "Kartierter Weg oder Strandabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Sandseitiges Ende der kartierten Stufen vom Promenadenweg bei 43.5667759, −6.9478381. Zugang zum Hauptstrand Los Campos, kein Ortsmittelpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtliches Strandprofil ordnet den fußläufigen Zugang dem Hauptstrand an der Anguileiro-Mündung zu.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.openstreetmap.org/way/42730896",
+          "title": "Kartierter Weg oder Strandabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gerundete Normale zum offenen Wasser aus der Karte der Bucht und ihren Vorsprüngen, etwa NW. Keine Messung am Peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://picantesurf.com/",
+          "title": "Club, Escuela y Tienda de Surf",
+          "publisher": "Picante Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Örtlicher Surfclub und Schule mit Kursen nach Könnensstufe. Anfängerangabe bezieht sich auf betreuten Einstieg bei passenden Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://picantesurf.com/",
+          "title": "Club, Escuela y Tienda de Surf",
+          "publisher": "Picante Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Örtlicher Surfclub und Schule mit Kursen nach Könnensstufe. Anfängerangabe bezieht sich auf betreuten Einstieg bei passenden Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://picantesurf.com/",
+          "title": "Club, Escuela y Tienda de Surf",
+          "publisher": "Picante Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Örtlicher Surfclub und Schule mit Kursen nach Könnensstufe. Anfängerangabe bezieht sich auf betreuten Einstieg bei passenden Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde nennt Parkmöglichkeiten, Duschen, Sanitäreinrichtungen und saisonale Kioske.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde nennt Parkmöglichkeiten, Duschen, Sanitäreinrichtungen und saisonale Kioske.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde nennt Parkmöglichkeiten, Duschen, Sanitäreinrichtungen und saisonale Kioske.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gemeinde nennt Parkmöglichkeiten, Duschen, Sanitäreinrichtungen und saisonale Kioske.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-anguileiro",
+          "title": "Anguileiro Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Tourismusprofil belegt Surfstrand an der Flussmündung und internationale Wettkampfnutzung. Sportlicher Reisegrund ist der wettkampferprobte Beachbreak, nicht der Ort allein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-anguileiro",
+          "title": "Anguileiro Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Tourismusprofil belegt Surfstrand an der Flussmündung und internationale Wettkampfnutzung. Sportlicher Reisegrund ist der wettkampferprobte Beachbreak, nicht der Ort allein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Strandlage an Flussmündung, felsige Landspitze, hoher Besuch und Schutzbereich A Baxa. Keine lokale Strömungsmessung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.tapiadecasariego.es/images/noticias/documento_294.pdf#page=4",
+          "title": "Ordenanza de playas",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Kommunale Verordnung beschreibt getrennte Surf- und Badezonen. Aktuelle Beschilderung hat Vorrang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Tapia_de_Casariego_DSC02057.jpg",
+          "title": "Tapia de Casariego DSC02057.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Sunny1992, gemeinfrei freigegeben. Foto zeigt Sandbucht, Flusslauf im Vordergrund und die gegenüberliegenden Felsköpfe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.tapiadecasariego.es/index.php?M1=3&M2=69&M3=65",
+          "title": "Playa de Anguileiro / La Grande / Campos",
+          "publisher": "Ayuntamiento de Tapia de Casariego",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Unabhängiger Ortsabgleich: Flussmäander vor der breiten Sandbucht und La Reburdia entsprechen der amtlichen Strandbeschreibung und der OSM-Küste.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

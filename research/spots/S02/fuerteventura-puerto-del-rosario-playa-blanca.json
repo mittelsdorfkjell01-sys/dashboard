@@ -1,0 +1,309 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "fuerteventura-puerto-del-rosario-playa-blanca",
+        "name": "Puerto del Rosario – Playa Blanca",
+        "region_slug": "fuerteventura",
+        "location": [
+          -13.86629,
+          28.47441
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "level": [
+          "beginner"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": null,
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen am südlichen Strandzugang beim Hotel El Mirador."
+          },
+          "school": {
+            "available": true,
+            "note": "Die Stadt dokumentiert Schulbetrieb an Playa Blanca. Aktuelle Standorte und Kurszeiten vor Ort prüfen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa Blanca (Puerto del Rosario)",
+            "Puerto del Rosario Surf",
+            "Playa Blanca – El Mirador"
+          ],
+          "description": "Playa Blanca ist ein langer Sandstrand südlich von Puerto del Rosario. Ost- und Nordostdünung kann hier Links- und Rechtswellen über Sand aufbauen. Bei kleiner Brandung nutzen Surfschulen den Strand für Einsteiger. Der Kartenpunkt zeigt den südlichen Strandzugang beim Hotel El Mirador.",
+          "description_en": "Playa Blanca is a long sandy beach south of Puerto del Rosario. East and northeast swell can produce lefts and rights over sand. Surf schools use the beach for beginners when the surf is small. The pin marks the southern beach access near Hotel El Mirador.",
+          "safety_notice": "Bei stärkerer Brandung können Rückströmungen auftreten. Nahe der Wasserlinie liegen stellenweise Steine, und direkt vor dem Ufer kann die Welle steil brechen. Bei guten Lernbedingungen teilen sich mehrere Surfkurse und Badende den Strand. Markierte Bereiche, Flaggen und Hinweise der Strandaufsicht beachten. Bei Hochwasser bleibt weniger Platz am Ufer.",
+          "safety_notice_en": "Stronger surf can bring rip currents. There are patches of stones near the waterline and waves can break steeply close to shore. In good learning conditions, several surf groups and swimmers share the beach. Follow marked zones, flags and lifeguard instructions. High tide leaves less space on the shore."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Der örtliche Guide bezeichnet Playa Blanca als Surfspot der Stadt und verlinkt auf den Surfbericht Puerto del Rosario.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Der Guide verortet den Spot bei der Inselhauptstadt von Fuerteventura.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Playa Blanca und Puerto del Rosario im Verweis auf dieselbe Surfprognose.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Beachbreak und Shorebreak, Surfschul-Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Kleinere, sanfte Wellen bei passenden Lernbedingungen. Steiler Uferbruch möglich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Örtlicher Spotguide belegt ausdrücklich die Anfängernutzung. Die dort zusätzlich genannte mittlere Stufe hat kein eigenes Modell-Enum.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Linke und rechte Sandbankwellen im lokalen Surfguide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Sanduntergrund, Links- und Rechtswellen sowie östliche bis nordöstliche Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Örtlicher Surfguide als Beleg zu Wellentyp und Schulbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Der Guide führt neben Beachbreak ausdrücklich Shorebreak auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Der örtliche Surfguide belegt Shorebreak in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.fuerteventuraplayas.com/es/spot/playa-blanca-surf-spot/",
+          "title": "Playa Blanca – Surf Spot",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Gut zugänglicher Schul- und Ausweichspot bei kleiner Welle. Die geprüften Quellen belegen keinen eigenständigen Reisegrund oberhalb des lokalen Lern- und Ausweichwerts.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.openswells.com/surf-spots/puerto-del-rosario",
+          "title": "Puerto del Rosario Surf Forecast",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Der Offshore-Prognosemarker liegt bei 28.475029, −13.865991 gegenüber Playa Blanca. Der ebenfalls gelistete Playa-Blanca-Marker liegt nach Angabe des Dienstes 0,0 Meilen entfernt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.puertodelrosario.org/puerto-del-rosario-retira-temporalmente-los-accesos-pmr-de-playa-blanca-para-su-renovacion/",
+          "title": "Stadt dokumentiert den Zugang beim Hotel",
+          "publisher": "Ayuntamiento de Puerto del Rosario",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Die Gemeinde dokumentiert den bestehenden südlichen Zugang am Hotel El Mirador. Eine temporäre Entfernung der Passerellen wurde 2023 separat gemeldet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.puertodelrosario.org/puerto-del-rosario-inicia-la-instalacion-de-las-nuevas-pasarelas-de-playa-blanca/",
+          "title": "Neue Strandzugänge, 28.08.2025",
+          "publisher": "Ayuntamiento de Puerto del Rosario",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Die Stadt dokumentiert neue Passerellen als Ersatz der alten Strandzugänge.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.puertodelrosario.org/puerto-del-rosario-inicia-la-instalacion-de-las-nuevas-pasarelas-de-playa-blanca/",
+          "title": "Neue Strandzugänge, 28.08.2025",
+          "publisher": "Ayuntamiento de Puerto del Rosario",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Municipal source for renewed beach access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.8725,28.470,-13.8615,28.480&bboxSR=4326&imageSR=4326&size=1100,1000&format=jpg&f=image",
+          "title": "Luftbild – Playa Blanca, Südende",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Der Marker liegt am Sand nördlich des Hotelgrundstücks und am landseitigen Zugang. Der Forecast-Punkt liegt getrennt davon im Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.8725,28.470,-13.8615,28.480&bboxSR=4326&imageSR=4326&size=1100,1000&format=jpg&f=image",
+          "title": "Luftbild – Playa Blanca, Südende",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Parkflächen unmittelbar westlich des Hotelgrundstücks und des Zugangs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.8725,28.470,-13.8615,28.480&bboxSR=4326&imageSR=4326&size=1100,1000&format=jpg&f=image",
+          "title": "Luftbild – Playa Blanca, Südende",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Im Luftbild sind steinige oder dunkle Uferabschnitte entlang der ansonsten sandigen Bucht sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.8725,28.470,-13.8615,28.480&bboxSR=4326&imageSR=4326&size=1100,1000&format=jpg&f=image",
+          "title": "Luftbild – Playa Blanca, Südende",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Aerial source for patches near the shore of the sandy bay.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/es/playa/blanca-puerto-rosario/",
+          "title": "Playa Blanca (Puerto del Rosario)",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Atlantikstrand südlich von Puerto del Rosario.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/es/playa/blanca-puerto-rosario/",
+          "title": "Playa Blanca (Puerto del Rosario)",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Das offizielle Strandprofil nennt Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.spain.info/es/playa/blanca-puerto-rosario/",
+          "title": "Playa Blanca (Puerto del Rosario)",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Öffentliches Strandprofil mit Parkmöglichkeiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.puertodelrosario.org/licitacion-escuelas-de-surf/",
+          "title": "Ausschreibung für Surfschulen",
+          "publisher": "Ayuntamiento de Puerto del Rosario",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Die Stadt führt Playa Blanca ausdrücklich als Standort von Surfschulen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.puertodelrosario.org/puerto-del-rosario-mejora-la-seguridad-con-carteleria-preventiva-en-playas-del-municipio/",
+          "title": "Präventive Strandbeschilderung",
+          "publisher": "Ayuntamiento de Puerto del Rosario",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Die Stadt dokumentiert die Warnung vor Rückströmungen und die starke Nutzung von Playa Blanca.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.puertodelrosario.org/puerto-del-rosario-mejora-la-seguridad-con-carteleria-preventiva-en-playas-del-municipio/",
+          "title": "Präventive Strandbeschilderung",
+          "publisher": "Ayuntamiento de Puerto del Rosario",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Kommunaler Beleg zu Rückströmungen und gemeinsamer Nutzung am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=b39e834f-eb72-4baf-a92a-63954e5fdbaa&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=2",
+          "title": "Küstenweg Los Pozos – Playa Blanca",
+          "publisher": "Ayuntamiento de Puerto del Rosario",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Strandprofil dokumentiert deutlich weniger Platz bei höheren Tiden und mehr Besucher im Sommer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://contrataciondelestado.es/wps/wcm/connect/PLACE_es/Site/area/docAccCmpnt?DocumentIdParam=b39e834f-eb72-4baf-a92a-63954e5fdbaa&cmpntname=GetDocumentsById&source=library&srv=cmpnt#page=2",
+          "title": "Küstenweg Los Pozos – Playa Blanca",
+          "publisher": "Ayuntamiento de Puerto del Rosario",
+          "checked_at": "2026-12-03T22:44:00+01:00",
+          "note": "Municipal report documents narrowing of the beach at high tide and summer crowding.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

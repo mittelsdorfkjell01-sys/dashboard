@@ -1,0 +1,330 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cantabria-berria-santona",
+        "name": "Santoña – Playa de Berria",
+        "region_slug": "cantabria",
+        "location": [
+          -3.46417,
+          43.46351
+        ],
+        "facing": 350,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "S",
+          "SW"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true
+          },
+          "school": {
+            "available": true,
+            "note": "Surfschulen an der Avenida de Berria."
+          },
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Berria",
+            "Playa de Berria",
+            "Berria de Santoña"
+          ],
+          "description": "Berria ist ein nach Norden offener Sandstrand zwischen Monte El Brusco im Westen und Monte Buciero im Osten. Nordwestdünung bildet über wechselnden Sandbänken mehrere linke und rechte Peaks. Süd- bis Südwestwind kommt vom Land. Revierführer nennen Wellen bei unterschiedlichem Wasserstand, eine lokale Schule hebt auflaufendes Wasser hervor. Die offene Bucht kann das ganze Jahr Wellen aufnehmen. Zugänge führen von der Avenida de Berria durch die Dünen zum Strand. Dahinter liegen Parkplätze und Surfschulen.",
+          "description_en": "Berria is a north-facing sandy beach between Monte El Brusco to the west and Monte Buciero to the east. Northwest swell produces several lefts and rights over shifting sandbanks. Southerly to southwesterly winds blow from the land. Spot guides report waves at different tide levels, with a local school highlighting a rising tide. The exposed bay can pick up swell all year. Paths lead from Avenida de Berria through the dunes to the beach. There is parking and there are surf schools behind the dunes.",
+          "safety_notice": "Bei kräftiger Dünung bricht die Brandung mit mehr Druck. Der Sandstrand endet an felsigen Landspitzen. Bei guten Wellen teilen sich Freesurfende, Kurse und Badende den Strand. Vor dem Einstieg Wellenserien, mögliche Rückströmungen, die markierten Bade- und Schulzonen und die Flaggen am Strand prüfen.",
+          "safety_notice_en": "Strong swell brings more powerful surf. Rocky headlands border the sandy beach. In good waves, recreational surfers, lessons and swimmers share the beach. Before entering, watch the sets, check for possible rip currents, and look for the marked bathing and lesson zones and the beach flags."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/04/Berria_Beach_2.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Berria_Beach_2.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Tiia Monto",
+          "delivery": "hotlinked",
+          "width": 3887,
+          "height": 2769,
+          "focal": {
+            "x": 55,
+            "y": 54
+          },
+          "focal_mobile": {
+            "x": 56,
+            "y": 52
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T17:50:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.spain.info/es/playa/berria/",
+          "title": "Strandinventar Berria",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Berria im Gemeindegebiet Santoña, getrennt von der Nachbarbucht durch den Monte El Brusco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.spain.info/es/playa/berria/",
+          "title": "Strandinventar Berria",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Wellenreiten ausdrücklich genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/es/playa/berria/",
+          "title": "Strandinventar Berria",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Zusammenhängender Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/es/playa/berria/",
+          "title": "Strandinventar Berria",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kantabrische Küste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.spain.info/es/playa/berria/",
+          "title": "Strandinventar Berria",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Erreichbarkeit mit Auto und Parkmöglichkeiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/es/playa/berria/",
+          "title": "Strandinventar Berria",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Duschen im Strandinventar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/es/playa/berria/",
+          "title": "Strandinventar Berria",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sanitäre Ausstattung im Strandinventar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.spain.info/es/playa/berria/",
+          "title": "Strandinventar Berria",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Berria ist der amtliche Kurzname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.475,43.457,-3.447,43.469&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto von Berria und Monte Buciero",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sandseitiges Ende des Zugangs an der Avenida de Berria.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.475,43.457,-3.447,43.469&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto von Berria und Monte Buciero",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Die zentrale Strandachse öffnet sich annähernd nach Norden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.475,43.457,-3.447,43.469&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto von Berria und Monte Buciero",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Felsige Landspitzen am Rand des Sandstrandes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.475,43.457,-3.447,43.469&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto von Berria und Monte Buciero",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Rocky headlands border the sandy beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.475,43.457,-3.447,43.469&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto von Berria und Monte Buciero",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Blickrichtung, Mauer, Friedhof und westlicher Monte El Brusco stimmen mit dem Foto überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/berria",
+          "title": "Surfprofil Berria",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sandbankbrandung, die je nach Dünung und Boden stärker oder schwächer ausfällt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/berria",
+          "title": "Surfprofil Berria",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "S und SW; NW-Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/berria",
+          "title": "Surfprofil Berria",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Surf über mehrere beidseitige Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/berria",
+          "title": "Surfprofil Berria",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Offener Sandstrand mit mehreren eigenständigen Peaks und dokumentiertem Surfangebot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/berria",
+          "title": "Surfprofil Berria",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "NW-Dünung, Sandbänke, rechte und linke Wellen und variable Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/berria",
+          "title": "Surfprofil Berria",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Northwest swell and shifting left and right sandbank peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.bmsurf.com/spots.html",
+          "title": "Berria im Revierführer einer Surfschule",
+          "publisher": "BM Surf School",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Ganzjährige Wellen, auflaufende Tide und Süd- bis Südwestwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.bmsurf.com/spots.html",
+          "title": "Berria im Revierführer einer Surfschule",
+          "publisher": "BM Surf School",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Rising tide, southerly to southwesterly winds and year-round potential.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.bmsurf.com/spots.html",
+          "title": "Berria im Revierführer einer Surfschule",
+          "publisher": "BM Surf School",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kräftige Wellen bei größerer Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.bmsurf.com/spots.html",
+          "title": "Berria im Revierführer einer Surfschule",
+          "publisher": "BM Surf School",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Stronger swell produces powerful waves.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=314862#page=1",
+          "title": "Regeln zum Schulbetrieb am Strand",
+          "publisher": "Boletín Oficial de Cantabria",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Regelt Anzahl der Schulen und die gemeinsame Nutzung begrenzter Flächen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=314862#page=1",
+          "title": "Regeln zum Schulbetrieb am Strand",
+          "publisher": "Boletín Oficial de Cantabria",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Limits surf schools and regulates how they share the marked areas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://escueladesurfwavessound.com/",
+          "title": "Surfschule und Lage in Berria",
+          "publisher": "Waves Sound",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Anbieter an der Avenida de Berria und Calle Escalante.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Berria_Beach_2.jpg",
+          "title": "Foto von Berria aus Richtung Monte Buciero",
+          "publisher": "Wikimedia Commons / Tiia Monto",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Motiv und Bildmetadaten geprüft, CC BY-SA 3.0 mit Namensnennung.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,364 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-valdovino-pantin-o-rodo",
+        "name": "Valdoviño – Pantín / O Rodo",
+        "region_slug": "galicia",
+        "location": [
+          -8.1108,
+          43.6396
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SE",
+          "S",
+          "SW"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen am östlichen Strandzugang."
+          },
+          "school": {
+            "available": true,
+            "note": "Pantín Surf Camp in Strandnähe laut Gemeinde."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Strandtoiletten laut Gemeinde."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut Gemeinde."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Pantín",
+            "Pantin",
+            "O Rodo",
+            "Praia do Rodo"
+          ],
+          "description": "Pantín ist ein offener Sandstrand bei Valdoviño und Austragungsort des Pantín Classic. Entlang der Bucht brechen mehrere Wellen nach links und rechts. Am östlichen Ende läuft eine markante Rechte. Das Revier bekommt auch bei kleinerer Atlantikdünung Wellen und hält an guten Tagen größere, geordnete Sets. Der Kartenpunkt liegt am östlichen Zugang auf dem Sand.",
+          "description_en": "Pantín is an exposed sandy beach in Valdoviño and home to the Pantín Classic. Several peaks offer lefts and rights along the bay, with a notable right at the eastern end. The beach picks up smaller Atlantic swells and can hold larger, orderly sets in favourable conditions. The pin marks the eastern access on the sand.",
+          "safety_notice": "Am östlichen Ende zieht neben den Felsen eine starke Rückströmung nach draußen. An beiden Buchträndern liegen Felsen. Bei niedriger Tide kann die Welle steil am Ufer brechen. Gute Bedingungen und Wettkampftage bringen viele Menschen ans und ins Wasser. Vor dem Paddeln Strömungen und Ausstiege beobachten sowie Flaggen und markierte Bereiche beachten.",
+          "safety_notice_en": "A strong rip current runs next to the rocks at the eastern end. There are rocks at both ends of the bay. Low tide can bring a steep shorebreak. Good conditions and contest days bring crowds to the beach and into the water. Check currents and exit options before paddling out and follow flags and marked areas."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Praia_de_Pant%C3%ADn%2C_Valdovi%C3%B1o.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_de_Pant%C3%ADn,_Valdovi%C3%B1o.jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "credit": "el Buho nº30",
+          "delivery": "hotlinked",
+          "width": 3166,
+          "height": 1644,
+          "focal": {
+            "x": 50,
+            "y": 74
+          },
+          "focal_mobile": {
+            "x": 52,
+            "y": 72
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T23:55:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Amtlicher Name Pantín – O Rodo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Amtliche Zuordnung zu Valdoviño.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Pantín und O Rodo werden für denselben Strand verwendet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Gemeinde beschreibt das Dünenquerungsnetz und den öffentlichen Strandzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Stadt dokumentiert Wellenreiten und Wettbewerb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Offener Atlantikstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Weißer Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Parkmöglichkeiten sind gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Toiletten sind gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Duschen sind gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Stadt dokumentiert mehrere Links- und Rechtswellen sowie den Pantín Classic.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Kommunales Spotprofil belegt Lage, Peaks und Wettbewerb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://concellodevaldovino.com/que-facer/de-praia/praia-pantin-o-rodo/",
+          "title": "Praia Pantín – O Rodo",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Buchtform und Felsvorsprünge gleichen die Aufnahme räumlich ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.119,43.635,-8.104,43.644&bboxSR=4326&imageSR=4326&size=900,540&format=jpg&f=image",
+          "title": "Luftbild O Rodo – östlicher Zugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Der Marker liegt am Ausgang des Fußwegs auf die Sandfläche nordwestlich des fächerförmigen Hauptparkplatzes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.119,43.635,-8.104,43.644&bboxSR=4326&imageSR=4326&size=900,540&format=jpg&f=image",
+          "title": "Luftbild O Rodo – östlicher Zugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Buchtöffnung, vorgelagerte Felsen und die Ortschaft hinter dem Strand sind in Luftbild und Foto zu erkennen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.concellodevaldovino.com/arquivo/?q=gl%2Fnode%2F32",
+          "title": "Pantín Classic – örtliche Wellenbedingungen",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Gemeinde dokumentiert konstante Wellen auch bei kleiner Dünung und die Eignung des Reviers für internationalen Wettbewerb. Die Plan-Klassifikation bleibt zur Gegenprüfung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.concellodevaldovino.com/arquivo/?q=gl%2Fnode%2F32",
+          "title": "Pantín Classic – örtliche Wellenbedingungen",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Gemeinde beschreibt die Variabilität des Reviers über mehrere Größen und Tiden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.concellodevaldovino.com/arquivo/?q=gl%2Fnode%2F32",
+          "title": "Pantín Classic – örtliche Wellenbedingungen",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Beleg für verschiedene Dünungsgrößen und Wellencharakter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.concellodevaldovino.com/arquivo/?q=gl%2Fnode%2F32",
+          "title": "Pantín Classic – örtliche Wellenbedingungen",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Kommunale Beschreibung bestätigt die Rinne am rechten Strandende und den direkten Welleneinlauf bei größerer Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.concellodevaldovino.com/arquivo/?q=gl%2Fnode%2F32",
+          "title": "Pantín Classic – örtliche Wellenbedingungen",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Beleg für Rinne und kräftige Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.costadasondas.surf/en/listing/pantin/",
+          "title": "Pantín – Spotprofil",
+          "publisher": "Costa das Ondas",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Spektrum kleiner bis großer Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.costadasondas.surf/en/listing/pantin/",
+          "title": "Pantín – Spotprofil",
+          "publisher": "Costa das Ondas",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Südost, Süd und Südwest sind im regionalen Surfguide belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.costadasondas.surf/en/listing/pantin/",
+          "title": "Pantín – Spotprofil",
+          "publisher": "Costa das Ondas",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Dokumentiert mehrere linke und rechte Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.costadasondas.surf/en/listing/pantin/",
+          "title": "Pantín – Spotprofil",
+          "publisher": "Costa das Ondas",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Kurze, steilere Wellen am Ufer bei Niedrigwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.costadasondas.surf/en/listing/pantin/",
+          "title": "Pantín – Spotprofil",
+          "publisher": "Costa das Ondas",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Regionaler Guide belegt den Shorebreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://surfspoting.com/spot/es/5-pantin/",
+          "title": "Pantín – Spot Guide",
+          "publisher": "Surf Spoting",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Starke östliche Rückströmung und größere Peaks stützen die Einstufung für Fortgeschrittene.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surfspoting.com/spot/es/5-pantin/",
+          "title": "Pantín – Spot Guide",
+          "publisher": "Surf Spoting",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Östliche Rückströmung, Felsen an den Buchträndern und Betrieb bei guten Bedingungen dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surfspoting.com/spot/es/5-pantin/",
+          "title": "Pantín – Spot Guide",
+          "publisher": "Surf Spoting",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Beleg für östliche Rückströmung, Felsen und Betrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.concellodevaldovino.com/escolas-de-surf/pantin-surf-camp/",
+          "title": "Pantín Surf Camp",
+          "publisher": "Concello de Valdoviño",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Gemeinde listet Surfschule am O Rodo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Praia_de_Pant%C3%ADn,_Valdovi%C3%B1o.jpg",
+          "title": "Praia de Pantín, Valdoviño",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Historische Aufnahme von el Buho nº30, unter CC BY-SA 2.0. Erkennbar sind Siedlung, Brandung und die beiden Felsvorsprünge.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

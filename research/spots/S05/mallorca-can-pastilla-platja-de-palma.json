@@ -1,0 +1,391 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "mallorca-can-pastilla-platja-de-palma",
+        "name": "Can Pastilla – Platja de Palma",
+        "region_slug": "mallorca",
+        "location": [
+          2.72225,
+          39.53371
+        ],
+        "facing": 215,
+        "sports": [
+          "windsurf",
+          "wing"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "SW",
+          "W"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "food": {
+            "available": true,
+            "note": "Gastronomie an der Strandpromenade."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Can Pastilla",
+            "Ca’n Pastilla",
+            "Can Pastilla Playa de Palma"
+          ],
+          "description": "Can Pastilla liegt am nordwestlichen Ende der Platja de Palma. Der Strand öffnet sich nach Südwesten und der Sandgrund ist am Ufer flach. Im Sommer kann am Nachmittag eine auflandige Seebrise einsetzen. Bei starkem Westwind weht der Poniente schräg auflandig und über der Sandbank baut sich eine steilere Welle auf. Starker Südostwind kann ebenfalls Brandung bringen. Von der Promenade führen Zugänge auf den Sand. Am Carrer del Vaixell gibt es Windsurf- und Wingfoilkurse sowie Materialverleih.",
+          "description_en": "Can Pastilla lies at the northwestern end of Platja de Palma. The beach faces southwest and has a shallow sandy bottom near shore. In summer, an onshore sea breeze can develop in the afternoon. In strong westerlies the Poniente blows side-onshore, and a steeper wave builds over the sandbar. Strong southeasterlies can also bring breaking surf. Access points lead from the promenade onto the sand. There are windsurfing and wingfoil lessons and equipment hire on Carrer del Vaixell.",
+          "safety_notice": "Über der flachen Sandbank kann ein Foil aufsetzen. Bei kräftigem West- oder Südostwind kann die Brandung den Ein- und Ausstieg erschweren. Schwimmende, SUPs und Kurse teilen sich den Strandabschnitt. Markierte Badezonen freihalten, den ausgeschilderten Wassersportzugang nutzen und vor dem Start Wassertiefe und Ausstieg prüfen.",
+          "safety_notice_en": "A foil can hit the shallow sandbar. In strong westerly or southeasterly winds, breaking surf can make getting in and out more difficult. Swimmers, paddleboarders and lessons share this stretch of beach. Keep clear of marked swimming areas, use the signed watersports access and check the water depth and exit before launching."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride",
+              "wave_riding"
+            ],
+            "entry": "Vom Uferweg über den Sand auf Höhe Carrer del Vaixell. Bei gutem Wellengang wird auch der Zugang beim Aquarium genutzt.",
+            "hazards": "Brandung an der flachen Sandbank bei starkem West- oder Südostwind, Badebetrieb.",
+            "local_rules": "Art. 73 des Küstenreglements schützt markierte Badezonen und verlangt markierte Ein- und Ausfahrtskanäle."
+          },
+          "foil": {
+            "suitability": "eingeschraenkt",
+            "entry": "Am Strand auf Höhe Carrer del Vaixell. Die ausreichende Tiefe am ausgewiesenen Zugang vor der Fahrt prüfen.",
+            "hazards": "Flache Sandbank, im Sommer Bade- und Kursbetrieb.",
+            "local_rules": "Markierte Badezonen freihalten. Örtlichen Sportkorridor zum Ein- und Ausstieg verwenden."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Platja_de_Palma_Luftbild_04.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Platja_de_Palma_Luftbild_04.JPG",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "Olaf Tausch",
+          "delivery": "hotlinked",
+          "width": 4232,
+          "height": 3174,
+          "focal": {
+            "x": 29,
+            "y": 58
+          },
+          "focal_mobile": {
+            "x": 25,
+            "y": 59
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:17:10+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Can Pastilla als eigenes Windsurfrevier am Nordwestende der Platja de Palma.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf und Nutzung unter West- oder Südostwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Mittelmeerbucht von Palma.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sandstrand mit flacher Sandbank.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Moderate Sommerthermik und Wellen über der Sandbank bei Starkwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "West ist belegt; vor Ort bestätigt ist die auflandige Südwest-Thermik im Sommer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Freeride bei Thermik und Wellenreiten für Windsurf bei starken West- oder Südostwinden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sprint-Einstufung; Kombination aus sommerlicher Thermik und Sandbankwelle bei starkem Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierbericht dokumentiert Westwind, Südostwind, Sandbank und den Einstieg beim Aquarium.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "First-hand guide documents the shallow sandbar, Poniente, strong south-easterlies and aquarium access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Starkwind, Brandung über flacher Sandbank und mehrere Nutzergruppen im Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Reports breaking surf on the shallow bar and a busy line-up.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf-Revier mit Thermik- und Wellenbedingungen belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Der Guide dokumentiert Freeride und Windsurf-Wellenritte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/spotguide-balearen-die-besten-windsurfspots-auf-mallorca/",
+          "title": "Spotguide Balearen – Can Pastilla",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Flache Sandbank und Uferbrandung bei kräftigem Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://puravidamallorca.com/tienda-can-pastilla-27",
+          "title": "Tienda y escuela náutica en Can Pastilla",
+          "publisher": "Pura Vida Mallorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schule bietet Windsurf und Wingfoil am Strand an.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://puravidamallorca.com/tienda-can-pastilla-27",
+          "title": "Tienda y escuela náutica en Can Pastilla",
+          "publisher": "Pura Vida Mallorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schule führt Windsurf- und Wingfoil-Kurse; Revierguide belegt Starkwindsegeln.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://puravidamallorca.com/tienda-can-pastilla-27",
+          "title": "Tienda y escuela náutica en Can Pastilla",
+          "publisher": "Pura Vida Mallorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schule und Materialverleih am Carrer del Vaixell. Der Anbieter beschreibt die sommerliche Nachmittagsbrise.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://puravidamallorca.com/tienda-can-pastilla-27",
+          "title": "Tienda y escuela náutica en Can Pastilla",
+          "publisher": "Pura Vida Mallorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "School and equipment hire are on Carrer del Vaixell; the school describes summer afternoon breeze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.suitability",
+          "url": "https://puravidamallorca.com/tienda-can-pastilla-27",
+          "title": "Tienda y escuela náutica en Can Pastilla",
+          "publisher": "Pura Vida Mallorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wingfoil-Schulung und Verleih am Ufer belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.thbhotels.com/hotel-el-cid-playa-palma/ubicacion/",
+          "title": "THB El Cid – Ubicación",
+          "publisher": "THB Hotels",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Gastronomie und Geschäfte an der Promenade vor El Cid.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://apps.caib.es/sites/salutambiental/f/97754#page=22",
+          "title": "Catalogación de zonas de baño – Platja de Palma",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Offizielles Badegebiet nennt Can Pastilla und Platja de Palma.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://apps.caib.es/sites/salutambiental/f/97754#page=22",
+          "title": "Catalogación de zonas de baño – Platja de Palma",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Der Abschnitt ist Teil des ausgewiesenen Badegebiets.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://apps.caib.es/sites/salutambiental/f/97754#page=22",
+          "title": "Catalogación de zonas de baño – Platja de Palma",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official register confirms an active bathing area at Can Pastilla.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.boe.es/buscar/pdf/2014/BOE-A-2014-10345-consolidado.pdf#page=38",
+          "title": "Reglamento General de Costas – artículo 73",
+          "publisher": "Boletín Oficial del Estado",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Art. 73 regelt Badezonen und markierte Kanäle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.local_rules",
+          "url": "https://www.boe.es/buscar/pdf/2014/BOE-A-2014-10345-consolidado.pdf#page=38",
+          "title": "Reglamento General de Costas – artículo 73",
+          "publisher": "Boletín Oficial del Estado",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Art. 73 regelt Badezonen und markierte Kanäle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=2.718,39.529,2.733,39.538&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Can Pastilla und Aquariumsabschnitt",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Punkt am Sandstrand vor dem Schulstandort El Cid, mit Abstand zum Aquarium und zur Marina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=2.718,39.529,2.733,39.538&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Can Pastilla und Aquariumsabschnitt",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lokale Küstenausrichtung ungefähr SSW bis SW; der Wind kann je nach Strandbogen variieren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=2.718,39.529,2.733,39.538&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Can Pastilla und Aquariumsabschnitt",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sandzugänge von der Promenade im Luftbild ersichtlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=2.718,39.529,2.733,39.538&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Can Pastilla und Aquariumsabschnitt",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schulnaher Strandzugang identifiziert, ohne gemessene Starttiefe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.hazards",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=2.718,39.529,2.733,39.538&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Can Pastilla und Aquariumsabschnitt",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Flacher Küstenabschnitt vor dem Sandzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Platja_de_Palma_Luftbild_04.JPG",
+          "title": "Platja de Palma Luftbild 04.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Luftbild zeigt Can Pastilla im Vordergrund und den nordwestlichen Teil der Platja de Palma links, Olaf Tausch, CC BY 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

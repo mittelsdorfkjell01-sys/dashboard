@@ -1,0 +1,443 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lanzarote-caleta-de-famara",
+        "name": "Caleta de Famara – Playa de Famara",
+        "region_slug": "lanzarote",
+        "location": [
+          -13.54263,
+          29.12132
+        ],
+        "facing": 330,
+        "sports": [
+          "surf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross",
+          "chop"
+        ],
+        "best_wind_directions": [
+          "NW",
+          "SE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Nur ausgewiesene Stellflächen im Ort oder am Ortseingang nutzen."
+          },
+          "school": {
+            "available": true,
+            "note": "Surf- und Kitekurse lokaler Schulen, Kiteunterricht im ausgewiesenen Nordabschnitt."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Caleta de Famara",
+            "Famara Beach",
+            "Playa de Famara"
+          ],
+          "description": "Die Playa de Famara ist eine nach Nordwesten geöffnete Sandbucht unter dem Risco de Famara. Dünung aus Nord bis Nordwest formt über wechselnden Sandbänken mehrere linke und rechte Wellen. Im Herbst und Winter ist die Dünung häufiger kräftig. Fürs Wellenreiten kann Südostwind die Wellen glätten, weil er vom Land kommt. Für Kitesurf nutzt die örtliche Schule bevorzugt Nordwestwind, der je nach Abschnitt seitlich bis schräg auflandig weht. Bei Niedrigwasser fällt im Kitebereich mehr Sand frei. Wellenreiten findet vor dem Ort und an den Sandbank-Peaks statt. Die Kitezone liegt nordöstlich der Bungalows. Schulen und ausgewiesene Parkplätze gibt es im Ort.",
+          "description_en": "Playa de Famara is a northwest-facing sandy bay below the Risco de Famara cliffs. North to northwest swell forms several lefts and rights over shifting sandbanks. Stronger swell is more frequent in autumn and winter. For surfing, southeasterly winds can clean up the waves because they blow from the land. For kitesurfing, the local school favours northwesterlies, which blow sideshore to side-onshore depending on the section. Low tide exposes more sand in the kite area. Surfing takes place in front of the village and at the sandbank peaks. The kite zone is northeast of the bungalows. The village has schools and designated parking.",
+          "safety_notice": "An wechselnden Sandbänken entstehen kräftige Rückströmungen, besonders bei großem Atlantikdünung. Bei Hochwasser bleibt im Kitebereich wenig Platz zwischen Uferbrandung und Geröll. Bei guten Bedingungen sind Kurse und viele freie Fahrer gleichzeitig im Wasser. Kite nur im markierten Nordabschnitt starten und landen. Vor dem Einstieg Strömung, Ausstieg, Flaggen und Zonenmarkierung prüfen. Nur ausgewiesene Wege und Parkplätze nutzen.",
+          "safety_notice_en": "Strong rip currents form around shifting sandbanks, especially in large Atlantic swell. At high tide, there is little room between the shorebreak and the cobbles in the kite zone. In good conditions, lessons and many independent riders use the water at the same time. Launch and land kites only in the marked northern section. Check currents, the exit route, flags and zone markers before entering. Use the designated paths and parking areas."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "wind_directions": [
+              [
+                292.5,
+                337.5
+              ]
+            ],
+            "entry": "Zum ausgewiesenen Zugang nordöstlich der Famara Bungalows. Aktuelle Beschilderung beachten und über die zugelassenen Wege zu Fuß zum Sand.",
+            "launch_area": "Nur die markierte Zone nordöstlich der Bungalows. Der Strand vor Ort und Bungalows ist kein Kite-Startbereich.",
+            "hazards": "Starke Rückströmung, dicht belegter Startstreifen, bei Flut mehr Uferbrandung und weniger freier Sand.",
+            "local_rules": "Art. 68 der Strandordnung von Teguise verlangt die markierten Zugänge und die Einhaltung der Kite- und Surfgrenzen. Nur ausgewiesen parken.",
+            "tide": "Niedrigwasser lässt mehr freien Sand für Start und Landung."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Blick_vom_Mirador_de_El_Risco_de_Famara_auf_den_Playa_de_Famara_und_die_Urbanizaci%C3%B3n_Famara%2C_Lanzarote.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Blick_vom_Mirador_de_El_Risco_de_Famara_auf_den_Playa_de_Famara_und_die_Urbanizaci%C3%B3n_Famara,_Lanzarote.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "GerritR",
+          "delivery": "hotlinked",
+          "width": 3888,
+          "height": 2592,
+          "focal": {
+            "x": 68,
+            "y": 38
+          },
+          "focal_mobile": {
+            "x": 67,
+            "y": 37
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T18:17:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.turismoteguise.com/es/naturaleza-playas/playa-de-famara",
+          "title": "Strandprofil Famara",
+          "publisher": "Turismo de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Amtlicher Name Playa de Famara.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.turismoteguise.com/es/naturaleza-playas/playa-de-famara",
+          "title": "Strandprofil Famara",
+          "publisher": "Turismo de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Surf und Kitesurf sind im städtischen Strandprofil aufgeführt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.turismoteguise.com/es/naturaleza-playas/playa-de-famara",
+          "title": "Strandprofil Famara",
+          "publisher": "Turismo de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Sandstrand mit einzelnen Geröll- und Felsbereichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.turismoteguise.com/es/naturaleza-playas/playa-de-famara",
+          "title": "Strandprofil Famara",
+          "publisher": "Turismo de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Atlantik im Nordwesten von Lanzarote.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.turismoteguise.com/es/naturaleza-playas/playa-de-famara",
+          "title": "Strandprofil Famara",
+          "publisher": "Turismo de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Langer Sandbank-Beachbreak mit gesonderter Kitezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.turismoteguise.com/es/naturaleza-playas/playa-de-famara",
+          "title": "Strandprofil Famara",
+          "publisher": "Turismo de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Strand von Caleta de Famara.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.turismoteguise.com/es/naturaleza-playas/playa-de-famara",
+          "title": "Strandprofil Famara",
+          "publisher": "Turismo de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Kräftige Brandung und starke Strömungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.turismoteguise.com/es/naturaleza-playas/playa-de-famara",
+          "title": "Strandprofil Famara",
+          "publisher": "Turismo de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Strong surf and currents.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=170",
+          "title": "Anhang V, Famara",
+          "publisher": "Ayuntamiento de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Zeigt die Sportbereiche an der Bucht und ihre Lage relativ zu den Famara Bungalows.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=170",
+          "title": "Anhang V, Famara",
+          "publisher": "Ayuntamiento de Teguise",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Kitebereich getrennt nach der Bungalow-Siedlung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=161",
+          "title": "Art. 68 über Surf- und Kitezonen",
+          "publisher": "Boletín Oficial de la Provincia de Las Palmas",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Nur markierte Wasserzugänge; Bade- und Surfgrenzen beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=161",
+          "title": "Art. 68 über Surf- und Kitezonen",
+          "publisher": "Boletín Oficial de la Provincia de Las Palmas",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Markierte Ein- und Ausfahrten und Trennung der Zonen verbindlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=161",
+          "title": "Art. 68 über Surf- und Kitezonen",
+          "publisher": "Boletín Oficial de la Provincia de Las Palmas",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Marked access routes and separation from the other zones.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.549,29.114,-13.534,29.131&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Famara hinter den Bungalows",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Landseitiger Strandpunkt am ersten im Luftbild ersichtlichen Zugang nach der Bungalowanlage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.549,29.114,-13.534,29.131&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Famara hinter den Bungalows",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Fußzugang hinter der Urbanización; Verlauf der Piste mit der Strandlinie abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.549,29.114,-13.534,29.131&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Famara hinter den Bungalows",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Zentraler Strandabschnitt um 330°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.549,29.114,-13.534,29.131&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Famara hinter den Bungalows",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Bucht, kreisförmige Bungalowanlage, sandige Zufahrt und Brandung stimmen mit Übersichtsfoto überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Nordwest für Kitesurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Anbieter unterrichtet Surf und Kite in Famara.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Zugang hinter den Famara Bungalows.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.wind_directions",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Nominaler 45°-Kompasssektor für die Quellenangabe Nordwest, ohne gemessene Betriebsgrenzen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Kite nur bei nutzbarer Tide und in separater Zone geeignet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Nordöstlicher Strandabschnitt hinter den Bungalows.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.tide",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Freie Sandfläche bei Niedrigwasser, kleine Restfläche bei Hochwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Weniger Platz und kräftiger Uferbruch bei Hochwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Kite bei NW-Wind, Fläche abhängig von der Tide, Kitezone nach den Bungalows.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Northwest wind, tide-sensitive launch and kite zone beyond the bungalows.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Hochwasser schränkt den Startstreifen ein, Kursbetrieb im Kitesektor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.redstarsurf.com/kitesurfing-in-famara-europes-best-kitesurfing-destination/",
+          "title": "Vor-Ort-Bericht zur Kitezone, Wind und Tide",
+          "publisher": "Red Star Surf",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "High tide narrows the launch area shared with lessons.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://surfgo.app/en/surf/famara/",
+          "title": "Revierprofil der Sandbank-Peaks",
+          "publisher": "SurfGo",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Südost ablandig für Surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://surfgo.app/en/surf/famara/",
+          "title": "Revierprofil der Sandbank-Peaks",
+          "publisher": "SurfGo",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Wechselnde Strandpeaks und kräftige Nord- bis Nordwestdünung, mehr Größe im Winter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://surfgo.app/en/surf/famara/",
+          "title": "Revierprofil der Sandbank-Peaks",
+          "publisher": "SurfGo",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Surf mit mehreren beidseitigen Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surfgo.app/en/surf/famara/",
+          "title": "Revierprofil der Sandbank-Peaks",
+          "publisher": "SurfGo",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "NW- und N-Dünung, Herbst/Winter und ablandiger Südostwind für Surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surfgo.app/en/surf/famara/",
+          "title": "Revierprofil der Sandbank-Peaks",
+          "publisher": "SurfGo",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "North to northwest swell, strongest in autumn and winter, with an offshore southeasterly for surfing.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surfgo.app/en/surf/famara/",
+          "title": "Revierprofil der Sandbank-Peaks",
+          "publisher": "SurfGo",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Rückströmung und stark belegte Peaks bei guten Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surfgo.app/en/surf/famara/",
+          "title": "Revierprofil der Sandbank-Peaks",
+          "publisher": "SurfGo",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Strong currents and busy peaks in good swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://cadenaser.com/canarias/2026/05/04/continua-la-invasion-de-coches-en-las-dunas-de-famara-en-lanzarote-ser-lanzarote/",
+          "title": "Örtlich bestätigte Parkplatzregel",
+          "publisher": "Cadena SER",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Nur markierte Flächen in Caleta de Famara und am Ortseingang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Blick_vom_Mirador_de_El_Risco_de_Famara_auf_den_Playa_de_Famara_und_die_Urbanizaci%C3%B3n_Famara,_Lanzarote.jpg",
+          "title": "Verifiziertes Revierfoto vom Mirador de El Risco",
+          "publisher": "Wikimedia Commons / GerritR",
+          "checked_at": "2026-12-04T18:17:00+01:00",
+          "note": "Metadaten und sichtbare Bungalowanlage samt Bucht und Kiteabschnitt bestätigen das Motiv. CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

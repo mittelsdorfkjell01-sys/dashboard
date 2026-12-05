@@ -1,0 +1,610 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-nigran-praia-de-patos",
+        "name": "Nigrán – Praia de Patos",
+        "region_slug": "galicia",
+        "location": [
+          -8.8254,
+          42.15448
+        ],
+        "sports": [
+          "surf",
+          "kitesurf",
+          "windsurf",
+          "wing"
+        ],
+        "facing": 330,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "level": [
+          "beginner",
+          "advanced",
+          "expert"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Straßenseitige Stellplätze nahe der Promenade, bei Betrieb zeitweise knapp."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Strandtoiletten im öffentlichen Strandprofil."
+          },
+          "shower": {
+            "available": true,
+            "note": "Duschen sind im öffentlichen Strandprofil gelistet."
+          },
+          "school": {
+            "available": true,
+            "note": "Mehrere Surfschulen an der Praia de Patos. Anbieter Kite Galicia dokumentiert Wind- und Kitesport für den Strand."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie an der Promenade."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Patos",
+            "Playa de Patos",
+            "Praia de Patos (Panxón)"
+          ],
+          "description": "Praia de Patos liegt in der nach Nordnordwest geöffneten Bucht von Carreira in Nigrán. Im mittleren Strandabschnitt brechen Wellen über wechselnden Sandbänken. Am südlichen Ende formt das Felsriff El Pico bei West- bis Nordwestdünung Links- und Rechtswellen, die häufiger bei mittlerer bis höherer Tide laufen. Wind aus Ost bis Süd kommt schräg vom Land, während kräftiger Nordwind mit Dünung ein anderes Fenster für Kitesurf schafft. Herbst- und Wintertiefs bringen regelmäßig mehr Atlantikdünung. Von der Promenade führt ein Zugang auf den Sand. Entlang der Promenade liegen Surfschulen, Duschen und Gastronomie.",
+          "description_en": "Praia de Patos lies in Carreira Bay in Nigrán, which opens to the north-northwest. Waves in the central section break over shifting sandbanks. At the southern end, the rocky El Pico reef produces lefts and rights with west to northwest swell, more often around mid to high tide. Winds from east through south blow cross-offshore, while strong northerlies with swell create a separate window for kiting. Autumn and winter low-pressure systems regularly bring more Atlantic swell. An access path runs from the promenade to the sand. Surf schools, showers and places to eat are located along the promenade.",
+          "safety_notice": "An den Stränden neben El Pico und bei Prado reichen Felsplatten ins Wasser. Bei Niedrigwasser liegen Teile frei und bei Flut sind sie verdeckt. Bei Brandung sind Strömungen und ein kräftiger Uferbruch möglich. Bei guten Wellen teilen sich freie Surfer, Kurse und Badende den Strand. Vor dem Einstieg Felsen, Strömung und Rückweg beobachten und die markierten Bade- und Surfbereiche beachten. Für Kite vor Ort genügend freien Raum zum Starten und Landen prüfen.",
+          "safety_notice_en": "Rock shelves extend into the water by El Pico and near Prado. Parts are exposed at low tide and submerged at high tide. Surf can produce currents and a strong shorebreak. When the waves are good, independent surfers, lessons and swimmers share the beach. Before entering, watch for rocks, currents and an exit route, and follow the marked swimming and surf zones. For kiting, check on site that there is enough clear room to launch and land."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Öffentlicher Sandzugang vom Camiño da Praia im Hauptabschnitt. Zum Aufbauen und Starten nur freie Sandfläche mit ausreichendem Abstand nutzen.",
+            "hazards": "Brandung, flache Riffplatten, viel Betrieb an guten Wellentagen und die gemeinsame Nutzung von Strand und Wasser.",
+            "local_rules": "Bojen der Badezone und ausgeschilderte Surfbereiche beachten. Ein offiziell kartierter Kitekorridor am Hauptstrand bleibt zur Gegenprüfung offen.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wavekite"
+            ]
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Vom öffentlichen Strandzugang am Camiño da Praia auf den Sand. Lage des Rückwegs bei höherem Wasser prüfen.",
+            "hazards": "Wellen, seitliche Felsbereiche sowie Bade- und Surfbetrieb.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wave_riding"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Monteferro_%287185118300%29.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Monteferro_(7185118300).jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "credit": "Contando Estrelas",
+          "delivery": "hotlinked",
+          "width": 3000,
+          "height": 2000,
+          "focal": {
+            "x": 52,
+            "y": 40
+          },
+          "focal_mobile": {
+            "x": 53,
+            "y": 38
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T16:01:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.patossurf.com/",
+          "title": "Schule und direkter Sandzugang am Camiño da Praia",
+          "publisher": "Patos Surf",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Öffentlicher Sandzugang am Camiño da Praia ist unabhängig von der noch offenen Abgrenzung des Kitesektors.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.patossurf.com/",
+          "title": "Schule und direkter Sandzugang am Camiño da Praia",
+          "publisher": "Patos Surf",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Der dokumentierte Zugang führt vom Camiño da Praia direkt auf den Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://surf-cams.com/spot/patos",
+          "title": "Wellenprofil und Tide in Patos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Gefahren am öffentlichen Strandzugang ergeben sich aus der Brandung, den Felslagen und der Nutzung durch verschiedene Gruppen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://www.nigran.es/turismo/es/visita-nigran/patrimonio-natural/playas/",
+          "title": "Strände und Wassersport in Nigrán",
+          "publisher": "Concello de Nigrán",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Amtliches Strandprofil Playa de Patos in Nigrán.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.nigran.es/turismo/es/visita-nigran/patrimonio-natural/playas/",
+          "title": "Strände und Wassersport in Nigrán",
+          "publisher": "Concello de Nigrán",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Der Strand liegt in Panxón, Concello de Nigrán, Pontevedra.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.nigran.es/turismo/es/visita-nigran/patrimonio-natural/playas/",
+          "title": "Strände und Wassersport in Nigrán",
+          "publisher": "Concello de Nigrán",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Die Kommune verwendet Playa de Patos, das galicische Strandprofil Praia de Patos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.nigran.es/turismo/es/visita-nigran/patrimonio-natural/playas/",
+          "title": "Strände und Wassersport in Nigrán",
+          "publisher": "Concello de Nigrán",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Städtische Seite belegt Surfen mit mehreren Schulen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.nigran.es/turismo/es/visita-nigran/patrimonio-natural/playas/",
+          "title": "Strände und Wassersport in Nigrán",
+          "publisher": "Concello de Nigrán",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Die Gemeinde nennt mehrere Schulen mit Unterricht am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Lokale Schule nennt Nordnordwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Atlantikexponierter Strand in den Rías Baixas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Wechselnde Sandbank-Peaks und kräftigere Peaks über Fels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Sandbankwellen und kräftigere Brandung über Fels sind je nach Sektor dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Schule belegt Unterricht am Sandstrand und technisch anspruchsvollere Felspeaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Dokumentiert Wellenreiten auf Sandbänken und am Felspeak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Eigenständige Kombination aus offenen Sandbankwellen und Felspeak El Pico sowie separatem Kitefenster.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt Ausrichtung, Sandbank-Peaks, Fels, Nutzung über das Jahr sowie kräftigere Bedingungen saisonal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt Ausrichtung, Sandbank-Peaks, Fels, Nutzung über das Jahr sowie kräftigere Bedingungen saisonal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt Felsabschnitte und intensive Nutzung des Strandes durch Surfer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://pradosurfescola.com/escuela-surf-patos/",
+          "title": "Spotprofil der Surfschule am Strand",
+          "publisher": "Prado Surf Escola",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt Felsabschnitte und intensive Nutzung des Strandes durch Surfer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.patossurf.com/",
+          "title": "Schule und direkter Sandzugang am Camiño da Praia",
+          "publisher": "Patos Surf",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Schuladresse Camiño da Praia und Angabe direkter Zugang auf den Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.patossurf.com/",
+          "title": "Schule und direkter Sandzugang am Camiño da Praia",
+          "publisher": "Patos Surf",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt Zugang und Surfschule an Patos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.patossurf.com/",
+          "title": "Schule und direkter Sandzugang am Camiño da Praia",
+          "publisher": "Patos Surf",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt Zugang und Surfschule an Patos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.831,42.152,-8.818,42.162&bboxSR=4326&imageSR=4326&size=1000,770&format=jpg&f=image",
+          "title": "Luftbild öffentlicher Strandzugang Praia de Patos",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Der Marker liegt auf dem Sand vor dem befestigten öffentlichen Abgang am Parkplatz im Hauptabschnitt, getrennt vom Felspeak El Pico.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.831,42.152,-8.818,42.162&bboxSR=4326&imageSR=4326&size=1000,770&format=jpg&f=image",
+          "title": "Luftbild öffentlicher Strandzugang Praia de Patos",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Mehrere Stellplätze neben dem Zugang sind im Luftbild erkennbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.831,42.152,-8.818,42.162&bboxSR=4326&imageSR=4326&size=1000,770&format=jpg&f=image",
+          "title": "Luftbild öffentlicher Strandzugang Praia de Patos",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Blickrichtung nach Südwest auf Monteferro und Lage der Felsplatten stimmen mit dem geokodierten Commons-Motiv überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/es/playa/patos-nigran/",
+          "title": "Öffentliches Strandprofil mit Ausstattung",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Duschen sind in der Ausstattung genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/es/playa/patos-nigran/",
+          "title": "Öffentliches Strandprofil mit Ausstattung",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Toiletten sind in der Ausstattung genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.spain.info/es/playa/patos-nigran/",
+          "title": "Öffentliches Strandprofil mit Ausstattung",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Strandinfrastruktur mit Duschen und Wasserzugang bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.spain.info/es/playa/patos-nigran/",
+          "title": "Öffentliches Strandprofil mit Ausstattung",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Strandinfrastruktur mit Duschen und Wasserzugang bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://kitegalicia.com/playas/patos/",
+          "title": "Regionale Kiteschule zum Revier Patos",
+          "publisher": "Kite Galicia",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Der lokale Anbieter dokumentiert Kite, Windsurf und Wingfoil für Patos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://kitegalicia.com/playas/patos/",
+          "title": "Regionale Kiteschule zum Revier Patos",
+          "publisher": "Kite Galicia",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Lokale Praxis durch Kursanbieter; wegen Brandung und Nutzungsüberlagerung eingeschränkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://kitegalicia.com/playas/patos/",
+          "title": "Regionale Kiteschule zum Revier Patos",
+          "publisher": "Kite Galicia",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Lokale Praxis für Windsurf mit Finne am offenen Strand ist dokumentiert; Bedingungen und Ausstieg beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://sociedaddelviento.com/en/spots/patos/",
+          "title": "Kitefenster und lokale Gefahren in Patos",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Nennt kräftigen Nordwind mit Dünung als Kitefenster.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://sociedaddelviento.com/en/spots/patos/",
+          "title": "Kitefenster und lokale Gefahren in Patos",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Nennt kräftigen Nordwind mit Dünung als Kitefenster.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://sociedaddelviento.com/en/spots/patos/",
+          "title": "Kitefenster und lokale Gefahren in Patos",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Der Kiteführer stuft das freie Fahren als fortgeschritten ein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://sociedaddelviento.com/en/spots/patos/",
+          "title": "Kitefenster und lokale Gefahren in Patos",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Dokumentiertes Kitefenster erfordert kräftigen Nordwind mit Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://sociedaddelviento.com/en/spots/patos/",
+          "title": "Kitefenster und lokale Gefahren in Patos",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Freie Fläche an der stark beanspruchten Surf- und Badeküste sowie Abstand zu Felspeaks prüfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.nigran.org/documentacion/TEXTOS/Memoria_Avance_PGOM_NIGR%C3%81N_2010_01_GALLEGO.pdf#page=38",
+          "title": "Kommunales Planungsdokument zum Wassersport in Patos",
+          "publisher": "Concello de Nigrán",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt übliches Winterwindsurfen und Wellenreiten an Patos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://www.nigran.org/documentacion/TEXTOS/Memoria_Avance_PGOM_NIGR%C3%81N_2010_01_GALLEGO.pdf#page=38",
+          "title": "Kommunales Planungsdokument zum Wassersport in Patos",
+          "publisher": "Concello de Nigrán",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Dokumentiert Windsurfen im Winter bei offenem Atlantikschwell, in der Redaktion als fortgeschritten eingestuft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.nigran.org/documentacion/TEXTOS/Memoria_Avance_PGOM_NIGR%C3%81N_2010_01_GALLEGO.pdf#page=38",
+          "title": "Kommunales Planungsdokument zum Wassersport in Patos",
+          "publisher": "Concello de Nigrán",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Dokumentierter Windsurfplatz mit kräftiger Brandung im Winter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://turismoriasbaixas.com/index.php/es/search/playa-de-patos",
+          "title": "Strandnutzung und Rettung Playa de Patos",
+          "publisher": "Turismo Rías Baixas",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Gastronomie im dichten Strandumfeld ist im Tourismusprofil beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://turismoriasbaixas.com/index.php/es/search/playa-de-patos",
+          "title": "Strandnutzung und Rettung Playa de Patos",
+          "publisher": "Turismo Rías Baixas",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Bade- und Wassersportnutzung liegen in derselben Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://turismoriasbaixas.com/index.php/es/search/playa-de-patos",
+          "title": "Strandnutzung und Rettung Playa de Patos",
+          "publisher": "Turismo Rías Baixas",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Bade- und Wassersportnutzung liegen in derselben Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/patos",
+          "title": "Wellenprofil und Tide in Patos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt Westnordwest- bis Nordwestdünung, windarme Bedingungen bei Ost bis Süd und mittlere bis höhere Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/patos",
+          "title": "Wellenprofil und Tide in Patos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt Westnordwest- bis Nordwestdünung, windarme Bedingungen bei Ost bis Süd und mittlere bis höhere Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/patos",
+          "title": "Wellenprofil und Tide in Patos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Beschreibt starke Nutzung, Gefahrenzonen an Felsen und die Brandung am Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/patos",
+          "title": "Wellenprofil und Tide in Patos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Beschreibt starke Nutzung, Gefahrenzonen an Felsen und die Brandung am Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://guias.masmar.net/index.php/esl/Gu%C3%ADas/Playas/Pontevedra-Galicia/Playa-de-Patos.-Nigr%C3%A1n.-Pontevedra",
+          "title": "Lokaler Küstenführer Patos und Nachbarabschnitte",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Küstenführer nennt Parkraum, der bei hoher Belegung knapp wird.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://guias.masmar.net/index.php/esl/Gu%C3%ADas/Playas/Pontevedra-Galicia/Playa-de-Patos.-Nigr%C3%A1n.-Pontevedra",
+          "title": "Lokaler Küstenführer Patos und Nachbarabschnitte",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Unterscheidet den Hauptstrand, nördlich As Canas und südlich El Pico.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://guias.masmar.net/index.php/esl/Gu%C3%ADas/Playas/Pontevedra-Galicia/Playa-de-Patos.-Nigr%C3%A1n.-Pontevedra",
+          "title": "Lokaler Küstenführer Patos und Nachbarabschnitte",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Unterscheidet den Hauptstrand, nördlich As Canas und südlich El Pico.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://guias.masmar.net/index.php/esl/Gu%C3%ADas/Playas/Pontevedra-Galicia/Playa-de-Patos.-Nigr%C3%A1n.-Pontevedra",
+          "title": "Lokaler Küstenführer Patos und Nachbarabschnitte",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt markierte Bereiche für Badende und Surfende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://guias.masmar.net/index.php/esl/Gu%C3%ADas/Playas/Pontevedra-Galicia/Playa-de-Patos.-Nigr%C3%A1n.-Pontevedra",
+          "title": "Lokaler Küstenführer Patos und Nachbarabschnitte",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Belegt markierte Bereiche für Badende und Surfende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://guias.masmar.net/index.php/esl/Gu%C3%ADas/Playas/Pontevedra-Galicia/Playa-de-Patos.-Nigr%C3%A1n.-Pontevedra",
+          "title": "Lokaler Küstenführer Patos und Nachbarabschnitte",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Zonen für Baden und Surfen sind beschrieben, aber hier ist kein besonderer Kitekorridor belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Monteferro_(7185118300).jpg",
+          "title": "Monteferro von Patos aus",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T16:01:00+01:00",
+          "note": "Geokodiert bei 42.155593, −8.823791. Blick von Patos auf Felsplatten und Monteferro. CC BY-SA 2.0, Contando Estrelas.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

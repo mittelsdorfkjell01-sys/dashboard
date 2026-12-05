@@ -1,0 +1,328 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "huelva-isla-cristina-casita-azul",
+        "name": "Isla Cristina – Casita Azul Levante",
+        "region_slug": "huelva-andalucia",
+        "location": [
+          -7.28666,
+          37.20006
+        ],
+        "sports": [
+          "kitesurf"
+        ],
+        "facing": 166,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "best_wind_directions": [
+          "SW",
+          "W"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Am Erholungsbereich Casita Azul. Von dort weiter zu Fuß zum östlichen Kiteabschnitt."
+          },
+          "school": {
+            "available": true,
+            "note": "Die Stadt führt Waterproof Kite School an der Playa Casita Azul."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Isla Cristina",
+            "Casita Azul Levante",
+            "Playa de la Casita Azul",
+            "Playa Casita Azul"
+          ],
+          "description": "Casita Azul Levante liegt östlich von Isla Cristina an einem nach Südsüdost geöffneten Atlantikstrand mit Sandgrund. Das Wasser bleibt bei mäßigem Wind oft vergleichsweise glatt. Im Frühjahr und Sommer ist der thermische Poniente typisch. West- bis Südwestwind weht hier seitlich bis schräg auflandig. Der Plan 2026–2029 verzeichnet im östlichen Strandabschnitt einen Kite-Korridor mit Schulbereich. Der Zugang führt vom Erholungsbereich Casita Azul über den Strand ostwärts zur Kitezone. Am Erholungsbereich gibt es Parkplätze.",
+          "description_en": "Casita Azul Levante lies east of Isla Cristina on a south-southeast-facing Atlantic beach with a sandy bottom. The water is often relatively smooth in moderate winds. The thermal Poniente is typical in spring and summer. Westerly to southwesterly winds blow sideshore to side-onshore here. The 2026–2029 beach plan shows a kite corridor with a school area on the eastern stretch. From the Casita Azul recreation area, follow the beach east to the kite zone. Parking is available at the recreation area.",
+          "safety_notice": "Der Sandstrand wird auch von Badenden und der Kiteschule genutzt. Bei gutem Wind kann es im Startbereich eng werden. Die Strandordnung sieht vor, dass Kitesurfer markierte Kanäle benutzen und Badezonen freihalten. Bei Nordwind ist der Wind ablandig. Vor dem Aufbau die aktuelle Markierung und den freien Start- und Landebereich prüfen.",
+          "safety_notice_en": "Swimmers and a kite school also use the sandy beach. The launch area can get busy when the wind is good. Beach rules require kitesurfers to use marked corridors and stay clear of swimming areas. Northerly winds blow offshore. Before setting up, check the current markings and make sure the launch and landing area is clear."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "geeignet",
+            "entry": "Über den Strandzugang am Erholungsbereich Casita Azul auf den Sand und ostwärts zum Schulabschnitt.",
+            "launch_area": "Kitezone Casita Azul Levante. Plan 14 zeigt einen 350 m breiten, seewärts bis 200 m markierten Korridor vor dem Schulbereich.",
+            "local_rules": "Bojen und Strandbeschilderung beachten. Mit dem Kite ausschließlich über den ausgewiesenen Korridor ein- und ausfahren. Badebereiche freihalten.",
+            "hazards": "Betrieb durch Schule und Badende, ablandiger Nordwind. Bei gutem Wind freien Aufbau- und Landeplatz prüfen."
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Plan 14 nennt Casita Azul Levante ausdrücklich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Das Schulgebäude EDN1CAL und der Korridor stehen auf Plan 14. S. 127 zeigt das Gebäude im Luftbild, mit dem PNOA-Orthofoto abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "S. 30, 38 und 43 nennen den markierten Kitesurfkanal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Eigener großer Kitebereich und Schulbetrieb belegen den sportlichen Anlass für die Reise.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Circa-Angabe Isla Cristina aus dem Plan auf den amtlich ausgewiesenen Strandabschnitt präzisiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Plan 14 zeigt den Korridor mit Schule. Zufahrt und Parkplätze am Erholungsbereich stehen im Abschnitt Poniente.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Plan 14 zeigt den Korridor und die Schule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Plan 14 verortet Schule, Startbereich und Bojen; S. 43 dokumentiert hohe Kite-Nachfrage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Plan 14 shows where the school, launch and corridor meet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Plan 14 verzeichnet 350 m Korridorbreite und 200 m seewärtige Betonnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Ausgewiesener Korridor und Schule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://www.juntadeandalucia.es/organismos/sostenibilidadymedioambiente/servicios/participacion/todos-documentos/detalle/638701.html",
+          "title": "Strandplan 2026–2029 mit Plan 14 und Luftbild auf S. 127",
+          "publisher": "Ayuntamiento de Isla Cristina / Junta de Andalucía",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Schulbetrieb und markierte Abgrenzung belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-7.292,37.198,-7.277,37.204&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto mit Casita Azul und Schulanlage",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Punkt am sandseitigen Schulbereich aus Plan 14 und Luftbildvergleich. Westlicher öffentlicher Steg bei der Casita Azul separat.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-7.292,37.198,-7.277,37.204&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto mit Casita Azul und Schulanlage",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Aus Verlauf der Strandlinie im Orthofoto auf ca. 166° gemessen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-7.292,37.198,-7.277,37.204&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto mit Casita Azul und Schulanlage",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Fußweg am Strand vom westlichen öffentlichen Steg zum markierten Schulabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://wp.islacristina.org/wp-content/uploads/2019/04/ORDENANZA-USO-PLAYAS.pdf",
+          "title": "Amtliche Strandordnung",
+          "publisher": "Ayuntamiento de Isla Cristina",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Regelt Badezonen und nautische Kanäle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://wp.islacristina.org/wp-content/uploads/2019/04/ORDENANZA-USO-PLAYAS.pdf",
+          "title": "Amtliche Strandordnung",
+          "publisher": "Ayuntamiento de Isla Cristina",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "The beach bylaw sets out swimming zones and marked watersports corridors.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://wp.islacristina.org/wp-content/uploads/2019/04/ORDENANZA-USO-PLAYAS.pdf",
+          "title": "Amtliche Strandordnung",
+          "publisher": "Ayuntamiento de Isla Cristina",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Kitesurfen im Korridor und Trennung vom Badebereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/es/playa/casita-azul/",
+          "title": "Strandinventar Casita Azul",
+          "publisher": "Spain.info / Turespaña",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Atlantikstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/es/playa/casita-azul/",
+          "title": "Strandinventar Casita Azul",
+          "publisher": "Spain.info / Turespaña",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.spain.info/es/playa/casita-azul/",
+          "title": "Strandinventar Casita Azul",
+          "publisher": "Spain.info / Turespaña",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Parken am Strandzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.spain.info/es/playa/casita-azul/",
+          "title": "Strandinventar Casita Azul",
+          "publisher": "Spain.info / Turespaña",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Öffentlicher Zugang durch das Erholungsgebiet Casita Azul.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://wp.islacristina.org/actividades-nauticas/",
+          "title": "Nautische Aktivitäten und Anbieter",
+          "publisher": "Ayuntamiento de Isla Cristina",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Die Gemeinde nennt Waterproof Kite School mit Kursbetrieb am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.ventosurf.com/spot/isla-cristina-playa-de-la-casita-azul",
+          "title": "Kitesurf-Revierführer Casita Azul",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "SW und W werden für diesen Strand genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.ventosurf.com/spot/isla-cristina-playa-de-la-casita-azul",
+          "title": "Kitesurf-Revierführer Casita Azul",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Revierführer nennt windbedingten Chop.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.ventosurf.com/spot/isla-cristina-playa-de-la-casita-azul",
+          "title": "Kitesurf-Revierführer Casita Azul",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Spotführer nennt Wind aus SW/W; Abgleich mit Strandachse.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://kiteinsider.com/es/spots/isla-cristina-spain",
+          "title": "Lokale Bedingungen und Teilreviere",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Casita Azul hat laut Revierführer häufig ruhigeres Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://kiteinsider.com/es/spots/isla-cristina-spain",
+          "title": "Lokale Bedingungen und Teilreviere",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Frühling und Sommer sind die Zeit des thermischen Poniente. Casita Azul ist ein eigenes Teilrevier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://kiteinsider.com/es/spots/isla-cristina-spain",
+          "title": "Lokale Bedingungen und Teilreviere",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T16:12:00+01:00",
+          "note": "Spring and summer thermal Poniente and the relatively smooth water at Casita Azul are documented.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

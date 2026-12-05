@@ -1,0 +1,400 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "barcelona-castelldefels-la-pineda",
+        "name": "Castelldefels – La Pineda",
+        "region_slug": "barcelona-catalunya",
+        "location": [
+          1.9791,
+          41.26444
+        ],
+        "facing": 180,
+        "sports": [
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "SW"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "school": {
+            "available": true,
+            "note": "Mojokite unterrichtet in Castelldefels."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Castelldefels",
+            "Platja de la Pineda (Castelldefels)",
+            "Zona Kitesurf Castelldefels"
+          ],
+          "description": "La Pineda liegt im Stadtgebiet von Castelldefels an einem nach Süden geöffneten Sandstrand. Der thermische Garbí aus Südwest baut sich im Frühjahr häufiger nachmittags auf und kommt schräg auflandig. Auf dem offenen Mittelmeer entstehen bei Wind kurze Wellen. Die ausgewiesene Zone umfasst einen Aufbauplatz auf dem Sand und einen markierten Zugangskorridor für Kitesurf und Kitefoil. Das Büro liegt am Passeig Marítim zwischen Carrer 9 und Carrer 9 bis. Eine Kiteschule bietet vor Ort Unterricht an.",
+          "description_en": "La Pineda lies in Castelldefels on a south-facing sandy beach. The thermal Garbí from the southwest builds more often in the afternoon in spring and blows side-onshore. Wind creates short waves on the open Mediterranean. The designated zone includes a setup area on the sand and a marked access corridor for kitesurfing and kitefoiling. The office is on Passeig Marítim between Carrer 9 and Carrer 9 bis. A kite school offers lessons locally.",
+          "safety_notice": "Bei Nordwind ist der Wind ablandig. Start, Landung und Ein- und Ausfahrt sind während des regulierten Sommerbetriebs auf den markierten Bereich beschränkt. Außerhalb der freigegebenen Zeiten ist die Zone während dieser Saison geschlossen. Badebereiche freihalten. Bei guten Bedingungen kann es im Startbereich voll werden. Vor dem Aufbau die Freigabe im Büro prüfen und bei Kitefoil erst mit ausreichender Tiefe aufsteigen.",
+          "safety_notice_en": "Northerly wind blows offshore. During regulated summer operations, launching, landing, entry and exit are restricted to the marked area. The zone is closed outside its authorised hours during that season. Stay clear of swimming areas. The launch area can get crowded in good conditions. Before setting up, check with the office that the zone is open. When kitefoiling, start riding only once there is enough depth."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "geeignet",
+            "entry": "Passeig Marítim 159–161, an der Kitezone zwischen Carrer 9 und 9 bis.",
+            "launch_area": "Aufbaufläche im markierten Strandstreifen und ausgewiesener Kite-Korridor.",
+            "local_rules": "Sommer 2026: 1. Juni bis 18. September, werktags 15–19 Uhr außer Feiertagen. Anmeldung, Haftpflicht und Kennzeichnungsweste nach Zonenregeln. Freigabe und Zeiten jeder Saison erneut prüfen.",
+            "hazards": "Ablandiger Nordwind, Badende und Engstellen im markierten Startfenster."
+          },
+          "foil": {
+            "suitability": "eingeschraenkt",
+            "entry": "Gleicher markierter Kite-Korridor. Tiefe vor dem Aufsteigen prüfen.",
+            "local_rules": "Sommer 2026: 1. Juni bis 18. September, werktags 15–19 Uhr außer Feiertagen. Anmeldung, Haftpflicht und Kennzeichnungsweste nach Zonenregeln. Freigabe und Zeiten jeder Saison erneut prüfen.",
+            "notes": "Kitefoil ist ausdrücklich Teil der Zonenregeln. Keine belastbare Mindesttiefe am Zugang."
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Amtlicher Name des Strandabschnitts La Pineda in Castelldefels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "La Pineda kann auch Vila-seca bezeichnen. Castelldefels hält die Orte auseinander.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Büro gegenüber Passeig Marítim 159–161, Carrer 9 bis 9 bis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Behördlich ausgewiesene Kitezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Regulierter Korridor mit Betreiberbüro und dokumentierter Thermik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kitezone mit Büro zwischen Carrer 9 und Carrer 9 bis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Designated kite zone between Carrer 9 and Carrer 9 bis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Regelt Sommerbetrieb, Abtrennung vom Badebereich und Weste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sets summer operating restrictions, separation and visibility rules.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Büro und Startzone zwischen Carrer 9 und Carrer 9 bis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://www.castelldefels.org/platges/platges-esportives/kitesurf",
+          "title": "Kitezone, Anmeldung und Lage des Büros",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Start und Landung auf den kontrollierten Strandstreifen beschränkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302177646/8216FB2894D0BA89DAE41B8B6C95B377#page=2",
+          "title": "Ausschreibung für den geregelten Betrieb 2026",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sommertermine 1. Juni bis 18. September, 15–19 Uhr, Werktags und Ausnahmen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.local_rules",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302177646/8216FB2894D0BA89DAE41B8B6C95B377#page=2",
+          "title": "Ausschreibung für den geregelten Betrieb 2026",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Zeitfenster für den zonengebundenen Betrieb 2026.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302177646/8216FB2894D0BA89DAE41B8B6C95B377#page=2",
+          "title": "Ausschreibung für den geregelten Betrieb 2026",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Ausnahmen, letzte Einfahrt und Uhrzeit zur Räumung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302177646/8216FB2894D0BA89DAE41B8B6C95B377#page=2",
+          "title": "Ausschreibung für den geregelten Betrieb 2026",
+          "publisher": "Ajuntament de Castelldefels",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Operating hours and exceptions, last entry and end of session.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://www.castelldefels.org/ca/recursos/recursos-platges-castelldefels/resolucio-autoritzacio-pla-usos-2026.pdf#page=17",
+          "title": "Genehmigung des Küstenplans 2026",
+          "publisher": "Generalitat de Catalunya",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kite-Korridor CA-104 amtlich genehmigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.castelldefels.org/ca/recursos/recursos-platges-castelldefels/resolucio-autoritzacio-pla-usos-2026.pdf#page=17",
+          "title": "Genehmigung des Küstenplans 2026",
+          "publisher": "Generalitat de Catalunya",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Nutzung des Korridors CA-104 für Kitesurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=1.974,41.260,1.984,41.268&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Pineda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sandseitig in der kartierten Zone zwischen den beiden amtlich benannten Straßen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=1.974,41.260,1.984,41.268&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Pineda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Strandachse annähernd Ost–West, Wasser südlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=1.974,41.260,1.984,41.268&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Pineda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Zusammenhängende Sandfläche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=1.974,41.260,1.984,41.268&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Pineda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Offenes Mittelmeer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/?mlat=41.26444&mlon=1.97910#map=19/41.26444/1.97910",
+          "title": "Kartierter Startbereich",
+          "publisher": "OpenStreetMap contributors",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Strandpunkt liegt innerhalb der in OpenStreetMap als Kitesurf markierten Fläche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://mojokite.com/en/school/kitesurf-beaches.php",
+          "title": "Lokaler Anbieter und Wind",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Anbieter bestätigt Kurse am Hauptrevier Castelldefels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://mojokite.com/en/school/kitesurf-beaches.php",
+          "title": "Lokaler Anbieter und Wind",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "SW-Garbí mit Nachmittagsthermik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://mojokite.com/en/school/kitesurf-beaches.php",
+          "title": "Lokaler Anbieter und Wind",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Thermik im Frühjahr, Garbí aus Südwest am Nachmittag.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://mojokite.com/en/school/kitesurf-beaches.php",
+          "title": "Lokaler Anbieter und Wind",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Thermal southwesterly Garbí on spring afternoons.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sociedaddelviento.com/en/spots/castelldefels/",
+          "title": "Revierprofil Castelldefels",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Windwellen und Chop bei Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ventosurf.com/spot/castelldefels",
+          "title": "Winde relativ zum Ufer",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Nordwind ablandig, SW schräg auflandig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ventosurf.com/spot/castelldefels",
+          "title": "Winde relativ zum Ufer",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Northerly wind blows offshore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://www.mojokite.com/en/school/kitesurf-summer.php",
+          "title": "Kitezone 2026 aus Sicht des Anbieters",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Twintip als eigene Variante im zonengebundenen Betrieb vorgesehen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.mojokite.com/en/school/kitesurf-summer.php",
+          "title": "Kitezone 2026 aus Sicht des Anbieters",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Haftpflicht, Anmeldung und Kennzeichnungsweste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.suitability",
+          "url": "https://www.mojokite.com/en/school/kitesurf-summer.php",
+          "title": "Kitezone 2026 aus Sicht des Anbieters",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kitefoil wird ausdrücklich geregelt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.entry",
+          "url": "https://www.mojokite.com/en/school/kitesurf-summer.php",
+          "title": "Kitezone 2026 aus Sicht des Anbieters",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Markierter Korridor für alle erlaubten Kitevarianten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.notes",
+          "url": "https://www.mojokite.com/en/school/kitesurf-summer.php",
+          "title": "Kitezone 2026 aus Sicht des Anbieters",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kitefoil mit eigenem Windgrenzwert, keine Ufertiefe genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.local_rules",
+          "url": "https://www.mojokite.com/en/school/kitesurf-summer.php",
+          "title": "Kitezone 2026 aus Sicht des Anbieters",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kitefoil als ausgewiesene Variante unter den Regeln der Zone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.mojokite.com/en/school/kitesurf-summer.php",
+          "title": "Kitezone 2026 aus Sicht des Anbieters",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Aufbauplatz und Ein-/Ausstiegskorridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.mojokite.com/en/school/kitesurf-summer.php",
+          "title": "Kitezone 2026 aus Sicht des Anbieters",
+          "publisher": "Mojokite",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Equipment setup area and a corridor for entering and leaving the water.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,367 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "costa-brava-pals-platja-del-grau",
+        "name": "Pals – Platja del Grau",
+        "region_slug": "costa-brava",
+        "location": [
+          3.19739,
+          42.00086
+        ],
+        "facing": 75,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NE",
+          "E",
+          "SE"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz del Grau direkt am Passeig del Mar."
+          },
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true,
+            "note": "Strandlokal am Zugang Passeig del Mar laut Gemeinde."
+          },
+          "school": {
+            "available": true,
+            "note": "Segelclub und Wassersportangebote an der Platja del Grau. Aktuelle Windsurfkurse beim Anbieter prüfen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Platja del Grau",
+            "Platja del Grau de Pals",
+            "Playa del Grau"
+          ],
+          "description": "Platja del Grau ist der nördliche Abschnitt des langen Sandstrandes von Pals an der Costa Brava. Der Strand öffnet sich nach Ostnordost. Tramuntana aus Nord kommt seitlich über den Strand und baut Kabbel auf. Östlicher Llevant weht vom Meer und kann Brandung bringen. Der Revierführer beschreibt Tramuntana vor allem von Februar bis April, während Llevant zu verschiedenen Jahreszeiten auftritt. Der Zugang führt vom Parkplatz am Passeig del Mar auf den Sand neben dem Wassersportbereich. Am Strand gibt es Duschen, Toiletten und ein Strandlokal.",
+          "description_en": "Platja del Grau is the northern section of Pals’ long sandy beach on the Costa Brava. The beach opens east-northeast. The northerly Tramuntana blows along the beach and builds chop. An easterly Llevant comes in off the sea and can bring breaking waves. The local guide reports that Tramuntana is most common from February to April, while Llevant can occur in different seasons. The car park at Passeig del Mar leads onto the sand beside the watersports area. The beach has showers, toilets and a snack bar.",
+          "safety_notice": "Über dem Sand kann sich Brandung aufbauen, bei kräftiger Tramuntana werden für einzelne Abschnitte starke Strömungen beschrieben. Der Bereich am Parkplatz und vor dem Campingplatz ist im Sommer stark besucht. Auf Badende, Freiwasserschwimmer und Segelboote achten. Für den Ein- und Ausstieg die örtliche Kanalmarkierung und Strandflaggen beachten. West- bis Südwestwind kann ablandig sein.",
+          "safety_notice_en": "Waves can break over the sand, and strong currents are reported in parts of the beach in a strong Tramuntana. The area by the car park and campsite gets busy in summer. Watch for bathers, open-water swimmers and sailing boats. Follow local channel markers and beach flags when entering and leaving the water. Winds from west to southwest can be offshore."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride",
+              "wave_riding"
+            ],
+            "entry": "Sandzugang vom Passeig del Mar an der Platja del Grau. Markierung des Wassersportkanals vor Ort prüfen.",
+            "hazards": "Brandung bei Llevant, Strömungen in Teilabschnitten, Sommerbadebetrieb, Segelboote und seitlich ablandige West- bis Südwestwinde.",
+            "local_rules": "Badebetonnung und markierte Ein- und Ausfahrt beachten."
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.visitpals.com/ca/descobrir/platges/platja-del-grau/",
+          "title": "Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Amtliches Profil der Platja del Grau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.visitpals.com/ca/descobrir/platges/platja-del-grau/",
+          "title": "Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Platja del Grau, nördlicher Abschnitt von Pals.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.visitpals.com/ca/descobrir/platges/platja-del-grau/",
+          "title": "Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Mittelmeer an der Costa Brava.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.visitpals.com/ca/descobrir/platges/platja-del-grau/",
+          "title": "Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.visitpals.com/ca/descobrir/platges/platja-del-grau/",
+          "title": "Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Parkplatz an der Platja del Grau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.visitpals.com/ca/descobrir/platges/platja-del-grau/",
+          "title": "Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Duschen an der Platja del Grau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.visitpals.com/ca/descobrir/platges/platja-del-grau/",
+          "title": "Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "WC an der Platja del Grau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.visitpals.com/ca/descobrir/platges/platja-del-grau/",
+          "title": "Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Strandlage, Sandzugang und Infrastruktur.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.visitpals.com/ca/descobrir/platges/platja-del-grau/",
+          "title": "Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Beach location, sandy access and facilities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.visitpals.com/ca/que-fer/esports-nautics/",
+          "title": "Esports nàutics",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Windsurf ausdrücklich für die Strände, insbesondere Platja del Grau, genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.visitpals.com/ca/que-fer/esports-nautics/",
+          "title": "Esports nàutics",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Amtlicher Revierüberblick nennt u. a. Tramuntana, Gregal und Xaloc.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.visitpals.com/ca/que-fer/esports-nautics/",
+          "title": "Esports nàutics",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Betonnte Badezonen und Bootskorridore sowie Freiwassertraining.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.visitpals.com/ca/que-fer/esports-nautics/",
+          "title": "Esports nàutics",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Betonnung sowie Wassersport und Freiwassertraining.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.visitpals.com/ca/que-fer/esports-nautics/",
+          "title": "Esports nàutics",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Buoyed zones and shared use by watersports and open-water swimmers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302735444/944F646553EAD2E2481A812F643FCB67#page=7",
+          "title": "Servei de prevenció, vigilància i socorrisme – Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Guingueta links vom Zugang Passeig del Mar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302735444/944F646553EAD2E2481A812F643FCB67#page=7",
+          "title": "Servei de prevenció, vigilància i socorrisme – Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Segelangebote rechts vom Zugang Passeig del Mar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302735444/944F646553EAD2E2481A812F643FCB67#page=7",
+          "title": "Servei de prevenció, vigilància i socorrisme – Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Sehr nah am Strandzugang des Passeig del Mar liegen Segel- und Wassersportaktivitäten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302735444/944F646553EAD2E2481A812F643FCB67#page=7",
+          "title": "Servei de prevenció, vigilància i socorrisme – Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Hohe Auslastung vor Platja Brava und am Parkplatz, Segelaktivitäten am Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/302735444/944F646553EAD2E2481A812F643FCB67#page=7",
+          "title": "Servei de prevenció, vigilància i socorrisme – Platja del Grau",
+          "publisher": "Ajuntament de Pals",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "High summer occupancy by Platja Brava and the car park, sailing activity near the entrance.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.188,41.984,3.211,42.005&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Passeig del Mar und der Platja del Grau",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Sandzugang vor den nautischen Aktivitäten am Ende des Passeig del Mar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.188,41.984,3.211,42.005&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Passeig del Mar und der Platja del Grau",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Ufernormale am Einstiegsabschnitt ungefähr 75°, aus dem Luftbild.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Kabbel bei Tramuntana, Wellen bei Llevant.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Nord und Ost als Hauptwindrichtungen für den Grau-Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Freeride bei Tramuntana und Wellen bei Llevant.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Mindestniveau Intermediate im Revierführer, als Advanced modelliert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Seitliche Tramuntana und Llevantwelle an einem breiten Sandstrand. Redaktionell Worth a Trip.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Wasser und Bedingungen bei Tramuntana und Llevant, Saison.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Water state and conditions in Tramuntana and Llevant, season.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Starke Strömungen in einzelnen Strandabschnitten und ablandige West-/Südwestwinde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Strong currents in some sections and offshore west to southwest winds.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://sociedaddelviento.com/spots/pals-platja-del-grau/",
+          "title": "Platja de Pals (El Grau)",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:46:03+01:00",
+          "note": "Brandung, Strömung und ablandige Windrichtungen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

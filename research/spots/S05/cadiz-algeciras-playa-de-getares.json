@@ -1,0 +1,350 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cadiz-algeciras-playa-de-getares",
+        "name": "Algeciras – Playa de Getares",
+        "region_slug": "cadiz-andalucia",
+        "location": [
+          -5.44348,
+          36.09477
+        ],
+        "facing": 100,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "E"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie an der Strandpromenade."
+          },
+          "school": {
+            "available": true,
+            "note": "Velair bietet Windsurfkurse direkt an der Playa de Getares an."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Getares",
+            "Playa de Getares",
+            "Playa Getares–San García"
+          ],
+          "description": "Getares ist ein Sandstrand im Süden von Algeciras und öffnet sich nach Osten. Levante fällt von der Bucht her ein und erzeugt Kabbel. Bei kräftigem Ostwind baut sich am Sandstrand Brandung auf. Westwind weht vom Land aufs Wasser. Die örtliche Windsurfschule nutzt den Strand an der Promenade beim Río Pícaro und wählt den Wasserzugang nach Wind und Seegang. An der Promenade gibt es Duschen, Toiletten und Gastronomie.",
+          "description_en": "Getares is a sandy beach in southern Algeciras that opens east. The Levante blows in from the bay and creates chop. In a strong easterly, surf builds on the sandy shore. A westerly blows from land out to sea. The local windsurf school uses the beach by the promenade near the Río Pícaro and selects its water access according to wind and sea conditions. There are showers, toilets and places to eat along the seafront.",
+          "safety_notice": "Bei kräftigem Levante auf zunehmende Uferbrandung und Strömung achten. Westwind kann vom Ufer wegtreiben. Bei Bade- und Schulbetrieb auf Schwimmer, Kursteilnehmende und andere Wasserfahrzeuge achten. Vor dem Start die ausgeschilderten Badezonen und den freien Rückweg über den Sand prüfen.",
+          "safety_notice_en": "In a strong Levante, watch for increasing shorebreak and currents. A westerly can carry you away from shore. When bathers and schools are using the beach, look out for swimmers, students and other craft. Before launching, check the signed swimming areas and make sure there is a clear route back onto the sand."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Sandzugang an der Promenade bei der Schule nahe Río Pícaro. Markierte Bereiche und aktuelle Bedingungen prüfen.",
+            "hazards": "Stärkere Uferbrandung bei Levante, ablandiger Westwind, Bade- und Schulbetrieb.",
+            "local_rules": "Die örtliche Windsurfschule legt den Wasserzugang täglich in Abhängigkeit von Bedingungen und Badebetonnung fest."
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.algeciras.es/es/ciudad/naturaleza-y-playas/playa-getares/",
+          "title": "Playa Getares",
+          "publisher": "Ayuntamiento de Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Amtliches Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.algeciras.es/es/ciudad/naturaleza-y-playas/playa-getares/",
+          "title": "Playa Getares",
+          "publisher": "Ayuntamiento de Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Küste bei Algeciras.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.algeciras.es/es/ciudad/naturaleza-y-playas/playa-getares/",
+          "title": "Playa Getares",
+          "publisher": "Ayuntamiento de Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.algeciras.es/es/ciudad/naturaleza-y-playas/playa-getares/",
+          "title": "Playa Getares",
+          "publisher": "Ayuntamiento de Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Getares, Playa de Getares.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.algeciras.es/es/ciudad/naturaleza-y-playas/playa-getares/",
+          "title": "Playa Getares",
+          "publisher": "Ayuntamiento de Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Duschen an der Strandpromenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.algeciras.es/es/ciudad/naturaleza-y-playas/playa-getares/",
+          "title": "Playa Getares",
+          "publisher": "Ayuntamiento de Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Toiletten in den Servicemodulen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.algeciras.es/es/ciudad/naturaleza-y-playas/playa-getares/",
+          "title": "Playa Getares",
+          "publisher": "Ayuntamiento de Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Gastronomie an der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.algeciras.es/es/ciudad/naturaleza-y-playas/playa-getares/",
+          "title": "Playa Getares",
+          "publisher": "Ayuntamiento de Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Strandlage und Ausstattung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.algeciras.es/es/ciudad/naturaleza-y-playas/playa-getares/",
+          "title": "Playa Getares",
+          "publisher": "Ayuntamiento de Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Beach location and facilities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://velair.es/windsurf-tarifa-getares/",
+          "title": "Windsurf en Algeciras, Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Windsurfnutzung direkt bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://velair.es/windsurf-tarifa-getares/",
+          "title": "Windsurf en Algeciras, Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Advanced für eigenständige Nutzung bei aufbauender Uferbrandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://velair.es/windsurf-tarifa-getares/",
+          "title": "Windsurf en Algeciras, Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Dokumentierte Windsurf-Einstiegs- und Freeridebedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://velair.es/windsurf-tarifa-getares/",
+          "title": "Windsurf en Algeciras, Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Windsurf-Ziel für Ostwind mit eigener Infrastruktur in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://velair.es/windsurf-tarifa-getares/",
+          "title": "Windsurf en Algeciras, Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Anbieter unterrichtet direkt an der Playa de Getares.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://velair.es/seguridad/",
+          "title": "Seguridad en Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Starker Levante und zunehmende Brandung, Strömungen und andere Wasserfahrzeuge.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://velair.es/seguridad/",
+          "title": "Seguridad en Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Strong Levante and increasing shorebreak, currents and other craft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://velair.es/seguridad/",
+          "title": "Seguridad en Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Brandung und Strömung bei starkem Ostwind, andere Nutzer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://velair.es/seguridad/",
+          "title": "Seguridad en Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Schule bestimmt Wassersportbereich je nach Wind, Welle, Strömung und Betonnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://velair.es/seguridad/",
+          "title": "Seguridad en Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Tägliche Standortwahl seitens der Schule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://velair.es/seguridad/",
+          "title": "Seguridad en Playa Getares",
+          "publisher": "Velair",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "School selects water access daily.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://cadenaser.com/andalucia/2022/08/24/el-viento-del-surf-en-getares-con-velair-radio-algeciras/",
+          "title": "El viento del surf en Getares con Velair",
+          "publisher": "Radio Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Schulstandort nahe Río Pícaro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://cadenaser.com/andalucia/2022/08/24/el-viento-del-surf-en-getares-con-velair-radio-algeciras/",
+          "title": "El viento del surf en Getares con Velair",
+          "publisher": "Radio Algeciras",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Sandzugang im Schulbereich nahe Río Pícaro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-5.451,36.086,-5.431,36.105&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild der Playa de Getares",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Strandseitiger Orientierungspunkt vor der Schule und abseits des Wasserlaufs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://sociedaddelviento.com/en/spots/getares/",
+          "title": "Getares",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Ost, etwa 100°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://sociedaddelviento.com/en/spots/getares/",
+          "title": "Getares",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Levante aus Ost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sociedaddelviento.com/en/spots/getares/",
+          "title": "Getares",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Kabbel und Brandung bei stärkerem Ostwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://sociedaddelviento.com/en/spots/getares/",
+          "title": "Getares",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Ostwind und ablandige Westkomponente.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://sociedaddelviento.com/en/spots/getares/",
+          "title": "Getares",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Easterlies and offshore westerlies.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://sociedaddelviento.com/en/spots/getares/",
+          "title": "Getares",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Westwind ist ablandig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://sociedaddelviento.com/en/spots/getares/",
+          "title": "Getares",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:27:38+01:00",
+          "note": "Westerlies blow offshore.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

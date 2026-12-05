@@ -1,0 +1,367 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "murcia-la-manga-playa-isla-del-ciervo",
+        "name": "La Manga – Playa Isla del Ciervo",
+        "region_slug": "murcia",
+        "location": [
+          -0.72929,
+          37.66124
+        ],
+        "facing": 195,
+        "sports": [
+          "kitesurf",
+          "windsurf",
+          "wing"
+        ],
+        "water_type": [
+          "lagoon"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "best_wind_directions": [
+          "SW",
+          "WSW",
+          "W"
+        ],
+        "style": [
+          "freeride",
+          "freestyle"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "food": {
+            "available": true,
+            "note": "Strandgastronomie nahe der Dársena Dos Mares."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa Isla del Ciervo",
+            "Playa del Ciervo",
+            "Isla del Ciervo – La Manga"
+          ],
+          "description": "Die Playa Isla del Ciervo liegt an der Lagunenseite von La Manga, südlich des Sporthafens Dos Mares. Vor dem flach abfallenden Sandstrand liegt die Vulkaninsel Isla del Ciervo. In der Lagune bleibt das Wasser oft glatt und bildet bei stärkerem Wind Kabbel. Südwestwind trifft vom Mar Menor auf den Strand und kann im Frühjahr und Herbst thermisch unterstützt werden. Der Zugang liegt bei Kilometer 3 der Gran Vía. Strandlokale liegen in der Nähe des Zugangs.",
+          "description_en": "Playa Isla del Ciervo is on the lagoon side of La Manga, south of the Dos Mares marina. The volcanic island of Isla del Ciervo lies off the gently shelving sandy beach. Lagoon water is often smooth and develops chop as the wind strengthens. The southwesterly crosses the Mar Menor towards the beach and can be helped by thermal winds in spring and autumn. The access is near kilometre 3 of Gran Vía. Beach bars are close to the access point.",
+          "safety_notice": "Im flachen Wasser liegen stellenweise Steine, Schalen und alte Pfahlreste. Vor dem Start den Untergrund abgehen und auf genügend Abstand zur flachen Verbindung Richtung Insel achten. Die Hafenzufahrt von Dos Mares für den Bootsverkehr freihalten. Bei guten Bedingungen kann es am Einstieg und auf dem Wasser voll werden. Ausgewiesene Badebereiche freihalten und die aktuell markierte Ein- und Ausfahrt am Strand prüfen.",
+          "safety_notice_en": "Some shallow sections contain stones, shells and old post stumps. Check the bottom on foot before launching and keep clear of the shallow strip towards the island. Leave the Dos Mares marina entrance clear for boat traffic. The access and the water can get busy in good conditions. Keep out of designated swimming areas and check the currently marked entry and exit on the beach."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride",
+              "freestyle"
+            ],
+            "entry": "Lagunenstrand südlich der Dársena Dos Mares bei Kilometer 3, nur im aktuell ausgewiesenen Bereich starten.",
+            "hazards": "Steine, Muscheln und alte Pfähle im Flachwasser, Bootsverkehr und Betrieb an Strand und Hafen.",
+            "local_rules": "Badebetonnung und markierte Ein- und Ausfahrten nach Strandordnung Cartagena beachten. Saisonale Markierung vor Ort abgleichen."
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Lagunenstrand südlich der Dársena Dos Mares bei Kilometer 3. Wassertiefe und Badebetonnung vor dem Start prüfen.",
+            "hazards": "Untiefen, Steine, Bootsverkehr an der Hafenzufahrt."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/La_Manga_del_Mar_Menor_vista_desde_el_club_Dos_Mares.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:La_Manga_del_Mar_Menor_vista_desde_el_club_Dos_Mares.JPG",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "David Checa Fenol",
+          "delivery": "hotlinked",
+          "width": 6000,
+          "height": 4000,
+          "focal": {
+            "x": 50,
+            "y": 42
+          },
+          "focal_mobile": {
+            "x": 45,
+            "y": 40
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T01:22:11+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-isla-del-ciervo-15736/",
+          "title": "Playa Isla del Ciervo",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Amtliches Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-isla-del-ciervo-15736/",
+          "title": "Playa Isla del Ciervo",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Lagune Mar Menor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-isla-del-ciervo-15736/",
+          "title": "Playa Isla del Ciervo",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Feiner Sand am flach abfallenden Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-isla-del-ciervo-15736/",
+          "title": "Playa Isla del Ciervo",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Kite, Windsurf und Wingfoil für die Playa Isla del Ciervo genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-isla-del-ciervo-15736/",
+          "title": "Playa Isla del Ciervo",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Playa Isla del Ciervo, La Manga.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-isla-del-ciervo-15736/",
+          "title": "Playa Isla del Ciervo",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Lagunenstrand, sandiger Grund und ruhiges Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.turismoregiondemurcia.es/es/playa/playa-isla-del-ciervo-15736/",
+          "title": "Playa Isla del Ciervo",
+          "publisher": "Turismo Región de Murcia",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Lagoon beach, sandy bottom and calm water.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.743,37.655,-0.722,37.669&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Lagunenstrandes",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Punkt am Sandabschnitt südlich der Dársena Dos Mares, unmittelbar an der Strandzufahrt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.743,37.655,-0.722,37.669&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Lagunenstrandes",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Zentraler Uferabschnitt vor der Dársena ungefähr 195°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.743,37.655,-0.722,37.669&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Lagunenstrandes",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Hafenzufahrt, Molen und flache Verbindung zur Insel sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.743,37.655,-0.722,37.669&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Lagunenstrandes",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Marina entrance, breakwater and shallow strip towards the island visible.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://buscokite.com/spot-kitesurf-la-manga/",
+          "title": "Kitesurf La Manga del Mar Menor",
+          "publisher": "Buscokite",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Südwest thermisch geprägt. West kann genutzt werden, mit stärkerer Böigkeit.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://buscokite.com/spot-kitesurf-la-manga/",
+          "title": "Kitesurf La Manga del Mar Menor",
+          "publisher": "Buscokite",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Freeride und flaches Wasser für Freestyle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://buscokite.com/spot-kitesurf-la-manga/",
+          "title": "Kitesurf La Manga del Mar Menor",
+          "publisher": "Buscokite",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Flachwasser der Lagunenseite und thermischer Südwest als reisebegründende Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://buscokite.com/spot-kitesurf-la-manga/",
+          "title": "Kitesurf La Manga del Mar Menor",
+          "publisher": "Buscokite",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Gastronomie neben dem Einstieg dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://buscokite.com/spot-kitesurf-la-manga/",
+          "title": "Kitesurf La Manga del Mar Menor",
+          "publisher": "Buscokite",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Lan­gu­nenseite bei Kilometer 3 in der Nähe von Dos Mares.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://buscokite.com/spot-kitesurf-la-manga/",
+          "title": "Kitesurf La Manga del Mar Menor",
+          "publisher": "Buscokite",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Zugang, Saison und Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://buscokite.com/spot-kitesurf-la-manga/",
+          "title": "Kitesurf La Manga del Mar Menor",
+          "publisher": "Buscokite",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Access, season and wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://kiteinsider.com/spots/isla-del-ciervo-spain",
+          "title": "Isla del Ciervo – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Stellenweise Steine und feste Hindernisse unter Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://kiteinsider.com/spots/isla-del-ciervo-spain",
+          "title": "Isla del Ciervo – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Glatte Lagune mit Kabbel bei mehr Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://kiteinsider.com/spots/isla-del-ciervo-spain",
+          "title": "Isla del Ciervo – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Advanced für eigenständige Nutzung angesichts Hindernissen und gemeinsamem Einstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteinsider.com/spots/isla-del-ciervo-spain",
+          "title": "Isla del Ciervo – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Steine, Muscheln, Pfahlreste und Andrang bei Thermik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://kiteinsider.com/spots/isla-del-ciervo-spain",
+          "title": "Isla del Ciervo – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Stones, shells, old posts and busy thermal sessions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://kiteinsider.com/spots/isla-del-ciervo-spain",
+          "title": "Isla del Ciervo – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Hindernisse im Flachwasser, Betrieb am Einstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://kiteinsider.com/spots/isla-del-ciervo-spain",
+          "title": "Isla del Ciervo – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Flacher Lagunensand südlich der Dársena.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.cartagena.es/gestion/documentos/acuerdosynormativas/59259.pdf#page=4",
+          "title": "Ordenanza de uso y aprovechamiento de playas",
+          "publisher": "Ayuntamiento de Cartagena",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Art. 11 regelt betonnte Kanäle und Badebereiche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.cartagena.es/gestion/documentos/acuerdosynormativas/59259.pdf#page=4",
+          "title": "Ordenanza de uso y aprovechamiento de playas",
+          "publisher": "Ayuntamiento de Cartagena",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Badebereiche und vor Ort gekennzeichnete Zugänge beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.cartagena.es/gestion/documentos/acuerdosynormativas/59259.pdf#page=4",
+          "title": "Ordenanza de uso y aprovechamiento de playas",
+          "publisher": "Ayuntamiento de Cartagena",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Observe bathing areas and signed access on site.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:La_Manga_del_Mar_Menor_vista_desde_el_club_Dos_Mares.JPG",
+          "title": "La Manga del Mar Menor vista desde el club Dos Mares",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T01:22:59+01:00",
+          "note": "Historische Lagunenansicht vom Club Dos Mares. David Checa Fenol, CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}
