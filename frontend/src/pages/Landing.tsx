@@ -9,7 +9,6 @@ import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
 import LandingFilters from "../components/LandingFilters";
 import { useLandingSpots, useSpots } from "../lib/hooks";
-import { countryName } from "../lib/flags";
 import { MapIcon } from "../lib/icons";
 import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
@@ -63,7 +62,6 @@ export default function Landing() {
   // Global landing filters (opened from the "Filter" panel, top-right). "" = no
   // constraint on that axis; sort defaults to "recommended".
   const [filterSport, setFilterSport] = useState<string>("");
-  const [filterCountry, setFilterCountry] = useState<string>("");
   const [filterLevel, setFilterLevel] = useState<string>("");
   const [sortMode, setSortMode] = useState<SortMode>("recommended");
   // Signed-in only: rank like a logged-out visitor (ignore the rider profile).
@@ -95,9 +93,10 @@ export default function Landing() {
   // opening: the visitor stays exactly where they were and, on close, keeps
   // scrolling from that same point.
   const [searchOpen, setSearchOpen] = useState(false);
-  // Mobile: once the hero search pill reaches the header line it must vanish —
-  // the docked header lupe takes over — instead of scrolling up over the fixed
-  // bar. Triggered at the same sentinel/point as the header hardening.
+  // Once the hero search reaches the header line it hands over to the header:
+  // it folds into the lupe (mobile) / compact pill (desktop) instead of
+  // scrolling up over the fixed bar. The header reports its single dock point
+  // (`onDockedChange`), so the hide and the fold start in the same commit.
   const [heroSearchDocked, setHeroSearchDocked] = useState(false);
   const [mobileSearchLoaded, setMobileSearchLoaded] = useState(false);
   const mobileSearchTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -125,27 +124,12 @@ export default function Landing() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Mobile only: watch the same header sentinel and fade the hero search pill
-  // out the moment it reaches the header line, so it disappears into the
-  // hardening bar (which shows the lupe) instead of scrolling up over it.
-  useEffect(() => {
-    const nativeTouch = window.matchMedia("(pointer: coarse) and (hover: none)").matches;
-    if (!nativeTouch || !("IntersectionObserver" in window)) return;
-    const sentinel = document.querySelector<HTMLElement>("[data-landing-header-sentinel]");
-    if (!sentinel) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setHeroSearchDocked(!entry.isIntersecting),
-      { rootMargin: "-84px 0px 0px 0px", threshold: 0 },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, []);
   // First paint is a bounded bundle: 24 alphabetic cards plus any curated hero
   // records. The 500-row catalogue is fetched only after the visitor asks to
   // browse/filter/sort it, keeping payload, DB serialization and React work off
   // the critical path.
   const landing = useLandingSpots();
-  const anyFilterActive = Boolean(filterSport) || Boolean(filterCountry) || Boolean(filterLevel);
+  const anyFilterActive = Boolean(filterSport) || Boolean(filterLevel);
   const fullCatalogueEnabled = browseAll || anyFilterActive || sortMode === "az";
   const fullCatalogue = useSpots({ limit: 500 }, fullCatalogueEnabled);
   const spots = useMemo(
@@ -156,30 +140,19 @@ export default function Landing() {
   const spotsLoading = landing.loading || (fullCatalogueEnabled && fullCatalogue.loading && !fullCatalogue.data);
   const spotsError = spots.length === 0 ? (landing.error ?? fullCatalogue.error) : undefined;
   const reloadSpots = fullCatalogueEnabled ? fullCatalogue.reload : landing.reload;
-  // Land options for the filter panel: distinct countries present in the loaded
-  // catalogue, sorted by their display name.
-  const countryOptions = useMemo(() => {
-    const seen = new Map<string, string>();
-    for (const spot of spots) {
-      const code = spot.regionCountry;
-      if (code && !seen.has(code)) seen.set(code, countryName(code) ?? code);
-    }
-    return [...seen.entries()]
-      .map(([code, name]) => ({ code, name }))
-      .sort((a, b) => a.name.localeCompare(b.name, "de"));
-  }, [spots]);
-
-  // "Alle Spots" grid honours the global filters: sport membership + land +
-  // level, then sort (recommended = catalogue order, or A–Z by name).
+  // "Alle Spots" grid honours the global filters: sport membership + level,
+  // then sort (recommended = catalogue order, or A–Z by name).
   const gridSpots = useMemo(() => {
     let list = spots;
     if (filterSport) list = list.filter((spot) => (spot.sports ?? []).includes(filterSport));
-    if (filterCountry) list = list.filter((spot) => spot.regionCountry === filterCountry);
     if (filterLevel) list = list.filter((spot) => (spot.level ?? []).includes(filterLevel));
     if (sortMode === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "de"));
     return list;
-  }, [spots, filterSport, filterCountry, filterLevel, sortMode]);
+  }, [spots, filterSport, filterLevel, sortMode]);
   const visibleSpots = gridSpots.slice(0, visibleSpotLimit);
+  // Count for the filter dialog's confirm button: exact once the full catalogue
+  // backs the grid, the catalogue total otherwise, unknown while loading.
+  const filterResultCount = spotsLoading ? null : fullCatalogueEnabled ? gridSpots.length : catalogueTotal;
 
   // Reveal the next batch off the main thread so the tap (and each subsequent
   // scroll step) stays responsive even while dozens of cards mount.
@@ -211,7 +184,7 @@ export default function Landing() {
     // only (see index.css) — the start page's dark type is the switch blue,
     // every other page keeps the warm near-black.
     <div className="landing-ink relative">
-      <LandingHeader sticky showMenu onMobileSearch={openSearch} />
+      <LandingHeader sticky showMenu onMobileSearch={openSearch} onDockedChange={setHeroSearchDocked} />
 
       {/* 1 — Hero screen. The hero image sits at z-0 (a positioned descendant, so
           it paints above the page's white background but below the search bar).
@@ -224,7 +197,7 @@ export default function Landing() {
           zoom-in) and the page stops reflowing every scroll frame (no stutter).
           The old `dvh` recalculated continuously as the chrome animated. */}
       <section className="relative flex min-h-[92svh] flex-col overflow-hidden sm:min-h-[100svh]">
-        <LandingHero spots={spots} />
+        <LandingHero spots={spots} ready={Boolean(landing.data)} />
 
         <h1 className="sr-only">
           surfwind data · die beste Sammlung von Surfspots und Windspots
@@ -238,9 +211,11 @@ export default function Landing() {
         <div className="flex justify-center px-4 pb-32 sm:absolute sm:inset-0 sm:items-center sm:px-6 sm:pb-0">
           <div id="landing-search" className="relative z-modal w-full max-w-content">
             <span data-landing-header-sentinel aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" />
-            {/* Mobile pill; hidden (kept in layout) while the sheet is open. It
-                disappears immediately at the header line so it cannot overlap it. */}
+            {/* Mobile pill; hidden (kept in layout) while the sheet is open. At
+                the header line it disappears at once and an inert copy folds
+                into the header lupe (`data-landing-search-fold`, LandingHeader). */}
             <div
+              data-landing-search-fold
               className={`sm:hidden ${searchOpen ? "invisible" : ""} ${
                 heroSearchDocked
                   ? "invisible pointer-events-none opacity-0"
@@ -249,7 +224,13 @@ export default function Landing() {
             >
               <MobileSearchTrigger onClick={openSearch} />
             </div>
-            <div className="hidden sm:block">
+            {/* Desktop bar: same hand-off, folding into the header pill. */}
+            <div
+              data-landing-search-fold
+              className={`hidden sm:block ${
+                heroSearchDocked ? "invisible pointer-events-none" : ""
+              }`}
+            >
               {desktopSearch && (
                 <Suspense fallback={<div aria-hidden className="h-14 w-full rounded-card bg-surface/90 shadow-float" />}>
                   <SearchBar />
@@ -278,9 +259,9 @@ export default function Landing() {
           {/* Header row: the first-row heading (recommended mode) on the left
               and the filter icon on the right, on the same line. In A–Z mode the
               ranked rows are hidden, so only the filter icon remains. The single
-              "Filter" button opens a panel with sort + sport + land + level (+ a
+              "Filter" button opens a centred dialog with sort + sport + level (+ a
               personalization toggle when signed in). Sport applies to the rows
-              and the "Alle Spots" grid; land/level narrow the grid. */}
+              and the "Alle Spots" grid; level narrows the grid. */}
           <div className="mb-6 flex min-h-11 items-center justify-between gap-4">
             {showRows && currentRecommendationsVisible ? (
               <h2 className="text-lead font-semibold text-ink">
@@ -306,18 +287,15 @@ export default function Landing() {
                 onSort={setSortMode}
                 sport={filterSport}
                 onSport={setFilterSport}
-                country={filterCountry}
-                onCountry={setFilterCountry}
-                countries={countryOptions}
                 level={filterLevel}
                 onLevel={setFilterLevel}
+                resultCount={filterResultCount}
                 showPersonalization={Boolean(user)}
                 ignorePersonalization={ignorePersonalization}
                 onIgnorePersonalization={setIgnorePersonalization}
                 onReset={() => {
                   setSortMode("recommended");
                   setFilterSport("");
-                  setFilterCountry("");
                   setFilterLevel("");
                 }}
               />

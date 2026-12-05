@@ -18,6 +18,7 @@ import { useRegions, useSpots } from "../lib/hooks";
 import {
   buildSearchParams,
   loadSearchDraft,
+  rankNameMatches,
   saveSearchDraft,
   whenLabel,
   type SearchValue,
@@ -111,8 +112,7 @@ export default function SearchBar({
   );
   const spotItems = useMemo<WhereItem[]>(
     () =>
-      (spots ?? [])
-        .filter((s) => !q || s.name.toLowerCase().includes(q))
+      rankNameMatches(spots ?? [], q, (s) => s.name)
         .slice(0, 6)
         .map((s) => ({
           key: s.id,
@@ -128,8 +128,7 @@ export default function SearchBar({
   );
   const regionItems = useMemo<WhereItem[]>(
     () =>
-      (regions ?? [])
-        .filter((r) => !q || r.name.toLowerCase().includes(q))
+      rankNameMatches(regions ?? [], q, (r) => r.name)
         .slice(0, 6)
         .map((r) => ({
           key: r.id,
@@ -334,6 +333,7 @@ export default function SearchBar({
           }`}
         >
           <span
+            data-fold-label
             className={`flex-1 truncate text-body ${
               summary ? "font-medium text-ink" : "text-muted"
             }`}

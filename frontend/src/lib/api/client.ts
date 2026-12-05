@@ -47,7 +47,11 @@ export function publicApiErrorMessage(status: number, fallback?: string | null):
 }
 
 const REQUEST_TIMEOUT_MS = 15_000;
-type RequestOptions = RequestInit & { timeoutMs?: number };
+type RequestOptions = RequestInit & {
+  timeoutMs?: number;
+  /** Public shared reads must not carry Authorization and bypass the CDN. */
+  auth?: "auto" | "omit";
+};
 
 function cookieValue(name: string): string | undefined {
   return document.cookie
@@ -75,7 +79,7 @@ export function addAuthHeaders(path: string, method: string, headers: Record<str
 }
 
 export async function request<T>(path: string, init?: RequestOptions): Promise<T> {
-  const { timeoutMs = REQUEST_TIMEOUT_MS, ...fetchInit } = init ?? {};
+  const { timeoutMs = REQUEST_TIMEOUT_MS, auth = "auto", ...fetchInit } = init ?? {};
   const headers: Record<string, string> = {
     ...(fetchInit.body && !(fetchInit.body instanceof FormData)
       ? { "Content-Type": "application/json" }
@@ -83,7 +87,7 @@ export async function request<T>(path: string, init?: RequestOptions): Promise<T
     ...((fetchInit.headers as Record<string, string>) || {}),
   };
   const method = (fetchInit.method ?? "GET").toUpperCase();
-  addAuthHeaders(path, method, headers);
+  if (auth === "auto") addAuthHeaders(path, method, headers);
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);

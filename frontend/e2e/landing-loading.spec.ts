@@ -76,7 +76,11 @@ test("hero search remains fully visible when opened after scrolling", async ({ p
   });
 
   await page.goto("/");
-  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.42));
+  // Scrolled, but the bar is still below the header line: past it, the bar
+  // has already folded into the header pill (see the fold test below).
+  const sentinelBox = await page.locator("[data-landing-header-sentinel]").boundingBox();
+  expect(sentinelBox).not.toBeNull();
+  await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 120));
   await page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" }).click();
 
   const stack = page.getByTestId("desktop-search-stack");
@@ -155,4 +159,43 @@ test("mobile hero search disappears at the header boundary", async ({ page }, te
   const wordmark = page.locator("[data-landing-wordmark-glider]");
   await expect(wordmark).toHaveCSS("transform", "none");
   await expect(wordmark.locator(".wordmark").first()).toHaveCSS("font-size", "19px");
+
+  // The pill folds into the header lupe, which shows once the fold has landed;
+  // the temporary copy is gone again.
+  await expect(page.getByRole("button", { name: "Suche öffnen" })).toHaveCSS("opacity", "1");
+  await expect(page.locator("[data-landing-search-fold-ghost]")).toHaveCount(0);
+});
+
+test("desktop hero search folds into the header pill", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes("mobile"), "Desktop folds into the compact header pill");
+
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/spots/landing") {
+      return route.fulfill({ json: { spots: spots.slice(0, 24), total: spots.length, version: "t-1" } });
+    }
+    if (url.pathname === "/spots") return route.fulfill({ json: spots });
+    if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
+      return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
+    }
+    return route.fulfill({ json: [] });
+  });
+
+  await page.goto("/");
+  const heroTrigger = page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" });
+  await expect(heroTrigger).toBeVisible();
+  const sentinelBox = await page.locator("[data-landing-header-sentinel]").boundingBox();
+  expect(sentinelBox).not.toBeNull();
+
+  await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 40));
+  await expect(heroTrigger).toBeHidden();
+  const headerPill = page.locator("header").getByRole("button", { name: "Suchen", exact: true });
+  await expect(headerPill).toBeVisible();
+  await expect(headerPill.locator("xpath=..")).toHaveCSS("opacity", "1");
+  await expect(page.locator("[data-landing-search-fold-ghost]")).toHaveCount(0);
+
+  // Back on the hero: the bar returns at once and the header pill unmounts.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(heroTrigger).toBeVisible();
+  await expect(headerPill).toHaveCount(0);
 });

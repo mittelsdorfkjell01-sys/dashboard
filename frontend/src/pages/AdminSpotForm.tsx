@@ -823,7 +823,6 @@ export default function AdminSpotForm() {
                 <option value="">— noch nicht eingeordnet —</option>
                 <option value="world_class">World Class</option>
                 <option value="worth_trip">Eine Reise wert</option>
-                <option value="worth_checking_out">Entdecken lohnt sich</option>
               </select>
             </Field>
           </CollapsibleSection>

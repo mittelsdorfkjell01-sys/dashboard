@@ -70,6 +70,31 @@ export function saveSearchDraft(
   }
 }
 
+/** Place suggestions for a typed query, direct hits first.
+ *
+ * Keeps every name containing the query (case-insensitive) and orders them
+ * exact name → name starts with it → a word starts with it → contains it; the
+ * incoming order (the catalogue's alphabetical one) breaks ties. Without this a
+ * typed "Stein" listed "Steinwarder" above the spot actually called "Stein".
+ * An empty query returns the items unchanged.
+ */
+export function rankNameMatches<T>(items: readonly T[], query: string, name: (item: T) => string): T[] {
+  const q = query.trim().toLowerCase();
+  if (!q) return [...items];
+  const tier = (value: string): number => {
+    const n = value.toLowerCase();
+    if (n === q) return 0;
+    if (n.startsWith(q)) return 1;
+    if (n.split(/[\s\-–—/(),]+/).some((word) => word.startsWith(q))) return 2;
+    return n.includes(q) ? 3 : -1;
+  };
+  return items
+    .map((item, index) => ({ item, index, rank: tier(name(item)) }))
+    .filter((entry) => entry.rank >= 0)
+    .sort((a, b) => a.rank - b.rank || a.index - b.index)
+    .map((entry) => entry.item);
+}
+
 /** Whether the place axis is left open ("egal wo" / no concrete place). */
 export function isPlaceOpen(v: SearchValue): boolean {
   return v.whereOpen || (!v.whereSel && !v.whereText.trim());

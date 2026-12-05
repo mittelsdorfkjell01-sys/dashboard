@@ -89,3 +89,57 @@ describe("orderLandingHeroSlides", () => {
     expect(ordered.map((item) => item.id).sort()).toEqual(["hosted", "remote"]);
   });
 });
+
+describe("LandingHero with the static boot photo", () => {
+  // landing.html paints a fixed Baleal photo before React mounts. It may only
+  // bridge loading; the admin selection must take over afterwards.
+  const selected = spot("selected", {
+    name: "Gewählt",
+    heroReel: true,
+    heroDelivery: "hotlinked",
+    hero: "https://images.unsplash.com/photo-selected",
+    heroCredit: { provider: "unsplash" } as Spot["heroCredit"],
+  });
+
+  async function renderWithBoot(props: { spots: Spot[]; ready: boolean }) {
+    const { renderToStaticMarkup } = await import("react-dom/server");
+    const { MemoryRouter } = await import("react-router-dom");
+    const { default: LandingHero } = await import("../LandingHero");
+    const g = globalThis as Record<string, unknown>;
+    const previous = { document: g.document, localStorage: g.localStorage };
+    g.document = { getElementById: (id: string) => (id === "landing-boot-hero" ? {} : null) };
+    g.localStorage = { getItem: () => null, setItem: () => undefined };
+    try {
+      return renderToStaticMarkup(
+        <MemoryRouter>
+          <LandingHero {...props} />
+        </MemoryRouter>,
+      );
+    } finally {
+      g.document = previous.document;
+      g.localStorage = previous.localStorage;
+    }
+  }
+
+  it("keeps the boot photo only while no selection is known", async () => {
+    const html = await renderWithBoot({ spots: [], ready: false });
+    expect(html).toContain("Zum Spot Baleal");
+    expect(html).not.toContain("<img");
+  });
+
+  it("hands over to the curated reel once the selection is known", async () => {
+    const html = await renderWithBoot({ spots: [selected], ready: true });
+    expect(html).toContain("photo-selected");
+    expect(html).toContain("Zum Spot Gewählt");
+    expect(html).not.toContain("Zum Spot Baleal");
+    // No dark base: the first slide fades in over the boot photo.
+    expect(html).not.toContain("hero-reel-base");
+  });
+
+  it("drops the boot photo for a deliberately empty selection", async () => {
+    const unselected = { ...selected, heroReel: false };
+    const html = await renderWithBoot({ spots: [unselected], ready: true });
+    expect(html).not.toContain("Zum Spot Baleal");
+    expect(html).toContain("hero-reel-gradient");
+  });
+});

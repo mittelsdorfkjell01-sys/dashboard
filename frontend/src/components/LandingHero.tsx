@@ -100,7 +100,15 @@ export function hasResponsiveHeroDelivery(spot: Spot): boolean {
  * Falls back to the static brand hero when no selected spot carries a usable
  * image (e.g. a fresh seed database or an intentionally empty selection).
  */
-export default function LandingHero({ spots }: { spots: Spot[] }) {
+export default function LandingHero({
+  spots,
+  ready = true,
+}: {
+  spots: Spot[];
+  /** True once a catalogue (cached or live) is known. Until then an empty
+   *  reel means "still loading", not "deliberately empty selection". */
+  ready?: boolean;
+}) {
   const [hasBootHero] = useState(() => Boolean(document.getElementById("landing-boot-hero")));
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
@@ -173,12 +181,15 @@ export default function LandingHero({ spots }: { spots: Spot[] }) {
     return () => window.clearInterval(timer);
   }, [reduce, count]);
 
-  if (hasBootHero) {
+  // The static boot photo (landing.html, Baleal) only bridges the first paint.
+  // It is not part of the curated reel, so it may stay only while no selection
+  // is known yet; as soon as one is (cache or live), the reel takes over and
+  // its first slide fades in over it. Before 2026-12-04 the boot photo
+  // replaced the reel for the whole visit, which made the admin selection
+  // ineffective for every direct visit to "/".
+  if (count === 0 && hasBootHero && !ready) {
     return (
-      <>
-        <HeaderWash />
-        <HeroSpotLink to="/spot/baleal" label="Zum Spot Baleal" />
-      </>
+      <HeroSpotLink to="/spot/baleal" label="Zum Spot Baleal" />
     );
   }
 
@@ -186,14 +197,7 @@ export default function LandingHero({ spots }: { spots: Spot[] }) {
     // While the catalogue loads (and for a deliberately empty selection) show a
     // calm brand-dark field — never the old /hero-surfwind stock photo, which is
     // not part of the admin-curated rotation and used to flash in on reload.
-    // The header's wash belongs here too: this fallback field is the darkest
-    // backdrop the dark header ink ever sits on.
-    return (
-      <>
-        <div className="absolute inset-0 z-0 hero-reel-gradient" aria-hidden />
-        <HeaderWash />
-      </>
-    );
+    return <div className="absolute inset-0 z-0 hero-reel-gradient" aria-hidden />;
   }
 
   const current = slides[Math.min(index, count - 1)];
@@ -204,7 +208,14 @@ export default function LandingHero({ spots }: { spots: Spot[] }) {
           so there's nothing to swipe or click; the CTA carries the only link.
           A brand-dark base sits under it so nothing white shows through in the
           instant before the first selected hero decodes. */}
-      <div className="pointer-events-none absolute inset-0 z-0 select-none hero-reel-base" aria-hidden>
+      <div
+        className={`pointer-events-none absolute inset-0 z-0 select-none ${
+          // With the boot photo underneath, no dark base: the first slide
+          // fades in over that photo instead of over a black frame.
+          hasBootHero ? "" : "hero-reel-base"
+        }`}
+        aria-hidden
+      >
         {slides.map((s, i) => {
           const active = i === index;
           // Mount only the active slide and its two neighbours (wrap-aware), so
@@ -240,10 +251,8 @@ export default function LandingHero({ spots }: { spots: Spot[] }) {
             </div>
           );
         })}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-[rgba(36,28,23,0.35)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[rgba(36,28,23,0.35)]" />
       </div>
-
-      <HeaderWash />
 
       {/* CTA — a small frosted map-pin button that links to the spot on screen.
           No visible name (the spot name stays as the accessible label); just the
@@ -266,25 +275,5 @@ function HeroSpotLink({ to, label }: { to: string; label: string }) {
         </Link>
       </div>
     </div>
-  );
-}
-
-/**
- * The light field the landing header reads against. The header's tagline,
- * wordmark and burger are brand-dark on every hero (`.on-hero-ink`), which the
- * curated reel cannot guarantee contrast for on its own: a night shot or a dark
- * water surface swallows dark text exactly as a bright beach swallowed the old
- * light text. This wash fades to nothing before the hero's search bar, so it
- * reads as haze over the top of the photo rather than a header bar.
- *
- * It sits above the reel (z-0) and below the hero CTA (z-20) and the fixed
- * header, and is non-interactive.
- */
-function HeaderWash() {
-  return (
-    <div
-      aria-hidden
-      className="hero-top-wash pointer-events-none absolute inset-x-0 top-0 z-10 h-36 sm:h-44"
-    />
   );
 }

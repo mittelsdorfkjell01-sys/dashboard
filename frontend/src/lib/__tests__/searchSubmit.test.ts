@@ -3,6 +3,7 @@ import {
   buildSearchParams,
   EMPTY_SEARCH,
   loadSearchDraft,
+  rankNameMatches,
   saveSearchDraft,
   searchDateRangeLabel,
   weeksFromWhen,
@@ -67,5 +68,20 @@ describe("search draft", () => {
     expect(loadSearchDraft(storage)).toMatchObject(draft);
     saveSearchDraft(null, storage);
     expect(loadSearchDraft(storage)).toEqual(EMPTY_SEARCH);
+  });
+});
+
+describe("rankNameMatches", () => {
+  const names = ["Kiel Stein", "Stein", "Steinwarder", "Weststrand", "Laboe"];
+  const rank = (q: string) => rankNameMatches(names, q, (n) => n);
+
+  it("puts the exact name first, then name prefixes, word prefixes and substrings", () => {
+    expect(rank("stein")).toEqual(["Stein", "Steinwarder", "Kiel Stein"]);
+    expect(rank("st")).toEqual(["Stein", "Steinwarder", "Kiel Stein", "Weststrand"]);
+  });
+
+  it("drops non-matching names and leaves an empty query untouched", () => {
+    expect(rank("xyz")).toEqual([]);
+    expect(rank("  ")).toEqual(names);
   });
 });

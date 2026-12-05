@@ -59,6 +59,7 @@ export const de = {
   },
   dataHelp: { label: "Erklärung öffnen", suffix: "Mehr unter Daten & Fragen" },
   recommendations: { currentTitle: "Spot-Auswahl", nextWeekTitle: "Für nächste Woche vormerken", seasonTitle: "Saisonale Spot-Auswahl", allSpots: "Alle Spots entdecken", map: "Karte" },
+  landingFilters: { open: "Filter", title: "Filter", close: "Schließen", order: "Reihenfolge", recommended: "Empfohlen", az: "A – Z", sport: "Sportart", level: "Level", all: "Alle", ignorePersonalization: "Personalisierung ignorieren", reset: "Zurücksetzen", done: "Fertig", showSpots_one: "{{count}} Spot zeigen", showSpots_other: "{{count}} Spots zeigen" },
   // --- Daten & Fragen -------------------------------------------------------
   // One public page carries help, project background and contact (see
   // pages/Fragen.tsx); it replaced the former FAQ/Kontakt/UeberUns pages, where

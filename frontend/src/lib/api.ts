@@ -108,8 +108,7 @@ export type FacilityMap = Partial<
 export type SpotOrigin = "editorial" | "community";
 export type EditorialClassification =
   | "world_class"
-  | "worth_trip"
-  | "worth_checking_out";
+  | "worth_trip";
 export interface SpotSummary {
   id: string;
   slug: string;
@@ -556,7 +555,7 @@ export interface LandingSpotsResponse {
 }
 
 export const getLandingSpots = () =>
-  request<LandingSpotsResponse>("/spots/landing");
+  request<LandingSpotsResponse>("/spots/landing", { auth: "omit" });
 
 export interface SpotCatalogVersion {
   version: string;

@@ -134,6 +134,45 @@ test("landing hides recommendation categories that cannot be loaded", async ({ p
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
 });
 
+test("landing filter opens centred in the viewport and fades without Land", async ({ page }, testInfo) => {
+  await mockPublicApi(page);
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Filter" });
+  await trigger.scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 200);
+  await trigger.click();
+
+  const dialog = page.getByRole("dialog", { name: "Filter" });
+  await expect(dialog).toBeVisible();
+  // Order: Reihenfolge → Sportart → Level; Land is gone.
+  await expect(dialog.locator("legend")).toHaveText(["Reihenfolge", "Sportart", "Level"]);
+  await expect(dialog.getByText("Land", { exact: true })).toHaveCount(0);
+
+  // Centred in the visible screen, whatever the scroll position: the fixed
+  // overlay is the visible area (it already excludes the scrollbar gutter).
+  const area = (await page.locator(".swd-modal").boundingBox())!;
+  const viewportHeight = page.viewportSize()!.height;
+  const box = (await dialog.boundingBox())!;
+  expect(area.height).toBe(viewportHeight);
+  expect(Math.abs(box.x + box.width / 2 - (area.x + area.width / 2))).toBeLessThan(2);
+  expect(Math.abs(box.y + box.height / 2 - viewportHeight / 2)).toBeLessThan(2);
+  // "Blende": opacity only, no grow transform on the card.
+  await expect(dialog).toHaveCSS("transform", "none");
+
+  await dialog.getByRole("button", { name: "A – Z" }).click();
+  await expect(dialog.getByRole("button", { name: "A – Z" })).toHaveAttribute("aria-pressed", "true");
+  await expect(dialog.getByRole("button", { name: /Spots? zeigen|Fertig/ })).toBeVisible();
+
+  const shots = path.join("test-results", "landing-filter");
+  mkdirSync(shots, { recursive: true });
+  await page.screenshot({ path: path.join(shots, `${testInfo.project.name}.png`) });
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await expect(trigger.locator("span")).toHaveText("1");
+});
+
 test("a rider profile switch changes the server search order", async ({ page }) => {
   await mockPublicApi(page);
   await page.context().addCookies([{ name: "e2e-profile", value: "freeride", domain: "127.0.0.1", path: "/" }]);

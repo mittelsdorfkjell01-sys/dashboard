@@ -220,7 +220,27 @@ function useSimilarSpots(spotId: string | undefined, sport?: string): Spot[] {
   return spots;
 }
 
-/** Resolve light search hits to full catalogue Spots (image/region/meta). */
+/** A hit the loaded catalogue page does not hold, as a minimal tile. */
+function hitToSpot(hit: api.SearchSpot): Spot {
+  return {
+    id: hit.id,
+    uuid: hit.id,
+    slug: hit.slug,
+    name: hit.name,
+    region: "",
+    origin: hit.origin ?? "editorial",
+    wind: 0,
+    tags: [],
+    image: "",
+    coords: hit.location ? [hit.location.lat, hit.location.lon] : undefined,
+    sports: hit.sports,
+  };
+}
+
+/** Resolve light search hits to full catalogue Spots (image/region/meta).
+ *  The catalogue is only its first page (100 spots by name), so a hit outside
+ *  it falls back to a minimal tile instead of vanishing — and the server's
+ *  order (direct hit first) is kept. */
 function enrichSpots(hits: api.SearchSpot[], catalogue: Spot[]): Spot[] {
   const bySlug = new Map<string, Spot>();
   const byId = new Map<string, Spot>();
@@ -229,7 +249,7 @@ function enrichSpots(hits: api.SearchSpot[], catalogue: Spot[]): Spot[] {
     byId.set(s.id, s);
     if (s.uuid) byId.set(s.uuid, s);
   }
-  return hits.map((h) => bySlug.get(h.slug) ?? byId.get(h.id)).filter((s): s is Spot => Boolean(s));
+  return hits.map((h) => bySlug.get(h.slug) ?? byId.get(h.id) ?? hitToSpot(h));
 }
 
 // --- page ------------------------------------------------------------------

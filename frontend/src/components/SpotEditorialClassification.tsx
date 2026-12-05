@@ -4,7 +4,6 @@ import { MapIcon, UserIcon } from "../lib/icons";
 const LABELS = {
   world_class: "World Class",
   worth_trip: "Eine Reise wert",
-  worth_checking_out: "Entdecken lohnt sich",
 } as const;
 
 export default function SpotEditorialClassification({ spot }: { spot: Spot }) {
