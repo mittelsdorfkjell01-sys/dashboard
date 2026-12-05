@@ -43,6 +43,9 @@ interface Particle {
   dying: boolean;
 }
 
+/** Slower than this per frame (~30 fps), the streaks pause between frames. */
+const SLOW_FRAME_MS = 34;
+const MAX_PAUSE_MS = 400;
 /** Every streak segment is a quad this much wider than the line, for the edge. */
 const EDGE_PX = 1;
 
@@ -64,10 +67,45 @@ export class ParticleLayer implements CustomLayerInterface {
   private width = 0;
   private height = 0;
   private readonly onMove = () => this.reseed();
+  /** Frame pacing: when the last frame began, whether it drew streaks, and
+   *  the pending delayed repaint. */
+  private frameStart = 0;
+  private previousStart = 0;
+  private pause = 0;
+  private drew = false;
+  private timer = 0;
+  /** Since stage 2 every streak frame redraws the whole map. Where the map
+   *  cannot keep up (below ~30 fps: software rendering in CI, weak GPUs),
+   *  the next frame waits twice as long as a frame takes, so taps and
+   *  scrolling keep two thirds of the time. A frame's real cost is the gap between two frames
+   *  minus the pause put in — the drawing itself runs in the GPU process,
+   *  where the main thread cannot time it (2026-12-06). At 60 or 120 Hz
+   *  nothing waits. */
+  private readonly onRendered = () => {
+    if (!this.drew) return;
+    this.drew = false;
+    const start = this.frameStart;
+    const cost = start && this.previousStart ? Math.max(performance.now() - start, start - this.previousStart - this.pause) : 0;
+    this.previousStart = start;
+    this.frameStart = 0;
+    this.pause = 0;
+    if (!this.running || this.timer) return;
+    if (cost <= SLOW_FRAME_MS) { this.map.triggerRepaint(); return; }
+    this.pause = Math.min(MAX_PAUSE_MS, cost * 2);
+    this.timer = window.setTimeout(() => {
+      this.timer = 0;
+      if (this.running) this.map.triggerRepaint();
+      else this.pause = 0;
+    }, this.pause);
+  };
 
   constructor(private readonly map: MapLibreMap) {
     map.on("move", this.onMove);
+    map.on("render", this.onRendered);
   }
+
+  /** Called early in every frame (MapLibre's offscreen pass): the frame's start. */
+  prerender() { this.frameStart = performance.now(); }
 
   setDark(dark: boolean) { this.dark = dark; }
 
@@ -81,6 +119,8 @@ export class ParticleLayer implements CustomLayerInterface {
     if (running === this.running) return;
     this.running = running;
     this.last = 0;
+    this.previousStart = 0;
+    this.pause = 0;
     this.map.triggerRepaint();
   }
 
@@ -112,9 +152,9 @@ export class ParticleLayer implements CustomLayerInterface {
 
   render(gl: WebGL2RenderingContext) {
     const source = this.source;
-    if (!this.running || !source || !this.tiles.length || !this.program || !this.buffer) { this.last = 0; return; }
-    // The next frame is asked for first, as the rAF loop of the canvas did.
-    this.map.triggerRepaint();
+    if (!this.running || !source || !this.tiles.length || !this.program || !this.buffer) { this.last = 0; this.previousStart = 0; return; }
+    // The next frame is asked for once this one is on screen (onRendered).
+    this.drew = true;
     const now = performance.now();
     const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 1 / 60;
     this.last = now;
@@ -200,7 +240,10 @@ export class ParticleLayer implements CustomLayerInterface {
   }
 
   destroy() {
+    window.clearTimeout(this.timer);
+    this.timer = 0;
     this.map.off("move", this.onMove);
+    this.map.off("render", this.onRendered);
     const gl = this.gl;
     if (!gl) return;
     this.index.destroy(gl);
