@@ -10,7 +10,7 @@ from app.scoring.context import typical_figures
 
 
 EditorialClassification = Literal[
-    "world_class", "worth_trip", "worth_checking_out"
+    "world_class", "worth_trip"
 ]
 def _public_editorial(value: Any) -> dict[str, Any] | None:
     """Remove internal editorial controls from the public payload."""

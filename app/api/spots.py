@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session, defer, load_only, noload, selectinload
 from app.api._http_cache import (
     set_catalog_version_cache,
     set_forecast_cache,
+    set_landing_cache,
     set_live_cache,
     set_map_catalog_cache,
     set_public_cache,
@@ -208,7 +209,7 @@ def landing_spots(response: Response, db: Session = Depends(get_db)) -> LandingS
             Spot.status == PUBLISHED
         )
     ).one()
-    set_public_cache(response)
+    set_landing_cache(response)
     latest_token = latest.isoformat() if latest is not None else "none"
     return LandingSpots(
         spots=_safe_summaries(rows, db),

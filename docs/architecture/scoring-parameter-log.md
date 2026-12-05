@@ -17,8 +17,8 @@ vorhandene Versionen werden nicht überschrieben.
   `SCORING_CALIBRATION_MIN_PROFILES` vollständige Profile.
 - Neue Personal-Band-Faktoren brauchen mindestens
   `SCORING_CALIBRATION_MIN_CHECKINS` lohnende Check-ins mit Beobachtungswind.
-- Ein Sozialgewicht braucht einen dokumentierten Backtest- oder
-  Online-Vergleich, eine positive Verbesserung und mindestens
+- Ein Sozialgewicht braucht einen dokumentierten Online-Vergleich,
+  eine positive Verbesserung und mindestens
   `SCORING_SOCIAL_MIN_GROUP_SIZE` Fälle.
 - Vorschläge werden in `scoring_calibration_proposals` nachvollziehbar
   gespeichert. Nur Admins dürfen sie freigeben oder ablehnen.

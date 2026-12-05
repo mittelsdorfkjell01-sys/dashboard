@@ -197,6 +197,30 @@ def test_import_is_dry_run_safe_and_idempotent(db, tmp_path):
     assert source.created_by == "bulk-import"
     assert source.reviewed_by == "bulk-import"
 
+    dossier = json.loads(path.read_text(encoding="utf-8"))
+    dossier["spots"][0]["spot"]["description"] = "Aktualisierte Recherchebeschreibung"
+    dossier["spots"][0]["sources"][0]["note"] = "Aktualisierter Feldbeleg."
+    dossier["spots"][0]["sources"][0]["verification_status"] = "unreviewed"
+    path.write_text(json.dumps(dossier), encoding="utf-8")
+    refreshed = import_spots(path, db=db, update_existing=True)
+    assert refreshed.ok and refreshed.updated == [spot_slug]
+    db.refresh(spot)
+    assert spot.editorial["description"] == "Aktualisierte Recherchebeschreibung"
+    sources = db.scalars(
+        select(SpotContentSource).where(SpotContentSource.spot_id == spot.id)
+    ).all()
+    assert len(sources) == 1
+    assert sources[0].note == "Aktualisierter Feldbeleg."
+
+    sources[0].verification_status = "verified"
+    sources[0].reviewed_by = "manual-reviewer"
+    db.commit()
+    preserved = import_spots(path, db=db, update_existing=True)
+    assert preserved.ok
+    db.refresh(sources[0])
+    assert sources[0].verification_status == "verified"
+    assert sources[0].reviewed_by == "manual-reviewer"
+
     alias_path = tmp_path / "alias-duplicate.json"
     alias_path.write_text(json.dumps({"spots": [{
         "slug": f"alias-duplicate-{token}",

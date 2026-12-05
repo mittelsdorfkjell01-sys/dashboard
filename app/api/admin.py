@@ -214,7 +214,7 @@ class RiderModelPreview(RiderModelDocument):
 class CalibrationProposalRequest(BaseModel):
     kind: Literal["default_rider", "personal_band", "social_weight"]
     social_weight: float | None = Field(default=None, ge=0, le=0.1)
-    evidence_source: Literal["backtest", "online"] | None = None
+    evidence_source: Literal["online"] | None = None
     baseline_metric: float | None = Field(default=None, ge=0, le=1)
     candidate_metric: float | None = Field(default=None, ge=0, le=1)
     sample_size: int | None = Field(default=None, ge=1)
@@ -363,7 +363,7 @@ def create_scoring_calibration_proposal(
         ):
             raise HTTPException(
                 status_code=422,
-                detail="Social-Gewicht braucht einen dokumentierten Backtest- oder Online-Vergleich.",
+                detail="Social-Gewicht braucht einen dokumentierten Online-Vergleich.",
             )
         if body.sample_size < settings.scoring_social_min_group_size:
             raise HTTPException(status_code=409, detail="Mindestdatenmenge noch nicht erreicht.")
@@ -374,7 +374,7 @@ def create_scoring_calibration_proposal(
         evidence = {
             "improved": True,
             "source": body.evidence_source,
-            "metric": "precision_at_k" if body.evidence_source == "backtest" else "checkin_rate",
+            "metric": "checkin_rate",
             "baseline": body.baseline_metric,
             "candidate": body.candidate_metric,
             "measured_improvement": improvement,

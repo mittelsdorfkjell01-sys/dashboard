@@ -59,8 +59,7 @@ def catalog_discovery(
     tier = case(
         (Spot.editorial_classification == "world_class", 0),
         (Spot.editorial_classification == "worth_trip", 1),
-        (Spot.editorial_classification == "worth_checking_out", 2),
-        else_=3,
+        else_=2,
     )
     stmt = select(Spot).where(Spot.status == "published").options(selectinload(Spot.region))
     if sport is not None:

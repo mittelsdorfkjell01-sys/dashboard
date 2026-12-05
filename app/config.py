@@ -108,8 +108,6 @@ class Settings(BaseSettings):
     wave_field_auto_activate: bool = True
     # Cost-free verification stores only point samples at imported observation
     # platforms; no additional provider or object-storage service is required.
-    wave_backtest_archive_enabled: bool = True
-    wave_backtest_max_platforms: int = Field(default=2000, ge=1, le=10_000)
     weather_field_processing_version: str = "field-v2.1.0"
     wave_field_processing_version: str = "wave-v2.1.0"
     weather_field_forecast_hours: Annotated[list[int], NoDecode] = Field(
@@ -657,7 +655,6 @@ class Settings(BaseSettings):
     scoring_calibration_min_profiles: int = Field(default=30, ge=5, le=10000)
     scoring_calibration_min_checkins: int = Field(default=20, ge=5, le=10000)
     scoring_social_min_group_size: int = Field(default=20, ge=5, le=10000)
-    scoring_backtest_default_days: int = Field(default=90, ge=7, le=730)
     # Terminal image rows remain available to daily moderation first, then move
     # into a compressed, privacy-reduced evidence table in bounded batches.
     image_archive_retention_days: int = 180

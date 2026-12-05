@@ -1,26 +1,12 @@
 from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
-from dataclasses import asdict
-import json
-from pathlib import Path
-import subprocess
-import sys
 from types import SimpleNamespace
 import uuid
 
 import pytest
 
 from app.scoring.params import get_params
-from app.scoring.personal.backtest import (
-    HistoricalHour,
-    SeasonPrediction,
-    SURFACES,
-    TruthHour,
-    evaluate_backtest,
-    evaluate_season_backtest,
-    profile_archetypes,
-)
 from app.scoring.personal.calibration import band_factor_proposal
 from app.scoring.personal.metrics import recommendation_quality
 from app.scoring.personal.social import bayesian_positive_share
@@ -33,91 +19,6 @@ def test_scoring_param_database_errors_are_not_silently_hidden() -> None:
 
     with pytest.raises(RuntimeError, match="database unavailable"):
         get_params("kitesurf", BrokenSession())
-
-
-def _hours() -> list[HistoricalHour]:
-    start = datetime(2026, 7, 1, 10, tzinfo=timezone.utc)
-    return [
-        HistoricalHour(
-            spot_id="spot-a",
-            valid_at=start + timedelta(hours=offset),
-            surface=surface,
-            forecast_wind_kt=17,
-            truth_wind_kt=17,
-            confidence=0.8,
-        )
-        for surface in SURFACES
-        for offset in range(3)
-    ]
-
-
-def test_backtest_calculates_every_surface_and_archetype() -> None:
-    params = get_params("kitesurf")
-    profiles = profile_archetypes(params)
-    rows = evaluate_backtest(_hours(), profiles=profiles, params=params, k=5)
-
-    assert len(rows) == len(SURFACES) * len(profiles)
-    average = next(row for row in rows if row.surface == "now" and row.archetype == "average")
-    assert average.available is True
-    assert average.precision_at_k == 1.0
-    assert average.confidence_brier == pytest.approx(0.04)
-    assert average.confidence_calibration_error == pytest.approx(0.2)
-    assert average.coverage == 1.0
-    assert average.recommendation_count == 1
-
-
-def test_backtest_fixture_cli_runs_without_database(tmp_path: Path) -> None:
-    fixture = tmp_path / "hours.json"
-    fixture.write_text(json.dumps([
-        {
-            **asdict(row),
-            "valid_at": row.valid_at.isoformat(),
-        }
-        for row in _hours()
-    ], default=str), encoding="utf-8")
-    result = subprocess.run(
-        [sys.executable, "scripts/scoring_backtest.py", "--fixture", str(fixture), "--k", "3"],
-        cwd=Path(__file__).resolve().parents[1],
-        check=False,
-        capture_output=True,
-        text=True,
-    )
-    assert result.returncode == 0, result.stderr
-    payload = json.loads(result.stdout)
-    assert len(payload["metrics"]) == 25
-    assert any(row["surface"] == "season" and row["available"] for row in payload["metrics"])
-
-
-def test_season_backtest_uses_v3_probability_without_archive_lookahead() -> None:
-    params = get_params("kitesurf")
-    profiles = {"average": profile_archetypes(params)["average"]}
-    start = datetime(2026, 7, 6, 10, tzinfo=timezone.utc)
-    predictions = {
-        "average": [
-            SeasonPrediction("spot-a", start.isocalendar().week, 0.8, 2025),
-            SeasonPrediction("spot-leaky", start.isocalendar().week, 0.95, 2026),
-        ]
-    }
-    truth = [
-        TruthHour("spot-a", start + timedelta(hours=offset), 17)
-        for offset in range(3)
-    ] + [
-        TruthHour("spot-leaky", start + timedelta(hours=offset), 17)
-        for offset in range(3)
-    ]
-
-    metric = evaluate_season_backtest(
-        predictions,
-        truth,
-        profiles=profiles,
-        params=params,
-        k=1,
-    )[0]
-
-    assert metric.available is True
-    assert metric.precision_at_k == 1.0
-    assert metric.recommendation_count == 1
-    assert metric.confidence_brier == pytest.approx(0.04)
 
 
 def test_social_signal_shrinks_and_enforces_minimum_group() -> None:

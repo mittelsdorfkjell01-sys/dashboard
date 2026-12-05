@@ -6,6 +6,7 @@ override → audit → provenance → recompute → revert behaviour.
 
 from __future__ import annotations
 
+import itertools
 import uuid
 
 import pytest
@@ -17,6 +18,11 @@ from app.main import app
 from app.models import Era5Job, Spot, SpotAudit
 from app.seed.seed import seed
 from tests.era5_helpers import FakeCdsClient, make_synthetic_series
+
+
+_SPOT_FIXTURE_COORDINATES = itertools.count()
+_DUPLICATE_TEST_LAT = -10.0
+_DUPLICATE_TEST_LON = -120.0
 
 
 @pytest.fixture(scope="module", autouse=True)
@@ -82,9 +88,12 @@ def region_id(admin):
 
 def _create_spot(admin, region_id, **overrides):
     suffix = uuid.uuid4().hex[:8]
+    coordinate_index = next(_SPOT_FIXTURE_COORDINATES)
+    fixture_lat = -45.0 + (coordinate_index // 100) * 0.1
+    fixture_lon = -145.0 + (coordinate_index % 100) * 0.1
     body = {
         "name": f"New Spot {suffix}", "slug": f"new-spot-{suffix}",
-        "region_id": region_id, "lat": 54.41, "lon": 10.22,
+        "region_id": region_id, "lat": fixture_lat, "lon": fixture_lon,
         "sports": ["kitesurf"], "water_type": ["sea"], "bottom_type": ["sand"],
         "level": ["beginner"], "water_character": ["chop"],
     }
@@ -137,17 +146,26 @@ def test_editorial_classification_is_optional_and_independent_of_origin(admin, r
     assert updated.json()["origin"] == "editorial"
     assert updated.json()["editorial_classification"] == "worth_trip"
 
+    removed = admin.patch(
+        f"/admin/spots/{created['id']}",
+        json={"editorial_classification": "worth_checking_out"},
+    )
+    assert removed.status_code == 422, removed.text
+
 
 # --- catalogue duplicate protection ---------------------------------------
 
 def test_exact_spot_duplicate_is_blocked_and_lists_candidate(admin, region_id):
     suffix = uuid.uuid4().hex[:8]
-    existing = _create_spot(admin, region_id, name=f"Exact Coast {suffix}")
+    existing = _create_spot(
+        admin, region_id, name=f"Exact Coast {suffix}",
+        lat=_DUPLICATE_TEST_LAT, lon=_DUPLICATE_TEST_LON,
+    )
     response = admin.post("/admin/spots", json={
         "name": f"  exact   coast {suffix.upper()}  ",
         "region_id": region_id,
-        "lat": 54.42,
-        "lon": 10.23,
+        "lat": _DUPLICATE_TEST_LAT + 0.01,
+        "lon": _DUPLICATE_TEST_LON + 0.01,
         "sports": ["kitesurf"],
     })
     assert response.status_code == 409
@@ -160,13 +178,14 @@ def test_exact_spot_duplicate_is_blocked_and_lists_candidate(admin, region_id):
 def test_likely_spot_duplicate_can_be_explicitly_overridden(admin, region_id, db):
     suffix = uuid.uuid4().hex[:8]
     existing = _create_spot(
-        admin, region_id, name=f"Probable Long Coast {suffix} Alpha", lat=54.410, lon=10.220
+        admin, region_id, name=f"Probable Long Coast {suffix} Alpha",
+        lat=_DUPLICATE_TEST_LAT, lon=_DUPLICATE_TEST_LON,
     )
     body = {
         "name": f"Probable Long Coast {suffix} Alphaa",
         "region_id": region_id,
-        "lat": 54.411,
-        "lon": 10.221,
+        "lat": _DUPLICATE_TEST_LAT + 0.005,
+        "lon": _DUPLICATE_TEST_LON + 0.005,
         "sports": ["kitesurf"],
     }
     warning = admin.post("/admin/spots", json=body)
@@ -199,14 +218,15 @@ def test_spot_duplicate_check_runs_for_coordinate_change(admin, region_id):
     )
     suffix = uuid.uuid4().hex[:8]
     _create_spot(
-        admin, region_id, name=f"Coordinate Coast {suffix} Alpha", lat=54.4, lon=10.2
+        admin, region_id, name=f"Coordinate Coast {suffix} Alpha",
+        lat=_DUPLICATE_TEST_LAT, lon=_DUPLICATE_TEST_LON,
     )
     moving = _create_spot(
         admin, other["id"], name=f"Coordinate Coast {suffix} Alphaa", lat=48.0, lon=8.0
     )
     response = admin.patch(
         f"/admin/spots/{moving['id']}",
-        json={"lat": 54.401, "lon": 10.201},
+        json={"lat": _DUPLICATE_TEST_LAT + 0.005, "lon": _DUPLICATE_TEST_LON + 0.005},
     )
     assert response.status_code == 409
     assert response.json()["detail"]["code"] == "likely_duplicate"
@@ -220,7 +240,10 @@ def test_spot_duplicate_check_runs_for_region_change(admin, region_id):
         lon=8.0,
     )
     name = f"Region Switch Coast {uuid.uuid4().hex[:8]}"
-    _create_spot(admin, region_id, name=name, lat=54.4, lon=10.2)
+    _create_spot(
+        admin, region_id, name=name,
+        lat=_DUPLICATE_TEST_LAT, lon=_DUPLICATE_TEST_LON,
+    )
     moving = _create_spot(admin, other["id"], name=name, lat=48.0, lon=8.0)
     response = admin.patch(
         f"/admin/spots/{moving['id']}", json={"region_id": region_id}
@@ -973,20 +996,23 @@ def test_activity_groups_multiple_actions_into_one_slot_per_spot(admin, region_i
 
 
 def test_map_spots_lists_all_with_coordinates(admin, region_id):
-    spot = _create_spot(admin, region_id)  # created at lat 54.41 / lon 10.22
+    spot = _create_spot(admin, region_id)
     rows = admin.get("/admin/map-spots").json()
     mine = next(r for r in rows if r["id"] == spot["id"])
     assert mine["status"] == "draft"
-    assert mine["lat"] == pytest.approx(54.41) and mine["lon"] == pytest.approx(10.22)
+    assert mine["lat"] == pytest.approx(spot["location"]["lat"])
+    assert mine["lon"] == pytest.approx(spot["location"]["lon"])
     assert mine["name"] == spot["name"]
 
 
 def test_map_spots_can_be_limited_to_viewport(admin, region_id):
-    spot = _create_spot(admin, region_id)  # lat 54.41 / lon 10.22
+    spot = _create_spot(admin, region_id)
+    lat = spot["location"]["lat"]
+    lon = spot["location"]["lon"]
 
     inside = admin.get(
         "/admin/map-spots",
-        params={"west": 10, "south": 54, "east": 11, "north": 55},
+        params={"west": lon - 0.5, "south": lat - 0.5, "east": lon + 0.5, "north": lat + 0.5},
     )
     outside = admin.get(
         "/admin/map-spots",

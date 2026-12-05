@@ -4,7 +4,6 @@ from types import SimpleNamespace
 import httpx
 import numpy as np
 
-from app.models.wave_verification import WaveForecastSample, WaveObservationPlatform
 from app.models.weather_field import WeatherFieldPublication
 from app.forecast.refresh_worker import build_plan
 from app.spatial_fields.catalog import sync_free_model_catalog
@@ -169,19 +168,6 @@ def test_wave_run_publishes_and_samples_arbitrary_point(db) -> None:
         native_grid={"status": "pending_source_inspection"},
         valid_times=[model_run.isoformat().replace("+00:00", "Z")],
     )
-    platform = WaveObservationPlatform(
-        provider_key="copernicus-marine",
-        external_id="synthetic-north-sea-buoy",
-        name="Synthetic North Sea buoy",
-        latitude=50.0,
-        longitude=8.0,
-        region_code="north-sea",
-        location_class="offshore",
-        active=True,
-        platform_metadata={},
-    )
-    db.add(platform)
-    db.commit()
     settings = SimpleNamespace(
         weather_field_scope_key="wind-test",
         weather_field_primary_model="icon-eu",
@@ -198,12 +184,6 @@ def test_wave_run_publishes_and_samples_arbitrary_point(db) -> None:
     )
     publication = db.get(WeatherFieldPublication, result["publication_id"])
     assert publication.active is True
-    archived = db.query(WaveForecastSample).filter_by(platform_id=platform.id).one()
-    assert archived.significant_height_m > 1.7
-    assert archived.period_s == 8.5
-    assert archived.period_semantic == "energy_period_tm10"
-    assert archived.direction_semantic == "mean_direction_from"
-    assert result["wave_backtest_samples"] >= 1
     active = load_active_manifest(db, storage=storage, scope_key="waves-test")
     assert active is not None
     assert {item.name for item in active.manifest.variables} >= {

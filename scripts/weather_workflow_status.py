@@ -1,4 +1,4 @@
-"""Read-only summary of weather/backtest GitHub Actions.
+"""Read-only summary of weather GitHub Actions.
 
 The command never starts, cancels or reruns a workflow. It uses the already
 authenticated GitHub CLI and prints only workflow state and public run URLs.
@@ -64,7 +64,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         rows = [workflow_status(workflow) for workflow in WORKFLOWS]
     except (OSError, subprocess.CalledProcessError, json.JSONDecodeError) as exc:
-        print(f"Backtest status unavailable: {type(exc).__name__}", file=sys.stderr)
+        print(f"Weather workflow status unavailable: {type(exc).__name__}", file=sys.stderr)
         return 2
     if args.as_json:
         print(json.dumps(rows, indent=2))

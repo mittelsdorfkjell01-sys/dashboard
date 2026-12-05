@@ -24,6 +24,17 @@ PUBLIC_CACHE_CONTROL = (
     "public, max-age=60, s-maxage=300, stale-while-revalidate=60"
 )
 
+# The landing catalogue is the first useful data on the public start page and
+# is identical for every visitor. Keep editorial freshness bounded to the same
+# five-minute edge window as other public spot data, but retain a last-known-
+# good copy for background revalidation. This prevents a dormant Vercel
+# function/DB connection from becoming a visitor's four-second loading state.
+LANDING_CACHE_CONTROL = "public, max-age=300"
+LANDING_CDN_CACHE_CONTROL = (
+    "public, s-maxage=300, stale-while-revalidate=604800, "
+    "stale-if-error=604800"
+)
+
 # The featured ranking is deliberately stable for a UTC day. Keep it at the
 # edge for six hours and allow yesterday's result while Vercel refreshes it in
 # the background. That removes repeated serverless cold starts from the landing
@@ -74,6 +85,13 @@ def _vary(response: Response, value: str) -> None:
 def set_public_cache(response: Response) -> None:
     """Cache editable public content with a tightly bounded stale window."""
     response.headers["Cache-Control"] = PUBLIC_CACHE_CONTROL
+
+
+def set_landing_cache(response: Response) -> None:
+    """Serve the shared landing catalogue without exposing origin cold starts."""
+    response.headers["Cache-Control"] = LANDING_CACHE_CONTROL
+    response.headers["CDN-Cache-Control"] = LANDING_CDN_CACHE_CONTROL
+    response.headers["Vercel-CDN-Cache-Control"] = LANDING_CDN_CACHE_CONTROL
 
 
 def set_top_spots_cache(response: Response) -> None:

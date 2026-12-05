@@ -152,7 +152,7 @@ class Spot(Base, TimestampMixin):
         ),
         CheckConstraint(
             "editorial_classification IS NULL OR editorial_classification IN "
-            "('world_class', 'worth_trip', 'worth_checking_out')",
+            "('world_class', 'worth_trip')",
             name="ck_spots_editorial_classification",
         ),
         CheckConstraint(

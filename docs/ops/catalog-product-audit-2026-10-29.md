@@ -5,7 +5,7 @@ content-governance catalogue audit was retired with the associated UI and API.
 The measurement status can still be reproduced with:
 
 ```powershell
-python -m scripts.backtest_status
+python -m scripts.weather_workflow_status
 ```
 
 The command is read-only.
