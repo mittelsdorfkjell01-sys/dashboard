@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   buildSearchParams,
   EMPTY_SEARCH,
+  isCompleteRange,
   loadSearchDraft,
   rankNameMatches,
   saveSearchDraft,
@@ -9,6 +10,26 @@ import {
   weeksFromWhen,
   whenLabel,
 } from "../searchSubmit";
+
+describe("isCompleteRange (when the guided search moves on to the sport)", () => {
+  it("waits after the first tap: a start alone is not a stay yet", () => {
+    expect(isCompleteRange({ mode: "range", from: "2026-12-05" })).toBe(false);
+  });
+
+  it("moves on once the end is picked, including a one-day stay", () => {
+    expect(isCompleteRange({ mode: "range", from: "2026-12-05", to: "2026-12-09" })).toBe(true);
+    expect(isCompleteRange({ mode: "range", from: "2026-12-05", to: "2026-12-05" })).toBe(true);
+  });
+
+  it("does not treat a month or an open time as a date range", () => {
+    expect(isCompleteRange({ mode: "flex", month: 6 })).toBe(false);
+    expect(isCompleteRange(null)).toBe(false);
+  });
+
+  it("shows a one-day stay as a single date", () => {
+    expect(whenLabel({ mode: "range", from: "2026-12-05", to: "2026-12-05" })).toBe("5.12.");
+  });
+});
 
 describe("buildSearchParams", () => {
   it("keeps an empty search as the intentional discovery route", () => {

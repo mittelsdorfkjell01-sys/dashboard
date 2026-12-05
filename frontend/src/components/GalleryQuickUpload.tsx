@@ -5,6 +5,7 @@ import { compressImageForUpload } from "../lib/imageCompress";
 import { CloseIcon } from "../lib/icons";
 import { Button } from "./ui";
 import Checkbox from "./ui/Checkbox";
+import { t } from "i18next";
 
 export interface GalleryQuickUploadHandle {
   /** Opens the phone's native photo picker. Call it inside a tap handler so iOS
@@ -64,13 +65,13 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
       // limit (HTTP 413).
       const toUpload = await compressImageForUpload(file);
       await uploadSpotImage(spotId, toUpload, "gallery", { licenseAccept: accepted, review: true });
-      setNotice("Danke! Dein Bild wartet auf Freigabe.");
+      setNotice(t("quickUpload.queued"));
       window.setTimeout(() => {
         close();
         onUploaded?.();
       }, 1600);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Upload fehlgeschlagen.");
+      setError(err instanceof ApiError ? err.message : t("quickUpload.failed"));
     } finally {
       setBusy(false);
     }
@@ -109,17 +110,17 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
             <div
               role="dialog"
               aria-modal="true"
-              aria-label="Bild hinzufügen"
+              aria-label={t("quickUpload.add")}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
               className="w-[min(92vw,380px)] rounded-card bg-surface p-5 shadow-float"
             >
               <div className="flex items-center justify-between gap-3">
-                <p className="text-lead font-semibold text-ink">Bild hinzufügen</p>
+                <p className="text-lead font-semibold text-ink">{t("quickUpload.add")}</p>
                 <button
                   type="button"
                   onClick={close}
-                  aria-label="Abbrechen"
+                  aria-label={t("ui.cancel")}
                   className="back-glyph -mr-1"
                 >
                   <CloseIcon width={16} height={16} />
@@ -133,13 +134,13 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
               )}
 
               <Checkbox className="mt-4" checked={accepted} onChange={(e) => setAccepted(e.target.checked)}>
-                  Ich habe die Rechte am Bild und bestätige die{" "}
+                  {t("quickUpload.rightsPrefix")}{" "}
                   <button
                     type="button"
                     onClick={() => setShowTerms((v) => !v)}
                     className="underline underline-offset-2"
                   >
-                    Rechte- &amp; Einwilligungserklärung{terms ? ` (${terms.version})` : ""}
+                    {t("quickUpload.rightsLink")}{terms ? ` (${terms.version})` : ""}
                   </button>
                   .
                 </Checkbox>
@@ -169,7 +170,7 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
                   onClick={close}
                   className="min-h-11 px-3 text-ui font-medium text-ink transition-opacity hover:opacity-70"
                 >
-                  Abbrechen
+                  {t("quickUpload.cancel")}
                 </button>
                 <Button type="button" onClick={submit} disabled={busy || !accepted}>
                   {busy ? "Hochladen…" : "Hochladen"}

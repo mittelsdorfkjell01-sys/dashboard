@@ -3,6 +3,7 @@ import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { MS_TO_KN } from "./fieldSample";
 import { waveAlpha, waveRgb, windAlpha, windRgb } from "./fieldColors";
 import { isHidden } from "./mapStyle";
+import { t } from "i18next";
 
 /**
  * The public map's colour field (2026-11-20). Same WebGL approach as
@@ -59,11 +60,11 @@ export class FieldLayer {
     this.canvas.setAttribute("aria-hidden", "true");
     map.getContainer().appendChild(this.canvas);
     const gl = this.canvas.getContext("webgl", { alpha: true, antialias: false, premultipliedAlpha: true, preserveDrawingBuffer: true });
-    if (!gl) throw new Error("WebGL ist auf diesem Gerät nicht verfügbar.");
+    if (!gl) throw new Error(t("map.noWebgl"));
     this.gl = gl;
     const program = gl.createProgram();
     const buffer = gl.createBuffer();
-    if (!program || !buffer) throw new Error("WebGL-Ressourcen konnten nicht erstellt werden.");
+    if (!program || !buffer) throw new Error(t("map.webglResources"));
     gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, `
       attribute vec2 a_position; attribute vec2 a_texcoord; varying vec2 v_texcoord;
       void main(){ gl_Position=vec4(a_position,0.0,1.0); v_texcoord=a_texcoord; }
@@ -100,7 +101,7 @@ export class FieldLayer {
     if (existing) { this.textures.delete(key); this.textures.set(key, existing); return existing; }
     const gl = this.gl;
     const texture = gl.createTexture();
-    if (!texture) throw new Error("Feld-Textur konnte nicht erstellt werden.");
+    if (!texture) throw new Error(t("map.fieldTexture"));
     const { width, height } = tile.header;
     const published = (x: number, y: number) => {
       if (x < 0 || y < 0 || x >= width || y >= height) return undefined;

@@ -2,6 +2,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { bearingOf, sampleTiles, waveReading, windReading, type WaveComponent } from "./fieldSample";
+import { t } from "i18next";
 
 /* ------------------------------------------------------------------------
  * Field arrows for wind AND waves (2026-11-19 spec, density reworked
@@ -104,7 +105,7 @@ export class ArrowLayer {
     this.canvas.setAttribute("aria-hidden", "true");
     map.getContainer().appendChild(this.canvas);
     const context = this.canvas.getContext("2d");
-    if (!context) throw new Error("Pfeile sind auf diesem Gerät nicht verfügbar.");
+    if (!context) throw new Error(t("map.noArrows"));
     this.context = context;
     map.on("move", this.onMove);
   }

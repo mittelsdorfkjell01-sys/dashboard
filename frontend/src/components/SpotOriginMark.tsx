@@ -1,6 +1,7 @@
 import type { Spot } from "../lib/types";
 import { EditorialMarkIcon } from "../lib/icons";
 import { useSpotOriginsMixed } from "../context/SpotOriginContext";
+import { t } from "i18next";
 
 /**
  * The one mark that says "we entered this spot ourselves": the house teardrop
@@ -28,7 +29,7 @@ export default function SpotOriginMark({
   return (
     <EditorialMarkIcon
       role="img"
-      aria-label="Von der Redaktion erfasst"
+      aria-label={t("spot.origin.editorialMark")}
       className={`shrink-0 text-muted ${className}`}
       width="0.78em"
       height="0.78em"
@@ -46,8 +47,8 @@ export function SpotOriginLine({ spot, className = "" }: { spot: Spot; className
   const text =
     spot.origin === "community"
       ? spot.contributorName
-        ? `Dieser Spot wurde von ${spot.contributorName} eingetragen und als Community-Beitrag übernommen.`
-        : "Dieser Spot wurde von der Community eingetragen und als Community-Beitrag übernommen."
-      : "Dieser Spot wurde von der Redaktion erfasst.";
+        ? t("spot.origin.communityBy", { name: spot.contributorName })
+        : t("spot.origin.community")
+      : t("spot.origin.editorial");
   return <p className={`text-caption text-muted ${className}`}>{text}</p>;
 }

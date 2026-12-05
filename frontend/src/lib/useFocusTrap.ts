@@ -12,7 +12,7 @@ import { useEffect, type RefObject } from "react";
  * container should carry `tabIndex={-1}` so it can hold focus when it has no
  * focusable children yet.
  */
-export function useFocusTrap(open: boolean, containerRef: RefObject<HTMLElement>): void {
+export function useFocusTrap(open: boolean, containerRef: RefObject<HTMLElement | null>): void {
   useEffect(() => {
     if (!open) return;
     const previouslyFocused = document.activeElement as HTMLElement | null;

@@ -10,6 +10,8 @@ import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS, primarySwell }
 import { directionName } from "../../../lib/spotConditionHints";
 import type { DatenFocus } from "./datenFocus";
 import WeatherGlyph, { weatherLabel } from "./WeatherGlyph";
+import { t } from "i18next";
+import { intlLocale } from "../../../lib/i18n/locale";
 
 // Celestial-body colours — the only chroma on the sky arc besides the glow:
 // the warm/cool of sun vs moon, one tone per theme (daten-theme.css).
@@ -87,7 +89,7 @@ export default function TodaySummary({ forecast, focus = "wind" }: { forecast: N
             swell == null ? (
               <span className="text-muted tabular-nums text-display-lg font-light leading-none">—</span>
             ) : (
-              <span className="flex items-baseline gap-1.5 leading-none" aria-label={`Welle ${formatWave(swell, units.wave)}`}>
+              <span className="flex items-baseline gap-1.5 leading-none" aria-label={t("data.waveValue", { value: formatWave(swell, units.wave) })}>
                 <RollingNumber text={waveValue(swell, units.wave)} className="tabular-nums text-display-lg font-light leading-none text-ink" />
                 <span className="text-ui text-muted">{WAVE_UNIT_SUFFIX[units.wave]}</span>
               </span>
@@ -95,7 +97,7 @@ export default function TodaySummary({ forecast, focus = "wind" }: { forecast: N
           ) : wind == null ? (
             <span className="text-muted tabular-nums text-display-lg font-light leading-none">—</span>
           ) : (
-            <span className="flex items-baseline gap-1.5 leading-none" aria-label={`Wind ${formatWind(wind, windUnit)}`}>
+            <span className="flex items-baseline gap-1.5 leading-none" aria-label={t("data.windValue", { value: formatWind(wind, windUnit) })}>
               <RollingNumber text={String(windValue(wind, windUnit))} className="tabular-nums text-display-lg font-light leading-none text-ink" />
               <span className="text-ui text-muted">{windUnitLabel(windUnit)}</span>
             </span>
@@ -105,18 +107,18 @@ export default function TodaySummary({ forecast, focus = "wind" }: { forecast: N
               so they sit directly above the line. */}
           {waveFocus ? (
             <div className="flex min-w-0 flex-wrap items-baseline justify-end gap-x-4 gap-y-1 text-ui tabular-nums">
-              <span className="text-muted">Periode <SoftValue className="font-medium text-ink">{period == null ? "—" : `${Math.round(period)} s`}</SoftValue></span>
-              <span className="text-muted">aus <SoftValue className="font-medium text-ink">{waveFrom == null ? "—" : directionName(waveFrom)}</SoftValue></span>
+              <span className="text-muted">{t("data.period")} <SoftValue className="font-medium text-ink">{period == null ? "—" : `${Math.round(period)} s`}</SoftValue></span>
+              <span className="text-muted">{t("data.from")} <SoftValue className="font-medium text-ink">{waveFrom == null ? "—" : directionName(waveFrom)}</SoftValue></span>
               {primary && (
-                <span className="text-muted">Dünung <SoftValue className="font-medium text-ink">{`${formatWave(primary.heightM, units.wave)}${primary.periodS == null ? "" : ` · ${Math.round(primary.periodS)} s`}`}</SoftValue></span>
+                <span className="text-muted">{t("data.swell")} <SoftValue className="font-medium text-ink">{`${formatWave(primary.heightM, units.wave)}${primary.periodS == null ? "" : ` · ${Math.round(primary.periodS)} s`}`}</SoftValue></span>
               )}
-              {water != null && <span className="text-muted">Wasser <SoftValue className="font-medium text-ink">{`${tempValue(water, units.temp)}°`}</SoftValue></span>}
-              <span className="text-muted">Wind <SoftValue className="font-medium text-ink">{wind == null ? "—" : `${formatWind(wind, windUnit)}${anchorHour?.dir == null ? "" : ` aus ${directionName(anchorHour.dir)}`}`}</SoftValue></span>
+              {water != null && <span className="text-muted">{t("data.water")} <SoftValue className="font-medium text-ink">{`${tempValue(water, units.temp)}°`}</SoftValue></span>}
+              <span className="text-muted">{t("data.wind")} <SoftValue className="font-medium text-ink">{wind == null ? "—" : `${formatWind(wind, windUnit)}${anchorHour?.dir == null ? "" : t("data.fromDirection", { direction: directionName(anchorHour.dir) })}`}</SoftValue></span>
             </div>
           ) : (
             <div className="flex shrink-0 flex-wrap items-baseline justify-end gap-x-4 gap-y-1 text-ui tabular-nums">
-              <span className="text-muted">Böe <SoftValue className="font-medium text-ink">{gust == null ? "—" : formatWind(gust, windUnit)}</SoftValue></span>
-              <span className="text-muted">Welle <SoftValue className="font-medium text-ink">{swell == null ? "—" : formatWave(swell, units.wave)}</SoftValue></span>
+              <span className="text-muted">{t("data.gust")} <SoftValue className="font-medium text-ink">{gust == null ? "—" : formatWind(gust, windUnit)}</SoftValue></span>
+              <span className="text-muted">{t("data.wave")} <SoftValue className="font-medium text-ink">{swell == null ? "—" : formatWave(swell, units.wave)}</SoftValue></span>
             </div>
           )}
         </div>
@@ -265,7 +267,7 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 function fmtHM(iso: string, timezone?: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
-  return new Intl.DateTimeFormat("de-DE", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: timezone || "UTC" }).format(d);
+  return new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: timezone || "UTC" }).format(d);
 }
 
 function SkyArc({
@@ -345,7 +347,7 @@ function SkyArc({
     // Partial data (missing/polar sun times): keep the horizon hairline only —
     // still content, not a card.
     return (
-      <svg viewBox={`0 -10 ${AW} 140`} className="h-auto w-full" role="img" aria-label="Sonnenstand nicht verfügbar">
+      <svg viewBox={`0 -10 ${AW} 140`} className="h-auto w-full" role="img" aria-label={t("data.sunUnavailable")}>
         <line x1={P0[0]} y1={HORIZON} x2={P3[0]} y2={HORIZON} stroke="var(--sw-line)" strokeWidth={1} />
       </svg>
     );
@@ -353,7 +355,7 @@ function SkyArc({
 
   const core = geom.isNight ? MOON_CORE : SUN_CORE;
   const glow = geom.isNight ? MOON_GLOW : SUN_GLOW;
-  const label = geom.isNight ? "Mondstand über die Nacht" : "Sonnenstand über den Tag";
+  const label = geom.isNight ? t("data.moonArc") : t("data.sunArc");
 
   return (
     <svg viewBox={`0 -10 ${AW} 140`} className="h-auto w-full" role="img" aria-label={label}>
@@ -486,14 +488,14 @@ function DayWindBand({
         ref={ref}
         role="slider"
         tabIndex={0}
-        aria-label={waveFocus ? "Welle des Tages — Stunde wählen" : "Wind des Tages — Stunde wählen"}
+        aria-label={waveFocus ? t("data.waveOfDay") : t("data.windOfDay")}
         aria-valuemin={1}
         aria-valuemax={hours.length}
         aria-valuenow={selected >= 0 ? selected + 1 : undefined}
         aria-valuetext={current ? `${current.localTime.slice(0, 5)} Uhr, ${
           waveFocus
-            ? (waves[selected] == null ? "keine Angabe" : formatWave(waves[selected], units.wave))
-            : (current.wind == null ? "keine Angabe" : formatWind(current.wind, windUnit))
+            ? (waves[selected] == null ? t("data.noValue") : formatWave(waves[selected], units.wave))
+            : (current.wind == null ? t("data.noValue") : formatWind(current.wind, windUnit))
         }` : undefined}
         onPointerDown={(e) => {
           e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -568,7 +570,7 @@ function DayWindBand({
  */
 export function TodaySummarySkeleton() {
   return (
-    <div className="flex animate-pulse flex-col gap-6 motion-reduce:animate-none" role="status" aria-label="Tagesübersicht wird geladen">
+    <div className="flex animate-pulse flex-col gap-6 motion-reduce:animate-none" role="status" aria-label={t("data.daySummaryLoading")}>
       <div className="flex flex-col gap-3">
         <span className="text-display-lg font-light leading-none text-line">—</span>
         <div className="border-t border-line" />

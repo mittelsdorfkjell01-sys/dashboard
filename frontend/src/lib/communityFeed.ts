@@ -16,6 +16,7 @@
 //    `parsePostText` strips it back out for display.
 
 import type { CommunityImage, RatingItem, TipItem } from "./api";
+import { currentLocale, pick } from "./i18n/locale";
 
 export type FeedPostKind = "rating" | "tip" | "photo";
 
@@ -285,6 +286,11 @@ export function initials(name: string): string {
   return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
+const MONTHS_FULL_EN = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
+];
+
 const MONTHS_FULL_DE = [
   "Januar", "Februar", "März", "April", "Mai", "Juni",
   "Juli", "August", "September", "Oktober", "November", "Dezember",
@@ -295,7 +301,10 @@ const MONTHS_FULL_DE = [
 export function formatVisitDate(dateStr: string): string {
   const dt = new Date(dateStr);
   if (Number.isNaN(dt.getTime())) return "";
-  return `War am ${dt.getDate()}. ${MONTHS_FULL_DE[dt.getMonth()]} hier`;
+  return pick(
+    `War am ${dt.getDate()}. ${MONTHS_FULL_DE[dt.getMonth()]} hier`,
+    `Was here on ${dt.getDate()} ${MONTHS_FULL_EN[dt.getMonth()]}`,
+  );
 }
 
 /** "vor 3 Tagen" — the post date, shown small/secondary next to the visit date. */
@@ -303,22 +312,18 @@ export function relativeTime(iso: string, now: Date = new Date()): string {
   const then = new Date(iso).getTime();
   if (Number.isNaN(then)) return "";
   const minutes = Math.floor((now.getTime() - then) / 60000);
-  if (minutes < 1) return "gerade eben";
-  if (minutes < 60) return `vor ${minutes} Min.`;
+  const en = currentLocale() === "en";
+  const ago = (n: number, one: string, many: string, enOne: string, enMany: string) =>
+    en ? `${n} ${n === 1 ? enOne : enMany} ago` : `vor ${n} ${n === 1 ? one : many}`;
+  if (minutes < 1) return en ? "just now" : "gerade eben";
+  if (minutes < 60) return en ? `${minutes} min ago` : `vor ${minutes} Min.`;
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `vor ${hours} Std.`;
+  if (hours < 24) return en ? `${hours} h ago` : `vor ${hours} Std.`;
   const days = Math.floor(hours / 24);
-  if (days < 7) return `vor ${days} ${days === 1 ? "Tag" : "Tagen"}`;
-  if (days < 30) {
-    const weeks = Math.floor(days / 7);
-    return `vor ${weeks} ${weeks === 1 ? "Woche" : "Wochen"}`;
-  }
-  if (days < 365) {
-    const months = Math.floor(days / 30);
-    return `vor ${months} ${months === 1 ? "Monat" : "Monaten"}`;
-  }
-  const years = Math.floor(days / 365);
-  return `vor ${years} ${years === 1 ? "Jahr" : "Jahren"}`;
+  if (days < 7) return ago(days, "Tag", "Tagen", "day", "days");
+  if (days < 30) return ago(Math.floor(days / 7), "Woche", "Wochen", "week", "weeks");
+  if (days < 365) return ago(Math.floor(days / 30), "Monat", "Monaten", "month", "months");
+  return ago(Math.floor(days / 365), "Jahr", "Jahren", "year", "years");
 }
 
 /** The feed's compact age — "5 Min.", "3 Std.", "2 Tg.", "3 Wo.", "4 Mon.",
@@ -329,13 +334,14 @@ export function relativeTimeShort(iso: string, now: Date = new Date()): string {
   const then = new Date(iso).getTime();
   if (Number.isNaN(then)) return "";
   const minutes = Math.floor((now.getTime() - then) / 60000);
-  if (minutes < 1) return "jetzt";
-  if (minutes < 60) return `${minutes} Min.`;
+  const en = currentLocale() === "en";
+  if (minutes < 1) return en ? "now" : "jetzt";
+  if (minutes < 60) return `${minutes} ${en ? "min" : "Min."}`;
   const hours = Math.floor(minutes / 60);
-  if (hours < 24) return `${hours} Std.`;
+  if (hours < 24) return `${hours} ${en ? "h" : "Std."}`;
   const days = Math.floor(hours / 24);
-  if (days < 7) return `${days} Tg.`;
-  if (days < 30) return `${Math.floor(days / 7)} Wo.`;
-  if (days < 365) return `${Math.floor(days / 30)} Mon.`;
-  return `${Math.floor(days / 365)} J.`;
+  if (days < 7) return `${days} ${en ? "d" : "Tg."}`;
+  if (days < 30) return `${Math.floor(days / 7)} ${en ? "wk" : "Wo."}`;
+  if (days < 365) return `${Math.floor(days / 30)} ${en ? "mo" : "Mon."}`;
+  return `${Math.floor(days / 365)} ${en ? "y" : "J."}`;
 }

@@ -2,11 +2,12 @@ import { useRef } from "react";
 import { MapIcon, WaveIcon, WindIcon } from "../lib/icons";
 import { useStretchIndicator } from "../lib/useStretchIndicator";
 import type { ExplorerMode } from "../weather-map/fieldUrlState";
+import { t } from "i18next";
 
 const MODES: Array<{ mode: ExplorerMode; label: string; Icon: typeof WindIcon }> = [
   { mode: "spots", label: "Spots", Icon: MapIcon },
   { mode: "wind", label: "Wind", Icon: WindIcon },
-  { mode: "waves", label: "Wellen", Icon: WaveIcon },
+  { mode: "waves", get label() { return t("map.waves"); }, Icon: WaveIcon },
 ];
 
 const ALL_MODES: ExplorerMode[] = ["spots", "wind", "waves"];
@@ -35,7 +36,7 @@ export default function ModeSwitch({
   useStretchIndicator(trayRef, pillRef, mode);
 
   return (
-    <div ref={trayRef} className="swd-pm-modeswitch" role="group" aria-label="Kartenmodus">
+    <div ref={trayRef} className="swd-pm-modeswitch" role="group" aria-label={t("map.mode")}>
       <span ref={pillRef} className="swd-pm-mode-indicator" aria-hidden="true" />
       {options.map(({ mode: key, label, Icon }) => (
         <button key={key} type="button" className="swd-pm-mode" aria-pressed={mode === key} onClick={() => onMode(key)}>

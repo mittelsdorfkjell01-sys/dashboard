@@ -2,6 +2,7 @@ import { useEffect, useState, type RefObject } from "react";
 import { resolveMediaUrl, type CommunityImage } from "../lib/api";
 import { ChevronLeftIcon, ChevronRightIcon } from "../lib/icons";
 import { preloadResponsiveImage, responsiveImageAttributes } from "../lib/heroSource";
+import { t } from "i18next";
 
 /**
  * The Info tab's portrait gallery tile (Figma Frame_9). A single big image
@@ -17,7 +18,7 @@ export default function SpotGalleryTile({
   photos: CommunityImage[];
   onOpenGallery: () => void;
   /** So the overlay can return focus here on close. */
-  galleryTriggerRef?: RefObject<HTMLButtonElement>;
+  galleryTriggerRef?: RefObject<HTMLButtonElement | null>;
 }) {
   const [index, setIndex] = useState(0);
   const photo = photos[index];
@@ -52,14 +53,14 @@ export default function SpotGalleryTile({
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/5 to-transparent" />
 
-      <button ref={galleryTriggerRef} type="button" onClick={onOpenGallery} aria-label="Fotogalerie öffnen" className="absolute inset-0 z-5 cursor-zoom-in [-webkit-tap-highlight-color:transparent]" />
+      <button ref={galleryTriggerRef} type="button" onClick={onOpenGallery} aria-label={t("gallery.open")} className="absolute inset-0 z-5 cursor-zoom-in [-webkit-tap-highlight-color:transparent]" />
 
       {photos.length > 1 && (
         <div className="absolute right-4 top-4 z-10 flex items-center gap-2">
           <button
             type="button"
             onClick={() => go(-1)}
-            aria-label="Vorheriges Bild"
+            aria-label={t("gallery.prev")}
             className="grid h-11 w-11 place-items-center rounded-card bg-teal/80 text-white transition-colors hover:bg-teal sm:h-9 sm:w-9"
           >
             <ChevronLeftIcon width={18} height={18} />
@@ -67,7 +68,7 @@ export default function SpotGalleryTile({
           <button
             type="button"
             onClick={() => go(1)}
-            aria-label="Nächstes Bild"
+            aria-label={t("gallery.next")}
             className="grid h-11 w-11 place-items-center rounded-card bg-teal/80 text-white transition-colors hover:bg-teal sm:h-9 sm:w-9"
           >
             <ChevronRightIcon width={18} height={18} />
@@ -76,8 +77,8 @@ export default function SpotGalleryTile({
       )}
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 p-5 text-white">
-        <p className="text-title font-semibold text-balance">Community-Galerie</p>
-        <p className="mt-1 text-body text-on-photo">Füge deine Bilder hinzu</p>
+        <p className="text-title font-semibold text-balance">{t("gallery.communityTitle")}</p>
+        <p className="mt-1 text-body text-on-photo">{t("gallery.addYours")}</p>
       </div>
     </div>
   );

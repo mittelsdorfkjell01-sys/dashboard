@@ -5,6 +5,7 @@
 // refreshes in the background instead of re-showing a skeleton and re-fetching.
 
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import type { Spot } from "./types";
 import * as api from "./api";
 import { adaptSpot, adaptSpots } from "./adapt";
@@ -59,6 +60,10 @@ export function useSpots(
         storageKey: "swd.public-spots.v1",
         maxAgeMs: 7 * 24 * 60 * 60 * 1000,
       } : null,
+    // A catalogue fetched minutes ago is reused when a second view mounts
+    // (2026-12-02: the landing page's embedded map and its "Alle Spots" grid
+    // share one request instead of fetching 500 spots twice).
+    { revalidateOnMount: "stale" },
   );
   const data = useMemo(
     () => (spots.data ? adaptSpots(spots.data, new Map()) : null),
@@ -145,9 +150,11 @@ export function useRiderSetupComplete(enabled: boolean): AsyncStateReloadable<bo
 /** A single spot (full record) + its region, adapted. */
 export function useSpot(id?: string): AsyncStateReloadable<Spot> {
   const spot = useSwr(id ? `spot:${id}` : null, () => api.getSpot(id!));
+  const { i18n } = useTranslation();
+  const locale = i18n.resolvedLanguage === "en" ? "en" : "de";
   const data = useMemo(
-    () => (spot.data ? adaptSpot(spot.data) : null),
-    [spot.data],
+    () => (spot.data ? adaptSpot(spot.data, undefined, locale) : null),
+    [spot.data, locale],
   );
   return {
     data,

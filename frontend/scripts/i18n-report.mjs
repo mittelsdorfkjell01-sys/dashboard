@@ -1,11 +1,12 @@
 /**
  * Two jobs, both planning aids rather than gates — this always exits 0 unless
  * it finds a leaked key (see below). Enforcement of hard-coded copy lives in
- * eslint.config.js, scoped to the files already migrated.
+ * eslint.config.js, which covers every public component.
  *
- *   1. Lists the public components still holding hard-coded German copy,
- *      busiest first, so the next extraction tranche can be picked by weight
- *      instead of by guesswork.
+ *   1. Lists public components still holding hard-coded copy, busiest first.
+ *      Since the English site (2026-12) this should list nothing but brand,
+ *      unit and source names; the exempt files (legal prose, superseded data
+ *      components) are mirrored from the eslint ignores.
  *   2. Flags *leaked keys*: a catalogue key that reaches the DOM as literal
  *      text instead of being resolved. TypeScript cannot see this class of bug
  *      — the key is a valid string in a `string` slot — and it happened for
@@ -28,17 +29,14 @@ const CATALOGUE = fileURLToPath(new URL("../src/lib/i18n/locales/de.ts", import.
 const limitFlag = process.argv.indexOf("--limit");
 const LIMIT = limitFlag === -1 ? 25 : Number(process.argv[limitFlag + 1]);
 
-/** Files the lint guard already covers; mirrored from eslint.config.js. */
-const MIGRATED = new Set([
-  "main.tsx",
-  "components/Footer.tsx",
-  "components/Header.tsx",
-  "components/AccountMenu.tsx",
-  "components/SpotCommunity.tsx",
-  "pages/account/AccountLayout.tsx",
-  "pages/account/Einstellungen.tsx",
-  "pages/account/MeinSetup.tsx",
-]);
+/** Files exempt from the lint guard; mirrored from the eslint.config.js ignores. */
+const EXEMPT = [
+  /^pages\/(Datenschutz|Nutzungsbedingungen|Impressum)\.tsx$/,
+  /^components\/(AdminShell|RequireAuth|ImageUpload|ImageFocalEditor|SpotOpsPanel|SpotMapEditor)\.tsx$/,
+  /^components\/data\/(Meteogram[A-Za-z]*|DirectionCompass|LiveRow|SunArc|WeatherDetailsTable|ForecastDataTable|SpotDataHeader|MapForecastChart)\.tsx$/,
+  /^components\/data\/daten\/OverlayForecastStrip\.tsx$/,
+];
+const exempt = (rel) => EXEMPT.some((pattern) => pattern.test(rel));
 
 const LETTERS = "A-Za-z\\u00C0-\\u024F";
 // JSX child text: between > and <, no braces (those are expressions, not copy).
@@ -100,9 +98,14 @@ for await (const file of walk(SRC)) {
     if (keys.has(text.trim())) leaks.push({ rel, key: text.trim(), where: "Attribut" });
   }
 
-  if (!rel.endsWith(".tsx") || MIGRATED.has(rel)) continue;
+  if (!rel.endsWith(".tsx") || exempt(rel)) continue;
   const hits = new Set();
-  for (const [, text] of code.matchAll(JSX_TEXT)) hits.add(text.trim());
+  // The JSX_TEXT pattern also spans TypeScript generics and comparisons
+  // (`useState<string>(…) … a < b`); copy never contains code punctuation.
+  for (const m of code.matchAll(JSX_TEXT)) {
+    if (code[m.index - 1] === "=" || /[;=()[\]&|\n]/.test(m[1])) continue; // arrow `=> Promise<…>`
+    hits.add(m[1].trim());
+  }
   for (const [, text] of code.matchAll(ATTR)) hits.add(text.trim());
   if (hits.size) rows.push({ rel, count: hits.size });
 }
@@ -110,7 +113,7 @@ for await (const file of walk(SRC)) {
 rows.sort((a, b) => b.count - a.count || a.rel.localeCompare(b.rel));
 const total = rows.reduce((sum, row) => sum + row.count, 0);
 
-console.log(`${keys.size} catalogue keys. ${MIGRATED.size} files migrated.`);
+console.log(`${keys.size} catalogue keys. ${EXEMPT.length} exempt file groups (legal prose, superseded data components).`);
 console.log(`${total} hard-coded strings across ${rows.length} public files.\n`);
 for (const { rel, count } of rows.slice(0, LIMIT)) {
   console.log(`${String(count).padStart(4)}  ${rel}`);

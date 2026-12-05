@@ -3,6 +3,7 @@ import type { FieldSource } from "../weather-map/FieldSource";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
+import { t } from "i18next";
 
 /* ------------------------------------------------------------------------
  * Wind particles (2026-11-20, after the reference image): thin white streaks
@@ -53,7 +54,7 @@ export class ParticleLayer {
     this.canvas.setAttribute("aria-hidden", "true");
     map.getContainer().appendChild(this.canvas);
     const context = this.canvas.getContext("2d");
-    if (!context) throw new Error("Windanimation ist auf diesem Gerät nicht verfügbar.");
+    if (!context) throw new Error(t("map.noAnimation"));
     this.context = context;
     map.on("move", this.onMove);
   }

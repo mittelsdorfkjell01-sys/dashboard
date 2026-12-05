@@ -22,7 +22,7 @@ type Props = {
   selectedAtUtc: string | null;
   setSelectedAtUtc: (instant: string) => void;
   windUnit: WindUnit;
-  scrollRef?: RefObject<HTMLDivElement>;
+  scrollRef?: RefObject<HTMLDivElement | null>;
   onScroll?: UIEventHandler<HTMLDivElement>;
   showScrollCue?: boolean;
 };

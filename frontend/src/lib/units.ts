@@ -1,3 +1,4 @@
+import { currentLocale, pick } from "./i18n/locale";
 // Unit preferences + formatters. The account settings let a user choose their
 // units; these helpers turn the backend's canonical values (wind in knots, wave
 // height in metres, temperature in °C, distance in kilometres) into the chosen
@@ -44,7 +45,8 @@ const KN_TO_MS = 0.514444;
 const M_TO_FT = 3.28084;
 const KM_TO_MI = 0.621371;
 
-const comma = (n: number) => n.toFixed(1).replace(".", ",");
+// German writes the decimal comma, English the point.
+const comma = (n: number) => (currentLocale() === "en" ? n.toFixed(1) : n.toFixed(1).replace(".", ","));
 
 /** Numeric wind reading in the chosen unit (no unit suffix), for compact
  *  instrument labels that render the unit separately. */
@@ -100,8 +102,16 @@ export const WAVE_UNIT_SUFFIX: Record<WaveUnit, string> = { m: "m", ft: "ft" };
 export const TEMP_UNIT_SUFFIX: Record<TempUnit, string> = { c: "°C", f: "°F" };
 export const DISTANCE_UNIT_SUFFIX: Record<DistanceUnit, string> = { km: "km", mi: "mi" };
 
-export const WIND_UNIT_LABELS: Record<WindUnit, string> = { kn: "Knoten", bft: "Beaufort", ms: "Meter/s" };
-export const WAVE_UNIT_LABELS: Record<WaveUnit, string> = { m: "Meter", ft: "Fuß" };
+// Getters, so each read answers in the current language.
+export const WIND_UNIT_LABELS: Record<WindUnit, string> = {
+  get kn() { return pick("Knoten", "Knots"); },
+  bft: "Beaufort",
+  get ms() { return pick("Meter/s", "Metres/s"); },
+};
+export const WAVE_UNIT_LABELS: Record<WaveUnit, string> = {
+  get m() { return pick("Meter", "Metres"); },
+  get ft() { return pick("Fuß", "Feet"); },
+};
 export const TEMP_UNIT_LABELS: Record<TempUnit, string> = { c: "Celsius", f: "Fahrenheit" };
 export const DISTANCE_UNIT_LABELS: Record<DistanceUnit, string> = { km: "Kilometer", mi: "Meilen" };
 

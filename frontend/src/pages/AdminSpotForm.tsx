@@ -114,6 +114,8 @@ export default function AdminSpotForm() {
   const [regionId, setRegionId] = useState("");
   const [description, setDescription] = useState("");
   const [safetyNotice, setSafetyNotice] = useState("");
+  const [descriptionEn, setDescriptionEn] = useState("");
+  const [safetyNoticeEn, setSafetyNoticeEn] = useState("");
   const [lat, setLat] = useState("");
   const [lon, setLon] = useState("");
   const [mapView, setMapView] = useState<MapView | null>(null);
@@ -213,6 +215,8 @@ export default function AdminSpotForm() {
     regionId,
     description,
     safetyNotice,
+    descriptionEn,
+    safetyNoticeEn,
     lat,
     lon,
     mapView,
@@ -311,6 +315,8 @@ export default function AdminSpotForm() {
     setRegionId(s.region_id ?? "");
     setDescription((s.editorial?.description as string) ?? "");
     setSafetyNotice((s.editorial?.safety_notice as string) ?? "");
+    setDescriptionEn((s.editorial?.description_en as string) ?? "");
+    setSafetyNoticeEn((s.editorial?.safety_notice_en as string) ?? "");
     seedImage((s.image as ImageRecord | null) ?? null);
     pickHeroFile(null);
     setCredit("");
@@ -408,6 +414,8 @@ export default function AdminSpotForm() {
     const ed: Record<string, any> = {};
     if (description.trim()) ed.description = description.trim();
     if (safetyNotice.trim()) ed.safety_notice = safetyNotice.trim();
+    if (descriptionEn.trim()) ed.description_en = descriptionEn.trim();
+    if (safetyNoticeEn.trim()) ed.safety_notice_en = safetyNoticeEn.trim();
     if (isSurf && tide.trim()) ed.tide = tide.trim();
     if (sports.includes("kitesurf") && beginnerOffshoreOk) {
       ed.beginner_offshore_ok = true;
@@ -489,6 +497,8 @@ export default function AdminSpotForm() {
     const nextEditorial = {
       description: description.trim() || null,
       safety_notice: safetyNotice.trim() || null,
+      description_en: descriptionEn.trim() || null,
+      safety_notice_en: safetyNoticeEn.trim() || null,
       tide: isSurf ? tide.trim() || null : null,
       map_view: mapView,
       beginner_offshore_ok:
@@ -788,7 +798,23 @@ export default function AdminSpotForm() {
                   markDirty("main");
                   setDescription(e.target.value);
                 }}
-                placeholder="Charakter des Spots, Bedingungen, Besonderheiten …"
+                placeholder="Lage, warum Wind und Welle hier so laufen, Wasser, Einstieg, Infrastruktur – keine Gefahren, keine Wertungen …"
+              />
+            </Field>
+            <Field
+              label="Beschreibung (Englisch)"
+              hint="Dieselben Inhalte wie die deutsche Beschreibung, britisches Englisch. Leer = Englisch zeigt die deutsche Fassung."
+            >
+              <textarea
+                id="f-description-en"
+                lang="en"
+                className={`${inputCls} min-h-[120px] resize-y scroll-mt-24`}
+                value={descriptionEn}
+                onChange={(e) => {
+                  markDirty("main");
+                  setDescriptionEn(e.target.value);
+                }}
+                placeholder="Location, why wind and waves work here, water, entry, facilities …"
               />
             </Field>
             <Field
@@ -806,6 +832,24 @@ export default function AdminSpotForm() {
                   setSafetyNotice(event.target.value);
                 }}
                 placeholder="Strömungen, Hindernisse, Schiffsverkehr, volle Startzonen …"
+              />
+            </Field>
+            <Field
+              label="Sicherheitshinweis (Englisch)"
+              hint={`${safetyNoticeEn.length}/2000 Zeichen · Dieselben Gefahren wie der deutsche Hinweis. Leer = Englisch zeigt den deutschen Hinweis.`}
+              error={fieldErrors.safety_notice_en}
+            >
+              <textarea
+                id="f-safety-notice-en"
+                lang="en"
+                className={`${inputCls} min-h-[120px] resize-y scroll-mt-24`}
+                value={safetyNoticeEn}
+                maxLength={2000}
+                onChange={(event) => {
+                  markDirty("main");
+                  setSafetyNoticeEn(event.target.value);
+                }}
+                placeholder="Currents, obstacles, boat traffic, crowded launch zones …"
               />
             </Field>
             <Field

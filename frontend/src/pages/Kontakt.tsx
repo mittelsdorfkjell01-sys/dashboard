@@ -46,7 +46,7 @@ const LINK_COMPONENTS = {
 const RichText = Trans as unknown as (props: {
   i18nKey: TranslationKey;
   components: typeof LINK_COMPONENTS;
-}) => ReactElement;
+}) => ReactElement<any>;
 
 const TOPICS: { term: PlainTranslationKey; body: PlainTranslationKey }[] = [
   { term: "help.contact.topics.spotErrorTerm", body: "help.contact.topics.spotErrorBody" },

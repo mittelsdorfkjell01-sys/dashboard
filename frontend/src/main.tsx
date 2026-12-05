@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect } from "react";
 import ReactDOM from "react-dom/client";
 import { useTranslation } from "react-i18next";
 import {
@@ -7,6 +7,7 @@ import {
   Outlet,
   RouterProvider,
   type RouteObject,
+  useLocation,
 } from "react-router-dom";
 import "./index.css";
 import { LenisProvider } from "./lib/lenis";
@@ -20,8 +21,9 @@ import { AuthProvider } from "./context/AuthContext";
 import { PrefsProvider } from "./context/PrefsContext";
 import { SpotOriginProvider } from "./context/SpotOriginContext";
 import { initializeTheme } from "./lib/theme";
+import { registerTileCache } from "./lib/tileCache";
 // Side-effect import: initialises i18next before the first component renders.
-import "./lib/i18n";
+import { DEFAULT_LOCALE, preferredLocale } from "./lib/i18n";
 
 initializeTheme();
 
@@ -68,6 +70,26 @@ const SharedTrip = React.lazy(() => import("./pages/SharedTrip"));
 function RouteFallback() {
   const { t } = useTranslation();
   return <div role="status" className="grid min-h-[40vh] place-items-center text-ui text-muted">{t("common.loading")}</div>;
+}
+
+/**
+ * The matched route, remounted when the language changes.
+ *
+ * Components that call `t()` re-render on their own, but plenty of copy is
+ * built outside React (label maps, date formatting) or cached in `useMemo`
+ * without the language as a dependency. Remounting the page once per switch
+ * is what guarantees nothing keeps the previous language; it is a rare,
+ * deliberate action, and data comes back instantly from the SWR cache.
+ */
+function LocaleOutlet() {
+  const { i18n } = useTranslation();
+  const admin = useLocation().pathname.startsWith("/admin");
+  // The admin answers German; leaving it restores the reader's own language.
+  useEffect(() => {
+    const wanted = admin ? DEFAULT_LOCALE : preferredLocale();
+    if (i18n.resolvedLanguage !== wanted) void i18n.changeLanguage(wanted);
+  }, [admin, i18n]);
+  return <Outlet key={i18n.resolvedLanguage} />;
 }
 
 // A deploy replaces every hashed chunk file; a tab left open across that
@@ -162,7 +184,7 @@ async function bootstrap() {
         <>
           <ScrollManager />
           <Suspense fallback={<RouteFallback />}>
-            <Outlet />
+            <LocaleOutlet />
           </Suspense>
         </>
       ),
@@ -188,3 +210,5 @@ async function bootstrap() {
 }
 
 void bootstrap();
+// Map tiles stay in the browser between visits (public/tile-sw.js).
+registerTileCache();

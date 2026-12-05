@@ -1,5 +1,6 @@
 import Modal from "./Modal";
 import Button from "./Button";
+import { t } from "i18next";
 
 /**
  * Reusable confirm dialog — the accessible replacement for `window.confirm`.
@@ -9,7 +10,7 @@ export default function ConfirmDialog({
   open,
   title,
   message,
-  confirmText = "Löschen",
+  confirmText = t("ui.delete"),
   variant = "danger",
   busy = false,
   onConfirm,
@@ -32,7 +33,7 @@ export default function ConfirmDialog({
       {message && <p className="mt-2 text-ui text-ink-soft">{message}</p>}
       <div className="mt-5 flex items-center justify-end gap-2">
         <Button variant="ghost" onClick={onCancel} disabled={busy}>
-          Abbrechen
+          {t("ui.cancel")}
         </Button>
         <Button variant={variant} onClick={onConfirm} disabled={busy}>
           {busy ? "…" : confirmText}

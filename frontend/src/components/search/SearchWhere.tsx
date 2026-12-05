@@ -7,6 +7,7 @@
 // of the tab order (a mouse or tap still picks them).
 
 import type { WhereSelection } from "../../lib/searchSubmit";
+import { t } from "i18next";
 
 export interface WherePick extends WhereSelection {
   country?: string | null;
@@ -119,8 +120,8 @@ export default function SearchWhere({
     <div id={listId} className="grid grid-cols-2 gap-x-6 gap-y-2">
       <ColumnList
         id={`${listId}-spots`}
-        title="Spots"
-        empty="Keine Spots gefunden."
+        title={t("search.spots")}
+        empty={t("search.noSpots")}
         col="spot"
         items={spotItems}
         activeCol={activeCol}
@@ -130,8 +131,8 @@ export default function SearchWhere({
       />
       <ColumnList
         id={`${listId}-regions`}
-        title="Regionen"
-        empty="Keine Regionen gefunden."
+        title={t("search.regions")}
+        empty={t("search.noRegions")}
         col="region"
         items={regionItems}
         activeCol={activeCol}

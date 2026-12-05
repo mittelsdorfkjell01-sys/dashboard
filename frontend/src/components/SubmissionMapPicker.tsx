@@ -4,6 +4,7 @@ import "../lib/maplibreWorker";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { groundStyle } from "../public-map/mapStyle";
 import { tapPinHtml } from "../lib/mapMarks";
+import { t } from "i18next";
 
 /**
  * "Spot vorschlagen": tap the map to place the spot. Since 2026-11-28 the
@@ -63,7 +64,7 @@ export default function SubmissionMapPicker({
   }, [position]);
 
   return (
-    <div className="h-56 overflow-hidden rounded-card border border-line" aria-label="Karte zur Auswahl der Spotposition">
+    <div className="h-56 overflow-hidden rounded-card border border-line" aria-label={t("ui.pickPositionMap")}>
       <div ref={containerRef} className="h-full w-full" />
     </div>
   );

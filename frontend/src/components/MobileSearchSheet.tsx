@@ -14,12 +14,14 @@ import {
   WingIcon,
 } from "../lib/icons";
 import MobileSearchWhen, { WhenToggle, type WhenTab } from "./MobileSearchWhen";
+import { useAdvanceAfterBand } from "./search/RangeBand";
 import { sportLabel } from "../lib/labels";
 import { useRegions, useSpots } from "../lib/hooks";
 import { addRecent } from "../lib/recentSearches";
 import {
   buildSearchParams,
   EMPTY_SEARCH,
+  isCompleteRange,
   loadSearchDraft,
   rankNameMatches,
   saveSearchDraft,
@@ -27,6 +29,7 @@ import {
   type SearchValue,
   type WhereSelection,
 } from "../lib/searchSubmit";
+import { t } from "i18next";
 
 type Section = "where" | "when" | "which" | null;
 
@@ -101,6 +104,7 @@ export default function MobileSearchSheet({
   const [val, setVal] = useState<SearchValue>(EMPTY_SEARCH);
   // Which accordion section is expanded (null = all collapsed to equal tiles).
   const [section, setSection] = useState<Section>(null);
+  const advance = useAdvanceAfterBand();
   const [whenTab, setWhenTab] = useState<WhenTab>("date");
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
@@ -171,6 +175,7 @@ export default function MobileSearchSheet({
 
   // Opening always starts a fresh search, fully collapsed (equal-size tiles).
   useEffect(() => {
+    advance.cancel();
     if (open) {
       setVal(loadSearchDraft());
       setSection(null);
@@ -180,7 +185,7 @@ export default function MobileSearchSheet({
       // chunks are recovered centrally by the vite:preloadError handler.
       void import("../pages/SearchResults").catch(() => undefined);
     }
-  }, [open]);
+  }, [open, advance]);
 
   // Mount on open; on close, slide out first and only then unmount and hand
   // focus back to the control that opened the sheet (replaces framer's
@@ -281,14 +286,17 @@ export default function MobileSearchSheet({
 
   // "Alles löschen": clear the search but stay in the sheet (Airbnb-style).
   const reset = () => {
+    advance.cancel();
     setVal(EMPTY_SEARCH);
     saveSearchDraft(null);
     setSection(null);
     setWhenTab("date");
   };
 
-  const toggleSection = (s: Exclude<Section, null>) =>
+  const toggleSection = (s: Exclude<Section, null>) => {
+    advance.cancel(); // a section opened by hand overrides a pending move
     setSection((cur) => (cur === s ? null : s));
+  };
 
   // Switching Datum ↔ flexibel starts that mode fresh (the two are exclusive).
   const changeWhenTab = (t: WhenTab) => {
@@ -316,7 +324,7 @@ export default function MobileSearchSheet({
   };
 
   const whereValue =
-    val.whereSel?.label || val.whereText || (val.whereOpen ? "Überall" : "");
+    val.whereSel?.label || val.whereText || (val.whereOpen ? t("search.everywhere") : "");
 
   // Swipe-to-close, hand-rolled and fully imperative — NO React state changes
   // during a wipe, so the whole subtree never re-renders mid-gesture (that
@@ -448,7 +456,7 @@ export default function MobileSearchSheet({
       className="fixed inset-0 z-sheet flex flex-col bg-page"
       role="dialog"
       aria-modal="true"
-      aria-label="Suche"
+      aria-label={t("search.search")}
       data-shown={slidIn}
       tabIndex={-1}
       style={visualBox ? { ...sheetStyle, top: visualBox.top, height: visualBox.height } : sheetStyle}
@@ -481,7 +489,7 @@ export default function MobileSearchSheet({
               type="button"
               onClick={onClose}
               onPointerDown={(e) => e.stopPropagation()}
-              aria-label="Schließen"
+              aria-label={t("search.close")}
               // focus-visible only: the sheet moves focus here programmatically
               // on open, and on touch that must NOT paint an outline (the stray
               // "stroke" around the ✕). Keyboard users still get a clear ring.
@@ -489,7 +497,7 @@ export default function MobileSearchSheet({
             >
               <CloseIcon className="text-body" />
             </button>
-            <span className="text-body font-semibold text-ink">Suchen</span>
+            <span className="text-body font-semibold text-ink">{t("search.searchVerb")}</span>
           </div>
 
           {/* Tiles — top-aligned; content sizes to itself and the whole area
@@ -511,9 +519,9 @@ export default function MobileSearchSheet({
               {/* Wohin? */}
               <div id="msheet-where" className="swd-stagger-item" style={{ "--i": 0 } as React.CSSProperties}>
               <Section
-                label="Wohin?"
+                label={t("search.where")}
                 value={whereValue}
-                placeholder="Region oder Spot suchen"
+                placeholder={t("search.wherePlaceholder")}
                 open={section === "where"}
                 onToggle={() => toggleSection("where")}
               >
@@ -531,24 +539,24 @@ export default function MobileSearchSheet({
                       whereOpen: false,
                     }))
                   }
-                  placeholder="Region oder Spot suchen"
-                  aria-label="Region oder Spot suchen"
+                  placeholder={t("search.wherePlaceholder")}
+                  aria-label={t("search.wherePlaceholder")}
                   className="search-plain w-full border-0 bg-transparent text-body text-ink outline-none ring-0 placeholder:text-muted focus:outline-none focus:ring-0"
                 />
                 </form>
                 <div className="mt-3">
                   {placeLoading ? (
-                    <p role="status" className="px-1.5 py-3 text-ui text-muted">Orte werden geladen …</p>
+                    <p role="status" className="px-1.5 py-3 text-ui text-muted">{t("search.placesLoading")}</p>
                   ) : placeError && items.length === 0 ? (
                     <div role="alert" className="rounded-card bg-band px-4 py-3 text-ui text-ink">
-                      <p className="font-semibold">Orte konnten nicht geladen werden.</p>
+                      <p className="font-semibold">{t("search.placesFailed")}</p>
                       <p className="mt-1 text-muted">{placeError}</p>
                       <button
                         type="button"
                         onClick={() => { reloadSpots(); reloadRegions(); }}
                         className="mt-2 min-h-11 font-semibold text-accent underline underline-offset-4"
                       >
-                        Erneut versuchen
+                        {t("search.retry")}
                       </button>
                     </div>
                   ) : items.length ? (
@@ -582,7 +590,7 @@ export default function MobileSearchSheet({
                       ))}
                     </div>
                   ) : (
-                    <p className="px-1.5 py-2 text-ui text-muted">Keine Treffer.</p>
+                    <p className="px-1.5 py-2 text-ui text-muted">{t("search.noMatches")}</p>
                   )}
                 </div>
               </Section>
@@ -594,9 +602,9 @@ export default function MobileSearchSheet({
               <>
               <div id="msheet-when" className="swd-stagger-item" style={{ "--i": 1 } as React.CSSProperties}>
               <Section
-                label="Wann?"
+                label={t("search.when")}
                 value={whenLabel(val.when)}
-                placeholder="Zeitraum auswählen"
+                placeholder={t("search.pickPeriod")}
                 open={section === "when"}
                 onToggle={() => toggleSection("when")}
                 headerAccessory={<WhenToggle tab={whenTab} onChange={changeWhenTab} />}
@@ -606,8 +614,11 @@ export default function MobileSearchSheet({
                   value={val.when}
                   onChange={(when) => {
                     setVal((v) => ({ ...v, when }));
-                    // Guided flow: a concrete date advances to the sport step.
-                    if (when?.mode === "range" && when.from) setSection("which");
+                    // Guided flow: a complete stay (start and end) advances to
+                    // the sport step once its band has run and held a moment;
+                    // the start alone waits for the end.
+                    if (isCompleteRange(when)) advance.schedule(() => setSection("which"));
+                    else advance.cancel();
                   }}
                 />
               </Section>
@@ -616,9 +627,9 @@ export default function MobileSearchSheet({
               {/* Welche Sportart? */}
               <div id="msheet-which" className="swd-stagger-item" style={{ "--i": 2 } as React.CSSProperties}>
               <Section
-                label="Welche Sportart?"
+                label={t("search.which")}
                 value={val.which.map(sportLabel).join(", ")}
-                placeholder="Wähle deine Sportart aus"
+                placeholder={t("search.pickSportLong")}
                 open={section === "which"}
                 onToggle={() => toggleSection("which")}
               >
@@ -676,7 +687,7 @@ export default function MobileSearchSheet({
                 onClick={reset}
                 className="min-h-11 px-2 text-body font-semibold text-ink underline underline-offset-4 transition-opacity hover:opacity-70"
               >
-                Alles löschen
+                {t("search.clearAll")}
               </button>
               <motion.button
                 type="button"
@@ -685,7 +696,7 @@ export default function MobileSearchSheet({
                 className="inline-flex min-h-12 items-center gap-2 rounded-card bg-teal px-6 text-body font-medium text-white transition-colors hover:bg-teal-hover"
               >
                 <SearchIcon className="text-lead" />
-                Suchen
+                {t("search.searchVerb")}
               </motion.button>
             </div>
           </div>

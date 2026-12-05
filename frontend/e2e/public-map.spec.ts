@@ -42,6 +42,15 @@ async function open(page: Page, query: string, withWaves = false) {
   return errors;
 }
 
+/** Since 2026-12-03 MapLibre draws the spots; a tap on the map hits them.
+ *  Spot A (54 N, 10 E) sits in the middle of every `lat=54&lon=10` view.
+ *  The keyboard list holds it once the layers are drawn. */
+async function tapSpotA(page: Page) {
+  await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Spot A" })).toHaveCount(1);
+  const box = (await page.locator(".swd-pm-ground").boundingBox())!;
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+}
+
 async function shot(page: Page, name: string) {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` });
 }
@@ -53,7 +62,8 @@ test("the wind opens as field and particles, a bare time slider and no legend", 
   await expect(page.locator(".swd-pm-particles")).toHaveCount(1);
   await expect(page.getByRole("region", { name: "Zeit" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Abspielen" })).toHaveCount(0);
-  await expect(page.locator(".swd-pm-spot")).not.toContainText("kn");
+  // No values over the spots: the drawn marks carry none, nor does the list.
+  await expect(page.locator(".swd-pm-keylist")).not.toContainText("kn");
   await page.waitForTimeout(800);
   await shot(page, "wind");
   expect(errors).toEqual([]);
@@ -76,7 +86,7 @@ test("Ebenen draws the wind as particles OR arrows, never both", async ({ page }
 test("on the Spots map a spot shows only name, region and the way to the spot", async ({ page }) => {
   await open(page, "mode=spots&lat=54&lon=10&z=9");
   await expect(page.locator(".swd-pm-tile")).toHaveCount(0);
-  await page.getByRole("button", { name: "Spot A" }).click();
+  await tapSpotA(page);
   const bar = page.getByRole("region", { name: "Spot A" });
   await expect(bar).toContainText("Region A");
   await expect(bar).not.toContainText("kn");
@@ -88,9 +98,42 @@ test("on the Spots map a spot shows only name, region and the way to the spot", 
   await shot(page, "spots-bar");
 });
 
+test("the drawn spots are reachable by keyboard through a list that shows only on focus", async ({ page }) => {
+  await open(page, "mode=spots&lat=54&lon=10&z=9");
+  const list = page.getByRole("group", { name: "Spots auf der Karte" });
+  const button = list.getByRole("button", { name: "Spot A" });
+  await expect(button).toHaveCount(1);
+  // Invisible until focused (1 px, clipped) ...
+  expect((await list.boundingBox())!.width).toBeLessThanOrEqual(1);
+  await button.focus();
+  // ... then a small panel.
+  expect((await list.boundingBox())!.width).toBeGreaterThan(40);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("region", { name: "Spot A" })).toContainText("Region A");
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+});
+
+test("a tap on a group of spots zooms in until it splits", async ({ page }) => {
+  // Two spots a few kilometres apart are one group from far out.
+  await mockBackend(page, undefined, true, { validTimes: HOURS });
+  const near = (id: string, name: string, lat: number, lon: number) => ({
+    id, slug: name.toLowerCase().replace(" ", "-"), name, region_id: null, region_name: "Region A", region_country: "DE",
+    location: { lat, lon }, sports: ["kitesurf"], image: null, facing: null, water_type: [], bottom_type: [], level: [], water_character: [],
+    style: [], facilities: null, best_months: null, typical_wind_kt: 18, typical_wave_height_m: null,
+  });
+  const twins = [near("00000000-0000-4000-8000-00000000000a", "Spot A", 54, 10), near("00000000-0000-4000-8000-00000000000c", "Spot C", 54.03, 10.06)];
+  await page.route(/:8000\/spots(\?.*)?$/, (route) => route.fulfill({ json: twins }));
+  await page.goto("/map?mode=spots&lat=54&lon=10&z=6");
+  const group = page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "2 Spots. Heranzoomen" });
+  await expect(group).toHaveCount(1);
+  await group.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "2 Spots. Heranzoomen" })).toHaveCount(0, { timeout: 8000 });
+});
+
 test("on the wind map a spot puts \"Zum Spot\" (Daten) into the tile, and a tap on an hour moves the clock", async ({ page }) => {
   await open(page, "mode=wind&lat=54&lon=10&z=9");
-  await page.getByRole("button", { name: "Spot A" }).click();
+  await tapSpotA(page);
   await expect(page.locator(".swd-pm-bar")).toHaveCount(0);
   // With a forecast the tile is the small meteogram (2026-11-25, variant A).
   const tile = page.getByRole("region", { name: "Vorhersage und Zeit" });
@@ -231,8 +274,9 @@ test("the forecast tile shows no coordinates or reading line and Jetzt jumps bac
   await expect(now).toHaveAttribute("aria-pressed", "true");
 });
 
-// 2026-11-28: the landing and results pages open the Spots tab only; a spot's
-// Daten tab opens Wind and Wellen only.
+// A spot's Daten tab opens Wind and Wellen only. `only=spots` (what landing
+// and results linked to from 2026-11-28 to 2026-12-01) is still honoured for
+// links shared in that time; new links carry it no longer.
 test("only=spots offers no mode switch; toggle=0 offers Wind and Wellen", async ({ page }) => {
   await mockBackend(page, undefined, true, { validTimes: HOURS });
   await page.goto("/map?mode=spots&only=spots&lat=54&lon=10&z=7");

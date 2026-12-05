@@ -14,7 +14,7 @@ import { SearchIcon } from "../lib/icons";
 import { Wordmark } from "./ui";
 import AccountMenu from "./AccountMenu";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
-import { FOLD_TIMING, playSearchFold } from "../lib/searchFold";
+import { playSearchFold } from "../lib/searchFold";
 import { useTranslation } from "react-i18next";
 
 const SearchBar = lazy(() => import("./SearchBar"));
@@ -158,19 +158,20 @@ export default function LandingHeader({
   }, [docked, onDockedChange]);
 
   // "Zur Lupe falten": on dock, an inert copy of the hero search folds onto the
-  // header target (mobile lupe / desktop pill), which only shows once the fold
-  // has landed. Un-docking is instant both ways — no copy, target hidden — so
-  // the wordmark gliding back to centre never crosses a visible control.
-  // Reduced motion, a reload mid-page or a hard flick past the bar skip the
-  // fold and show the target directly.
+  // header target (mobile lupe / desktop pill). The target itself shows at once
+  // and the copy folds in *under* it (the fold layer sits below the row); only
+  // the desktop pill's text label waits until the fold has landed. Un-docking is instant both ways —
+  // no copy, target hidden — so the wordmark gliding back to centre never
+  // crosses a visible control. Reduced motion, a reload mid-page or a hard
+  // flick past the bar skip the fold.
   const foldLayerRef = useRef<HTMLDivElement>(null);
   const mobileTargetRef = useRef<HTMLButtonElement>(null);
   const desktopTargetRef = useRef<HTMLDivElement>(null);
-  const [folded, setFolded] = useState(false);
+  const [foldLanded, setFoldLanded] = useState(false);
   useEffect(() => {
     if (!sticky) return;
     if (!docked) {
-      setFolded(false);
+      setFoldLanded(false);
       return;
     }
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -196,14 +197,14 @@ export default function LandingHeader({
       fold =
         !reduce && layer && target && source ? playSearchFold(layer, source, target, desktop ? "pill" : "glyph") : null;
       if (!fold) {
-        setFolded(true);
+        setFoldLanded(true);
         return;
       }
       const landed = fold;
       landed.finished.then(
         () => {
           if (!live) return;
-          setFolded(true);
+          setFoldLanded(true);
           landed.handOff();
         },
         () => undefined,
@@ -216,13 +217,11 @@ export default function LandingHeader({
       fold?.cancel();
     };
   }, [sticky, docked, desktop]);
-  // Target visibility: shown once the fold has landed; clickable as soon as
-  // the bar is docked (a click mid-fold still opens search); gone instantly on
-  // un-dock.
+  // Target visibility: instant both ways — shown and clickable the moment the
+  // bar docks, gone the moment it un-docks.
   const targetStyle = (): CSSProperties => ({
-    opacity: folded ? 1 : 0,
+    opacity: docked ? 1 : 0,
     pointerEvents: docked ? "auto" : "none",
-    transition: folded ? `opacity ${FOLD_TIMING.handOff}ms ease` : "opacity 0s",
   });
 
   // The frosted surface: desktop ramps with `progress`; mobile is a 0/1 driven
@@ -233,9 +232,8 @@ export default function LandingHeader({
   // into the opaque surface. While it is on the photo, its ink is theme-fixed
   // brand-dark (`.on-hero-ink`) rather than the old white-on-photo treatment:
   // white vanished on bright heroes, and the theme ink would vanish in dark
-  // mode, so the bar stays dark on every image in both themes. (The light wash
-  // under it, `.hero-top-wash`, was removed on 2026-12-04 by owner decision;
-  // contrast on dark photos is now the photo's.) Once docked the bar is a
+  // mode, so the hero carries a light wash under the bar (`.hero-top-wash`) and
+  // the bar stays dark on every image in both themes. Once docked the bar is a
   // normal themed surface again and the themed ink is the correct colour.
   const onHero = sticky && !docked;
   const heroInk = onHero ? "on-hero-ink" : "";
@@ -301,7 +299,7 @@ export default function LandingHeader({
               </span>
               <Link
                 to="/"
-                aria-label="surfwind data"
+                aria-label={"surfwind data"}
                 data-landing-wordmark-glider
                 className={`pointer-events-auto absolute inset-y-0 left-0 z-10 flex items-center whitespace-nowrap leading-none before:absolute before:inset-x-0 before:-inset-y-4 before:content-[''] ${heroInk}`}
                 style={{
@@ -350,10 +348,7 @@ export default function LandingHeader({
                   mobileSpotControls ? "hidden sm:flex" : "flex"
                 }`}
               >
-                {/* Hero pages (spot, region) carry the same lockup as the
-                    landing hero at rest; the light pages (legal, 404) keep the
-                    compact one, matching the results header. */}
-                <Wordmark size={onLight ? "md" : "xl"} />
+                <Wordmark size="md" />
               </Link>
             )}
 
@@ -363,7 +358,14 @@ export default function LandingHeader({
                 (`progress > 0`) so it is not a second, hidden "Suchen" control
                 sitting in the DOM while the hero is at rest. */}
             {sticky && desktop && progress > 0 && (
-              <div ref={desktopTargetRef} className="absolute hidden sm:block" style={targetStyle()}>
+              <div
+                ref={desktopTargetRef}
+                // The pill's label waits for the fold to land, then fades in.
+                className={`absolute hidden sm:block [&_[data-fold-label]]:transition-opacity ${
+                  foldLanded ? "" : "[&_[data-fold-label]]:opacity-0"
+                }`}
+                style={targetStyle()}
+              >
                 <Suspense fallback={<div aria-hidden className="h-10 w-48 rounded-card bg-surface shadow-card" />}>
                   <SearchBar variant="pill" />
                 </Suspense>

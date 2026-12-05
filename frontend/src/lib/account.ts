@@ -11,6 +11,7 @@
 
 import { API_BASE, ApiError, request } from "./api";
 import { trackEvent } from "./events";
+import { t } from "i18next";
 
 export interface Account {
   id: string;
@@ -323,7 +324,7 @@ export async function refreshFavorites(): Promise<void> {
     favoritesStatus = "ready";
   } catch (error) {
     favoritesStatus = "error";
-    favoritesError = error instanceof Error ? error.message : "Favoriten konnten nicht geladen werden.";
+    favoritesError = error instanceof Error ? error.message : t("auth.favoritesFailed");
   }
   emit(FAVORITES_EVENT);
 }
@@ -339,7 +340,7 @@ export async function refreshSubmissions(): Promise<void> {
     submissionsStatus = "ready";
   } catch (error) {
     submissionsStatus = "error";
-    submissionsError = error instanceof Error ? error.message : "Vorschläge konnten nicht geladen werden.";
+    submissionsError = error instanceof Error ? error.message : t("auth.submissionsFailed");
   }
   emit(SUBMISSIONS_EVENT);
 }
@@ -353,7 +354,7 @@ export async function refreshVisits(): Promise<void> {
     visitsStatus = "ready";
   } catch (error) {
     visitsStatus = "error";
-    visitsError = error instanceof Error ? error.message : "Besuchte Spots konnten nicht geladen werden.";
+    visitsError = error instanceof Error ? error.message : t("auth.visitsFailed");
   }
   emit(VISITS_EVENT);
 }
@@ -681,7 +682,7 @@ export async function loadMoreSubmissions(): Promise<void> {
     submissionsError = null;
     submissionsStatus = "ready";
   } catch (error) {
-    submissionsError = error instanceof Error ? error.message : "Weitere Vorschläge konnten nicht geladen werden.";
+    submissionsError = error instanceof Error ? error.message : t("auth.moreSubmissionsFailed");
     submissionsStatus = "error";
   }
   emit(SUBMISSIONS_EVENT);

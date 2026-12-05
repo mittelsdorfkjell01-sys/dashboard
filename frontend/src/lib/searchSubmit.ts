@@ -1,3 +1,5 @@
+import { t } from "i18next";
+import { monthNames, pick, intlLocale } from "./i18n/locale";
 // The landing search's value model + how it maps onto the backend search APIs.
 
 export type WhenValue =
@@ -207,19 +209,24 @@ export function buildSearchParams(v: SearchValue): URLSearchParams {
 }
 
 /** Human-readable summary of a `when` value for the collapsed segment. */
-const MONTHS_FULL = [
-  "Januar", "Februar", "März", "April", "Mai", "Juni",
-  "Juli", "August", "September", "Oktober", "November", "Dezember",
-];
 export function whenLabel(when: WhenValue): string {
   if (!when) return "";
-  if (when.mode === "open") return "unentschlossen";
-  if (when.mode === "flex") return MONTHS_FULL[when.month - 1];
+  if (when.mode === "open") return t("search.undecided");
+  if (when.mode === "flex") return monthNames()[when.month - 1];
   const fmt = (iso: string) => {
     const value = parseCalendarDate(iso);
-    return value ? `${value.day}.${value.month}.` : iso;
+    return value ? pick(`${value.day}.${value.month}.`, `${value.day}/${value.month}`) : iso;
   };
-  return when.to ? `${fmt(when.from)} – ${fmt(when.to)}` : fmt(when.from);
+  return when.to && when.to !== when.from ? `${fmt(when.from)} – ${fmt(when.to)}` : fmt(when.from);
+}
+
+/**
+ * True once a date range has both ends. The guided search waits for this
+ * before it moves on to the sport step: the first tap is only the start of
+ * the stay, the second its end (tapping the same day twice = one day).
+ */
+export function isCompleteRange(when: WhenValue): boolean {
+  return when?.mode === "range" && !!when.from && !!when.to;
 }
 
 export function searchDateRangeLabel(from?: string | null, to?: string | null): string | null {
@@ -228,7 +235,7 @@ export function searchDateRangeLabel(from?: string | null, to?: string | null): 
   const end = parseCalendarDate(to ?? from);
   if (!start || !end) return null;
   const includeYear = start.year !== end.year;
-  const format = (value: CalendarDate) => new Intl.DateTimeFormat("de-DE", {
+  const format = (value: CalendarDate) => new Intl.DateTimeFormat(intlLocale(), {
     day: "numeric",
     month: "long",
     year: includeYear ? "numeric" : undefined,

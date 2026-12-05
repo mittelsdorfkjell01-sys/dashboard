@@ -3,6 +3,7 @@
 // STYLES, FACILITY_KINDS); keep them in sync with the backend.
 
 import type { FacilityKind } from "./api";
+import { currentLocale } from "./i18n/locale";
 
 export const LEVELS = ["beginner", "advanced", "expert", "competition"] as const;
 export const BOTTOM_TYPES = ["sand", "rock", "reef", "mixed"] as const;
@@ -155,6 +156,8 @@ export const GAP_LABELS: Record<string, string> = {
     "Text nennt Einsteiger, strukturiertes Level jedoch nicht",
   "content.description.known_geography_conflict":
     "Bestätigter Ortskonflikt im Beschreibungstext",
+  "content.translation.description_en_missing": "Englische Beschreibung fehlt",
+  "content.translation.safety_notice_en_missing": "Englischer Sicherheitshinweis fehlt",
 };
 export const gapLabel = (k: string) => GAP_LABELS[k] ?? k;
 export const GAP_ANCHORS: Record<string, string> = {
@@ -163,6 +166,8 @@ export const GAP_ANCHORS: Record<string, string> = {
   level: "f-level",
   water_character: "f-water_character",
   "editorial.description": "f-description",
+  "content.translation.description_en_missing": "f-description-en",
+  "content.translation.safety_notice_en_missing": "f-safety-notice-en",
   climatology: "f-operations",
   image: "f-hero",
 };
@@ -236,19 +241,53 @@ export const MODEL_PREF_OPTIONS: ModelOption[] = [
 export const modelPrefLabel = (v?: string | null) =>
   MODEL_PREF_OPTIONS.find((o) => o.value === (v ?? ""))?.label ?? v ?? "";
 
-export const levelLabel = (k?: string | null) => (k ? LEVEL_LABELS[k] ?? k : "");
+// English display labels for the public vocabulary. The German maps above stay
+// the source and the admin's labels; the accessors below pick the reader's
+// language (always German on /admin, see lib/i18n/locale.ts).
+const EN_LABELS = {
+  level: { beginner: "Beginner", advanced: "Advanced", expert: "Expert", competition: "Competition spot" },
+  bottom: { sand: "Sand", rock: "Rock", reef: "Reef", mixed: "Mixed (not specified)" },
+  waterCharacter: {
+    flach: "Flat water",
+    chop: "Chop",
+    welle_klein: "Small waves",
+    welle_gross: "Big waves",
+    tiefes_wasser: "Deep water",
+  },
+  waterType: { ocean: "Open ocean", sea: "Sheltered sea", lake: "Lake", lagoon: "Lagoon" },
+  style: { freeride: "Freeride", freestyle: "Freestyle", big_air: "Big air", wave_riding: "Wave riding", wavekite: "Wavekite" },
+  facility: {
+    parking: "Parking",
+    shower: "Shower",
+    toilet: "Toilet",
+    changing: "Changing room",
+    food: "Food & drink",
+    school: "Surf school / rental",
+  } as Record<string, string>,
+  sport: { kitesurf: "Kitesurfing", windsurf: "Windsurfing", wing: "Wing foiling", surf: "Surfing" },
+  sportShort: { kitesurf: "Kitesurfing", windsurf: "Windsurfing", wing: "Foil", surf: "Surfing" },
+} satisfies Record<string, Record<string, string>>;
+
+/** Label for `k` in the reader's language; unknown keys stay legible as-is. */
+function localized(german: Record<string, string>, english: Record<string, string>, k: string): string {
+  const map = currentLocale() === "en" ? english : german;
+  return map[k] ?? german[k] ?? k;
+}
+
+export const levelLabel = (k?: string | null) => (k ? localized(LEVEL_LABELS, EN_LABELS.level, k) : "");
 export const waterCharacterLabel = (k?: string | null) =>
-  k ? WATER_CHARACTER_LABELS[k] ?? k : "";
+  k ? localized(WATER_CHARACTER_LABELS, EN_LABELS.waterCharacter, k) : "";
 export const waterTypeLabel = (k?: string | null) =>
-  k ? WATER_TYPE_LABELS[k] ?? k : "";
+  k ? localized(WATER_TYPE_LABELS, EN_LABELS.waterType, k) : "";
 export const bottomTypeLabel = (k?: string | null) =>
-  k ? BOTTOM_TYPE_LABELS[k] ?? k : "";
+  k ? localized(BOTTOM_TYPE_LABELS, EN_LABELS.bottom, k) : "";
+// English compass points are the keys themselves (N, NNE, NE …).
 export const windDirectionLabel = (k?: string | null) =>
-  k ? WIND_DIRECTION_LABELS[k] ?? k : "";
-export const styleLabel = (k: string) => STYLE_LABELS[k] ?? k;
-export const facilityLabel = (k: FacilityKind) => FACILITY_LABELS[k] ?? k;
-export const sportLabel = (k: string) => SPORT_LABELS[k] ?? k;
-export const sportLabelShort = (k: string) => SPORT_LABELS_SHORT[k] ?? SPORT_LABELS[k] ?? k;
+  k ? (currentLocale() === "en" ? k : WIND_DIRECTION_LABELS[k] ?? k) : "";
+export const styleLabel = (k: string) => localized(STYLE_LABELS, EN_LABELS.style, k);
+export const facilityLabel = (k: FacilityKind) => localized(FACILITY_LABELS, EN_LABELS.facility, k);
+export const sportLabel = (k: string) => localized(SPORT_LABELS, EN_LABELS.sport, k);
+export const sportLabelShort = (k: string) => localized(SPORT_LABELS_SHORT, EN_LABELS.sportShort, k);
 
 export const styleList = (styles?: string[] | null) =>
   (styles ?? []).map(styleLabel).join(", ");

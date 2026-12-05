@@ -19,15 +19,16 @@ import { layoutPois, type Box } from "./locator/poiLayout";
 import { LocationSheet, PickSheet, PoiSheet, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
 import { standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
+import { t } from "i18next";
 
 const INITIAL_ZOOM = 12;
 const MAX_ZOOM = 18.5;
 const ZOOM_STEP = 0.75;
 
 /** The ground menu, as on /map: Karte or Luftbild, plus the globe switch. */
-const GROUNDS: { id: MapGround; label: string }[] = [
-  { id: "map", label: "Karte" },
-  { id: "satellite", label: "Luftbild" },
+const GROUNDS: { id: MapGround; label: () => string }[] = [
+  { id: "map", label: () => t("locator.ground.map") },
+  { id: "satellite", label: () => t("locator.ground.satellite") },
 ];
 const GLOBE_ZOOM = 1.6;
 /** How close a tap on the spot flies in. */
@@ -241,7 +242,7 @@ export default function LocatorMap({
         touchPitch: false,
         renderWorldCopies: false,
         fadeDuration: 160,
-        locale: { "Map.Title": "Karte" },
+        locale: { "Map.Title": t("locator.ground.map") },
       });
     } catch (error) {
       console.error("Unable to initialise locator map:", error);
@@ -304,7 +305,7 @@ export default function LocatorMap({
     const spotElement = document.createElement("button");
     spotElement.type = "button";
     spotElement.className = "swd-locator-spot";
-    spotElement.setAttribute("aria-label", `Spot ${name}`);
+    spotElement.setAttribute("aria-label", t("locator.spotLabel", { name }));
     // The page's own spot is the chosen spot: the slate disc with its sport
     // glyph, as on /map (2026-11-28).
     spotElement.innerHTML = selectedSpotHtml(sports);
@@ -582,14 +583,14 @@ export default function LocatorMap({
     return (
       <div className="grid h-[clamp(20rem,55svh,27.5rem)] place-items-center rounded-card bg-band px-6 text-center lg:h-full lg:min-h-[360px]">
         <div>
-          <p className="text-ui font-semibold text-ink">Karte momentan nicht verfügbar</p>
+          <p className="text-ui font-semibold text-ink">{t("locator.mapUnavailable")}</p>
           <a
             href={link.href}
             target={link.target}
             rel={link.rel}
             className="mt-4 inline-flex min-h-11 items-center px-4 py-2 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
           >
-            In externer Karte öffnen
+            {t("locator.openExternal")}
           </a>
         </div>
       </div>
@@ -599,12 +600,12 @@ export default function LocatorMap({
   const topOffset = fullscreen ? { top: "calc(0.75rem + env(safe-area-inset-top, 0px))" } : undefined;
   const notice = (() => {
     if (picking) return null;
-    if (showLoadingNotice) return { role: "status" as const, text: "Karte wird geladen …" };
-    if (tilesIncomplete && !tilesLoading) return { role: "alert" as const, text: "Karte unvollständig", action: reloadTiles };
+    if (showLoadingNotice) return { role: "status" as const, text: t("locator.mapLoading") };
+    if (tilesIncomplete && !tilesLoading) return { role: "alert" as const, text: t("locator.mapIncomplete"), action: reloadTiles };
     if (!poiZoom || tilesLoading) return null;
-    if (poiStatus === "loading") return { role: "status" as const, text: "Orte werden geladen …" };
-    if (poiStatus === "error") return { role: "alert" as const, text: "Orte momentan nicht verfügbar", action: reloadPois };
-    if (poiStatus === "ready" && poiItems.length === 0) return { role: "status" as const, text: "Keine passenden OpenStreetMap-Einträge in der Nähe" };
+    if (poiStatus === "loading") return { role: "status" as const, text: t("locator.placesLoading") };
+    if (poiStatus === "error") return { role: "alert" as const, text: t("locator.placesUnavailable"), action: reloadPois };
+    if (poiStatus === "ready" && poiItems.length === 0) return { role: "status" as const, text: t("locator.noPlaces") };
     return null;
   })();
 
@@ -633,7 +634,7 @@ export default function LocatorMap({
             <span>{notice.text}</span>
             {notice.action && (
               <button type="button" onClick={notice.action} className="min-h-11 shrink-0 px-2 font-semibold underline underline-offset-2">
-                Erneut laden
+                {t("locator.reload")}
               </button>
             )}
           </div>
@@ -643,7 +644,7 @@ export default function LocatorMap({
           <button
             ref={activationButtonRef}
             type="button"
-            aria-label={small ? "Karte im Vollbild öffnen" : "Karte aktivieren"}
+            aria-label={small ? t("locator.openFullscreen") : t("locator.activate")}
             onClick={() => {
               activate();
               if (!small) requestAnimationFrame(() => mapRef.current?.getCanvas().focus({ preventScroll: true }));
@@ -656,7 +657,7 @@ export default function LocatorMap({
           <button
             ref={closeButtonRef}
             type="button"
-            aria-label="Vollbild schließen"
+            aria-label={t("locator.closeFullscreen")}
             onClick={closeFullscreen}
             className="back-glyph absolute left-3 z-map-control"
             style={topOffset}
@@ -667,17 +668,17 @@ export default function LocatorMap({
 
         <div className="absolute right-3 top-3 z-map-control flex flex-col items-end gap-2" style={topOffset}>
           <div className="flex flex-col">
-            <button type="button" aria-label="Vergrößern" onClick={() => requestZoom(ZOOM_STEP)} className="swd-locator-control">
+            <button type="button" aria-label={t("locator.zoomIn")} onClick={() => requestZoom(ZOOM_STEP)} className="swd-locator-control">
               <PlusGlyph />
             </button>
-            <button type="button" aria-label="Verkleinern" onClick={() => requestZoom(-ZOOM_STEP)} className="swd-locator-control">
+            <button type="button" aria-label={t("locator.zoomOut")} onClick={() => requestZoom(-ZOOM_STEP)} className="swd-locator-control">
               <PlusGlyph minus />
             </button>
           </div>
           <div className="flex flex-col">
             <button
               type="button"
-              aria-label="Dein Standort"
+              aria-label={t("locator.yourLocation")}
               aria-pressed={sheet?.kind === "location"}
               onClick={() => {
                 activate();
@@ -693,8 +694,8 @@ export default function LocatorMap({
               href={spotRoute}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="Route zum Spot in Karten-App öffnen"
-              title="Route zum Spot"
+              aria-label={t("locator.routeInMaps")}
+              title={t("locator.routeShort")}
               className="swd-locator-control"
             >
               <RouteGlyph />
@@ -703,7 +704,7 @@ export default function LocatorMap({
           <div ref={layersRef} className="relative">
             <button
               type="button"
-              aria-label="Kartenebene wählen"
+              aria-label={t("locator.chooseLayer")}
               aria-expanded={layersOpen}
               aria-controls="swd-locator-layers"
               onClick={() => setLayersOpen((open) => !open)}
@@ -715,7 +716,7 @@ export default function LocatorMap({
               <div
                 id="swd-locator-layers"
                 role="group"
-                aria-label="Kartenebene"
+                aria-label={t("locator.layer")}
                 className="absolute right-full top-0 mr-1 flex w-40 flex-col rounded-card bg-surface p-1.5 shadow-float"
               >
                 {GROUNDS.map((option) => (
@@ -726,7 +727,7 @@ export default function LocatorMap({
                     onClick={() => { setLayersOpen(false); chooseView({ ...view, ground: option.id }); }}
                     className="flex min-h-11 w-full items-center rounded-card px-3 text-left text-ui text-ink-soft transition-colors hover:bg-band aria-pressed:bg-band aria-pressed:font-medium aria-pressed:text-ink"
                   >
-                    {option.label}
+                    {option.label()}
                   </button>
                 ))}
                 <span aria-hidden className="mx-3 my-1 h-px bg-line" />
@@ -736,7 +737,7 @@ export default function LocatorMap({
                   onClick={() => { setLayersOpen(false); chooseView({ ...view, globe: !view.globe }); }}
                   className="flex min-h-11 w-full items-center rounded-card px-3 text-left text-ui text-ink-soft transition-colors hover:bg-band aria-pressed:bg-band aria-pressed:font-medium aria-pressed:text-ink"
                 >
-                  Globus
+                  {t("locator.globe")}
                 </button>
               </div>
             )}

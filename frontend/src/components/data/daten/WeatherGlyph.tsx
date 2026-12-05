@@ -1,4 +1,7 @@
 import type { WeatherCondition } from "../../../lib/api";
+import { t } from "i18next";
+
+import type { JSX } from "react";
 
 /**
  * Weather-condition → colored glyph for the Daten page (Figma Frame 67:
@@ -242,17 +245,18 @@ export default function WeatherGlyph({
 
 export function weatherLabel(condition: WeatherCondition | null | undefined): string {
   switch (condition) {
-    case "clear": return "Klar";
-    case "mainly_clear": return "Überwiegend klar";
-    case "partly_cloudy": return "Teils bewölkt";
-    case "overcast": return "Bedeckt";
-    case "fog": return "Nebel";
-    case "drizzle": return "Nieselregen";
-    case "rain": return "Regen";
-    case "rain_showers": return "Regenschauer";
-    case "snow": return "Schnee";
-    case "snow_showers": return "Schneeschauer";
-    case "thunderstorm": return "Gewitter";
-    default: return "Wetter unbekannt";
+    case "clear":
+    case "mainly_clear":
+    case "partly_cloudy":
+    case "overcast":
+    case "fog":
+    case "drizzle":
+    case "rain":
+    case "rain_showers":
+    case "snow":
+    case "snow_showers":
+    case "thunderstorm":
+      return t(`weather.${condition}`);
+    default: return t("weather.unknown");
   }
 }

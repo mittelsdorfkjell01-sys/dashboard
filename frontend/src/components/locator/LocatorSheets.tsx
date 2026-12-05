@@ -6,6 +6,7 @@ import { mapsAppName } from "../../lib/mapLinks";
 import { formatDistance, type DistanceUnit } from "../../lib/units";
 import { openingState } from "./openingStatus";
 import { POI_META, poiTitle, readableOpeningHours } from "./poiMeta";
+import { t } from "i18next";
 
 /* The cards' two action looks. The hand-off to the maps app is the one
    action a place card has: an outline the full width of the card, so it is
@@ -60,7 +61,7 @@ export function LocatorSheet({
       {onClose && (
         <button
           type="button"
-          aria-label="Schließen"
+          aria-label={t("locator.close")}
           onClick={onClose}
           className="back-glyph absolute right-1 top-1"
         >
@@ -75,7 +76,7 @@ export function LocatorSheet({
 function OpenInMaps({ href }: { href: string }) {
   return (
     <a href={href} target="_blank" rel="noopener noreferrer" className={OPEN_ACTION}>
-      In {mapsAppName()} öffnen
+      {t("locator.openIn", { app: mapsAppName() })}
       <svg aria-hidden width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3.5 8.5 8.5 3.5M4.5 3.5h4v4" />
       </svg>
@@ -86,7 +87,7 @@ function OpenInMaps({ href }: { href: string }) {
 /** Parking and camping are where a charge changes the plan; only what is mapped. */
 function feeWord(poi: MapPoi): string | null {
   if (poi.fee == null || (poi.category !== "parking" && poi.category !== "campsite")) return null;
-  return poi.fee ? "kostenpflichtig" : "kostenlos";
+  return poi.fee ? t("locator.fee") : t("locator.free");
 }
 
 /**
@@ -98,10 +99,10 @@ function feeWord(poi: MapPoi): string | null {
 function OpeningBadge({ state }: { state: "open" | "closed" }) {
   return (
     <span
-      title="Laut OpenStreetMap-Eintrag, Ortszeit am Spot"
+      title={t("locator.openingSource")}
       className={`shrink-0 text-caption font-semibold ${state === "open" ? "text-success" : "text-danger"}`}
     >
-      {state === "open" ? "Geöffnet" : "Geschlossen"}
+      {state === "open" ? t("locator.open") : t("locator.closed")}
     </span>
   );
 }
@@ -138,24 +139,24 @@ export function PoiSheet({
       }
       title={poiTitle(poi)}
       status={state && <OpeningBadge state={state} />}
-      subtitle={<>{meta.label} · {formatMeters(poi.distance_m, unit)} vom Spot{fee && <> · {fee}</>}</>}
+      subtitle={<>{meta.label} · {t("locator.fromSpot", { distance: formatMeters(poi.distance_m, unit) })}{fee && <> · {fee}</>}</>}
       onClose={onClose}
     >
       {hours.length > 0 && (
         <p className="text-caption text-ink-soft">
-          <span className="sr-only">Öffnungszeiten: </span>
+          <span className="sr-only">{t("locator.openingHours")}</span>
           {hours.map((line) => <span key={line} className="block">{line}</span>)}
         </p>
       )}
       <OpenInMaps href={openHref} />
       {/* The card covers the map's sources glyph on a phone; the place data
           is OpenStreetMap's, so the card names it (ODbL attribution). */}
-      <p className="-mt-1 text-micro text-muted">Daten © OpenStreetMap-Mitwirkende</p>
+      <p className="-mt-1 text-micro text-muted">{t("locator.osmData")}</p>
     </LocatorSheet>
   );
 }
 
-const MODE_LABEL: Record<RouteMode, string> = { car: "Auto", bike: "Fahrrad", foot: "Zu Fuß" };
+const modeLabel = (mode: RouteMode) => t(`locator.mode.${mode}`);
 
 /** "42 min", "2 h 10 min" — rounded to whole minutes, a forecast, not a timetable. */
 export function formatDuration(seconds: number): string {
@@ -188,13 +189,13 @@ export function RouteRows({
   const modes: RouteMode[] = computed ? computed.map((leg) => leg.mode) : ["car", "bike", "foot"];
   return (
     <div className="flex flex-col">
-      <ul className="-my-1 flex flex-col" aria-label="Route zum Spot" aria-busy={loading || undefined}>
+      <ul className="-my-1 flex flex-col" aria-label={t("locator.route")} aria-busy={loading || undefined}>
         {modes.map((mode) => {
           const leg = computed?.find((item) => item.mode === mode);
           return (
             <li key={mode}>
               <a href={hrefFor(mode)} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 text-ui text-ink hover:underline hover:underline-offset-4">
-                <span className="w-16 shrink-0 font-semibold">{MODE_LABEL[mode]}</span>
+                <span className="w-16 shrink-0 font-semibold">{modeLabel(mode)}</span>
                 <span className="font-num tabular-nums">{leg ? formatDuration(leg.duration_s) : loading ? "…" : ""}</span>
                 <span className="font-num text-muted tabular-nums">{leg ? formatMeters(leg.distance_m, unit) : ""}</span>
               </a>
@@ -204,8 +205,8 @@ export function RouteRows({
       </ul>
       <p className="text-micro text-muted">
         {computed
-          ? "Fahrzeit ohne Verkehr · © openrouteservice.org by HeiGIT, OpenStreetMap-Mitwirkende"
-          : hasStart && !loading ? "Zeiten zeigt die Karten-App." : !hasStart ? "Lege deinen Standort fest, um Fahrzeiten zu sehen." : ""}
+          ? t("locator.routeCredit")
+          : hasStart && !loading ? t("locator.routeInApp") : !hasStart ? t("locator.routeNeedsStart") : ""}
       </p>
     </div>
   );
@@ -229,10 +230,10 @@ export function SpotSheet({
 }) {
   return (
     <LocatorSheet
-      label={`Spot ${name}`}
+      label={t("locator.spotLabel", { name })}
       glyph={glyph}
       title={name}
-      subtitle={<>Spot{distanceFromYou && <> · {distanceFromYou} Luftlinie von dir</>}</>}
+      subtitle={<>{t("locator.spot")}{distanceFromYou && <> · {t("locator.crowFlies", { distance: distanceFromYou })}</>}</>}
       onClose={onClose}
     >
       {routeRows}
@@ -269,20 +270,20 @@ export function LocationSheet({
 }) {
   const message =
     status === "denied"
-      ? "Standortfreigabe abgelehnt. Wähle ihn auf der Karte."
+      ? t("locator.denied")
       : status === "unavailable"
-        ? "Standort gerade nicht verfügbar."
+        ? t("locator.unavailable")
         : syncError
-          ? "Nur in diesem Browser gespeichert."
+          ? t("locator.browserOnly")
           : null;
   return (
     <LocatorSheet
-      label="Dein Standort"
+      label={t("locator.yourLocation")}
       glyph={<span className="swd-sheet-user" />}
-      title="Dein Standort"
+      title={t("locator.yourLocation")}
       subtitle={location
-        ? <>{location.source === "gps" ? "GPS" : "Auf der Karte gesetzt"}{distanceToSpot && <> · {distanceToSpot} zum Spot</>}</>
-        : "Noch nicht festgelegt"}
+        ? <>{location.source === "gps" ? t("locator.gps") : t("locator.setOnMap")}{distanceToSpot && <> · {t("locator.toSpot", { distance: distanceToSpot })}</>}</>
+        : t("locator.notSet")}
       onClose={onClose}
     >
       {message && <p role="status" className="text-caption text-ink">{message}</p>}
@@ -295,11 +296,11 @@ export function LocationSheet({
             aria-busy={status === "locating" || undefined}
             className={TEXT_ACTION}
           >
-            {status === "locating" ? "Wird bestimmt …" : location ? "Neu bestimmen" : "Aktuellen Standort verwenden"}
+            {status === "locating" ? t("locator.locating") : location ? t("locator.relocate") : t("locator.useCurrent")}
           </button>
         )}
-        <button type="button" onClick={onPick} className={TEXT_ACTION}>Auf der Karte wählen</button>
-        {location && <button type="button" onClick={onRemove} className={`${TEXT_ACTION} text-muted`}>Entfernen</button>}
+        <button type="button" onClick={onPick} className={TEXT_ACTION}>{t("locator.pickOnMap")}</button>
+        {location && <button type="button" onClick={onRemove} className={`${TEXT_ACTION} text-muted`}>{t("locator.remove")}</button>}
       </div>
       {location && routeRows}
     </LocatorSheet>
@@ -309,12 +310,12 @@ export function LocationSheet({
 /** While the rider moves the map under the crosshair. */
 export function PickSheet({ onConfirm, onCancel }: { onConfirm: () => void; onCancel: () => void }) {
   return (
-    <div className="swd-locator-sheet px-4 pb-1.5 pt-3.5" role="group" aria-label="Standort auf der Karte wählen">
-      <p className="text-body font-semibold leading-snug text-ink">Standort wählen</p>
-      <p className="text-caption text-muted">Verschiebe die Karte, bis das Kreuz auf deinem Startpunkt liegt.</p>
+    <div className="swd-locator-sheet px-4 pb-1.5 pt-3.5" role="group" aria-label={t("locator.pickGroup")}>
+      <p className="text-body font-semibold leading-snug text-ink">{t("locator.pickTitle")}</p>
+      <p className="text-caption text-muted">{t("locator.pickHint")}</p>
       <div className="mt-1 flex flex-wrap items-center gap-x-5">
-        <button type="button" onClick={onConfirm} className={TEXT_ACTION}>Hier setzen</button>
-        <button type="button" onClick={onCancel} className={`${TEXT_ACTION} text-muted`}>Abbrechen</button>
+        <button type="button" onClick={onConfirm} className={TEXT_ACTION}>{t("locator.setHere")}</button>
+        <button type="button" onClick={onCancel} className={`${TEXT_ACTION} text-muted`}>{t("locator.cancel")}</button>
       </div>
     </div>
   );

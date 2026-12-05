@@ -2,15 +2,38 @@ import type { ForecastSummaryRead, WeatherProvenance } from "./api";
 import { bottomTypeLabel } from "./labels";
 import { DEFAULT_UNITS, formatTemp, type TempUnit } from "./units";
 import type { Spot } from "./types";
+import { intlLocale, pick } from "./i18n/locale";
 
 export type SpotConditionHint = {
   id: "safety" | "forecast-wind" | "temperature" | "bottom";
   kind: "safety" | "wind" | "temperature" | "bottom";
   sentence: string;
-  sourceLabel: "Redaktioneller Sicherheitshinweis" | "Vorhersage" | "Geprüftes Spotprofil";
+  /** Stable source id; `sourceLabel` is its text in the reader's language. */
+  source: HintSource;
+  sourceLabel: string;
   timing?: string;
   sourceUrl?: string;
 };
+
+export type HintSource = "editorial" | "forecast" | "profile";
+
+function sourceLabel(source: HintSource): string {
+  switch (source) {
+    case "editorial":
+      return pick("Redaktioneller Sicherheitshinweis", "Editorial safety notice");
+    case "forecast":
+      return pick("Vorhersage", "Forecast");
+    case "profile":
+      return pick("Geprüftes Spotprofil", "Reviewed spot profile");
+  }
+}
+
+const COMPASS_NAMES_EN = [
+  "the north", "the north-north-east", "the north-east", "the east-north-east",
+  "the east", "the east-south-east", "the south-east", "the south-south-east",
+  "the south", "the south-south-west", "the south-west", "the west-south-west",
+  "the west", "the west-north-west", "the north-west", "the north-north-west",
+] as const;
 
 const COMPASS_NAMES = [
   "Norden", "Nordnordosten", "Nordosten", "Ostnordosten",
@@ -23,7 +46,8 @@ const finiteDirection = (value: number | null | undefined): value is number =>
   typeof value === "number" && Number.isFinite(value) && value >= 0 && value < 360;
 
 export function directionName(degrees: number): string {
-  return COMPASS_NAMES[Math.round(degrees / 22.5) % 16];
+  const index = Math.round(degrees / 22.5) % 16;
+  return pick<string>(COMPASS_NAMES[index], COMPASS_NAMES_EN[index]);
 }
 
 function validDate(value: string | null | undefined): Date | null {
@@ -36,7 +60,7 @@ function instantLabel(value: string, timezone: string) {
   const date = validDate(value);
   if (!date) return null;
   try {
-    return new Intl.DateTimeFormat("de-DE", {
+    return new Intl.DateTimeFormat(intlLocale(), {
       weekday: "short",
       hour: "2-digit",
       minute: "2-digit",
@@ -52,7 +76,7 @@ function provenanceTiming(provenance: WeatherProvenance | null | undefined) {
   if (!provenance?.valid_at || !provenance.captured_at) return null;
   const valid = instantLabel(provenance.valid_at, provenance.spot_timezone);
   const captured = instantLabel(provenance.captured_at, provenance.spot_timezone);
-  return valid && captured ? `Gültig: ${valid} · Stand: ${captured}` : null;
+  return valid && captured ? pick(`Gültig: ${valid} · Stand: ${captured}`, `Valid: ${valid} · Issued: ${captured}`) : null;
 }
 
 function usableForecast(provenance: WeatherProvenance | null | undefined) {
@@ -72,23 +96,22 @@ function temperatureSentence(air: number | null, water: number | null, unit: Tem
   // chosen unit here, so this sentence agrees with every other temperature on
   // the page instead of always printing Celsius.
   const read = (value: number) => formatTemp(value, unit);
+  const airWord = pick("Luft", "Air");
+  const waterWord = pick("Wasser", "Water");
   if (air != null && water != null) {
-    return `Luft ${read(air)} · Wasser ${read(water)}`;
+    return `${airWord} ${read(air)} · ${waterWord} ${read(water)}`;
   }
-  if (air != null) return `Luft ${read(air)}`;
-  if (water != null) return `Wasser ${read(water)}`;
+  if (air != null) return `${airWord} ${read(air)}`;
+  if (water != null) return `${waterWord} ${read(water)}`;
   return null;
 }
 
+const bottomWord = () => pick("Untergrund", "Bottom");
+const joinAnd = (labels: string[]) => labels.join(pick(" und ", " and "));
+
 function bottomSentence(values: string[]) {
-  if (values.length === 1 && values[0] === "rock") {
-    return "Untergrund: Fels";
-  }
-  if (values.length === 1 && values[0] === "reef") {
-    return "Untergrund: Riff";
-  }
   const labels = values.map(bottomTypeLabel).filter(Boolean);
-  return labels.length ? `Untergrund: ${labels.join(" und ")}` : null;
+  return labels.length ? `${bottomWord()}: ${joinAnd(labels)}` : null;
 }
 
 /** Build factual, independently sourced hints. Missing, stale or unreviewed
@@ -107,7 +130,8 @@ export function buildSpotConditionHints(
       id: "safety",
       kind: "safety",
       sentence: spot.safetyNotice.trim(),
-      sourceLabel: "Redaktioneller Sicherheitshinweis",
+      source: "editorial",
+      sourceLabel: sourceLabel("editorial"),
     });
   }
   const hour = forecast?.hour;
@@ -130,8 +154,12 @@ export function buildSpotConditionHints(
     hints.push({
       id: "forecast-wind",
       kind: "wind",
-      sentence: `Voraussichtlich ablandiger Wind – der Wind kommt aus ${directionName(direction)}.`,
-      sourceLabel: "Vorhersage",
+      sentence: pick(
+        `Voraussichtlich ablandiger Wind – der Wind kommt aus ${directionName(direction)}.`,
+        `Offshore wind expected – the wind is coming from ${directionName(direction)}.`,
+      ),
+      source: "forecast",
+      sourceLabel: sourceLabel("forecast"),
       timing: provenanceTiming(provenance) ?? undefined,
     });
   }
@@ -141,12 +169,12 @@ export function buildSpotConditionHints(
   const sentence = temperatureSentence(air, water, tempUnit);
   const timing = provenanceTiming(provenance);
   if (sentence && timing) {
-    hints.push({ id: "temperature", kind: "temperature", sentence, sourceLabel: "Vorhersage", timing });
+    hints.push({ id: "temperature", kind: "temperature", sentence, source: "forecast", sourceLabel: sourceLabel("forecast"), timing });
   }
 
   const bottom = bottomSentence(spot.bottomType ?? []);
   if (bottom) {
-    hints.push({ id: "bottom", kind: "bottom", sentence: bottom, sourceLabel: "Geprüftes Spotprofil" });
+    hints.push({ id: "bottom", kind: "bottom", sentence: bottom, source: "profile", sourceLabel: sourceLabel("profile") });
   }
   return hints;
 }
@@ -174,15 +202,15 @@ export function buildSpotFactCells(
     hour?.stale !== true && usableForecast(provenance) && provenanceTiming(provenance) !== null;
 
   if (usable && Number.isFinite(hour?.air)) {
-    cells.push({ id: "air", label: "Luft", value: formatTemp(hour!.air as number, tempUnit) });
+    cells.push({ id: "air", label: pick("Luft", "Air"), value: formatTemp(hour!.air as number, tempUnit) });
   }
   if (usable && Number.isFinite(hour?.sst)) {
-    cells.push({ id: "water", label: "Wasser", value: formatTemp(hour!.sst as number, tempUnit) });
+    cells.push({ id: "water", label: pick("Wasser", "Water"), value: formatTemp(hour!.sst as number, tempUnit) });
   }
 
   const labels = (spot.bottomType ?? []).map(bottomTypeLabel).filter(Boolean);
   if (labels.length) {
-    cells.push({ id: "bottom", label: "Untergrund", value: labels.join(" und ") });
+    cells.push({ id: "bottom", label: bottomWord(), value: joinAnd(labels) });
   }
   return cells;
 }

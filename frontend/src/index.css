@@ -814,6 +814,47 @@ html { -webkit-tap-highlight-color: transparent; }
   .swd-view-in { animation-name: fade; }
 }
 
+/* Stay band in the "Wann?" calendars (chosen 2026-12-02, "Z1 / A1"): one
+   continuous band behind the days of the stay, in the accent at 16 %, so it
+   flips with the theme. When the departure is picked it runs from arrival to
+   departure, each day's piece in turn (250 ms in all), and the departure
+   fills as the band arrives. Reduced motion: the band only fades in. */
+.swd-range-band {
+  position: absolute;
+  /* Lower than the 44 px circle (36 px, centred without a transform, which
+     the growth animation owns), so the filled ends cover it completely and
+     no corner of the band shows beside them. */
+  top: 50%;
+  height: 2.25rem;
+  margin-top: -1.125rem;
+  /* One continuous band: neighbouring day pieces overlap by a pixel so no
+     hairline of the ground shows between them, and the colour is opaque
+     (the accent mixed into the calendar's own ground, surface in both
+     searches) so the overlaps never read as darker seams. */
+  margin-inline: -0.5px;
+  z-index: 0;
+  pointer-events: none;
+  background: color-mix(in oklab, var(--sw-accent) 16%, var(--swd-range-ground, var(--sw-surface)));
+}
+.swd-range-grow {
+  transform-origin: left center;
+  animation: swd-range-grow var(--swd-range-step, 50ms) linear both;
+  animation-delay: calc(var(--swd-range-k, 0) * var(--swd-range-step, 50ms));
+}
+@keyframes swd-range-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.swd-range-fill { animation: swd-range-fill var(--sw-dur-fast) var(--sw-ease) both; }
+@keyframes swd-range-fill {
+  from { background-color: transparent; color: var(--sw-ink); transform: scale(0.9); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-range-grow { animation: fade var(--sw-dur-fast) linear both; }
+  .swd-range-fill { animation-name: fade; animation-delay: 0ms !important; }
+}
+
 /* Daten tab smoothness (chosen 2026-11-25).
    - swd-fade-in: a section that replaces its same-size placeholder fades in
      (200 ms), so nothing moves when the data arrives.

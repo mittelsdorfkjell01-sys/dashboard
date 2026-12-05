@@ -5,6 +5,7 @@ import { CloseIcon } from "../lib/icons";
 import { useAuth } from "../context/AuthContext";
 import CommentAuthChoiceDialog from "./CommentAuthChoiceDialog";
 import { rememberWithdrawToken } from "../lib/withdrawTokens";
+import { t } from "i18next";
 
 /**
  * Shared inline compose mask (used by the Info-tab comment tile and the
@@ -70,7 +71,7 @@ export default function InlineTipComposer({
       setHeld(created.status === "pending");
       onPosted?.(created);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Senden fehlgeschlagen.");
+      setError(err instanceof ApiError ? err.message : t("composer.sendFailed"));
     } finally {
       setBusy(false);
     }
@@ -100,8 +101,8 @@ export default function InlineTipComposer({
               }
             }}
             maxLength={4000}
-            placeholder="Kommentar hinzufügen …"
-            aria-label="Kommentar hinzufügen"
+            placeholder={t("composer.placeholder")}
+            aria-label={t("composer.label")}
             className="comment-compact w-full rounded-card border border-line bg-page py-2 pl-4 pr-12 text-body text-ink placeholder:text-muted focus:outline-none sm:text-ui"
           />
           {text.trim() && (
@@ -109,7 +110,7 @@ export default function InlineTipComposer({
               type="button"
               onClick={onSend}
               disabled={busy}
-              aria-label={busy ? "Kommentar wird gesendet" : "Kommentar absenden"}
+              aria-label={busy ? t("composer.sending") : t("composer.send")}
               className="comment-compact absolute right-0 top-0 grid w-11 place-items-center rounded-card text-accent transition-colors hover:bg-band hover:text-accent-hover disabled:opacity-40"
             >
               {busy ? (
@@ -124,7 +125,7 @@ export default function InlineTipComposer({
           )}
         </div>
         {error && <p role="alert" className="mt-2 text-caption text-danger">{error}</p>}
-        {held && <p role="status" className="mt-2 text-caption text-muted">Dein Kommentar wird geprüft und erscheint nach der Freigabe.</p>}
+        {held && <p role="status" className="mt-2 text-caption text-muted">{t("composer.held")}</p>}
         <CommentAuthChoiceDialog
           open={authOpen}
           onAnonymous={() => {
@@ -133,9 +134,9 @@ export default function InlineTipComposer({
           }}
           onSignIn={() => navigate(`/anmelden?mode=login&redirect=${encodeURIComponent(location.pathname + location.search)}`)}
           onCancel={() => setAuthOpen(false)}
-          title="Wie möchtest du kommentieren?"
-          anonymousText="Der Kommentar erscheint als Anonym und lässt sich danach nicht mehr bearbeiten oder löschen."
-          signInText="Der Kommentar erscheint unter deinem Namen — du kannst ihn später bearbeiten oder löschen."
+          title={t("composer.authTitle")}
+          anonymousText={t("composer.authAnonymous")}
+          signInText={t("composer.authSignIn")}
         />
       </div>
     );
@@ -143,11 +144,11 @@ export default function InlineTipComposer({
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      {replyToName && <p className="mb-2 text-caption text-muted">Antwort an {replyToName}</p>}
+      {replyToName && <p className="mb-2 text-caption text-muted">{t("ui.replyTo", { name: replyToName })}</p>}
       {!parentId && !compact && (
         <div className="mb-3">
-          <label htmlFor="inline-comment-title" className="text-ui font-medium text-ink">Überschrift <span className="text-muted">(optional)</span></label>
-          <input id="inline-comment-title" value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder="Worum geht es?" className="mt-2 min-h-11 w-full rounded-card border border-line bg-page px-4 text-body text-ink placeholder:text-muted focus:outline-none sm:text-body" />
+          <label htmlFor="inline-comment-title" className="text-ui font-medium text-ink">{t("composer.heading")} <span className="text-muted">{t("composer.optional")}</span></label>
+          <input id="inline-comment-title" value={title} maxLength={120} onChange={(e) => setTitle(e.target.value)} placeholder={t("composer.headingPlaceholder")} className="mt-2 min-h-11 w-full rounded-card border border-line bg-page px-4 text-body text-ink placeholder:text-muted focus:outline-none sm:text-body" />
           <p className="mt-1 text-right text-caption text-muted">{title.length}/120</p>
         </div>
       )}
@@ -155,7 +156,7 @@ export default function InlineTipComposer({
         autoFocus={autoFocus}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="verfasse einen Kommentar…"
+        placeholder={t("composer.bodyPlaceholder")}
         onKeyDown={(event) => {
           // Same key as the compact field, so the two composers do not
           // disagree about what Enter means. Shift+Enter still breaks a line.
@@ -168,7 +169,7 @@ export default function InlineTipComposer({
         className="comment-field min-h-[110px] w-full flex-1 resize-none rounded-card border border-line bg-page p-4 text-body text-ink placeholder:text-muted focus:outline-none sm:text-body"
       />
       {error && <p role="alert" className="mt-2 text-ui text-danger">{error}</p>}
-      {held && <p role="status" className="mt-2 text-caption text-muted">Dein Kommentar wird geprüft und erscheint nach der Freigabe.</p>}
+      {held && <p role="status" className="mt-2 text-caption text-muted">{t("composer.held")}</p>}
       <div className="mt-2 flex items-center justify-between gap-3">
         {onCancel ? (
           <button
@@ -177,7 +178,7 @@ export default function InlineTipComposer({
             className="inline-flex items-center gap-1.5 text-ui font-medium text-muted transition-colors hover:text-ink"
           >
             <CloseIcon width={15} height={15} />
-            Abbrechen
+            {t("composer.cancel")}
           </button>
         ) : (
           <span className="text-caption text-muted">{text.length}/4000</span>
@@ -187,7 +188,7 @@ export default function InlineTipComposer({
           type="button"
           onClick={onSend}
           disabled={busy || !text.trim()}
-          aria-label={busy ? "Kommentar wird gesendet" : "Kommentar absenden"}
+          aria-label={busy ? t("composer.sending") : t("composer.send")}
           className="grid h-11 w-11 shrink-0 place-items-center rounded-card text-accent transition-colors hover:bg-band hover:text-accent-hover disabled:opacity-40 disabled:hover:bg-transparent"
         >
           {busy ? (
@@ -209,9 +210,9 @@ export default function InlineTipComposer({
         }}
         onSignIn={() => navigate(`/anmelden?mode=login&redirect=${encodeURIComponent(location.pathname + location.search)}`)}
         onCancel={() => setAuthOpen(false)}
-        title="Wie möchtest du kommentieren?"
-        anonymousText="Der Kommentar erscheint als Anonym und lässt sich danach nicht mehr bearbeiten oder löschen."
-        signInText="Der Kommentar erscheint unter deinem Namen — du kannst ihn später bearbeiten oder löschen."
+        title={t("composer.authTitle")}
+        anonymousText={t("composer.authAnonymous")}
+        signInText={t("composer.authSignIn")}
       />
     </div>
   );

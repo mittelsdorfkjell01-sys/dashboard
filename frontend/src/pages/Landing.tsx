@@ -33,6 +33,46 @@ function isoWeek(date: Date): number {
 
 const SearchBar = lazy(() => import("../components/SearchBar"));
 const MobileSearchSheet = lazy(() => import("../components/MobileSearchSheet"));
+const PublicMap = lazy(() => import("../public-map/PublicMap"));
+
+/**
+ * The site's one map, embedded on the landing page (2026-12-02): all spots,
+ * with Spots / Wind / Wellen. MapLibre and its tiles are heavy, so the map
+ * only mounts once its frame comes near the viewport; until then the frame
+ * holds its height, so nothing below jumps.
+ */
+function LandingMap({ title }: { title: string }) {
+  const frameRef = useRef<HTMLDivElement | null>(null);
+  const [near, setNear] = useState(false);
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame || near) return;
+    if (!("IntersectionObserver" in window)) { setNear(true); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { setNear(true); observer.disconnect(); }
+    }, { rootMargin: "400px 0px" });
+    observer.observe(frame);
+    return () => observer.disconnect();
+  }, [near]);
+  return (
+    <section className="mx-auto w-full max-w-page px-4 pt-12 sm:px-8" aria-label={title}>
+      <h2 className="text-lead font-semibold text-ink">{title}</h2>
+      <div
+        ref={frameRef}
+        className="relative mt-6 h-[440px] overflow-hidden rounded-card border border-line sm:h-[560px]"
+        data-lenis-prevent
+      >
+        {near ? (
+          <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
+            <PublicMap embedded={{}} />
+          </Suspense>
+        ) : (
+          <div className="h-full w-full bg-band" />
+        )}
+      </div>
+    </section>
+  );
+}
 // "Alle Spots anzeigen" used to jump the grid from 20 to the full catalogue
 // (up to 500 cards) in a single render — a long synchronous mount/layout that
 // froze the tap for a second or more. Reveal one screen's worth at a time
@@ -200,7 +240,7 @@ export default function Landing() {
         <LandingHero spots={spots} ready={Boolean(landing.data)} />
 
         <h1 className="sr-only">
-          surfwind data · die beste Sammlung von Surfspots und Windspots
+          {t("search.landingH1")}
         </h1>
 
         <div className="flex-1" />
@@ -222,7 +262,7 @@ export default function Landing() {
                   : "opacity-100 transition-opacity duration-base"
               }`}
             >
-              <MobileSearchTrigger onClick={openSearch} />
+              <MobileSearchTrigger onClick={openSearch} label={t("search.searchNow")} />
             </div>
             {/* Desktop bar: same hand-off, folding into the header pill. */}
             <div
@@ -275,7 +315,7 @@ export default function Landing() {
                 <Link
                   to={spotMapHref()}
                   state={{ from }}
-                  aria-label="Karte öffnen"
+                  aria-label={t("search.openMap")}
                   className="hidden min-h-11 shrink-0 items-center gap-2 px-2 text-body font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70 lg:inline-flex"
                 >
                   <MapIcon className="text-lead" />
@@ -333,13 +373,15 @@ export default function Landing() {
           )}
         </div>
 
+        <LandingMap title={t("recommendations.map")} />
+
         <div className="mx-auto max-w-page px-4 pb-16 pt-12 sm:px-8">
           <h2 className="text-lead font-semibold text-ink">{t("recommendations.allSpots")}</h2>
 
           {spotsError && spots.length === 0 && (
             <div className="mt-6 max-w-2xl">
               <ErrorBanner
-                title="Die Spots sind gerade nicht erreichbar."
+                title={t("search.spotsUnreachable")}
                 message={spotsError}
                 onRetry={reloadSpots}
               />
@@ -355,7 +397,7 @@ export default function Landing() {
           )}
 
           {anyFilterActive && gridSpots.length === 0 && spots.length > 0 && (
-            <p className="mt-6 text-body text-muted">Keine Spots für diese Auswahl.</p>
+            <p className="mt-6 text-body text-muted">{t("search.noSpotsForSelection")}</p>
           )}
 
           {!spotsLoading && !browseAll && catalogueTotal > visibleSpotLimit && (
@@ -368,7 +410,7 @@ export default function Landing() {
                 }}
                 className="min-h-11 px-5 py-2.5 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
               >
-                Alle Spots anzeigen
+                {t("search.showAllSpots")}
               </button>
             </div>
           )}

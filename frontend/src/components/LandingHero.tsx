@@ -5,6 +5,7 @@ import { spotPath } from "../lib/spotRoutes";
 import { PinIcon } from "../lib/icons";
 import { hostedSrcSet, hotlinkSrcSet } from "../lib/heroSource";
 import type { Spot } from "../lib/types";
+import { t } from "i18next";
 
 const ADVANCE_MS = 60000;
 const MAX_SLIDES = 12;
@@ -189,7 +190,7 @@ export default function LandingHero({
   // ineffective for every direct visit to "/".
   if (count === 0 && hasBootHero && !ready) {
     return (
-      <HeroSpotLink to="/spot/baleal" label="Zum Spot Baleal" />
+      <HeroSpotLink to="/spot/baleal" label={t("search.toSpot", { name: "Baleal" })} />
     );
   }
 
@@ -257,7 +258,7 @@ export default function LandingHero({
       {/* CTA — a small frosted map-pin button that links to the spot on screen.
           No visible name (the spot name stays as the accessible label); just the
           pin, aligned to the same content column as the header. */}
-      <HeroSpotLink to={spotPath(current)} label={`Zum Spot ${current.name}`} />
+      <HeroSpotLink to={spotPath(current)} label={t("search.toSpot", { name: current.name })} />
     </>
   );
 }

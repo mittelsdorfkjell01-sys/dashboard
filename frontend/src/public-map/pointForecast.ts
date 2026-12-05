@@ -4,6 +4,8 @@ import { normalizeForecast, type NormalizedForecastSeries } from "../lib/forecas
 import { getActiveWaveSampleSeries, getActiveWindField, getActiveWindSampleSeries } from "../weather-map/api";
 import type { FieldSample, WaveFieldSample } from "../weather-map/contracts";
 import { MS_TO_KN } from "./fieldSample";
+import { t } from "i18next";
+import { intlLocale } from "../lib/i18n/locale";
 
 /**
  * The forecast of an arbitrary point on the map (2026-11-21: "ein Punkt auf
@@ -135,8 +137,8 @@ export function usePointForecast(point: { lng: number; lat: number } | null): Po
       // One line: which model draws which hours, and the run behind it.
       const name = (key: string) => key.replace(/_/g, "-").replace(/-0P25$/i, "").toUpperCase();
       const windModels = [...new Set(wind.map((sample) => name(sample.model)))];
-      const parts = [windModels.length ? `Wind ${windModels.join(" → ")}` : "", waves[0] ? `Wellen ${name(waves[0].model)}` : ""].filter(Boolean);
-      const source = raw ? `${parts.join(" · ")}${run ? ` · Lauf ${new Intl.DateTimeFormat("de-DE", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(run))}` : ""}` : undefined;
+      const parts = [windModels.length ? t("map.sourceWind", { models: windModels.join(" → ") }) : "", waves[0] ? t("map.sourceWaves", { model: name(waves[0].model) }) : ""].filter(Boolean);
+      const source = raw ? `${parts.join(" · ")}${run ? t("map.sourceRun", { at: new Intl.DateTimeFormat(intlLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(run)) }) : ""}` : undefined;
       setState({ forecast: raw ? normalizeForecast(raw) : null, loading: false, source });
     });
     return () => controller.abort();

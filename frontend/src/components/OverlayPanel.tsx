@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Reac
 import { createPortal } from "react-dom";
 import { CloseIcon } from "../lib/icons";
 import { getLenis, prefersReducedMotion } from "../lib/lenis";
+import { t } from "i18next";
 
 const SLIDE_MS = 420;
 // iOS-sheet decel curve — a longer, softer tail than the old ease so the
@@ -33,7 +34,7 @@ export default function OverlayPanel({
 }: {
   open: boolean;
   onClose: () => void;
-  triggerRef: RefObject<HTMLElement>;
+  triggerRef: RefObject<HTMLElement | null>;
   children: ReactNode;
   mobileDragToClose?: boolean;
 }) {
@@ -255,7 +256,7 @@ export default function OverlayPanel({
             <button
               type="button"
               onClick={requestClose}
-              aria-label="Galerie schließen (oder herunterwischen)"
+              aria-label={t("ui.closeGallery")}
               className="flex min-h-11 min-w-11 items-center justify-center sm:hidden"
             >
               <span aria-hidden className="h-1 w-10 rounded-full bg-ink" />
@@ -264,7 +265,7 @@ export default function OverlayPanel({
           <button
             type="button"
             onClick={requestClose}
-            aria-label="Schließen"
+            aria-label={t("ui.close")}
             className={`back-glyph -mr-1 ${mobileDragToClose ? "hidden sm:inline-grid" : ""}`}
           >
             <CloseIcon />

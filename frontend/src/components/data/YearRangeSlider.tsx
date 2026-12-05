@@ -12,6 +12,7 @@
  *  The chosen window is re-aggregated server-side from stored per-year data. */
 
 import { useRef, type KeyboardEvent, type PointerEvent } from "react";
+import { t } from "i18next";
 
 export const DEFAULT_MIN_SPAN = 5; // shortest window the slider allows
 
@@ -94,11 +95,11 @@ export default function YearRangeSlider({ fromYear, min, max, onChange, minSpan 
         ref={rowRef}
         role="slider"
         tabIndex={disabled ? -1 : 0}
-        aria-label="Erstes Jahr"
+        aria-label={t("climate.slider.firstYear")}
         aria-valuemin={min}
         aria-valuemax={maxFrom}
         aria-valuenow={fromYear}
-        aria-valuetext={`${fromYear} bis ${max}, ${max - fromYear + 1} Jahre`}
+        aria-valuetext={t("climate.slider.yearsValue", { from: fromYear, to: max, count: max - fromYear + 1 })}
         aria-disabled={disabled || undefined}
         onKeyDown={onKeyDown}
         onPointerDown={onPointerDown}

@@ -6,6 +6,7 @@ import UpvoteButton from "./UpvoteButton";
 import { ApiError, deleteOwnTip, editOwnTip, reportTip, type TipItem } from "../lib/api";
 import { forgetWithdrawToken, withdrawToken } from "../lib/withdrawTokens";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
+import { t } from "i18next";
 
 const INITIAL_VISIBLE = 6;
 const PAGE_SIZE = 6;
@@ -25,7 +26,7 @@ export default function SpotCommentBox({ spotId, posts, onPosted, onRemoved, onE
 
   return <section aria-labelledby="spot-comments-title" className="flex min-w-0 flex-col lg:h-full">
     <div className="flex min-w-0 items-baseline justify-between gap-4">
-      <h2 id="spot-comments-title" className="text-ui font-semibold text-ink">Kommentare</h2>
+      <h2 id="spot-comments-title" className="text-ui font-semibold text-ink">{t("comments.title")}</h2>
       {/* Relevance leads, but recency has to stay one tap away: on a spot page
           a note about a new fence at the launch is worth more than a beloved
           comment from four seasons ago, and only the reader knows which they
@@ -42,11 +43,11 @@ export default function SpotCommentBox({ spotId, posts, onPosted, onRemoved, onE
     </div>
     <div className="min-h-0 flex-1 lg:mt-2 lg:overflow-y-auto lg:pr-2">
       <div className="mt-7 lg:mt-2">
-        {loading && threads.length === 0 ? <CommentSkeleton /> : error && threads.length === 0 ? <div role="alert" className="py-8 text-body text-muted">Kommentare konnten nicht geladen werden. <button type="button" onClick={() => onPosted?.()} className="font-medium text-accent underline">Erneut versuchen</button></div> : threads.length === 0 ? <div className="py-8"><p className="text-body font-semibold text-ink">Teile deine Erfahrung mit diesem Spot</p><p className="mt-2 text-ui leading-relaxed text-muted">Hilfreich sind Bedingungen, Einstieg, Gefahren oder Tipps zu ähnlichen Spots.</p></div> : <div className="space-y-7">
+        {loading && threads.length === 0 ? <CommentSkeleton /> : error && threads.length === 0 ? <div role="alert" className="py-8 text-body text-muted">{t("comments.loadFailed")} <button type="button" onClick={() => onPosted?.()} className="font-medium text-accent underline">{t("comments.retry")}</button></div> : threads.length === 0 ? <div className="py-8"><p className="text-body font-semibold text-ink">{t("comments.emptyTitle")}</p><p className="mt-2 text-ui leading-relaxed text-muted">{t("comments.emptyBody")}</p></div> : <div className="space-y-7">
           {shown.map(thread => <ThreadRow key={thread.comment.id} thread={thread} spotId={spotId} onPosted={onPosted} onRemoved={onRemoved} onEdited={onEdited} />)}
         </div>}
       </div>
-      {visible < threads.length && <button type="button" onClick={() => setVisible(v => v + PAGE_SIZE)} className="mt-6 min-h-11 self-start text-ui font-medium text-accent transition-colors hover:text-accent-hover">Weitere Kommentare laden ({threads.length - visible})</button>}
+      {visible < threads.length && <button type="button" onClick={() => setVisible(v => v + PAGE_SIZE)} className="mt-6 min-h-11 self-start text-ui font-medium text-accent transition-colors hover:text-accent-hover">{t("ui.moreComments", { count: threads.length - visible })}</button>}
     </div>
     <div className="mx-auto mt-6 w-full max-w-[420px] shrink-0"><InlineTipComposer spotId={spotId} onPosted={onPosted} autoFocus={false} compact draftKey={`spot-comment:${spotId ?? "unknown"}`} /></div>
   </section>;
@@ -87,7 +88,7 @@ function ThreadRow({ thread, spotId, onPosted, onRemoved, onEdited }: { thread: 
         className="-mb-1.5 ml-11 mt-0.5 flex min-h-11 items-center gap-2 text-caption font-medium text-muted transition-colors hover:text-ink"
       >
         <span aria-hidden className="h-px w-6 bg-line" />
-        {replies.length === 1 ? "1 Antwort ansehen" : `${replies.length} Antworten ansehen`}
+        {t("comments.showReplies", { count: replies.length })}
       </button>
     )}
     {/* Replies sit indented under the parent's text column (avatar 32px +
@@ -104,7 +105,7 @@ function ThreadRow({ thread, spotId, onPosted, onRemoved, onEdited }: { thread: 
         className="-mt-1.5 flex min-h-11 items-center gap-2 text-caption font-medium text-muted transition-colors hover:text-ink"
       >
         <span aria-hidden className="h-px w-6 bg-line" />
-        Antworten ausblenden
+        {t("comments.hideReplies")}
       </button>
     </div>}
   </article>;
@@ -173,7 +174,7 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
       after?.();
       onChanged?.();
     } catch (e) {
-      setError(e instanceof ApiError ? e.message : "Das hat nicht geklappt. Bitte versuche es erneut.");
+      setError(e instanceof ApiError ? e.message : t("comments.failed"));
     } finally {
       setBusy(false);
     }
@@ -190,16 +191,16 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
   const actions = canEdit || canDelete ? (
     <>
       {canEdit && (
-        <button type="button" role="menuitem" className={menuItem} onClick={() => { setDraft(post.text ?? ""); setEditing(true); setMenuOpen(false); }}>Bearbeiten</button>
+        <button type="button" role="menuitem" className={menuItem} onClick={() => { setDraft(post.text ?? ""); setEditing(true); setMenuOpen(false); }}>{t("comments.edit")}</button>
       )}
       <button type="button" role="menuitem" className={`${menuItem} text-danger`} onClick={() => { setConfirming(true); setMenuOpen(false); setError(null); }}>
-        {canEdit ? "Löschen" : "Zurückziehen"}
+        {canEdit ? t("comments.delete") : t("comments.withdraw")}
       </button>
     </>
   ) : reported ? (
-    <span className={`${menuItem} text-muted`}>Gemeldet</span>
+    <span className={`${menuItem} text-muted`}>{t("comments.reported")}</span>
   ) : (
-    <button type="button" role="menuitem" className={menuItem} disabled={busy} onClick={() => { setMenuOpen(false); void run(() => reportTip(rawId), () => setReported(true)); }}>Melden</button>
+    <button type="button" role="menuitem" className={menuItem} disabled={busy} onClick={() => { setMenuOpen(false); void run(() => reportTip(rawId), () => setReported(true)); }}>{t("comments.report")}</button>
   );
 
   return <div className={`grid min-w-0 gap-x-3 ${post.kind !== "photo" ? "grid-cols-[auto_minmax(0,1fr)_auto]" : "grid-cols-[auto_minmax(0,1fr)]"}`}>
@@ -217,7 +218,7 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
             }, () => setEditing(false));
           }}
         >
-          <label className="sr-only" htmlFor={`edit-${rawId}`}>Kommentar bearbeiten</label>
+          <label className="sr-only" htmlFor={`edit-${rawId}`}>{t("comments.editLabel")}</label>
           <textarea
             id={`edit-${rawId}`}
             value={draft}
@@ -234,13 +235,13 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
             className="comment-field w-full resize-none rounded-card border border-line bg-page p-3 text-body text-ink focus:outline-none sm:text-ui"
           />
           <div className="mt-1 flex items-center gap-4">
-            <button type="submit" disabled={busy || !draft.trim()} className="min-h-8 text-caption font-semibold text-accent disabled:opacity-50">Speichern</button>
-            <button type="button" disabled={busy} onClick={() => { setDraft(post.text ?? ""); setEditing(false); setError(null); }} className={meta}>Abbrechen</button>
+            <button type="submit" disabled={busy || !draft.trim()} className="min-h-8 text-caption font-semibold text-accent disabled:opacity-50">{t("comments.save")}</button>
+            <button type="button" disabled={busy} onClick={() => { setDraft(post.text ?? ""); setEditing(false); setError(null); }} className={meta}>{t("comments.cancel")}</button>
           </div>
         </form>
       ) : (
         <p className="whitespace-pre-line break-words text-ui leading-relaxed text-ink-soft">
-          <strong className="mr-1.5 font-semibold text-ink">{post.authorName || "Anonym"}</strong>
+          <strong className="mr-1.5 font-semibold text-ink">{anonymous ? t("comments.anonymous") : post.authorName}</strong>
           {post.title && <span className="mr-1.5 font-semibold text-ink">{post.title}</span>}
           {post.text}
         </p>
@@ -249,10 +250,10 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
       <div className="mt-0.5 flex min-w-0 flex-wrap items-center gap-x-3">
         <time className="text-caption text-muted" dateTime={post.createdAt} title={relativeTime(post.createdAt)}>{relativeTimeShort(post.createdAt)}</time>
         {post.editedAt && (
-          <span className="text-caption text-muted" title={`Bearbeitet ${relativeTime(post.editedAt)}`}>bearbeitet</span>
+          <span className="text-caption text-muted" title={t("comments.editedAt", { time: relativeTime(post.editedAt) })}>{t("comments.edited")}</span>
         )}
         {isComment && onReply && !editing && (
-          <button type="button" onClick={onReply} className={meta}>Antworten</button>
+          <button type="button" onClick={onReply} className={meta}>{t("comments.reply")}</button>
         )}
         {/* Every comment has a menu: your own offers edit and delete, anyone
             else's offers Melden. Gating the whole menu on ownership — which an
@@ -260,15 +261,15 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
         {isComment && !editing && (
           confirming ? (
             <>
-              <span className="text-caption text-ink">Wirklich löschen?</span>
+              <span className="text-caption text-ink">{t("comments.confirmDelete")}</span>
               <button type="button" disabled={busy} onClick={() => void run(async () => {
                 // The row goes at once; the reload behind it corrects the list
                 // if the request turns out to fail.
                 onRemoved?.(rawId);
                 await deleteOwnTip(rawId, token);
                 forgetWithdrawToken(rawId);
-              })} className="min-h-8 text-caption font-semibold text-danger disabled:opacity-50">Ja, löschen</button>
-              <button type="button" disabled={busy} onClick={() => setConfirming(false)} className={meta}>Abbrechen</button>
+              })} className="min-h-8 text-caption font-semibold text-danger disabled:opacity-50">{t("comments.yesDelete")}</button>
+              <button type="button" disabled={busy} onClick={() => setConfirming(false)} className={meta}>{t("comments.cancel")}</button>
             </>
           ) : (
             <div ref={menuRef} className="relative">
@@ -276,7 +277,7 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
                 type="button"
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-expanded={menuOpen}
-                aria-label="Weitere Aktionen"
+                aria-label={t("comments.moreActions")}
                 className={`${meta} -mr-3 min-w-11 px-1 tracking-widest`}
               >
                 ···
@@ -299,7 +300,7 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
                   <div className="fixed inset-0 z-modal flex flex-col justify-end">
                     <button
                       type="button"
-                      aria-label="Menü schließen"
+                      aria-label={t("comments.closeMenu")}
                       onClick={() => setMenuOpen(false)}
                       className="absolute inset-0 bg-ink/30"
                     />
@@ -313,7 +314,7 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
                         onClick={() => setMenuOpen(false)}
                         className={`${menuItem} justify-center border-t border-line font-medium`}
                       >
-                        Abbrechen
+                        {t("comments.cancel")}
                       </button>
                     </div>
                   </div>,
@@ -333,4 +334,4 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
   </div>;
 }
 
-function CommentSkeleton() { return <div role="status" aria-live="polite" className="space-y-7 py-2"><span className="sr-only">Kommentare werden geladen</span><div aria-hidden className="h-16 animate-pulse rounded-card bg-band"/><div aria-hidden className="h-16 animate-pulse rounded-card bg-band"/><div aria-hidden className="h-16 animate-pulse rounded-card bg-band"/></div>; }
+function CommentSkeleton() { return <div role="status" aria-live="polite" className="space-y-7 py-2"><span className="sr-only">{t("comments.loading")}</span><div aria-hidden className="h-16 animate-pulse rounded-card bg-band"/><div aria-hidden className="h-16 animate-pulse rounded-card bg-band"/><div aria-hidden className="h-16 animate-pulse rounded-card bg-band"/></div>; }

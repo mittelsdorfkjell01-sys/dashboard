@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { SwitchTrack } from "./ui/Switch";
 import type { Locale } from "../lib/i18n";
+import { requestAccountMenu } from "../lib/accountMenuReturn";
 
 /**
  * Language control as a switch row, built exactly like the theme row directly
@@ -29,7 +30,12 @@ export default function LanguageSwitcher({ variant = "sheet" }: { variant?: "she
   return (
     <button
       type="button"
-      onClick={() => void i18n.changeLanguage(target)}
+      onClick={() => {
+        // The page remounts in the new language (main.tsx LocaleOutlet); the
+        // account menu this row sits in opens again instead of vanishing.
+        if (!sheet) requestAccountMenu();
+        void i18n.changeLanguage(target);
+      }}
       aria-label={`${t("language.label")}: ${nameOf(active)}. ${t("language.switchTo", { language: nameOf(target) })}`}
       className={`group flex w-full items-center justify-between gap-4 px-3 text-ink transition-opacity active:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
         sheet ? "min-h-11 text-body font-medium" : "min-h-11 text-caption hover:opacity-70"
@@ -40,8 +46,8 @@ export default function LanguageSwitcher({ variant = "sheet" }: { variant?: "she
         checked={english}
         icons={{
           motion: "slide",
-          off: <span className="text-[0.625rem] font-semibold leading-none tracking-caps">DE</span>,
-          on: <span className="text-[0.625rem] font-semibold leading-none tracking-caps">EN</span>,
+          off: <span className="text-[0.625rem] font-semibold leading-none tracking-caps">{"DE"}</span>,
+          on: <span className="text-[0.625rem] font-semibold leading-none tracking-caps">{"EN"}</span>,
         }}
       />
     </button>

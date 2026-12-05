@@ -10,6 +10,7 @@ import {
   waveFromInput, waveToInput, WAVE_UNIT_SUFFIX,
   windFromInput, windInputUnit, windToInput, WIND_UNIT_SUFFIX,
 } from "../../lib/units";
+import { t } from "i18next";
 
 type Profiles = Partial<Record<SportKey, SportConditions>>;
 type ConditionField = keyof SportConditions;
@@ -74,14 +75,14 @@ function validationError(profiles: Profiles): string | null {
     for (const { field, min, max } of limits) {
       const value = values[field];
       if (value != null && (!Number.isFinite(value) || value < min || value > max)) {
-        return `Prüfe die Werte für ${sportLabel(sport)}: Ein Grenzwert liegt außerhalb des erlaubten Bereichs.`;
+        return t("acct.cond.outOfRange", { sport: sportLabel(sport) });
       }
     }
     if (values.windMinKn != null && values.windMaxKn != null && values.windMinKn > values.windMaxKn) {
-      return `Bei ${sportLabel(sport)} ist der minimale Wind höher als der maximale Wind.`;
+      return t("acct.cond.windOrder", { sport: sportLabel(sport) });
     }
     if (values.waveMinM != null && values.waveMaxM != null && values.waveMinM > values.waveMaxM) {
-      return `Bei ${sportLabel(sport)} ist die minimale Wellenhöhe höher als die maximale Wellenhöhe.`;
+      return t("acct.cond.waveOrder", { sport: sportLabel(sport) });
     }
   }
   return null;
@@ -138,9 +139,9 @@ export default function SportConditionsSection({ onDirtyChange }: { onDirtyChang
       const updated = await updatePreferences({ sports, conditions: cleanProfiles(profiles) });
       setUser(updated);
       setProfiles(updated.preferences.conditions ?? {});
-      setNote({ kind: "ok", text: "Sportarten und Bedingungen gespeichert." });
+      setNote({ kind: "ok", text: t("acct.cond.saved") });
     } catch (error) {
-      setNote({ kind: "error", text: error instanceof AccountError ? error.message : "Speichern fehlgeschlagen. Bitte versuche es erneut." });
+      setNote({ kind: "error", text: error instanceof AccountError ? error.message : t("acct.cond.saveFailed") });
     } finally {
       setBusy(false);
     }
@@ -149,11 +150,11 @@ export default function SportConditionsSection({ onDirtyChange }: { onDirtyChang
   const current = active ? profiles[active] ?? {} : {};
   return (
     <section className="border-t border-line pt-8 first:border-t-0 first:pt-0" aria-labelledby="sport-conditions-title">
-      <h2 id="sport-conditions-title" className="text-lead font-semibold text-ink">Sportarten & Bedingungen</h2>
-      <p className="mt-1 max-w-measure text-ui text-muted">Wähle deine Sportarten und lege fest, welche Bedingungen für dich passen.</p>
+      <h2 id="sport-conditions-title" className="text-lead font-semibold text-ink">{t("acct.cond.title")}</h2>
+      <p className="mt-1 max-w-measure text-ui text-muted">{t("acct.cond.lede")}</p>
       <form onSubmit={save} className="mt-5 space-y-6">
         <fieldset>
-          <legend className="text-ui font-semibold text-ink">Meine Sportarten</legend>
+          <legend className="text-ui font-semibold text-ink">{t("acct.cond.mySports")}</legend>
           <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4">
             {SPORTS.map((sport) => {
               const checked = sports.includes(sport);
@@ -165,42 +166,42 @@ export default function SportConditionsSection({ onDirtyChange }: { onDirtyChang
           </div>
         </fieldset>
 
-        {sports.length === 0 ? <p className="rounded-card border border-dashed border-line px-4 py-5 text-ui text-muted">Wähle eine Sportart, um persönliche Bedingungen festzulegen.</p> : <div className="border-t border-line pt-6">
+        {sports.length === 0 ? <p className="rounded-card border border-dashed border-line px-4 py-5 text-ui text-muted">{t("acct.cond.pickOne")}</p> : <div className="border-t border-line pt-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-body font-semibold text-ink">Meine Bedingungen</h3>
-            <p className="text-caption text-muted">Alle Grenzwerte sind optional.</p>
+            <h3 className="text-body font-semibold text-ink">{t("acct.cond.myConditions")}</h3>
+            <p className="text-caption text-muted">{t("acct.cond.allOptional")}</p>
           </div>
-          {sports.length > 1 && <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label="Sportart für Bedingungen wählen">
+          {sports.length > 1 && <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={t("acct.cond.pickSport")}>
             {sports.map((sport) => <button key={sport} type="button" disabled={busy} onClick={() => setActive(sport)} aria-pressed={active === sport} className={`min-h-11 rounded-card px-4 text-ui font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${active === sport ? "bg-ink text-surface" : "bg-band text-ink hover:bg-line"}`}>{sportLabel(sport)}</button>)}
           </div>}
-          {active && <div role="group" className="mt-4 rounded-card bg-band p-4 sm:p-5" aria-label={`Bedingungen für ${sportLabel(active)}`}>
+          {active && <div role="group" className="mt-4 rounded-card bg-band p-4 sm:p-5" aria-label={t("acct.cond.forSport", { sport: sportLabel(active) })}>
             <p className="mb-4 text-ui font-semibold text-ink">{sportLabel(active)}</p>
             <div className="grid gap-5 sm:grid-cols-2">
               <fieldset className="space-y-2">
-                <legend className="text-ui font-semibold text-ink">Wind · {WIND_UNIT_SUFFIX[windInputUnit(units.wind)]}</legend>
+                <legend className="text-ui font-semibold text-ink">{t("data.wind")} · {WIND_UNIT_SUFFIX[windInputUnit(units.wind)]}</legend>
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label="Ab"><Input type="number" min={0} max={windToInput(80, units.wind)} step="any" inputMode="decimal" value={current.windMinKn == null ? "" : toInput("windMinKn", current.windMinKn, units)} disabled={busy} onChange={(event) => setCondition(active, "windMinKn", event.target.value)} /></Field>
-                  <Field label="Bis"><Input type="number" min={0} max={windToInput(80, units.wind)} step="any" inputMode="decimal" value={current.windMaxKn == null ? "" : toInput("windMaxKn", current.windMaxKn, units)} disabled={busy} onChange={(event) => setCondition(active, "windMaxKn", event.target.value)} /></Field>
+                  <Field label={t("acct.cond.from")}><Input type="number" min={0} max={windToInput(80, units.wind)} step="any" inputMode="decimal" value={current.windMinKn == null ? "" : toInput("windMinKn", current.windMinKn, units)} disabled={busy} onChange={(event) => setCondition(active, "windMinKn", event.target.value)} /></Field>
+                  <Field label={t("acct.cond.to")}><Input type="number" min={0} max={windToInput(80, units.wind)} step="any" inputMode="decimal" value={current.windMaxKn == null ? "" : toInput("windMaxKn", current.windMaxKn, units)} disabled={busy} onChange={(event) => setCondition(active, "windMaxKn", event.target.value)} /></Field>
                 </div>
               </fieldset>
               <fieldset className="space-y-2">
-                <legend className="text-ui font-semibold text-ink">Wellen · {WAVE_UNIT_SUFFIX[units.wave]}</legend>
+                <legend className="text-ui font-semibold text-ink">{t("acct.cond.waves")} · {WAVE_UNIT_SUFFIX[units.wave]}</legend>
                 <div className="grid grid-cols-2 gap-3">
-                  <Field label="Ab"><Input type="number" min={0} max={waveToInput(12, units.wave)} step="any" inputMode="decimal" value={current.waveMinM == null ? "" : toInput("waveMinM", current.waveMinM, units)} disabled={busy} onChange={(event) => setCondition(active, "waveMinM", event.target.value)} /></Field>
-                  <Field label="Bis"><Input type="number" min={0} max={waveToInput(12, units.wave)} step="any" inputMode="decimal" value={current.waveMaxM == null ? "" : toInput("waveMaxM", current.waveMaxM, units)} disabled={busy} onChange={(event) => setCondition(active, "waveMaxM", event.target.value)} /></Field>
+                  <Field label={t("acct.cond.from")}><Input type="number" min={0} max={waveToInput(12, units.wave)} step="any" inputMode="decimal" value={current.waveMinM == null ? "" : toInput("waveMinM", current.waveMinM, units)} disabled={busy} onChange={(event) => setCondition(active, "waveMinM", event.target.value)} /></Field>
+                  <Field label={t("acct.cond.to")}><Input type="number" min={0} max={waveToInput(12, units.wave)} step="any" inputMode="decimal" value={current.waveMaxM == null ? "" : toInput("waveMaxM", current.waveMaxM, units)} disabled={busy} onChange={(event) => setCondition(active, "waveMaxM", event.target.value)} /></Field>
                 </div>
               </fieldset>
-              <Field label={`Wassertemperatur ab · ${TEMP_UNIT_SUFFIX[units.temp]}`}><Input type="number" min={tempToInput(-5, units.temp)} max={tempToInput(40, units.temp)} step="any" inputMode="decimal" value={current.waterTempMinC == null ? "" : toInput("waterTempMinC", current.waterTempMinC, units)} disabled={busy} onChange={(event) => setCondition(active, "waterTempMinC", event.target.value)} /></Field>
+              <Field label={t("acct.cond.waterTemp", { unit: TEMP_UNIT_SUFFIX[units.temp] })}><Input type="number" min={tempToInput(-5, units.temp)} max={tempToInput(40, units.temp)} step="any" inputMode="decimal" value={current.waterTempMinC == null ? "" : toInput("waterTempMinC", current.waterTempMinC, units)} disabled={busy} onChange={(event) => setCondition(active, "waterTempMinC", event.target.value)} /></Field>
             </div>
           </div>}
-          <p className="mt-3 text-caption text-muted">Leere Felder schränken deine Bedingungen nicht ein. Die Grenzwerte gibst du in {WIND_UNIT_SUFFIX[windInputUnit(units.wind)]}, {WAVE_UNIT_SUFFIX[units.wave]} und {TEMP_UNIT_SUFFIX[units.temp]} ein.</p>
+          <p className="mt-3 text-caption text-muted">{t("acct.cond.emptyNote", { wind: WIND_UNIT_SUFFIX[windInputUnit(units.wind)], wave: WAVE_UNIT_SUFFIX[units.wave], temp: TEMP_UNIT_SUFFIX[units.temp] })}</p>
         </div>}
 
         {invalid && <p role="alert" className="text-ui text-danger">{invalid}</p>}
         {note && <p role={note.kind === "error" ? "alert" : "status"} className={`text-ui font-medium ${note.kind === "error" ? "text-danger" : "text-success"}`}>{note.text}</p>}
         <div className="flex flex-wrap items-center gap-3">
-          <Button type="submit" disabled={!dirty || Boolean(invalid) || busy}>{busy ? "Speichere …" : "Bedingungen speichern"}</Button>
-          {dirty && <Button type="button" variant="ghost" onClick={reset} disabled={busy}>Verwerfen</Button>}
+          <Button type="submit" disabled={!dirty || Boolean(invalid) || busy}>{busy ? t("acct.cond.saving") : t("acct.cond.save")}</Button>
+          {dirty && <Button type="button" variant="ghost" onClick={reset} disabled={busy}>{t("acct.cond.discard")}</Button>}
         </div>
       </form>
     </section>

@@ -1285,6 +1285,42 @@ def test_spot_patch_can_add_change_and_delete_safety_notice(admin, region_id):
     assert "safety_notice" not in (deleted.json()["editorial"] or {})
 
 
+def test_spot_patch_stores_english_texts_and_clears_english_safety_notice(admin, region_id):
+    spot = _create_spot(admin, region_id, name="English Text Spot")
+    sid = spot["id"]
+
+    created = admin.patch(
+        f"/admin/spots/{sid}",
+        json={
+            "editorial": {
+                "description_en": "  Sandy beach break.  ",
+                "safety_notice_en": "Strong   current at the river mouth.",
+            }
+        },
+    )
+    assert created.status_code == 200, created.text
+    editorial = created.json()["editorial"]
+    assert editorial["description_en"] == "Sandy beach break."
+    assert editorial["safety_notice_en"] == "Strong current at the river mouth."
+
+    deleted = admin.patch(
+        f"/admin/spots/{sid}",
+        json={"editorial": {"safety_notice_en": None}},
+    )
+    assert deleted.status_code == 200
+    assert "safety_notice_en" not in (deleted.json()["editorial"] or {})
+    assert deleted.json()["editorial"]["description_en"] == "Sandy beach break."
+
+
+def test_spot_patch_rejects_non_string_english_safety_notice(admin, region_id):
+    spot = _create_spot(admin, region_id, name="English Type Spot")
+    response = admin.patch(
+        f"/admin/spots/{spot['id']}",
+        json={"editorial": {"safety_notice_en": 5}},
+    )
+    assert response.status_code in (400, 422)
+
+
 def test_spot_patch_moves_pin_and_reresolves_era5_cell(admin, region_id):
     """Correcting the pin (lat/lon) must persist — regression: SpotUpdate used to
     drop lat/lon, so the marker snapped back on the next open."""

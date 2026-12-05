@@ -51,6 +51,7 @@ describe("spot condition hints", () => {
       id: "safety",
       kind: "safety",
       sentence: "Starke Strömung am Flussauslauf.",
+      source: "editorial",
       sourceLabel: "Redaktioneller Sicherheitshinweis",
     });
   });
