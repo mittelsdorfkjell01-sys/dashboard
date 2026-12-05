@@ -4,7 +4,7 @@ from __future__ import annotations
 import hashlib
 import logging
 from datetime import datetime, timedelta, timezone
-from sqlalchemy import select, update
+from sqlalchemy import and_, or_, select, update
 from sqlalchemy.orm import load_only, noload
 
 from app.forecast import CONSENSUS_VERSION, PHYSICS_VERSION
@@ -22,9 +22,40 @@ from app.config import get_settings
 from app.spatial_fields.spot_forecast import apply_spot_field_baseline, apply_spot_wave_baseline
 
 ACTIVE = ("queued", "processing")
+FORECAST_JOB_KINDS = ("forecast", "profile_forecast")
+FORECAST_JOB_TIMEOUT = timedelta(minutes=30)
+FORECAST_JOB_MAX_ATTEMPTS = 3
 MAX_PUBLIC_STALE = timedelta(hours=12)
 
 logger = logging.getLogger(__name__)
+
+
+def claimable_forecast_job(now: datetime):
+    job = ForecastProcessingJob
+    return and_(
+        job.kind.in_(FORECAST_JOB_KINDS),
+        job.spot_id.is_not(None),
+        or_(
+            job.status == "queued",
+            and_(
+                job.status == "processing",
+                or_(job.started_at.is_(None), job.started_at <= now - FORECAST_JOB_TIMEOUT),
+            ),
+        ),
+    )
+
+
+def _lock_attempt(db, job_id, attempt: int):
+    return db.scalar(
+        select(ForecastProcessingJob)
+        .where(
+            ForecastProcessingJob.id == job_id,
+            ForecastProcessingJob.status == "processing",
+            ForecastProcessingJob.attempt_count == attempt,
+        )
+        .with_for_update()
+        .execution_options(populate_existing=True)
+    )
 
 
 def _mark_superseded(
@@ -93,7 +124,7 @@ def enqueue(
         )
     )
     if current:
-        if current.status == "failed" and current.attempt_count < 3:
+        if current.status == "failed" and current.attempt_count < FORECAST_JOB_MAX_ATTEMPTS:
             current.status = "queued"
             current.error = None
             current.progress = 0
@@ -106,6 +137,7 @@ def enqueue(
         select(ForecastProcessingJob)
         .where(
             ForecastProcessingJob.spot_id == spot_id,
+            ForecastProcessingJob.kind.in_(FORECAST_JOB_KINDS),
             ForecastProcessingJob.status.in_(ACTIVE),
         )
         .order_by(ForecastProcessingJob.created_at.desc())
@@ -158,16 +190,27 @@ def _active_sector_versions(db, spot_id) -> list[int]:
 
 
 def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
+    started_at = datetime.now(timezone.utc)
     job = db.scalar(
         select(ForecastProcessingJob)
-        .where(ForecastProcessingJob.id == job_id)
-        .with_for_update()
+        .where(ForecastProcessingJob.id == job_id, claimable_forecast_job(started_at))
+        .with_for_update(skip_locked=True)
+        .execution_options(populate_existing=True)
     )
-    if not job or job.status not in ACTIVE:
+    if job is None:
+        return None
+    if job.attempt_count >= FORECAST_JOB_MAX_ATTEMPTS:
+        job.status = "failed"
+        job.finished_at = started_at
+        job.error = "Forecast job retry limit reached"
+        db.commit()
         return job
     job.status = "processing"
-    job.started_at = datetime.now(timezone.utc)
+    job.started_at = started_at
+    job.finished_at = None
+    job.error = None
     job.attempt_count += 1
+    attempt = job.attempt_count
     job.progress = 5
     db.commit()
     try:
@@ -189,6 +232,10 @@ def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
             force=bool(job.options.get("rebuild_profile")),
             allow_remote_rasters=False,
         )
+        job = _lock_attempt(db, job_id, attempt)
+        if job is None:
+            db.rollback()
+            return None
         job.progress = 30
         db.commit()
         context_before = serving_context_hash(db, target_spot_id)
@@ -224,6 +271,10 @@ def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
         payload["internal"] = payload_internal
         context_after_generation = serving_context_hash(db, target_spot_id)
         if context_after_generation != context_before:
+            job = _lock_attempt(db, job_id, attempt)
+            if job is None:
+                db.rollback()
+                return None
             _mark_superseded(
                 job,
                 reason="weather_serving_context_changed",
@@ -291,6 +342,12 @@ def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
         current_context = serving_context_hash(
             db, target_spot_id, lock_profile=True
         )
+        # A recovered job has a new attempt number. An older worker must not
+        # publish its snapshot or overwrite the replacement worker's state.
+        job = _lock_attempt(db, job_id, attempt)
+        if job is None:
+            db.rollback()
+            return None
         if current_context != context_before:
             db.delete(snapshot)
             _mark_superseded(
@@ -373,7 +430,9 @@ def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
         return job
     except Exception as exc:
         db.rollback()
-        job = db.get(ForecastProcessingJob, job_id)
+        job = _lock_attempt(db, job_id, attempt)
+        if job is None:
+            return None
         job.status = "failed"
         job.finished_at = datetime.now(timezone.utc)
         job.error = str(exc)[:2000]

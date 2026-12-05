@@ -2,10 +2,13 @@ from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from uuid import uuid4
 
+from sqlalchemy.dialects import postgresql
+
 from app.forecast.refresh_worker import (
     RefreshPlan,
     build_plan,
     enqueue_due,
+    load_plan,
     run_refresh_cycle,
 )
 
@@ -137,7 +140,10 @@ def test_refresh_cycle_enqueues_all_due_but_processes_bounded_batch(monkeypatch)
             return iter(ids[:2])
 
     class DB:
-        def scalars(self, _query):
+        def scalars(self, query):
+            sql = str(query.compile(dialect=postgresql.dialect(), compile_kwargs={"literal_binds": True}))
+            assert "kind IN ('forecast', 'profile_forecast')" in sql
+            assert "status = 'processing'" in sql and "started_at <=" in sql
             return Scalars()
 
     completed = []
@@ -157,3 +163,30 @@ def test_refresh_cycle_enqueues_all_due_but_processes_bounded_batch(monkeypatch)
     assert result["enqueue"]["queued"] == 3
     assert len(result["processed"]) == 2
     assert result["status"] == "ok"
+
+
+def test_load_plan_reads_only_spot_and_snapshot_metadata(monkeypatch):
+    spot_id = uuid4()
+    queries = []
+    monkeypatch.setattr(
+        "app.spatial_fields.spot_forecast.active_wave_publication_ids",
+        lambda *_args, **_kwargs: ("current-wave",),
+    )
+
+    class DB:
+        def execute(self, query):
+            queries.append([column.key for column in query.selected_columns])
+            rows = (
+                [SimpleNamespace(id=spot_id, status="published")]
+                if len(queries) == 1
+                else [SimpleNamespace(
+                    spot_id=spot_id,
+                    generated_at=NOW,
+                    wave_field={"active_publication_ids": ["current-wave"]},
+                )]
+            )
+            return SimpleNamespace(all=lambda: rows)
+
+    settings = SimpleNamespace(wave_field_public_enabled=True)
+    assert load_plan(DB(), now=NOW, settings=settings).skipped_fresh == 1
+    assert queries == [["id", "status"], ["spot_id", "generated_at", "wave_field"]]

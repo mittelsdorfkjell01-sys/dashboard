@@ -11,6 +11,7 @@ from app.models import (
     ForecastProcessingJob,
     ForecastSnapshot,
     RecommendationLog,
+    WeatherFieldShadowSample,
     WeatherLiveWindHoldoutCase,
     WeatherLiveWindJob,
 )
@@ -32,11 +33,17 @@ def prune_operational_history(
     instant = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
     limit = max(1, batch_size)
 
+    referenced_snapshot = exists(
+        select(WeatherFieldShadowSample.id).where(
+            WeatherFieldShadowSample.snapshot_id == ForecastSnapshot.id
+        )
+    )
     snapshot_ids = (
         select(ForecastSnapshot.id)
         .where(
             ForecastSnapshot.active.is_(False),
             ForecastSnapshot.generated_at < instant - timedelta(days=snapshot_days),
+            ~referenced_snapshot,
         )
         .order_by(ForecastSnapshot.generated_at)
         .limit(limit)

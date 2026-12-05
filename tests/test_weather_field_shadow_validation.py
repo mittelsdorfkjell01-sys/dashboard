@@ -4,6 +4,7 @@ import uuid
 
 from sqlalchemy import select, update
 
+from app.db.retention import prune_operational_history
 from app.models import ForecastSnapshot, Spot
 from app.models.weather_field import (
     WeatherFieldAsset,
@@ -230,6 +231,21 @@ def test_shadow_worker_persists_immutable_comparisons_without_public_effect(
     assert snapshot.active is True
     assert publication.active is True
     assert shadow.diagnostics["cutover_authorized"] is False
+
+    snapshot.active = False
+    db.commit()
+    prune_operational_history(
+        db,
+        snapshot_days=7,
+        job_days=7,
+        failed_job_days=14,
+        recommendation_days=30,
+        live_wind_job_days=7,
+        live_wind_failed_job_days=14,
+        batch_size=100,
+        now=model_run + timedelta(days=8),
+    )
+    assert db.scalar(select(ForecastSnapshot.id).where(ForecastSnapshot.id == snapshot.id))
 
 
 def test_shadow_admin_evidence_is_authenticated_and_readable(

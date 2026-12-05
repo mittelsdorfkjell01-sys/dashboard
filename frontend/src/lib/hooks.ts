@@ -6,6 +6,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useOptionalAuth } from "../context/AuthContext";
 import type { Spot } from "./types";
 import * as api from "./api";
 import { adaptSpot, adaptSpots } from "./adapt";
@@ -108,18 +109,21 @@ export function useRecommendations(
   query: api.RecommendationQuery,
   enabled = true,
 ): AsyncStateReloadable<Spot[]> {
-  const key = `recommendations:${JSON.stringify(query)}`;
+  const auth = useOptionalAuth();
+  const isPublic = query.personalized === false;
+  const audience = isPublic ? "public" : auth?.user ? `account:${auth.user.id}` : "anonymous";
+  const key = `recommendations:${audience}:${JSON.stringify(query)}`;
   // Only the explicitly non-personalized variant is public. Keeping these
   // three small landing lists across reloads makes returning visits render
   // immediately, while account-specific rankings never reach localStorage.
-  const persistent = query.personalized === false
+  const persistent = isPublic
     ? {
-        storageKey: `swd.public-recommendations.v1:${key}`,
+        storageKey: `swd.public-recommendations.v1:recommendations:${JSON.stringify(query)}`,
         maxAgeMs: 6 * 60 * 60 * 1000,
       }
     : null;
   const state = usePersistentSwr(
-    enabled ? key : null,
+    enabled && (isPublic || auth?.ready !== false) ? key : null,
     () => api.getRecommendations(query),
     persistent,
   );

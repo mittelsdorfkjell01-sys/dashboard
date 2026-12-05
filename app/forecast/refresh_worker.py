@@ -8,7 +8,7 @@ import time
 from sqlalchemy import select
 
 from app.config import get_settings
-from app.forecast.publisher import enqueue
+from app.forecast.publisher import claimable_forecast_job, enqueue
 from app.models import ForecastProcessingJob, ForecastSnapshot, Spot
 
 
@@ -22,8 +22,10 @@ class RefreshPlan:
 
 
 def _snapshot_wave_publication_ids(snapshot) -> tuple[str, ...]:
-    internal = getattr(snapshot, "internal", None) or {}
-    wave_field = internal.get("wave_field") or {}
+    wave_field = getattr(snapshot, "wave_field", None)
+    if wave_field is None:
+        wave_field = (getattr(snapshot, "internal", None) or {}).get("wave_field")
+    wave_field = wave_field or {}
     publication_ids = wave_field.get("active_publication_ids")
     if publication_ids is None:
         publication_ids = wave_field.get("publication_ids") or []
@@ -81,8 +83,16 @@ def build_plan(
 
 def load_plan(db, *, now=None, settings=None) -> RefreshPlan:
     configured = settings or get_settings()
-    spots = list(db.scalars(select(Spot).where(Spot.status == "published")))
-    snapshots = list(db.scalars(select(ForecastSnapshot).where(ForecastSnapshot.active.is_(True))))
+    spots = db.execute(select(Spot.id, Spot.status).where(Spot.status == "published")).all()
+    snapshots = db.execute(
+        select(
+            ForecastSnapshot.spot_id,
+            ForecastSnapshot.generated_at,
+            ForecastSnapshot.internal["wave_field"].label("wave_field"),
+        )
+        .join(Spot, Spot.id == ForecastSnapshot.spot_id)
+        .where(ForecastSnapshot.active.is_(True), Spot.status == "published")
+    ).all()
     wave_publication_ids = ()
     if getattr(configured, "wave_field_public_enabled", False):
         from app.spatial_fields.spot_forecast import active_wave_publication_ids
@@ -138,6 +148,7 @@ def enqueue_due(
             report["queued"] += 1
             attempts += 2
         except Exception:
+            db.rollback()
             report["failed"] += 1
     return report
 
@@ -160,7 +171,7 @@ def run_refresh_cycle(db, *, settings=None, now=None) -> dict:
     queued_job_ids = list(
         db.scalars(
             select(ForecastProcessingJob.id)
-            .where(ForecastProcessingJob.status == "queued")
+            .where(claimable_forecast_job(now or datetime.now(timezone.utc)))
             .order_by(ForecastProcessingJob.created_at)
             .limit(configured.forecast_job_batch_size)
         )
