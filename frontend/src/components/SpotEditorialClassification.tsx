@@ -5,7 +5,6 @@ import { t } from "i18next";
 const LABELS = {
   world_class: () => "World Class",
   worth_trip: () => t("spot.classification.worth_trip"),
-  worth_checking_out: () => t("spot.classification.worth_checking_out"),
 } as const;
 
 export default function SpotEditorialClassification({ spot }: { spot: Spot }) {

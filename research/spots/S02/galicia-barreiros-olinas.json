@@ -1,0 +1,270 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-barreiros-olinas",
+        "name": "Barreiros – Praia de Oliñas",
+        "region_slug": "galicia",
+        "location": [
+          -7.204489,
+          43.562134
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "S",
+          "SW"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeit nahe dem Strand laut Revierführer."
+          },
+          "shower": {
+            "available": true,
+            "note": "Die Gemeinde führt eine Doppeldusche und Fußdusche für den Abschnitt Oliñas."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Oliñas",
+            "Olinas",
+            "Praia de Oliñas do Mar"
+          ],
+          "description": "Oliñas ist ein Beachbreak an der kantabrischen Küste von Barreiros. Nord- bis Nordwestdünung kann auf den Sandbänken mehrere schnelle Peaks mit hohlen Abschnitten entstehen lassen. Der Revierführer hebt den Peak vor Oliñas do Mar bei niedriger bis mittlerer Tide hervor. Bei großer Winterdünung ist das Revier erfahrenen Surfern vorbehalten.",
+          "description_en": "Oliñas is a beach break on the Cantabrian coast at Barreiros. North to northwest swell can produce several fast peaks with hollow sections over the sandbanks. The local guide highlights the peak in front of Oliñas do Mar around low to mid tide. Large winter swell makes this an expert spot.",
+          "safety_notice": "Der Zugang am Küstenweg führt auf Sand. Seitlich liegen Felsvorsprünge, die bei höherem Wasser teilweise überflutet werden. Bei kräftiger Dünung bricht die Welle schnell und hohl. Das Hinauspaddeln und die Rückkehr können dann schwierig sein. Einstieg, Abstand zu den Felsen und einen Rückweg vorab anhand der Bedingungen beurteilen.",
+          "safety_notice_en": "The coastal path leads onto sand. Rock outcrops flank the beach and are partly submerged at higher water. In strong swell the waves break fast and hollow, making the paddle out and return difficult. Assess the entry, clearance from the rocks and a way back in the conditions on the day."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.concellodebarreiros.gal/es/noticias/a-alcaldesa-de-barreiros-dirixese-a-xunta-para-pedir-que-se-nomee-barreiros-no-material-do",
+          "title": "Oliñas in Galicia Surfing",
+          "publisher": "Concello de Barreiros",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Die Gemeinde nennt den Strand ausdrücklich Oliñas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.concellodebarreiros.gal/es/noticias/a-alcaldesa-de-barreiros-dirixese-a-xunta-para-pedir-que-se-nomee-barreiros-no-material-do",
+          "title": "Oliñas in Galicia Surfing",
+          "publisher": "Concello de Barreiros",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Amtliche Zuordnung zu Barreiros in Lugo, Galicien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.concellodebarreiros.gal/es/noticias/a-alcaldesa-de-barreiros-dirixese-a-xunta-para-pedir-que-se-nomee-barreiros-no-material-do",
+          "title": "Oliñas in Galicia Surfing",
+          "publisher": "Concello de Barreiros",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Die Gemeinde bestätigt die bekannte Surf-Nutzung und Aufnahme in Galicia Surfing.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Oliñas",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Galicisches Tourismusamt hebt winterliche Tubes und mehrere Peaks als Revierqualität hervor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Oliñas",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Belegt großen Winterseegang, mehrere Peaks und hohle Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Oliñas",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Regional tourism profile identifies the beach as a winter surf classic with multiple peaks and barrels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Oliñas",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Bei großem Winterseegang nur für Surfende mit viel Erfahrung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Oliñas",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Tourismusamt beschreibt große Tubes bei Winterdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Oliñas",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Dokumentiert anspruchsvolles Surfen an mehreren Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/olinas",
+          "title": "Oliñas – Revierführer",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Revierführer nennt den Peak vor dem Restaurant, Nord- bis Nordwestdünung und Niedrig- bis Mitteltide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/olinas",
+          "title": "Oliñas – Revierführer",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Guide identifies the break in front of the restaurant and describes suitable N to NW swell and low to mid tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/olinas",
+          "title": "Oliñas – Revierführer",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Revierführer beschreibt kräftige hohle Brandung und schwieriges Hinauspaddeln.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/olinas",
+          "title": "Oliñas – Revierführer",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Spot guide reports fast, powerful breaking waves and difficult paddle-outs in larger surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/olinas",
+          "title": "Oliñas – Revierführer",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Der Revierführer nennt Süd und Südwest als geeignete Windrichtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/olinas",
+          "title": "Oliñas – Revierführer",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Sandbänke am Peak laut Revierführer, Felsvorsprünge an den Flanken im Luftbild.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/olinas",
+          "title": "Oliñas – Revierführer",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Der Guide nennt Parken am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.concellodebarreiros.gal/sites/default/files/auditoria_augas_barreiros.pdf#page=111",
+          "title": "Kommunales Anlageninventar – Fontela-Valea (Oliñas)",
+          "publisher": "Concello de Barreiros",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Inventar nennt ausdrücklich Doppeldusche und Fußdusche für den Abschnitt Oliñas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexoiinor_r_tcm30-528998.pdf#page=129",
+          "title": "Küsteninventar – San Pedro de Benquerencia",
+          "publisher": "MITECO",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Das staatliche Inventar führt den Strand als Oliñas Do Mar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexoiinor_r_tcm30-528998.pdf#page=129",
+          "title": "Küsteninventar – San Pedro de Benquerencia",
+          "publisher": "MITECO",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Küsteninventar des kantabrisch-nordatlantischen Seegebiets ordnet Oliñas dem Atlantik zu.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://mapcarta.com/es/N3570202593",
+          "title": "Oliñas do Mar – Positionsabgleich des Restaurants",
+          "publisher": "Mapcarta / OpenStreetMap",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Der Gastronomie-Marker dient nur zur Zuordnung der vom Surfguide genannten Nachbarschaft und liegt landseitig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.210,43.559,-7.199,43.565&bboxSR=4326&imageSR=4326&size=1000,760&format=jpg&f=image",
+          "title": "Luftbild – Oliñas westlich von Punta de San Pedro",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Strandseitiger Zugang in der Kurve des Küstenwegs am Sand neben dem Restaurantsektor, westlich der Punta de San Pedro. Der Marker dient als Zugang zur Sandbankzone, die Wasserlinie wandert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.210,43.559,-7.199,43.565&bboxSR=4326&imageSR=4326&size=1000,760&format=jpg&f=image",
+          "title": "Luftbild – Oliñas westlich von Punta de San Pedro",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Felsnasen und Sandbucht im Luftbild verifiziert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.210,43.559,-7.199,43.565&bboxSR=4326&imageSR=4326&size=1000,760&format=jpg&f=image",
+          "title": "Luftbild – Oliñas westlich von Punta de San Pedro",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:31:00+01:00",
+          "note": "Aerial imagery confirms rock headlands along the edges of the sandy bay.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

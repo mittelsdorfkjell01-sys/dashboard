@@ -110,15 +110,8 @@ Die automatisch aus belegter Geometrie abgeleiteten nutzbaren Richtungen sind ma
 - `user_events` reserviert die Typen `notification_sent`, `notification_opened` und `notification_dismissed`, verwendet sie aber noch nicht.
 - Die Tabellen `watches` und `notifications` werden **nicht** verändert.
 
-### Offline-Auswertung
+### Forecast-Kalibrierung
 
-`scripts/scoring_backtest.py` prüft `now`, `next_week`, `region` und `search`
-gegen archivierte Forecast-Samples und akzeptierte Stationsbeobachtungen. Für
-`season` liest der Backtest die aktive V3-Variante je Profil-Archetyp
-(`floor(ideal_lo)`, `ceil(ideal_hi)`, bevorzugt `usable`) und vergleicht deren
-Wochenwahrscheinlichkeit für mindestens einen Session-Tag mit späteren
-Beobachtungswochen. Beobachtungen aus dem Trainingszeitraum eines V3-Artefakts
-werden ausgeschlossen, damit kein Rückblickwissen in die Auswertung gelangt.
 Der tägliche Workflow `weather-verification.yml` berechnet die
 Verifikationswerte neu und setzt die konfigurierbare Aufbewahrung der
 Forecast-Samples durch.

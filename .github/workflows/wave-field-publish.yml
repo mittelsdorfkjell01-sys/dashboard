@@ -48,7 +48,6 @@ jobs:
       WEATHER_FIELD_PUBLIC_ENABLED: "false"
       WAVE_FIELD_PUBLIC_ENABLED: "true"
       WAVE_FIELD_AUTO_ACTIVATE: "true"
-      WAVE_BACKTEST_ARCHIVE_ENABLED: "true"
       # Two complete cycles preserve rollback while keeping all three wave
       # models comfortably inside Neon's free object-storage allowance.
       WEATHER_FIELD_RETENTION_RUNS: "2"

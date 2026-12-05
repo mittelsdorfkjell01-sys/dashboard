@@ -1,0 +1,286 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lanzarote-haria-bajo-el-risco",
+        "name": "Haría – Playa Bajo el Risco",
+        "region_slug": "lanzarote",
+        "location": [
+          -13.49683,
+          29.20804
+        ],
+        "facing": 275,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "El Risco",
+            "Playa del Risco",
+            "Bajo el Risco"
+          ],
+          "description": "Bajo el Risco liegt unter der Steilküste von Famara gegenüber von La Graciosa. Der westwärts gerichtete Sandstrand ist der Meerenge El Río zugewandt. Meist ist die Brandung mäßig. Bei kräftiger Westdünung kann sich laut Revierführer am Südende eine lange Rechte bilden. Leichter Südostwind kommt schräg vom Land. Der Zugang von Yé führt über den steilen Camino de Los Gracioseros zum Strand. Am Ufer gibt es keine Infrastruktur.",
+          "description_en": "Bajo el Risco lies below the Famara cliffs opposite La Graciosa. The west-facing sandy beach looks onto the El Río strait. Surf is usually moderate. In strong westerly swell, the surf guide reports that a long right can form at the southern end. Light southeasterly wind blows side-offshore. From Yé, the steep Camino de Los Gracioseros leads down to the beach. There are no facilities on the shore.",
+          "safety_notice": "Im El Río kann Gezeitenströmung vom Strand in die Meerenge ziehen. Der abgelegene Strand hat keine Badeaufsicht. Bei hohem Wasser bleibt weniger Strand für den Ausstieg. Vor dem Abstieg die aktuellen Wegsperren prüfen und vor dem Einstieg Wellenserien, Strömung und Rückweg beobachten. Der Camino de Los Caleteros aus Richtung Famara wurde nach einem Hangrutsch im Mai 2026 gesperrt.",
+          "safety_notice_en": "Tidal currents in El Río can pull away from the beach into the strait. The remote beach has no lifeguard service. At higher water there is less beach left for getting out. Before descending, check current trail closures, and before entering, observe the wave sets, the currents and your return route. The Camino de Los Caleteros from Famara was closed after a landslide in May 2026."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/LANZAROTE/L_02_PN_Archipielago_Chinijo/AD_PORN_PN_Achipielago_Chinijo_Famara/a_Documento_informativo_y_de_diagnostico_firmado.pdf#page=156",
+          "title": "Archipiélago Chinijo y Famara – Playa del Risco",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtliches Strandprofil Playa del Risco unter den Famara-Klippen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/LANZAROTE/L_02_PN_Archipielago_Chinijo/AD_PORN_PN_Achipielago_Chinijo_Famara/a_Documento_informativo_y_de_diagnostico_firmado.pdf#page=156",
+          "title": "Archipiélago Chinijo y Famara – Playa del Risco",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Atlantik in der Meerenge vor La Graciosa.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/LANZAROTE/L_02_PN_Archipielago_Chinijo/AD_PORN_PN_Achipielago_Chinijo_Famara/a_Documento_informativo_y_de_diagnostico_firmado.pdf#page=156",
+          "title": "Archipiélago Chinijo y Famara – Playa del Risco",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sandstrand mit Dünen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/LANZAROTE/L_02_PN_Archipielago_Chinijo/AD_PORN_PN_Achipielago_Chinijo_Famara/a_Documento_informativo_y_de_diagnostico_firmado.pdf#page=156",
+          "title": "Archipiélago Chinijo y Famara – Playa del Risco",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtliche Bezeichnung Playa del Risco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/LANZAROTE/L_02_PN_Archipielago_Chinijo/AD_PORN_PN_Achipielago_Chinijo_Famara/a_Documento_informativo_y_de_diagnostico_firmado.pdf#page=156",
+          "title": "Archipiélago Chinijo y Famara – Playa del Risco",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Der amtliche Naturparkbericht belegt Lage, Sandstrand, Fußweg oder Boot und fehlende Einrichtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/LANZAROTE/L_02_PN_Archipielago_Chinijo/AD_PORN_PN_Achipielago_Chinijo_Famara/a_Documento_informativo_y_de_diagnostico_firmado.pdf#page=156",
+          "title": "Archipiélago Chinijo y Famara – Playa del Risco",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official protected-area inventory confirms the beach, trail access and lack of facilities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/LANZAROTE/L_02_PN_Archipielago_Chinijo/AD_PORN_PN_Achipielago_Chinijo_Famara/a_Documento_informativo_y_de_diagnostico_firmado.pdf#page=156",
+          "title": "Archipiélago Chinijo y Famara – Playa del Risco",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Abgelegener Strand ohne Sicherheitseinrichtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.gobiernodecanarias.org/planificacionterritorial/descargas/EENN/LANZAROTE/L_02_PN_Archipielago_Chinijo/AD_PORN_PN_Achipielago_Chinijo_Famara/a_Documento_informativo_y_de_diagnostico_firmado.pdf#page=156",
+          "title": "Archipiélago Chinijo y Famara – Playa del Risco",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Inventory confirms there are no safety facilities on site.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierführer nennt El Risco, Playa Bajo el Risco und Playa del Risco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Beschreibt Wellenreiten am Sandstrand und die gelegentliche Rechte am Südende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Mäßige Wellen im Normalfall, zeitweise lange Rechte bei großem Swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Leichter Südostwind im Revierführer für Westdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Surfbreak mit gelegentlicher langer Rechter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Stärkere Welle, Gezeitenströmung und abgelegener Ausstieg begründen Einstufung für Fortgeschrittene.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sprint-Einstufung. Revierführer beschreibt sportlichen Grund bei passendem Westswell; Häufigkeit und genauer Peak bleiben für die Gegenprüfung offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Gelegentliche lange Rechte am Südende bei Westdünung und leichtem SE-Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Surf guide reports a long right at the southern end during westerly swell and light SE wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Starke Gezeitenströmung in El Río, schmalerer Strand bei höherem Pegel und keine Aufsicht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfspots.co/spot/el-risco",
+          "title": "El Risco surf spot",
+          "publisher": "SurfSpots",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Guide reports tidal currents, a narrower beach at high tide and a lack of lifeguard service.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.holaislascanarias.com/senderismo/lanzarote/camino-de-los-gracioseros/",
+          "title": "Camino de Los Gracioseros",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Ausgangspunkt bei Yé und Abstieg auf dem historischen Camino de Los Gracioseros.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.holaislascanarias.com/senderismo/lanzarote/camino-de-los-gracioseros/",
+          "title": "Camino de Los Gracioseros",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official hiking guide confirms the trail from Yé down towards the beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://rtvc.es/el-cabildo-de-lanzarote-cierra-el-camino-de-los-caleteros-tras-un-desprendimiento-en-el-risco-de-famara-12-mayo-2026/",
+          "title": "Cierre del camino de Los Caleteros",
+          "publisher": "Radio Televisión Canaria",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Bestätigte Sperrung des gesonderten von Famara ausgehenden Pfads am 12. Mai 2026.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://rtvc.es/el-cabildo-de-lanzarote-cierra-el-camino-de-los-caleteros-tras-un-desprendimiento-en-el-risco-de-famara-12-mayo-2026/",
+          "title": "Cierre del camino de Los Caleteros",
+          "publisher": "Radio Televisión Canaria",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Confirms closure of the separate trail coming from Famara after the May 2026 landslide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.504,29.202,-13.489,29.223&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Playa Bajo el Risco",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Marker am südlichen Sandabschnitt westlich des Fußwegs. Exakte Position der Rechten hängt von Sand und Dünung ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.504,29.202,-13.489,29.223&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Playa Bajo el Risco",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Ufer am Marker im Orthofoto ungefähr nach Westen gerichtet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.spain.info/en/beach/risco-haria/",
+          "title": "Beach El Risco",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Offizielles Strandprofil beschreibt moderaten Wellengang.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "cadiz-andalucia",
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "barbate-canos-de-meca-marisucia",
+        "name": "Los Caños de Meca – Marisucia",
+        "location": [
+          -6.0287196,
+          36.1854999
+        ],
+        "bottom_type": [
+          "mixed"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "best_wind_directions": [
+          "E",
+          "SE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeit am Zugang zum Leuchtturmweg."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie am Zugangsbereich laut lokalem Guide, Öffnungszeiten offen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Caños de Meca",
+            "Los Caños de Meca",
+            "Playa de Marisucia",
+            "Rincón de Marisucia"
+          ],
+          "description": "An der östlichen Seite des Cabo de Trafalgar liegt die Bucht von Marisucia. Bei Levante aus Ost bis Südost brechen dort Wellen über Fels und Riff. Die Kombination aus auflandigem Wind und einer Riffwelle macht den Spot interessant für erfahrene Windsurfer und Kitesurfer. Der Zugang zweigt auf der Seite von Marisucia von der Straße zum Leuchtturm ab.",
+          "safety_notice": "Fels und Riff liegen in der Brandungszone und können bei höherem Wasserstand verdeckt sein. Uferbrandung und Strömung erschweren Ein- und Ausstieg. Bei starkem Levante und im Sommer ist die Bucht häufig voll. Sandige Rückkehrmöglichkeit und Platz zum Starten vorab prüfen, vom Felsbereich am Kap und von Badegästen Abstand halten."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Strandzugang auf der Marisucia-Seite des Leuchtturmwegs. Einstieg über den jeweils erkennbaren Sandabschnitt.",
+            "hazards": "Flaches Felsriff, Uferbrandung, Strömung und zeitweise dicht belegte Bucht.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wave_riding"
+            ]
+          },
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Strandabschnitt östlich der Straße zum Leuchtturm.",
+            "launch_area": "Sandfläche je nach Tide und Belegung. Örtlich markierte Badebereiche freihalten.",
+            "hazards": "Steine am Ufer, Riff im Wasser, Uferbrandung, auflandige Levante und viele Kites an guten Tagen.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wave_riding"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Ca%C3%B1os_de_Meca_y_Trafalgar_-_IMG_20240218_163110.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "El Pantera",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Ca%C3%B1os_de_Meca_y_Trafalgar_-_IMG_20240218_163110.jpg",
+          "retrieved_at": "2026-12-03T16:58:34+01:00",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 3000,
+          "focal": {
+            "x": 63,
+            "y": 54
+          },
+          "focal_mobile": {
+            "x": 63,
+            "y": 52
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Ca%C3%B1os_de_Meca_y_Trafalgar_-_IMG_20240218_163110.jpg",
+          "title": "Caños de Meca y Trafalgar desde el Pinar de la Breña",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:58:34+01:00",
+          "note": "El Pantera, CC BY-SA 4.0. Vorschau geprüft. Blick aus dem Pinar über die Siedlung auf die östliche Bucht unmittelbar diesseits des Leuchtturms.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Ca%C3%B1os_de_Meca_y_Trafalgar_-_IMG_20240218_163110.jpg",
+          "title": "Caños de Meca y Trafalgar desde el Pinar de la Breña",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:58:34+01:00",
+          "note": "El Pantera, CC BY-SA 4.0. Vorschau geprüft. Blick aus dem Pinar über die Siedlung auf die östliche Bucht unmittelbar diesseits des Leuchtturms.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Ca%C3%B1os_de_Meca_y_Trafalgar_-_IMG_20240218_163110.jpg",
+          "title": "Caños de Meca y Trafalgar desde el Pinar de la Breña",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:58:34+01:00",
+          "note": "El Pantera, CC BY-SA 4.0. Vorschau geprüft. Blick aus dem Pinar über die Siedlung auf die östliche Bucht unmittelbar diesseits des Leuchtturms.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.openstreetmap.org/?mlat=36.1849&mlon=-6.0296#map=16/36.1846/-6.0280",
+          "title": "Kartenabgleich der Bucht Marisucia",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:58:34+01:00",
+          "note": "Der Leuchtturm am Kap, der rechts anschließende Tómbolo und die östlich davor liegende Brandungszone der Bucht stimmen in der Übersicht mit der Kartenlage überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://ejercito.defensa.gob.es/documents/2155244/2450565/A24%2BCA%C3%91OS%2BDE%2BMECA.pdf/9c3cd644-d781-fcaa-8cfa-645963efe9ca?t=1741940950579#page=4",
+          "title": "Las playas de Caños de Meca",
+          "publisher": "Ministerio de Defensa",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Identifiziert Marisucia als Strand beim Kap/Faro de Trafalgar in Barbate.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://ejercito.defensa.gob.es/documents/2155244/2450565/A24%2BCA%C3%91OS%2BDE%2BMECA.pdf/9c3cd644-d781-fcaa-8cfa-645963efe9ca?t=1741940950579#page=4",
+          "title": "Las playas de Caños de Meca",
+          "publisher": "Ministerio de Defensa",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Identifiziert Marisucia als Strand beim Kap/Faro de Trafalgar in Barbate.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://ejercito.defensa.gob.es/documents/2155244/2450565/A24%2BCA%C3%91OS%2BDE%2BMECA.pdf/9c3cd644-d781-fcaa-8cfa-645963efe9ca?t=1741940950579#page=4",
+          "title": "Las playas de Caños de Meca",
+          "publisher": "Ministerio de Defensa",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Identifiziert Marisucia als Strand beim Kap/Faro de Trafalgar in Barbate.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://ejercito.defensa.gob.es/documents/2155244/2450565/A24%2BCA%C3%91OS%2BDE%2BMECA.pdf/9c3cd644-d781-fcaa-8cfa-645963efe9ca?t=1741940950579#page=4",
+          "title": "Las playas de Caños de Meca",
+          "publisher": "Ministerio de Defensa",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Identifiziert Marisucia als Strand beim Kap/Faro de Trafalgar in Barbate.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/1551235784",
+          "title": "Pfad vom Leuchtturmweg an die Playa de Marisucia",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Sandseitiges Ende des kartierten Zugangs, 36.1854999, −6.0287196. Im Luftbild mit dem Abgang auf der Ostseite des Leuchtturmwegs abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://sociedaddelviento.com/en/spots/canos-de-meca/",
+          "title": "Caños de Meca – Marisucia: Windsurfrevier",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Der lokale Windspotguide belegt Windsurfen, Kitesurfen, Riffwelle bei Levante und Felsen in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://sociedaddelviento.com/en/spots/canos-de-meca/",
+          "title": "Caños de Meca – Marisucia: Windsurfrevier",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Der lokale Windspotguide belegt Windsurfen, Kitesurfen, Riffwelle bei Levante und Felsen in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://sociedaddelviento.com/en/spots/canos-de-meca/",
+          "title": "Caños de Meca – Marisucia: Windsurfrevier",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Der lokale Windspotguide belegt Windsurfen, Kitesurfen, Riffwelle bei Levante und Felsen in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://sociedaddelviento.com/en/spots/canos-de-meca/",
+          "title": "Caños de Meca – Marisucia: Windsurfrevier",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Der lokale Windspotguide belegt Windsurfen, Kitesurfen, Riffwelle bei Levante und Felsen in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://sociedaddelviento.com/en/spots/canos-de-meca/",
+          "title": "Caños de Meca – Marisucia: Windsurfrevier",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Der lokale Windspotguide belegt Windsurfen, Kitesurfen, Riffwelle bei Levante und Felsen in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin",
+          "url": "https://sociedaddelviento.com/en/spots/canos-de-meca/",
+          "title": "Caños de Meca – Marisucia: Windsurfrevier",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Der lokale Windspotguide belegt Windsurfen, Kitesurfen, Riffwelle bei Levante und Felsen in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://totalkitesurf.com/es/spots/los-canos-de-meca/marisucia",
+          "title": "Marisucia: Wind, Anfahrt und Start",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Lokale Schule belegt E–SE, Fels am Einstieg, Uferbrandung und hohe Auslastung. Parkplatz und Gastronomie am Zufahrtsbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://totalkitesurf.com/es/spots/los-canos-de-meca/marisucia",
+          "title": "Marisucia: Wind, Anfahrt und Start",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Lokale Schule belegt E–SE, Fels am Einstieg, Uferbrandung und hohe Auslastung. Parkplatz und Gastronomie am Zufahrtsbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://totalkitesurf.com/es/spots/los-canos-de-meca/marisucia",
+          "title": "Marisucia: Wind, Anfahrt und Start",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Lokale Schule belegt E–SE, Fels am Einstieg, Uferbrandung und hohe Auslastung. Parkplatz und Gastronomie am Zufahrtsbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://totalkitesurf.com/es/spots/los-canos-de-meca/marisucia",
+          "title": "Marisucia: Wind, Anfahrt und Start",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Lokale Schule belegt E–SE, Fels am Einstieg, Uferbrandung und hohe Auslastung. Parkplatz und Gastronomie am Zufahrtsbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic",
+          "url": "https://totalkitesurf.com/es/spots/los-canos-de-meca/marisucia",
+          "title": "Marisucia: Wind, Anfahrt und Start",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Lokale Schule belegt E–SE, Fels am Einstieg, Uferbrandung und hohe Auslastung. Parkplatz und Gastronomie am Zufahrtsbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://totalkitesurf.com/es/spots/los-canos-de-meca/marisucia",
+          "title": "Marisucia: Wind, Anfahrt und Start",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Lokale Schule belegt E–SE, Fels am Einstieg, Uferbrandung und hohe Auslastung. Parkplatz und Gastronomie am Zufahrtsbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://totalkitesurf.com/es/spots/los-canos-de-meca/marisucia",
+          "title": "Marisucia: Wind, Anfahrt und Start",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Lokale Schule belegt E–SE, Fels am Einstieg, Uferbrandung und hohe Auslastung. Parkplatz und Gastronomie am Zufahrtsbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteinsider.com/es/spots/los-canos-de-meca-spain",
+          "title": "Los Caños de Meca – Start und Sicherheit",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Beschreibt auflandigen Levante, örtliche Strömung, Sandflächen und die Felszone in Richtung Kap.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic",
+          "url": "https://kiteinsider.com/es/spots/los-canos-de-meca-spain",
+          "title": "Los Caños de Meca – Start und Sicherheit",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Beschreibt auflandigen Levante, örtliche Strömung, Sandflächen und die Felszone in Richtung Kap.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -39,7 +39,7 @@ def test_social_proposal_requires_measured_improvement_and_admin_approval(
     no_improvement = client.post("/admin/scoring-calibration/proposals", json={
         "kind": "social_weight",
         "social_weight": 0.02,
-        "evidence_source": "backtest",
+        "evidence_source": "online",
         "baseline_metric": 0.6,
         "candidate_metric": 0.59,
         "sample_size": sample_size,
@@ -49,7 +49,7 @@ def test_social_proposal_requires_measured_improvement_and_admin_approval(
     created = client.post("/admin/scoring-calibration/proposals", json={
         "kind": "social_weight",
         "social_weight": 0.02,
-        "evidence_source": "backtest",
+        "evidence_source": "online",
         "baseline_metric": 0.6,
         "candidate_metric": 0.64,
         "sample_size": sample_size,

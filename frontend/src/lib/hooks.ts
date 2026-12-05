@@ -32,7 +32,9 @@ export interface LandingSpotsData {
 export function useLandingSpots(): AsyncStateReloadable<LandingSpotsData> {
   const state = usePersistentSwr("spots:landing", api.getLandingSpots, {
     storageKey: "swd.landing-spots.v1",
-    maxAgeMs: 24 * 60 * 60 * 1000,
+    // Render the last successful public catalogue synchronously after a longer
+    // absence; mount always refreshes it in the background.
+    maxAgeMs: 7 * 24 * 60 * 60 * 1000,
   });
   const data = useMemo(
     () => state.data

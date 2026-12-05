@@ -181,9 +181,9 @@ export function hydratePersistent<T>(
       storage.removeItem(options.storageKey);
       return false;
     }
-    // Treat the restored value as fresh in memory. Its original age is still
-    // enforced above, and useSwr starts a background revalidation immediately.
-    storeEntry(key, { data: saved.data, ts: now });
+    // Preserve the original timestamp so consumers can distinguish a stale
+    // instant fallback from newly fetched data. Mount still revalidates it.
+    storeEntry(key, { data: saved.data, ts: saved.savedAt });
     return true;
   } catch {
     try { storage.removeItem(options.storageKey); } catch { /* unavailable */ }

@@ -1,0 +1,301 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "anglet-chambre-damour-plage-du-club",
+        "name": "Anglet – Chambre d’Amour, Plage du Club",
+        "region_slug": "basque-country",
+        "location": [
+          -1.54363,
+          43.4998
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Saisonale Parkgebühren tagsüber für Ortsfremde."
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true
+          },
+          "school": {
+            "available": true,
+            "note": "Anglet Surf Club an der Plage du Club. Kursstrand nach Bedingungen prüfen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Chambre d’Amour",
+            "La Chambre d’Amour",
+            "Plage du Club",
+            "Le Club Anglet"
+          ],
+          "description": "Die Plage du Club liegt zwischen zwei Steinmolen an der Esplanade des Gascons im Viertel Chambre d’Amour. Über Sand und einzelnen Felsbereichen laufen Wellen nach links und rechts. Bei Niedrigwasser liegt der Sand frei, bei Hochwasser verschwindet er. Der Strand ist die Basis des Anglet Surf Club und war Hauptaustragungsort des Bodysurf-Weltcupfinales 2026. Am Zugang über die Promenade gibt es Toiletten und Gastronomie.",
+          "description_en": "Plage du Club lies between two rock groynes off Esplanade des Gascons in the Chambre d’Amour district. Waves break left and right over sand and patches of rock. The sand is exposed at low tide and disappears at high tide. The beach is the base of Anglet Surf Club and was the main venue for the 2026 bodysurfing world tour finals. There are toilets and places to eat by the promenade access.",
+          "safety_notice": "An den Steinmolen können starke Gezeitenströmungen auftreten. Zwischen den Molen gilt ein Badeverbot. Auf Fels im Wasser, dichten Betrieb bei Niedrigwasser und den schmalen Rückweg bei auflaufender Tide achten. Bei Hochwasser bleibt kein freier Sandstrand. Bevor du hinauspaddelst, Brandung und möglichen Ausstieg beobachten und die örtlichen Sperren beachten.",
+          "safety_notice_en": "Strong tidal currents can develop beside the rock groynes. Swimming is prohibited between the groynes. Watch for rock in the water, crowds at low tide and the narrowing exit as the tide rises. At high tide, no dry sand remains. Before paddling out, check the surf and your exit route, and obey local closures.",
+          "tide": "Bei Niedrigwasser ist der Sand zugänglich. Bei Hochwasser wird der gesamte Sandstreifen überspült."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Amtlicher Strandname im Viertel Chambre d’Amour.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Veröffentlichter Strandpunkt an der Esplanade des Gascons.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Wellenreiten am Strand und Sitz des Surfclubs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Surf im Wellenbereich des offenen Atlantiks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Kommunaler Name Plage du Club und Einordnung im Viertel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Molen, Tide, Ortsbezug und Surfclub.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Groynes, tide, district and surf club.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Stark frequentiert bei Niedrigwasser, kein trockener Sand bei Hochwasser, Badeverbot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Low-tide crowding, no dry sand at high tide, and swimming prohibition.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Freiliegender Sand bei Niedrigwasser und vollständige Überflutung bei Hochwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Sanitäre Anlagen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Gastronomie und Bar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000BU-plage-du-club/",
+          "title": "Plage du Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Saisonale Parkregeln für Ortsfremde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/anglet/la-chambre-d-amour",
+          "title": "Surf report La Chambre d’Amour",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Sand und Fels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/anglet/la-chambre-d-amour",
+          "title": "Surf report La Chambre d’Amour",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Offener Beachbreak mit Links- und Rechtswellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/anglet/la-chambre-d-amour",
+          "title": "Surf report La Chambre d’Amour",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Chambre d’Amour bezeichnet im Revierführer den Peak zwischen den beiden Molen, getrennt vom VVF.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/anglet/la-chambre-d-amour",
+          "title": "Surf report La Chambre d’Amour",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Links- und Rechtswellen über Sand und Fels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/anglet/la-chambre-d-amour",
+          "title": "Surf report La Chambre d’Amour",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Lefts and rights over sand and rock.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.anglet-tourisme.com/wp-content/uploads/2025/03/reglementation-generale-littoral-plages-police-bains-de-mer-saison-2025-624.pdf#page=2",
+          "title": "Réglementation du littoral, art. 7",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Die Stadt nennt gefährliche Gezeitenströmungen an den Molen als Grund des dauerhaften Badeverbots. Das aktuelle Strandprofil bestätigt das Verbot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.anglet-tourisme.com/wp-content/uploads/2025/03/reglementation-generale-littoral-plages-police-bains-de-mer-saison-2025-624.pdf#page=2",
+          "title": "Réglementation du littoral, art. 7",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "The city cites dangerous tidal currents by the groynes as the reason for the permanent swimming prohibition. The current beach profile confirms the prohibition.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/ASCAQU064FS0009R-waimea-surf-school/",
+          "title": "Waïmea Surf School",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Für die Weiterentwicklung und das Training beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/ASCAQU064V5BTTB1-anglet-surf-club/",
+          "title": "Anglet Surf Club",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Club und Training am Abschnitt belegt. Unterricht findet je nach Lage auch an anderen Stränden statt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.anglet-tourisme.com/agenda/anglet/FMAAQU064V5CFO0P-ibsa-bodysurfing-world-tour-finals/",
+          "title": "IBSA Bodysurfing World Tour Finals 2026",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Tidefenster-Spot für geübte Surfer und Hauptaustragungsort der internationalen Bodysurf-Finalveranstaltung 2026.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.anglet-tourisme.com/agenda/anglet/FMAAQU064V5CFO0P-ibsa-bodysurfing-world-tour-finals/",
+          "title": "IBSA Bodysurfing World Tour Finals 2026",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Hauptspot des Finals 2026.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.anglet-tourisme.com/agenda/anglet/FMAAQU064V5CFO0P-ibsa-bodysurfing-world-tour-finals/",
+          "title": "IBSA Bodysurfing World Tour Finals 2026",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:35:23+01:00",
+          "note": "Main spot for the 2026 finals.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

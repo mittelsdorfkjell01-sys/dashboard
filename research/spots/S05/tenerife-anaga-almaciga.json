@@ -1,0 +1,305 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "tenerife-anaga-almaciga",
+        "name": "Anaga – Playa de Almáciga",
+        "region_slug": "tenerife",
+        "location": [
+          -16.19302,
+          28.57214
+        ],
+        "facing": 342,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SE",
+          "S",
+          "SW"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Wenige Stellplätze an der Strandstraße laut Turismo de Tenerife."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Almáciga",
+            "Playa de Almáciga",
+            "Playa de Almaciga"
+          ],
+          "description": "Almáciga liegt an der Atlantikküste unterhalb des Anaga-Massivs und öffnet sich nach Nordnordwest. Dünung aus Westnordwest bis Nordost bricht über schwarzem Vulkansand nach links und rechts. Die Wellen können steile Flanken und hohle Abschnitte bilden. Wind aus südlichen Richtungen begünstigt die Wellenform. Der Inselführer nennt mittleren bis hohen Wasserstand. Gesurft wird ganzjährig. Die Küstenstraße führt direkt am Strand vorbei, mit wenigen Stellplätzen. Bars und Restaurants liegen am benachbarten Roque de las Bodegas.",
+          "description_en": "Almáciga lies on the Atlantic coast below the Anaga Mountains and faces north-northwest. Swell from west-northwest through northeast breaks left and right over black volcanic sand. The waves can form steep faces and hollow sections. Southerly winds favour the wave shape. The island guide lists mid to high tide. The beach is surfed year-round. The coastal road runs directly past the beach, with limited parking. Bars and restaurants are at neighbouring Roque de las Bodegas.",
+          "safety_notice": "Die offene Atlantikküste hat kräftige Brandung und wechselnde Strömungen. Zwischen den Sandabschnitten und an den Rändern liegen Steine und Felsen. Den Ein- und Ausstieg vom Strand aus bei mehreren Wellenserien beobachten. Bei gutem Swell kann der Peak mit vielen Surfenden belegt sein. Dann Abstand halten und auf freie Ausweichwege achten. Strandflaggen und Hinweise der Rettungskräfte beachten.",
+          "safety_notice_en": "The exposed Atlantic coast has powerful surf and shifting currents. Stones and rocks sit between sandy stretches and along the edges. Watch the entry and exit from shore through several sets. The peak can get busy with surfers when the swell is good. Keep your distance and leave a clear line out. Follow beach flags and lifeguards’ advice.",
+          "usable_swell_directions": [
+            {
+              "min": 292.5,
+              "max": 360
+            },
+            {
+              "min": 0,
+              "max": 45
+            }
+          ],
+          "tide": "Der offizielle Surfführer nennt mittlere bis hohe Tide als günstiges Fenster."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Playa_de_Alm%C3%A1ciga%2C_Santa_Cruz_de_Tenerife.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Alm%C3%A1ciga,_Santa_Cruz_de_Tenerife.jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Mentxuwiki",
+          "delivery": "hotlinked",
+          "width": 3200,
+          "height": 1440,
+          "focal": {"x": 51, "y": 53},
+          "focal_mobile": {"x": 33, "y": 53},
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:37:42+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Alm%C3%A1ciga,_Santa_Cruz_de_Tenerife.jpg",
+          "title": "Playa de Almáciga, Santa Cruz de Tenerife",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:38:04+01:00",
+          "note": "Georeferenzierte Ansicht vom östlichen Strandende. Aufnahmeort 28.572639, −16.192464. Mentxuwiki, CC0 1.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-almaciga/",
+          "title": "Playa de Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Amtliches Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-almaciga/",
+          "title": "Playa de Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Atlantikstrand an der Nordostküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-almaciga/",
+          "title": "Playa de Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Vulkansand und Fels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-almaciga/",
+          "title": "Playa de Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Strandname mit und ohne Akzent.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-almaciga/",
+          "title": "Playa de Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Der offizielle Strandführer nennt weniger als 50 Stellplätze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-almaciga/",
+          "title": "Playa de Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Strandlage unter Anaga, Küstenstraße, Parkplatz und Gastronomie im Nachbarort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-almaciga/",
+          "title": "Playa de Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Setting below Anaga, coastal road, parking and food in nearby Roque de las Bodegas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-almaciga/",
+          "title": "Playa de Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Kräftige Brandung über das Jahr und gemischter Untergrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-almaciga/",
+          "title": "Playa de Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Powerful year-round surf and mixed shore substrate.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.198,28.567,-16.190,28.576&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Strandzugangs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Punkt am zentralen Sandstrand direkt vor der Straße. Im Orthofoto kontrolliert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.santacruzdetenerife.es/web/servicios-municipales/playas-y-zonas-de-bano-maritimas/almaciga",
+          "title": "Almáciga",
+          "publisher": "Ayuntamiento de Santa Cruz de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Stadt nennt wechselnde Strömungen und starke Nutzung durch Surfende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.santacruzdetenerife.es/web/servicios-municipales/playas-y-zonas-de-bano-maritimas/almaciga",
+          "title": "Almáciga",
+          "publisher": "Ayuntamiento de Santa Cruz de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Municipality reports shifting currents and frequent surfing activity.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Surfstrand mit Links und Rechts.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Süd, Südost und Südwest begünstigen die Wellenform.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Brechende Wellen, teils hohl und mit steiler Flanke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Surf mit hohlen Abschnitten und Wellenflanken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Inselführer deckt je nach Bedingungen alle Niveaus ab. Mit amtlich belegter Strömung und Brandung konservativ als Advanced/Expert eingeordnet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Viele nördliche Swellrichtungen und mehrere Wellenformen am Sandstrand, redaktionell als Worth a Trip eingestuft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Swellrichtungen, Links und Rechts, Wellenform, Tide und Ganzjahresbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Swell directions, lefts and rights, wave shape, tide and year-round surfing.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.usable_swell_directions",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Offiziell WNW, NW, N und NE. In zwei Winkelsektoren über Nord abgebildet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – Almáciga",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Mittlere bis hohe Tide laut Inselführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.openswells.com/surf-spots/almaciga",
+          "title": "Almáciga Surf Forecast",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-04T20:37:17+01:00",
+          "note": "Nordnordwest 342°, konsistent mit Orthofoto.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

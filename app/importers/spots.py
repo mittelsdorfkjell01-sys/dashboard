@@ -5,9 +5,11 @@ Usage::
     python -m app.importers.spots spots.json --dry-run
     python -m app.importers.spots spots.csv
 
-The importer is create-only and idempotent by explicit slug. Existing slugs are
-reported as skipped. Every new spot is created as a draft; images, forecasts and
-derived data are intentionally outside this import format.
+By default the importer is create-only and idempotent by explicit slug. With
+``--update-existing`` it also refreshes an existing draft through the canonical
+admin service and upserts field-level source records. Published or archived
+rows are never taken offline implicitly. Every new spot is created as a draft;
+forecasts and derived data are intentionally outside this import format.
 """
 
 from __future__ import annotations
@@ -27,14 +29,14 @@ from pydantic import ValidationError
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.admin.spots import create_spot
+from app.admin.spots import create_spot, manage_spot_image, update_spot
 from app.admin.constants import SPORTS
 from app.admin.duplicates import find_spot_duplicates
 from app.db.session import SessionLocal
 from app.media.image_object import CANONICAL_KEYS, build_image
 from app.models import Region, Spot, SpotContentSource
 from app.names import normalize_name
-from app.schemas.admin import SpotCreate
+from app.schemas.admin import SpotCreate, SpotUpdate
 from app.config import get_settings
 
 
@@ -63,6 +65,7 @@ class ImportReport:
     dry_run: bool
     total: int = 0
     created: list[str] = field(default_factory=list)
+    updated: list[str] = field(default_factory=list)
     skipped: list[str] = field(default_factory=list)
     errors: list[dict[str, Any]] = field(default_factory=list)
     preview: list[dict[str, Any]] = field(default_factory=list)
@@ -79,6 +82,7 @@ class ImportReport:
             "ok": self.ok,
             "total": self.total,
             "created": self.created,
+            "updated": self.updated,
             "skipped": self.skipped,
             "errors": self.errors,
             "preview": self.preview,
@@ -323,12 +327,94 @@ def normalize_row(raw: dict[str, Any], row_number: int) -> dict[str, Any]:
     return row
 
 
+def _update_source_records(
+    db: Session,
+    *,
+    spot_id,
+    sources: list[dict[str, Any]],
+    actor: str,
+) -> None:
+    """Upsert the dossier's field-level evidence without duplicating rows.
+
+    The database uniqueness contract is ``spot + field_path + url``. Existing
+    rows are refreshed in place. A later manual verification survives a
+    repeated import while the dossier still carries the initial ``unreviewed``
+    status; an explicit conflict or rejection remains authoritative.
+    """
+    for source in sources:
+        existing = db.scalar(
+            select(SpotContentSource).where(
+                SpotContentSource.spot_id == spot_id,
+                SpotContentSource.field_path == source["field_path"],
+                SpotContentSource.url == source["url"],
+            )
+        )
+        incoming_status = source["verification_status"]
+        reviewed_by = actor if incoming_status == "verified" else None
+        if existing is None:
+            db.add(SpotContentSource(
+                spot_id=spot_id,
+                **source,
+                created_by=actor,
+                reviewed_by=reviewed_by,
+            ))
+            continue
+        existing.title = source["title"]
+        existing.publisher = source["publisher"]
+        existing.checked_at = source["checked_at"]
+        preserve_verified_review = (
+            existing.verification_status == "verified"
+            and incoming_status == "unreviewed"
+        )
+        if not preserve_verified_review:
+            existing.verification_status = incoming_status
+            existing.reviewed_by = reviewed_by
+        existing.note = source["note"]
+
+
+def _draft_update_data(spot: Spot, payload: dict[str, Any]) -> dict[str, Any]:
+    """Return only changed admin fields, avoiding needless weather rebuilds."""
+    from geoalchemy2.shape import to_shape
+
+    desired = SpotUpdate.model_validate(payload).to_data()
+    point = to_shape(spot.location)
+    if (
+        abs(float(desired.get("lat", point.y)) - float(point.y)) < 1e-8
+        and abs(float(desired.get("lon", point.x)) - float(point.x)) < 1e-8
+    ):
+        desired.pop("lat", None)
+        desired.pop("lon", None)
+    comparisons = {
+        "name": spot.name,
+        "slug": spot.slug,
+        "region_id": spot.region_id,
+        "sports": spot.sports,
+        "water_type": spot.water_type,
+        "bottom_type": spot.bottom_type,
+        "level": spot.level,
+        "best_wind_directions": spot.best_wind_directions,
+        "water_character": spot.water_character,
+        "style": spot.style,
+        "facilities": spot.facilities,
+        "facing": spot.facing,
+        "editorial_classification": spot.editorial_classification,
+        "model_pref": spot.model_pref,
+        "editorial": spot.editorial,
+        "variant_conditions": spot.variant_conditions,
+    }
+    for field_name, current in comparisons.items():
+        if field_name in desired and desired[field_name] == current:
+            desired.pop(field_name)
+    return desired
+
+
 def import_spots(
     path: Path,
     *,
     db: Session,
     dry_run: bool = False,
     allow_duplicates: bool = False,
+    update_existing: bool = False,
     region_aliases: dict[str, str] | None = None,
     actor: str = "bulk-import",
 ) -> ImportReport:
@@ -380,7 +466,7 @@ def import_spots(
             sources = payload.pop("sources", [])
             validated = SpotCreate.model_validate(payload)
             existing_spot = db.scalar(
-                select(Spot.id).where(
+                select(Spot).where(
                     (Spot.slug == slug)
                     | (
                         (Spot.region_id == region.id)
@@ -389,10 +475,55 @@ def import_spots(
                 )
             )
             if existing_spot is not None:
-                report.skipped.append(slug)
+                if not update_existing:
+                    report.skipped.append(slug)
+                    report.preview.append({
+                        "row": number, "slug": slug, "action": "skip_existing",
+                        "region": region.slug,
+                    })
+                    continue
+                if existing_spot.status != "draft":
+                    raise ImportFormatError(
+                        f"bestehender Spot ist {existing_spot.status!r}; "
+                        "Research-Import aktualisiert nur Entwürfe"
+                    )
+                update_data = _draft_update_data(existing_spot, validated.to_data())
+                action = "would_update" if dry_run else "unchanged"
+                if update_data and not dry_run:
+                    existing_spot = update_spot(
+                        existing_spot.id,
+                        update_data,
+                        db=db,
+                        actor=actor,
+                        allow_duplicate=allow_duplicates,
+                    )
+                    action = "updated"
+                if image is not None and image != existing_spot.image:
+                    if not dry_run:
+                        existing_spot = manage_spot_image(
+                            existing_spot.id,
+                            image,
+                            db=db,
+                            actor=actor,
+                        )
+                        action = "updated"
+                    else:
+                        action = "would_update"
+                if not dry_run:
+                    _update_source_records(
+                        db,
+                        spot_id=existing_spot.id,
+                        sources=sources,
+                        actor=actor,
+                    )
+                    db.commit()
+                    report.updated.append(slug)
+                report.source_records += len(sources)
                 report.preview.append({
-                    "row": number, "slug": slug, "action": "skip_existing",
-                    "region": region.slug,
+                    "row": number, "slug": slug, "action": action,
+                    "region": region.slug, "status": "draft",
+                    "image_rights_present": image is not None,
+                    "source_records": len(sources),
                 })
                 continue
             duplicate_result = find_spot_duplicates(
@@ -420,13 +551,7 @@ def import_spots(
             )
             if image is not None:
                 spot.image = image
-            for source in sources:
-                db.add(SpotContentSource(
-                    spot_id=spot.id,
-                    **source,
-                    created_by=actor,
-                    reviewed_by=actor if source["verification_status"] == "verified" else None,
-                ))
+            _update_source_records(db, spot_id=spot.id, sources=sources, actor=actor)
             report.source_records += len(sources)
             report.created.append(slug)
             report.preview.append({
@@ -449,6 +574,7 @@ def import_spots(
             if item.get("slug") in rolled_back and item.get("action") == "created":
                 item["action"] = "rolled_back"
         report.created.clear()
+        report.updated.clear()
         report.source_records = 0
         db.rollback()
     elif dry_run:
@@ -463,6 +589,11 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("file", type=Path, help="Pfad zu einer .csv- oder .json-Datei")
     parser.add_argument("--dry-run", action="store_true", help="validieren und simulieren, nichts speichern")
     parser.add_argument("--allow-duplicates", action="store_true", help="Ähnlichkeitswarnungen bewusst übergehen")
+    parser.add_argument(
+        "--update-existing",
+        action="store_true",
+        help="bestehende Entwürfe und ihre Quellen idempotent aktualisieren",
+    )
     parser.add_argument(
         "--region-alias",
         action="append",
@@ -488,6 +619,7 @@ def main(argv: list[str] | None = None) -> int:
             db=db,
             dry_run=args.dry_run,
             allow_duplicates=args.allow_duplicates,
+            update_existing=args.update_existing,
             region_aliases=region_aliases,
             actor=args.actor,
         )

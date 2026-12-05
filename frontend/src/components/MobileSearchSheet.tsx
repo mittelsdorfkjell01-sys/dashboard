@@ -23,6 +23,7 @@ import {
   EMPTY_SEARCH,
   isCompleteRange,
   loadSearchDraft,
+  rankNameMatches,
   saveSearchDraft,
   whenLabel,
   type SearchValue,
@@ -230,8 +231,7 @@ export default function MobileSearchSheet({
     [regions]
   );
   const items = useMemo<WhereRowItem[]>(() => {
-    const spotRows: WhereRowItem[] = (spots ?? [])
-      .filter((s) => !q || s.name.toLowerCase().includes(q))
+    const spotRows: WhereRowItem[] = rankNameMatches(spots ?? [], q, (s) => s.name)
       .slice(0, 6)
       .map((s) => {
         const region = regionById.get(s.regionId ?? "");
@@ -244,8 +244,7 @@ export default function MobileSearchSheet({
           pick: { label: s.name, kind: "spot", id: s.uuid ?? s.id, country },
         };
       });
-    const regionRows: WhereRowItem[] = (regions ?? [])
-      .filter((r) => !q || r.name.toLowerCase().includes(q))
+    const regionRows: WhereRowItem[] = rankNameMatches(regions ?? [], q, (r) => r.name)
       .slice(0, 6)
       .map((r) => ({
         key: `region-${r.id}`,

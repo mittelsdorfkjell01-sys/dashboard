@@ -85,6 +85,7 @@ describe("persistent SWR hydration", () => {
     };
     expect(hydratePersistent<number[]>("spots", { storageKey: "x", maxAgeMs: 500 }, storage, 1_400)).toBe(true);
     expect(peek<number[]>("spots")?.data).toEqual([1, 2, 3]);
+    expect(peek<number[]>("spots")?.ts).toBe(1_000);
   });
 
   it("rejects and removes an expired snapshot", () => {

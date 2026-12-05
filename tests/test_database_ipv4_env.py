@@ -62,7 +62,6 @@ def test_non_postgresql_url_is_rejected():
 def test_all_hosted_neon_workers_configure_ipv4_before_database_access():
     workflow_paths = (
         ".github/workflows/tide-station-import.yml",
-        ".github/workflows/wave-backtest.yml",
         ".github/workflows/wave-field-publish.yml",
     )
     for relative_path in workflow_paths:
@@ -73,7 +72,5 @@ def test_all_hosted_neon_workers_configure_ipv4_before_database_access():
         assert guard < route
         if relative_path.endswith("tide-station-import.yml"):
             assert route < workflow.index("from app.db.session import engine")
-        elif relative_path.endswith("wave-backtest.yml"):
-            assert route < workflow.index("scripts.copernicus_wave_observations")
         else:
             assert route < workflow.index("alembic current")

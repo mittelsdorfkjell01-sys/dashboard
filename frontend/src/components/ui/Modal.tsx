@@ -59,7 +59,8 @@ function popModalLock(): void {
  * the admin dialogs. Scrim + a surface card; closes on Esc or a scrim click;
  * traps focus and restores it to the trigger on close. No animation library:
  * the card grows from 0.96 and fades in over 200ms and leaves in 150ms, plain
- * CSS (.swd-modal, chosen 2026-11-24).
+ * CSS (.swd-modal, chosen 2026-11-24). `motion="fade"` drops the grow and
+ * only fades (the landing filter, chosen 2026-12-04).
  */
 export default function Modal({
   open,
@@ -68,6 +69,7 @@ export default function Modal({
   describedBy,
   children,
   cardClassName = "max-w-md rounded-lg bg-surface p-6",
+  motion = "grow",
 }: {
   open: boolean;
   onClose: () => void;
@@ -81,6 +83,8 @@ export default function Modal({
    *  surface in the admin theme. Everything else — focus trap, Esc, inert
    *  background, scroll lock — is shared. */
   cardClassName?: string;
+  /** "grow" (default): card grows from 0.96 while fading; "fade": opacity only. */
+  motion?: "grow" | "fade";
 }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
@@ -140,6 +144,7 @@ export default function Modal({
     <div
       ref={overlayRef}
       data-shown={open && presence.shown}
+      data-motion={motion}
       className="swd-modal fixed inset-0 z-modal grid place-items-center bg-black/30 p-4"
       onClick={open ? onClose : undefined}
     >

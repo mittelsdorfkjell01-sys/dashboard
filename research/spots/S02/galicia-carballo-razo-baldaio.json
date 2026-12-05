@@ -1,0 +1,383 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-carballo-razo-baldaio",
+        "name": "Carballo – Razo-Baldaio (As Saíñas)",
+        "region_slug": "galicia",
+        "location": [
+          -8.657675,
+          43.302105
+        ],
+        "sports": [
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "NE"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen am Zugang bei A Pedra do Sal."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Razo–Baldaio",
+            "Praia de Baldaio-Saíñas",
+            "Praia de As Saíñas"
+          ],
+          "description": "An der offenen Seite von Baldaio treffen Atlantikdünung und bei Nordost schräg auflandiger Wind auf einen breiten Strand. Das macht As Saíñas zu einem Wellenrevier für erfahrene Kiter. Der Kartenpunkt zeigt den strandseitigen Zugang vom Parkplatz nahe A Pedra do Sal. Die Lagune hinter den Dünen ist ein eigenes, geschütztes Gewässer.",
+          "description_en": "At the open side of Baldaio, Atlantic swell meets cross-onshore northeasterly wind along a broad beach. This makes As Saíñas a wave-kiting spot for experienced riders. The pin marks the beach access from the car park near A Pedra do Sal. The lagoon behind the dunes is a separate protected body of water.",
+          "safety_notice": "Brandung und starke Strömungen am offenen Strand beachten. Der Untergrund besteht überwiegend aus Sand, am östlichen Ende und stellenweise im Strandabschnitt liegen Felsen. Südwest kann ablandig und böig wehen. Abstand zu Badenden, zum Hauptpeak mit Wellenreitern und zur veränderlichen Lagunenmündung halten. Zum Start einen ausreichend breiten Sandabschnitt wählen und örtliche Beschilderung beachten. Die Lagune liegt im Vogelschutzgebiet.",
+          "safety_notice_en": "Watch for surf and strong currents on the open beach. The bottom is mainly sand, with rocks at the eastern end and in parts of the beach. Southwesterly winds can be gusty and offshore. Keep clear of swimmers, surfers at the main peak and the shifting lagoon outlet. Allow plenty of space on the sand when launching and follow local signs. The lagoon is within a bird protection area."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Am Parkplatz bei A Pedra do Sal auf die Atlantikseite von As Saíñas. Der Kartenpunkt liegt am Sand unmittelbar westlich des Parkplatzes.",
+            "launch_area": "Auf ausreichend breitem und freiem Sand abseits von Badenden, Felsplatten, Dünen und Lagunenauslauf. Eine dauerhaft ausgewiesene Kite-Startfläche ist offen.",
+            "hazards": "Starke Strömung und Brandung, seitlich ablandiger und böiger Südwestwind, Felsplatten, Badende, Wellenreiter und die veränderliche Lagunenmündung.",
+            "local_rules": "Die Atlantikseite und die geschützte Lagune getrennt beurteilen. Lokale Schilder und markierte Badezonen beachten. Die Lagune gehört zum Vogelschutzgebiet.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wave_riding"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Praia_de_Baldaio.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_de_Baldaio.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Estevoaei",
+          "delivery": "hotlinked",
+          "width": 4160,
+          "height": 3120,
+          "focal": {
+            "x": 51,
+            "y": 52
+          },
+          "focal_mobile": {
+            "x": 55,
+            "y": 54
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:38:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://carballo.gal/medio-ambiente/praias/",
+          "title": "Praias",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "As Saíñas ist die Sandbarre zwischen Atlantik und Lagune im Revier Razo-Baldaio.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://carballo.gal/medio-ambiente/praias/",
+          "title": "Praias",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Amtliche Zuordnung zu Carballo in Galicien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://carballo.gal/medio-ambiente/praias/",
+          "title": "Praias",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Die Gemeinde nennt As Saíñas und unterscheidet den benachbarten Strand A Pedra do Sal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://carballo.gal/medio-ambiente/praias/",
+          "title": "Praias",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Die Gemeinde unterscheidet Sandstrand, geschützte Lagune und benachbarten Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://carballo.gal/medio-ambiente/praias/",
+          "title": "Praias",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Amtlicher Revierzuschnitt als Beleg für die englische Beschreibung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://carballo.gal/medio-ambiente/praias/",
+          "title": "Praias",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Baldaio ist Natura-2000-Vogelschutzgebiet. Eine konkrete Kitezone ist auf der Seite nicht belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.6605,43.3004,-8.6555,43.3044&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild – As Saíñas, Ostzugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Der Marker liegt auf Sand unmittelbar westlich des östlichen Parkplatzes. Das Luftbild zeigt den durchgehenden Zugang und Felsplatten weiter nördlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.6605,43.3004,-8.6555,43.3044&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild – As Saíñas, Ostzugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Zugang vom östlichen Parkplatz auf den Sand bei A Pedra do Sal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.6605,43.3004,-8.6555,43.3044&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild – As Saíñas, Ostzugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Der sandige Bereich wird bei höherem Wasser enger. Lage der Badesaisonmarkierung bleibt offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.6605,43.3004,-8.6555,43.3044&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild – As Saíñas, Ostzugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Parkflächen unmittelbar östlich des sichtbaren Sandzugangs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.6605,43.3004,-8.6555,43.3044&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild – As Saíñas, Ostzugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Zweites Luftbild und Kameraort am gleichen offenen Küstenbogen. Der Header zeigt den längeren Strandabschnitt weiter westlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Guide trennt die Außenwelle für Kitesurfen von der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Der erfasste Abschnitt liegt am offenen Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Der Guide dokumentiert ausgeprägte Brandung im Außenbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Nordost kommt schräg auflandig. Südwest ist schräg ablandig und bleibt aus den besten Richtungen ausgeschlossen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Offener Strand als Wellenrevier beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Fortgeschrittenes Niveau für die Atlantikseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Der Guide stuft offenen Atlantik als fortgeschritten ein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Atlantikdünung und seitlicher Wind belegen Wellenfahren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Starke Strömung und Brandung beschränken die Eignung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Starke Strömungen, Brandung und ablandige Windkomponente bei Südwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Seitlich auflandiger Nordost und Atlantikwellen auf einem langen Sandstrand ergeben einen lokalen Reisegrund für erfahrene Wellenkiter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Richtungswirkung Nordost und für Wellenkite relevanter offener Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Beleg für Nordost und Atlantikwelle in der englischen Beschreibung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Starke Strömung, große Wellen und schräg ablandiger Südwest sind im örtlichen Führer beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://sociedaddelviento.com/en/spots/razo-baldaio/",
+          "title": "Razo–Baldaio – How to ride it",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Beleg für Strömung, Brandung und ablandige Bedingungen in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://carballo.gal/wp-content/uploads/2025/06/PUEBLOS-DE-SURF-galego-1.pdf#page=48",
+          "title": "Pobos de Surf – Carballo",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Für Baldaio–Saíñas ist Sand und Fels dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://carballo.gal/wp-content/uploads/2025/06/PUEBLOS-DE-SURF-galego-1.pdf#page=48",
+          "title": "Pobos de Surf – Carballo",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Strandprofil nennt Sand und Fels am selben Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://carballo.gal/wp-content/uploads/2025/06/PUEBLOS-DE-SURF-galego-1.pdf#page=48",
+          "title": "Pobos de Surf – Carballo",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Beleg für Sand und Fels in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://carballo.gal/a-comision-tecnica-de-seguimento-de-baldaio-reunirase-o-dia-23-a-proposta-do-concello-de-carballo-ante-o-risco-dun-novo-peche-da-canle/",
+          "title": "Entwicklung des Lagunenkanals, 10.09.2026",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Nach Wiederöffnung im August meldete Carballo im September eine erneute Verengung des Kanals. Der Hinweis bezeichnet die Mündung deshalb als veränderlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://carballo.gal/a-comision-tecnica-de-seguimento-de-baldaio-reunirase-o-dia-23-a-proposta-do-concello-de-carballo-ante-o-risco-dun-novo-peche-da-canle/",
+          "title": "Entwicklung des Lagunenkanals, 10.09.2026",
+          "publisher": "Concello de Carballo",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Amtlicher Beleg für die veränderliche Mündung in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Praia_de_Baldaio.jpg",
+          "title": "Praia de Baldaio.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T22:38:00+01:00",
+          "note": "Eigenes Foto von Estevoaei unter CC BY-SA 4.0. EXIF und Commons verorten es am offenen Strand bei 43.29929, −8.675467. Sichtprüfung zeigt Strand und Brandung.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "menorca-fornells-ses-salines",
+        "name": "Badia de Fornells – Ses Salines",
+        "region_slug": "menorca",
+        "location": [
+          4.12428,
+          40.04075
+        ],
+        "facing": 89,
+        "sports": [
+          "windsurf",
+          "wing"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NE"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "beginner",
+          "advanced",
+          "competition"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "Fornells Bay",
+            "Badia de Fornells",
+            "Bahía de Fornells",
+            "Ses Salines de Fornells"
+          ],
+          "description": "Ses Salines liegt am Westufer der Badia de Fornells im Norden Menorcas. Die Bucht öffnet sich durch eine schmale Einfahrt nach Norden. Bei Tramuntana kann der Nordwind durch die Bucht ziehen, während das Wasser im inneren Teil vergleichsweise ruhig bleibt. Nordostwind kommt am Einstieg schräg auflandig. Im flachen Uferbereich wechseln Sand und Seegraswiesen. Der Zugang von Ses Salines liegt am Strand beim Segelclub. Vor Ort bieten Schulen Windsurf- und Wingfoilkurse an.",
+          "description_en": "Ses Salines lies on the western shore of Badia de Fornells in northern Menorca. The bay opens north through a narrow entrance. In Tramuntana conditions the northerly wind can run through the bay while the water in the inner part remains relatively calm. Northeasterlies blow side-onshore at the access point. Sand and seagrass meadows alternate in the shallows. Access from Ses Salines is at the beach by the sailing club. Local schools offer windsurfing and wingfoil lessons.",
+          "safety_notice": "Im flachen Uferwasser können Finnen und Foils aufsetzen. Am Steg, an den Bojenfeldern und zur Hafeneinfahrt hin mit Bootsverkehr und Festmacherleinen rechnen. Bei kräftiger Tramuntana kann an der offenen Einfahrt von Norden Welle einlaufen. Vor dem Einstieg Tiefe und Bojen prüfen, Abstand zu Booten halten und die markierten Bade- und Fahrbereiche beachten.",
+          "safety_notice_en": "Fins and foils can hit the bottom in the shallows. Expect boat traffic and mooring lines by the jetty, around the mooring fields and towards the harbour entrance. In a strong Tramuntana, waves from the north can enter through the open entrance. Before launching, check the depth and buoys, give boats room and observe the marked swimming and navigation areas."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Uferzugang bei Ses Salines nördlich des Stegs des Club Nàutic Fornells.",
+            "hazards": "Flaches Uferwasser, Bojenfelder und Bootsverkehr am Steg.",
+            "local_rules": "Markierte Bade-, Anker- und Fahrbereiche beachten. In der Bucht gelten die Schutzregeln der Reserva Marina del Nord de Menorca."
+          },
+          "foil": {
+            "suitability": "eingeschraenkt",
+            "entry": "Ufer bei Ses Salines, tatsächliche Tiefe vor dem Start prüfen.",
+            "hazards": "Flachwasser und Festmacherleinen. Bojenfelder und Steg freihalten.",
+            "local_rules": "Markierte Bade-, Anker- und Fahrbereiche beachten. In der Bucht gelten die Schutzregeln der Reserva Marina del Nord de Menorca."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/75/E01_Badia_de_Fornells%2C_vora_ses_Salines.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:E01_Badia_de_Fornells,_vora_ses_Salines.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Enfo",
+          "delivery": "hotlinked",
+          "width": 2592,
+          "height": 1944,
+          "focal": {
+            "x": 50,
+            "y": 47
+          },
+          "focal_mobile": {
+            "x": 40,
+            "y": 48
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:18:50+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.menorca.es/documents/documents/8995doc4.pdf#page=12",
+          "title": "Menorca Natural – Badia de Fornells",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtlicher Reviername Badia de Fornells.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.menorca.es/documents/documents/8995doc4.pdf#page=12",
+          "title": "Menorca Natural – Badia de Fornells",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Mittelmeerbucht an Menorcas Nordküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.menorca.es/documents/documents/8995doc4.pdf#page=12",
+          "title": "Menorca Natural – Badia de Fornells",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Binnenbereich bleibt im Vergleich zur offenen Küste bei Tramuntana ruhig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.menorca.es/documents/documents/8995doc4.pdf#page=12",
+          "title": "Menorca Natural – Badia de Fornells",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Nord bei der Tramuntana dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.menorca.es/documents/documents/8995doc4.pdf#page=12",
+          "title": "Menorca Natural – Badia de Fornells",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Flachwasser-Windsurf in der geschützten Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.menorca.es/documents/documents/8995doc4.pdf#page=12",
+          "title": "Menorca Natural – Badia de Fornells",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sprint-Einstufung. Reviermerkmal ist fahrbarer Nordwind auf relativ geschütztem Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.menorca.es/documents/documents/8995doc4.pdf#page=12",
+          "title": "Menorca Natural – Badia de Fornells",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtlicher Revierführer beschreibt die geschützte Bucht bei Tramuntana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.menorca.es/documents/documents/8995doc4.pdf#page=12",
+          "title": "Menorca Natural – Badia de Fornells",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official guide documents comparatively calm conditions inside the bay in Tramuntana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.menorca.es/documents/documents/8995doc4.pdf#page=12",
+          "title": "Menorca Natural – Badia de Fornells",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Geschütztes Flachwasser als Freeride-Revier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.rya.org.uk/wheres-my-nearest/minorca-sailing-holidays/?courses=46159126",
+          "title": "Minorca Sailing Holidays – Ses Salinas",
+          "publisher": "Royal Yachting Association",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf und Wingfoil am Schulstandort Ses Salines registriert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.rya.org.uk/wheres-my-nearest/minorca-sailing-holidays/?courses=46159126",
+          "title": "Minorca Sailing Holidays – Ses Salinas",
+          "publisher": "Royal Yachting Association",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schule belegt Einsteigerangebote und weiterführende Windsurf-Schulung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.rya.org.uk/wheres-my-nearest/minorca-sailing-holidays/?courses=46159126",
+          "title": "Minorca Sailing Holidays – Ses Salinas",
+          "publisher": "Royal Yachting Association",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf und Wingfoil an der Segelschule an Ses Salines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.rya.org.uk/wheres-my-nearest/minorca-sailing-holidays/?courses=46159126",
+          "title": "Minorca Sailing Holidays – Ses Salinas",
+          "publisher": "Royal Yachting Association",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "RYA lists windsurf and wingfoil at the Ses Salines school.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.rya.org.uk/wheres-my-nearest/minorca-sailing-holidays/?courses=46159126",
+          "title": "Minorca Sailing Holidays – Ses Salinas",
+          "publisher": "Royal Yachting Association",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Kurse für den Einstieg und weiteres Windsurf-Training am Standort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.suitability",
+          "url": "https://www.rya.org.uk/wheres-my-nearest/minorca-sailing-holidays/?courses=46159126",
+          "title": "Minorca Sailing Holidays – Ses Salinas",
+          "publisher": "Royal Yachting Association",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wingfoil am Standort anerkannt; geringer Tiefgang begrenzt Startmöglichkeiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://aj-esmercadal.org/ca/ESPORTS__CLUB_NaUTIC_FORNELLS/8850",
+          "title": "Club Nàutic Fornells",
+          "publisher": "Ajuntament des Mercadal",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Gemeinde nennt Ses Salines als Teil der Bucht beim Club.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://aj-esmercadal.org/ca/ESPORTS__CLUB_NaUTIC_FORNELLS/8850",
+          "title": "Club Nàutic Fornells",
+          "publisher": "Ajuntament des Mercadal",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Gemeinde belegt Windsurf-Wettbewerbe am Stützpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://aj-esmercadal.org/ca/ESPORTS__CLUB_NaUTIC_FORNELLS/8850",
+          "title": "Club Nàutic Fornells",
+          "publisher": "Ajuntament des Mercadal",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Steg in Ses Salines mit Liegeplätzen für kleinere Boote.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://aj-esmercadal.org/ca/ESPORTS__CLUB_NaUTIC_FORNELLS/8850",
+          "title": "Club Nàutic Fornells",
+          "publisher": "Ajuntament des Mercadal",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Municipality confirms the jetty and moorings for small vessels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://aj-esmercadal.org/ca/ESPORTS__CLUB_NaUTIC_FORNELLS/8850",
+          "title": "Club Nàutic Fornells",
+          "publisher": "Ajuntament des Mercadal",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Bootsverkehr und Liegeplätze am Steg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.caib.es/sites/serveiassessoramentambiental/f/527090#page=26",
+          "title": "Documento Ambiental – Fondeos en la Bahía de Fornells",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Umweltbericht bestätigt direkte Exposition der Einfahrt bei nördlicher Dünung und Bojenanlagen bei Ses Salines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.caib.es/sites/serveiassessoramentambiental/f/527090#page=26",
+          "title": "Documento Ambiental – Fondeos en la Bahía de Fornells",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Environmental report confirms exposure to northerly swell and moorings at Ses Salines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.hazards",
+          "url": "https://www.caib.es/sites/serveiassessoramentambiental/f/527090#page=26",
+          "title": "Documento Ambiental – Fondeos en la Bahía de Fornells",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Bojenfelder und flache Zonen entlang der Uferseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://efoilatlas.com/spots/spain/fornells",
+          "title": "Fornells – Ses Salines",
+          "publisher": "eFoil Atlas",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sand und Seegras im flachen Uferbereich von Ses Salines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://efoilatlas.com/spots/spain/fornells",
+          "title": "Fornells – Ses Salines",
+          "publisher": "eFoil Atlas",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Flaches Wasser mit Sand und Seegras in Ses Salines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://efoilatlas.com/spots/spain/fornells",
+          "title": "Fornells – Ses Salines",
+          "publisher": "eFoil Atlas",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Spot guide reports sand and seagrass in the shallows of Ses Salines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://efoilatlas.com/spots/spain/fornells",
+          "title": "Fornells – Ses Salines",
+          "publisher": "eFoil Atlas",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Geringe Tiefe am Ufer wird unmittelbar dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://efoilatlas.com/spots/spain/fornells",
+          "title": "Fornells – Ses Salines",
+          "publisher": "eFoil Atlas",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Guide confirms very shallow water near shore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.youtube.com/watch?v=ttD3_O9-XXI",
+          "title": "Windsurf: Fornells and Ses Salines",
+          "publisher": "Waterwind",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revieraufnahme dokumentiert Windsurfen bei Nordostwind vor Ses Salines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://gbp-mbc.caib.es/sites/reservesmarines/es/plano_de_situacion_y_zonificacion-868/",
+          "title": "Reserva Marina del Nord de Menorca – zonificación",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schutzgebiet mit Zonengrenzen und Ankerregeln in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.local_rules",
+          "url": "https://gbp-mbc.caib.es/sites/reservesmarines/es/plano_de_situacion_y_zonificacion-868/",
+          "title": "Reserva Marina del Nord de Menorca – zonificación",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schutzgebiet mit Zonengrenzen und Ankerregeln in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=4.121,40.036,4.132,40.046&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Ses Salines und Club Nàutic",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Punkt am Sand nördlich des Club-Stegs, im Ort Ses Salines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=4.121,40.036,4.132,40.046&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Ses Salines und Club Nàutic",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Ufer vor Ses Salines weist im Luftbild ungefähr nach Osten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=4.121,40.036,4.132,40.046&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Ses Salines und Club Nàutic",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sandabschnitt nördlich des Stegs im Orthofoto.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=4.121,40.036,4.132,40.046&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Ses Salines und Club Nàutic",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Uferzugang verortet; tatsächliche Foiltiefe offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:E01_Badia_de_Fornells,_vora_ses_Salines.JPG",
+          "title": "E01 Badia de Fornells, vora ses Salines.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Enfo, CC BY-SA 3.0. Das Originalbild zeigt die Bucht mit Bojen und Booten bei Ses Salines.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

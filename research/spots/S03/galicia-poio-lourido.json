@@ -1,0 +1,373 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-poio-lourido",
+        "name": "Poio – Praia de Lourido",
+        "region_slug": "galicia",
+        "location": [
+          -8.67864,
+          42.42116
+        ],
+        "sports": [
+          "kitesurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach"
+        ],
+        "best_wind_directions": [
+          "WSW",
+          "W"
+        ],
+        "level": [
+          "beginner"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen am Uferweg von Lourido."
+          },
+          "school": {
+            "available": true,
+            "note": "Kiteboardingalicia nutzt Lourido für Unterricht."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Toiletten laut Tourismusamt Poio."
+          },
+          "shower": {
+            "available": true,
+            "note": "Duschen laut Tourismusamt Poio."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Lourido (Poio)",
+            "O Polvorín",
+            "Praia da Polvoreira"
+          ],
+          "wind_type": "thermal",
+          "description": "Lourido liegt am inneren Teil der Ría de Pontevedra. Im Frühjahr und Sommer kann sich ein thermischer Wind aus West bis Westsüdwest aufbauen. Das geschützte Flachwasser zieht Freerider an und wird je nach Tide für Kiteunterricht genutzt. Der Kartenpunkt zeigt den Sandzugang nahe dem größeren Uferparkplatz.",
+          "description_en": "Lourido lies in the inner Ría de Pontevedra. A thermal breeze from west to west-southwest can develop in spring and summer. The sheltered flat water attracts freeriders and is used for kite lessons depending on the tide. The pin marks the sand access near the larger waterfront car park.",
+          "safety_notice": "Der sandige Uferstreifen ist schmal und wird bei Flut noch enger. Die Tide verändert auch die Flachstellen in der Ría. Bei viel Badebetrieb oder laufenden Kursen bleibt wenig Platz, um Leinen auszulegen, zu starten und zu landen. Nur bei genügend freier Fläche aufbauen, Abstand zu Badenden halten und die Hinweise vor Ort beachten.",
+          "safety_notice_en": "The sandy shore is narrow and shrinks further at high tide. The tide also changes the shallows in the estuary. On busy bathing days or during lessons, there may be little room for lines, launching and landing. Set up only where there is sufficient clear space, keep away from swimmers and follow local signs."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Vom Uferparkplatz in Lourido über den Abgang auf den Sand.",
+            "launch_area": "Nur bei ausreichendem freiem Sand abseits der Badegäste. Eine aktuell markierte Kitezone bleibt zur Gegenprüfung offen.",
+            "hazards": "Schmaler Sandstreifen bei Flut, wechselnde Flachstellen und begrenzte Startfläche bei Bade- und Kursbetrieb.",
+            "local_rules": "Badebereiche und Hinweise vor Ort beachten. Lage einer behördlich ausgewiesenen Kitezone vor Freigabe prüfen.",
+            "level": [
+              "beginner"
+            ],
+            "discipline": [
+              "freeride"
+            ]
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://turismopoio.com/que-ver/naturaleza-y-ocio/las-20-playas-de-poio/",
+          "title": "Lourido – Strandprofil",
+          "publisher": "Turismo de Poio",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Amtlicher Strandname Lourido.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://turismopoio.com/que-ver/naturaleza-y-ocio/las-20-playas-de-poio/",
+          "title": "Lourido – Strandprofil",
+          "publisher": "Turismo de Poio",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Amtliche Zuordnung zu Poio in Galicien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://turismopoio.com/que-ver/naturaleza-y-ocio/las-20-playas-de-poio/",
+          "title": "Lourido – Strandprofil",
+          "publisher": "Turismo de Poio",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Das Tourismusamt nennt O Polvorín.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://turismopoio.com/que-ver/naturaleza-y-ocio/las-20-playas-de-poio/",
+          "title": "Lourido – Strandprofil",
+          "publisher": "Turismo de Poio",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Uferstrand in der Ría de Pontevedra.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://turismopoio.com/que-ver/naturaleza-y-ocio/las-20-playas-de-poio/",
+          "title": "Lourido – Strandprofil",
+          "publisher": "Turismo de Poio",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Aparcamiento ist amtlich gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://turismopoio.com/que-ver/naturaleza-y-ocio/las-20-playas-de-poio/",
+          "title": "Lourido – Strandprofil",
+          "publisher": "Turismo de Poio",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Aseos sind amtlich gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://turismopoio.com/que-ver/naturaleza-y-ocio/las-20-playas-de-poio/",
+          "title": "Lourido – Strandprofil",
+          "publisher": "Turismo de Poio",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Duchas sind amtlich gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://turismopoio.com/que-ver/naturaleza-y-ocio/las-20-playas-de-poio/",
+          "title": "Lourido – Strandprofil",
+          "publisher": "Turismo de Poio",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Der Strand wird amtlich als Badebereich geführt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://turismopoio.com/que-ver/naturaleza-y-ocio/las-20-playas-de-poio/",
+          "title": "Lourido – Strandprofil",
+          "publisher": "Turismo de Poio",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Amtliches Profil belegt die Badenutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.684,42.416,-8.667,42.425&bboxSR=4326&imageSR=4326&size=850,450&format=jpg&f=image",
+          "title": "Luftbild Lourido – Abgang vom Parkplatz",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Der Kartenpunkt liegt im Sand am Abgang vom Uferparkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.684,42.416,-8.667,42.425&bboxSR=4326&imageSR=4326&size=850,450&format=jpg&f=image",
+          "title": "Luftbild Lourido – Abgang vom Parkplatz",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Luftbild zeigt direkten Uferzugang vom größeren westlich gelegenen Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Schule nutzt den Strand in Frühjahr und Sommer zum Kiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Der Anbieter beschreibt feinen weißen Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Die Schule nennt 280 Grad. Die separate Webcam-Beschreibung nennt 240 Grad. Die Angaben stützen ein westliches Fenster ohne belegte exakte Grenze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.wind_type",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Schule beschreibt den Wind ausdrücklich als thermisch.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Die lokal dokumentierte Thermik in einem geschützten tideabhängigen Lern- und Freeriderevier ist der sportliche Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Kiteschule dokumentiert eigene Nutzung für Ausbildung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Schule nennt Lernbedingungen abhängig von der Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Anfängereignung unter passenden Tiden und Anleitung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Thermik und Schulbetrieb belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://kiteboardingalicia.com/playas/",
+          "title": "Playa de Lourido – Revierbeschreibung",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Beleg für Thermik und Unterricht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://kiteboardingalicia.com/webcam-la-seca-lourido/",
+          "title": "Webcam La Seca mit Blick auf Lourido",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Die regionale Webcam-Beschreibung des Anbieters nennt rund 240 Grad für die thermische Windlage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.wind_type",
+          "url": "https://kiteboardingalicia.com/webcam-la-seca-lourido/",
+          "title": "Webcam La Seca mit Blick auf Lourido",
+          "publisher": "Kiteboardingalicia",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Der Betreiber dokumentiert Sommerthermik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://kiteinsider.com/spots/praia-de-lourido-spain",
+          "title": "Praia de Lourido – Wasser und Start",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Flachwasser und geschützte Ría.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://kiteinsider.com/spots/praia-de-lourido-spain",
+          "title": "Praia de Lourido – Wasser und Start",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Freeride und Schulung sind dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://kiteinsider.com/spots/praia-de-lourido-spain",
+          "title": "Praia de Lourido – Wasser und Start",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Revierführer nennt Freeride.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://kiteinsider.com/spots/praia-de-lourido-spain",
+          "title": "Praia de Lourido – Wasser und Start",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Tide und schmaler Strand beschränken den Start.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://kiteinsider.com/spots/praia-de-lourido-spain",
+          "title": "Praia de Lourido – Wasser und Start",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Schmale Startfläche und saisonaler Badebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://kiteinsider.com/spots/praia-de-lourido-spain",
+          "title": "Praia de Lourido – Wasser und Start",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Guide fand 2026 keinen veröffentlichten Plan einer behördlichen Kitezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://kiteinsider.com/spots/praia-de-lourido-spain",
+          "title": "Praia de Lourido – Wasser und Start",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Tideabhängige Flachstellen und wenig Aufriggfläche bei Hochwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteinsider.com/spots/praia-de-lourido-spain",
+          "title": "Praia de Lourido – Wasser und Start",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Guide beschreibt hohe Tide und Badegäste als Hauptbegrenzungen für Start und Landung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://kiteinsider.com/spots/praia-de-lourido-spain",
+          "title": "Praia de Lourido – Wasser und Start",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T23:55:00+01:00",
+          "note": "Guide belegt schmale Startfläche, hohe Tide und Badebetrieb.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

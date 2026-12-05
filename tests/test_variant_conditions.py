@@ -228,6 +228,8 @@ def _create(admin, region_id, publish=False, **overrides):
         body.setdefault("water_character", ["chop"])
         body.setdefault("water_type", ["sea"])
         body.setdefault("editorial", {"description": "Variant test spot."})
+    # Test spots share coordinates (2 km duplicate rule); not under test here.
+    body.setdefault("allow_duplicate", True)
     body.update(overrides)
     resp = admin.post("/admin/spots", json=body)
     if publish and resp.status_code == 201:

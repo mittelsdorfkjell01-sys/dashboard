@@ -3,10 +3,10 @@ from __future__ import annotations
 import json
 from types import SimpleNamespace
 
-from scripts import backtest_status, infrastructure_status, vercel_config_audit
+from scripts import infrastructure_status, vercel_config_audit, weather_workflow_status
 
 
-def test_backtest_status_is_read_only_and_parses_latest_run(monkeypatch):
+def test_weather_workflow_status_is_read_only_and_parses_latest_run(monkeypatch):
     calls = []
 
     def run(command, **kwargs):
@@ -23,8 +23,8 @@ def test_backtest_status_is_read_only_and_parses_latest_run(monkeypatch):
             )
         )
 
-    monkeypatch.setattr(backtest_status.subprocess, "run", run)
-    result = backtest_status.workflow_status("weather-verification.yml")
+    monkeypatch.setattr(weather_workflow_status.subprocess, "run", run)
+    result = weather_workflow_status.workflow_status("weather-verification.yml")
     assert result["conclusion"] == "success"
     assert calls[0][:3] == ["gh", "run", "list"]
     assert not {"run", "cancel", "rerun", "workflow"} & set(calls[0][3:])

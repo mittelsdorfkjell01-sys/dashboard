@@ -1,0 +1,430 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "gran-canaria-aguimes-playa-de-vargas",
+        "name": "Agüimes – Playa de Vargas",
+        "region_slug": "gran-canaria",
+        "location": [
+          -15.394,
+          27.88821
+        ],
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NNE",
+          "NE"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Mittlerer Parkplatz am Windsurfzugang. Örtliche Fahrverbote und Beschilderung beachten."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Vargas",
+            "Playa de Vargas",
+            "Vargas Beach"
+          ],
+          "description": "Vargas liegt an der Ostküste Gran Canarias. Der Nordostpassat trifft seitlicher auf den Strand als im nahe gelegenen Pozo Izquierdo. Über Sand und Rollsteinen brechen mehrere Wellen, die sich zum Windsurfen und Wellenkiten eignen. Der Kartenpunkt zeigt den mittleren Windsurfzugang. Kitesurfer nutzen den südlichen Strandabschnitt.",
+          "description_en": "Vargas lies on the east coast of Gran Canaria. The northeast trade wind blows more cross-shore than at nearby Pozo Izquierdo. Several peaks break over sand and rounded stones, drawing windsurfers and wave kiters. The pin marks the central windsurf access. Kitesurfers use the southern stretch.",
+          "safety_notice": "Der Einstieg führt über Rollsteine. Bei höherer Tide kann kräftiger Uferbruch direkt auf den Steinen brechen, und bei Nordost kann die Strömung zunehmen. Die Badezone im Norden und die markierten Zugänge der Wassersportbereiche beachten. Bei schlechten Ausstiegsbedingungen vor dem Start einen Rückweg prüfen. Aufeinander achten, wenn bei guten Bedingungen viele Windsurfer und Kiter auf dem Wasser sind.",
+          "safety_notice_en": "The entry crosses rounded stones. At high tide, heavy shorebreak can hit the stones directly, and northeasterly conditions can strengthen the current. Follow the marked water-sports accesses and keep clear of the swimming area to the north. Check your exit before launching, especially in difficult conditions. Give windsurfers and kiters room when it is busy."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Mittlerer Zugang vom küstennahen Parkplatz über Rollsteine.",
+            "hazards": "Steine, kräftiger Uferbruch bei Hochwasser und stärkere Strömung bei Nordost.",
+            "local_rules": "Die markierten Bade- und Wassersportbereiche beachten.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wave_riding"
+            ]
+          },
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Südlicher Strandabschnitt. Der Kartenpunkt markiert den getrennten Windsurfzugang.",
+            "launch_area": "Südlich des Windsurfbereichs. Vor Ort auf ausreichende getrennte Startfläche und Markierungen achten.",
+            "hazards": "Rollsteine, steiler Uferbruch bei Flut und kräftige Brandung.",
+            "local_rules": "Kitesurfbereich im Süden und Badezone im Norden beachten.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wave_riding"
+            ]
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://aguimes.es/wp-content/uploads/2025/07/Plan-de-seguridad-y-salvamento-del-litoral-del-municipio-de-Aguimes.pdf#page=9",
+          "title": "Plan de seguridad y salvamento – Vargas",
+          "publisher": "Ayuntamiento de Agüimes",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Amtlicher Name Playa de Vargas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://aguimes.es/wp-content/uploads/2025/07/Plan-de-seguridad-y-salvamento-del-litoral-del-municipio-de-Aguimes.pdf#page=9",
+          "title": "Plan de seguridad y salvamento – Vargas",
+          "publisher": "Ayuntamiento de Agüimes",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Amtliche Zuordnung zu Agüimes auf Gran Canaria.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://aguimes.es/wp-content/uploads/2025/07/Plan-de-seguridad-y-salvamento-del-litoral-del-municipio-de-Aguimes.pdf#page=9",
+          "title": "Plan de seguridad y salvamento – Vargas",
+          "publisher": "Ayuntamiento de Agüimes",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Strandprofil nennt Vargas und Playa de Vargas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://aguimes.es/wp-content/uploads/2025/07/Plan-de-seguridad-y-salvamento-del-litoral-del-municipio-de-Aguimes.pdf#page=9",
+          "title": "Plan de seguridad y salvamento – Vargas",
+          "publisher": "Ayuntamiento de Agüimes",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Atlantikstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://aguimes.es/wp-content/uploads/2025/07/Plan-de-seguridad-y-salvamento-del-litoral-del-municipio-de-Aguimes.pdf#page=9",
+          "title": "Plan de seguridad y salvamento – Vargas",
+          "publisher": "Ayuntamiento de Agüimes",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Kommunaler Rettungsplan stuft den Strand als gefährlich ein und bestätigt Rollsteine.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://aguimes.es/wp-content/uploads/2025/07/Plan-de-seguridad-y-salvamento-del-litoral-del-municipio-de-Aguimes.pdf#page=9",
+          "title": "Plan de seguridad y salvamento – Vargas",
+          "publisher": "Ayuntamiento de Agüimes",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Städtischer Plan belegt gefährliche Bedingungen und Rollsteine.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.holaislascanarias.com/windsurf/gran-canaria/playa-de-vargas/",
+          "title": "Playa de Vargas – Windsurf",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Regionaler Anbieter belegt Windsurfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.holaislascanarias.com/windsurf/gran-canaria/playa-de-vargas/",
+          "title": "Playa de Vargas – Windsurf",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Sand und Rollsteine.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.holaislascanarias.com/windsurf/gran-canaria/playa-de-vargas/",
+          "title": "Playa de Vargas – Windsurf",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Mehrere linke und rechte Peaks mit kräftigen Sektionen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.holaislascanarias.com/windsurf/gran-canaria/playa-de-vargas/",
+          "title": "Playa de Vargas – Windsurf",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Wellenfahren mit mehreren Peaks dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.holaislascanarias.com/windsurf/gran-canaria/playa-de-vargas/",
+          "title": "Playa de Vargas – Windsurf",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Regelmäßige Passatbedingungen und unterschiedliche Wellen belegen ein eigenes Wave-Revier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.holaislascanarias.com/windsurf/gran-canaria/playa-de-vargas/",
+          "title": "Playa de Vargas – Windsurf",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Bei höherer Tide bricht die Welle näher am Ufer. Quelle dokumentiert stärkere Strömung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.holaislascanarias.com/windsurf/gran-canaria/playa-de-vargas/",
+          "title": "Playa de Vargas – Windsurf",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Regionaler Guide bestätigt Strömung und tideabhängigen Uferbruch.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.holaislascanarias.com/windsurf/gran-canaria/playa-de-vargas/",
+          "title": "Playa de Vargas – Windsurf",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Uferbruch und Strömung über dem Rollsteinstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.holaislascanarias.com/windsurf/gran-canaria/playa-de-vargas/",
+          "title": "Playa de Vargas – Windsurf",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Mehrere Wellen-Peaks für Wave-Windsurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Fahrbericht verortet den Windsurfeinstieg in der Strandmitte direkt am Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Fahrbericht belegt Windsurf und Kite in getrennten Strandabschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Parken direkt am mittleren Windsurfzugang dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Seitlicherer Passat als in Pozo, separater Kitestart im Süden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Fahrbericht belegt Wind und getrennte Startbereiche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Mittlerer Windsurfzugang direkt am Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Kitesurfen im südlichen Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Südlicher Kiteabschnitt getrennt vom mittleren Windsurfzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Badeabschnitt im Norden sowie getrennte Bereiche für Windsurf und Kite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Kitesurfbereich im Süden, Badeabschnitt im Norden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Örtliche Trennung Schwimmen, Windsurf und Kite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Vargas – Windsurf-Revierführer",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Guide belegt räumliche Trennung und gemeinsame Nutzung des Reviers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.400,27.882,-15.388,27.895&bboxSR=4326&imageSR=4326&size=840,910&format=jpg&f=image",
+          "title": "Luftbild Playa de Vargas – Mittelzugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Marker am Rand der Rollsteinfläche östlich des mittleren Parkplatzes. Separater südlicher Parkplatz am Kiteabschnitt erkennbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Vargas – Wind, Tide und Einstieg",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Nord bis Nordost dokumentiert, Nordost ist die beschriebene Wellenlage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Vargas – Wind, Tide und Einstieg",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Örtlicher Anbieter setzt bei Welle hohes Fahrniveau an.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Vargas – Wind, Tide und Einstieg",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Fortgeschrittenes Niveau bei kräftiger Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Vargas – Wind, Tide und Einstieg",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Steiniger Eintritt und Uferbruch beschränken die Eignung bei höherer Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Vargas – Wind, Tide und Einstieg",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Bei Flut und Welle bricht die Brandung stark auf den Rollsteinen, bei Nordost wird die Strömung stärker.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Vargas – Wind, Tide und Einstieg",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Lokaler Guide belegt Untergrund, Uferbruch und stärkere Strömung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Vargas – lokaler Kitespotguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Anbieter betont sichere Kitekontrolle an steinigem Ufer und passende Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Vargas – lokaler Kitespotguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Steiniger Zugang erfordert sichere Kitekontrolle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Vargas – lokaler Kitespotguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "An der Uferkante liegen Rollsteine, Sand tritt bei niedriger Tide stellenweise zutage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Vargas – lokaler Kitespotguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-04T00:05:00+01:00",
+          "note": "Lokaler Kiteguide, in Verbindung mit dem dokumentierten Wave-Revier.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

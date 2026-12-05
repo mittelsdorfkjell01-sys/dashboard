@@ -1,0 +1,409 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "menorca-alaior-son-bou",
+        "name": "Alaior – Platja de Son Bou",
+        "region_slug": "menorca",
+        "location": [
+          4.07456,
+          39.89846
+        ],
+        "facing": 198,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SSE",
+          "S",
+          "W",
+          "WNW"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandparkplatz hinter den Dünen am östlichen Abschnitt."
+          },
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Son Bou",
+            "Platges de Son Bou",
+            "Playa de Son Bou"
+          ],
+          "description": "Son Bou ist ein langes, nach Südsüdwesten geöffnetes Sandrevier an der Südküste Menorcas. Im Sommer kann die Thermik aus Süd bis Südsüdost schräg auflandig wehen. Dann bleibt das Wasser vergleichsweise ruhig und wird für Freeride und Windsurf-Foil genutzt. Im Winterhalbjahr kann West- bis Westnordwestwind fast seitlich wehen und stärkere Brandung über der vorgelagerten Sandbank aufbauen. Der flache Grund ist überwiegend sandig und weist einzelne Felsfelder auf. Vom Parkplatz am östlichen Strandabschnitt führen Wege durch den Dünenbereich zum Sand.",
+          "description_en": "Son Bou is a long, south-southwest-facing sandy spot on Menorca’s south coast. In summer, thermal winds from the south to south-southeast can blow side-onshore. The water then remains relatively calm and is used for freeriding and windsurf foiling. In the colder half of the year, westerly to west-northwesterly winds can blow almost cross-shore and build stronger surf over the offshore sandbar. The gently sloping bottom is mostly sand with some patches of rock. Paths from the car park at the eastern end cross the dunes to the beach.",
+          "safety_notice": "Im mittleren Strandabschnitt gibt es Felsen unter Wasser, und vor dem Strand liegt der Escull de sa Galera. Bei kräftigem Westwind kann die Brandung über der Sandbank stark werden. Der Strand ist im Sommer stark von Badenden frequentiert. Vor dem Einstieg Wassertiefe, Ausstieg, Strandflaggen und die Abgrenzung der Badezone prüfen.",
+          "safety_notice_en": "There are submerged rocks off the central section of the beach, and the Escull de sa Galera lies offshore. In strong westerlies, the surf over the sandbar can become powerful. The beach is busy with swimmers in summer. Before launching, check the water depth, exit, beach flags and the boundaries of the swimming area."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride",
+              "wave_riding"
+            ],
+            "entry": "Vom öffentlichen Parkplatz am östlichen Strand über markierte Wege zu einer Sandpassage. Strandbeschilderung beachten.",
+            "hazards": "Felsflächen und Sandbank, im Sommer Badebetrieb, bei Westwind stärkere Brandung."
+          },
+          "foil": {
+            "suitability": "eingeschraenkt",
+            "entry": "Östlicher Sandzugang, Tiefe und felsfreie Linie vor dem Start prüfen.",
+            "hazards": "Flaches Ufer, Felsflächen und im Sommer viele Badende."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/09/E06_Platja_de_Son_Bou.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:E06_Platja_de_Son_Bou.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Enfo",
+          "delivery": "hotlinked",
+          "width": 2592,
+          "height": 1944,
+          "focal": {
+            "x": 51,
+            "y": 33
+          },
+          "focal_mobile": {
+            "x": 61,
+            "y": 40
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:23:01+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtliches Strandprofil für Son Bou in Alaior.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Son Bou und Platges de Son Bou laut amtlichem Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Offene Mittelmeerküste bei Alaior.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sand und einzelne Felsflächen im mittleren Bereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Strand mit großem Dünenbereich, flachem Sandgrund, einzelnen Felsen und Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official profile documents a long sandy beach, gently sloping bottom, rock patches and parking.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Mittelabschnitt mit Fels, Escull de sa Galera, Badebetrieb und Strandflaggen sind dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Island authority confirms submerged rocks, Escull de sa Galera, swimming use and beach flag guidance.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Parken ausgewiesen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Duschen im Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Toiletten im Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Gastronomie im strandnahen Bereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.hazards",
+          "url": "https://menorca.es/es/Son_Bou/8528",
+          "title": "Son Bou – amtliches Strandprofil",
+          "publisher": "Fundació Foment del Turisme de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Flachwasser und Felsfelder im Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf und Foil im Revierbericht, ohne getrennten Wingfoil-Beleg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sommer eher glatt, im Winterhalbjahr bei West kräftige Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "S bis SSE als Thermik, W bis WNW als Wellenwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Freeride und Wellen-Windsurfen belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Fortgeschritten bei stärkerer Brandung und einzelnen Felsplatten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Worth a Trip aus der Sprintliste, sportlicher Grund sind Thermik für Freeride und die Westwindwelle über der Sandbank.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sommerthermik S bis SSE, Winterwind W bis WNW, Sandbank und Foilen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Local rider documents southerly thermals, westerly winter conditions, a sandbar and foiling.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Kräftige Welle über flacher Sandbank und einige Steine.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Spot report notes powerful surf over the sandbar and rocks in the water.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Freeride und Welle sind als tatsächliche Nutzung belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sommerfreeride und Wellenreiten im Winterhalbjahr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Brandung und Unterwasserfelsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.suitability",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Son Bou",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Autor belegt Foilen im Sommer, tiefer und felsfreier Einstieg muss geprüft werden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://menorca.es/documents/documents/10950doc4.pdf#page=2",
+          "title": "Rutas naturales de Menorca – Son Bou",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Öffentlicher Parkplatz zwischen Feuchtgebiet und Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://menorca.es/documents/documents/10950doc4.pdf#page=2",
+          "title": "Rutas naturales de Menorca – Son Bou",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lage des Zugangs vom öffentlichen Parkplatz zum Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=4.070,39.893,4.082,39.903&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Ostabschnitt Son Bou",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Punkt am östlichen Strandabschnitt vor Fußweg vom Parkplatz. Kein verifizierter Sportkorridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=4.070,39.893,4.082,39.903&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Ostabschnitt Son Bou",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lokale Küstennormale am Einstieg ungefähr SSW.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=4.070,39.893,4.082,39.903&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Ostabschnitt Son Bou",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sandabschnitt und Felsflächen aus Luftbild ersichtlich. Einstiegstiefe nicht gemessen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:E06_Platja_de_Son_Bou.JPG",
+          "title": "E06 Platja de Son Bou.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Originalfoto der Platja de Son Bou, Enfo, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,7 @@ export const en = {
   },
   dataHelp: { label: "Open explanation", suffix: "More under Data & questions" },
   recommendations: { currentTitle: "Spot selection", nextWeekTitle: "Save for next week", seasonTitle: "Seasonal spot selection", allSpots: "Discover all spots", map: "Map" },
+  landingFilters: { open: "Filter", title: "Filter", close: "Close", order: "Order", recommended: "Recommended", az: "A – Z", sport: "Sport", level: "Level", all: "All", ignorePersonalization: "Ignore personalisation", reset: "Reset", done: "Done", showSpots_one: "Show {{count}} spot", showSpots_other: "Show {{count}} spots" },
   // Mirrors the German `help` namespace key for key — see locales/de.ts.
   help: {
     title: "Data & questions",
@@ -478,7 +479,6 @@ export const en = {
     },
     classification: {
       worth_trip: "Worth a trip",
-      worth_checking_out: "Worth checking out",
     },
     similar: {
       title: "More spots",

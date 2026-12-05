@@ -1,0 +1,345 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "tenerife-guia-de-isora-punta-blanca",
+        "name": "Guía de Isora – Punta Blanca",
+        "region_slug": "tenerife",
+        "location": [
+          -16.83658,
+          28.21589
+        ],
+        "facing": 267,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "reef",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NE",
+          "E",
+          "SE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": false,
+            "note": "Das amtliche Strandprofil weist direkt am Strand keinen Parkplatz aus."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Punta Blanca",
+            "Puntablanca",
+            "Punta Blanca K16",
+            "Playa de Punta Blanca (Alcalá)"
+          ],
+          "description": "Punta Blanca liegt an Teneriffas Westküste zwischen Alcalá und Varadero. Dünung aus West bis Nordwest bricht über vulkanischem Riff. Es laufen kurze linke und rechte Wellen, die sich über dem Riff hohl aufstellen können. Der offizielle Surfführer nennt Wind von Nord über Ost bis Südost und niedrigen bis mittleren Wasserstand. Die Hauptsaison reicht vom Herbst bis ins Frühjahr. Der Küstenweg führt zu Fuß zum steinigen Ufer. Am Strand gibt es laut amtlichem Profil keine Versorgungsangebote.",
+          "description_en": "Punta Blanca lies on Tenerife’s west coast between Alcalá and Varadero. Swell from west to northwest breaks over volcanic reef. Short lefts and rights can turn hollow over the reef. The official surf guide lists winds from north through east to southeast and low to mid tide. The main season runs from autumn through spring. A coastal path leads on foot to the stony shore. The official beach profile lists no services on the beach.",
+          "safety_notice": "Der Ein- und Ausstieg führt über runde Steine und vulkanischen Fels. Bei niedrigem Wasserstand bleibt über dem Riff wenig Spielraum. Bei kräftiger Westdünung schlagen Wellen bis an die Felsufer. Ein- und Ausstieg vor dem Start über mehrere Wellenserien beobachten. Bei guten Bedingungen teilen sich Surfende und Bodyboarder den Peak. Abstand halten und bei fehlendem sicheren Rückweg an Land bleiben.",
+          "safety_notice_en": "Entry and exit cross rounded stones and volcanic rock. At low tide there is little clearance over the reef. In a strong westerly swell, waves reach the rocky shore. Watch the entry and exit through several sets before paddling out. Surfers and bodyboarders share the peak when conditions are good. Give others space and stay ashore if there is no safe route back.",
+          "usable_swell_directions": [
+            {
+              "min": 270,
+              "max": 315
+            }
+          ],
+          "tide": "Niedrige bis mittlere Tide laut Insel-Surfführer. Geringe Riffüberdeckung bei niedriger Tide beachten."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Der_Strand_Punta_Blanca_auf_Teneriffa,_Spanien_(48225269246).jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Der_Strand_Punta_Blanca_auf_Teneriffa,_Spanien_(48225269246).jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "credit": "dronepicr",
+          "delivery": "hotlinked",
+          "width": 3768,
+          "height": 2507,
+          "focal": {
+            "x": 62,
+            "y": 61
+          },
+          "focal_mobile": {
+            "x": 74,
+            "y": 62
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:40:36+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-punta-blanca/",
+          "title": "Playa de Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Amtliches Strandprofil ordnet Punta Blanca Guía de Isora zu.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-punta-blanca/",
+          "title": "Playa de Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Playa de Punta Blanca, Guía de Isora.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-punta-blanca/",
+          "title": "Playa de Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-punta-blanca/",
+          "title": "Playa de Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Rundsteine und Kies am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-punta-blanca/",
+          "title": "Playa de Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Kein Strandparkplatz im amtlichen Profil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-punta-blanca/",
+          "title": "Playa de Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Strandbeschaffenheit, Ortsbezug und fehlende Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-punta-blanca/",
+          "title": "Playa de Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Shore substrate, locality and no services listed.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-punta-blanca/",
+          "title": "Playa de Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Kies und Rundsteine am Ufer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.webtenerife.com/que-visitar/playas/playa-punta-blanca/",
+          "title": "Playa de Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Gravel and rounded stones on shore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.841,28.210,-16.831,28.220&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Küstenwegs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Uferseitiger Punkt am Weg vor dem K16-Riff. Sprintplan-Koordinate lag östlich im Inland.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://visitguiadeisora.es/que-hacer/costas-playas/puntablanca/",
+          "title": "Paseo Marítimo Punta Blanca",
+          "publisher": "Turismo de Guía de Isora",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Lage zwischen Alcalá und Varadero, Zugang vom Küstenweg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://visitguiadeisora.es/que-hacer/costas-playas/puntablanca/",
+          "title": "Paseo Marítimo Punta Blanca",
+          "publisher": "Turismo de Guía de Isora",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Location between Alcalá and Varadero, access on the coastal path.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Vulkanischer Surfbreak bei Guía de Isora.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Vulkanisches Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Hohle Wellen mit Wellenwand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Surf mit hohlen Abschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Nord, Nordost, Ost und Südost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Inselführer nennt Intermediate bis Expert. Im Modell Advanced und Expert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Kräftiger und hohler Riffbreak der Westküste bei West- bis Nordwestdünung. Redaktionell Worth a Trip.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Kurze Links und Rechts, Swell, Wind, Tide und Hauptsaison.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Short lefts and rights, swell, wind, tide and main season.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.usable_swell_directions",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Offiziell W, WNW und NW.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=50",
+          "title": "Tenerife No Limits – Punta Blanca",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Niedrige bis mittlere Tide laut Inselführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://surf-cams.com/spot/punta-blanca-k16",
+          "title": "Punta Blanca (K16)",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "West 267°, mit Orthofoto abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://surf-cams.com/spot/punta-blanca-k16",
+          "title": "Punta Blanca (K16)",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Punta Blanca K16.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/punta-blanca-k16",
+          "title": "Punta Blanca (K16)",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Felseinstieg, Riff und frequentierter Peak bei guten Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/punta-blanca-k16",
+          "title": "Punta Blanca (K16)",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Rocky entry, reef and a busy peak in good conditions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Der_Strand_Punta_Blanca_auf_Teneriffa,_Spanien_(48225269246).jpg",
+          "title": "Der Strand Punta Blanca auf Teneriffa",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:41:14+01:00",
+          "note": "Standort 28.213105, −16.837392, Blick entlang der Riffküste nach Norden. dronepicr, CC BY 2.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

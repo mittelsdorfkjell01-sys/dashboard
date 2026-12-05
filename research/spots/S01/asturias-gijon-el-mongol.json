@@ -1,0 +1,235 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "asturias-gijon-el-mongol",
+        "name": "Gijón – El Mongol",
+        "region_slug": "asturias",
+        "location": [
+          -5.6432855,
+          43.5448759
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "El Mongol",
+            "El Móngol",
+            "La Jabonera",
+            "La 21"
+          ],
+          "description": "El Mongol ist die kräftige Rechtswelle über Fels vor Los Mayanes am östlichen Stadtstrand von Gijón. Sie läuft bei ausreichend kräftigem Nordwest-Seegang lang und schnell. Die örtliche Surfschule und der spanische Surfverband dokumentieren Wettkämpfe an der Treppe 21 der Küstenpromenade.",
+          "safety_notice": "Treppe 21 führt in einen vom städtischen Surf-Führer als gefährlich markierten Felsabschnitt. Flacher Fels, größere Steinblöcke und die Betonpromenade begrenzen den Ausstieg. Bei kräftiger Dünung und an guten Tagen kommen starke Brandung und ein dicht besetztes Line-up zusammen. Der Spot bleibt erfahrenen Surfenden vorbehalten. Ein- und Ausstieg vorab beobachten und bei ungeklärtem Rückweg an Land bleiben."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.surfschoolgijon.com/etiqueta/mongol-es/",
+          "title": "Eco-Tubo Móngol XMAS – Wettkampfbericht",
+          "publisher": "Siroko Surf School",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Die örtliche Surfschule dokumentiert den Mongol-Wettkampf an Treppe 21.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.surfschoolgijon.com/etiqueta/mongol-es/",
+          "title": "Eco-Tubo Móngol XMAS – Wettkampfbericht",
+          "publisher": "Siroko Surf School",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Die örtliche Surfschule dokumentiert den Mongol-Wettkampf an Treppe 21.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.surfschoolgijon.com/etiqueta/mongol-es/",
+          "title": "Eco-Tubo Móngol XMAS – Wettkampfbericht",
+          "publisher": "Siroko Surf School",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Die örtliche Surfschule dokumentiert den Mongol-Wettkampf an Treppe 21.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfschoolgijon.com/etiqueta/mongol-es/",
+          "title": "Eco-Tubo Móngol XMAS – Wettkampfbericht",
+          "publisher": "Siroko Surf School",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Die örtliche Surfschule dokumentiert den Mongol-Wettkampf an Treppe 21.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surfschoolgijon.com/etiqueta/mongol-es/",
+          "title": "Eco-Tubo Móngol XMAS – Wettkampfbericht",
+          "publisher": "Siroko Surf School",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Die örtliche Surfschule dokumentiert den Mongol-Wettkampf an Treppe 21.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.fesurf.es/2025/12/03/gran-estreno-del-campeonato-e_21-surfclub-en-la-mitica-ola-de-la-jabonera-en-gijon/",
+          "title": "Campeonato E_21 Surfclub – La Jabonera",
+          "publisher": "Federación Española de Surfing",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Der Sportverband bestätigt Treppe 21 als Einstieg zur auch La Jabonera genannten Wettkampfwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.fesurf.es/2025/12/03/gran-estreno-del-campeonato-e_21-surfclub-en-la-mitica-ola-de-la-jabonera-en-gijon/",
+          "title": "Campeonato E_21 Surfclub – La Jabonera",
+          "publisher": "Federación Española de Surfing",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Der Sportverband bestätigt Treppe 21 als Einstieg zur auch La Jabonera genannten Wettkampfwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.fesurf.es/2025/12/03/gran-estreno-del-campeonato-e_21-surfclub-en-la-mitica-ola-de-la-jabonera-en-gijon/",
+          "title": "Campeonato E_21 Surfclub – La Jabonera",
+          "publisher": "Federación Española de Surfing",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Der Sportverband bestätigt Treppe 21 als Einstieg zur auch La Jabonera genannten Wettkampfwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.fesurf.es/2025/12/03/gran-estreno-del-campeonato-e_21-surfclub-en-la-mitica-ola-de-la-jabonera-en-gijon/",
+          "title": "Campeonato E_21 Surfclub – La Jabonera",
+          "publisher": "Federación Española de Surfing",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Der Sportverband bestätigt Treppe 21 als Einstieg zur auch La Jabonera genannten Wettkampfwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.fesurf.es/2025/12/03/gran-estreno-del-campeonato-e_21-surfclub-en-la-mitica-ola-de-la-jabonera-en-gijon/",
+          "title": "Campeonato E_21 Surfclub – La Jabonera",
+          "publisher": "Federación Española de Surfing",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Der Sportverband bestätigt Treppe 21 als Einstieg zur auch La Jabonera genannten Wettkampfwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/1123451400",
+          "title": "Strandseitiges Ende der Treppe 21",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Treppenfuß bei 43.5448759, −5.6432855. Das Schild mit Nr. 21 ist am Beginn der Treppe als separater Kartenpunkt 13246324207 kartiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://drupal.gijon.es/sites/default/files/2021-02/descubrir-gijon_08-2-21.pdf#page=21",
+          "title": "Gijón – Playa de Los Mayanes",
+          "publisher": "Ayuntamiento de Gijón",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Amtliche Ortsbeschreibung der felsigen Küste Los Mayanes im Osten der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://drupal.gijon.es/sites/default/files/2021-02/descubrir-gijon_08-2-21.pdf#page=21",
+          "title": "Gijón – Playa de Los Mayanes",
+          "publisher": "Ayuntamiento de Gijón",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Amtliche Ortsbeschreibung der felsigen Küste Los Mayanes im Osten der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://drupal.gijon.es/sites/default/files/2021-02/descubrir-gijon_08-2-21.pdf#page=21",
+          "title": "Gijón – Playa de Los Mayanes",
+          "publisher": "Ayuntamiento de Gijón",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Amtliche Ortsbeschreibung der felsigen Küste Los Mayanes im Osten der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://drupal.gijon.es/sites/default/files/2019-05/El%20Pallabreru%20de%20Surf.pdf#page=8",
+          "title": "El Pallabreru de Surf – Gefahrenkarte",
+          "publisher": "Ayuntamiento de Gijón",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Kommunaler Surf-Führer markiert Sektor Treppe 21 als gefährlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://surf-cams.com/spot/el-mongol",
+          "title": "El Mongol – Spotguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Kräftige Rechtswelle auf Fels, tückische Blöcke und Promenade, viel Betrieb an guten Tagen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://surf-cams.com/spot/el-mongol",
+          "title": "El Mongol – Spotguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Kräftige Rechtswelle auf Fels, tückische Blöcke und Promenade, viel Betrieb an guten Tagen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://surf-cams.com/spot/el-mongol",
+          "title": "El Mongol – Spotguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Kräftige Rechtswelle auf Fels, tückische Blöcke und Promenade, viel Betrieb an guten Tagen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/el-mongol",
+          "title": "El Mongol – Spotguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Kräftige Rechtswelle auf Fels, tückische Blöcke und Promenade, viel Betrieb an guten Tagen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/el-mongol",
+          "title": "El Mongol – Spotguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Kräftige Rechtswelle auf Fels, tückische Blöcke und Promenade, viel Betrieb an guten Tagen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.camaramar.com/webcam/gijon-el-mongol",
+          "title": "Webcam El Mongol – Spotprofil",
+          "publisher": "Camaramar",
+          "checked_at": "2026-12-03T17:01:16+01:00",
+          "note": "Rechtswelle auf Fels und regelmäßig viele lokale Surfer.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

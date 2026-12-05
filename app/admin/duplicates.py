@@ -13,6 +13,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from geoalchemy2.shape import to_shape
+from geoalchemy2 import Geography
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
@@ -80,7 +81,11 @@ def find_spot_duplicates(
         for value in [name, *proposed_aliases]
         if isinstance(value, str) and value.strip()
     }
-    candidate_filter = similarity >= 0.60
+    proposed_location = func.ST_SetSRID(func.ST_MakePoint(lon, lat), 4326).cast(
+        Geography(geometry_type="POINT", srid=4326)
+    )
+    within_two_km = func.ST_DWithin(Spot.location, proposed_location, 2_000)
+    candidate_filter = or_(similarity >= 0.60, within_two_km)
     if region_id is not None:
         # Alias-only matches can have no trigram similarity to the primary name.
         # Include the complete region, then compare its curated aliases in Python.
@@ -124,7 +129,9 @@ def find_spot_duplicates(
         }
         if matched_names and same_region:
             exact.append(item)
-        elif (matched_names and distance is not None and distance <= 10_000) or (
+        elif (distance is not None and distance < 2_000) or (
+            matched_names and distance is not None and distance <= 10_000
+        ) or (
             same_region and score >= 0.82
         ) or (
             distance is not None and distance <= 10_000 and score >= 0.72

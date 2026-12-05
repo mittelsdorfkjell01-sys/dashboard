@@ -28,8 +28,7 @@ Profilstatus und Surface erfolgen.
 Im lokalen Entwicklungsstand ist keine Produktionsdatenbank mit mehreren
 Wochen echten Events verbunden. Deshalb gibt es hier keine belastbaren
 Istwerte für Versandhäufigkeit oder Präzision. `recommendation_log`,
-zugeordnete Check-ins und der Offline-Backtest stellen die benötigten Eingaben
-bereit; Zahlen werden erst nach einem Lauf gegen die freigegebene
+und zugeordnete Check-ins stellen die benötigten Eingaben bereit; Zahlen werden erst nach einem Lauf gegen die freigegebene
 Produktionsauswertung in diesen Bericht übernommen.
 
 Eine Freigabe sollte mindestens folgende Datenbasis verlangen:

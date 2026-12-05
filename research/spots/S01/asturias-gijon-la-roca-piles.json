@@ -1,0 +1,260 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "asturias-gijon-la-roca-piles",
+        "name": "Gijón – La Roca / Piles",
+        "region_slug": "asturias",
+        "location": [
+          -5.64668,
+          43.54037
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "mixed"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "shower": {
+            "available": true,
+            "note": "Duschen entlang der Promenade laut kommunalem Strandplan."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Toiletten im Strandbereich laut Turismo Asturias."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "La Roca",
+            "La Roca Gijón",
+            "Piles"
+          ],
+          "description": "La Roca ist der Peak an der Piles-Mündung am Ostende von Gijóns Playa de San Lorenzo. Bei passender Dünung und auflaufendem Wasser bildet sich hier eine lange, gut manövrierbare Rechte. Der Zugang Rampa 14 liegt auf der San-Lorenzo-Seite der Mündung und führt von der Promenade an den Sand.",
+          "safety_notice": "Am Piles wechseln Sand, Wasserlauf und flache Felsplatten. Strömung und zeitweise belastete Wasserqualität an der Flussmündung beachten. Bei guten Bedingungen kann der Peak voll werden. Vor dem Einstieg die aktuellen Flaggen, Badezonen und Hinweise der Strandaufsicht prüfen. In der markierten Badezone sind Surfbretter untersagt."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/03/Desembocadura-rio-piles-gijon-subida-marea.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "credit": "David Álvarez López",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Desembocadura-rio-piles-gijon-subida-marea.jpg",
+          "retrieved_at": "2026-12-03T16:59:41+01:00",
+          "delivery": "hotlinked",
+          "width": 5472,
+          "height": 3648,
+          "focal": {
+            "x": 52,
+            "y": 63
+          },
+          "focal_mobile": {
+            "x": 53,
+            "y": 63
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.surfmarket.org/en/spots/europe/asturias/la-roca",
+          "title": "La Roca – Piles-Surfguide",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Belegt den Spotnamen, die lange Rechte und auflaufende Tide sowie Andrang und zeitweise Wasserbelastung an der Mündung. Widersprüchliche Richtungsangaben nicht codiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.surfmarket.org/en/spots/europe/asturias/la-roca",
+          "title": "La Roca – Piles-Surfguide",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Belegt den Spotnamen, die lange Rechte und auflaufende Tide sowie Andrang und zeitweise Wasserbelastung an der Mündung. Widersprüchliche Richtungsangaben nicht codiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.surfmarket.org/en/spots/europe/asturias/la-roca",
+          "title": "La Roca – Piles-Surfguide",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Belegt den Spotnamen, die lange Rechte und auflaufende Tide sowie Andrang und zeitweise Wasserbelastung an der Mündung. Widersprüchliche Richtungsangaben nicht codiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surfmarket.org/en/spots/europe/asturias/la-roca",
+          "title": "La Roca – Piles-Surfguide",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Belegt den Spotnamen, die lange Rechte und auflaufende Tide sowie Andrang und zeitweise Wasserbelastung an der Mündung. Widersprüchliche Richtungsangaben nicht codiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfmarket.org/en/spots/europe/asturias/la-roca",
+          "title": "La Roca – Piles-Surfguide",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Belegt den Spotnamen, die lange Rechte und auflaufende Tide sowie Andrang und zeitweise Wasserbelastung an der Mündung. Widersprüchliche Richtungsangaben nicht codiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmarket.org/en/spots/europe/asturias/la-roca",
+          "title": "La Roca – Piles-Surfguide",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Belegt den Spotnamen, die lange Rechte und auflaufende Tide sowie Andrang und zeitweise Wasserbelastung an der Mündung. Widersprüchliche Richtungsangaben nicht codiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surfmarket.org/en/spots/europe/asturias/la-roca",
+          "title": "La Roca – Piles-Surfguide",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Belegt den Spotnamen, die lange Rechte und auflaufende Tide sowie Andrang und zeitweise Wasserbelastung an der Mündung. Widersprüchliche Richtungsangaben nicht codiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/en/spots/europe/asturias/la-roca",
+          "title": "La Roca – Piles-Surfguide",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Belegt den Spotnamen, die lange Rechte und auflaufende Tide sowie Andrang und zeitweise Wasserbelastung an der Mündung. Widersprüchliche Richtungsangaben nicht codiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ayto-gijon.es/sites/default/files/inline-files/PLAYA%20SAN%20LORENZO%20DEFINITIVO%202024-05-27-4_0.pdf#page=1",
+          "title": "Strandplan San Lorenzo mit nummerierten Zugängen",
+          "publisher": "Ayuntamiento de Gijón",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Kommunaler Plan zur Position des Zugangs 14. Strandbogen und Ostseite mit Blick auf die Häuserzeile abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.ayto-gijon.es/sites/default/files/inline-files/PLAYA%20SAN%20LORENZO%20DEFINITIVO%202024-05-27-4_0.pdf#page=1",
+          "title": "Strandplan San Lorenzo mit nummerierten Zugängen",
+          "publisher": "Ayuntamiento de Gijón",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Kommunaler Plan zur Position des Zugangs 14. Strandbogen und Ostseite mit Blick auf die Häuserzeile abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/node/4358909592",
+          "title": "Escalera 14, San Lorenzo",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Kartierter Punkt der Strandrampe 14 bei 43.54037, −5.64668. Der Pin bezeichnet den Strandzugang westlich der Flussmündung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.gijon.es/sites/default/files/2020-06/gijon%20playas%20seguras%20WEB2.pdf#page=18",
+          "title": "San Lorenzo – Zugangsübersicht",
+          "publisher": "Ayuntamiento de Gijón",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Kommunale Übersicht identifiziert Zugang 14 als Rampe. Die pandemiebedingten Anordnungen von 2020 wurden nicht übernommen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.turismoasturias.es/es/descubre/costa/playas/playa-de-san-lorenzo",
+          "title": "Playa de San Lorenzo",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Strandprofil belegt Badezone ohne Surfbretter und die Einrichtungen. Tages- und Saisonmarkierungen vor der Nutzung abgleichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.turismoasturias.es/es/descubre/costa/playas/playa-de-san-lorenzo",
+          "title": "Playa de San Lorenzo",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Strandprofil belegt Badezone ohne Surfbretter und die Einrichtungen. Tages- und Saisonmarkierungen vor der Nutzung abgleichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.turismoasturias.es/es/descubre/costa/playas/playa-de-san-lorenzo",
+          "title": "Playa de San Lorenzo",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Strandprofil belegt Badezone ohne Surfbretter und die Einrichtungen. Tages- und Saisonmarkierungen vor der Nutzung abgleichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.turismoasturias.es/es/descubre/costa/playas/playa-de-san-lorenzo",
+          "title": "Playa de San Lorenzo",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Strandprofil belegt Badezone ohne Surfbretter und die Einrichtungen. Tages- und Saisonmarkierungen vor der Nutzung abgleichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-5.6479,43.5399,-5.6442,43.5422&bboxSR=4326&imageSR=4326&size=1000,622&format=jpg&f=image",
+          "title": "Luftbild der Piles-Mündung",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Mündung mit Sand, sichtbarem Flussbett und Felsplatten am östlichen Rand der Brandungszone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-5.6479,43.5399,-5.6442,43.5422&bboxSR=4326&imageSR=4326&size=1000,622&format=jpg&f=image",
+          "title": "Luftbild der Piles-Mündung",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "Mündung mit Sand, sichtbarem Flussbett und Felsplatten am östlichen Rand der Brandungszone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Desembocadura-rio-piles-gijon-subida-marea.jpg",
+          "title": "Desembocadura río Piles – subida de marea",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "David Álvarez López, CC BY 2.0; Lizenzreview und Aufnahmeort 43.541362, −5.644311 geprüft. Bild zeigt die Mündung im Vordergrund und den Sandbogen von San Lorenzo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Desembocadura-rio-piles-gijon-subida-marea.jpg",
+          "title": "Desembocadura río Piles – subida de marea",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "David Álvarez López, CC BY 2.0; Lizenzreview und Aufnahmeort 43.541362, −5.644311 geprüft. Bild zeigt die Mündung im Vordergrund und den Sandbogen von San Lorenzo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Desembocadura-rio-piles-gijon-subida-marea.jpg",
+          "title": "Desembocadura río Piles – subida de marea",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:59:41+01:00",
+          "note": "David Álvarez López, CC BY 2.0; Lizenzreview und Aufnahmeort 43.541362, −5.644311 geprüft. Bild zeigt die Mündung im Vordergrund und den Sandbogen von San Lorenzo.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

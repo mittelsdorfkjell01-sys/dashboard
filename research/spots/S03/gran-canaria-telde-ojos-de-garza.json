@@ -1,0 +1,346 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "gran-canaria-telde-ojos-de-garza",
+        "name": "Telde – Ojos de Garza",
+        "region_slug": "gran-canaria",
+        "location": [
+          -15.3806,
+          27.94915
+        ],
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NNE",
+          "NE"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandnahe Stellflächen am südlichen Ortszugang laut Luftbild."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Ojos de Garza",
+            "Playa de Ojos de Garza"
+          ],
+          "description": "Ojos de Garza ist ein Windsurf-Wellenrevier an der Ostküste Gran Canarias, nördlich des Flughafens. Bei Nord- bis Nordostwind kommt der Wind schräg vom Wasser. Die Brandung kann kräftiger sein als an den weiter südlich gelegenen Revieren Pozo und Vargas. Der Kartenpunkt liegt am Ufer südlich der Häuserzeile.",
+          "description_en": "Ojos de Garza is a wave-windsurfing spot on the east coast of Gran Canaria, north of the airport. North to northeast winds blow cross-onshore. The surf can be more powerful than at Pozo and Vargas further south. The pin marks the shore just south of the houses.",
+          "safety_notice": "Ein- und Ausstieg führen über Steine und Fels, daneben gibt es Sand. Bei größerer Brandung treten starke Strömungen auf. Am südlichen Ende liegt ein Wellenbrecher, dem die Wellen bei höherer Tide nahekommen. Abstand zum Bauwerk sowie zu Surfenden und Badenden halten und den Rückweg vor dem Start prüfen.",
+          "safety_notice_en": "Entry and exit cross stones and rock, with patches of sand nearby. Larger surf brings strong currents. A breakwater at the southern end is particularly hazardous when waves reach it at higher tide. Keep clear of the structure, surfers and swimmers and check your exit before launching."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Am Ufer südlich der Häuserzeile. Der örtliche Windsurfguide kommt über die Zufahrt am Barranco und beschreibt einen steinigen Einstieg.",
+            "hazards": "Steine und Fels am Ein- und Ausstieg, starke Strömung und Brandung, Wellenbrecher bei höherer Tide, Surfende und Badende.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wave_riding"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Telde%2C_Las_Palmas%2C_Spain_-_panoramio_%287%29.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Telde,_Las_Palmas,_Spain_-_panoramio_(7).jpg",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "John - el - Castillo",
+          "delivery": "hotlinked",
+          "width": 2448,
+          "height": 3264,
+          "focal": {
+            "x": 51,
+            "y": 44
+          },
+          "focal_mobile": {
+            "x": 57,
+            "y": 47
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T00:02:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-ojos-de-garza/",
+          "title": "Playa de Ojos de Garza",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Amtlicher Name Playa de Ojos de Garza.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-ojos-de-garza/",
+          "title": "Playa de Ojos de Garza",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Amtliche Zuordnung zu Telde, Gran Canaria.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-ojos-de-garza/",
+          "title": "Playa de Ojos de Garza",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Strandname und Ortsname Ojos de Garza.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-ojos-de-garza/",
+          "title": "Playa de Ojos de Garza",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Gemeinde beschreibt Sand und Steine im Strandbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-ojos-de-garza/",
+          "title": "Playa de Ojos de Garza",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Kommunales Profil beschreibt Nutzung zum Baden und steinige Uferbereiche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-ojos-de-garza/",
+          "title": "Playa de Ojos de Garza",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Stadtprofil belegt Badebetrieb und Untergrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-ojos-de-garza/",
+          "title": "Playa de Ojos de Garza",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Amtliches Profil und Foto erlauben Abgleich der Gebäude unmittelbar am Ufer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Vollständig als Windsurf-Wellenrevier beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Atlantikstrand an der Ostküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Offene Brandung, häufig mehr Welle als Pozo und Vargas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Nord bis Nordost schräg auflandig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Örtlicher Betreiber nennt hohes Fahrniveau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Wellenreiten und Springen als Charakteristik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Relativ kräftige Wellen bei schräg auflandigem Nord- bis Nordostwind schaffen ein eigenes Wave-Revier neben Pozo und Vargas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Betreiber dokumentiert Zugang am Barranco sowie Ein- und Ausstieg über Felsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Revier für erfahrene Fahrer durch Brandung, Strömung und Steine.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Starke Strömung, steiniger Einstieg, Wellenbrecher bei Flut und Mischbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Hohes Fahrniveau laut lokalem Anbieter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Sprünge und Wellenfahren ausdrücklich genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Nord- bis Nordostwind und Vergleich der Welle zu Pozo und Vargas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Örtlicher Betreiber belegt Wind und Unterschied zu Nachbarspots.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Betreiber warnt vor Strömung, Wellenbrecher und Steinen sowie vor Konflikten mit Surfenden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Ojos de Garza – Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Betreiber belegt die konkreten Gefahren im englischen Hinweis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.386,27.946,-15.375,27.956&bboxSR=4326&imageSR=4326&size=880,800&format=jpg&f=image",
+          "title": "Luftbild Ojos de Garza – Südseite",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Marker am Beginn des Ufers, südlich des letzten Gebäudeblocks. Wellenbrecher liegt deutlich weiter südöstlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.386,27.946,-15.375,27.956&bboxSR=4326&imageSR=4326&size=880,800&format=jpg&f=image",
+          "title": "Luftbild Ojos de Garza – Südseite",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Stellflächen sind westlich des südlichen Strandzugangs sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.386,27.946,-15.375,27.956&bboxSR=4326&imageSR=4326&size=880,800&format=jpg&f=image",
+          "title": "Luftbild Ojos de Garza – Südseite",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Bogen der Häuserzeile und Uferverlauf bestätigen das Motiv des Fotos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://turismo.telde.es/wp-content/uploads/2024/01/ES-Ojos-de-Garza-y-Tufia.pdf#page=1",
+          "title": "Ojos de Garza y Tufia – Zugänge",
+          "publisher": "Turismo de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Amtlicher Flyer belegt Zufahrt zum Strand bei Ojos de Garza und zeigt den Strand der Siedlung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Telde,_Las_Palmas,_Spain_-_panoramio_(7).jpg",
+          "title": "Ojos de Garza, Foto aus Panoramio",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "John - el - Castillo, CC BY 3.0. Geokodiertes Revierfoto zeigt Häuserzeile, Steinstrand und Brandung.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

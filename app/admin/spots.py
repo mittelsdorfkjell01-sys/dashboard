@@ -206,22 +206,40 @@ def update_spot(
     proposed_region_id = data.get("region_id", spot.region_id)
     proposed_lat = float(data.get("lat", point.y))
     proposed_lon = float(data.get("lon", point.x))
-    duplicate_candidates = enforce_duplicates(
-        "Spot",
-        find_spot_duplicates(
-            db,
-            name=data.get("name") or spot.name,
-            region_id=proposed_region_id,
-            lat=proposed_lat,
-            lon=proposed_lon,
-            aliases=(
-                (data.get("editorial") or {}).get("aliases")
-                if "editorial" in data
-                else (spot.editorial or {}).get("aliases")
-            ) or [],
-            exclude_id=spot.id,
-        ),
-        allow_likely=allow_duplicate,
+    proposed_name = data.get("name") or spot.name
+    current_aliases = (spot.editorial or {}).get("aliases") or []
+    proposed_aliases = (
+        (data.get("editorial") or {}).get("aliases", current_aliases)
+        if "editorial" in data
+        else current_aliases
+    ) or []
+    # Only a change to the spot's identity (name, region, position, aliases) can
+    # create a new duplicate. Checking on every patch would, with the 2 km rule,
+    # block ordinary edits (a description, a photo) of any spot that already
+    # sits near another one — and editors cannot override a likely duplicate.
+    identity_changed = (
+        proposed_name != spot.name
+        or str(proposed_region_id) != str(spot.region_id)
+        or abs(proposed_lat - point.y) > 1e-7
+        or abs(proposed_lon - point.x) > 1e-7
+        or list(proposed_aliases) != list(current_aliases)
+    )
+    duplicate_candidates = (
+        enforce_duplicates(
+            "Spot",
+            find_spot_duplicates(
+                db,
+                name=proposed_name,
+                region_id=proposed_region_id,
+                lat=proposed_lat,
+                lon=proposed_lon,
+                aliases=proposed_aliases,
+                exclude_id=spot.id,
+            ),
+            allow_likely=allow_duplicate,
+        )
+        if identity_changed
+        else []
     )
 
     if "name" in data and data["name"]:

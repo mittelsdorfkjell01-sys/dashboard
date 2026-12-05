@@ -1,0 +1,300 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "asturias",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "asturias-xago-gozon",
+        "name": "Gozón – Playa de Xagó",
+        "location": [
+          -5.9179681,
+          43.603771
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz am Dünenzugang."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Strandtoiletten laut Turismo Gozón."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut Turismo Gozón."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie am Strandzugang."
+          },
+          "school": {
+            "available": true,
+            "note": "Surfunterricht von SurfAstur am Xagó-Strand."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Xagó",
+            "Playa de Xagó",
+            "Playa de Xagón",
+            "Sablera de Xagón"
+          ],
+          "description": "Xagó liegt auf der Gozón-Seite der Ría de Avilés zwischen einem breiten Dünengürtel und der offenen Biskaya. Über den langen Sandstrand verteilen sich mehrere Beachbreak-Peaks. Die offene Lage macht Xagó zu einer Option bei kleinerem Swell, wenn geschütztere Strände um Gijón wenig Welle bekommen. Der Zugang führt über einen markierten Dünensteg.",
+          "safety_notice": "Der Sandstrand ist starkem Seegang und Strömungen ausgesetzt. Bei großem Swell können Wellen über lange Abschnitte gleichzeitig brechen und der Rückweg zum Strand schwierig werden. Im Sommer ist der Strand häufig voll. Vor dem Einstieg Strandflaggen, Badezonen und Hinweise der saisonalen Rettungsaufsicht beachten. Zum Strand die Dünenstege nutzen."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Playa_de_Xago_(Asturias).jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "credit": "Ricardo Fdez",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Xago_(Asturias).jpg",
+          "retrieved_at": "2026-12-03T16:43:57+01:00",
+          "delivery": "hotlinked",
+          "width": 1280,
+          "height": 964,
+          "focal": {
+            "x": 59,
+            "y": 48
+          },
+          "focal_mobile": {
+            "x": 59,
+            "y": 48
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_slug",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliches Strandprofil. Sand, starker Seegang, hohe Auslastung im Sommer, saisonale Rettungsaufsicht, Dienstleistungen und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-xago",
+          "title": "Xagó Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Regionalprofil mit Ortsname und Schutzgebiet am Cabo Peñas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-xago",
+          "title": "Xagó Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Regionalprofil mit Ortsname und Schutzgebiet am Cabo Peñas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/277147641",
+          "title": "Holzsteg am Strand von Xagó",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Strandseitiges Ende des mittleren kartierten Holzstegs bei 43.603771, −5.9179681. Dünenquerung und Übergang in den Sand im Esri-Luftbild bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.asturias.es/bopa/disposiciones/repositorio/LEGISLACION14/66/1/A875BA1F409A4B72B65541EA761CFC97.pdf#page=7",
+          "title": "Plan zum Landschaftsschutzgebiet Cabo Peñas",
+          "publisher": "Principado de Asturias",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Amtliche Beschreibung der ausgeprägten Dynamik durch Wellen, Strömungen und Gezeiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://simplewavesearch.com/playas/xago/guia/",
+          "title": "Surfguide Xagó",
+          "publisher": "Simple Wave Search",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offene Sandbank-Peaks, bei kleinem Swell früher surfbar als San Lorenzo. Bei kräftigerem Swell können die Peaks schließen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://simplewavesearch.com/playas/xago/guia/",
+          "title": "Surfguide Xagó",
+          "publisher": "Simple Wave Search",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offene Sandbank-Peaks, bei kleinem Swell früher surfbar als San Lorenzo. Bei kräftigerem Swell können die Peaks schließen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://simplewavesearch.com/playas/xago/guia/",
+          "title": "Surfguide Xagó",
+          "publisher": "Simple Wave Search",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offene Sandbank-Peaks, bei kleinem Swell früher surfbar als San Lorenzo. Bei kräftigerem Swell können die Peaks schließen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://simplewavesearch.com/playas/xago/guia/",
+          "title": "Surfguide Xagó",
+          "publisher": "Simple Wave Search",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offene Sandbank-Peaks, bei kleinem Swell früher surfbar als San Lorenzo. Bei kräftigerem Swell können die Peaks schließen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://simplewavesearch.com/playas/xago/guia/",
+          "title": "Surfguide Xagó",
+          "publisher": "Simple Wave Search",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Offene Sandbank-Peaks, bei kleinem Swell früher surfbar als San Lorenzo. Bei kräftigerem Swell können die Peaks schließen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://surfastur.es/escuela-de-surf-xago/",
+          "title": "Escuela de surf en Xagó",
+          "publisher": "SurfAstur",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Der Anbieter dokumentiert Kurse am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Xago_(Asturias).jpg",
+          "title": "Playa de Xago (Asturias)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Ricardo Fdez, CC BY 2.0, im Flickr-Lizenzreview bestätigt. Strandbogen, Dünen und westliche Landzunge im Bild sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Xago_(Asturias).jpg",
+          "title": "Playa de Xago (Asturias)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Ricardo Fdez, CC BY 2.0, im Flickr-Lizenzreview bestätigt. Strandbogen, Dünen und westliche Landzunge im Bild sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Xago_(Asturias).jpg",
+          "title": "Playa de Xago (Asturias)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Ricardo Fdez, CC BY 2.0, im Flickr-Lizenzreview bestätigt. Strandbogen, Dünen und westliche Landzunge im Bild sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://turismogozon.es/que-ver-en-gozon/playas/playa-de-xago/",
+          "title": "Offizielle Bildgalerie Playa de Xagó",
+          "publisher": "Turismo Gozón",
+          "checked_at": "2026-12-03T16:43:57+01:00",
+          "note": "Ortsabgleich anhand von Strandbogen, Dünenfeld und bewaldetem Westhang.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -9,7 +9,6 @@ import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
 import LandingFilters from "../components/LandingFilters";
 import { useLandingSpots, useSpots } from "../lib/hooks";
-import { countryName } from "../lib/flags";
 import { MapIcon } from "../lib/icons";
 import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
@@ -103,7 +102,6 @@ export default function Landing() {
   // Global landing filters (opened from the "Filter" panel, top-right). "" = no
   // constraint on that axis; sort defaults to "recommended".
   const [filterSport, setFilterSport] = useState<string>("");
-  const [filterCountry, setFilterCountry] = useState<string>("");
   const [filterLevel, setFilterLevel] = useState<string>("");
   const [sortMode, setSortMode] = useState<SortMode>("recommended");
   // Signed-in only: rank like a logged-out visitor (ignore the rider profile).
@@ -171,7 +169,7 @@ export default function Landing() {
   // browse/filter/sort it, keeping payload, DB serialization and React work off
   // the critical path.
   const landing = useLandingSpots();
-  const anyFilterActive = Boolean(filterSport) || Boolean(filterCountry) || Boolean(filterLevel);
+  const anyFilterActive = Boolean(filterSport) || Boolean(filterLevel);
   const fullCatalogueEnabled = browseAll || anyFilterActive || sortMode === "az";
   const fullCatalogue = useSpots({ limit: 500 }, fullCatalogueEnabled);
   const spots = useMemo(
@@ -182,30 +180,19 @@ export default function Landing() {
   const spotsLoading = landing.loading || (fullCatalogueEnabled && fullCatalogue.loading && !fullCatalogue.data);
   const spotsError = spots.length === 0 ? (landing.error ?? fullCatalogue.error) : undefined;
   const reloadSpots = fullCatalogueEnabled ? fullCatalogue.reload : landing.reload;
-  // Land options for the filter panel: distinct countries present in the loaded
-  // catalogue, sorted by their display name.
-  const countryOptions = useMemo(() => {
-    const seen = new Map<string, string>();
-    for (const spot of spots) {
-      const code = spot.regionCountry;
-      if (code && !seen.has(code)) seen.set(code, countryName(code) ?? code);
-    }
-    return [...seen.entries()]
-      .map(([code, name]) => ({ code, name }))
-      .sort((a, b) => a.name.localeCompare(b.name, "de"));
-  }, [spots]);
-
-  // "Alle Spots" grid honours the global filters: sport membership + land +
-  // level, then sort (recommended = catalogue order, or A–Z by name).
+  // "Alle Spots" grid honours the global filters: sport membership + level,
+  // then sort (recommended = catalogue order, or A–Z by name).
   const gridSpots = useMemo(() => {
     let list = spots;
     if (filterSport) list = list.filter((spot) => (spot.sports ?? []).includes(filterSport));
-    if (filterCountry) list = list.filter((spot) => spot.regionCountry === filterCountry);
     if (filterLevel) list = list.filter((spot) => (spot.level ?? []).includes(filterLevel));
     if (sortMode === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "de"));
     return list;
-  }, [spots, filterSport, filterCountry, filterLevel, sortMode]);
+  }, [spots, filterSport, filterLevel, sortMode]);
   const visibleSpots = gridSpots.slice(0, visibleSpotLimit);
+  // Count for the filter dialog's confirm button: exact once the full catalogue
+  // backs the grid, the catalogue total otherwise, unknown while loading.
+  const filterResultCount = spotsLoading ? null : fullCatalogueEnabled ? gridSpots.length : catalogueTotal;
 
   // Reveal the next batch off the main thread so the tap (and each subsequent
   // scroll step) stays responsive even while dozens of cards mount.
@@ -250,7 +237,7 @@ export default function Landing() {
           zoom-in) and the page stops reflowing every scroll frame (no stutter).
           The old `dvh` recalculated continuously as the chrome animated. */}
       <section className="relative flex min-h-[92svh] flex-col overflow-hidden sm:min-h-[100svh]">
-        <LandingHero spots={spots} />
+        <LandingHero spots={spots} ready={Boolean(landing.data)} />
 
         <h1 className="sr-only">
           {t("search.landingH1")}
@@ -312,9 +299,9 @@ export default function Landing() {
           {/* Header row: the first-row heading (recommended mode) on the left
               and the filter icon on the right, on the same line. In A–Z mode the
               ranked rows are hidden, so only the filter icon remains. The single
-              "Filter" button opens a panel with sort + sport + land + level (+ a
+              "Filter" button opens a centred dialog with sort + sport + level (+ a
               personalization toggle when signed in). Sport applies to the rows
-              and the "Alle Spots" grid; land/level narrow the grid. */}
+              and the "Alle Spots" grid; level narrows the grid. */}
           <div className="mb-6 flex min-h-11 items-center justify-between gap-4">
             {showRows && currentRecommendationsVisible ? (
               <h2 className="text-lead font-semibold text-ink">
@@ -340,18 +327,15 @@ export default function Landing() {
                 onSort={setSortMode}
                 sport={filterSport}
                 onSport={setFilterSport}
-                country={filterCountry}
-                onCountry={setFilterCountry}
-                countries={countryOptions}
                 level={filterLevel}
                 onLevel={setFilterLevel}
+                resultCount={filterResultCount}
                 showPersonalization={Boolean(user)}
                 ignorePersonalization={ignorePersonalization}
                 onIgnorePersonalization={setIgnorePersonalization}
                 onReset={() => {
                   setSortMode("recommended");
                   setFilterSport("");
-                  setFilterCountry("");
                   setFilterLevel("");
                 }}
               />

@@ -1,0 +1,314 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "galicia",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "galicia-muxia-nemina",
+        "name": "Muxía – Praia de Nemiña",
+        "location": [
+          -9.26781,
+          43.01223
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am nördlichen Zugang beim Bar Saburil."
+          },
+          "food": {
+            "available": true,
+            "note": "Bar Saburil am nördlichen Strandende. Saisonbetrieb prüfen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Nemiña",
+            "Nemina",
+            "Playa de Nemiña"
+          ],
+          "description": "Nemiña liegt südlich von Cabo Touriñán und nimmt West- bis Nordwestdünung vom Atlantik auf. Die Sandbänke im weiten Strandbogen liefern Wellen für Surf und Bodyboard. Die Mündung des Río Castro begrenzt das Revier im Süden. Der Kartenpunkt markiert den nördlichen Sandzugang nahe der Bar Saburil.",
+          "description_en": "Nemiña lies south of Cabo Touriñán and picks up west to northwest Atlantic swell. Sandbanks along the broad bay produce waves for surfing and bodyboarding. The Río Castro mouth marks the southern end. The pin shows the northern sand access near Bar Saburil.",
+          "safety_notice": "Am Strand überwiegt Sand, an den Rändern liegen Felsen. Größere Atlantikdünung bringt kräftige Brandung. An der Mündung des Río Castro wurden Menschen von der Strömung mitgerissen. Abstand zur Mündung halten und den Rückweg bei verändertem Wasserstand prüfen. Bei guten Bedingungen den Platz mit Surfenden und Bodyboardern teilen.",
+          "safety_notice_en": "The beach is mainly sandy, with rocks at its edges. Larger Atlantic swell brings powerful surf. Currents at the Río Castro mouth have swept people away. Stay clear of the river mouth and check your exit as the tide changes. Give surfers and bodyboarders room in good conditions."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Praia_de_Nemi%C3%B1a_-_Mux%C3%ADa_-_Galiza-2.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_de_Nemi%C3%B1a_-_Mux%C3%ADa_-_Galiza-2.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Luis Miguel Bugallo Sánchez",
+          "delivery": "hotlinked",
+          "width": 2272,
+          "height": 1515,
+          "focal": {
+            "x": 50,
+            "y": 52
+          },
+          "focal_mobile": {
+            "x": 51,
+            "y": 55
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T23:53:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://concellomuxia.com/es/item/nemina/",
+          "title": "Playa de Nemiña",
+          "publisher": "Concello de Muxía",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Amtlicher Strandname Nemiña.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://concellomuxia.com/es/item/nemina/",
+          "title": "Playa de Nemiña",
+          "publisher": "Concello de Muxía",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Strand und Gemeinde Muxía.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://concellomuxia.com/es/item/nemina/",
+          "title": "Playa de Nemiña",
+          "publisher": "Concello de Muxía",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Die Gemeinde verwendet Playa de Nemiña.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://concellomuxia.com/es/item/nemina/",
+          "title": "Playa de Nemiña",
+          "publisher": "Concello de Muxía",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Die Gemeinde dokumentiert Surf und Bodyboard.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://concellomuxia.com/es/item/nemina/",
+          "title": "Playa de Nemiña",
+          "publisher": "Concello de Muxía",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Die Strandbucht liegt südlich von Cabo Touriñán am Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://concellomuxia.com/es/item/nemina/",
+          "title": "Playa de Nemiña",
+          "publisher": "Concello de Muxía",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Surf- und Bodyboardrevier an der Südgrenze von Muxía.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://concellomuxia.com/es/item/nemina/",
+          "title": "Playa de Nemiña",
+          "publisher": "Concello de Muxía",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Stadtprofil belegt Revier und Sportnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://concellomuxia.com/es/item/nemina/",
+          "title": "Playa de Nemiña",
+          "publisher": "Concello de Muxía",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Stadt dokumentiert regelmäßige Nutzung durch Surfende und Bodyboarder.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://concellomuxia.com/es/item/nemina/",
+          "title": "Playa de Nemiña",
+          "publisher": "Concello de Muxía",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Stadt belegt die geteilte Nutzung in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://blog.turismo.gal/as-mellores-praias-para-practicar-surf-en-galicia/",
+          "title": "As mellores praias para practicar surf en Galicia",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Die regionale Behörde hebt die Wellenqualität und Anreise aus anderen europäischen Ländern hervor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://blog.turismo.gal/as-mellores-praias-para-practicar-surf-en-galicia/",
+          "title": "As mellores praias para practicar surf en Galicia",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Ozeanischer Beachbreak mit kräftiger Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://blog.turismo.gal/as-mellores-praias-para-practicar-surf-en-galicia/",
+          "title": "As mellores praias para practicar surf en Galicia",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Regionaler Surfspot mit Qualitätswellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://galicia.surf/spots/nemina/",
+          "title": "Nemiña – Spotprofil",
+          "publisher": "Galicia Surf",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Überwiegend Sand, Felsen und Strömung sind als Gefahren genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://galicia.surf/spots/nemina/",
+          "title": "Nemiña – Spotprofil",
+          "publisher": "Galicia Surf",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Kraft und Felsen stützen die Einordnung bei größerer Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://galicia.surf/spots/nemina/",
+          "title": "Nemiña – Spotprofil",
+          "publisher": "Galicia Surf",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "West- bis Nordwestdünung und Sandgrund sind im Surfprofil belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://galicia.surf/spots/nemina/",
+          "title": "Nemiña – Spotprofil",
+          "publisher": "Galicia Surf",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Fachprofil belegt Dünungsrichtung und Sandgrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://galicia.surf/spots/nemina/",
+          "title": "Nemiña – Spotprofil",
+          "publisher": "Galicia Surf",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Das Profil nennt starke Brandung, Felsen und Strömungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://galicia.surf/spots/nemina/",
+          "title": "Nemiña – Spotprofil",
+          "publisher": "Galicia Surf",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Fachprofil belegt Brandung, Felsen und Strömungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.caminodosfaros.com/edicion9/etapa7/",
+          "title": "Etapa 7: Muxía–Nemiña",
+          "publisher": "O Camiño dos Faros",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Routenveranstalter dokumentiert Bar Saburil direkt am Strandende als Treffpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.caminodosfaros.com/edicion9/etapa7/",
+          "title": "Etapa 7: Muxía–Nemiña",
+          "publisher": "O Camiño dos Faros",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Bar Saburil am Strand wird als Treffpunkt genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9.272,43.003,-9.260,43.014&bboxSR=4326&imageSR=4326&size=840,770&format=jpg&f=image",
+          "title": "Luftbild Nemiña – Nordzugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Der Punkt liegt auf dem Sand am Ende der kurzen Verbindung vom strandnahen Parkplatz. Die Castro-Mündung liegt weiter südlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9.272,43.003,-9.260,43.014&bboxSR=4326&imageSR=4326&size=840,770&format=jpg&f=image",
+          "title": "Luftbild Nemiña – Nordzugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Parkflächen nördlich des Strandzugangs sind im Luftbild sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-9.272,43.003,-9.260,43.014&bboxSR=4326&imageSR=4326&size=840,770&format=jpg&f=image",
+          "title": "Luftbild Nemiña – Nordzugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Der Bildabgleich nutzt den vorgelagerten Felsabschnitt, die gegenüberliegende Bucht und die ansteigende Landzunge.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://cadenaser.com/galicia/2025/08/26/morre-unha-muller-arrastrada-pola-corrente-en-lires-radio-nordes/",
+          "title": "Rettungseinsatz an der Castro-Mündung",
+          "publisher": "Radio Nordés",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Dokumentierter Vorfall durch Strömung an der Mündung zwischen Nemiña und Lires.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://cadenaser.com/galicia/2025/08/26/morre-unha-muller-arrastrada-pola-corrente-en-lires-radio-nordes/",
+          "title": "Rettungseinsatz an der Castro-Mündung",
+          "publisher": "Radio Nordés",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Bericht belegt, dass Personen an der Mündung mitgerissen wurden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Praia_de_Nemi%C3%B1a_-_Mux%C3%ADa_-_Galiza-2.jpg",
+          "title": "Praia de Nemiña – Muxía – Galiza-2",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T23:53:00+01:00",
+          "note": "Eigenes Foto von Luis Miguel Bugallo Sánchez unter CC BY-SA 3.0. Strand, Felsplatten und gegenüberliegende Küste sind sichtbar.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -318,11 +318,8 @@ is separately gated and is enabled only after the required consecutive shadow
 cycles and resource budgets are configured for production. Failed or rejected
 replacements never alter the active pointer. Retention always protects the
 active run and its immediate predecessor, enabling constant-time rollback.
-Wave auto-activation is independent: it still requires every technical hard
-gate but does not wait for the parallel observation backtest.
-Wave backtesting is separate, parallel shadow evidence and never blocks a
-technically valid publication. Nearshore transformation and suitability ratings
-remain outside this rollout.
+Wave auto-activation requires every technical hard gate. Nearshore
+transformation and suitability ratings remain outside this rollout.
 
 Run `python scripts/weather_field_worker.py` for one manual bounded batch or
 `python scripts/weather_field_worker.py --loop` for the interruptible worker

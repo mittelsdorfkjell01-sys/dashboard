@@ -69,11 +69,11 @@ describe("adaptSpot", () => {
     const s = adaptSpot(summary({
       origin: "community",
       contributor_name: "Lena K.",
-      editorial_classification: "worth_checking_out",
+      editorial_classification: "worth_trip",
     }), region);
     expect(s.origin).toBe("community");
     expect(s.contributorName).toBe("Lena K.");
-    expect(s.editorialClassification).toBe("worth_checking_out");
+    expect(s.editorialClassification).toBe("worth_trip");
   });
 
   it("leaves image empty when none is set (branded fallback, no picsum)", () => {
