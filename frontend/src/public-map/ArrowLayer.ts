@@ -1,7 +1,8 @@
-import type { Map as MapLibreMap } from "maplibre-gl";
+import type { CustomLayerInterface, Map as MapLibreMap } from "maplibre-gl";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { bearingOf, sampleTiles, waveReading, windReading, type WaveComponent } from "./fieldSample";
+import { linkProgram, overlayState, QuadIndex, screenOf, WEATHER_LAYER, type WaterMaskTexture } from "./overlayGl";
 import { t } from "i18next";
 
 /* ------------------------------------------------------------------------
@@ -26,6 +27,12 @@ import { t } from "i18next";
  * round; scrubbing sets them directly; playback couples the transition to
  * its tempo. While the next step loads the old arrows stay at 50 %.
  * Reduced motion sets everything directly.
+ *
+ * Stage 2 (2026-12-05): a MapLibre custom layer in the ground map. Every
+ * arrow is one quad whose shape (shaft with round caps, filled head, or the
+ * calm ring) is drawn as a distance field, so the edges stay as soft as on
+ * the former 2D canvas. On the wave map the shader asks the shared water-mask
+ * texture whether an arrow sits on the sea — no read-back to the CPU.
  * ---------------------------------------------------------------------- */
 
 export const ARROW_MIN_PX = 14;
@@ -40,8 +47,6 @@ export const LATTICE_PX = 84;
 /** Waves get a denser lattice (2026-11-21, "beim Rauszoomen mehr Pfeile"):
  *  32–64 px, so a zoomed-out ocean carries as many arrows as a zoomed-in bay. */
 export const WAVE_LATTICE_PX = 64;
-/** Mask read-back resolution: one sample per 4 CSS px is plenty for a 1.5px arrow. */
-const MASK_STEP = 4;
 const STROKE_PX = 1.5;
 const FADE_IN_MS = 140;
 const KEY_LEVEL = 22;
@@ -79,13 +84,70 @@ interface ArrowState {
   value: number; gust?: number; calm: boolean; period?: number;
 }
 
-export interface ArrowPick { kind: ArrowKind; x: number; y: number; value: number; gust?: number; period?: number; fromDeg: number; calm: boolean }
-
 const reducedMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-export class ArrowLayer {
-  readonly canvas = document.createElement("canvas");
-  private readonly context: CanvasRenderingContext2D;
+const CALM_RADIUS_PX = 3.5;
+/** Floats per vertex: centre (2), corner (2), angle, length, alpha, calm. */
+const STRIDE = 8;
+
+const VERTEX = `
+  attribute vec2 a_center; attribute vec2 a_corner; attribute vec4 a_shape;
+  uniform vec2 u_viewport;
+  varying vec2 v_local; varying vec4 v_shape; varying vec2 v_center;
+  void main(){
+    float reach = a_shape.w > 0.5 ? 6.0 : a_shape.y * 0.5 + 2.0;
+    vec2 local = a_corner * reach;
+    float c = cos(a_shape.x), s = sin(a_shape.x);
+    vec2 screen = a_center + vec2(local.x * c - local.y * s, local.x * s + local.y * c);
+    vec2 clip = screen / u_viewport * 2.0 - 1.0;
+    gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
+    v_local = local; v_shape = a_shape; v_center = a_center;
+  }
+`;
+
+const FRAGMENT = `
+  precision highp float;
+  uniform float u_stroke; uniform float u_ratio; uniform float u_calm;
+  uniform sampler2D u_mask; uniform float u_useMask; uniform vec2 u_viewport;
+  varying vec2 v_local; varying vec4 v_shape; varying vec2 v_center;
+  float segment(vec2 p, vec2 a, vec2 b){ vec2 pa = p - a, ba = b - a; return length(pa - ba * clamp(dot(pa, ba) / dot(ba, ba), 0.0, 1.0)); }
+  float triangle(vec2 p, vec2 p0, vec2 p1, vec2 p2){
+    vec2 e0 = p1 - p0, e1 = p2 - p1, e2 = p0 - p2;
+    vec2 v0 = p - p0, v1 = p - p1, v2 = p - p2;
+    vec2 q0 = v0 - e0 * clamp(dot(v0, e0) / dot(e0, e0), 0.0, 1.0);
+    vec2 q1 = v1 - e1 * clamp(dot(v1, e1) / dot(e1, e1), 0.0, 1.0);
+    vec2 q2 = v2 - e2 * clamp(dot(v2, e2) / dot(e2, e2), 0.0, 1.0);
+    float s = sign(e0.x * e2.y - e0.y * e2.x);
+    vec2 d = min(min(vec2(dot(q0, q0), s * (v0.x * e0.y - v0.y * e0.x)), vec2(dot(q1, q1), s * (v1.x * e1.y - v1.y * e1.x))), vec2(dot(q2, q2), s * (v2.x * e2.y - v2.y * e2.x)));
+    return -sqrt(d.x) * sign(d.y);
+  }
+  void main(){
+    // The wave arrows stay on the sea: the mask is white on water.
+    if (u_useMask > 0.5 && texture2D(u_mask, v_center / u_viewport).r <= 0.5) discard;
+    float d;
+    if (v_shape.w > 0.5) {
+      d = abs(length(v_local) - u_calm) - u_stroke * 0.5;
+    } else {
+      float full = v_shape.y, head = full * 0.35;
+      float shaft = segment(v_local, vec2(0.0, full * 0.5), vec2(0.0, -full * 0.5 + head * 0.6)) - u_stroke * 0.5;
+      float tip = triangle(v_local, vec2(0.0, -full * 0.5), vec2(head * 0.42, -full * 0.5 + head), vec2(-head * 0.42, -full * 0.5 + head));
+      d = min(shaft, tip);
+    }
+    float a = clamp(0.5 - d * u_ratio, 0.0, 1.0) * v_shape.z;
+    if (a <= 0.0) discard;
+    gl_FragColor = vec4(a);
+  }
+`;
+
+export class ArrowLayer implements CustomLayerInterface {
+  readonly id = WEATHER_LAYER.arrows;
+  readonly type = "custom" as const;
+  readonly renderingMode = "2d" as const;
+  private gl?: WebGL2RenderingContext;
+  private program?: WebGLProgram;
+  private buffer?: WebGLBuffer;
+  private readonly index = new QuadIndex();
+  private vertices = new Float32Array(0);
   private tiles: DecodedFieldTile[] = [];
   private kind: ArrowKind = "wind";
   private component: WaveComponent = "total";
@@ -93,58 +155,30 @@ export class ArrowLayer {
   private transition: ArrowTransition = "smooth";
   private loading = false;
   private visible = false;
-  private hoverKey: string | null = null;
+  private masked = false;
   private readonly arrows = new Map<string, ArrowState>();
-  private frame = 0;
-  private waterMask: HTMLCanvasElement | null = null;
-  private readonly maskScratch = document.createElement("canvas");
-  private readonly onMove = () => this.schedule();
 
-  constructor(private readonly map: MapLibreMap) {
-    this.canvas.className = "swd-pm-arrows";
-    this.canvas.setAttribute("aria-hidden", "true");
-    map.getContainer().appendChild(this.canvas);
-    const context = this.canvas.getContext("2d");
-    if (!context) throw new Error(t("map.noArrows"));
-    this.context = context;
-    map.on("move", this.onMove);
+  constructor(private readonly map: MapLibreMap, private readonly mask: WaterMaskTexture) {}
+
+  setVisible(visible: boolean) {
+    if (this.visible === visible) return;
+    this.visible = visible;
+    this.map.triggerRepaint();
   }
 
-  setVisible(visible: boolean) { this.visible = visible; this.schedule(); }
-
-  /** The real coastline (white = water). With it, wave arrows reach the coast
-   *  and never sit on land; without it (wind) arrows go everywhere. */
-  setWaterMask(mask: HTMLCanvasElement | null) {
-    if (this.waterMask === mask) return;
-    this.waterMask = mask;
+  /** The real coastline: with it, wave arrows reach the coast and never sit
+   *  on land; without it (wind) arrows go everywhere. */
+  setWaterMask(masked: boolean) {
+    if (this.masked === masked) return;
+    this.masked = masked;
     this.arrows.clear();
-    this.schedule();
-  }
-
-  /** Redraw on the next frame (the mask has caught up with the camera). */
-  refresh() { this.schedule(); }
-
-  private readWater(width: number, height: number): ((x: number, y: number) => boolean) | null {
-    const mask = this.waterMask;
-    if (!mask || mask.width === 0) return null;
-    const w = Math.max(1, Math.ceil(width / MASK_STEP)), h = Math.max(1, Math.ceil(height / MASK_STEP));
-    if (this.maskScratch.width !== w || this.maskScratch.height !== h) { this.maskScratch.width = w; this.maskScratch.height = h; }
-    const context = this.maskScratch.getContext("2d", { willReadFrequently: true });
-    if (!context) return null;
-    context.clearRect(0, 0, w, h);
-    context.drawImage(mask, 0, 0, w, h);
-    const data = context.getImageData(0, 0, w, h).data;
-    return (x, y) => {
-      const i = Math.floor(y / MASK_STEP), j = Math.floor(x / MASK_STEP);
-      if (i < 0 || j < 0 || i >= h || j >= w) return false;
-      return data[(i * w + j) * 4] > 127;
-    };
+    this.map.triggerRepaint();
   }
 
   setLoading(loading: boolean) {
     if (this.loading === loading) return;
     this.loading = loading;
-    this.schedule();
+    this.map.triggerRepaint();
   }
 
   setData(tiles: DecodedFieldTile[], kind: ArrowKind, component: WaveComponent, transition: ArrowTransition) {
@@ -155,55 +189,22 @@ export class ArrowLayer {
     this.transition = transition;
     this.version += 1;
     this.loading = false;
-    this.schedule();
+    this.map.triggerRepaint();
   }
 
-  setHover(key: string | null) {
-    if (this.hoverKey === key) return;
-    this.hoverKey = key;
-    this.schedule();
-  }
-
-  /** Nearest drawn arrow within 22 px of a screen point, for the tooltip. */
-  pick(x: number, y: number): (ArrowPick & { key: string }) | null {
-    if (!this.visible) return null;
-    let best: (ArrowPick & { key: string }) | null = null;
-    let bestDistance = 22;
-    for (const point of this.lattice()) {
-      if (point.alpha < 0.5) continue;
-      const distance = Math.hypot(point.x - x, point.y - y);
-      if (distance >= bestDistance) continue;
-      const state = this.arrows.get(point.key);
-      if (!state) continue;
-      bestDistance = distance;
-      best = { key: point.key, kind: this.kind, x: point.x, y: point.y, value: state.value, gust: state.gust, period: state.period, fromDeg: (state.a1 + 180) % 360, calm: state.calm };
-    }
-    return best;
-  }
-
-  private schedule() {
-    if (this.frame) return;
-    this.frame = requestAnimationFrame((now) => { this.frame = 0; this.draw(now); });
-  }
-
-  private resize() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    const container = this.map.getContainer();
-    const width = container.clientWidth, height = container.clientHeight;
-    if (this.canvas.width !== Math.floor(width * ratio) || this.canvas.height !== Math.floor(height * ratio)) {
-      this.canvas.width = Math.floor(width * ratio);
-      this.canvas.height = Math.floor(height * ratio);
-    }
-    this.context.setTransform(ratio, 0, 0, ratio, 0, 0);
-    return { width, height };
+  onAdd(_map: MapLibreMap, gl: WebGL2RenderingContext) {
+    if (this.gl === gl && this.program) return;
+    this.gl = gl;
+    this.program = linkProgram(gl, VERTEX, FRAGMENT);
+    const buffer = gl.createBuffer();
+    if (!buffer) throw new Error(t("map.noArrows"));
+    this.buffer = buffer;
   }
 
   /** The finer level's lattice on screen; `alpha` says how present a point is
    *  at this zoom. Keys are world-absolute, so a point keeps its identity (and
    *  its transition) across every zoom level it is visible at. */
-  private lattice(): Array<{ key: string; x: number; y: number; longitude: number; latitude: number; alpha: number }> {
-    const container = this.map.getContainer();
-    const width = container.clientWidth, height = container.clientHeight;
+  private lattice(width: number, height: number): Array<{ key: string; x: number; y: number; longitude: number; latitude: number; alpha: number }> {
     const zoom = this.map.getZoom();
     const fine = Math.floor(zoom) + 1;
     const step = (this.kind === "waves" ? WAVE_LATTICE_PX : LATTICE_PX) / (512 * 2 ** fine); // normalised mercator, finer level
@@ -239,30 +240,26 @@ export class ArrowLayer {
       if (!wind) return null;
       return { bearing: bearingOf(wind.u, wind.v), length: arrowLengthPx(wind.knots), value: wind.knots, gust: wind.gustKnots, calm: wind.knots < CALM_KN, hidden: false, period: undefined };
     }
-    const wave = waveReading(this.waterMask ? sampleTiles(this.tiles, longitude, latitude, true) : values, this.component);
+    const wave = waveReading(this.masked ? sampleTiles(this.tiles, longitude, latitude, true) : values, this.component);
     if (!wave) return null;
     return { bearing: bearingOf(wave.dx, wave.dy), length: waveArrowLengthPx(wave.height), value: wave.height, gust: undefined, calm: false, hidden: wave.height < FLAT_SEA_M, period: wave.period };
   }
 
-  private draw(now: number) {
-    const { width, height } = this.resize();
-    const context = this.context;
-    context.clearRect(0, 0, width, height);
-    if (!this.visible || !this.tiles.length) return;
+  render(gl: WebGL2RenderingContext) {
+    const program = this.program;
+    if (!program || !this.buffer || !this.visible || !this.tiles.length) return;
+    const now = performance.now();
+    const { width, height, ratio } = screenOf(this.map, gl);
     const still = reducedMotion();
     const duration = still || this.transition === "instant" ? 0 : this.transition === "smooth" ? 200 : Math.max(0, this.transition.playMs * 0.85);
     let animating = false;
-    context.lineCap = "round";
-    context.lineJoin = "round";
-    context.shadowBlur = 0; // plain white, no halo (2026-11-20)
-    context.strokeStyle = "#ffffff";
-    context.fillStyle = "#ffffff";
-    context.lineWidth = STROKE_PX;
     const seen = new Set<string>();
-    const water = this.kind === "waves" ? this.readWater(width, height) : null;
-    for (const point of this.lattice()) {
+    const lattice = this.lattice(width, height);
+    if (this.vertices.length < lattice.length * STRIDE * 4) this.vertices = new Float32Array(lattice.length * STRIDE * 4);
+    const out = this.vertices;
+    let quads = 0;
+    for (const point of lattice) {
       seen.add(point.key);
-      if (water && !water(point.x, point.y)) continue;
       let state = this.arrows.get(point.key);
       if (!state || state.version !== this.version) {
         const reading = this.read(point.longitude, point.latitude);
@@ -278,35 +275,41 @@ export class ArrowLayer {
       const { angle, length, done } = this.current(state, now);
       const fade = still ? 1 : Math.min(1, (now - state.born) / FADE_IN_MS);
       if (!done || fade < 1) animating = true;
-      const hovered = this.hoverKey === point.key;
-      context.globalAlpha = (this.loading ? 0.5 : hovered ? 1 : 0.92) * fade * point.alpha;
-      context.save();
-      context.translate(point.x, point.y);
-      if (state.calm) {
-        context.beginPath();
-        context.arc(0, 0, hovered ? 4 : 3.5, 0, Math.PI * 2);
-        context.stroke();
-      } else {
-        const full = length * (hovered ? 1.15 : 1);
-        const head = full * 0.35;
-        context.rotate((angle * Math.PI) / 180);
-        context.beginPath();
-        context.moveTo(0, full / 2);
-        context.lineTo(0, -full / 2 + head * 0.6);
-        context.stroke();
-        context.beginPath();
-        context.moveTo(0, -full / 2);
-        context.lineTo(head * 0.42, -full / 2 + head);
-        context.lineTo(-head * 0.42, -full / 2 + head);
-        context.closePath();
-        context.fill();
+      // Plain white, no halo (2026-11-20); half strength while the next step loads.
+      const alpha = (this.loading ? 0.5 : 0.92) * fade * point.alpha;
+      const radians = (angle * Math.PI) / 180;
+      let o = quads * STRIDE * 4;
+      for (const [cx, cy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+        out[o++] = point.x; out[o++] = point.y; out[o++] = cx; out[o++] = cy;
+        out[o++] = radians; out[o++] = length; out[o++] = alpha; out[o++] = state.calm ? 1 : 0;
       }
-      context.restore();
+      quads += 1;
     }
-    context.globalAlpha = 1;
-    context.shadowBlur = 0;
     if (this.arrows.size > 8000) for (const key of this.arrows.keys()) if (!seen.has(key)) this.arrows.delete(key);
-    if (animating) this.schedule();
+    if (animating) this.map.triggerRepaint();
+    if (!quads) return;
+
+    overlayState(gl);
+    gl.useProgram(program);
+    const masked = this.kind === "waves" && this.masked && this.mask.bind(gl, 1);
+    gl.uniform2f(gl.getUniformLocation(program, "u_viewport"), width, height);
+    gl.uniform1f(gl.getUniformLocation(program, "u_stroke"), STROKE_PX);
+    gl.uniform1f(gl.getUniformLocation(program, "u_ratio"), ratio);
+    gl.uniform1f(gl.getUniformLocation(program, "u_calm"), CALM_RADIUS_PX);
+    gl.uniform1f(gl.getUniformLocation(program, "u_useMask"), masked ? 1 : 0);
+    gl.uniform1i(gl.getUniformLocation(program, "u_mask"), 1);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, out.subarray(0, quads * STRIDE * 4), gl.STREAM_DRAW);
+    const center = gl.getAttribLocation(program, "a_center");
+    const corner = gl.getAttribLocation(program, "a_corner");
+    const shape = gl.getAttribLocation(program, "a_shape");
+    for (const location of [center, corner, shape]) gl.enableVertexAttribArray(location);
+    gl.vertexAttribPointer(center, 2, gl.FLOAT, false, STRIDE * 4, 0);
+    gl.vertexAttribPointer(corner, 2, gl.FLOAT, false, STRIDE * 4, 8);
+    gl.vertexAttribPointer(shape, 4, gl.FLOAT, false, STRIDE * 4, 16);
+    this.index.bind(gl, quads);
+    gl.drawElements(gl.TRIANGLES, quads * 6, gl.UNSIGNED_INT, 0);
+    for (const location of [center, corner, shape]) gl.disableVertexAttribArray(location);
   }
 
   private current(state: ArrowState, now: number) {
@@ -316,8 +319,13 @@ export class ArrowLayer {
   }
 
   destroy() {
-    cancelAnimationFrame(this.frame);
-    this.map.off("move", this.onMove);
-    this.canvas.remove();
+    const gl = this.gl;
+    if (!gl) return;
+    this.index.destroy(gl);
+    if (this.buffer) gl.deleteBuffer(this.buffer);
+    if (this.program) gl.deleteProgram(this.program);
+    this.gl = undefined;
+    this.program = undefined;
+    this.buffer = undefined;
   }
 }

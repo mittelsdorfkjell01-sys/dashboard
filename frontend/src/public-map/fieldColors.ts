@@ -74,7 +74,7 @@ export const css = (c: RGB) => `rgb(${c[0]}, ${c[1]}, ${c[2]})`;
 // into grey (7.5 kn → rgb 171,175,172) and grey-green (17.5 kn → 150,164,141).
 // The field now covers 43–82 % and reaches full strength at 25 kn, so the
 // colour reads as the house colour; relief, coastline and names are drawn
-// ABOVE it (mapStyle namesStyle) so the land stays readable — the reason the
+// ABOVE it (mapStyle nameLayers) so the land stays readable — the reason the
 // ramp had been lowered on 2026-11-21.
 export function windAlpha(knots: number, dark: boolean): number {
   const share = Math.min(1, Math.max(0, knots) / 25);
