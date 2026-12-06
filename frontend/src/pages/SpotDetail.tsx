@@ -304,12 +304,21 @@ export default function SpotDetail() {
                     onExpandedChange={setDescriptionExpanded}
                   />
                   {/* Save, share, visited, trip, edit — under the text they
-                      act on, at every width (2026-12-05). Collapsed, the
-                      description takes what is left of the column and this
-                      row closes it flush with the gallery's bottom edge;
-                      expanded, the row simply follows the text. One copy,
-                      never a CSS-hidden second one (see SpotActions). */}
-                  <SpotActions spot={spot} spotId={spotId} className="mt-5" />
+                      act on, at every width, centred (2026-12-06). Collapsed
+                      on desktop the row stands in the middle of the space
+                      between the description's end and the gallery's bottom
+                      edge; `min-h-28` keeps that zone open, so a long text
+                      clips (with its fade) instead of pushing the row onto
+                      the gallery's foot. Expanded, the row simply follows the
+                      text. One copy, never a CSS-hidden second one (see
+                      SpotActions). */}
+                  <div
+                    className={`mt-5 flex justify-center ${
+                      descriptionExpanded ? "" : "lg:mt-0 lg:min-h-28 lg:flex-1 lg:items-center"
+                    }`}
+                  >
+                    <SpotActions spot={spot} spotId={spotId} className="justify-center" />
+                  </div>
                 </section>
 
                 <div
@@ -326,19 +335,20 @@ export default function SpotDetail() {
                 </div>
 
                 {/* Profile column, running the gallery's full height on
-                    desktop (2026-12-05): the safety notices head it, the
-                    level/water/bottom/wind facts and the facilities hang from
-                    its foot, so the facilities end flush with the gallery. */}
+                    desktop: safety notices, the level/water/bottom/wind facts
+                    and the facilities stand in it with equal space around
+                    and between them (2026-12-06, `justify-evenly`; before,
+                    the facts and facilities hung from the foot and left a
+                    hole under the notices). */}
                 <aside
                   aria-label={t("spot.profileSection")}
-                  className="order-2 flex min-w-0 flex-col gap-6 lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
+                  className="order-2 flex min-w-0 flex-col gap-6 lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:justify-evenly lg:self-start"
                 >
                   <SpotConditionHints spot={spot} forecast={forecastSummary} inset={false} className="" />
                   <SpotProfileCard
                     spot={spot}
                     bestSeason={bestSeason}
                     facilities={facilities}
-                    className="lg:flex-1"
                   />
                 </aside>
                   {spot.coords ? (

@@ -43,7 +43,10 @@ export function LenisProvider({ children }: { children: ReactNode }) {
     if (prefersReducedMotion() || nativeTouch) return;
 
     const instance = new Lenis({
-      duration: 1.1, // calm, high-end momentum (not floaty, not abrupt)
+      // 1.1 s: calm, high-end momentum (not floaty, not abrupt). Review F11
+      // shortened it to 0.8 s on 2026-12-05; reverted on 2026-12-06 at the
+      // owner's request — the slower glide is the intended feel.
+      duration: 1.1,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // expo-out
       smoothWheel: true, // desktop wheel/trackpad smoothing
       // Touch: keep the OS's native momentum. syncTouch on iOS/Android tends to

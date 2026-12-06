@@ -252,8 +252,8 @@ export default function Landing() {
           <div id="landing-search" className="relative z-modal w-full max-w-content">
             <span data-landing-header-sentinel aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" />
             {/* Mobile pill; hidden (kept in layout) while the sheet is open. At
-                the header line it disappears at once and an inert copy folds
-                into the header lupe (`data-landing-search-fold`, LandingHeader). */}
+                the header line it disappears at once and the header lupe fades
+                in (no fold on phones since 2026-12-06 — desktop only). */}
             <div
               data-landing-search-fold
               className={`sm:hidden ${searchOpen ? "invisible" : ""} ${

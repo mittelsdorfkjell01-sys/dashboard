@@ -725,8 +725,8 @@ test("Info-Locator bleibt statisch und nutzt genau einen schlanken Forecast-Abru
   await locatorRegion.evaluate((element) => element.scrollIntoView({ block: "center" }));
   await expect(page.locator(".swd-locator-map")).toBeVisible();
   await expect(page.locator(".swd-locator-map [data-observation-type]")).toHaveCount(0);
-  // The spot carries a ring with the forecast's current wind (dir 247 → WSW),
-  // the arrowhead on the upwind side; the button names it for screen readers.
+  // The spot carries the inflow fan of the forecast's current wind (dir 247 →
+  // WSW) on the upwind side; the button names it for screen readers.
   const spotMark = page.locator(".swd-locator-spot");
   await expect(spotMark.locator(".swd-locator-wind")).toHaveCount(1);
   await expect(spotMark.locator(".swd-locator-wind")).toHaveCSS("transform", /matrix/);
@@ -777,7 +777,7 @@ test("Info-Hinweise bleiben auf kleinen Displays ohne Seitenüberlauf lesbar", a
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("Aktionen unter der Beschreibung, Hinweise oben im Profil, Ausstattung bündig mit der Galerie", async ({ page }) => {
+test("Aktionen mittig unter der Beschreibung, Profilspalte gleichmäßig verteilt", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockApi(page);
   // From `lg` the collapsed description takes whatever height the column has
@@ -832,23 +832,26 @@ test("Aktionen unter der Beschreibung, Hinweise oben im Profil, Ausstattung bün
   await expect(facilityTable.getByText("Camping")).toHaveCount(0);
   await expect(facilityTable.getByText("Direkt am Deich")).toHaveCount(0);
 
-  // Bottom up: facilities flush with the gallery's foot, the specs directly
-  // above them, the safety notices above the specs.
+  // Evenly spaced (2026-12-06): notices, then the specs, then the facilities,
+  // all inside the gallery's height with room above, between and below.
   const level = profile.getByText("Level", { exact: true });
   const [tableBox, levelBox, hintsBox] = await Promise.all([
     facilityTable.boundingBox(), level.boundingBox(), hintsCard.boundingBox(),
   ]);
   const galleryBottom = collapsedGallery!.y + collapsedGallery!.height;
-  expect(Math.abs(tableBox!.y + tableBox!.height - galleryBottom)).toBeLessThanOrEqual(2);
-  expect(levelBox!.y).toBeLessThan(tableBox!.y);
+  expect(hintsBox!.y).toBeGreaterThan(collapsedGallery!.y + 2);
   expect(hintsBox!.y + hintsBox!.height).toBeLessThanOrEqual(levelBox!.y);
+  expect(levelBox!.y).toBeLessThan(tableBox!.y);
+  expect(tableBox!.y + tableBox!.height).toBeLessThan(galleryBottom - 2);
 
-  // Collapsed, the action row closes the description column on the gallery's
-  // bottom edge; it sits below the text.
-  const description = details.getByText(/Ein vielseitiger Küstenspot/);
-  const [descriptionBox, actionsBox] = await Promise.all([description.boundingBox(), favorite.boundingBox()]);
-  expect(actionsBox!.y).toBeGreaterThanOrEqual(descriptionBox!.y + descriptionBox!.height - 1);
-  expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
+  // Collapsed, the action row stands centred under the description, halfway
+  // between the text block's end ("Mehr anzeigen") and the gallery's foot.
+  const [moreBox, actionsBox, detailsBox] = await Promise.all([more.boundingBox(), favorite.boundingBox(), details.boundingBox()]);
+  const row = details.locator(".spot-actions-row");
+  const rowBox = (await row.boundingBox())!;
+  const rowMid = actionsBox!.y + actionsBox!.height / 2;
+  expect(Math.abs(rowMid - (moreBox!.y + moreBox!.height + galleryBottom) / 2)).toBeLessThanOrEqual(3);
+  expect(Math.abs(rowBox.x + rowBox.width / 2 - (detailsBox!.x + detailsBox!.width / 2))).toBeLessThanOrEqual(2);
 
   await more.click();
   const less = details.getByRole("button", { name: "Weniger anzeigen" });

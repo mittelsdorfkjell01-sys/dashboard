@@ -79,14 +79,21 @@ function poiElement(poi: MapPoi): HTMLButtonElement {
 
 const COMPASS_KEYS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"] as const;
 
-/** The ring around the page's own spot: a circle with one arrowhead on it,
- *  sitting on the side the wind comes FROM and pointing in at the spot, the
- *  way the wind blows (2026-12-05). `dir` is the forecast summary's current
- *  hour, meteorological "comes from" degrees. */
+/** The inflow fan around the page's own spot (variant C, chosen 2026-12-06;
+ *  replaces the 2026-12-05 ring with one arrowhead): a soft slate sector of
+ *  ±24° on the side the wind comes FROM, fading out towards the spot, closed
+ *  by a thin white arc. A spread, not a single degree — the forecast direction
+ *  is a reading with some width, and the fan says so without a number. Drawn
+ *  pointing north and rotated by `dir`, the forecast summary's current hour in
+ *  meteorological "comes from" degrees. No centre line (owner's call). */
 const WIND_RING_SVG =
-  '<svg viewBox="0 0 88 88" width="88" height="88" aria-hidden="true">' +
-  '<circle cx="44" cy="44" r="34" fill="none" stroke="#FFFFFF" stroke-width="2"/>' +
-  '<path d="M44 21 L36.5 5 L51.5 5 Z" fill="#2F475A" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round"/>' +
+  '<svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">' +
+  '<defs><linearGradient id="swd-locator-wind-fan" gradientUnits="userSpaceOnUse" x1="100" y1="8" x2="100" y2="100">' +
+  '<stop offset="0" stop-color="#2F475A" stop-opacity="0.55"/>' +
+  '<stop offset="1" stop-color="#2F475A" stop-opacity="0"/>' +
+  "</linearGradient></defs>" +
+  '<path d="M100 100 L62.58 15.95 A92 92 0 0 1 137.42 15.95 Z" fill="url(#swd-locator-wind-fan)"/>' +
+  '<path d="M62.58 15.95 A92 92 0 0 1 137.42 15.95" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>' +
   "</svg>";
 
 function applyWindRing(button: HTMLElement, dir: number | null | undefined, name: string) {

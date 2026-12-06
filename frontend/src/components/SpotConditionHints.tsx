@@ -17,8 +17,8 @@ import { t } from "i18next";
  *   1. The warnings (editorial safety notice, offshore wind) lead — each one
  *      factual sentence, marked by a single red hazard glyph. No grading, no
  *      traffic light, no per-line source label, and no word "Sicherheit" over
- *      the top: the glyph already says it. Small type on a narrow measure, so
- *      it reads as a note, not as a second paragraph.
+ *      the top: the glyph already says it. Set like the description (14px,
+ *      relaxed leading) since 2026-12-06, so it is read, not skimmed.
  *   2. The plain readings — air and water — follow, set apart and a step
  *      larger, because they are what people come to look up.
  *   3. The forecast's validity is folded away behind a small marker in the
@@ -79,13 +79,18 @@ export default function SpotConditionHints({
                   against the element's own font size; on a wrapper it would be
                   read at the inherited 14px, three times wider than meant. */}
               <div className={`flex min-w-0 gap-2 ${indent}`}>
+                {/* mt-1 centres the 15px glyph on the first 14px line at
+                    `leading-relaxed`. */}
                 <SafetyIcon
                   aria-hidden
                   width={15}
                   height={15}
-                  className="mt-px shrink-0 text-danger"
+                  className="mt-1 shrink-0 text-danger"
                 />
-                <p className="min-w-0 max-w-[46ch] text-micro leading-snug text-ink-soft">
+                {/* Same size, leading and ink as the spot description
+                    (2026-12-06): the notice is read as text, not as fine
+                    print. Before, it was 10px on a 46ch measure. */}
+                <p className="min-w-0 max-w-measure text-ui leading-relaxed text-ink-soft">
                   {hint.sentence}
                 </p>
               </div>
@@ -96,8 +101,7 @@ export default function SpotConditionHints({
 
       {cells.length > 0 && (
         /* Set apart from the warning above: these are plain readings of the
-           place, not a caution, and at 12px they are the most legible thing in
-           the block — which is right, because they are what gets looked up. */
+           place, not a caution: label + 12px reading, a quick reference. */
         <dl className={`mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-1 ${indent}`}>
           {cells.map((cell) => (
             <div key={cell.id} className="flex min-w-0 items-baseline gap-1.5">
