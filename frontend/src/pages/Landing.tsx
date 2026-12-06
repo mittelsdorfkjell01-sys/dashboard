@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import LandingHeader from "../components/LandingHeader";
 import LandingHero from "../components/LandingHero";
@@ -9,7 +9,6 @@ import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
 import LandingFilters from "../components/LandingFilters";
 import { useLandingSpots, useSpots } from "../lib/hooks";
-import { MapIcon } from "../lib/icons";
 import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
@@ -37,7 +36,8 @@ const PublicMap = lazy(() => import("../public-map/PublicMap"));
 
 /**
  * The site's one map, embedded on the landing page (2026-12-02): all spots,
- * with Spots / Wind / Wellen. MapLibre and its tiles are heavy, so the map
+ * Spots only and without the mode switch since 2026-12-06 (before Spots /
+ * Wind / Wellen). MapLibre and its tiles are heavy, so the map
  * only mounts once its frame comes near the viewport; until then the frame
  * holds its height, so nothing below jumps.
  */
@@ -64,7 +64,7 @@ function LandingMap({ title }: { title: string }) {
       >
         {near ? (
           <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
-            <PublicMap embedded={{}} />
+            <PublicMap embedded={{ spotsOnly: true }} />
           </Suspense>
         ) : (
           <div className="h-full w-full bg-band" />
@@ -310,36 +310,23 @@ export default function Landing() {
             ) : (
               <span aria-hidden />
             )}
-            <div className="flex items-center gap-2">
-              {showRows && currentRecommendationsVisible && (
-                <Link
-                  to={spotMapHref()}
-                  state={{ from }}
-                  aria-label={t("search.openMap")}
-                  className="hidden min-h-11 shrink-0 items-center gap-2 px-2 text-body font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70 lg:inline-flex"
-                >
-                  <MapIcon className="text-lead" />
-                  <span className="hidden sm:inline">{t("recommendations.map")}</span>
-                </Link>
-              )}
-              <LandingFilters
-                sort={sortMode}
-                onSort={setSortMode}
-                sport={filterSport}
-                onSport={setFilterSport}
-                level={filterLevel}
-                onLevel={setFilterLevel}
-                resultCount={filterResultCount}
-                showPersonalization={Boolean(user)}
-                ignorePersonalization={ignorePersonalization}
-                onIgnorePersonalization={setIgnorePersonalization}
-                onReset={() => {
-                  setSortMode("recommended");
-                  setFilterSport("");
-                  setFilterLevel("");
-                }}
-              />
-            </div>
+            <LandingFilters
+              sort={sortMode}
+              onSort={setSortMode}
+              sport={filterSport}
+              onSport={setFilterSport}
+              level={filterLevel}
+              onLevel={setFilterLevel}
+              resultCount={filterResultCount}
+              showPersonalization={Boolean(user)}
+              ignorePersonalization={ignorePersonalization}
+              onIgnorePersonalization={setIgnorePersonalization}
+              onReset={() => {
+                setSortMode("recommended");
+                setFilterSport("");
+                setFilterLevel("");
+              }}
+            />
           </div>
 
           {showRows && (

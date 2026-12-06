@@ -134,7 +134,7 @@ test("landing hides recommendation categories that cannot be loaded", async ({ p
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
 });
 
-test("landing filter opens centred in the viewport and fades without Land", async ({ page }, testInfo) => {
+test("landing filter grows out of its icon into the centre, without Land", async ({ page }, testInfo) => {
   await mockPublicApi(page);
   await page.goto("/");
   const trigger = page.getByRole("button", { name: "Filter" });
@@ -144,6 +144,19 @@ test("landing filter opens centred in the viewport and fades without Land", asyn
 
   const dialog = page.getByRole("dialog", { name: "Filter" });
   await expect(dialog).toBeVisible();
+  // Grows out of the icon (2026-12-06, before a plain fade): the resting
+  // card carries the offset back to the icon's centre for its start and end.
+  await expect(page.locator(".swd-modal")).toHaveAttribute("data-motion", "origin");
+  await expect(dialog).toHaveCSS("transform", "none");
+  const from = (await trigger.boundingBox())!;
+  const offset = await dialog.evaluate((node) => {
+    const card = node as HTMLElement;
+    return {
+      x: parseFloat(card.style.getPropertyValue("--swd-origin-x")),
+      y: parseFloat(card.style.getPropertyValue("--swd-origin-y")),
+      s: parseFloat(card.style.getPropertyValue("--swd-origin-s")),
+    };
+  });
   // Order: Reihenfolge → Sportart → Level; Land is gone.
   await expect(dialog.locator("legend")).toHaveText(["Reihenfolge", "Sportart", "Level"]);
   await expect(dialog.getByText("Land", { exact: true })).toHaveCount(0);
@@ -156,8 +169,10 @@ test("landing filter opens centred in the viewport and fades without Land", asyn
   expect(area.height).toBe(viewportHeight);
   expect(Math.abs(box.x + box.width / 2 - (area.x + area.width / 2))).toBeLessThan(2);
   expect(Math.abs(box.y + box.height / 2 - viewportHeight / 2)).toBeLessThan(2);
-  // "Blende": opacity only, no grow transform on the card.
-  await expect(dialog).toHaveCSS("transform", "none");
+  expect(Math.abs(box.x + box.width / 2 + offset.x - (from.x + from.width / 2))).toBeLessThan(2);
+  expect(Math.abs(box.y + box.height / 2 + offset.y - (from.y + from.height / 2))).toBeLessThan(2);
+  expect(offset.s).toBeGreaterThan(0);
+  expect(offset.s).toBeLessThan(0.3);
 
   await dialog.getByRole("button", { name: "A – Z" }).click();
   await expect(dialog.getByRole("button", { name: "A – Z" })).toHaveAttribute("aria-pressed", "true");

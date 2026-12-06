@@ -162,17 +162,14 @@ test("search is the filled-action exception and loads regions on demand", async 
 
   await page.goto("/");
 
-  // The hero search entry is the landing's one filled affordance; the map
-  // entry beside "Aktuelle Top Spots" stays a ghost link.
+  // The hero search entry is the landing's one filled affordance. The map
+  // link beside the filter is gone since 2026-12-06 (the map sits on the page).
   const heroSearch = page
     .locator("#landing-search")
     .getByRole("button", { name: "Jetzt suchen" });
   await expect(heroSearch).toBeVisible();
-
-  const mapBackground = await page
-    .getByRole("link", { name: "Karte öffnen" })
-    .evaluate((node) => getComputedStyle(node).backgroundColor);
-  expect(mapBackground).toBe("rgba(0, 0, 0, 0)");
+  await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Karte öffnen" })).toHaveCount(0);
 
   // Regions are only fetched once the search is actually opened.
   expect(regionCalls).toBe(0);
@@ -186,4 +183,12 @@ test("search is the filled-action exception and loads regions on demand", async 
   expect(submitBackground).not.toBe("rgba(0, 0, 0, 0)");
 
   await expect.poll(() => regionCalls).toBe(1);
+  await page.keyboard.press("Escape");
+
+  // The map further down is Spots only, without the Spots/Wind/Wellen switch.
+  const landingMap = page.locator(".swd-pm.is-embedded");
+  await page.getByRole("region", { name: "Karte", exact: true }).scrollIntoViewIfNeeded();
+  await expect(landingMap).toBeVisible();
+  await expect(landingMap).toHaveClass(/is-spots/);
+  await expect(landingMap.getByRole("group", { name: "Kartenmodus" })).toHaveCount(0);
 });

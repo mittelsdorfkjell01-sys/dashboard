@@ -764,8 +764,16 @@ html { -webkit-tap-highlight-color: transparent; }
 .swd-modal[data-shown="true"] > [role="dialog"] { transform: none; transition-duration: var(--sw-dur-base); }
 .swd-modal:not([data-shown="true"]) { pointer-events: none; }
 .swd-modal[data-motion="fade"] > [role="dialog"] { transform: none; }
+/* Grows out of its trigger into the centre and back (Modal motion="origin",
+   the landing filter since 2026-12-06). Variables are set by Modal. */
+.swd-modal[data-motion="origin"] > [role="dialog"] {
+  transform: translate(var(--swd-origin-x, 0px), var(--swd-origin-y, 0px)) scale(var(--swd-origin-s, 0.96));
+  transform-origin: center;
+}
+.swd-modal[data-motion="origin"][data-shown="true"] > [role="dialog"] { transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .swd-modal > [role="dialog"] { transform: none; }
+  .swd-modal > [role="dialog"],
+  .swd-modal[data-motion="origin"] > [role="dialog"] { transform: none; }
 }
 
 /* Photo reveal (lib/useImageReveal): fades in and settles from 1.04 once

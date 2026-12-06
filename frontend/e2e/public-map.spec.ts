@@ -114,8 +114,10 @@ test("the drawn spots are reachable by keyboard through a list that shows only o
   await expect(button).toHaveAttribute("aria-pressed", "true");
 });
 
-test("a tap on a group of spots zooms in until it splits", async ({ page }) => {
-  // Two spots a few kilometres apart are one group from far out.
+test("a tap on a group of spots flies in close, like a tap on one spot", async ({ page }) => {
+  // Two spots a few kilometres apart are one group from far out. Since
+  // 2026-12-06 the tap flies to where both just fit (at most the single-spot
+  // zoom), not only to where the group splits (shared zoom 8).
   await mockBackend(page, undefined, true, { validTimes: HOURS });
   const near = (id: string, name: string, lat: number, lon: number) => ({
     id, slug: name.toLowerCase().replace(" ", "-"), name, region_id: null, region_name: "Region A", region_country: "DE",
@@ -130,6 +132,8 @@ test("a tap on a group of spots zooms in until it splits", async ({ page }) => {
   await group.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "2 Spots. Heranzoomen" })).toHaveCount(0, { timeout: 8000 });
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get("z")), { timeout: 8000 }).toBeGreaterThanOrEqual(10);
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get("z"))).toBeLessThanOrEqual(12);
 });
 
 test("on the wind map a spot puts \"Zum Spot\" (Daten) into the tile, and a tap on an hour moves the clock", async ({ page }) => {

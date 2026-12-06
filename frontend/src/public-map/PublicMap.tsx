@@ -34,7 +34,7 @@ import ModeSwitch from "./ModeSwitch";
 import SpotBar from "./SpotBar";
 import { spotValue } from "./spotValue";
 import SpotKeyList from "./SpotKeyList";
-import { clusterZoom, installSpotLayers, spotMarkAt, updateSpotLayers, type SpotLayerState, type SpotMark } from "./spotLayers";
+import { clusterCamera, installSpotLayers, spotMarkAt, updateSpotLayers, type SpotLayerState, type SpotMark } from "./spotLayers";
 import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_FONT } from "./spotImages";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
 import MapPins from "./MapPins";
@@ -143,8 +143,9 @@ export default function PublicMap({ embedded }: {
   /** Docked inside a page (results, region, landing): starts on Spots with
    *  the mode switch (2026-12-02, before Spots only), no back button or
    *  search, and it never writes the URL. Without a camera it frames the
-   *  whole catalogue (the landing page). */
-  embedded?: { center?: [number, number]; zoom?: number };
+   *  whole catalogue (the landing page). `spotsOnly` (the landing page since
+   *  2026-12-06) keeps it on Spots and hides the mode switch. */
+  embedded?: { center?: [number, number]; zoom?: number; spotsOnly?: boolean };
 } = {}) {
   const goBack = useMapBack();
   const { units } = usePrefs();
@@ -163,7 +164,7 @@ export default function PublicMap({ embedded }: {
   // 2026-12-02; `only=spots` (2026-11-28 to 2026-12-01) is still honoured for
   // links shared in that time.
   const weatherOnly = urlQuery.get("toggle") === "0";
-  const spotsOnly = urlQuery.get("only") === "spots";
+  const spotsOnly = Boolean(embedded?.spotsOnly) || urlQuery.get("only") === "spots";
   if (spotsOnly) initialUrl.current.mode = "spots";
   const hasUrlCamera = useRef(embedded ? Boolean(embedded.center) : urlQuery.has("lat"));
   const initialSpot = useRef(urlQuery.get("spot") ?? undefined);
@@ -618,8 +619,11 @@ export default function PublicMap({ embedded }: {
 
   const zoomToCluster = useCallback(async (mark: Extract<SpotMark, { kind: "cluster" }>) => {
     if (!map) return;
-    const zoom = await clusterZoom(map, mark.clusterId).catch(() => map.getZoom() + 2);
-    map.flyTo({ center: mark.lngLat, zoom, duration: reducedMotion() ? 0 : 900 });
+    // Same flight and the same closest zoom as a tap on one spot (2026-12-06).
+    const maxZoom = Math.max(map.getZoom(), toCanvasZoom(SPOT_FOCUS_ZOOM) + 1);
+    const camera = await clusterCamera(map, mark.clusterId, maxZoom)
+      .catch(() => ({ center: mark.lngLat, zoom: map.getZoom() + 2 }));
+    map.flyTo({ ...camera, duration: reducedMotion() ? 0 : 1400, curve: 1.5 });
   }, [map]);
 
   // --- tap on the map ------------------------------------------------------------

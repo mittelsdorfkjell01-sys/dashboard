@@ -31,9 +31,10 @@ interface LandingFiltersProps {
  * personalisation toggle. "Land" was dropped on 2026-12-04 (owner decision).
  *
  * One surface on every viewport: a dialog centred in the visible screen,
- * whatever the scroll position, that simply fades in and out (variant
- * "Segment + Chips" with motion "Blende", chosen 2026-12-04 over playful
- * bubble animations). It rides on the shared Modal chassis, so focus trap,
+ * whatever the scroll position (variant "Segment + Chips", 2026-12-04). Since
+ * 2026-12-06 it grows out of the filter icon into the centre, over the icon,
+ * and shrinks back into it (Modal motion="origin"; 2026-12-04 to 12-05 a
+ * plain fade). It rides on the shared Modal chassis, so focus trap,
  * Esc, scrim click, scroll lock, inert background and focus return to the
  * trigger come from there. Rendering one surface also keeps clear of the
  * portal outside-click trap the old dropdown + sheet pair had to avoid.
@@ -73,7 +74,8 @@ export default function LandingFilters(props: LandingFiltersProps) {
         open={open}
         onClose={close}
         labelledBy={titleId}
-        motion="fade"
+        motion="origin"
+        origin={triggerRef}
         cardClassName="flex max-h-[min(85svh,40rem)] max-w-sm flex-col rounded-card bg-surface"
       >
         <div className="flex items-center justify-between gap-3 px-5 pb-1 pt-4">
