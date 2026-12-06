@@ -1,5 +1,6 @@
 import { LngLat } from "maplibre-gl";
 import type { ExpressionSpecification, LayerSpecification, Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
+import { FLOOR_DEPTH_CORNERS, FLOOR_DEPTH_URL, FLOOR_SEA_URL } from "./mapFloor";
 import { DEM_URL, GLYPHS_URL, IMAGERY_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../lib/mapTileSources";
 
 /**
@@ -54,6 +55,11 @@ export const GROUND = {
  * between zoom 7 and 10, where its blocks (some hundred metres at the coast)
  * would become visible. Exception left: land below -20 m (Dead Sea, Death
  * Valley) still tints at overview zooms.
+ *
+ * Under it since 2026-12-06 its floor: the deep water baked into one image
+ * (public-map/mapFloor.ts, scripts/build_map_floor.py — keep the colours in
+ * step), there from the start. Where a depth tile has not arrived yet the
+ * floor shows; the tile's opaque tint then covers it with the finer picture.
  */
 const SEA_DEPTH: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
   -6000, "#3B5F7B", -2000, "#4A7391", -200, "#5F8AA6", -60, "#7EA6BE", -20, "rgba(163,194,211,0)"];
@@ -95,21 +101,32 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }):
       { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": "rgba(255,255,255,0.5)", "line-width": 0.8, "line-dasharray": [3, 2] } },
     );
   } else {
-    // Fine heights only where they are drawn: from `DETAIL_FROM` (a 256 px
-    // tile sits one level deeper than the canvas zoom).
-    sources.dem = { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", minzoom: DETAIL_FROM, maxzoom: 12 };
-    // The overview reads the same heights coarser (2026-12-06): drawn at
-    // 512 px the tiles come one level higher — a quarter as many. Depth and
-    // relief use them below `DETAIL_FROM`; zooming out from a spot used to
-    // ask for some 270 fine height tiles and filled in rectangle by rectangle.
+    // Fine heights only where they are drawn: from `DEPTH_DETAIL_FROM` (a
+    // 256 px tile sits one level deeper than the canvas zoom).
+    sources.dem = { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", minzoom: DEPTH_DETAIL_FROM, maxzoom: 12 };
+    // Depth and relief of the overview read the same heights coarser
+    // (2026-12-06): drawn at 512 px the tiles come one level higher — a
+    // quarter as many. Zooming out from a spot used to ask for some 270 fine
+    // height tiles.
     sources[DEM_OVERVIEW] = { type: "raster-dem", tiles: [DEM_URL], tileSize: 512, encoding: "terrarium", maxzoom: DETAIL_FROM };
+    // The floor (2026-12-06): sea and depth, resident from the start.
+    sources[FLOOR_SEA] = { type: "geojson", data: FLOOR_SEA_URL, maxzoom: 10, tolerance: 0.5 };
+    sources[FLOOR_DEPTH] = { type: "image", url: FLOOR_DEPTH_URL, coordinates: FLOOR_DEPTH_CORNERS };
     layers.push(
       { id: "land", type: "background", paint: { "background-color": GROUND.land } },
       // Relief under the water fill, so it shapes the land only.
       ...detailSplit({ id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": "rgba(70,56,36,0.42)", "hillshade-highlight-color": "rgba(255,255,255,0.26)", "hillshade-accent-color": "rgba(0,0,0,0)" } }),
       { id: "green", type: "fill", source: "base", "source-layer": "landcover", filter: classIn("wood", "forest"), paint: { "fill-color": GROUND.wood, "fill-opacity": 0.6 } },
+      // The resident sea under the tiles' exact water: where a tile has not
+      // arrived yet, the sea is there all the same. Shrunk 2 km from every
+      // coast, so it never shows on land; the tiles fill that strip.
+      { id: "floor-sea", type: "fill", source: FLOOR_SEA, paint: { "fill-color": GROUND.water, "fill-antialias": false } },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": GROUND.water } },
-      { id: "depth", type: "color-relief", source: DEM_OVERVIEW, maxzoom: 10, paint: { "color-relief-color": SEA_DEPTH, "color-relief-opacity": SEA_DEPTH_OPACITY } },
+      { id: "floor-depth", type: "raster", source: FLOOR_DEPTH, maxzoom: 10, paint: { "raster-opacity": SEA_DEPTH_OPACITY, "raster-fade-duration": 0, "raster-resampling": "linear" } },
+      // The depth takes the fine heights a level earlier than the relief:
+      // at full strength (zoom 7) the coarse ones drew blocky fjords. The
+      // floor under it keeps that level from loading visibly.
+      ...detailSplit({ id: "depth", type: "color-relief", source: "dem", maxzoom: 10, paint: { "color-relief-color": SEA_DEPTH, "color-relief-opacity": SEA_DEPTH_OPACITY } }, "depth-detail", DEPTH_DETAIL_FROM),
       { id: "coast", type: "line", source: "base", "source-layer": "water", paint: { "line-color": GROUND.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 1] } },
       { id: "road", type: "line", source: "base", "source-layer": "transportation", minzoom: 8, filter: classIn("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": GROUND.road, "line-width": roadWidth(0.6, 8) } },
       { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": GROUND.border, "line-width": 0.8, "line-dasharray": [3, 2] } },
@@ -129,14 +146,18 @@ const RELIEF_OVER_DETAIL = `${NAMES_FROM}-detail`;
 /** The coarse height source of the overview, and the canvas zoom from which
  *  the fine one takes over. */
 export const DEM_OVERVIEW = "dem-overview";
+const FLOOR_SEA = "floor-sea";
+const FLOOR_DEPTH = "floor-depth";
 const DETAIL_FROM = 8;
+const DEPTH_DETAIL_FROM = 7;
 
-/** A hillshade on the coarse heights up to `DETAIL_FROM`, on the fine ones
- *  from there: the first keeps the layer's id, the second gets "-detail". */
-function detailSplit(layer: LayerSpecification & { type: "hillshade" }, detailId = `${layer.id}-detail`): LayerSpecification[] {
+/** A height layer on the coarse heights up to `DETAIL_FROM`, on the fine
+ *  ones from there (until its own maxzoom): the first keeps the layer's id,
+ *  the second gets "-detail". */
+function detailSplit(layer: LayerSpecification & { type: "hillshade" | "color-relief" }, detailId = `${layer.id}-detail`, from = DETAIL_FROM): LayerSpecification[] {
   return [
-    { ...layer, source: DEM_OVERVIEW, maxzoom: DETAIL_FROM },
-    { ...layer, id: detailId, minzoom: DETAIL_FROM },
+    { ...layer, source: DEM_OVERVIEW, maxzoom: from },
+    { ...layer, id: detailId, minzoom: from },
   ];
 }
 

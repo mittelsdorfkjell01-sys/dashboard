@@ -317,11 +317,12 @@ export default function PublicMap({ embedded }: {
     const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); layersRef.current.mask?.resize(); }));
     resize.observe(groundRef.current);
     // Coarser tiles are fetched ahead while the map idles, so zooming out
-    // finds them in the cache (2026-12-02). Land, sea and depth all the way
-    // out, the fine relief two levels, imagery three (2026-12-06).
+    // finds them in the cache (2026-12-02). Sea and depth no longer need it
+    // — the floor carries them (mapFloor.ts) — so the warm-up stays near:
+    // names, borders and relief a few levels out (2026-12-06).
     const stopWarming = warmCoarserTiles(ground, [
-      { id: "base", levels: 12, budget: 160 },
-      { id: DEM_OVERVIEW, levels: 12, budget: 160 },
+      { id: "base", levels: 4, budget: 60 },
+      { id: DEM_OVERVIEW, levels: 3, budget: 60 },
       { id: "dem", levels: 2 },
       { id: "imagery", levels: 3 },
     ], allowsPrefetch);
