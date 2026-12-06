@@ -1,0 +1,288 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "les-mathes-baie-de-bonne-anse",
+        "name": "La Palmyre – Baie de Bonne Anse",
+        "region_slug": "charente-maritime",
+        "location": [
+          -1.1869,
+          45.686
+        ],
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "lagoon"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Kostenloser Parkplatz nahe der Plage de Bonne Anse."
+          },
+          "school": {
+            "available": true,
+            "note": "Die Base Nautique de La Palmyre bietet Windsurfen an."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Bonne Anse",
+            "Baie de Bonne Anse",
+            "Plage de Bonne Anse"
+          ],
+          "description": "Bonne Anse liegt bei La Palmyre an der Mündung der Gironde. Eine breite Sandbank schirmt die Bucht von der Atlantikdünung ab. Bei Wind aus Süd bis West reicht die Wasseroberfläche von glatt bis leicht kabbelig. Bei Ebbe fällt ein Teil der Bucht als Watt trocken. Der Zugang zur Plage de Bonne Anse liegt bei der Wassersportbasis von La Palmyre.",
+          "description_en": "Bonne Anse lies near La Palmyre at the mouth of the Gironde. A broad sandbank shelters the bay from Atlantic swell. In winds from south to west, the water ranges from flat to slightly choppy. At low tide, part of the bay is exposed as mudflats. Access to Plage de Bonne Anse is near the La Palmyre watersports centre.",
+          "safety_notice": "Bei halber Tide kann die Strömung stark sein, und bei Springhochwasser ist der Platz für Kitestarts knapp. Die Seepräfektur Atlantik weist bei gesetzter Markierung getrennte Korridore für Windsurf und Kite aus. Vor dem Start die Bojen und den Verlauf der Hafenzufahrt mit ein- und auslaufenden Booten prüfen.",
+          "safety_notice_en": "Currents can be strong at mid-tide, and there is little room to launch kites at spring high tide. The Atlantic Maritime Prefecture designates separate corridors for windsurfing and kitesurfing when the markers are in place. Before launching, check the buoys and the route of the harbour channel, where boats enter and leave."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/c1/La_baie_de_Bonne_Anse.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:La_baie_de_Bonne_Anse.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Cobber17",
+          "delivery": "hotlinked",
+          "width": 3648,
+          "height": 2736,
+          "focal": {
+            "x": 50,
+            "y": 45
+          },
+          "focal_mobile": {
+            "x": 64,
+            "y": 46
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T16:21:56+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.royanatlantique.fr/plages-charente-maritime/plage-de-bonne-anse-les-mathes/",
+          "title": "Plage de Bonne Anse",
+          "publisher": "Royan Atlantique Tourisme",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Strand und Bucht bei Les Mathes–La Palmyre.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_slug",
+          "url": "https://www.royanatlantique.fr/plages-charente-maritime/plage-de-bonne-anse-les-mathes/",
+          "title": "Plage de Bonne Anse",
+          "publisher": "Royan Atlantique Tourisme",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Charente-Maritime.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.royanatlantique.fr/plages-charente-maritime/plage-de-bonne-anse-les-mathes/",
+          "title": "Plage de Bonne Anse",
+          "publisher": "Royan Atlantique Tourisme",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Offizielle Strandbezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.royanatlantique.fr/plages-charente-maritime/plage-de-bonne-anse-les-mathes/",
+          "title": "Plage de Bonne Anse",
+          "publisher": "Royan Atlantique Tourisme",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Kostenloser Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.royanatlantique.fr/plages-charente-maritime/plage-de-bonne-anse-les-mathes/",
+          "title": "Plage de Bonne Anse",
+          "publisher": "Royan Atlantique Tourisme",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Windsurf und Kitesurf am Strand beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.royanatlantique.fr/plages-charente-maritime/plage-de-bonne-anse-les-mathes/",
+          "title": "Plage de Bonne Anse",
+          "publisher": "Royan Atlantique Tourisme",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Zugang bei der Base Nautique.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.royanatlantique.fr/plages-charente-maritime/plage-de-bonne-anse-les-mathes/",
+          "title": "Plage de Bonne Anse",
+          "publisher": "Royan Atlantique Tourisme",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Zugang bei der Base Nautique.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://mairie-lesmatheslapalmyre.com/wp-content/uploads/2024/04/BM-73-WEB.pdf#page=20",
+          "title": "Base Nautique – Reprise des activités",
+          "publisher": "Gemeinde Les Mathes–La Palmyre",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Vom offenen Atlantik durch Sandbank abgeschirmte Gezeitenbucht an der Girondemündung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://mairie-lesmatheslapalmyre.com/wp-content/uploads/2024/04/BM-73-WEB.pdf#page=20",
+          "title": "Base Nautique – Reprise des activités",
+          "publisher": "Gemeinde Les Mathes–La Palmyre",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Abgeschirmtes Flachwasserrevier mit lokalem Windsurf-Angebot und breit vorgelagertem Sandbankgürtel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://mairie-lesmatheslapalmyre.com/wp-content/uploads/2024/04/BM-73-WEB.pdf#page=20",
+          "title": "Base Nautique – Reprise des activités",
+          "publisher": "Gemeinde Les Mathes–La Palmyre",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Windsurf-Angebot der Base Nautique.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://mairie-lesmatheslapalmyre.com/wp-content/uploads/2024/04/BM-73-WEB.pdf#page=20",
+          "title": "Base Nautique – Reprise des activités",
+          "publisher": "Gemeinde Les Mathes–La Palmyre",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Breite Sandbank schirmt Bucht von der Atlantikdünung ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://mairie-lesmatheslapalmyre.com/wp-content/uploads/2024/04/BM-73-WEB.pdf#page=20",
+          "title": "Base Nautique – Reprise des activités",
+          "publisher": "Gemeinde Les Mathes–La Palmyre",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Breite Sandbank schirmt Bucht von der Atlantikdünung ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.windspot.fr/atlantique-sud/spot/bonne-anse-la-palmyre-les-mathes",
+          "title": "Bonne Anse La Palmyre",
+          "publisher": "WindSpot",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Sportbezogener Orientierungsmarker nahe dem in der Verfügung ausgewiesenen Windsurf-Korridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.windspot.fr/atlantique-sud/spot/bonne-anse-la-palmyre-les-mathes",
+          "title": "Bonne Anse La Palmyre",
+          "publisher": "WindSpot",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Flachwasser bis kurzer Chop in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.windspot.fr/atlantique-sud/spot/bonne-anse-la-palmyre-les-mathes",
+          "title": "Bonne Anse La Palmyre",
+          "publisher": "WindSpot",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Süd bis West, flach bis kleiner Chop, Watt bei Ebbe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.windspot.fr/atlantique-sud/spot/bonne-anse-la-palmyre-les-mathes",
+          "title": "Bonne Anse La Palmyre",
+          "publisher": "WindSpot",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Süd bis West, flach bis kleiner Chop, Watt bei Ebbe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.windspot.fr/atlantique-sud/spot/bonne-anse-la-palmyre-les-mathes",
+          "title": "Bonne Anse La Palmyre",
+          "publisher": "WindSpot",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Starke Strömung bei halber Tide und wenig Platz für Kitestart bei Springhochwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.windspot.fr/atlantique-sud/spot/bonne-anse-la-palmyre-les-mathes",
+          "title": "Bonne Anse La Palmyre",
+          "publisher": "WindSpot",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Starke Strömung bei halber Tide und wenig Platz für Kitestart bei Springhochwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/arretes/02aea5bc67211acf7c765262962de0c9.pdf#page=2",
+          "title": "Arrêté maritime 2025/072, art. 2–3",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Windsurf- und Kite-Korridore in amtlichen WGS84-Koordinaten geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/arretes/02aea5bc67211acf7c765262962de0c9.pdf#page=2",
+          "title": "Arrêté maritime 2025/072, art. 2–3",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Bei gesetzter Markierung getrennte Korridore für Windsurf und aérotractée.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/arretes/02aea5bc67211acf7c765262962de0c9.pdf#page=2",
+          "title": "Arrêté maritime 2025/072, art. 2–3",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Bei gesetzter Markierung getrennte Korridore für Windsurf und aérotractée.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://mairie-lesmatheslapalmyre.com/wp-content/uploads/2025/07/REG_2023_121-Baignade-et-activites-nautiques.pdf#page=2",
+          "title": "Arrêté municipal REG_2023_121, art. 2, 4 et 10",
+          "publisher": "Gemeinde Les Mathes–La Palmyre",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Kommunaler Erlass unterscheidet Sportkorridore und bezeichnet die Hafenzufahrt separat.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://mairie-lesmatheslapalmyre.com/wp-content/uploads/2025/07/REG_2023_121-Baignade-et-activites-nautiques.pdf#page=2",
+          "title": "Arrêté municipal REG_2023_121, art. 2, 4 et 10",
+          "publisher": "Gemeinde Les Mathes–La Palmyre",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Kommunaler Erlass unterscheidet Sportkorridore und bezeichnet die Hafenzufahrt separat.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:La_baie_de_Bonne_Anse.JPG",
+          "title": "La baie de Bonne Anse",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T16:21:56+01:00",
+          "note": "Historische Übersicht der Bucht. Originaldatei geöffnet. Cobber17, CC BY-SA 3.0. Beide Ausschnitte setzen Bucht und Sandbank in den Mittelpunkt.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

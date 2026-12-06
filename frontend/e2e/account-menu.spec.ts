@@ -1,9 +1,10 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /**
- * The burger menu (a drawer since 2026-11-27, "Schublade mit Fotokopf"):
- *  • it slides in from the left and covers the whole page; Escape or the
- *    close glyph closes it,
+ * The burger menu (a panel at the burger since 2026-12-06):
+ *  • it opens right under the burger, a little wider than the old dropdown,
+ *    and the burger turns into a cross; the cross, Escape or a tap outside
+ *    close it,
  *  • the lower edge of its photo head shows who you are — name and sports — or a
  *    welcome with sign-in,
  *  • its rows: Favoriten, Besuchte Spots, Reiseplaner, Mein Setup (signed
@@ -19,10 +20,13 @@ const OPEN = /Kontomenü/;
 
 const rowTops = (sheet: Locator) =>
   sheet.evaluate((el) => {
+    // Relative to the panel: it hangs from the header, which may settle
+    // anew when the language changes; the rows inside must not move.
+    const top = el.getBoundingClientRect().y;
     const tops: Record<string, number> = {};
     el.querySelectorAll("button, a, input").forEach((node) => {
       const label = (node.textContent || "").trim().slice(0, 20) || node.tagName;
-      tops[label] = Math.round(node.getBoundingClientRect().y);
+      tops[label] = Math.round(node.getBoundingClientRect().y - top);
     });
     return tops;
   });
@@ -31,6 +35,9 @@ const rowTops = (sheet: Locator) =>
  *  Match the API path only: a glob like `**\/account/**` also catches the dev
  *  server's own module `/src/pages/account/…` and breaks the page. */
 async function account(page: Page, user: Record<string, unknown> | null) {
+  // A real sign-in sets the readable CSRF cookie with the session; without
+  // it the app knows there is no session and does not ask /account/me.
+  if (user) await page.context().addCookies([{ name: "swd_csrf", value: "e2e", domain: "127.0.0.1", path: "/" }]);
   await page.route((url) => url.pathname.startsWith("/account/"), (route) => {
     const headers = {
       "access-control-allow-origin": route.request().headers()["origin"] ?? "*",
@@ -65,11 +72,17 @@ test("the menu rows keep their place when the language changes", async ({ page }
   await page.goto("/");
   await page.getByRole("button", { name: OPEN }).first().click();
   const sheet = page.getByRole("dialog");
-  await expect(sheet).toBeVisible();
+  await expect(sheet).toHaveAttribute("data-shown", "true");
+  // Measure once it has settled (it scales in from 97% over 150ms).
+  await page.waitForTimeout(250);
 
   const german = await rowTops(sheet);
   await sheet.getByRole("button", { name: /Sprache/ }).click();
   await expect(sheet.getByRole("link", { name: "Sign in" })).toBeVisible();
+  // The language lives in the URL, so the menu opens anew on the English
+  // page; measure once that has settled too.
+  await expect(sheet).toHaveAttribute("data-shown", "true");
+  await page.waitForTimeout(250);
   const english = await rowTops(sheet);
 
   expect(english["Darkmode"]).toBe(german["Darkmode"]);
@@ -93,8 +106,7 @@ test("signed out: welcome and sign-in on the photo, the open rows, the spot tile
   for (const [upper, lower] of [[signIn, help], [help, contact], [contact, suggest], [suggest, darkmode]]) {
     expect(upper.y).toBeLessThan(lower.y);
   }
-  // Sign-in sits on the top half of the photo; the spot tile is taller than a row.
-  expect(signIn.y).toBeLessThan(150);
+  // The spot tile is taller than a row.
   expect(suggest.height).toBeGreaterThan(contact.height + 10);
 
   // Gone since 2026-11-27: the search, the wind map, the account rows.
@@ -116,8 +128,8 @@ test("signed in: name and sports in the photo head, the rider's own rows first",
   await expect(head).toBeVisible();
   await expect(head).toContainText("Kitesurfen");
   await expect(head).toHaveAttribute("href", "/konto/profil");
-  // At the lower edge of the photo, under the close glyph's row.
-  expect((await head.boundingBox())!.y).toBeGreaterThan(70);
+  // At the lower edge of the photo, below the panel's top.
+  expect((await head.boundingBox())!.y).toBeGreaterThan((await sheet.boundingBox())!.y + 30);
 
   const names = (await sheet.locator("nav a").allInnerTexts()).map((name) => name.trim());
   expect(names).toEqual(["Mein Setup", "Favoriten", "Besuchte Spots", "Einstellungen", "Reiseplaner", "Daten & Fragen", "Kontakt"]);
@@ -127,21 +139,38 @@ test("signed in: name and sports in the photo head, the rider's own rows first",
   await expect(sheet.getByRole("button", { name: "Abmelden" })).toHaveCount(0);
 });
 
-test("the drawer slides in from the left over the whole page; Escape and the close glyph close it", async ({ page }) => {
+test("the menu opens at the burger, which turns into a cross; cross, Escape and a tap outside close it", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: OPEN }).first().click();
+  const burger = page.getByRole("button", { name: OPEN }).first();
+  const burgerBox = (await burger.boundingBox())!;
+  await burger.click();
   const sheet = page.getByRole("dialog");
   await expect(sheet).toBeVisible();
-  await expect.poll(async () => Math.round((await sheet.boundingBox())!.x)).toBe(0);
-  expect(Math.round((await sheet.boundingBox())!.width)).toBe(390);
+  const box = (await sheet.boundingBox())!;
+  // Right under the burger, not the whole page: 12px clear of both screen
+  // edges, its right edge at or right of the burger's.
+  expect(box.y).toBeGreaterThan(burgerBox.y + burgerBox.height - 1);
+  expect(box.x).toBeGreaterThanOrEqual(11);
+  expect(box.x + box.width).toBeLessThanOrEqual(390 - 11);
+  expect(box.x + box.width).toBeGreaterThanOrEqual(burgerBox.x + burgerBox.width - 1);
+  expect(box.width).toBeGreaterThan(330);
 
+  // The burger is now the cross.
+  const cross = page.getByRole("button", { name: "Menü schließen" });
+  await expect(cross).toHaveAttribute("aria-expanded", "true");
+  await expect(cross.locator('[data-open="true"]')).toHaveCount(1);
+  await cross.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: OPEN }).first().locator('[data-open="false"]')).toHaveCount(1);
+
+  await page.getByRole("button", { name: OPEN }).first().click();
+  await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
 
   await page.getByRole("button", { name: OPEN }).first().click();
   await expect(page.getByRole("dialog")).toBeVisible();
-  await page.waitForTimeout(350);
-  await page.getByRole("dialog").getByRole("button", { name: "Menü schließen" }).click();
+  await page.mouse.click(20, 700);
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
@@ -186,9 +215,9 @@ test("the sign-in page and the footer still link the Impressum", async ({ page }
 test("the switch thumb stretches over: leading edge first, trailing edge after", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: OPEN }).first().click();
-  // The drawer slides in (300ms); press once it is in place.
-  await expect(page.locator(".swd-drawer")).toHaveAttribute("data-shown", "true");
-  await page.waitForTimeout(350);
+  // The panel fades in (150ms); press once it is in place.
+  await expect(page.getByRole("dialog")).toHaveAttribute("data-shown", "true");
+  await page.waitForTimeout(200);
   const row = page.getByRole("dialog").getByRole("switch").first();
   const thumb = row.locator('[data-part="switch-thumb"]');
   const fill = row.locator('[data-part="switch-fill"]');

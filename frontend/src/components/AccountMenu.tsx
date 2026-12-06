@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
-import { createPortal } from "react-dom";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { MenuIcon, UserIcon, CloseIcon } from "../lib/icons";
+import { UserIcon } from "../lib/icons";
 import { useAuth } from "../context/AuthContext";
 import { initialsOf } from "../lib/initials";
 import { sportLabel } from "../lib/labels";
@@ -12,8 +11,8 @@ import { consumeAccountMenuRequest } from "../lib/accountMenuReturn";
 import { usePresence } from "../lib/usePresence";
 import type { PlainTranslationKey } from "../lib/i18n";
 
-/** The drawer slides in over 300ms and out over 200ms (index.css `.swd-drawer`). */
-const MENU_CLOSE_MS = 200;
+/** The menu fades and settles in over 150ms and out over 120ms (index.css `.swd-menu-pop`). */
+const MENU_CLOSE_MS = 120;
 
 type Icon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -48,11 +47,10 @@ const NAV: NavItem[] = [
 ];
 
 /**
- * The burger menu shared by every public header (redesigned 2026-11-27, "A ·
- * Schublade mit Fotokopf", style "1 · Hell und luftig"): a drawer that slides
- * in from the left and covers the whole page, on phones and desktops alike,
- * while the page behind recedes ("B · Seite tritt zurück", see the effect in
- * Drawer and `.swd-page-recede`).
+ * The burger menu shared by every public header. Since 2026-12-06 it is a
+ * panel that opens right at the burger again (as before the full-page drawer
+ * of 2026-11-27), only a little larger than the old dropdown; the burger
+ * itself turns into a cross while it is open and closes it.
  *
  *   1. a photo head with, at its lower edge: who you are — initials, name and
  *      sports — leading to the profile; signed out a welcome and sign-in,
@@ -61,9 +59,9 @@ const NAV: NavItem[] = [
  *   3. a dashed tile to suggest a spot, like an empty place to fill,
  *   4. at the foot: the two display switches (dark mode, language).
  *
- * Signing out moved to the settings page. Focus is trapped while open, the
- * body does not scroll, Escape or the close glyph closes it, and
- * focus returns to the burger.
+ * Signing out lives on the settings page. Focus moves into the panel and is
+ * kept there; Escape, a tap outside or the cross closes it, and focus
+ * returns to the burger.
  */
 export default function AccountMenu({
   bareOnMobile = false,
@@ -95,43 +93,78 @@ export default function AccountMenu({
     if (consumeAccountMenuRequest()) setOpen(true);
   }, [location.key]);
 
-  // Stable on purpose: the drawer's open effect depends on it.
+  // Stable on purpose: the panel's open effect depends on it.
   const close = useCallback(() => setOpen(false), []);
-  const drawer = usePresence(open, MENU_CLOSE_MS);
+  const panel = usePresence(open, MENU_CLOSE_MS);
+
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // A tap or click anywhere outside the burger and its panel closes the menu.
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
 
   return (
-    <div className="relative">
+    <div ref={rootRef} className="relative">
       <button
         ref={triggerRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={t("menu.trigger")}
+        aria-label={t(open ? "menu.close" : "menu.trigger")}
         className={`flex h-11 w-11 items-center justify-center p-0 text-ink transition-opacity hover:opacity-60 sm:w-auto sm:gap-2.5 sm:px-2 ${bareOnMobile ? "max-sm:justify-end" : ""} ${onHero ? "on-hero-ink" : ""}`}
       >
-        <MenuIcon className="text-lead" />
+        <BurgerGlyph open={open} className="text-lead" />
         <span className="hidden h-7 w-7 place-items-center sm:grid">
           <UserIcon className="text-body" />
         </span>
       </button>
 
-      {drawer.mounted && <Drawer shown={drawer.shown} leaving={!open} onClose={close} returnFocusRef={triggerRef} />}
+      {panel.mounted && <MenuPanel shown={panel.shown} leaving={!open} onClose={close} returnFocusRef={triggerRef} />}
     </div>
+  );
+}
+
+/** The burger: three lines that fold into a cross while the menu is open
+ *  (the outer two turn about the centre, the middle one fades). */
+function BurgerGlyph({ open, className }: { open: boolean; className?: string }) {
+  return (
+    <svg
+      width="1em"
+      height="1em"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      aria-hidden="true"
+      data-open={open}
+      className={`swd-burger ${className ?? ""}`}
+    >
+      <path d="M4 7h16" data-line="top" />
+      <path d="M4 12h16" data-line="mid" />
+      <path d="M4 17h16" data-line="bottom" />
+    </svg>
   );
 }
 
 const ROW_FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink";
 
-function Drawer({
+function MenuPanel({
   shown,
   leaving,
   onClose,
   returnFocusRef,
 }: {
   shown: boolean;
-  /** Closing: the drawer is still sliding out and must not take taps. */
+  /** Closing: the panel is still fading out and must not take taps. */
   leaving: boolean;
   onClose: () => void;
   returnFocusRef: React.RefObject<HTMLButtonElement | null>;
@@ -140,26 +173,25 @@ function Drawer({
   const { user } = useAuth();
   const location = useLocation();
   const panelRef = useRef<HTMLDivElement>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
   // Read through a ref so the effect below runs once per opening.
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
 
   useEffect(() => {
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const trigger = returnFocusRef.current;
-    closeRef.current?.focus();
+    panelRef.current?.querySelector<HTMLElement>("a[href],button:not([disabled])")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         onCloseRef.current();
         return;
       }
       if (e.key !== "Tab") return;
-      const focusables = panelRef.current?.querySelectorAll<HTMLElement>(
+      // The burger (now the cross) is part of the loop, so it can close too.
+      const inPanel = panelRef.current?.querySelectorAll<HTMLElement>(
         'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])',
       );
-      if (!focusables || focusables.length === 0) return;
+      if (!inPanel || inPanel.length === 0) return;
+      const focusables = trigger ? [trigger, ...inPanel] : [...inPanel];
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (e.shiftKey && document.activeElement === first) {
@@ -172,73 +204,56 @@ function Drawer({
     };
     document.addEventListener("keydown", onKey);
     return () => {
-      document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKey);
-      trigger?.focus();
+      // Only pull focus back when it was lost with the panel (Escape, a
+      // link) — not from wherever a tap outside put it.
+      if (!document.activeElement || document.activeElement === document.body) {
+        trigger?.focus();
+      }
     };
   }, [returnFocusRef]);
 
-  // "B · Seite tritt zurück" (2026-11-27): while the drawer is out, the page
-  // behind shrinks a little, rounds its corners and sinks onto a dark ground.
-  // Only the visible screen is clipped (xywh at the scroll position), so the
-  // corners show wherever the visitor has scrolled to.
-  useEffect(() => {
-    const root = document.getElementById("root");
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    root.style.setProperty("--recede-y", `${window.scrollY}px`);
-    root.classList.add("swd-page-recede");
-    // The dark ground is its own layer behind the page, not the body colour:
-    // that would also tint the desktop scrollbar gutter beside the drawer.
-    const ground = document.createElement("div");
-    ground.className = "swd-page-recede-ground";
-    ground.setAttribute("aria-hidden", "true");
-    document.body.prepend(ground);
-    return () => {
-      root.classList.remove("swd-page-recede");
-      root.removeAttribute("data-receded");
-      root.style.removeProperty("--recede-y");
-      ground.remove();
+  // Hang the panel from the burger's right edge, but keep 12px clear of both
+  // screen edges: on phones the burger sits further in than the panel is
+  // narrow, and the panel would otherwise run off the left side.
+  useLayoutEffect(() => {
+    const place = () => {
+      const panel = panelRef.current;
+      const anchor = panel?.offsetParent;
+      if (!panel || !anchor) return;
+      const right = anchor.getBoundingClientRect().right;
+      const margin = 12;
+      const shift = Math.max(0, margin - (right - panel.offsetWidth));
+      panel.style.right = `${-shift}px`;
     };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
   }, []);
-  useEffect(() => {
-    const root = document.getElementById("root");
-    if (root?.classList.contains("swd-page-recede")) root.dataset.receded = String(shown && !leaving);
-  }, [shown, leaving]);
 
   const here = location.pathname + location.search;
   const signInHref = `/anmelden?redirect=${encodeURIComponent(here)}`;
   const rows = NAV.filter((item) => !item.signedIn || user);
   const sports = user?.preferences?.sports ?? [];
 
-  return createPortal(
-    <div className="swd-drawer fixed inset-0 z-menu" data-shown={shown} data-leaving={leaving}>
-      {/* The dimmed page: a tap on it closes the menu. */}
-      <button type="button" tabIndex={-1} aria-hidden="true" onClick={onClose} className="swd-drawer-scrim absolute inset-0 cursor-default" />
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={t("menu.trigger")}
-        className="swd-drawer-panel absolute inset-y-0 left-0 flex w-screen flex-col overflow-y-auto overscroll-contain bg-page shadow-float"
-      >
+  return (
+    <div
+      ref={panelRef}
+      role="dialog"
+      aria-label={t("menu.trigger")}
+      data-shown={shown}
+      data-leaving={leaving}
+      className="swd-menu-pop absolute right-0 top-[calc(100%+0.5rem)] z-menu flex max-h-[calc(100svh-5rem)] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-y-auto overscroll-contain rounded-card bg-surface shadow-float ring-1 ring-line"
+    >
         {/* Photo head: who you are, or a welcome with sign-in, at the lower
             edge of the photo. The photo is the house wave (the sign-in
             page's), darkened toward its foot so the white type reads without
             any shadow on the letters. */}
-        <div className="relative flex min-h-40 shrink-0 flex-col justify-end overflow-hidden px-5 pb-5 pt-[max(3.5rem,calc(env(safe-area-inset-top)+3rem))]">
+        <div className="relative flex min-h-32 shrink-0 flex-col justify-end overflow-hidden px-5 pb-4 pt-10">
           <img src="/hero-auth-640.webp" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
           <span aria-hidden="true" className="swd-drawer-photo-shade absolute inset-0" />
-          <button
-            ref={closeRef}
-            type="button"
-            onClick={onClose}
-            aria-label={t("menu.close")}
-            className="back-glyph back-glyph-on-photo absolute right-2 top-[max(0.5rem,env(safe-area-inset-top))]"
-          >
-            <CloseIcon className="text-title" />
-          </button>
           {user ? (
-            <Link to="/konto/profil" onClick={onClose} className={`relative flex items-center gap-3 self-start pr-10 text-on-photo ${ROW_FOCUS}`}>
+            <Link to="/konto/profil" onClick={onClose} className={`relative flex items-center gap-3 self-start text-on-photo ${ROW_FOCUS}`}>
               <span className="grid h-12 w-12 shrink-0 on-hero-ink place-items-center rounded-full bg-on-photo text-body font-semibold text-ink">
                 {initialsOf(user.displayName, user.email)}
               </span>
@@ -305,15 +320,13 @@ function Drawer({
         </div>
 
         {/* The foot: the two display switches as before. */}
-        <div className="px-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-4">
+        <div className="px-3 pb-3 pt-4">
           <div className="border-t border-line px-3 pt-2">
             <ThemeToggle variant="menu" />
             <LanguageSwitcher variant="menu" />
           </div>
         </div>
-      </div>
-    </div>,
-    document.body,
+    </div>
   );
 }
 

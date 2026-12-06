@@ -1,0 +1,303 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "landeda-sainte-marguerite",
+        "name": "Landéda – Dunes de Sainte-Marguerite",
+        "region_slug": "bretagne",
+        "location": [
+          -4.6084427,
+          48.59733
+        ],
+        "sports": [
+          "kitesurf",
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "flach"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplätze am Dünenzugang."
+          },
+          "school": {
+            "available": true,
+            "note": "Die Gemeinde führt Rêve O Kite mit Treffpunkt an den Dünen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Dunes de Sainte Marguerite",
+            "Plage de Sainte-Marguerite",
+            "Sainte-Marguerite Landéda"
+          ],
+          "description": "Sainte-Marguerite liegt auf der Halbinsel von Landéda zwischen Aber Benoît und Aber Wrac’h. Bei auflaufendem Wasser füllt sich zwischen Sandstrand und vorgelagerten Inseln eine flache Lagune. Hinter den Dünen liegen Parkplätze. Die Gemeinde führt dort den Treffpunkt der Kiteschule Rêve O Kite.",
+          "description_en": "Sainte-Marguerite lies on the Landéda peninsula between the Aber Benoît and Aber Wrac’h estuaries. On the incoming tide, a shallow lagoon fills between the sandy beach and the offshore islands. There are car parks behind the dunes. The municipality lists a meeting point there for the Rêve O Kite school.",
+          "safety_notice": "Bei großem Tidenhub kann die Lagune mit starker Strömung ablaufen. Zwischen den Sandflächen liegen Riffe und Austernparzellen. Bei viel Betrieb Abstand zu Badenden und anderen Boards halten. Finistère Kite Attitude weist auf ein sommerliches Fahrverbot in der Badezone hin. Vor dem Einstieg die aktuelle Markierung und mögliche Sperren prüfen.",
+          "safety_notice_en": "On larger tides, a strong current can develop as the lagoon drains. Reefs and oyster beds lie between the sandy areas. When it is busy, keep clear of swimmers and other boards. Finistère Kite Attitude reports a summer ban on riding in the bathing zone. Check the current markers and any closures before entering."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4e/299_Dunes_presqu%27%C3%AEle_de_Sainte-Marguerite.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:299_Dunes_presqu%27%C3%AEle_de_Sainte-Marguerite.JPG",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Moreau.henri",
+          "delivery": "hotlinked",
+          "width": 3597,
+          "height": 1779,
+          "focal": {
+            "x": 32,
+            "y": 50
+          },
+          "focal_mobile": {
+            "x": 33,
+            "y": 49
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:14:59+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-sainte-marguerite-landeda-fr-2003735/",
+          "title": "Plage de Sainte Marguerite",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-sainte-marguerite-landeda-fr-2003735/",
+          "title": "Plage de Sainte Marguerite",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Verlinkter Routenplaner: 48.59733, −4.6084427. Strandbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.landeda.fr/decouvrir/nature/",
+          "title": "Nature",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Von der Gemeinde verwendete Dünenbezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.landeda.fr/decouvrir/nature/",
+          "title": "Nature",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Halbinsel an der offenen Kanalküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.landeda.fr/decouvrir/nature/",
+          "title": "Nature",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Landéda und sandiger Dünenstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.landeda.fr/decouvrir/nature/",
+          "title": "Nature",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Landéda und sandiger Dünenstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.landeda.fr/mer-et-ports/structures-activites-maritimes/",
+          "title": "Structures et activités maritimes",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Rêve O Kite nennt die Dünen als Treffpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.landeda.fr/mer-et-ports/structures-activites-maritimes/",
+          "title": "Structures et activités maritimes",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Kiteschule am Dünenzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.landeda.fr/mer-et-ports/structures-activites-maritimes/",
+          "title": "Structures et activités maritimes",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Kiteschule am Dünenzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.landeda.fr/wp-content/uploads/2021/07/Land-plan-0721-FR-R4.pdf#page=2",
+          "title": "Plan de Landéda",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Kite und Windsurf an der Halbinsel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Dunes de Sainte Marguerite",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Tide füllt eine flache Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Dunes de Sainte Marguerite",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Freeride auf Flachwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Dunes de Sainte Marguerite",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Tidenlagune zwischen Inseln als eigenständiger Flachwasser-Kitespot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Dunes de Sainte Marguerite",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Parkplatz an den Dünen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Dunes de Sainte Marguerite",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Flache Lagune und Parkplätze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Dunes de Sainte Marguerite",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Flache Lagune und Parkplätze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Dunes de Sainte Marguerite",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Sommerliche Trennung zur Badezone und hoher Betrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Dunes de Sainte Marguerite",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Sommerliche Trennung zur Badezone und hoher Betrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://avel-west.com/spots/",
+          "title": "Sainte-Marguerite",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Sandflächen, Riffe, Austernparzellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://avel-west.com/spots/",
+          "title": "Sainte-Marguerite",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Starker ablaufender Strom bei großem Tidenhub, Riffe und Austernparzellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://avel-west.com/spots/",
+          "title": "Sainte-Marguerite",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Starker ablaufender Strom bei großem Tidenhub, Riffe und Austernparzellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.landeda.fr/levee-dinterdiction-temporaire-de-baignade-et-de-peche/",
+          "title": "Levée d’interdiction temporaire",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Frühere vorübergehende Einschränkung bei schlechter Wasserqualität aufgehoben. Neue lokale Sperren vor Ort prüfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.landeda.fr/levee-dinterdiction-temporaire-de-baignade-et-de-peche/",
+          "title": "Levée d’interdiction temporaire",
+          "publisher": "Mairie de Landéda",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Frühere vorübergehende Einschränkung bei schlechter Wasserqualität aufgehoben. Neue lokale Sperren vor Ort prüfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:299_Dunes_presqu%27%C3%AEle_de_Sainte-Marguerite.JPG",
+          "title": "Dunes presqu’île de Sainte-Marguerite",
+          "publisher": "Wikimedia Commons / Moreau.henri",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Westlicher Dünenbereich mit dem Ufer links im Bild. CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:299_Dunes_presqu%27%C3%AEle_de_Sainte-Marguerite.JPG",
+          "title": "Dunes presqu’île de Sainte-Marguerite",
+          "publisher": "Wikimedia Commons / Moreau.henri",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Freigabe unter CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -75,8 +75,15 @@ export function windMapHref(center: [number, number], zoom: number, options: { t
 /** A link into the map on its Spots tab, with Wind and Wellen one tap away
  *  (2026-12-02; 2026-11-28 to 2026-12-01 it offered Spots only): what the
  *  landing page and the results page open. Framed on a place when given. */
-export function spotMapHref(center?: [number, number], zoom?: number): string {
+export function spotMapHref(
+  center?: [number, number],
+  zoom?: number,
+  options: { spotsOnly?: boolean } = {},
+): string {
   const query = new URLSearchParams({ mode: "spots" });
+  // `only=spots` hides the Spots|Wind|Wellen switch: the region page opens
+  // just the spot map it shows itself (2026-12-07).
+  if (options.spotsOnly) query.set("only", "spots");
   if (center && zoom !== undefined) {
     query.set("lat", center[1].toFixed(5));
     query.set("lon", center[0].toFixed(5));

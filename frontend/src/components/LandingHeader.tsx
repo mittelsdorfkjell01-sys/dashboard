@@ -237,9 +237,10 @@ export default function LandingHeader({
   // into the opaque surface. While it is on the photo, its ink is theme-fixed
   // brand-dark (`.on-hero-ink`) rather than the old white-on-photo treatment:
   // white vanished on bright heroes, and the theme ink would vanish in dark
-  // mode, so the hero carries a light wash under the bar (`.hero-top-wash`) and
-  // the bar stays dark on every image in both themes. Once docked the bar is a
-  // normal themed surface again and the themed ink is the correct colour.
+  // mode, so the bar stays dark on every image in both themes, over the white
+  // fade the hero lays under it (`.hero-top-wash`, back since 2026-12-06).
+  // Once docked the bar is a normal themed surface again and the themed ink
+  // is the correct colour.
   const onHero = sticky && !docked;
   const heroInk = onHero ? "on-hero-ink" : "";
   // The bar normally sits at `z-header` (1000), below the landing's hero search

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import SpotTabs from "../components/SpotTabs";
 import RegionWindView from "../components/search/RegionWindView";
@@ -6,7 +6,7 @@ import ResultsHeader from "../components/ResultsHeader";
 import Footer from "../components/Footer";
 import SpotCard from "../components/SpotCard";
 import RegionTile from "../components/RegionTile";
-import { ErrorBanner, EmptyState, SpotGridSkeleton } from "../components/AsyncStates";
+import { ErrorBanner, EmptyState } from "../components/AsyncStates";
 import MapPill from "../components/MapPill";
 import { countryName } from "../lib/flags";
 import { framingFor, REGION_FOCUS_ZOOM } from "../weather-map/camera";
@@ -16,6 +16,8 @@ import { API_BASE, resolveMediaUrl } from "../lib/api";
 import { useSpots, useSpotsLive, useTopSpots, useRegions } from "../lib/hooks";
 import { searchDateRangeLabel } from "../lib/searchSubmit";
 import { useSpotOriginsMixed } from "../context/SpotOriginContext";
+import { useOptionalAuth } from "../context/AuthContext";
+import { useSwr } from "../lib/swr";
 import Chip from "../components/ui/Chip";
 import type { Spot } from "../lib/types";
 import { trackEvent } from "../lib/events";
@@ -23,6 +25,7 @@ import { useTranslation } from "react-i18next";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { t } from "i18next";
 import { monthNames } from "../lib/i18n/locale";
+import { getLenis, prefersReducedMotion } from "../lib/lenis";
 
 // The one weather map, docked beside the results. Lazily imported: a result
 // column read on a phone never pays for MapLibre.
@@ -78,7 +81,27 @@ function SpotRow({
   );
 }
 
-/** One tile row of region tiles. */
+/** Placeholder in the exact grid of `SpotRow`, so the swap is a fill-in, not
+ *  a reflow. */
+function ResultsSkeleton() {
+  return (
+    <section className="pt-2" aria-busy="true" aria-label={t("common.loading")}>
+      <div className="h-7 w-40 animate-pulse rounded-card bg-line motion-reduce:animate-none" />
+      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
+        {Array.from({ length: 8 }).map((_, i) => (
+          <div key={i} className="animate-pulse motion-reduce:animate-none">
+            <div className="aspect-video rounded-card bg-line" />
+            <div className="mt-3 h-3 w-2/3 rounded-full bg-line" />
+            <div className="mt-2 h-3 w-1/2 rounded-full bg-line" />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/** One tile row of region tiles — the same grid as `SpotRow` (2026-12-06,
+ *  before three wider region tiles beside four spot tiles). */
 function RegionRow({
   title,
   regions,
@@ -90,7 +113,7 @@ function RegionRow({
   return (
     <section className="pt-2">
       <h2 className="text-title font-semibold text-ink">{title}</h2>
-      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
+      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
         {regions.map((r, i) => (
           <div key={r.slug || i}>
             <RegionTile slug={r.slug} name={r.name} country={r.country} image={r.image} spotCount={r.spotCount} sports={r.sports} />
@@ -108,6 +131,14 @@ function RegionRow({
  * resolved to; before, the old wind-field map locked to wind. Below lg the
  * column runs full width and the same Spots map is one tap away through the
  * floating "Karte" pill.
+ *
+ * 2026-12-06: the heading runs across both columns, so the map's top edge is
+ * flush with the first result row, and the map sticks exactly where it first
+ * stands (measured, not a fixed `top-24`): it never moves while the results
+ * scroll — before, it slid up the few pixels between its place and `top-24`.
+ * Only once the results end does it leave with the page, so the footer stays
+ * reachable. The map is the Spots map without mode switch, list, layers or
+ * spot bar; a spot chosen on it appears as the first tile of the column.
  */
 export const RESULTS_COLUMN = "mx-auto w-full max-w-[1180px] px-4 pt-2 pb-16 sm:px-8";
 
@@ -115,36 +146,65 @@ function ResultsLayout({
   children,
   head,
   frame,
+  reserveMap = false,
+  onMapSpot,
 }: {
   children: React.ReactNode;
   /** Rendered atop the column, above the results. */
   head?: React.ReactNode;
   /** Camera for the companion map; null → no map (nothing resolved yet). */
   frame: { center: [number, number]; zoom: number } | null;
+  /** While loading: hold the map column open so the results do not reflow
+   *  into a narrower column once the map arrives. */
+  reserveMap?: boolean;
+  /** A spot chosen on the map, or null once cleared. */
+  onMapSpot?: (spot: Spot | null) => void;
 }) {
   // The docked map only exists from lg up; below it a CSS-hidden MapLibre map
   // would still load tiles and run its loop (main 2d9d172f).
   const desktopMap = useDesktopViewport("(min-width: 1024px)");
+  const mapColumn = Boolean(frame) || reserveMap;
+  const gridRef = useRef<HTMLDivElement>(null);
+  // Where the columns start at scroll 0 — the map sticks right there.
+  const [stickyTop, setStickyTop] = useState(96);
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    if (!grid || !mapColumn || !desktopMap) return;
+    const measure = () => setStickyTop(Math.round(grid.getBoundingClientRect().top + window.scrollY));
+    measure();
+    // Anything above (a notice, the tabs, a longer heading) moves the start.
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    window.addEventListener("resize", measure);
+    return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
+  }, [mapColumn, desktopMap]);
+  const mapBox = {
+    top: stickyTop,
+    height: `max(420px, min(720px, calc(100vh - ${stickyTop}px - 1.5rem)))`,
+  };
   return (
     <div className="mx-auto w-full max-w-[1570px] px-4 pt-2 pb-16 sm:px-8">
-      <div className={frame ? "lg:grid lg:grid-cols-[1fr_minmax(360px,40%)] lg:gap-8" : undefined}>
-        <div className="min-w-0">
-          {head}
-          <div className="mt-8 space-y-10">{children}</div>
-        </div>
+      {head}
+      <div ref={gridRef} className={`mt-8${mapColumn ? " lg:grid lg:grid-cols-[1fr_minmax(360px,40%)] lg:items-start lg:gap-8" : ""}`}>
+        <div className="min-w-0 space-y-10">{children}</div>
 
         {frame && desktopMap && (
-          <div className="hidden lg:block">
-            {/* Docked beneath the persistent header and held there while the
-                result column scrolls independently. */}
+          <div className="hidden self-stretch lg:block">
+            {/* Held where it first stands while the result column scrolls. */}
             <div
-              className="sticky top-24 h-[calc(100vh-7.5rem)] min-h-[420px] max-h-[720px] overflow-hidden rounded-card border border-line"
+              className="sticky overflow-hidden rounded-card border border-line"
+              style={mapBox}
               data-lenis-prevent
             >
               <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
-                <PublicMap embedded={frame} />
+                <PublicMap embedded={{ ...frame, minimal: true }} onSpotSelect={onMapSpot} />
               </Suspense>
             </div>
+          </div>
+        )}
+        {!frame && reserveMap && desktopMap && (
+          <div className="hidden self-stretch lg:block" aria-hidden="true">
+            <div className="sticky animate-pulse rounded-card bg-band motion-reduce:animate-none" style={mapBox} />
           </div>
         )}
       </div>
@@ -338,53 +398,26 @@ export default function SearchResults() {
     [regionsCatalogue],
   );
 
-  const [result, setResult] = useState<api.SearchResult | null>(null);
-  const [bestRegions, setBestRegions] = useState<api.BestRegionsResponse | null>(null);
-  const [regionMeta, setRegionMeta] = useState<Map<string, api.Region>>(new Map());
-  const [bestWeeks, setBestWeeks] = useState<api.BestWeeksResponse | null>(null);
-  const [loading, setLoading] = useState(!discovery);
-  const [error, setError] = useState<string | null>(null);
-  const [retry, setRetry] = useState(0);
-
-  useEffect(() => {
-    if (discovery) {
-      setLoading(false);
-      return;
-    }
-    let alive = true;
-    setLoading(true);
-    setError(null);
-    setResult(null);
-    setBestRegions(null);
-    setRegionMeta(new Map());
-    setBestWeeks(null);
-
-    let run: Promise<unknown>;
-    if (showWeeks) {
-      run = api.getBestWeeks({ spot_id: spotId, region_id: regionId, sport }).then((r) => alive && setBestWeeks(r));
-    } else if (showBestRegions) {
-      run = Promise.all([
-        api.getBestRegions({ sport, month: month ? Number(month) : undefined, weeks }),
-        api.getRegions(),
-      ]).then(([r, regions]) => {
-        if (!alive) return;
-        setBestRegions(r);
-        setRegionMeta(new Map(regions.map((x) => [x.id, x])));
-      });
-    } else {
-      // A place is present (spot / region / free text, incl. the geocoded
-      // "nearby" fallback). Always resolve to spots so picking a spot shows
-      // that spot — not the best-weeks list.
-      run = api.getSearch({ q, sport, week: week ? Number(week) : undefined, weeks, month: month ? Number(month) : undefined }).then((r) => alive && setResult(r));
-    }
-
-    run
-      .catch((e) => alive && setError(e instanceof api.ApiError ? e.message : t("search.failed")))
-      .finally(() => alive && setLoading(false));
-    return () => {
-      alive = false;
-    };
-  }, [q, sport, week, weeks, month, spotId, regionId, discovery, showWeeks, showBestRegions, retry, t]);
+  const auth = useOptionalAuth();
+  const audience = auth?.user ? `account:${auth.user.id}` : "anonymous";
+  const monthNumber = month ? Number(month) : undefined;
+  const query = { q, sport, week: week ? Number(week) : undefined, weeks, month: monthNumber };
+  const weeksQuery = { spot_id: spotId, region_id: regionId, sport };
+  const regionsQuery = { sport, month: monthNumber, weeks };
+  const options = { revalidateOnMount: "stale" } as const;
+  const direct = useSwr(!discovery && !showWeeks && !showBestRegions && auth?.ready !== false
+    ? `search:${audience}:${JSON.stringify(query)}` : null, () => api.getSearch(query), options);
+  const seasonalWeeks = useSwr(!discovery && showWeeks
+    ? `search:weeks:${JSON.stringify(weeksQuery)}` : null, () => api.getBestWeeks(weeksQuery), options);
+  const seasonalRegions = useSwr(!discovery && !showWeeks && showBestRegions
+    ? `search:regions:${JSON.stringify(regionsQuery)}` : null, () => api.getBestRegions(regionsQuery), options);
+  const activeSearch = showWeeks ? seasonalWeeks : showBestRegions ? seasonalRegions : direct;
+  const result = direct.data;
+  const bestWeeks = seasonalWeeks.data;
+  const bestRegions = seasonalRegions.data;
+  const regionMeta = regionById;
+  const loading = activeSearch.loading || (!discovery && !showWeeks && !showBestRegions && auth?.ready === false);
+  const error = activeSearch.data ? null : activeSearch.error;
 
   const monthName = month ? monthNames()[Number(month) - 1] : null;
   const geocodeName = result?.geocode?.name;
@@ -405,7 +438,7 @@ export default function SearchResults() {
   const criticalError = error ?? (discovery && !catalogue ? catalogueError : null);
   const partialError = criticalError ? null : catalogueError ?? topSpotsError ?? regionsError;
   const retryAll = () => {
-    setRetry((value) => value + 1);
+    activeSearch.reload();
     reloadCatalogue();
     reloadTopSpots();
     reloadRegions();
@@ -483,18 +516,45 @@ export default function SearchResults() {
     return framingFor(framed.flatMap((spot) => (spot.coords ? [spot.coords] : [])));
   }, [result, regionById, directSpots, similar, performing]);
 
+  // A spot chosen on the docked map (2026-12-06, in place of the map's spot
+  // bar): it leads the column as its own first tile and leaves the rows below
+  // so it is not shown twice. Cleared by a new search or a tap beside it.
+  const [mapSpot, setMapSpot] = useState<Spot | null>(null);
+  useEffect(() => { setMapSpot(null); }, [eventKey]);
+  const onMapSpot = useCallback((spot: Spot | null) => {
+    setMapSpot(spot);
+    if (!spot || window.scrollY < 1) return;
+    // Back to the top, where the column starts level with the map.
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(0, { immediate: prefersReducedMotion() });
+    else window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+  }, []);
+  const withoutPick = useCallback(
+    (spots: Spot[]) => (mapSpot ? spots.filter((spot) => spot.id !== mapSpot.id) : spots),
+    [mapSpot],
+  );
+
   return (
     <div className="flex min-h-screen flex-col bg-page">
       <ResultsHeader />
 
       <main className="flex-1 pt-24">
+        {activeSearch.data && activeSearch.stale && (
+          <p role="status" className="mx-auto max-w-page px-4 pb-2 text-ui text-muted sm:px-8">
+            {t("search.savedSearchResults")}
+          </p>
+        )}
+        {/* The loading state takes the results' own shape — same column,
+            same map column, same card grid, and room for the view tabs a
+            place search gets — so the arriving results do not shove the
+            heading, the cards and the footer around (CLS, F12). */}
         {pageLoading && (
-          <div className="mx-auto w-full max-w-page px-4 pt-2 sm:px-8">
-            <ResultHead heading={heading} />
-            <div className="mt-8">
-              <SpotGridSkeleton />
-            </div>
-          </div>
+          <>
+            {showSearch && <div aria-hidden="true" className="h-16" />}
+            <ResultsLayout frame={null} reserveMap={showSearch} head={<ResultHead heading={heading} />}>
+              <ResultsSkeleton />
+            </ResultsLayout>
+          </>
         )}
 
         {criticalError && !pageLoading && (
@@ -527,7 +587,10 @@ export default function SearchResults() {
         )}
 
         {!pageLoading && !criticalError && (discovery || showBestRegions || showSearch) && !(showSearch && view === "regionen" && viewSpots.length > 0) && (
-          <ResultsLayout frame={mapFrame} head={<ResultHead heading={heading} />}>
+          <ResultsLayout frame={mapFrame} head={<ResultHead heading={heading} />} onMapSpot={onMapSpot}>
+            {mapSpot && (
+              <SpotRow title={t("search.pickedOnMap")} spots={[mapSpot]} live={live} />
+            )}
             {originsMixed && (
               <OriginFacet active={originFilter} onChange={setOriginFilter} />
             )}
@@ -543,13 +606,13 @@ export default function SearchResults() {
                 <RegionRow title={t("search.directHits")} regions={directRegions} />
                 <SpotRow
                   title={directRegions.length ? t("search.spots") : t("search.directHits")}
-                  spots={directSpots}
+                  spots={withoutPick(directSpots)}
                   live={live}
                 />
                 {directSpots.length === 0 && directRegions.length === 0 && (
                   <EmptyState message={t("search.noDirectHits")} />
                 )}
-                <SpotRow title={t("search.moreSpots")} spots={similar} live={live} />
+                <SpotRow title={t("search.moreSpots")} spots={withoutPick(similar)} live={live} />
               </>
             )}
 
@@ -557,7 +620,7 @@ export default function SearchResults() {
               <BestRegionsRow data={bestRegions} meta={regionMeta} />
             )}
 
-            <SpotRow title={t("recommendations.currentTitle")} spots={performing} live={live} surface="now" />
+            <SpotRow title={t("recommendations.currentTitle")} spots={withoutPick(performing)} live={live} surface="now" />
 
             {discovery && <DiscoveryRegions />}
           </ResultsLayout>

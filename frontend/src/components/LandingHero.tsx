@@ -190,7 +190,10 @@ export default function LandingHero({
   // ineffective for every direct visit to "/".
   if (count === 0 && hasBootHero && !ready) {
     return (
-      <HeroSpotLink to="/spot/baleal" label={t("search.toSpot", { name: "Baleal" })} />
+      <>
+        <HeaderWash />
+        <HeroSpotLink to="/spot/baleal" label={t("search.toSpot", { name: "Baleal" })} />
+      </>
     );
   }
 
@@ -198,7 +201,12 @@ export default function LandingHero({
     // While the catalogue loads (and for a deliberately empty selection) show a
     // calm brand-dark field — never the old /hero-surfwind stock photo, which is
     // not part of the admin-curated rotation and used to flash in on reload.
-    return <div className="absolute inset-0 z-0 hero-reel-gradient" aria-hidden />;
+    return (
+      <>
+        <div className="absolute inset-0 z-0 hero-reel-gradient" aria-hidden />
+        <HeaderWash />
+      </>
+    );
   }
 
   const current = slides[Math.min(index, count - 1)];
@@ -255,6 +263,8 @@ export default function LandingHero({
         <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[rgba(36,28,23,0.35)]" />
       </div>
 
+      <HeaderWash />
+
       {/* CTA — a small frosted map-pin button that links to the spot on screen.
           No visible name (the spot name stays as the accessible label); just the
           pin, aligned to the same content column as the header. */}
@@ -276,5 +286,26 @@ function HeroSpotLink({ to, label }: { to: string; label: string }) {
         </Link>
       </div>
     </div>
+  );
+}
+
+/**
+ * The white fade across the top of the hero, under the header bar. The
+ * header's tagline, wordmark and burger are brand-dark on every hero
+ * (`.on-hero-ink`); the curated reel cannot guarantee contrast for that on
+ * its own (a night shot or dark water swallows dark type). The fade runs out
+ * well before the hero's search, so it reads as haze over the top of the
+ * photo, not as a bar. Removed on 2026-12-05, restored on owner request
+ * 2026-12-06.
+ *
+ * Above the reel (z-0), below the hero CTA (z-20) and the fixed header;
+ * non-interactive.
+ */
+function HeaderWash() {
+  return (
+    <div
+      aria-hidden
+      className="hero-top-wash pointer-events-none absolute inset-x-0 top-0 z-10 h-36 sm:h-44"
+    />
   );
 }

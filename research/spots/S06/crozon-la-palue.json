@@ -1,0 +1,280 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "crozon-la-palue",
+        "name": "Crozon – Plage de la Palue",
+        "region_slug": "bretagne",
+        "location": [
+          -4.552301,
+          48.202481
+        ],
+        "facing": 270,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten landeinwärts. In der Sommersaison 2026 verkehrte eine Strandnavette."
+          },
+          "toilet": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "La Palue",
+            "Plage de la Palue",
+            "Grande plage de la Palue",
+            "La Palue Crozon"
+          ],
+          "description": "La Palue liegt südlich von Lostmarc’h an der Westküste der Halbinsel Crozon. Atlantikdünung trifft direkt auf den Sandstrand und bricht über Sandbänken, die sich mit Tide und Seegang verlagern. Bei größerer Dünung entwickeln sich am offenen Strand kräftige Wellen. Vom Parkplatz landeinwärts führt ein Weg zum Strand. Die Gemeinde stellt Toiletten bereit.",
+          "description_en": "La Palue lies south of Lostmarc’h on the west coast of the Crozon peninsula. Atlantic swell reaches the sandy beach directly and breaks over sandbanks that shift with the tide and sea state. In larger swell, powerful waves develop on the exposed beach. A path leads to the beach from the inland car park. The municipality provides toilets.",
+          "safety_notice": "Die Stadt Crozon weist auf wandernde Sandrinnen hin, in denen starke Rückströmungen entstehen können, und verbietet das Baden. Bei kräftiger Dünung verstärkt sich die Uferbrandung. Vor dem Einstieg Strömungsrinnen und Rückweg beobachten. Am Strand steht eine Notrufsäule mit Verbindung zur 112.",
+          "safety_notice_en": "The town of Crozon warns of shifting channels in the sand that can generate strong rip currents and prohibits swimming. In powerful swell the shorebreak intensifies. Before entering, watch the channels and check your exit. An emergency call point at the beach connects to 112."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/La_Palue-Presqu%27%C3%AEle_de_CROZON.jpg/960px-La_Palue-Presqu%27%C3%AEle_de_CROZON.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:La_Palue-Presqu%27%C3%AEle_de_CROZON.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Louboutinj",
+          "delivery": "hotlinked",
+          "width": 960,
+          "height": 638,
+          "focal": {
+            "x": 53,
+            "y": 32
+          },
+          "focal_mobile": {
+            "x": 55,
+            "y": 30
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T02:58:16+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Stadt nennt Surf als Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "La Palue und Plage de la Palue.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Baïnes und Badeverbot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Rip channels and bathing prohibition.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.crozon.bzh/plage-et-greve/securite-et-reglementation/",
+          "title": "Sécurité et réglementation",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Starke Rückströmung bei auf- und ablaufendem Wasser, Notruf 112 an der Säule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.crozon.bzh/plage-et-greve/securite-et-reglementation/",
+          "title": "Sécurité et réglementation",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Strong rips on rising and falling tide; 112 emergency call point.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Wandernde Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Offene Brandung von kleineren Wellen bis kräftigem Seegang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Surf im Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Redaktionelle Einstufung für das offene Revier angesichts Brandung und Rückströmung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Exponierter Strand mit Sandbänken und größerer Brandung als Goulien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Sandbänke ändern sich mit Tide und Wellengang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Sandbanks shift with tide and swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.visorando.com/visorando-du-cap-de-la-chevre-a-la-pointe-de-dinan.pdf#page=1",
+          "title": "Du Cap de la Chèvre à la Pointe de Dinan",
+          "publisher": "Visorando",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Strand-Wegpunkt der Wanderroute. Amtlicher Zugang in der Fachplanung abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://files.appli-intramuros.com/files/news/attachments/5264/2025915165334774681_ville-de-crozon_etude-dci-environnement_rapport-final-2025.pdf#page=17",
+          "title": "Schéma d’accès au site de La Palue",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Zugangsschema Strand und Parkplätze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://files.appli-intramuros.com/files/news/attachments/5264/2025915165334774681_ville-de-crozon_etude-dci-environnement_rapport-final-2025.pdf#page=17",
+          "title": "Schéma d’accès au site de La Palue",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Westliche Ausrichtung anhand Karte und Atlantikküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://files.appli-intramuros.com/files/news/attachments/5264/2025915165334774681_ville-de-crozon_etude-dci-environnement_rapport-final-2025.pdf#page=17",
+          "title": "Schéma d’accès au site de La Palue",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Parken landeinwärts und zu Fuß weiter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.crozon.bzh/actualites-de-la-ville/preservons-notre-littoral-dispositif-ete/",
+          "title": "Dispositif été 2026",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Toiletten seit 2025.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.intramuros.org/crozon/actualites/886037",
+          "title": "Navette gratuite de la Palue en service",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Navette zur Hochsaison 2026.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:La_Palue-Presqu%27%C3%AEle_de_CROZON.jpg",
+          "title": "La Palue-Presqu’île de Crozon",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T02:59:00+01:00",
+          "note": "Historisches Küstenfoto mit La Palue im Hintergrund, CC BY-SA 3.0. Geprüfte Commons-Bildgröße 960 × 638.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

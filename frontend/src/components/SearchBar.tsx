@@ -299,7 +299,9 @@ export default function SearchBar({
       const items = activeCol === "spot" ? spotItems : regionItems;
       const item = activeRow >= 0 ? items[activeRow] : undefined;
       if (item) pickWhere(item.pick);
-      else if (val.whereText.trim()) setOpen("when");
+      // Typed text moves on to "Wann?" — the multi-step search stays — but
+      // only where that step exists: the wind map's place-only bar submits.
+      else if (!whereOnly && val.whereText.trim()) setOpen("when");
       else submit();
     }
   };
@@ -435,6 +437,10 @@ export default function SearchBar({
                         onKeyDown={onWhereKeyDown}
                         placeholder={t("search.wherePlaceholder")}
                         aria-label={t("search.wherePlaceholder")}
+                        // Enter does not search from here, it opens "Wann?";
+                        // said once on focus so it is not a surprise.
+                        aria-describedby={whereOnly ? undefined : `${WHERE_LIST_ID}-enter`}
+                        enterKeyHint={!whereOnly && val.whereText.trim() ? "next" : "search"}
                         // Combobox semantics so a screen reader announces the
                         // row the arrow keys highlight (the list stays DOM-
                         // focused on the input, as ↑/↓/Enter expect).
@@ -447,6 +453,9 @@ export default function SearchBar({
                         }
                         className="search-plain relative z-10 w-full truncate border-0 bg-transparent text-ui leading-tight text-ink outline-none ring-0 placeholder:text-muted focus:outline-none focus:ring-0"
                       />
+                      {!whereOnly && (
+                        <span id={`${WHERE_LIST_ID}-enter`} className="sr-only">{t("search.enterNext")}</span>
+                      )}
                     </label>
 
                     {!whereOnly && (

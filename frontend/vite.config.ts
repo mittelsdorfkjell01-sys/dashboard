@@ -54,6 +54,43 @@ export default defineConfig(({ command, mode }) => {
             .replace("/src/landingBootstrap.ts", "/src/main.tsx");
         },
       },
+      {
+        // The landing boot page must BE the root document. Vercel serves a
+        // static file before any rewrite, so with the SPA shell emitted as
+        // dist/index.html the `/ → /landing.html` rewrite never applied and
+        // "/" shipped without the boot hero (found 2026-12-05). The build now
+        // emits the landing page as index.html and the shell as app.html;
+        // every host (vercel.json, Caddyfile, `vite preview` below) falls back
+        // to app.html for all other paths. Sources keep their names, so the
+        // dev server is unchanged.
+        name: "landing-at-root",
+        apply: "build",
+        enforce: "post",
+        generateBundle(_options, bundle) {
+          const shell = bundle["index.html"];
+          const landing = bundle["landing.html"];
+          if (!shell || !landing || shell.type !== "asset" || landing.type !== "asset") return;
+          delete bundle["index.html"];
+          delete bundle["landing.html"];
+          this.emitFile({ type: "asset", fileName: "app.html", source: shell.source });
+          this.emitFile({ type: "asset", fileName: "index.html", source: landing.source });
+        },
+        configurePreviewServer(server) {
+          // `vite preview` mirrors the hosts: "/" is the landing document,
+          // every other client route (no file extension) gets the SPA shell.
+          server.middlewares.use((incoming, _res, next) => {
+            // Node's IncomingMessage, narrowed to what is used: this config's
+            // tsconfig carries no Node types.
+            const req = incoming as unknown as { url?: string; method?: string; headers: { accept?: string } };
+            const path = (req.url ?? "/").split("?")[0];
+            const isPage = req.method === "GET" && path !== "/" && path !== "/index.html" && !/\.[a-z0-9]+$/i.test(path);
+            if (isPage && (req.headers.accept ?? "").includes("text/html")) {
+              req.url = "/app.html" + (req.url ?? "").slice(path.length);
+            }
+            next();
+          });
+        },
+      },
     ],
     // MapLibre starts its worker as a module worker (lib/maplibreWorker.ts).
     worker: { format: "es" },
@@ -89,6 +126,9 @@ export default defineConfig(({ command, mode }) => {
       __INCLUDE_ADMIN__: JSON.stringify(command === "serve" || adminBuild || e2eBuild),
       __ADMIN_DEPLOY__: JSON.stringify(command === "build" && adminBuild && !e2eBuild),
       __CARTO_KEY__: JSON.stringify(cartoKey),
+      // The e2e suite exercises the public V3 Windmonate module against mocked
+      // endpoints, so its build has the module on whatever the deploy says.
+      ...(e2eBuild ? { "import.meta.env.VITE_WIND_CLIMATOLOGY_V3_PUBLIC": JSON.stringify("true") } : {}),
     },
     server: {
       port: 5173,

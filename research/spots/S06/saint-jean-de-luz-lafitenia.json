@@ -1,0 +1,278 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "saint-jean-de-luz-lafitenia",
+        "name": "Saint-Jean-de-Luz – Lafiténia",
+        "region_slug": "basque-country",
+        "location": [
+          -1.62791,
+          43.4141
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Runder Parkplatz beim Zugang."
+          },
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Lafiténia",
+            "Lafitenia",
+            "Plage de Lafiténia",
+            "Spot de Lafitenia"
+          ],
+          "description": "Lafiténia liegt im Viertel Acotz nördlich von Saint-Jean-de-Luz. Atlantikdünung läuft in die Bucht und formt vor dem Sand- und Kiesstrand eine lange Rechtswelle mit einem schnellen Abschnitt nahe dem Ufer. Am selben Spot bricht auch eine kürzere Linkswelle. Das Tourismusbüro beschreibt ein breites Tidefenster mit Einschränkungen bei sehr großem Tidenhub. Der Weg zum Strand beginnt an der Kreuzung der Chemins d’Aguenia und de Kokolia. Am Zugang gibt es einen Parkplatz, Duschen, Toiletten und ein Strandlokal.",
+          "description_en": "Lafiténia lies in the Acotz district north of Saint-Jean-de-Luz. Atlantic swell runs into the bay and forms a long right with a fast section near the shore, in front of a sand and pebble beach. A shorter left also breaks at the spot. The tourist office describes a wide tidal window, with limitations when the tidal range is very large. The path to the beach starts at the junction of Chemin d’Aguenia and Chemin de Kokolia. There is a car park, and the beach has showers, toilets and a restaurant.",
+          "safety_notice": "Felsen können je nach Tide über oder unter Wasser liegen, besonders an der Linkswelle. Bei guten Bedingungen kann der Peak dicht besetzt sein. Vor dem Einstieg die Sets, den Rückweg bei auflaufendem Wasser und aktuelle Zugangssperren prüfen.",
+          "safety_notice_en": "Rocks can be exposed or submerged depending on the tide, especially at the left. The peak can get crowded in good conditions. Before paddling out, check the sets, your way back on a rising tide and any current access closures."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/94/Plage_de_Lafitenia_-_Saint-Jean-de-Luz%2C_France_-_July_18%2C_2024.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plage_de_Lafitenia_-_Saint-Jean-de-Luz,_France_-_July_18,_2024.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Giorgio Galeotti",
+          "delivery": "hotlinked",
+          "width": 3933,
+          "height": 1837,
+          "focal": {
+            "x": 57,
+            "y": 62
+          },
+          "focal_mobile": {
+            "x": 57,
+            "y": 61
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T02:56:17+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Amtliches Spotprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Rechts- und Linkswelle am Punkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Schnelle Wellen mit langer rechter Linie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Tourismusbüro beschreibt hohe technische Anforderungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Lange Rechtswelle über mehrere Tidephasen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Französische Spotbezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Rechts- und Linkswelle, Tide, Adresse und Einrichtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Right, left, tides, access and facilities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Felsen abhängig von Tide und Betrieb am Peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Tide-dependent rock exposure and other surfers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Parkplatz am Weg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Toiletten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-lafitenia/",
+          "title": "Spot de Lafitenia",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Strandlokal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00094-plage-de-lafitenia/",
+          "title": "Plage de Lafiténia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Publizierte Strandposition, kein GPS-Fix des Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00094-plage-de-lafitenia/",
+          "title": "Plage de Lafiténia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00094-plage-de-lafitenia/",
+          "title": "Plage de Lafiténia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Sand und Kies am Strand, Fels am Break.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saintjeandeluz.fr/fr/amenagement-durable-de-lafitenia-concertation-le-24-octobre/",
+          "title": "Aménagement durable de Lafitenia",
+          "publisher": "Ville de Saint-Jean-de-Luz",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Küstenerosion und angekündigte Neuordnung des Zugangs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saintjeandeluz.fr/fr/amenagement-durable-de-lafitenia-concertation-le-24-octobre/",
+          "title": "Aménagement durable de Lafitenia",
+          "publisher": "Ville de Saint-Jean-de-Luz",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Coastal erosion and planned access changes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_de_Lafitenia_-_Saint-Jean-de-Luz,_France_-_July_18,_2024.jpg",
+          "title": "Plage de Lafitenia, July 18, 2024",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T02:57:09+01:00",
+          "note": "Geokodiertes Bild der Bucht von Giorgio Galeotti. CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

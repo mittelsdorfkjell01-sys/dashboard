@@ -139,13 +139,19 @@ function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean
  * the names. Only the hidden water mask is a second map, built on the
  * first visit to the wave map.
  */
-export default function PublicMap({ embedded }: {
+export default function PublicMap({ embedded, onSpotSelect }: {
   /** Docked inside a page (results, region, landing): starts on Spots with
    *  the mode switch (2026-12-02, before Spots only), no back button or
    *  search, and it never writes the URL. Without a camera it frames the
    *  whole catalogue (the landing page). `spotsOnly` (the landing page since
-   *  2026-12-06) keeps it on Spots and hides the mode switch. */
-  embedded?: { center?: [number, number]; zoom?: number; spotsOnly?: boolean };
+   *  2026-12-06) keeps it on Spots and hides the mode switch. `minimal`
+   *  (results page, 2026-12-06) is Spots only too and also drops the list and
+   *  layer glyphs and the spot bar: the page shows the chosen spot itself,
+   *  through `onSpotSelect`. */
+  embedded?: { center?: [number, number]; zoom?: number; spotsOnly?: boolean; minimal?: boolean };
+  /** The spot chosen on the map (null once cleared), for a page that shows
+   *  it in place of the spot bar. */
+  onSpotSelect?: (spot: Spot | null) => void;
 } = {}) {
   const goBack = useMapBack();
   const { units } = usePrefs();
@@ -164,7 +170,8 @@ export default function PublicMap({ embedded }: {
   // 2026-12-02; `only=spots` (2026-11-28 to 2026-12-01) is still honoured for
   // links shared in that time.
   const weatherOnly = urlQuery.get("toggle") === "0";
-  const spotsOnly = Boolean(embedded?.spotsOnly) || urlQuery.get("only") === "spots";
+  const minimal = Boolean(embedded?.minimal);
+  const spotsOnly = minimal || Boolean(embedded?.spotsOnly) || urlQuery.get("only") === "spots";
   if (spotsOnly) initialUrl.current.mode = "spots";
   const hasUrlCamera = useRef(embedded ? Boolean(embedded.center) : urlQuery.has("lat"));
   const initialSpot = useRef(urlQuery.get("spot") ?? undefined);
@@ -529,6 +536,9 @@ export default function PublicMap({ embedded }: {
   const [listOpen, setListOpen] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
   const selectedSpot = selection?.kind === "spot" ? spots.find((spot) => spot.id === selection.id) ?? null : null;
+  const onSpotSelectRef = useRef(onSpotSelect);
+  onSpotSelectRef.current = onSpotSelect;
+  useEffect(() => { onSpotSelectRef.current?.(selectedSpot); }, [selectedSpot]);
 
   // --- spot layers ------------------------------------------------------------------
   useEffect(() => {
@@ -613,9 +623,9 @@ export default function PublicMap({ embedded }: {
       // before a short pan that kept the zoom): out, across and down onto the
       // spot. Wind/Wellen open the forecast strip, so the spot sits a little higher.
       const zoom = Math.max(map.getZoom(), toCanvasZoom(SPOT_FOCUS_ZOOM) + 1);
-      map.flyTo({ center: [spot.coords[1], spot.coords[0]], zoom, duration: reducedMotion() ? 0 : 1400, curve: 1.5, padding: { bottom: mode === "spots" ? 200 : 260, top: 0, left: 0, right: 0 } });
+      map.flyTo({ center: [spot.coords[1], spot.coords[0]], zoom, duration: reducedMotion() ? 0 : 1400, curve: 1.5, padding: { bottom: minimal ? 0 : mode === "spots" ? 200 : 260, top: 0, left: 0, right: 0 } });
     }
-  }, [map, mode]);
+  }, [map, mode, minimal]);
 
   const zoomToCluster = useCallback(async (mark: Extract<SpotMark, { kind: "cluster" }>) => {
     if (!map) return;
@@ -731,7 +741,7 @@ export default function PublicMap({ embedded }: {
   const fieldOn = mode === "wind" ? layers.wind.field : mode === "waves" ? layers.waves.field : false;
   const unavailable = mode !== "spots" && !manifest && manifestState.status !== "loading";
   const weather = mode !== "spots";
-  const barOpen = mode === "spots" && Boolean(selectedSpot);
+  const barOpen = !minimal && mode === "spots" && Boolean(selectedSpot);
   const wavesTiles = tilesAre(tiles, product) ? tiles : [];
   // Which weather layers are switched on, for tests and debugging: since
   // stage 2 they are layers inside the map, not elements on the page.
@@ -782,12 +792,12 @@ export default function PublicMap({ embedded }: {
         <button type="button" className="swd-pm-glyph" aria-label={t("map.myLocation")} aria-pressed={Boolean(user)} onClick={locate}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
         </button>
-        <button type="button" className="swd-pm-glyph" aria-label={t("map.spotsInView")} aria-pressed={listOpen} aria-expanded={listOpen} onClick={() => { setListOpen(!listOpen); setLayersOpen(false); }}>
+        {!minimal && <button type="button" className="swd-pm-glyph" aria-label={t("map.spotsInView")} aria-pressed={listOpen} aria-expanded={listOpen} onClick={() => { setListOpen(!listOpen); setLayersOpen(false); }}>
           <ListIcon className="text-title" />
-        </button>
-        <button type="button" className="swd-pm-glyph" aria-label={t("map.layers")} aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setListOpen(false); }}>
+        </button>}
+        {!minimal && <button type="button" className="swd-pm-glyph" aria-label={t("map.layers")} aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setListOpen(false); }}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
-        </button>
+        </button>}
         {/* Plus/minus (2026-12-02): without them a page-embedded map only
             zoomed with Ctrl/⌘ + wheel, and a trackpad or mouse without a wheel
             could not zoom at all. Hidden on touch-only full-screen maps, where

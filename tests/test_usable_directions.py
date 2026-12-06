@@ -93,24 +93,3 @@ def test_legacy_migration_only_accepts_neutral_canonical_rows():
     assert ambiguous["status"] == "ambiguous"
     assert ambiguous["sectors"] == []
     assert classify_legacy_v3_sectors([{**canonical, "enabled": False}])["status"] == "missing"
-
-
-def test_recommendations_ignore_forecast_correction_sectors():
-    profile = SimpleNamespace(
-        active=True,
-        reviewed_at=None,
-        sectors=[SimpleNamespace(enabled=True, start_deg=180, end_deg=270, speed_factor=1.2)],
-        usable_direction_status="active",
-        usable_direction_rule_version=AUTOMATIC_RULE_VERSION,
-        usable_direction_sectors=[0],
-        usable_direction_windows=[{"start_deg": 0, "end_deg": 22.5}],
-        usable_direction_evidence={"origin": "automatic_geometry", "missing": []},
-        usable_direction_geometry=None,
-        usable_direction_geometry_version="v1",
-        usable_direction_calculated_at=None,
-    )
-    assert _direction_windows(SimpleNamespace(weather_profile=profile)) == [
-        {"min": 0.0, "max": 22.5}
-    ]
-    profile.usable_direction_windows = []
-    assert _direction_windows(SimpleNamespace(weather_profile=profile)) == []

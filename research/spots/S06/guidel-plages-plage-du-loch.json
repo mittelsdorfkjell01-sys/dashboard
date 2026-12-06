@@ -1,0 +1,283 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "guidel-plages-plage-du-loch",
+        "name": "Guidel-Plages – Plage du Loc’h",
+        "region_slug": "bretagne",
+        "location": [
+          -3.5144,
+          47.7546
+        ],
+        "sports": [
+          "surf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz an der Küstenstraße D152."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Guidel-Plages",
+            "Plage du Loc’h",
+            "Plage du Loch",
+            "Le Loc’h Guidel"
+          ],
+          "description": "Der Loc’h liegt an der Atlantikküste von Guidel zwischen La Falaise und Pen Er Malo. West- bis Südwestdünung trifft auf den Sandstrand und verteilt sich vor dem Loc’h auf mehrere Peaks. Die Wellen ändern sich mit dem Seegang und dem Wasserstand. Der Zugang führt vom Parkplatz an der Küstenstraße D152 über einen ausgeschilderten Fußweg zum Strand.",
+          "description_en": "Le Loc’h lies on Guidel’s Atlantic coast between La Falaise and Pen Er Malo. Westerly to southwesterly swell reaches the sandy beach and breaks at several peaks off Le Loc’h. The waves change with the sea state and water level. A signposted footpath leads to the beach from the car park on the D152 coast road.",
+          "safety_notice": "Am Loc’h treten tide- und wetterabhängige Strömungen auf. Laut Strandordnung von Guidel gilt für Kite am Loc’h das Zeitfenster September bis Juni. Im Juli und August liegen die ausgewiesenen Kitebereiche an La Falaise und Fort Bloqué. Bei Bade- und Schulbetrieb die aktuelle Zonierung, Flaggen und den freien Rückweg prüfen.",
+          "safety_notice_en": "Currents at Le Loc’h vary with the tide and weather. Guidel’s beach regulations set a September to June kitesurfing window for Le Loc’h. In July and August the designated kite areas are at La Falaise and Fort Bloqué. When swimmers and surf schools share the beach, check the current zones, flags and your exit route."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "local_rules": "Die Stadt Guidel nennt in Erlass 2026_96, Art. 7, für den Loc’h September bis Juni. Im Juli und August liegen die ausgewiesenen Kitezonen an anderen Stränden.",
+            "hazards": "Tideabhängige Strömung und Sport- bzw. Badebetrieb."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/446_Guidel_Plage_du_Loc%27h.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:446_Guidel_Plage_du_Loc%27h.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Moreau.henri",
+          "delivery": "hotlinked",
+          "width": 4316,
+          "height": 2158,
+          "focal": {
+            "x": 43,
+            "y": 60
+          },
+          "focal_mobile": {
+            "x": 37,
+            "y": 59
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:03:32+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/fiche/plage-du-loc-h-guidel_TFOSPLAGELOCH/",
+          "title": "Plage du Loc’h",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Örtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/fiche/plage-du-loc-h-guidel_TFOSPLAGELOCH/",
+          "title": "Plage du Loc’h",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Surf und Kite werden vor Ort ausgeübt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/fiche/plage-du-loc-h-guidel_TFOSPLAGELOCH/",
+          "title": "Plage du Loc’h",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/fiche/plage-du-loc-h-guidel_TFOSPLAGELOCH/",
+          "title": "Plage du Loc’h",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/fiche/plage-du-loc-h-guidel_TFOSPLAGELOCH/",
+          "title": "Plage du Loc’h",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Wellengang abhängig von Tide und Wetter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/fiche/plage-du-loc-h-guidel_TFOSPLAGELOCH/",
+          "title": "Plage du Loc’h",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Strandname mit Angabe der Gemeinde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/fiche/plage-du-loc-h-guidel_TFOSPLAGELOCH/",
+          "title": "Plage du Loc’h",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Strömungen und wechselnder Seegang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/fiche/plage-du-loc-h-guidel_TFOSPLAGELOCH/",
+          "title": "Plage du Loc’h",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Currents and changing surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://guidel.lorient-agglo.bzh/vivre/vie-sportive/guidel-a-leau-de-mer-de-piscine-de-riviere/",
+          "title": "Guidel, à l’eau",
+          "publisher": "Ville de Guidel",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Wellenreiten an mehreren Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://guidel.lorient-agglo.bzh/vivre/vie-sportive/guidel-a-leau-de-mer-de-piscine-de-riviere/",
+          "title": "Guidel, à l’eau",
+          "publisher": "Ville de Guidel",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Stadt nennt Loc’h für Geübte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://guidel.lorient-agglo.bzh/vivre/vie-sportive/guidel-a-leau-de-mer-de-piscine-de-riviere/",
+          "title": "Guidel, à l’eau",
+          "publisher": "Ville de Guidel",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Mehrere Peaks am Loc’h mit regelmäßigem Wellengang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://guidel.lorient-agglo.bzh/vivre/vie-sportive/guidel-a-leau-de-mer-de-piscine-de-riviere/",
+          "title": "Guidel, à l’eau",
+          "publisher": "Ville de Guidel",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Abgrenzung von den anderen Guidel-Stränden und mehrere Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://guidel.lorient-agglo.bzh/vivre/vie-sportive/guidel-a-leau-de-mer-de-piscine-de-riviere/",
+          "title": "Guidel, à l’eau",
+          "publisher": "Ville de Guidel",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Distinction from other Guidel beaches and several peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/immanquables/guidel/ville-de-surf/",
+          "title": "Guidel, ville de surf",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Häufig West- bis Südwestdünung an den Surfstränden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.lorientbretagnesudtourisme.fr/fr/immanquables/guidel/ville-de-surf/",
+          "title": "Guidel, ville de surf",
+          "publisher": "Lorient Bretagne Sud Tourisme",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Westerly to southwesterly swell reaches the surf beaches.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.resurgence-atlas.com/plages/plage-du-loc-h/",
+          "title": "Plage du Loc’h",
+          "publisher": "Résurgence Atlas",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Strandpunkt beim Loc’h.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.visorando.com/visorando-sentier-des-loch-guidel.pdf#page=1",
+          "title": "Sentier des Loch à Guidel",
+          "publisher": "Visorando",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Parkplatz an der Küstenstraße zwischen Guidel-Plages und Fort-Bloqué.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.guidel.bzh/fileadmin/Vivre/littoral/2026_96_Reglementation_de_la_police_et_de_la_securite_des_plages-_mis_en....pdf#page=2",
+          "title": "Arrêté 2026_96, articles 4, 5 et 7",
+          "publisher": "Ville de Guidel",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Neuer Erlass mit getrennter Bade-, Surf- und Kitezone. Loc’h für Kite September bis Juni.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.guidel.bzh/fileadmin/Vivre/littoral/2026_96_Reglementation_de_la_police_et_de_la_securite_des_plages-_mis_en....pdf#page=2",
+          "title": "Arrêté 2026_96, articles 4, 5 et 7",
+          "publisher": "Ville de Guidel",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "New order on swimming, surf and kite zoning. Kiting at Le Loc’h from September to June.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.guidel.bzh/fileadmin/Vivre/littoral/2026_96_Reglementation_de_la_police_et_de_la_securite_des_plages-_mis_en....pdf#page=2",
+          "title": "Arrêté 2026_96, articles 4, 5 et 7",
+          "publisher": "Ville de Guidel",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Saisonregelung nach Art. 7.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://www.guidel.bzh/fileadmin/Vivre/littoral/2026_96_Reglementation_de_la_police_et_de_la_securite_des_plages-_mis_en....pdf#page=2",
+          "title": "Arrêté 2026_96, articles 4, 5 et 7",
+          "publisher": "Ville de Guidel",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Saisonale Einschränkung am konkreten Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:446_Guidel_Plage_du_Loc%27h.jpg",
+          "title": "446 Guidel Plage du Loc’h",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T03:04:29+01:00",
+          "note": "Historisches Strandfoto von Moreau.henri. CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "aytre-lopette-plage-du-roux",
+        "name": "Aytré – Lopette / Plage de Roux",
+        "location": [
+          -1.14879,
+          46.131999
+        ],
+        "region_slug": "charente-maritime",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "reef"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial": {
+          "aliases": [
+            "Aytré Lopette",
+            "Lopette Beach",
+            "Plage de Roux"
+          ],
+          "description": "Lopette liegt vor der Plage de Roux zwischen Port des Minimes und der Bucht von Aytré. Westliche Dünung erreicht das Felsplateau nur bei passenden Bedingungen. Ostnordöstlicher Wind kann die Wellen glätten. Der Küstenabschnitt ist von der Rue de Roux aus zu erreichen.",
+          "description_en": "Lopette lies off Plage de Roux, between Port des Minimes and Aytré Bay. Westerly swell reaches the rock shelf in suitable conditions. An east-north-easterly wind can smooth the waves. This stretch of coast is reached from Rue de Roux.",
+          "safety_notice": "Vor dem Einstieg die Tiefe über dem Riff und den Ausstieg prüfen. Die Stadt Aytré dokumentiert Felssturzgefahr südlich der Plage de Roux und hat dort einen Teil des Küstenwegs gesperrt. Vor Ort die aktuelle Wegeführung und die Hinweise zur Wasserqualität beachten.",
+          "safety_notice_en": "Check the depth over the reef and your exit before entering. The City of Aytré identifies a rockfall risk south of Plage de Roux and has closed part of the coastal path there. Follow the current path signs and water-quality notices on site."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.surf-forecast.com/breaks/Aytre-Lopette-Beach",
+          "title": "Aytre Lopette Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Lopette als Name des Surfspots.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-forecast.com/breaks/Aytre-Lopette-Beach",
+          "title": "Aytre Lopette Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Wellenreiten am Reef.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surf-forecast.com/breaks/Aytre-Lopette-Beach",
+          "title": "Aytre Lopette Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Flaches Felsriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-forecast.com/breaks/Aytre-Lopette-Beach",
+          "title": "Aytre Lopette Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Unregelmäßiger, abgeschirmter Reefbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-forecast.com/breaks/Aytre-Lopette-Beach",
+          "title": "Aytre Lopette Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-forecast.com/breaks/Aytre-Lopette-Beach",
+          "title": "Aytre Lopette Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Westdünung, ostnordöstlicher Wind und Felsplateau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-forecast.com/breaks/Aytre-Lopette-Beach",
+          "title": "Aytre Lopette Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Westdünung, ostnordöstlicher Wind und Felsplateau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-forecast.com/breaks/Aytre-Lopette-Beach",
+          "title": "Aytre Lopette Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Felsriff im Einstiegsbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-forecast.com/breaks/Aytre-Lopette-Beach",
+          "title": "Aytre Lopette Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Felsriff im Einstiegsbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openswells.com/surf-spots/aytre-lopette-beach",
+          "title": "Aytré – Lopette Beach",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Marker 46.131999, −1.148790 am kartierten Strandabschnitt Roux, kein Einstiegsmarker.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.surfspots.co/spot/aytre-lopette-beach",
+          "title": "Aytré – Lopette Beach",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Atlantikküste vor La Rochelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.surfspots.co/spot/aytre-lopette-beach",
+          "title": "Aytré – Lopette Beach",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Lopette Beach, Plage de Roux als örtlicher Bezugsabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfspots.co/spot/aytre-lopette-beach",
+          "title": "Aytré – Lopette Beach",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Zwischen Minimes und Aytré, Küstenzugang nahe Rue de Roux.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfspots.co/spot/aytre-lopette-beach",
+          "title": "Aytré – Lopette Beach",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Zwischen Minimes und Aytré, Küstenzugang nahe Rue de Roux.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfspots.co/spot/aytre-lopette-beach",
+          "title": "Aytré – Lopette Beach",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Fels am Break.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfspots.co/spot/aytre-lopette-beach",
+          "title": "Aytré – Lopette Beach",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Fels am Break.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.aytre.fr/wp-content/uploads/2025/09/AYTRE-Contacts-256-web-1.pdf#page=22",
+          "title": "Contacts n°256",
+          "publisher": "Ville d’Aytré",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Teil des Küstenwegs zwischen La Gigas und Pointe du Roux wegen Einsturzgefahr gesperrt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.aytre.fr/wp-content/uploads/2025/09/AYTRE-Contacts-256-web-1.pdf#page=22",
+          "title": "Contacts n°256",
+          "publisher": "Ville d’Aytré",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Teil des Küstenwegs zwischen La Gigas und Pointe du Roux wegen Einsturzgefahr gesperrt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.aytre.fr/aytre/grands-projets/requalification-du-sentier-littoral/",
+          "title": "Requalification du sentier littoral",
+          "publisher": "Ville d’Aytré",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Kommunales Projekt mit veränderter Wegeführung ab Roux.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.aytre.fr/aytre/grands-projets/requalification-du-sentier-littoral/",
+          "title": "Requalification du sentier littoral",
+          "publisher": "Ville d’Aytré",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Kommunales Projekt mit veränderter Wegeführung ab Roux.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.aytre.fr/actualite/baignade-a-aytre/",
+          "title": "Baignade à Aytré",
+          "publisher": "Ville d’Aytré",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Die Stadt berichtet von Wasserqualitätsproblemen am benachbarten Badestrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.aytre.fr/actualite/baignade-a-aytre/",
+          "title": "Baignade à Aytré",
+          "publisher": "Ville d’Aytré",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Die Stadt berichtet von Wasserqualitätsproblemen am benachbarten Badestrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.aytre.fr/wp-content/uploads/2020/05/35-arr%C3%AAt%C3%A9-municipal-interdiction-de-baignade.pdf#page=1",
+          "title": "Arrêté 35 du 27 avril 2018",
+          "publisher": "Ville d’Aytré",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Art. 1 betrifft die Badebereiche Platin Nord/Sud. Art. 5 nimmt nautische Aktivitäten aus diesem Bescheid aus. Der Text behauptet daher kein Surfverbot für Roux.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.aytre.fr/wp-content/uploads/2020/05/35-arr%C3%AAt%C3%A9-municipal-interdiction-de-baignade.pdf#page=1",
+          "title": "Arrêté 35 du 27 avril 2018",
+          "publisher": "Ville d’Aytré",
+          "checked_at": "2026-12-05T16:16:13+01:00",
+          "note": "Art. 1 betrifft die Badebereiche Platin Nord/Sud. Art. 5 nimmt nautische Aktivitäten aus diesem Bescheid aus. Der Text behauptet daher kein Surfverbot für Roux.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

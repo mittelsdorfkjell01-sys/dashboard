@@ -1,0 +1,270 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "audinghen-cap-gris-nez-plage-de-la-sirene",
+        "name": "Cap Gris-Nez – Plage de la Sirène",
+        "region_slug": "cote-d-opale",
+        "location": [
+          1.58341,
+          50.8711
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "mixed"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeit an der Straße zum Strand unterhalb des Kaps."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Cap Gris-Nez",
+            "Cap Griz Nez",
+            "Plage de la Sirène"
+          ],
+          "description": "Die Plage de la Sirène liegt bei Audinghen auf der Nordseite des Cap Gris-Nez. Das Kap schirmt die Bucht bei bestimmten Windlagen ab, während Dünung aus Norden den Strand erreicht. Vor dem Strand brechen Wellen über Sand. Der Zugang führt über die Rue de la Plage hinunter ans Wasser.",
+          "description_en": "Plage de la Sirène lies near Audinghen on the north side of Cap Gris-Nez. The cape shelters the bay in some wind conditions, while northerly swell reaches the beach. Waves break over sand off the beach. Access runs down Rue de la Plage to the water.",
+          "safety_notice": "Die Gezeitenströmung kann kräftig sein. Bei Hochwasser bleibt wenig Strand vor den Klippen, und die Wellen reichen bis an Felsblöcke. Der Strand ist unbewacht. Vor dem Einstieg die Tide und den Ausstieg über den Strand prüfen.",
+          "safety_notice_en": "Tidal currents can be strong. At high tide, little beach remains in front of the cliffs, and waves reach the boulders. There are no lifeguards on the beach. Check the tide and your exit across the beach before entering."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Surfguide verortet den Spot ausdrücklich an der Plage de la Sirène.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Wellenreiten an der Plage de la Sirène.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Surfspot an der Nordseite des Kaps.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Norddünung mit wechselnder Wellenhöhe in der abgeschirmten Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Fachguide stuft den Surfspot als expérimenté ein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Eigenständiger Ausweichbreak in der abgeschirmten Bucht bei Norddünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Norddünung, Windschutz und surfrelevanter Sandgrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Norddünung, Windschutz und surfrelevanter Sandgrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Kräftige Strömung und Felsblöcke nahe der Wasserlinie bei Hochwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-report.com/surf-info/cap-gris-nez-s1108.html",
+          "title": "Infos surf – Cap Gris Nez",
+          "publisher": "Surf-Report",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Kräftige Strömung und Felsblöcke nahe der Wasserlinie bei Hochwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_slug",
+          "url": "https://www.cote-dopale.com/tourisme/plage-cap-gris-nez-audinghen",
+          "title": "Plage Cap Gris-Nez (Audinghen)",
+          "publisher": "Côte d’Opale",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Küste Côte d’Opale im Pas-de-Calais.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.cote-dopale.com/tourisme/plage-cap-gris-nez-audinghen",
+          "title": "Plage Cap Gris-Nez (Audinghen)",
+          "publisher": "Côte d’Opale",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Küste bei Audinghen an der Straße von Dover.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.cote-dopale.com/tourisme/plage-cap-gris-nez-audinghen",
+          "title": "Plage Cap Gris-Nez (Audinghen)",
+          "publisher": "Côte d’Opale",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Sand und Felsbereiche nebeneinander.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.cote-dopale.com/tourisme/plage-cap-gris-nez-audinghen",
+          "title": "Plage Cap Gris-Nez (Audinghen)",
+          "publisher": "Côte d’Opale",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Cap Gris-Nez und Strandname. Griz Nez ist Schreibvariante.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.cote-dopale.com/tourisme/plage-cap-gris-nez-audinghen",
+          "title": "Plage Cap Gris-Nez (Audinghen)",
+          "publisher": "Côte d’Opale",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Abschnitt unterhalb des Kaps.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.cote-dopale.com/tourisme/plage-cap-gris-nez-audinghen",
+          "title": "Plage Cap Gris-Nez (Audinghen)",
+          "publisher": "Côte d’Opale",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Abschnitt unterhalb des Kaps.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.cote-dopale.com/tourisme/plage-cap-gris-nez-audinghen",
+          "title": "Plage Cap Gris-Nez (Audinghen)",
+          "publisher": "Côte d’Opale",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Strände ohne Aufsicht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.cote-dopale.com/tourisme/plage-cap-gris-nez-audinghen",
+          "title": "Plage Cap Gris-Nez (Audinghen)",
+          "publisher": "Côte d’Opale",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Strände ohne Aufsicht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://restaurant-regional.annuairefrancais.fr/audinghen/",
+          "title": "Restaurant La Sirène – Adresse et géolocalisation",
+          "publisher": "Annuaire Français",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Landseitiger Orientierungsmarker am Strandzugang an der Rue de la Plage beim Restaurant La Sirène, keine fixe Peak-Koordinate.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://svt.etab.ac-lille.fr/Lithotheque/GRIS%20NEZ/pratique.htm",
+          "title": "Cap Gris-Nez – Aspects pratiques",
+          "publisher": "Académie de Lille",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Parken an der Straße zur Plage de la Sirène.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://svt.etab.ac-lille.fr/Lithotheque/GRIS%20NEZ/pratique.htm",
+          "title": "Cap Gris-Nez – Aspects pratiques",
+          "publisher": "Académie de Lille",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Zugang über die Straße hinunter zum Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://svt.etab.ac-lille.fr/Lithotheque/GRIS%20NEZ/pratique.htm",
+          "title": "Cap Gris-Nez – Aspects pratiques",
+          "publisher": "Académie de Lille",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Zugang über die Straße hinunter zum Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://svt.etab.ac-lille.fr/Lithotheque/GRIS%20NEZ/pratique.htm",
+          "title": "Cap Gris-Nez – Aspects pratiques",
+          "publisher": "Académie de Lille",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Gezeiten und Rückweg beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://svt.etab.ac-lille.fr/Lithotheque/GRIS%20NEZ/pratique.htm",
+          "title": "Cap Gris-Nez – Aspects pratiques",
+          "publisher": "Académie de Lille",
+          "checked_at": "2026-12-05T16:22:51+01:00",
+          "note": "Gezeiten und Rückweg beachten.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

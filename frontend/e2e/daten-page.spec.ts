@@ -251,7 +251,7 @@ async function mockApi(page: Page, photos: CommunityImage[] = [], withWeatherFie
   }
 }
 
-test("Galeriebilder werden vor dem Öffnen geladen und liegen im ersten Overlay-Frame bereit", async ({ page }) => {
+test("Galerie lädt nur das sichtbare Foto und wärmt das nächste erst beim Griff zu den Pfeilen", async ({ page }) => {
   const photos: CommunityImage[] = [1, 2].map((id) => ({
     id: `gallery-${id}`,
     url: `/media/gallery-${id}.svg`,
@@ -274,8 +274,16 @@ test("Galeriebilder werden vor dem Öffnen geladen und liegen im ersten Overlay-
   await mockApi(page, photos);
   await page.goto("/spot/test/info");
   await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
+  const tileImage = page.locator(".spot-media-frame img");
+  await tileImage.scrollIntoViewIfNeeded();
+  await expect(tileImage).toHaveJSProperty("complete", true);
+  // Review F2 (2026-12-05): every photo used to be preloaded on mount, which
+  // cost several MB of off-screen originals on the first visit.
+  expect([...requested].some((url) => url.includes("gallery-2"))).toBe(false);
+
+  // Reaching for the arrows warms the photo that comes next.
+  await page.getByRole("button", { name: "Nächstes Bild" }).focus();
   await expect.poll(() => requested.size).toBe(2);
-  await expect(page.locator(".spot-media-frame img")).toHaveJSProperty("complete", true);
 
   await page.getByRole("button", { name: "Fotogalerie öffnen" }).click();
   await expect(page.getByRole("heading", { name: "Fotogalerie" })).toBeVisible();
@@ -403,6 +411,77 @@ test("Spot-Karte zeigt die Standardkarte mit bloßen Glyphen als Bedienelementen
   await map.getByRole("button", { name: "Kartenquellen anzeigen" }).click();
   await expect(map.getByRole("complementary", { name: "Kartenquellen" })).toContainText("OpenFreeMap");
   await expect(map.getByRole("complementary", { name: "Kartenquellen" })).toContainText("OpenStreetMap");
+});
+
+test("Spot-Karte zoomt gesperrt per Zwei-Finger-Pinch, ohne den Vollbildmodus zu öffnen", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Touch-Pinch nur im Handy-Profil");
+  await mockMapTiles(page);
+  const map = await openLocator(page);
+  const root = map.locator(".swd-locator-map");
+  await expect(root).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
+  await expect(root).toHaveCSS("touch-action", "pan-x pan-y");
+  const box = (await root.boundingBox())!;
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  const before = Number(await root.getAttribute("data-current-zoom"));
+
+  // Real touch input (synthetic TouchEvents miss the browser's own handling).
+  const cdp = await page.context().newCDPSession(page);
+  const fingers = (gap: number) => [
+    { x: cx - gap, y: cy, id: 0 },
+    { x: cx + gap, y: cy, id: 1 },
+  ];
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(20) });
+  for (const gap of [30, 45, 60, 80]) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(gap) });
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+
+  // Spread 4× → two zoom levels in; the page is not zoomed and no fullscreen opens.
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeGreaterThan(before + 1.5);
+  await expect(root).toHaveAttribute("data-fullscreen", "false");
+  expect(await page.evaluate(() => window.visualViewport?.scale ?? 1)).toBeCloseTo(1, 2);
+});
+
+test("Spot-Karte zoomt gesperrt per Trackpad-Pinch, das Mausrad scrollt weiter die Seite", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Trackpad und Mausrad nur auf dem Desktop");
+  await mockMapTiles(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const map = await openLocator(page);
+  const root = map.locator(".swd-locator-map");
+  await expect(root).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
+  await expect(root).toHaveAttribute("data-map-active", "false");
+  // Locked, the browser keeps one-finger scrolling but leaves the pinch to the map.
+  await expect(root).toHaveCSS("touch-action", "pan-x pan-y");
+
+  const box = await root.boundingBox();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  const before = Number(await root.getAttribute("data-current-zoom"));
+
+  // A trackpad pinch arrives as wheel + ctrlKey. It zooms the map, and the
+  // page itself is not zoomed (the event is taken).
+  const taken = await root.evaluate((element) => {
+    const event = new WheelEvent("wheel", { deltaY: -120, ctrlKey: true, bubbles: true, cancelable: true, clientX: element.getBoundingClientRect().left + 100, clientY: element.getBoundingClientRect().top + 100 });
+    element.querySelector("button[aria-label]")!.dispatchEvent(event);
+    return event.defaultPrevented;
+  });
+  expect(taken).toBe(true);
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeGreaterThan(before + 0.3);
+  await expect(root).toHaveAttribute("data-map-active", "false");
+
+  // Pinching out zooms back.
+  const zoomed = Number(await root.getAttribute("data-current-zoom"));
+  await page.keyboard.down("Control");
+  await page.mouse.wheel(0, 120);
+  await page.keyboard.up("Control");
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeLessThan(zoomed - 0.3);
+
+  // A plain wheel stays the page's: it scrolls, the map keeps its zoom.
+  const settled = Number(await root.getAttribute("data-current-zoom"));
+  const scrollBefore = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrollBefore + 50);
+  expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(settled, 3);
 });
 
 test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Details", async ({ page }) => {
@@ -640,6 +719,22 @@ test("Daten-Seite zeigt Meteogramm und Ausblick", async ({ page }) => {
   await expect(page.locator(".swd-today-low").first()).toHaveCSS("opacity", "1");
   // The complete 10-day outlook renders through the last hourly day.
   await expect(page.locator("#spot-meteogram-scroll [data-forecast-day]")).toHaveCount(10);
+});
+
+test("Offene Daten-Seite kennzeichnet den Forecast nach Ablauf", async ({ page }) => {
+  const start = Date.parse("2026-09-05T08:30:00Z");
+  await page.clock.install({ time: start });
+  await mockApi(page);
+  await page.route("**/spots/test/forecast?*", (route) =>
+    route.fulfill({ json: { ...forecast, valid_until: new Date(start + 60_000).toISOString() } }),
+  );
+  await page.goto("/spot/test/daten");
+  await expect(page.getByRole("group", { name: "Meteogramm — Zeitpunkt wählen" })).toBeVisible();
+  await expect(page.getByText("Ältere Vorhersage", { exact: false })).toHaveCount(0);
+  await page.clock.fastForward(60_000);
+  const notice = page.getByText("Ältere Vorhersage", { exact: false });
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText("Europe/Berlin");
 });
 
 test("Daten-Seite kennzeichnet den kostenlosen Meeresspiegel-Fallback eindeutig", async ({ page }) => {
@@ -1056,6 +1151,27 @@ test("Beim Runterscrollen bleibt oben links ein Zurück-Pfeil, auf Info und Date
   }
   await page.locator("[data-page-back]").click();
   await expect(page).toHaveURL(/\/$/);
+});
+
+test("Zurück-Pfeil führt zur Suche mit Query zurück, auch nach einem Tab-Wechsel", async ({ page }) => {
+  await mockApi(page);
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/search/, (route) => route.fulfill({ json: {
+    resolved: "entities",
+    regionen: [],
+    spots: [{ id: "test", slug: "test", name: "Alcyons", location: { lat: 54.4, lon: 10.2 }, sports: ["kitesurf"], score: 0.8 }],
+    treffer: 1,
+  } }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/search?q=Alcyons&sport=kitesurf");
+  await page.getByRole("link", { name: /Alcyons/ }).first().click();
+  await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
+  await page.getByRole("tab", { name: "Daten" }).click();
+  // The canonical slug replaces "test" with "laboe", and the Windmonate
+  // module writes its selection into the query: both are replaces.
+  await expect(page).toHaveURL(/\/spot\/[^/]+\/daten/);
+  await page.locator("[data-page-back]").click();
+  // Back to the result list with its query, not to "/" (review F3, 2026-12-05).
+  await expect(page).toHaveURL(/\/search\?q=Alcyons&sport=kitesurf$/);
 });
 
 test("Änderung vorschlagen: beschriftete Felder, Senden bleibt bei kleiner Höhe erreichbar", async ({ page }) => {

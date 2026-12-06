@@ -79,3 +79,25 @@ test("region detail renders its empty state", async ({ page }) => {
   await expect(seasonSection).toHaveCSS("opacity", "1");
   await expectAccessibleWithoutOverflow(page);
 });
+
+test("region page: country beside the name, back arrow stays where it stood", async ({ page }) => {
+  await mockPublicApi(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/region/kieler-bucht");
+  const heading = page.getByRole("heading", { name: "Kieler Bucht", exact: true });
+  await expect(heading).toBeVisible();
+  // The country sits on the name's line, the spot count underneath (2026-12-06).
+  const country = heading.locator("xpath=following-sibling::p[1]");
+  await expect(country).toHaveText("Deutschland");
+  const back = page.locator("[data-page-back]");
+  await expect(back).toHaveCount(1);
+  await expect(back).toHaveClass(/back-glyph-on-photo/);
+  const top = (await back.boundingBox())!;
+  await page.mouse.move(200, 500);
+  await page.mouse.wheel(0, 900);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(400);
+  await expect(back).not.toHaveClass(/back-glyph-on-photo/);
+  const scrolled = (await back.boundingBox())!;
+  expect(Math.round(scrolled.x)).toBe(Math.round(top.x));
+  expect(Math.round(scrolled.y)).toBe(Math.round(top.y));
+});

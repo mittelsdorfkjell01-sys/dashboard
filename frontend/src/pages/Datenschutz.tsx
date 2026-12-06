@@ -3,7 +3,6 @@ import { useTranslation } from "react-i18next";
 import LandingHeader from "../components/LandingHeader";
 import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
-import ScrollBackButton from "../components/ScrollBackButton";
 import LegalLanguageNote from "../components/LegalLanguageNote";
 import { pick } from "../lib/i18n/locale";
 import { DATENSCHUTZ_SECTIONS, legalTitle, type DatenschutzSectionId } from "../lib/infoSections";
@@ -37,7 +36,6 @@ export default function Datenschutz() {
       <LandingHeader onLight />
       <main className="mx-auto max-w-content px-4 pb-24 pt-32 sm:px-8">
         <PageBackLink className="mb-2" />
-        <ScrollBackButton />
         <h1 className="break-words text-title font-semibold leading-tight text-ink [hyphens:auto]">
           {english ? "Privacy policy" : "Datenschutzerklärung"}
         </h1>

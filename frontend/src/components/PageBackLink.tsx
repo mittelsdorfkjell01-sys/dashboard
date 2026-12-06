@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ChevronDownIcon } from "../lib/icons";
 import { requestAccountMenu } from "../lib/accountMenuReturn";
+import { PinnedPageBack } from "./ScrollBackButton";
 
 /**
  * The back control at the top of every page the site menu leads to — help,
@@ -30,23 +30,9 @@ export function usePageBack(): () => void {
   };
 }
 
-/** The in-flow control; `ScrollBackButton` pins a copy once it scrolls away. */
+/** The page's back control, pinned where it first stands (`PinnedPageBack`,
+ *  2026-12-06): it no longer scrolls away and reappears in the corner. */
 export default function PageBackLink({ className = "" }: { className?: string }) {
   const { t } = useTranslation();
-  const goBack = usePageBack();
-
-  return (
-    // The disc, no label (2026-11-29): the same back control as the maps and
-    // the floating one; the name is kept for screen readers. -ml-1 puts the
-    // disc's left edge on the text column (the disc is inset 4px).
-    <button
-      type="button"
-      data-page-back
-      onClick={goBack}
-      aria-label={t("help.back")}
-      className={`back-glyph -ml-1 ${className}`}
-    >
-      <ChevronDownIcon width={24} height={24} className="rotate-90" />
-    </button>
-  );
+  return <PinnedPageBack label={t("help.back")} className={`-ml-1 ${className}`} />;
 }

@@ -5,7 +5,8 @@ import { t } from "i18next";
 
 /**
  * The floating "Karte" pill, bottom-centre, that opens the one weather map from
- * the landing, the results page and a spot's Daten tab. One component instead
+ * the landing (once the hero search has docked) and the results page. The
+ * spot Daten tab carries a header link instead (2026-12-05). One component instead
  * of three hand-copied links, so the fixes below hold everywhere:
  *
  *  - 44px tall (`min-h-11`): it was 37px, under the touch-target floor.
@@ -66,7 +67,8 @@ export default function MapPill({
       to={to}
       state={state}
       aria-label={t("map.openMap")}
-      style={{ bottom: `calc(1.5rem + ${lift}px)` }}
+      // Clear of the iPhone home indicator as well (safe-area inset).
+      style={{ bottom: `calc(1.5rem + env(safe-area-inset-bottom, 0px) + ${lift}px)` }}
       // Centred by margin, not translate(-50%) — no half-pixel offset, so the
       // label stays sharp. Rises in from the bottom edge once (.swd-pill-rise).
       className={`swd-pill-rise fixed inset-x-0 z-sticky mx-auto flex min-h-11 w-max items-center gap-1.5 rounded-card px-4 py-2 text-ui font-normal shadow-float ${

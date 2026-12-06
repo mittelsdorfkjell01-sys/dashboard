@@ -172,9 +172,11 @@ export default function Landing() {
   const anyFilterActive = Boolean(filterSport) || Boolean(filterLevel);
   const fullCatalogueEnabled = browseAll || anyFilterActive || sortMode === "az";
   const fullCatalogue = useSpots({ limit: 500 }, fullCatalogueEnabled);
+  const fullCatalogueData = fullCatalogueEnabled && !landing.stale && !fullCatalogue.stale && !fullCatalogue.error
+    ? fullCatalogue.data : null;
   const spots = useMemo(
-    () => fullCatalogue.data ?? landing.data?.spots ?? [],
-    [fullCatalogue.data, landing.data],
+    () => fullCatalogueData ?? landing.data?.spots ?? [],
+    [fullCatalogueData, landing.data],
   );
   const catalogueTotal = landing.data?.total ?? spots.length;
   const spotsLoading = landing.loading || (fullCatalogueEnabled && fullCatalogue.loading && !fullCatalogue.data);
@@ -364,6 +366,9 @@ export default function Landing() {
 
         <div className="mx-auto max-w-page px-4 pb-16 pt-12 sm:px-8">
           <h2 className="text-lead font-semibold text-ink">{t("recommendations.allSpots")}</h2>
+          {landing.stale && !fullCatalogueData && (
+            <p role="status" className="mt-2 text-ui text-muted">{t("search.spotsSavedFallback")}</p>
+          )}
 
           {spotsError && spots.length === 0 && (
             <div className="mt-6 max-w-2xl">
@@ -413,8 +418,13 @@ export default function Landing() {
       {/* Mobile: floating map access, bottom-centre — mirrors the results page's
           "Karte" pill instead of a fixed icon in the topspots row header. Its
           semantic page colours follow the surrounding background in both
-          themes; elevation keeps the control distinct from the content. */}
-      <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
+          themes; elevation keeps the control distinct from the content.
+          It appears once the hero search has docked into the header: over
+          the hero the search is the one entry, and the pill used to sit on
+          the "Spot-Auswahl" heading at the fold (review F5, 2026-12-05). */}
+      {heroSearchDocked && (
+        <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
+      )}
 
       <Footer />
     </div>

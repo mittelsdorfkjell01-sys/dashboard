@@ -21,6 +21,7 @@ import { getMapRoute, type MapRouteResponse } from "../lib/api";
 import { standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
 import { t } from "i18next";
 import { windDirectionLabel } from "../lib/labels";
+import { attachPinchZoom } from "../lib/mapPinchZoom";
 
 const INITIAL_ZOOM = 12;
 const MAX_ZOOM = 18.5;
@@ -596,6 +597,16 @@ export default function LocatorMap({
     if (active && !fullscreen) map.getCanvas().focus({ preventScroll: true });
   }, [active, fullscreen, ready]);
 
+  // Locked, the activation layer covers the canvas: a trackpad pinch (or
+  // Ctrl + wheel) and a two-finger pinch still zoom the map, not the page.
+  // The plain wheel and one finger keep scrolling the page (2026-12-06).
+  useEffect(() => {
+    const map = mapRef.current;
+    const root = rootRef.current;
+    if (!map || !root || !ready || active) return;
+    return attachPinchZoom(root, map, { touch: true });
+  }, [active, ready]);
+
   // Desktop only: while activated inline, a plain click on the map (not on a
   // pin, not a drag) locks it again, as before.
   useEffect(() => {
@@ -677,6 +688,8 @@ export default function LocatorMap({
         data-fullscreen={fullscreen ? "true" : "false"}
         data-ground={view.ground}
         data-globe={view.globe ? "true" : "false"}
+        // Locked: the browser keeps one-finger scrolling, the pinch is ours.
+        style={active ? undefined : { touchAction: "pan-x pan-y" }}
         className={`swd-locator-map ${
           fullscreen
             ? "fixed inset-0 z-fullscreen h-[100dvh] w-[100dvw] overflow-hidden"

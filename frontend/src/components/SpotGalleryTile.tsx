@@ -1,8 +1,10 @@
 import { useEffect, useState, type RefObject } from "react";
 import { resolveMediaUrl, type CommunityImage } from "../lib/api";
 import { ChevronLeftIcon, ChevronRightIcon } from "../lib/icons";
-import { preloadResponsiveImage, responsiveImageAttributes } from "../lib/heroSource";
+import { galleryImageAttributes, preloadResponsiveImage } from "../lib/heroSource";
 import { t } from "i18next";
+
+const TILE_SIZES = "(max-width: 639px) 100vw, (max-width: 1023px) 60vw, 40vw";
 
 /**
  * The Info tab's portrait gallery tile (Figma Frame_9). A single big image
@@ -24,29 +26,30 @@ export default function SpotGalleryTile({
   const photo = photos[index];
   const go = (delta: number) => setIndex((i) => (i + delta + photos.length) % photos.length);
 
+  // Warm only the photo the visitor is about to page to, once they reach for
+  // the arrows (pointer, focus or tap). Preloading every photo on mount used
+  // to pull several MB of off-screen originals into the first visit
+  // (2026-12-05: 6.7 MB on Balneario).
+  const [warm, setWarm] = useState(false);
+  const warmNext = () => setWarm(true);
   useEffect(() => {
-    for (const candidate of photos) {
-      preloadResponsiveImage(
-        resolveMediaUrl(candidate.url),
-        candidate.width,
-        "(max-width: 639px) 50vw, 33vw",
-      );
+    if (!warm || photos.length < 2) return;
+    for (const offset of [1, -1]) {
+      const candidate = photos[(index + offset + photos.length) % photos.length];
+      preloadResponsiveImage(resolveMediaUrl(candidate.url), candidate.width, TILE_SIZES);
     }
-  }, [photos]);
+  }, [warm, index, photos]);
 
   return (
     <div className="spot-media-frame relative aspect-[2/3] overflow-hidden bg-band">
       {photo && (
         <img
           key={photo.id}
-          {...responsiveImageAttributes(
-            resolveMediaUrl(photo.url),
-            photo.width,
-            "(max-width: 639px) 100vw, (max-width: 1023px) 60vw, 40vw",
-          )}
+          {...galleryImageAttributes(resolveMediaUrl(photo.url), photo.width, TILE_SIZES)}
           alt={photo.credit ?? ""}
           className="h-full w-full object-cover object-center"
-          loading="eager"
+          // Below the fold on phones; the browser fetches it as it nears view.
+          loading="lazy"
           decoding="async"
         />
       )}
@@ -56,7 +59,12 @@ export default function SpotGalleryTile({
       <button ref={galleryTriggerRef} type="button" onClick={onOpenGallery} aria-label={t("gallery.open")} className="absolute inset-0 z-5 cursor-zoom-in [-webkit-tap-highlight-color:transparent]" />
 
       {photos.length > 1 && (
-        <div className="absolute right-4 top-4 z-10 flex items-center gap-2">
+        <div
+          className="absolute right-4 top-4 z-10 flex items-center gap-2"
+          onPointerEnter={warmNext}
+          onPointerDown={warmNext}
+          onFocus={warmNext}
+        >
           <button
             type="button"
             onClick={() => go(-1)}

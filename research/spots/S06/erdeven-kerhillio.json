@@ -1,0 +1,377 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "erdeven-kerhillio",
+        "name": "Erdeven – Plage de Kerhillio",
+        "region_slug": "bretagne",
+        "location": [
+          -3.16142,
+          47.60778
+        ],
+        "facing": 225,
+        "sports": [
+          "kitesurf",
+          "windsurf",
+          "wing",
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "chop",
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "style": [
+          "freeride",
+          "freestyle",
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandparkplatz. Der Kite-Abschnitt liegt südöstlich davon."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Kerhillio",
+            "Kerhilio",
+            "Plage de Kerhillio",
+            "Plage de Kerhilio"
+          ],
+          "description": "Kerhillio liegt an der Atlantikküste von Erdeven und öffnet sich nach Südwesten. Der örtliche Kiteclub nennt Wind aus Süd, Südwest, West und Nordwest. Bei kleiner Dünung gibt es Platz zum Freeriden vor dem Sandstrand, bei größerer Dünung laufen Wellen in die Bucht. Die Kitezone liegt südöstlich des Strandparkplatzes am Zugang 30. Daneben liegt in der Hochsaison ein eigener Abschnitt für Surf, Windsurf und Wingfoil.",
+          "description_en": "Kerhillio lies on Erdeven’s Atlantic coast and opens southwest. The local kite club lists southerly, southwesterly, westerly and northwesterly winds. In small swell there is room to freeride off the sandy beach, and in larger swell waves run into the bay. The kite zone is southeast of the beach car park at access point 30. A separate section beside it is used for surfing, windsurfing and wingfoiling in high season.",
+          "safety_notice": "Der Kiteclub warnt vor Rückströmungen und zeitweise freigespülten Pfählen im Badeabschnitt. Die Gemeinde Erdeven weist Kites im Sommer zwischen Pfosten 27 und 28 ein und sperrt Kite bei den ausgewiesenen großen Tiden drei Stunden vor bis drei Stunden nach Hochwasser. Surf, Windsurf und Wingfoil nutzen laut Gemeinde die separate Zone 28 bis 30. Vor dem Start Tide, Markierungen und Betrieb prüfen.",
+          "safety_notice_en": "The kite club warns of rip currents and posts that can become exposed in the swimming area. The municipality of Erdeven directs kiters to posts 27–28 in summer and prohibits kiting from three hours before to three hours after high tide on the specified large tides. Under the municipal rules, surfing, windsurfing and wingfoiling use the separate zone at posts 28–30. Check the tide, markings and other beach activity before launching."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride",
+              "freestyle"
+            ],
+            "entry": "Zugang 30 und in der Hochsaison Pfosten 27–28.",
+            "hazards": "Brandung, Rückströmung, Badebetrieb und zeitweise freiliegende Pfähle im Badeabschnitt.",
+            "local_rules": "Art. 5 des Erlasses 2026-150 regelt Zonen, direkte Passage der 300-m-Zone sowie Sperrzeiten bei ausdrücklich genannten großen Tiden ab einem Koeffizienten über 80."
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Hochsaison: gemischte Zone zwischen Pfosten 28 und 30.",
+            "local_rules": "Erlass 2026-150, Art. 6. Leash ist für die dort erfassten Disziplinen vorgeschrieben."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/La_plage_de_kerhilio_a_erdeven_-_panoramio.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:La_plage_de_kerhilio_a_erdeven_-_panoramio.jpg",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "chisloup",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 3000,
+          "focal": {
+            "x": 45,
+            "y": 53
+          },
+          "focal_mobile": {
+            "x": 43,
+            "y": 53
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:01:26+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.erdeven.fr/decouvrir-erdeven/les-incontournables/les-plages-derdeven/securite-et-reglementation-des-plages/",
+          "title": "Sécurité et réglementation des plages",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.erdeven.fr/decouvrir-erdeven/les-incontournables/les-plages-derdeven/securite-et-reglementation-des-plages/",
+          "title": "Sécurité et réglementation des plages",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Städtische Übersicht: Kite, Surf und Windsurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.erdeven.fr/decouvrir-erdeven/les-incontournables/les-plages-derdeven/securite-et-reglementation-des-plages/",
+          "title": "Sécurité et réglementation des plages",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Strandname nach Gemeinde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.erdeven.fr/decouvrir-erdeven/les-incontournables/les-plages-derdeven/securite-et-reglementation-des-plages/",
+          "title": "Sécurité et réglementation des plages",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.erdeven.fr/decouvrir-erdeven/les-incontournables/les-plages-derdeven/securite-et-reglementation-des-plages/",
+          "title": "Sécurité et réglementation des plages",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=4",
+          "title": "Arrêté 2026-150, article 5",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Mittelpunkt der beiden landseitigen Zonenpunkte E und H am Zugang 30.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=4",
+          "title": "Arrêté 2026-150, article 5",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Kitezone und Zugang 30.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=4",
+          "title": "Arrêté 2026-150, article 5",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Kite zone and access point 30.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=4",
+          "title": "Arrêté 2026-150, article 5",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Pfosten 27–28 und Sperrfenster der angegebenen großen Tiden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=4",
+          "title": "Arrêté 2026-150, article 5",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Posts 27–28 and closure windows on the specified large tides.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=4",
+          "title": "Arrêté 2026-150, article 5",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Zugang 30 und Pfosten 27–28.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=4",
+          "title": "Arrêté 2026-150, article 5",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Art. 5 mit Hoch- und Nebensaison, Tidefenstern und direkter Passage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=5",
+          "title": "Arrêté 2026-150, article 6",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Surf, Windsurf und Wingfoil im Art. 6 ausdrücklich genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=5",
+          "title": "Arrêté 2026-150, article 6",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Getrennter Bereich für die anderen Disziplinen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=5",
+          "title": "Arrêté 2026-150, article 6",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Separate zone for the other disciplines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=5",
+          "title": "Arrêté 2026-150, article 6",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Gemischte Zone an Pfosten 28–30.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.erdeven.fr/wp-content/uploads/2026/06/2026-150-Reglementation-des-activites-physiques-et-sportives-sur-les-plages-et-dans-la-bande-des-300-m.pdf#page=5",
+          "title": "Arrêté 2026-150, article 6",
+          "publisher": "Ville d’Erdeven",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Art. 6 regelt Mischzone in der Hochsaison. Leash steht auf vorhergehender Seite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/arretes/1406703070-index-2014-060.pdf#page=4",
+          "title": "Arrêté maritime 2014-060, annexe I",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Südwestliche Ufernormale nach Karte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/arretes/1406703070-index-2014-060.pdf#page=4",
+          "title": "Arrêté maritime 2014-060, annexe I",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Kartiert die landseitigen Punkte E und H der Kitezone getrennt vom weiter nördlichen Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.pikc.fr/spot-kerhillio/",
+          "title": "Kerhillio",
+          "publisher": "Presqu’Île Kite & Wing Club",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "S, SW, W und NW.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.pikc.fr/spot-kerhillio/",
+          "title": "Kerhillio",
+          "publisher": "Presqu’Île Kite & Wing Club",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Freeride, Freestyle und Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.pikc.fr/spot-kerhillio/",
+          "title": "Kerhillio",
+          "publisher": "Presqu’Île Kite & Wing Club",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Offener Sandstrand mit Wellen bei größerer Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.pikc.fr/spot-kerhillio/",
+          "title": "Kerhillio",
+          "publisher": "Presqu’Île Kite & Wing Club",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Redaktionelle Einstufung für selbstständiges Kiten bei Brandung und getrennten Zonen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.pikc.fr/spot-kerhillio/",
+          "title": "Kerhillio",
+          "publisher": "Presqu’Île Kite & Wing Club",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Eigenständiges Wellen- und Freeriderevier mit markierter Kitezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.pikc.fr/spot-kerhillio/",
+          "title": "Kerhillio",
+          "publisher": "Presqu’Île Kite & Wing Club",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Baïnes und zeitweise freigespülte Pfähle im Badebereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.pikc.fr/spot-kerhillio/",
+          "title": "Kerhillio",
+          "publisher": "Presqu’Île Kite & Wing Club",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Rip channels and posts sometimes exposed in the swimming area.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://www.pikc.fr/spot-kerhillio/",
+          "title": "Kerhillio",
+          "publisher": "Presqu’Île Kite & Wing Club",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Brandung, Pfähle und Rückströmung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://www.pikc.fr/spot-kerhillio/",
+          "title": "Kerhillio",
+          "publisher": "Presqu’Île Kite & Wing Club",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Freeride und Freestyle für Kite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.baiedequiberon.bzh/a-voir-a-faire/nautisme-et-plages/plages/plage-de-kerhillio",
+          "title": "Plage de Kerhillio",
+          "publisher": "Office de Tourisme Baie de Quiberon",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Strandparkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:La_plage_de_kerhilio_a_erdeven_-_panoramio.jpg",
+          "title": "La plage de Kerhilio à Erdeven",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T03:02:32+01:00",
+          "note": "Historische geokodierte Strandaufnahme von chisloup. CC BY 3.0. Der Aufnahmeort liegt westlich des Kite-Einstiegs.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}
