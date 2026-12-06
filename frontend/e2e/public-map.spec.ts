@@ -291,3 +291,21 @@ test("only=spots offers no mode switch; toggle=0 offers Wind and Wellen", async 
   const modes = page.getByRole("group", { name: "Kartenmodus" });
   await expect(modes.getByRole("button")).toHaveText([/Wind/, /Wellen/]);
 });
+
+// 2026-12-06: the hidden water mask (a second MapLibre map, its own WebGL
+// context) is built on the first visit to the wave map only — Spots, Wind
+// and every page-embedded map never carry it.
+test("the water mask map exists only once the wave map has been opened", async ({ page }) => {
+  await open(page, "mode=spots&lat=54&lon=10&z=7", true);
+  const mask = page.locator(".swd-pm-mask canvas");
+  await expect(page.locator(".swd-pm canvas")).toHaveCount(1);
+  await page.getByRole("button", { name: "Wind", exact: true }).click();
+  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", "field particles");
+  await expect(mask).toHaveCount(0);
+  await page.getByRole("button", { name: "Wellen", exact: true }).click();
+  await expect(mask).toHaveCount(1);
+  // Back on Spots it stays for the next visit, it is not built twice.
+  await page.getByRole("button", { name: "Spots", exact: true }).click();
+  await page.getByRole("button", { name: "Wellen", exact: true }).click();
+  await expect(mask).toHaveCount(1);
+});
