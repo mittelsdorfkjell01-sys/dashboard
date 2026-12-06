@@ -14,6 +14,9 @@ regexes = [
   '''(attacker-pw|owner-pw|again-owner)-\d+''',
   # Account-flow fixtures added with sign-in by Google/Apple (2026-11-22).
   '''(chosen|recipient|registrant|later)-pw-\d+''',
+  # Browser storage keys of the public site (2026-12-07): "swd.<name>.v<n>"
+  # is a localStorage key name, e.g. storageKey: "swd.landing-spots.v2".
+  '''swd\.[a-z0-9-]+\.v\d+''',
 ]
 # research/ holds spot research notes: long German and English prose in JSON
 # string fields. The generic-api-key heuristic scores sentences like

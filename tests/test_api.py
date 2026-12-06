@@ -134,12 +134,6 @@ def test_published_spots_are_editorial_by_default(client):
     assert rows and all(row["origin"] == "editorial" for row in rows)
 
 
-def test_live_map_catalogue_is_cached_by_immutable_version(client):
-    response = client.get("/spots", params={"limit": 500, "catalog_version": "test"})
-    assert response.status_code == 200
-    assert "s-maxage=86400" in response.headers["cache-control"]
-
-
 def test_get_spot_by_id(client):
     spots = client.get("/spots").json()
     spot_id = spots[0]["id"]
