@@ -27,7 +27,7 @@ import { ParticleLayer } from "./ParticleLayer";
 import ForecastTile, { type TileHour } from "./ForecastTile";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView, type MapGround } from "./mapStyle";
+import { DEM_OVERVIEW, groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView, type MapGround } from "./mapStyle";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
 import ModeSwitch from "./ModeSwitch";
@@ -208,6 +208,10 @@ export default function PublicMap({ embedded }: {
         // Names fade in and out as they win or lose their place (2026-12-02;
         // before 0, so labels blinked on every zoom step).
         touchPitch: false, renderWorldCopies: false, fadeDuration: 180,
+        // Keep loading the tiles of the levels a zoom passes through
+        // (2026-12-06): by default MapLibre cancels them, so zooming out
+        // had no coarser tile to stand in and showed bare sand meanwhile.
+        cancelPendingTileRequestsWhileZooming: false,
         // Inside a page the wheel and one finger keep scrolling the page; the
         // map takes Ctrl/⌘ + wheel and two fingers (2026-11-28).
         cooperativeGestures: embeddedRef.current,
@@ -312,9 +316,15 @@ export default function PublicMap({ embedded }: {
     });
     const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); layersRef.current.mask?.resize(); }));
     resize.observe(groundRef.current);
-    // Coarser ground and relief tiles are fetched ahead while the map idles,
-    // so zooming out finds them in the cache (2026-12-02).
-    const stopWarming = warmCoarserTiles(ground, ["base", "dem", "imagery"], allowsPrefetch);
+    // Coarser tiles are fetched ahead while the map idles, so zooming out
+    // finds them in the cache (2026-12-02). Land, sea and depth all the way
+    // out, the fine relief two levels, imagery three (2026-12-06).
+    const stopWarming = warmCoarserTiles(ground, [
+      { id: "base", levels: 12, budget: 160 },
+      { id: DEM_OVERVIEW, levels: 12, budget: 160 },
+      { id: "dem", levels: 2 },
+      { id: "imagery", levels: 3 },
+    ], allowsPrefetch);
     return () => {
       stopWarming();
       stopSpotImages();

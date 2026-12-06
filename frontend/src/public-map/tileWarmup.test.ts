@@ -19,6 +19,40 @@ describe("coarserTileUrls", () => {
   });
 });
 
+describe("coarserTileUrls, 2026-12-06 fixes", () => {
+  const tile = (url: string) => url.split("/").map(Number) as [number, number, number];
+
+  it("keeps the centre when the budget cuts a level (it used to fill rows from the top)", () => {
+    const all = coarserTileUrls("{z}/{x}/{y}", view, { tileSize: 512 }, 1, 999);
+    const cut = coarserTileUrls("{z}/{x}/{y}", view, { tileSize: 512 }, 1, 1);
+    const [, cx, cy] = tile(coarserTileUrls("{z}/{x}/{y}", { ...view, west: 10, east: 10, south: 54.25, north: 54.25 }, { tileSize: 512 }, 1, 1)[0]);
+    expect(all.length).toBeGreaterThan(1);
+    expect(tile(cut[0])).toEqual([7, cx, cy]);
+  });
+
+  it("spreads a source capped by its maxzoom from the view's own level", () => {
+    // A view at zoom 10, a source that stops at 8: its level 7 lies three
+    // levels out and must cover eight times the view, not twice.
+    const deep = { west: 10, south: 54.3, east: 10.9, north: 54.6, zoom: 10.2 };
+    const capped = coarserTileUrls("{z}/{x}/{y}", deep, { tileSize: 512, maxzoom: 8 }, 1, 999);
+    const uncapped = coarserTileUrls("{z}/{x}/{y}", { ...deep, zoom: 8.2 }, { tileSize: 512 }, 1, 999);
+    expect(capped.every((url) => url.startsWith("7/"))).toBe(true);
+    expect(capped.length).toBeGreaterThan(uncapped.length);
+  });
+
+  it("adds the neighbour ring relief shading loads for height tiles", () => {
+    const plain = coarserTileUrls("{z}/{x}/{y}", view, { tileSize: 512 }, 1, 999);
+    const heights = coarserTileUrls("{z}/{x}/{y}", view, { tileSize: 512, heights: true }, 1, 999);
+    expect(heights.length).toBeGreaterThan(plain.length);
+    expect(plain.every((url) => heights.includes(url))).toBe(true);
+  });
+
+  it("stops at the floor level, never warming the whole earth's single tiles", () => {
+    const urls = coarserTileUrls("{z}/{x}/{y}", view, { tileSize: 512 }, 12, 999);
+    expect(Math.min(...urls.map((url) => tile(url)[0]))).toBe(2);
+  });
+});
+
 describe("viewTileUrls / viewAround", () => {
   it("covers a phone-sized view at its own zoom, 256 px rasters one level deeper", async () => {
     const { viewAround, viewTileUrls } = await import("./tileWarmup");

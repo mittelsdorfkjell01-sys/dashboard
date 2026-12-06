@@ -95,14 +95,21 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }):
       { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": "rgba(255,255,255,0.5)", "line-width": 0.8, "line-dasharray": [3, 2] } },
     );
   } else {
-    sources.dem = { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", maxzoom: 12 };
+    // Fine heights only where they are drawn: from `DETAIL_FROM` (a 256 px
+    // tile sits one level deeper than the canvas zoom).
+    sources.dem = { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", minzoom: DETAIL_FROM, maxzoom: 12 };
+    // The overview reads the same heights coarser (2026-12-06): drawn at
+    // 512 px the tiles come one level higher — a quarter as many. Depth and
+    // relief use them below `DETAIL_FROM`; zooming out from a spot used to
+    // ask for some 270 fine height tiles and filled in rectangle by rectangle.
+    sources[DEM_OVERVIEW] = { type: "raster-dem", tiles: [DEM_URL], tileSize: 512, encoding: "terrarium", maxzoom: DETAIL_FROM };
     layers.push(
       { id: "land", type: "background", paint: { "background-color": GROUND.land } },
       // Relief under the water fill, so it shapes the land only.
-      { id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": "rgba(70,56,36,0.42)", "hillshade-highlight-color": "rgba(255,255,255,0.26)", "hillshade-accent-color": "rgba(0,0,0,0)" } },
+      ...detailSplit({ id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": "rgba(70,56,36,0.42)", "hillshade-highlight-color": "rgba(255,255,255,0.26)", "hillshade-accent-color": "rgba(0,0,0,0)" } }),
       { id: "green", type: "fill", source: "base", "source-layer": "landcover", filter: classIn("wood", "forest"), paint: { "fill-color": GROUND.wood, "fill-opacity": 0.6 } },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": GROUND.water } },
-      { id: "depth", type: "color-relief", source: "dem", paint: { "color-relief-color": SEA_DEPTH, "color-relief-opacity": SEA_DEPTH_OPACITY } },
+      { id: "depth", type: "color-relief", source: DEM_OVERVIEW, maxzoom: 10, paint: { "color-relief-color": SEA_DEPTH, "color-relief-opacity": SEA_DEPTH_OPACITY } },
       { id: "coast", type: "line", source: "base", "source-layer": "water", paint: { "line-color": GROUND.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 1] } },
       { id: "road", type: "line", source: "base", "source-layer": "transportation", minzoom: 8, filter: classIn("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": GROUND.road, "line-width": roadWidth(0.6, 8) } },
       { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": GROUND.border, "line-width": 0.8, "line-dasharray": [3, 2] } },
@@ -116,6 +123,22 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }):
 
 /** The first layer above the weather: the custom layers go in before it. */
 export const NAMES_FROM = "relief-over";
+/** Its fine-height twin from `DETAIL_FROM` on, right above it. */
+const RELIEF_OVER_DETAIL = `${NAMES_FROM}-detail`;
+
+/** The coarse height source of the overview, and the canvas zoom from which
+ *  the fine one takes over. */
+export const DEM_OVERVIEW = "dem-overview";
+const DETAIL_FROM = 8;
+
+/** A hillshade on the coarse heights up to `DETAIL_FROM`, on the fine ones
+ *  from there: the first keeps the layer's id, the second gets "-detail". */
+function detailSplit(layer: LayerSpecification & { type: "hillshade" }, detailId = `${layer.id}-detail`): LayerSpecification[] {
+  return [
+    { ...layer, source: DEM_OVERVIEW, maxzoom: DETAIL_FROM },
+    { ...layer, id: detailId, minzoom: DETAIL_FROM },
+  ];
+}
 
 /** Relief, coastline and names, drawn above the field. Countries at low
  *  zoom, cities from 4.5, towns from 7, villages from 10 (canvas zoom) —
@@ -128,11 +151,11 @@ function nameLayers(view: GroundView): LayerSpecification[] {
   // barely, so the colour itself is not washed out. Wind map only
   // (showCoastline). On imagery there is no relief, but the layer still
   // marks where the names begin (`NAMES_FROM`), so it stays, hidden.
-  const reliefOver: LayerSpecification = view.ground === "map"
-    ? { id: NAMES_FROM, type: "hillshade", source: "dem", layout: { visibility: "none" }, paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "rgba(40,32,20,0.38)", "hillshade-highlight-color": "rgba(255,255,255,0.1)", "hillshade-accent-color": "rgba(0,0,0,0)" } }
-    : { id: NAMES_FROM, type: "background", layout: { visibility: "none" }, paint: { "background-color": "rgba(0,0,0,0)" } };
+  const reliefOver: LayerSpecification[] = view.ground === "map"
+    ? detailSplit({ id: NAMES_FROM, type: "hillshade", source: "dem", layout: { visibility: "none" }, paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "rgba(40,32,20,0.38)", "hillshade-highlight-color": "rgba(255,255,255,0.1)", "hillshade-accent-color": "rgba(0,0,0,0)" } }, RELIEF_OVER_DETAIL)
+    : [{ id: NAMES_FROM, type: "background", layout: { visibility: "none" }, paint: { "background-color": "rgba(0,0,0,0)" } }];
   return [
-    reliefOver,
+    ...reliefOver,
     // The coastline ABOVE the colour field, so the land stays readable
     // under a full wind field (2026-11-20).
     { id: "coastline", type: "line", source: "base", "source-layer": "water", paint: { "line-color": n.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 10, 0.8] }, layout: { visibility: "none" } },
@@ -185,7 +208,9 @@ export function showCoastline(map: MapLibreMap, visible: boolean, relief = false
   // The relief over the field only on the wind map: there the colour covers
   // the land. On waves the land stays clear, and a second relief over it
   // would double the ground's own shading.
-  if (map.getLayer(NAMES_FROM)?.type === "hillshade") map.setLayoutProperty(NAMES_FROM, "visibility", visible && relief ? "visible" : "none");
+  for (const id of [NAMES_FROM, RELIEF_OVER_DETAIL]) {
+    if (map.getLayer(id)?.type === "hillshade") map.setLayoutProperty(id, "visibility", visible && relief ? "visible" : "none");
+  }
 }
 
 /** On the globe a place can sit behind the planet; marks and arrows skip it. */
