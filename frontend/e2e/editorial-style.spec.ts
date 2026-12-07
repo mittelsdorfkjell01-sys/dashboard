@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { SPOTS_DRAWN } from "./fixtures/publicMapBackend";
 
 const VALDEVAQUEROS_ID = "11111111-1111-4111-8111-111111111111";
 
@@ -78,6 +79,8 @@ test("results keep their editorial page structure on mobile", async ({ page }) =
 });
 
 test("the results page docks a minimal Spots map that stays put and hands a chosen spot to the column", async ({ page }) => {
+  // Waits on a drawn spot, which software WebGL in CI makes slow (SPOTS_DRAWN).
+  test.slow();
   // Since 2026-11-28 what sits beside the results from lg up is the site's one
   // map (public-map/), embedded. Since 2026-12-06 it is minimal: Spots only,
   // no mode switch, no list or layer glyph, no spot bar — a spot chosen on it
@@ -124,6 +127,7 @@ test("the results page docks a minimal Spots map that stays put and hands a chos
   // A spot chosen on the map (keyboard twin of the drawn mark) becomes the
   // first tile of the column; there is no bar on the map.
   const mark = map.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Valdevaqueros" });
+  await expect(mark).toHaveCount(1, SPOTS_DRAWN);
   await mark.focus();
   await page.keyboard.press("Enter");
   const picked = page.locator("main section").filter({ has: page.getByRole("heading", { name: "Auf der Karte gewählt" }) });

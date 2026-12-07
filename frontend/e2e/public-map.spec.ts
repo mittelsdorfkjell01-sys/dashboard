@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { mockBackend } from "./fixtures/publicMapBackend";
+import { mockBackend, SPOTS_DRAWN } from "./fixtures/publicMapBackend";
 
 /** The redesigned /map (public-map/): one MapLibre surface, mode switch on
  *  top, a slim spot bar and the scrollable forecast tile at the bottom. */
@@ -46,7 +46,7 @@ async function open(page: Page, query: string, withWaves = false) {
  *  Spot A (54 N, 10 E) sits in the middle of every `lat=54&lon=10` view.
  *  The keyboard list holds it once the layers are drawn. */
 async function tapSpotA(page: Page) {
-  await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Spot A" })).toHaveCount(1);
+  await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Spot A" })).toHaveCount(1, SPOTS_DRAWN);
   const box = (await page.locator(".swd-pm-ground").boundingBox())!;
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
 }
@@ -54,6 +54,10 @@ async function tapSpotA(page: Page) {
 async function shot(page: Page, name: string) {
   if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` });
 }
+
+// Every spec here waits on MapLibre drawing in software WebGL on CI; with the
+// longer wait for drawn spots (SPOTS_DRAWN) the 30 s per test can run out.
+test.beforeEach(() => test.slow());
 
 test("the wind opens as field and particles, a bare time slider and no legend", async ({ page }) => {
   const errors = await open(page, "mode=wind&lat=54&lon=10&z=9");
@@ -103,7 +107,7 @@ test("the drawn spots are reachable by keyboard through a list that shows only o
   await open(page, "mode=spots&lat=54&lon=10&z=9");
   const list = page.getByRole("group", { name: "Spots auf der Karte" });
   const button = list.getByRole("button", { name: "Spot A" });
-  await expect(button).toHaveCount(1);
+  await expect(button).toHaveCount(1, SPOTS_DRAWN);
   // Invisible until focused (1 px, clipped) ...
   expect((await list.boundingBox())!.width).toBeLessThanOrEqual(1);
   await button.focus();
@@ -128,7 +132,7 @@ test("a tap on a group of spots flies in close, like a tap on one spot", async (
   await page.route(/:8000\/spots(\?.*)?$/, (route) => route.fulfill({ json: twins }));
   await page.goto("/map?mode=spots&lat=54&lon=10&z=6");
   const group = page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "2 Spots. Heranzoomen" });
-  await expect(group).toHaveCount(1);
+  await expect(group).toHaveCount(1, SPOTS_DRAWN);
   await group.focus();
   await page.keyboard.press("Enter");
   await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "2 Spots. Heranzoomen" })).toHaveCount(0, { timeout: 8000 });
