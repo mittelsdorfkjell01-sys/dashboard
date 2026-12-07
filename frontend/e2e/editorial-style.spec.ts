@@ -78,7 +78,7 @@ test("results keep their editorial page structure on mobile", async ({ page }) =
   expect(Math.round(footer!.y + footer!.height)).toBeGreaterThanOrEqual(851);
 });
 
-test("the results page docks a minimal Spots map that stays put and hands a chosen spot to the column", async ({ page }) => {
+test("the results page docks a minimal Spots map that stays put and hands a chosen spot to the column", async ({ page, browserName }) => {
   // Waits on a drawn spot, which software WebGL in CI makes slow (SPOTS_DRAWN).
   test.slow();
   // Since 2026-11-28 what sits beside the results from lg up is the site's one
@@ -126,6 +126,11 @@ test("the results page docks a minimal Spots map that stays put and hands a chos
 
   // A spot chosen on the map (keyboard twin of the drawn mark) becomes the
   // first tile of the column; there is no bar on the map.
+  // Firefox on the CI runners has no WebGL2, so the map shows its "WebGL2 is
+  // required" notice and never draws a spot (seen in the CI page snapshot,
+  // 2026-12-07); the layout above holds there, choosing a drawn spot is
+  // checked in Chromium and WebKit.
+  if (browserName === "firefox") return;
   const mark = map.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Valdevaqueros" });
   await expect(mark).toHaveCount(1, SPOTS_DRAWN);
   await mark.focus();
