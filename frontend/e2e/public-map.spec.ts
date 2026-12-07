@@ -162,8 +162,16 @@ test("waves are colour plus arrows in the direction of travel, without a legend"
   await shot(page, "waves");
 });
 
-// 2026-11-28: the panels follow the dark theme, the map itself does not —
-// it keeps one mid tone (Schiefer und Sand) in both themes.
+// 2026-12-07: light mode draws the Papier ground, dark mode keeps the mid
+// tone (Schiefer und Sand) of 2026-11-28.
+test("light theme draws the Papier ground", async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem("sw-theme", "light"));
+  await open(page, "mode=wind&lat=54&lon=10&z=9");
+  await expect(page.locator("main.swd-pm")).not.toHaveClass(/is-dark/);
+  const ground = await page.locator("main.swd-pm").evaluate((element) => getComputedStyle(element).backgroundColor);
+  expect(ground).toBe("rgb(241, 238, 232)");
+});
+
 test("dark theme turns the panels dark but keeps the map's mid tone", async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem("sw-theme", "dark"));
   await open(page, "mode=wind&lat=54&lon=10&z=9");

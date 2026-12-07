@@ -11,7 +11,8 @@
   /* the ring around a dot and the mark inside it: the ground's opposite */
   --pm-ring: #FFFFFF;
   --pm-name-halo: #FFFFFF;
-  --pm-ground: #BDB6A8;
+  /* Papier in light, Schiefer und Sand in dark (mapStyle.ts, 2026-12-07). */
+  --pm-ground: #F1EEE8;
   /* Marks belong to the map, not the chrome: they stay the same in both themes. */
   --pm-mark-surface: #FFFFFF;
   --pm-mark-ink: #241C17;
@@ -32,9 +33,9 @@
   touch-action: none;
 }
 /* Dark (2026-11-20): light dots and glyphs with a dark ring/halo. */
-/* Since 2026-11-28 the MAP keeps one mid tone in both themes (Schiefer und
-   Sand); only the chrome turns dark. Spot marks, ground and halos therefore
-   stay as in light mode. */
+/* Dark mode draws Schiefer und Sand, light mode Papier (2026-12-07); both
+   are light grounds, so spot marks and halos stay as in light mode and only
+   the chrome turns dark. */
 .swd-pm.is-dark {
   --pm-glass: rgb(26 31 36 / 88%);
   --pm-tick: #3A3F44;
@@ -47,6 +48,7 @@
 
 /* Docked in a page (results, 2026-11-28): fills its frame instead of the window. */
 .swd-pm.is-embedded { position: absolute; }
+.swd-pm.is-dark { --pm-ground: #BDB6A8; }
 .swd-pm.is-ground-satellite { --pm-ground: #2A3A44; --pm-name-ink: #FFFFFF; }
 /* Behind the globe: a pale sky in the map's own mid tone. */
 .swd-pm.is-globe { background: radial-gradient(110% 85% at 50% 42%, #DCE3E7 0%, #B9C6CE 60%, #9AAAB5 100%); }
