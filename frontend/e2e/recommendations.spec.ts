@@ -216,3 +216,23 @@ test("captures anonymous and two rider orders for the same region", async ({ pag
     await surface.screenshot({ path: path.join(output, `phase-d-region-${profile}.png`) });
   }
 });
+
+test("region page: spot map beside the lede on desktop, a map pill on phones", async ({ page }) => {
+  await mockPublicApi(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/region/sardinien");
+  // Desktop (2026-12-07): the region's spot map stands beside the lede,
+  // Spots only — no Spots|Wind|Wellen switch — and there is no pill.
+  const map = page.locator(".swd-pm.is-embedded");
+  await expect(map).toBeVisible();
+  await expect(map.locator(".swd-pm-modeswitch")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Karte öffnen/ })).toHaveCount(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Sardinien", exact: true })).toBeVisible();
+  await expect(page.locator(".swd-pm.is-embedded")).toHaveCount(0);
+  const pill = page.locator("a.swd-pill-rise");
+  await expect(pill).toBeVisible();
+  await expect(pill).toHaveAttribute("href", /\/map\?.*only=spots/);
+});

@@ -97,12 +97,44 @@ export function responsiveImageAttributes(
   return { src: url, srcSet, sizes: srcSet ? sizes : undefined };
 }
 
+/** Whether an Unsplash URL already pins a width (then it is used as is). */
+function isUnsizedUnsplash(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    return parsed.hostname === "images.unsplash.com" && !parsed.searchParams.has("w");
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Attributes for a public gallery photo (spot gallery tile and overlay).
+ *
+ * Hosted uploads use their generated width ladder. A hotlinked Unsplash
+ * original without a width would otherwise arrive at full camera resolution
+ * (2.7 MB measured on 2026-12-05), so it gets the provider CDN's sizes, the
+ * same parameters the hero and the cards already use. Any other provider is
+ * left untouched: guessing another CDN's URL scheme would break the image.
+ */
+export function galleryImageAttributes(
+  url: string | undefined,
+  width: number | null | undefined,
+  sizes: string,
+): { src?: string; srcSet?: string; sizes?: string } {
+  const attributes = responsiveImageAttributes(url, width, sizes);
+  if (!url || attributes.srcSet || !isUnsizedUnsplash(url)) return attributes;
+  return {
+    src: unsplashSized(url, 1024),
+    srcSet: CDN_WIDTHS.map((w) => `${unsplashSized(url, w)} ${w}w`).join(", "),
+    sizes,
+  };
+}
+
 const preloadedResponsiveImages = new Set<string>();
 
 /**
- * Starts fetching and decoding a responsive image as soon as its URL is known.
- * This is used for gallery photos that otherwise would not exist in the DOM
- * until the overlay is opened.
+ * Starts fetching and decoding one gallery photo. Callers warm only the photo
+ * the visitor is about to page to, never the whole gallery up front.
  */
 export function preloadResponsiveImage(
   url: string | undefined,
@@ -110,7 +142,7 @@ export function preloadResponsiveImage(
   sizes: string,
 ): void {
   if (!url || typeof Image === "undefined") return;
-  const attributes = responsiveImageAttributes(url, width, sizes);
+  const attributes = galleryImageAttributes(url, width, sizes);
   const key = `${attributes.src ?? url}|${attributes.srcSet ?? ""}|${attributes.sizes ?? ""}`;
   if (preloadedResponsiveImages.has(key)) return;
   preloadedResponsiveImages.add(key);

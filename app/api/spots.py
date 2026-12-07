@@ -2,6 +2,7 @@ import logging
 import uuid
 from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from time import perf_counter
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
@@ -13,7 +14,6 @@ from app.api._http_cache import (
     set_forecast_cache,
     set_landing_cache,
     set_live_cache,
-    set_map_catalog_cache,
     set_public_cache,
     set_top_spots_cache,
     set_recommendation_cache,
@@ -191,6 +191,7 @@ def landing_spots(response: Response, db: Session = Depends(get_db)) -> LandingS
     they sit beyond that window. This replaces the former 500-row first-paint
     request without losing an editor-selected hero image.
     """
+    started = perf_counter()
     base = select(Spot).where(Spot.status == PUBLISHED).options(*_summary_options())
     initial = list(
         db.scalars(base.order_by(Spot.name).limit(LANDING_CARD_LIMIT)).all()
@@ -209,10 +210,16 @@ def landing_spots(response: Response, db: Session = Depends(get_db)) -> LandingS
             Spot.status == PUBLISHED
         )
     ).one()
+    queried = perf_counter()
+    summaries = _safe_summaries(rows, db)
+    response.headers["Server-Timing"] = (
+        f"catalogue-query;dur={(queried - started) * 1000:.1f}, "
+        f"catalogue-summary;dur={(perf_counter() - queried) * 1000:.1f}"
+    )
     set_landing_cache(response)
     latest_token = latest.isoformat() if latest is not None else "none"
     return LandingSpots(
-        spots=_safe_summaries(rows, db),
+        spots=summaries,
         total=count,
         version=f"{count}:{latest_token}",
     )
@@ -242,7 +249,8 @@ def list_spots(
     offset: int = Query(default=0, ge=0),
     catalog_version: str | None = Query(
         default=None,
-        description="Cache-busting catalogue version used by live public maps",
+        deprecated=True,
+        description="Legacy cache-busting parameter; lists always read the current catalogue",
     ),
     account: AppUser | None = Depends(optional_account),
     client: OpenMeteoClient = Depends(get_om_client),
@@ -338,10 +346,7 @@ def list_spots(
     else:
         rows = db.scalars(stmt.order_by(Spot.name).limit(limit).offset(offset)).all()
     if not personalized_region:
-        if catalog_version:
-            set_map_catalog_cache(response)
-        else:
-            set_public_cache(response)
+        set_public_cache(response)
     return _safe_summaries(rows, db)
 
 
@@ -830,12 +835,27 @@ def get_spot_forecast(
     cache: Cache = Depends(get_cache),
 ) -> ForecastSeriesRead:
     """Surfwinddata 10-day forecast with real hourly detail for every day."""
-    set_forecast_cache(response)
+    def serve(payload: dict) -> ForecastSeriesRead:
+        result = ForecastSeriesRead.model_validate({
+            **payload, "days": list(payload.get("days") or [])[:days],
+        })
+        now = datetime.now(timezone.utc)
+        if result.valid_until is not None and result.valid_until <= now:
+            result.stale = True
+        if result.stale:
+            result.availability = {
+                key: "available_stale" if value == "available" else value
+                for key, value in result.availability.items()
+            }
+        set_forecast_cache(
+            response, valid_until=result.valid_until, stale=result.stale, now=now,
+        )
+        return result
+
     generation = public_weather_generation(cache, spot_id)
     cached = get_public_forecast(cache, spot_id, generation=generation)
     if cached is not None:
-        selected = {**cached, "days": list(cached.get("days") or [])[:days]}
-        return ForecastSeriesRead.model_validate(selected)
+        return serve(cached)
     if not published_spot_exists(db, spot_id):
         raise HTTPException(status_code=404, detail="Spot not found")
     from app.forecast.publisher import active_snapshot, public_payload
@@ -864,8 +884,7 @@ def get_spot_forecast(
                 valid_until=snapshot.valid_until,
                 generation=generation,
             )
-            stored["days"] = stored["days"][:days]
-            return ForecastSeriesRead.model_validate(stored)
+            return serve(stored)
     try:
         data = live_service.get_forecast_series(
             spot_id, MAX_FORECAST_DAYS, db=db, client=client, cache=cache
@@ -888,6 +907,7 @@ def get_spot_forecast(
     result = ForecastSeriesRead.model_validate(data)
     stored = result.model_dump(mode="json")
     valid_until = datetime.now(timezone.utc) + timedelta(hours=3)
+    stored["valid_until"] = valid_until.isoformat()
     set_public_forecast(
         cache,
         spot_id,
@@ -895,8 +915,7 @@ def get_spot_forecast(
         valid_until=valid_until,
         generation=generation,
     )
-    stored["days"] = stored["days"][:days]
-    return ForecastSeriesRead.model_validate(stored)
+    return serve(stored)
 
 
 def _current_forecast_hour(
@@ -959,6 +978,7 @@ def get_spot_forecast_summary(
         spot_id=forecast.spot_id,
         model=forecast.model,
         generated_at=forecast.generated_at,
+        valid_until=forecast.valid_until,
         timezone=forecast.timezone,
         hour=_current_forecast_hour(forecast),
     )

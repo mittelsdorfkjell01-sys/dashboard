@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ErrorInfo, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type ErrorInfo, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18next from "i18next";
@@ -34,12 +34,24 @@ import { prefetchSpotMaps } from "../lib/mapPrefetch";
 const SPOT_INFO_GRID = "lg:grid-cols-[minmax(320px,1fr)_minmax(420px,560px)_minmax(320px,1fr)]";
 const LocatorMap = lazy(() => import("../components/LocatorMap"));
 
+/** React Router's position in this tab's history (0 = first in-app entry). */
+function historyIndex(): number | null {
+  const idx = (window.history.state as { idx?: unknown } | null)?.idx;
+  return typeof idx === "number" ? idx : null;
+}
+
 export default function SpotDetail() {
   const { spotName } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const activeTab = location.pathname.endsWith("/daten") ? "daten" : "info";
+  // Back-glyph bookkeeping (see goBack): the history position this spot was
+  // entered at. React Router keeps an `idx` in history.state: a push (a tab
+  // switch) raises it, a replace (canonical slug, the Windmonate selection in
+  // the query) keeps it — router state would not survive those replaces.
+  // Re-read when another spot is opened from this one.
+  const entryIndex = useMemo(() => (spotName ? historyIndex() : null), [spotName]);
   const reduceMotion = useReducedMotion();
 
   // Info ↔ Daten (chosen 2026-11-24, "Untergrund blendet mit"): the light
@@ -153,9 +165,20 @@ export default function SpotDetail() {
     return () => window.clearTimeout(timer);
   }, [loading, spotLng, spotLat]);
 
-  // From a spot page the back arrow always returns to the landing page,
-  // regardless of the active tab (Info/Daten) or how the visitor arrived.
-  const goBack = () => navigate("/");
+  // The back glyph returns to where the visitor came from — search results
+  // with their query and filters, the map, a region — and skips the Info/Daten
+  // tab switches made on this page. Until 2026-12-05 it always went to "/",
+  // which dropped the result list mid-comparison. A direct visit (shared
+  // link, new tab) has no in-app origin and still lands on the start page.
+  // Only history steps are used, never a URL taken from router state.
+  const goBack = () => {
+    const current = historyIndex();
+    if (entryIndex == null || current == null || entryIndex <= 0) {
+      navigate("/");
+      return;
+    }
+    navigate(-(Math.max(current - entryIndex, 0) + 1));
+  };
 
   if (loading) {
     return (

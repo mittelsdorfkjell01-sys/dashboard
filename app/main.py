@@ -51,6 +51,17 @@ app.add_middleware(RemoteWriteGuardMiddleware)
 
 
 @app.middleware("http")
+async def _protect_account_cache(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path == "/account" or request.url.path.startswith("/account/"):
+        response.headers["Cache-Control"] = "private, no-store"
+        for header in ("CDN-Cache-Control", "Vercel-CDN-Cache-Control"):
+            if header in response.headers:
+                del response.headers[header]
+    return response
+
+
+@app.middleware("http")
 async def _publish_admin_changes(request: Request, call_next):
     """Signal every successful admin mutation from one central boundary."""
     response = await call_next(request)

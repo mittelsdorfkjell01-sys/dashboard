@@ -97,6 +97,10 @@ export default function Facilities({
                   ) : (
                     <span
                       className={`inline-grid h-5 w-5 place-items-center ${f.available === true ? "text-ink" : "text-muted"}`}
+                      // A bare <span> may not carry aria-label (axe
+                      // aria-prohibited-attr); as an image it may, and the
+                      // status is still read once, from this label.
+                      role="img"
                       aria-label={status}
                       title={status}
                     >

@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy import select
 
-from app.api._http_cache import LANDING_CACHE_CONTROL, LANDING_CDN_CACHE_CONTROL
+from app.api._http_cache import LANDING_CACHE_CONTROL, LANDING_CDN_CACHE_CONTROL, PUBLIC_CACHE_CONTROL
 from app.seed.seed import seed
 from app.admin.spots import _point
 from app.models import Region, Spot
@@ -58,6 +58,19 @@ def test_landing_spots_is_bounded_and_reports_catalogue(client):
     assert response.headers["cache-control"] == LANDING_CACHE_CONTROL
     assert response.headers["cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
     assert response.headers["vercel-cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
+    assert "catalogue-query;dur=" in response.headers["server-timing"]
+
+
+def test_legacy_catalogue_token_does_not_extend_cache_lifetime(client):
+    response = client.get("/spots", params={"limit": 1, "catalog_version": "old-token"})
+    assert response.status_code == 200
+    assert response.headers["cache-control"] == PUBLIC_CACHE_CONTROL
+
+
+def test_account_error_is_explicitly_private(anon_client):
+    response = anon_client.get("/account/me")
+    assert response.status_code == 401
+    assert response.headers["cache-control"] == "private, no-store"
 
 
 def test_spot_catalog_version_changes_with_public_markers(client, db):
@@ -119,12 +132,6 @@ def test_catalog_version_reports_mixed_origins_only_once_both_exist(client, db):
 def test_published_spots_are_editorial_by_default(client):
     rows = client.get("/spots").json()
     assert rows and all(row["origin"] == "editorial" for row in rows)
-
-
-def test_live_map_catalogue_is_cached_by_immutable_version(client):
-    response = client.get("/spots", params={"limit": 500, "catalog_version": "test"})
-    assert response.status_code == 200
-    assert "s-maxage=86400" in response.headers["cache-control"]
 
 
 def test_get_spot_by_id(client):

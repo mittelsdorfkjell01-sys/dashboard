@@ -15,7 +15,6 @@ import Footer from "../components/Footer";
 import { ChevronDownIcon, MenuIcon, SafetyIcon } from "../lib/icons";
 import { getLenis } from "../lib/lenis";
 import PageBackLink from "../components/PageBackLink";
-import ScrollBackButton from "../components/ScrollBackButton";
 import type { PlainTranslationKey, TranslationKey } from "../lib/i18n";
 import { HELP_ANCHOR, HELP_JUMP } from "../lib/infoSections";
 
@@ -473,7 +472,6 @@ export default function Fragen() {
                 it reads as that column's heading instead of floating at the
                 far left edge of a 1570px page. */}
             <PageBackLink className="mb-2" />
-            <ScrollBackButton />
             <h1 className="text-title font-semibold text-ink">{t("help.title")}</h1>
             <p className="mt-2 text-ui text-ink-soft">{t("help.lede")}</p>
 

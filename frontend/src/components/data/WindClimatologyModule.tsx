@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState, type RefObject } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useLocation } from "react-router-dom";
 import type { WindClimatologyV3Read, WindClimatologyV3Week, WindDirectionMode } from "../../lib/api";
-import { usePersistedState, useWindClimatologyV3, type WindClimatologyV3Selection } from "../../lib/hooks";
+import { WIND_CLIMATOLOGY_V3_PUBLIC, usePersistedState, useWindClimatologyV3, type WindClimatologyV3Selection } from "../../lib/hooks";
 import type { Spot } from "../../lib/types";
 import { formatMonthDayRange } from "../../lib/bestSeason";
 import { ChevronDownIcon } from "../../lib/icons";
@@ -101,6 +101,11 @@ function formatDateRange(week: WindClimatologyV3Week): string {
 
 export default function WindClimatologyModule({ spot }: { spot: Spot }) {
   const [searchParams, setSearchParams] = useSearchParams();
+  // The page this module belongs to. Its URL write below may land after the
+  // visitor has already stepped back (a slow lazy chunk): it must then not
+  // replace the query of the page they returned to (2026-12-07, the results
+  // list lost its "q" that way).
+  const ownPath = useLocation().pathname;
   const [stored, setStored] = usePersistedState<Partial<WindClimatologyV3Selection>>(STORAGE_KEY, {});
   const directionExplicitRef = useRef(selectionFromUrl(searchParams).directionMode != null);
 
@@ -109,7 +114,8 @@ export default function WindClimatologyModule({ spot }: { spot: Spot }) {
   );
   const [yearWindow, setYearWindow] = useState<{ fromYear: number; toYear: number } | null>(null);
 
-  const v3 = useWindClimatologyV3(spot.id, selection, true, yearWindow);
+  // V3 off in this build: straight to V2 below, no request that can only 404.
+  const v3 = useWindClimatologyV3(spot.id, selection, WIND_CLIMATOLOGY_V3_PUBLIC, yearWindow);
 
   // Default to the spot's usable-direction filter once we learn it exists,
   // unless the user (or an explicit URL) already made a direction choice.
@@ -137,12 +143,12 @@ export default function WindClimatologyModule({ spot }: { spot: Spot }) {
     next.set("wind_min", String(selection.minWindKn));
     next.set("wind_max", selection.maxWindKn == null ? "plus" : String(selection.maxWindKn));
     next.set("wind_dir", selection.directionMode);
-    if (next.toString() !== searchParams.toString()) setSearchParams(next, { replace: true });
+    if (next.toString() !== searchParams.toString() && window.location.pathname === ownPath) setSearchParams(next, { replace: true });
     setStored((current) => (selectionsEqual(normalizeSelection(current), selection) ? current : selection));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selection.minWindKn, selection.maxWindKn, selection.directionMode]);
 
-  if (v3.notFound) return <Suspense fallback={<div className="h-40 animate-pulse bg-band" role="status" aria-label={t("climate.v3.loadingAria")} />}><ClimatologyV2 spot={spot} /></Suspense>;
+  if (!WIND_CLIMATOLOGY_V3_PUBLIC || v3.notFound) return <Suspense fallback={<div className="h-40 animate-pulse bg-band" role="status" aria-label={t("climate.v3.loadingAria")} />}><ClimatologyV2 spot={spot} /></Suspense>;
 
   if (!v3.ready && !v3.data) {
     if (v3.error) return <V3ErrorState message={v3.error} />;

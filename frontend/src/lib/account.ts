@@ -10,6 +10,7 @@
 // server confirms them.
 
 import { API_BASE, ApiError, request } from "./api";
+import { hasSessionHint } from "./api/client";
 import { trackEvent } from "./events";
 import { t } from "i18next";
 
@@ -368,6 +369,13 @@ async function hydrate(): Promise<void> {
 /** Resolve the current session (or null). Hydrates the caches on success. Used
  *  by AuthContext on mount and after auth changes. */
 export async function fetchSession(): Promise<Account | null> {
+  // A guest has no session cookie, and asking anyway made every first visit
+  // log a red 401 for /account/me (F15). The endpoint stays 401 — that is its
+  // contract — the guest just is not asked.
+  if (!hasSessionHint()) {
+    clearCaches();
+    return null;
+  }
   try {
     const me = await request<Account>("/account/me");
     await hydrate();

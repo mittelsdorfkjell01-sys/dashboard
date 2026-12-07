@@ -1,0 +1,283 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "camargue",
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "editorial_classification": "worth_trip",
+        "bottom_type": [
+          "sand"
+        ],
+        "slug": "salin-de-giraud-plage-de-piemanson",
+        "name": "Salin-de-Giraud – Plage de Piémanson",
+        "location": [
+          4.7824109,
+          43.3481198
+        ],
+        "water_character": [
+          "flach",
+          "welle_klein",
+          "chop"
+        ],
+        "style": [
+          "freestyle",
+          "wave_riding"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz hinter dem Strand. Arles weist ihn als gebührenfrei aus."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Plage de Piémanson",
+            "Plage d’Arles",
+            "Piémanson"
+          ],
+          "description": "Piémanson ist ein langer Sandstrand westlich der Mündung des Grand Rhône. Bei Mistral glättet sich die Wasseroberfläche vor dem Strand. Westliche Winde können kurze Wellen aufbauen. Der Zugang führt aus Salin-de-Giraud auf der Küstenstraße zum Parkplatz hinter dem Strand.",
+          "description_en": "Piémanson is a long sandy beach west of the Grand Rhône estuary. In a mistral, the surface off the beach flattens. Westerly winds can build short waves. The coastal road from Salin-de-Giraud leads to the car park behind the beach.",
+          "safety_notice": "Der Nordwest-Mistral weht ablandig, und bei Westwind kann die Strömung zunehmen. Die Präfektur der Bouches-du-Rhône dokumentiert ein kommunales Verbot für Kite und Windsurf im Grau de Piémanson. Vor dem Einstieg die Beschilderung zum Schutzgebiet, Treibrichtung und Rückweg prüfen.",
+          "safety_notice_en": "The north-westerly mistral blows offshore, and the current can strengthen in a westerly wind. The Bouches-du-Rhône prefecture records a municipal ban on kite and windsurf in the Grau de Piémanson. Check the protected-area signs, drift direction and your route back before entering."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f5/091108_Plage_de_Pi%C3%A9manson_IMG_9326.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:091108_Plage_de_Pi%C3%A9manson_IMG_9326.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Roehrensee",
+          "delivery": "hotlinked",
+          "width": 3888,
+          "height": 2592,
+          "focal": {
+            "x": 40,
+            "y": 49
+          },
+          "focal_mobile": {
+            "x": 40,
+            "y": 49
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T16:12:19+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/piemanson-la-plage-darles-100-nature/",
+          "title": "Piémanson, la plage des salins",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/piemanson-la-plage-darles-100-nature/",
+          "title": "Piémanson, la plage des salins",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Feinsandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/piemanson-la-plage-darles-100-nature/",
+          "title": "Piémanson, la plage des salins",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Offenes Mittelmeer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/piemanson-la-plage-darles-100-nature/",
+          "title": "Piémanson, la plage des salins",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Piémanson und Plage d’Arles.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/piemanson-la-plage-darles-100-nature/",
+          "title": "Piémanson, la plage des salins",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Gesonderter gebührenfreier Strandparkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/piemanson-la-plage-darles-100-nature/",
+          "title": "Piémanson, la plage des salins",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Strand und Straßenzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/piemanson-la-plage-darles-100-nature/",
+          "title": "Piémanson, la plage des salins",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Strand und Straßenzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.cirkwi.com/fr/point-interet/1387526-plage-de-piemenson",
+          "title": "Plage de Piémenson",
+          "publisher": "Arles Tourisme",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Tourismusbüro markiert den Strand bei 43.3481198, 4.7824109.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.cirkwi.com/fr/point-interet/1387526-plage-de-piemenson",
+          "title": "Plage de Piémenson",
+          "publisher": "Arles Tourisme",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Küstenabschnitt westlich des Grand Rhône.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.cirkwi.com/fr/point-interet/1387526-plage-de-piemenson",
+          "title": "Plage de Piémenson",
+          "publisher": "Arles Tourisme",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Küstenabschnitt westlich des Grand Rhône.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Windsurf am offenen Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Glattes Wasser bei Nordwest und Wellen bei West oder Südost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Manöver im Flachwasser und kurze Wellen bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Offener Sandstrand mit glattem Wasser bei Mistral und Windwellen bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Glattes Wasser bei Mistral, kurze Wellen bei West.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Glattes Wasser bei Mistral, kurze Wellen bei West.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Ablandiger Mistral und erhebliche Strömung bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Ablandiger Mistral und erhebliche Strömung bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.arlestourisme.com/fr/faire-du-kitesurf.html",
+          "title": "Le kitesurf sur les plages de Camargue",
+          "publisher": "Arles Tourisme",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Kite am offenen Strand von Piémanson.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.bouches-du-rhone.gouv.fr/contenu/telechargement/53375/386671/file/VM_DOCOB_synthese.pdf#page=28",
+          "title": "Document d’objectifs Natura 2000, synthèse",
+          "publisher": "Préfecture des Bouches-du-Rhône",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Kommunales Verbot für gezogene Boards und Windsurfen im Grau de Piémanson. Das Verbot bezieht sich auf den Grau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.bouches-du-rhone.gouv.fr/contenu/telechargement/53375/386671/file/VM_DOCOB_synthese.pdf#page=28",
+          "title": "Document d’objectifs Natura 2000, synthèse",
+          "publisher": "Préfecture des Bouches-du-Rhône",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Kommunales Verbot für gezogene Boards und Windsurfen im Grau de Piémanson. Das Verbot bezieht sich auf den Grau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:091108_Plage_de_Pi%C3%A9manson_IMG_9326.JPG",
+          "title": "Plage de Piémanson",
+          "publisher": "Wikimedia Commons / Roehrensee",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Foto des kartierten offenen Strandes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:091108_Plage_de_Pi%C3%A9manson_IMG_9326.JPG",
+          "title": "Plage de Piémanson",
+          "publisher": "Wikimedia Commons / Roehrensee",
+          "checked_at": "2026-12-05T16:13:19+01:00",
+          "note": "Freigabe unter CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

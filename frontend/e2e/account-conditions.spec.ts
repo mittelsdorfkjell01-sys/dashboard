@@ -37,6 +37,9 @@ test("Sportarten und Bedingungen werden validiert und im Konto gespeichert", asy
     }
   });
 
+  // A real sign-in sets the readable CSRF cookie with the session; without
+  // it the app knows there is no session and does not ask /account/me.
+  await page.context().addCookies([{ name: "swd_csrf", value: "e2e", domain: "127.0.0.1", path: "/" }]);
   await page.goto("/konto/einstellungen");
   await expect(page.getByRole("heading", { name: "Sportarten & Bedingungen" })).toBeVisible();
   await page.getByRole("checkbox", { name: "Kitesurfen" }).check();

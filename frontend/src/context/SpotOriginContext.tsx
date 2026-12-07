@@ -1,6 +1,7 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { getSpotCatalogVersion } from "../lib/api";
 import { ADMIN_DEPLOY } from "../lib/target";
+import { useSwr } from "../lib/swr";
 
 /**
  * Whether the published catalogue currently holds **both** editorial and
@@ -17,28 +18,18 @@ import { ADMIN_DEPLOY } from "../lib/target";
 export const SpotOriginContext = createContext(false);
 
 export function SpotOriginProvider({ children }: { children: ReactNode }) {
-  const [mixed, setMixed] = useState(false);
-
-  useEffect(() => {
-    // The admin deploy shows the origin as a plain field, never as the mark —
-    // no reason to spend a request on the gate there.
-    if (ADMIN_DEPLOY) return;
-    let alive = true;
-    getSpotCatalogVersion()
-      .then((meta) => {
-        if (alive) setMixed(Boolean(meta.origins_mixed));
-      })
-      // An unreachable catalogue is not a reason to invent an origin: stay on
-      // the unmarked default.
-      .catch(() => undefined);
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  return <SpotOriginContext.Provider value={mixed}>{children}</SpotOriginContext.Provider>;
+  const { data } = useSpotCatalogVersion();
+  return <SpotOriginContext.Provider value={Boolean(data?.origins_mixed)}>{children}</SpotOriginContext.Provider>;
 }
 
+export function useSpotCatalogVersion(watch = false) {
+  return useSwr(ADMIN_DEPLOY ? null : "spots:version", getSpotCatalogVersion, {
+    revalidateOnMount: "stale",
+    maxAgeMs: 60_000,
+    refreshIntervalMs: watch ? 60_000 : undefined,
+    refreshOnReconnect: watch,
+  });
+}
 /** True once the catalogue is mixed — i.e. once the origin mark means something. */
 export function useSpotOriginsMixed(): boolean {
   return useContext(SpotOriginContext);

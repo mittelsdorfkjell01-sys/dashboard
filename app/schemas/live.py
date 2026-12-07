@@ -7,7 +7,7 @@ import math
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import AwareDatetime, BaseModel, ConfigDict, Field, model_validator
 
 from app.live.weather_contract import unavailable_live_wind
 
@@ -692,6 +692,7 @@ class ForecastSeriesRead(BaseModel):
     model: str
     models: list[str] = []
     generated_at: str
+    valid_until: AwareDatetime | None = None
     days: list[ForecastDay]
     correction: CorrectionInfo | None = None
     product: str = "Surfwinddata Forecast"
@@ -713,5 +714,6 @@ class ForecastSummaryRead(BaseModel):
     spot_id: uuid.UUID
     model: str
     generated_at: str
+    valid_until: AwareDatetime | None = None
     timezone: str = "UTC"
     hour: ForecastHour | None = None

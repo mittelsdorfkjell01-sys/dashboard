@@ -19,6 +19,7 @@
 const CACHE = "swd-tiles-v1";
 const MAX_ENTRIES = 3000;
 const TRIM_EVERY = 100;
+const pendingTiles = new Map();
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => {
@@ -47,12 +48,24 @@ self.addEventListener("fetch", (event) => {
 const storable = (response) => response.ok && response.status === 200 && response.type !== "opaque";
 
 async function cacheFirst(request, event) {
+  if (request.headers.has("Range")) return fetch(request);
   const cache = await caches.open(CACHE);
   const hit = await cache.match(request);
   if (hit) return hit;
-  const response = await fetch(request);
-  if (storable(response)) event.waitUntil(keep(cache, request, response.clone()));
-  return response;
+  const key = JSON.stringify([request.url, request.mode, request.credentials, request.cache, [...request.headers]]);
+  let pending = pendingTiles.get(key);
+  if (!pending) {
+    pending = fetch(request).then((response) => {
+      if (!storable(response)) return { response, saved: Promise.resolve() };
+      return { response, saved: keep(cache, request, response.clone()).catch(() => undefined) };
+    });
+    pendingTiles.set(key, pending);
+    const cleanup = () => pendingTiles.delete(key);
+    const settled = pending.then(({ saved }) => saved).then(cleanup, cleanup);
+    event.waitUntil(settled);
+  }
+  const { response } = await pending;
+  return response.clone();
 }
 
 async function networkFirst(request, event) {

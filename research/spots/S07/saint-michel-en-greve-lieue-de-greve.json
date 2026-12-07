@@ -1,0 +1,347 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "saint-michel-en-greve-lieue-de-greve",
+        "name": "Saint-Michel-en-Grève – Lieue de Grève",
+        "region_slug": "bretagne",
+        "location": [
+          -3.5677895,
+          48.6822419
+        ],
+        "sports": [
+          "kitesurf",
+          "wing"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Gemeindeparkplatz am Strand."
+          },
+          "school": {
+            "available": true,
+            "note": "Kite’s Cool bietet Kitesurf- und Wingfoil-Kurse."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Lieue de Grève",
+            "La Lieue de Grève",
+            "Plage de Saint-Michel-en-Grève"
+          ],
+          "description": "Die Lieue de Grève ist eine rund vier Kilometer lange Sandbucht zwischen Saint-Michel-en-Grève und Saint-Efflam. Über dem flach abfallenden Sandgrund bildet sich ein seichter Fahrbereich, der sich mit der Tide verlagert. Der Zugang in Saint-Michel-en-Grève liegt am Strandparkplatz. Dort bietet Kite’s Cool Kitesurf- und Wingfoil-Kurse an.",
+          "description_en": "The Lieue de Grève is a sandy bay about four kilometres long between Saint-Michel-en-Grève and Saint-Efflam. The gently sloping sandy bottom creates a shallow riding area that shifts with the tide. Access in Saint-Michel-en-Grève is by the beach car park. Kite’s Cool offers kitesurfing and wingfoiling lessons there.",
+          "safety_notice": "Bei Ebbe kann der Weg zum Wasser weit werden. In der Bucht werden Grünalgen angespült. Laut der Préfecture des Côtes-d’Armor können zersetzte Algenansammlungen giftigen Schwefelwasserstoff freisetzen. Vor dem Start Tide, Warnschilder und abgesperrte Strandabschnitte prüfen.",
+          "safety_notice_en": "At low tide, the water can be a long walk away. Green algae wash up in the bay. According to the Préfecture des Côtes-d’Armor, decaying piles of algae can release toxic hydrogen sulphide. Check the tide, warning signs and any closed beach sections before launching."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Plage_de_Saint-Michel-en-Gr%C3%A8ve_%2822%29_-_02.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plage_de_Saint-Michel-en-Gr%C3%A8ve_(22)_-_02.jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Thérèse Gaigé",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 3000,
+          "focal": {
+            "x": 40,
+            "y": 48
+          },
+          "focal_mobile": {
+            "x": 42,
+            "y": 48
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T14:15:26+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-saint-michel-en-greve-saint-michel-en-greve-fr-2011775/",
+          "title": "Plage de Saint-Michel-en-Grève",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-saint-michel-en-greve-saint-michel-en-greve-fr-2011775/",
+          "title": "Plage de Saint-Michel-en-Grève",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Routenplaner des Tourismusbüros: 48.6822419, −3.5677895.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-saint-michel-en-greve-saint-michel-en-greve-fr-2011775/",
+          "title": "Plage de Saint-Michel-en-Grève",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-saint-michel-en-greve-saint-michel-en-greve-fr-2011775/",
+          "title": "Plage de Saint-Michel-en-Grève",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Meeresbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-saint-michel-en-greve-saint-michel-en-greve-fr-2011775/",
+          "title": "Plage de Saint-Michel-en-Grève",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Lieue de Grève und Plage de Saint-Michel-en-Grève.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-saint-michel-en-greve-saint-michel-en-greve-fr-2011775/",
+          "title": "Plage de Saint-Michel-en-Grève",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Sandstrand von Saint-Michel-en-Grève.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-saint-michel-en-greve-saint-michel-en-greve-fr-2011775/",
+          "title": "Plage de Saint-Michel-en-Grève",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Sandstrand von Saint-Michel-en-Grève.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.bretagne-cotedegranitrose.com/mon-sejour/loisirs-et-decouvertes-sur-la-cote-de-granit-rose/patrimoine-et-sites-naturels/la-lieue-de-greve-saint-michel-en-greve-fr-3819818/",
+          "title": "La Lieue de Grève",
+          "publisher": "Office de Tourisme de la Côte de Granit Rose",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Grenzen Saint-Michel-en-Grève und Saint-Efflam.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.bretagne-cotedegranitrose.com/mon-sejour/loisirs-et-decouvertes-sur-la-cote-de-granit-rose/patrimoine-et-sites-naturels/la-lieue-de-greve-saint-michel-en-greve-fr-3819818/",
+          "title": "La Lieue de Grève",
+          "publisher": "Office de Tourisme de la Côte de Granit Rose",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Grenzen Saint-Michel-en-Grève und Saint-Efflam.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://saintmichelengreve.com/hier-a-aujourdhui/",
+          "title": "Hier à aujourd’hui",
+          "publisher": "Commune de Saint-Michel-en-Grève",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Gemeinde nennt Kitesurfen an der Lieue de Grève.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://saintmichelengreve.com/hier-a-aujourdhui/",
+          "title": "Hier à aujourd’hui",
+          "publisher": "Commune de Saint-Michel-en-Grève",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Ausgedehnter, flacher Sandabschnitt und nachgewiesene lokale Kite-Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.brittanytourism.com/matching-what-i-want/ideas/five-kite-surfing-spots-in-brittany/",
+          "title": "Five kite-surfing spots in Brittany",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Ausgedehnter Bereich für freies Fahren mit Kite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.brittanytourism.com/matching-what-i-want/ideas/five-kite-surfing-spots-in-brittany/",
+          "title": "Five kite-surfing spots in Brittany",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Seichte Sandbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.brittanytourism.com/matching-what-i-want/ideas/five-kite-surfing-spots-in-brittany/",
+          "title": "Five kite-surfing spots in Brittany",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Vier Kilometer Sand sowie Kite-Angebot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.brittanytourism.com/matching-what-i-want/ideas/five-kite-surfing-spots-in-brittany/",
+          "title": "Five kite-surfing spots in Brittany",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Vier Kilometer Sand sowie Kite-Angebot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2016-004437-22249_4437_avis_plu_plestin_22_.pdf#page=4",
+          "title": "Avis détaillé sur le PLU de Plestin-les-Grèves",
+          "publisher": "MRAe Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Der bei Ebbe freiliegende Küstenstreifen kann über einen Kilometer breit sein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.mrae.developpement-durable.gouv.fr/IMG/pdf/2016-004437-22249_4437_avis_plu_plestin_22_.pdf#page=4",
+          "title": "Avis détaillé sur le PLU de Plestin-les-Grèves",
+          "publisher": "MRAe Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Der bei Ebbe freiliegende Küstenstreifen kann über einen Kilometer breit sein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://saintmichelengreve.com/randonnees/",
+          "title": "Randonnées",
+          "publisher": "Commune de Saint-Michel-en-Grève",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Parkplatz am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://saintmichelengreve.com/randonnees/",
+          "title": "Randonnées",
+          "publisher": "Commune de Saint-Michel-en-Grève",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Zugang am Strandparkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://saintmichelengreve.com/randonnees/",
+          "title": "Randonnées",
+          "publisher": "Commune de Saint-Michel-en-Grève",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Zugang am Strandparkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.wonderfulbreizh.fr/activites/ecoles-clubs-nautiques/kite-s-cool/",
+          "title": "Kite’s Cool à Saint-Michel-en-Grève",
+          "publisher": "Nautisme en Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Kitesurf- und Wingfoil-Kurse an der Lieue de Grève.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.wonderfulbreizh.fr/activites/ecoles-clubs-nautiques/kite-s-cool/",
+          "title": "Kite’s Cool à Saint-Michel-en-Grève",
+          "publisher": "Nautisme en Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Wingfoil und Kite mit örtlicher Schule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.wonderfulbreizh.fr/activites/ecoles-clubs-nautiques/kite-s-cool/",
+          "title": "Kite’s Cool à Saint-Michel-en-Grève",
+          "publisher": "Nautisme en Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Beide Kursangebote.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.wonderfulbreizh.fr/activites/ecoles-clubs-nautiques/kite-s-cool/",
+          "title": "Kite’s Cool à Saint-Michel-en-Grève",
+          "publisher": "Nautisme en Bretagne",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Beide Kursangebote.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.cotes-darmor.gouv.fr/Actions-de-l-Etat/Sante/Algues-vertes/Documentation/Documentation",
+          "title": "Documentation sur les algues vertes",
+          "publisher": "Préfecture des Côtes-d’Armor",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Präfektur erklärt die Freisetzung von Schwefelwasserstoff bei Zersetzung und nennt die Überwachung in Saint-Michel-en-Grève.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.cotes-darmor.gouv.fr/Actions-de-l-Etat/Sante/Algues-vertes/Documentation/Documentation",
+          "title": "Documentation sur les algues vertes",
+          "publisher": "Préfecture des Côtes-d’Armor",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Präfektur erklärt die Freisetzung von Schwefelwasserstoff bei Zersetzung und nennt die Überwachung in Saint-Michel-en-Grève.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.lannion-tregor.com/lagglomeration/politiques-publiques/preservation-des-ressources-et-des-paysages-du-tregor/eau/ressource-en-eau/",
+          "title": "La protection de l’eau et des milieux aquatiques",
+          "publisher": "Lannion-Trégor Communauté",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Lieue de Grève ist vom örtlichen Grünalgenaufkommen betroffen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.lannion-tregor.com/lagglomeration/politiques-publiques/preservation-des-ressources-et-des-paysages-du-tregor/eau/ressource-en-eau/",
+          "title": "La protection de l’eau et des milieux aquatiques",
+          "publisher": "Lannion-Trégor Communauté",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Lieue de Grève ist vom örtlichen Grünalgenaufkommen betroffen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_de_Saint-Michel-en-Gr%C3%A8ve_(22)_-_02.jpg",
+          "title": "Plage de Saint-Michel-en-Grève vue depuis la D786",
+          "publisher": "Wikimedia Commons / Thérèse Gaigé",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Blick von der D786 auf denselben Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_de_Saint-Michel-en-Gr%C3%A8ve_(22)_-_02.jpg",
+          "title": "Plage de Saint-Michel-en-Grève vue depuis la D786",
+          "publisher": "Wikimedia Commons / Thérèse Gaigé",
+          "checked_at": "2026-12-05T14:16:06+01:00",
+          "note": "Freigabe unter CC0 1.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

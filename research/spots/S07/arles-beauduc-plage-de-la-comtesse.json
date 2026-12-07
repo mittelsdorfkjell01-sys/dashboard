@@ -1,0 +1,322 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "camargue",
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "editorial_classification": "worth_trip",
+        "bottom_type": [
+          "sand"
+        ],
+        "slug": "arles-beauduc-plage-de-la-comtesse",
+        "name": "Arles – Beauduc / Plage de la Comtesse",
+        "location": [
+          4.598927,
+          43.408128
+        ],
+        "water_character": [
+          "flach",
+          "welle_klein"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Naturparkplatz bei Beauduc."
+          },
+          "school": {
+            "available": true,
+            "note": "Lilikitesurf gibt Beauduc als Kursort an."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Beauduc",
+            "Plage de la Comtesse",
+            "Golfe de Beauduc"
+          ],
+          "description": "Beauduc liegt an einer halbmondförmigen Bucht im Rhône-Delta. Die Ausrichtung zum Mistral ändert sich entlang des Sandufers. Bei starkem Mistral können sich kurze Wellen bilden. Die Plage de la Comtesse liegt nördlich des zentralen Strandabschnitts. Der Zugang führt über die ehemaligen Salinen zum Naturparkplatz.",
+          "description_en": "Beauduc lies on a crescent-shaped bay in the Rhône delta. Exposure to the mistral changes along the sandy shore. In a strong mistral, short waves can form. Plage de la Comtesse lies north of the central beach section. Access to the car park follows a track through the former saltworks.",
+          "safety_notice": "Flache Sandbänke und viele Kites auf engem Raum sind bei Mistral zu beachten. Der Naturpark Camargue nennt die Plage de la Comtesse als Startbereich. Die Stadt Arles untersagt Kite und Windsurf im markierten Seegrasbereich ganzjährig und vor der Brutzone vom 1. April bis 30. September. Vor dem Start die Bojen prüfen.",
+          "safety_notice_en": "In a mistral, watch for shallow sandbanks and many kites in a limited area. Camargue Regional Nature Park identifies Plage de la Comtesse as the launch area. The City of Arles prohibits kite and windsurf in the marked seagrass area year-round and off the nesting area from 1 April to 30 September. Check the buoys before launching."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f4/BeauducKitePonton.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:BeauducKitePonton.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Fparrel",
+          "delivery": "hotlinked",
+          "width": 3072,
+          "height": 2304,
+          "focal": {
+            "x": 46,
+            "y": 43
+          },
+          "focal_mobile": {
+            "x": 46,
+            "y": 43
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T16:12:19+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/beauduc/",
+          "title": "Beauduc, la sauvage",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Beauduc und Plage de la Comtesse.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/beauduc/",
+          "title": "Beauduc, la sauvage",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Meer im Golfe de Beauduc.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/beauduc/",
+          "title": "Beauduc, la sauvage",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Benennung des Reviers und des Teilstrands.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/beauduc/",
+          "title": "Beauduc, la sauvage",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Bucht und Lage des Comtesse-Abschnitts.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/beauduc/",
+          "title": "Beauduc, la sauvage",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Bucht und Lage des Comtesse-Abschnitts.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/beauduc/",
+          "title": "Beauduc, la sauvage",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Aufteilung zwischen Comtesse und zentralem Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://arles.fr/vivre-a-arles/faire-du-sport/les-equipements-de-loisirs/plage/beauduc/",
+          "title": "Beauduc, la sauvage",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Aufteilung zwischen Comtesse und zentralem Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Windsurf und Kite im Golf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Sandbänke in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Flache Bereiche, kurze Wellen bei stärkerem Mistral.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Freeride und Wellenfahren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Ausgedehnte Mistral-Bucht mit unterschiedlicher Exposition längs des Ufers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Form der Bucht, Wind und Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Form der Bucht, Wind und Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Untiefe Sandbänke und häufiger starker Kitebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Untiefe Sandbänke und häufiger starker Kitebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.lilikitesurf.com/lecole/",
+          "title": "École de kitesurf Beauduc",
+          "publisher": "Lilikitesurf",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Schulmarker 43.408128, 4.598927 als Orientierungspunkt. Die Grenzen des Startbereichs ergeben sich aus dem Plan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.lilikitesurf.com/lecole/",
+          "title": "École de kitesurf Beauduc",
+          "publisher": "Lilikitesurf",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Die Schule bietet Kitekurse in Beauduc an.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.parc-camargue.fr/beauduc.html",
+          "title": "Beauduc – accès véhicules",
+          "publisher": "Parc naturel régional de Camargue",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Naturparkplatz ausgewiesen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.parc-camargue.fr/beauduc.html",
+          "title": "Beauduc – accès véhicules",
+          "publisher": "Parc naturel régional de Camargue",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Zufahrt über Piste der ehemaligen Salinen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.parc-camargue.fr/beauduc.html",
+          "title": "Beauduc – accès véhicules",
+          "publisher": "Parc naturel régional de Camargue",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Zufahrt über Piste der ehemaligen Salinen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://pnr-camargue.n2000.fr/sites/pnr-camargue.n2000.fr/files/2024-12/Panneaux_Life_MarHa.pdf#page=5",
+          "title": "Golfe de Beauduc – Zone de protection de biotope",
+          "publisher": "Parc naturel régional de Camargue",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Der Naturpark weist die Comtesse als Startsektor und die Lage der Seegras- und Brutflächen aus.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://pnr-camargue.n2000.fr/sites/pnr-camargue.n2000.fr/files/2024-12/Panneaux_Life_MarHa.pdf#page=5",
+          "title": "Golfe de Beauduc – Zone de protection de biotope",
+          "publisher": "Parc naturel régional de Camargue",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Der Naturpark weist die Comtesse als Startsektor und die Lage der Seegras- und Brutflächen aus.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.parc-camargue.fr/newsletter/Arrete_municipal_beauduc.pdf#page=3",
+          "title": "Arrêté 14DAT001 Art. 2",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Ganzjährige Sperre im Seegrasabschnitt und 1. April bis 30. September vor dem Brutgebiet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.parc-camargue.fr/newsletter/Arrete_municipal_beauduc.pdf#page=3",
+          "title": "Arrêté 14DAT001 Art. 2",
+          "publisher": "Ville d’Arles",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Ganzjährige Sperre im Seegrasabschnitt und 1. April bis 30. September vor dem Brutgebiet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:BeauducKitePonton.jpg",
+          "title": "BeauducKitePonton",
+          "publisher": "Wikimedia Commons / Fparrel",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Historische Aufnahme aus der Bucht mit Kites. Die Perspektive bezeichnet keinen freigegebenen Start.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:BeauducKitePonton.jpg",
+          "title": "BeauducKitePonton",
+          "publisher": "Wikimedia Commons / Fparrel",
+          "checked_at": "2026-12-05T16:13:18+01:00",
+          "note": "Freigabe unter CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

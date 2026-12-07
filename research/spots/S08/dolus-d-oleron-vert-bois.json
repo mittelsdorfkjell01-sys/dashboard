@@ -1,0 +1,302 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "dolus-d-oleron-vert-bois",
+        "name": "Dolus-d’Oléron – Vert-Bois",
+        "region_slug": "charente-maritime",
+        "location": [
+          -1.26424,
+          45.875315
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "mixed"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Kostenloser Parkplatz am Zugang durch den Küstenwald."
+          },
+          "school": {
+            "available": true,
+            "note": "Oléron Surf Club am Strand, Unterricht bei örtlichen Surfschulen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Vert-Bois",
+            "Vert Bois",
+            "Plage de Vert-Bois"
+          ],
+          "description": "Vert-Bois liegt an der Westküste der Île d’Oléron bei Dolus. Nordwestdünung erreicht den Strand, während Ostnordostwind die Wellen vom Land her formt. Der Abschnitt nimmt weniger Dünung auf als die weiter südlich gelegenen Strände und wird deshalb auch im Winter gesurft. Vom Parkplatz führt der Zugang durch den Küstenwald. Der Oléron Surf Club ist am Strand ansässig.",
+          "description_en": "Vert-Bois lies on the west coast of Île d’Oléron near Dolus. North-westerly swell reaches the beach, while an east-north-easterly wind shapes the waves from the land. This stretch picks up less swell than the beaches further south and is therefore also surfed in winter. Access from the car park runs through the coastal woodland. Oléron Surf Club is based at the beach.",
+          "safety_notice": "Zwischen Sandbänken können Rückströmungen seewärts ziehen. Je nach Strandabschnitt kommen Felsstellen hinzu. Die Strandaufsicht ist saisonal. Vor dem Einstieg Strömungsrinnen und die markierte Badezone prüfen.",
+          "safety_notice_en": "Rip currents can run seawards between the sandbanks. There are also rocky patches along some stretches of the beach. Lifeguard cover is seasonal. Check for rip channels and look for the marked swimming area before entering."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/14/Vert_bois_-_2016a.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Vert_bois_-_2016a.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Nataloche",
+          "delivery": "hotlinked",
+          "width": 4288,
+          "height": 3216,
+          "focal": {
+            "x": 55,
+            "y": 67
+          },
+          "focal_mobile": {
+            "x": 65,
+            "y": 66
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T16:20:03+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html",
+          "title": "Vert Bois, Le Grand Village Plage",
+          "publisher": "Surf-Report / Ganach’ Surf School",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Wellenreiten am Vert-Bois.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html",
+          "title": "Vert Bois, Le Grand Village Plage",
+          "publisher": "Surf-Report / Ganach’ Surf School",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Sand und örtliche Riffpartien im Surfbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html",
+          "title": "Vert Bois, Le Grand Village Plage",
+          "publisher": "Surf-Report / Ganach’ Surf School",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Wechselnde Wellengrößen am flachen Inselstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html",
+          "title": "Vert Bois, Le Grand Village Plage",
+          "publisher": "Surf-Report / Ganach’ Surf School",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Dokumentierter Surfbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html",
+          "title": "Vert Bois, Le Grand Village Plage",
+          "publisher": "Surf-Report / Ganach’ Surf School",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Inselspot mit geringerer Dünungsaufnahme als die weiter südlich gelegenen Strände und eigener Rolle bei Winterdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html",
+          "title": "Vert Bois, Le Grand Village Plage",
+          "publisher": "Surf-Report / Ganach’ Surf School",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "NW-Dünung, ENE-Wind, relative Abschirmung im Winter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html",
+          "title": "Vert Bois, Le Grand Village Plage",
+          "publisher": "Surf-Report / Ganach’ Surf School",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "NW-Dünung, ENE-Wind, relative Abschirmung im Winter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html",
+          "title": "Vert Bois, Le Grand Village Plage",
+          "publisher": "Surf-Report / Ganach’ Surf School",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Sand und örtliche Riffpartien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-report.com/surf-info/vert-bois-grand-village-plage-s1088.html",
+          "title": "Vert Bois, Le Grand Village Plage",
+          "publisher": "Surf-Report / Ganach’ Surf School",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Sand und örtliche Riffpartien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://image.ville-data.com/pdf/PLAGE-DE-VERT-BOIS-1301.pdf#page=3",
+          "title": "Profil de baignade – Vert-Bois",
+          "publisher": "Profil de baignade / Ville-Data (Kopie)",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Vert-Bois in Dolus-d’Oléron.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://image.ville-data.com/pdf/PLAGE-DE-VERT-BOIS-1301.pdf#page=3",
+          "title": "Profil de baignade – Vert-Bois",
+          "publisher": "Profil de baignade / Ville-Data (Kopie)",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Punkt am überwachten Strand gegenüber dem Zugang aus amtlichem Badeprofil, DMS umgerechnet. Er markiert den Zugang, keine feste Wellenposition.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_slug",
+          "url": "https://image.ville-data.com/pdf/PLAGE-DE-VERT-BOIS-1301.pdf#page=3",
+          "title": "Profil de baignade – Vert-Bois",
+          "publisher": "Profil de baignade / Ville-Data (Kopie)",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Charente-Maritime.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://image.ville-data.com/pdf/PLAGE-DE-VERT-BOIS-1301.pdf#page=3",
+          "title": "Profil de baignade – Vert-Bois",
+          "publisher": "Profil de baignade / Ville-Data (Kopie)",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Atlantikseite von Oléron.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://image.ville-data.com/pdf/PLAGE-DE-VERT-BOIS-1301.pdf#page=3",
+          "title": "Profil de baignade – Vert-Bois",
+          "publisher": "Profil de baignade / Ville-Data (Kopie)",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Strandname Vert-Bois und Ortszuordnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.swelly-surf.com/surf-report/charente-maritime/dolus-d-oleron",
+          "title": "Surf report Vert-Bois",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Parkplatz, Zugang durch den Küstenwald.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.swelly-surf.com/surf-report/charente-maritime/dolus-d-oleron",
+          "title": "Surf report Vert-Bois",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Parkplatz, Zugang durch den Küstenwald.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.swelly-surf.com/surf-report/charente-maritime/dolus-d-oleron",
+          "title": "Surf report Vert-Bois",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Rückströmungen in Baïnes zwischen Sandbänken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.swelly-surf.com/surf-report/charente-maritime/dolus-d-oleron",
+          "title": "Surf report Vert-Bois",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Rückströmungen in Baïnes zwischen Sandbänken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.swelly-surf.com/surf-report/charente-maritime/dolus-d-oleron",
+          "title": "Surf report Vert-Bois",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Kostenloser Parkplatz am Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ile-oleron-marennes.com/sites/default/files/filestodownload/guide-plages-oleron-2024.pdf#page=13",
+          "title": "Guide des plages – Vert-Bois et la Giraudière",
+          "publisher": "Communauté de communes de l’île d’Oléron",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Saisonale Strandaufsicht am Vert-Bois.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ile-oleron-marennes.com/sites/default/files/filestodownload/guide-plages-oleron-2024.pdf#page=13",
+          "title": "Guide des plages – Vert-Bois et la Giraudière",
+          "publisher": "Communauté de communes de l’île d’Oléron",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Saisonale Strandaufsicht am Vert-Bois.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.ile-oleron-marennes.com/preparer-mes-vacances/quoi-faire/activites-nautiques/surf-et-bodyboard/oleron-surf-club",
+          "title": "Oléron Surf Club",
+          "publisher": "Marennes Oléron Tourisme",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Oléron Surf Club am dokumentierten Zugang Route du Large.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.ile-oleron-marennes.com/preparer-mes-vacances/quoi-faire/activites-nautiques/surf-et-bodyboard/oleron-surf-club",
+          "title": "Oléron Surf Club",
+          "publisher": "Marennes Oléron Tourisme",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Surfclub direkt an der Plage de Vert-Bois.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.ile-oleron-marennes.com/preparer-mes-vacances/quoi-faire/activites-nautiques/surf-et-bodyboard/oleron-surf-club",
+          "title": "Oléron Surf Club",
+          "publisher": "Marennes Oléron Tourisme",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Surfclub direkt an der Plage de Vert-Bois.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Vert_bois_-_2016a.jpg",
+          "title": "Vert bois – 2016a",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T16:20:05+01:00",
+          "note": "Strandansicht aus Dolus-d’Oléron. Originaldatei geöffnet. Nataloche, CC BY-SA 4.0, Desktop-Motiv Brecher, Mobil Brecher und Küstenkante.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}
