@@ -52,6 +52,13 @@ async function mockPublicApi(page: Page, failingSurfaces: string[] = []) {
       const data = surface === "season" ? orders[profile].slice(1) : orders[profile];
       return route.fulfill({ json: data });
     }
+    if (url.pathname === "/recommendations/regions") {
+      return route.fulfill({ json: [{
+        id: REGION_ID, slug: "sardinien", name: "Sardinien", country: "IT",
+        description: null, center: { lat: 41.2, lon: 9.3 }, image: null,
+        spot_count: 3, sports: ["kitesurf"], qualifying_spots: 2, qualifying_days: 4,
+      }] });
+    }
     if (url.pathname === "/spots/landing") {
       return route.fulfill({ json: { spots: orders[profile], total: orders[profile].length, version: "e2e" } });
     }
@@ -108,11 +115,12 @@ test("landing renders all non-empty recommendation surfaces without scoring copy
   });
   await mockPublicApi(page);
   await page.goto("/");
-  // The three surfaces as the landing names them: the "now" row's own header is
+  // The surfaces as the landing names them: the "now" row's own header is
   // hidden and carried by the section heading beside the filter icon.
-  await expect(page.getByRole("heading", { name: "Spot-Auswahl", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aktuelle Top-Spots", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Für nächste Woche vormerken" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Saisonale Spot-Auswahl" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "World Class" })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Eine Reise wert" })).toBeAttached();
   const markup = await page.locator("body").evaluate((node) => node.outerHTML.toLowerCase());
   for (const forbidden of ["top-match", "match-prozent", "rank_score", "gut_anteil", "weil du", "passt zu"]) {
     expect(markup).not.toContain(forbidden);
@@ -123,12 +131,37 @@ test("landing renders all non-empty recommendation surfaces without scoring copy
   expect(cls).toBeLessThan(0.1);
 });
 
+test("landing region row states spots and days as plain facts", async ({ page }) => {
+  await mockPublicApi(page);
+  await page.goto("/");
+  const row = page.locator('[data-recommendation-surface="regions"]');
+  await row.scrollIntoViewIfNeeded();
+  await expect(row.getByRole("heading", { name: "Interessante Regionen der nächsten 10 Tage" })).toBeVisible();
+  await expect(row.getByRole("link", { name: /Sardinien/ })).toHaveAttribute("href", "/region/sardinien");
+  await expect(row.getByText("2 Spots mit Wind oder Welle an 4 Tagen")).toBeVisible();
+});
+
+test("editorial rows ask for one tier each, independent of the forecast", async ({ page }) => {
+  const tiers: string[] = [];
+  page.on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.pathname === "/recommendations" && url.searchParams.get("tier")) {
+      expect(url.searchParams.get("surface")).toBe("season");
+      tiers.push(url.searchParams.get("tier") ?? "");
+    }
+  });
+  await mockPublicApi(page);
+  await page.goto("/");
+  await page.locator('[data-recommendation-surface="worth_trip"]').scrollIntoViewIfNeeded();
+  await expect.poll(() => [...new Set(tiers)].sort()).toEqual(["world_class", "worth_trip"]);
+});
+
 test("landing hides recommendation categories that cannot be loaded", async ({ page }) => {
   await mockPublicApi(page, ["now", "next_week"]);
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: "Saisonale Spot-Auswahl" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Spot-Auswahl", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "World Class" })).toBeAttached();
+  await expect(page.getByRole("heading", { name: "Aktuelle Top-Spots", exact: true })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Für nächste Woche vormerken" })).toHaveCount(0);
   await expect(page.getByText("Empfehlungen konnten nicht geladen werden.")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();

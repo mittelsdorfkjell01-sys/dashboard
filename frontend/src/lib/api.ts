@@ -592,11 +592,29 @@ export interface RecommendationQuery {
   /** Send `false` to ignore the signed-in rider's profile (ranks like a
    *  logged-out visitor). Omitted = server default (personalize when signed in). */
   personalized?: boolean;
+  /** Season surface only: a daily pick of one editorial tier among spots whose
+   *  climatology is good for the coming weeks (forecast plays no part). */
+  tier?: EditorialTier;
 }
+
+export type EditorialTier = "world_class" | "worth_trip";
 
 export const getRecommendations = (params: RecommendationQuery) =>
   request<SpotSummary[]>(
     `/recommendations${qs(params as unknown as Record<string, unknown>)}`,
+  );
+
+/** A landing region: published spots meeting the landing threshold over the
+ *  next ten forecast days. No score. */
+export interface LandingRegion extends Region {
+  qualifying_spots: number;
+  qualifying_days: number;
+}
+
+export const getRecommendedRegions = (params: { sport?: string; limit?: number }) =>
+  request<LandingRegion[]>(
+    `/recommendations/regions${qs(params as Record<string, unknown>)}`,
+    { auth: "omit" },
   );
 
 export const getSpot = (id: string) => request<SpotRead>(`/spots/${id}`, { auth: "omit" });

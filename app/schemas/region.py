@@ -61,3 +61,15 @@ class RegionRead(BaseModel):
             spot_count=spot_count,
             sports=sorted(sports or []),
         )
+
+
+class LandingRegion(RegionRead):
+    """A region on the landing row "Interessante Regionen" (next ten days).
+
+    ``qualifying_spots`` counts the region's spots that meet the published
+    landing threshold on at least one forecast day; ``qualifying_days`` counts
+    the distinct days on which at least one of them does. No score.
+    """
+
+    qualifying_spots: int
+    qualifying_days: int

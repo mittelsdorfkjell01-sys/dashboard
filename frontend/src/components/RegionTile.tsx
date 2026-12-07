@@ -23,6 +23,7 @@ export default function RegionTile({
   image,
   spotCount,
   sports,
+  detail,
 }: {
   slug: string;
   name: string;
@@ -32,12 +33,14 @@ export default function RegionTile({
   spotCount?: number | null;
   /** Unique sports across the region's published spots (region.sports). */
   sports?: string[] | null;
+  /** A factual line that replaces the sports line (landing region row). */
+  detail?: string | null;
 }) {
   const imageRecord = typeof image === "string" ? null : image;
   const usable = usableMediaUrl(typeof image === "string" ? image : image?.url);
   const to = slug ? `/region/${slug}` : "#";
   const geography = countryName(country ?? undefined) || country || "";
-  const sportsLine = (sports ?? []).map(sportLabel).join(" · ");
+  const sportsLine = detail || (sports ?? []).map(sportLabel).join(" · ");
 
   return (
     <Link
@@ -69,7 +72,9 @@ export default function RegionTile({
         {geography && <p className="truncate text-caption text-muted sm:text-caption">{geography}</p>}
 
         {sportsLine && (
-          <p className="mt-auto truncate pt-1 text-caption text-muted sm:text-caption">{sportsLine}</p>
+          <p className={`mt-auto pt-1 text-caption text-muted sm:text-caption ${detail ? "line-clamp-2" : "truncate"}`}>
+            {sportsLine}
+          </p>
         )}
       </div>
     </Link>

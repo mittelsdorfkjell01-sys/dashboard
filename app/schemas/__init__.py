@@ -1,5 +1,5 @@
 from app.schemas.common import GeoPoint, GeoPolygon
-from app.schemas.region import RegionRead
+from app.schemas.region import LandingRegion, RegionRead
 from app.schemas.spot import LandingSpots, SpotRead, SpotSummary
 from app.schemas.entities import (
     Era5JobRead,
@@ -13,6 +13,7 @@ from app.schemas.entities import (
 __all__ = [
     "GeoPoint",
     "GeoPolygon",
+    "LandingRegion",
     "RegionRead",
     "LandingSpots",
     "SpotRead",

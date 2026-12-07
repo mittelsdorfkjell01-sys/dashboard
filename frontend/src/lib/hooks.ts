@@ -174,6 +174,21 @@ export function useRecommendations(
   return { ...state, data };
 }
 
+/** Landing row "Interessante Regionen" — public, identical for everyone. */
+export function useRecommendedRegions(
+  query: { sport?: string; limit?: number },
+  enabled = true,
+): AsyncStateReloadable<api.LandingRegion[]> {
+  return usePersistentSwr(
+    enabled ? `recommended-regions:${JSON.stringify(query)}` : null,
+    () => api.getRecommendedRegions(query),
+    {
+      storageKey: `swd.public-recommendations.v1:regions:${JSON.stringify(query)}`,
+      maxAgeMs: 6 * 60 * 60 * 1000,
+    },
+  );
+}
+
 export function useRiderSetupComplete(enabled: boolean): AsyncStateReloadable<boolean> {
   const state = useSwr(enabled ? "rider-setup-complete:kitesurf" : null, async () => {
     const account = await import("./account");

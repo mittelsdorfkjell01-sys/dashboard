@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useRecommendations, useSpotsLive } from "../lib/hooks";
-import type { RecommendationSurface } from "../lib/api";
+import type { EditorialTier, RecommendationSurface } from "../lib/api";
 import SpotCard from "./SpotCard";
 
 const GRID =
@@ -31,6 +31,7 @@ export default function RecommendationRow({
   regionId,
   month,
   weeks,
+  tier,
   action,
   className = "",
   defer = false,
@@ -47,6 +48,8 @@ export default function RecommendationRow({
   regionId?: string;
   month?: number;
   weeks?: string;
+  /** Season surface: one editorial tier, picked by climatology. */
+  tier?: EditorialTier;
   action?: ReactNode;
   className?: string;
   /** Delay network and live-weather work until the row approaches the viewport. */
@@ -86,6 +89,7 @@ export default function RecommendationRow({
     region_id: regionId,
     month,
     weeks,
+    tier,
     limit: MAX_TILES,
     personalized: personalized ? undefined : false,
   }, requestEnabled);
@@ -109,7 +113,7 @@ export default function RecommendationRow({
 
   if (!requestEnabled) {
     return (
-      <section ref={sectionRef} className={className} data-recommendation-surface={surface}>
+      <section ref={sectionRef} className={className} data-recommendation-surface={tier ?? surface}>
         {!hideHeader && (
           <div className="mb-4 flex min-h-11 items-center justify-between gap-4">
             <h2 className="text-lead font-semibold text-ink">{title}</h2>
@@ -124,7 +128,7 @@ export default function RecommendationRow({
   if (!loading && spots.length === 0) return null;
 
   return (
-    <section ref={sectionRef} className={className} data-recommendation-surface={surface}>
+    <section ref={sectionRef} className={className} data-recommendation-surface={tier ?? surface}>
       {/* `hideHeader` has to hold here too, not only in the loading and error
           branches: the landing's first row borrows the section heading beside
           the filter icon, so rendering this one as well printed the title

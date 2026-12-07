@@ -1,9 +1,11 @@
-import { useLocation } from "react-router-dom";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useLocation, useSearchParams } from "react-router-dom";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import LandingHeader from "../components/LandingHeader";
 import LandingHero from "../components/LandingHero";
 import MobileSearchTrigger from "../components/MobileSearchTrigger";
 import RecommendationRow from "../components/RecommendationRow";
+import LandingRegionRow from "../components/LandingRegionRow";
+import Pagination from "../components/Pagination";
 import SpotCard from "../components/SpotCard";
 import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
@@ -21,13 +23,15 @@ type SortMode = "recommended" | "az";
 // "all" (no sport filter) ranks each spot by the single sport it is best for.
 const AGGREGATE_SPORT = "all";
 
-/** ISO week (1-53) for a date, used to build the climatology "next weeks" window. */
-function isoWeek(date: Date): number {
-  const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
-  const day = d.getUTCDay() || 7;
-  d.setUTCDate(d.getUTCDate() + 4 - day);
-  const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
-  return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
+/** Spots per page of the "Alle Spots" list: fills 2, 3 and 5 columns evenly
+ *  and stays inside Baymard's 15–30 range for mobile (2026-12-07). */
+const PAGE_SIZE = 30;
+/** Anchor the pagination links jump to; ScrollManager owns the scroll. */
+const SPOTS_ANCHOR = "spots";
+
+function parsePage(value: string | null): number {
+  const page = Number.parseInt(value ?? "", 10);
+  return Number.isFinite(page) && page >= 1 ? page : 1;
 }
 
 const SearchBar = lazy(() => import("../components/SearchBar"));
@@ -73,19 +77,16 @@ function LandingMap({ title }: { title: string }) {
     </section>
   );
 }
-// "Alle Spots anzeigen" used to jump the grid from 20 to the full catalogue
-// (up to 500 cards) in a single render — a long synchronous mount/layout that
-// froze the tap for a second or more. Reveal one screen's worth at a time
-// instead and let the rest stream in on scroll, so each step stays cheap.
-const SPOT_REVEAL_STEP = 40;
-
 /**
  * "surfwind data" landing. Two parts that flow into each other on scroll:
- *  1. A full-screen hero photo carrying the header, the search bar and the
- *     "aktuelle Top Spots" row.
- *  2. An extended white section below (no hero photo) with all spots shown as
- *     Airbnb-style cards. A rounded white sheet rises over the hero's bottom for
- *     a seamless hand-off.
+ *  1. A full-screen hero photo carrying the header and the search bar.
+ *  2. An extended white section below, paged (2026-12-07):
+ *     - page 1: the discovery rows — Aktuelle Top-Spots, Für nächste Woche
+ *       vormerken, Interessante Regionen, the map, World Class, Eine Reise
+ *       wert — then the page numbers;
+ *     - page 2 onwards: only the spot list, 30 per page, no rows, no map.
+ *     A–Z order (or no discovery rows) starts the list on page 1.
+ *  A rounded white sheet rises over the hero's bottom for a seamless hand-off.
  */
 export default function Landing() {
   const { t } = useTranslation();
@@ -106,27 +107,19 @@ export default function Landing() {
   const [sortMode, setSortMode] = useState<SortMode>("recommended");
   // Signed-in only: rank like a logged-out visitor (ignore the rider profile).
   const [ignorePersonalization, setIgnorePersonalization] = useState(false);
-  // Climatology "next ~2 months" window for the last recommendation row.
-  const nextWeeks = useMemo(() => {
-    const start = isoWeek(new Date());
-    return `${start}-${Math.min(52, start + 8)}`;
-  }, []);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const page = parsePage(searchParams.get("page"));
   // A chosen sport feeds the rows directly; "Alle Sportarten" ranks the
   // cross-sport aggregate. Only kitesurf is truly personalized (rider band);
   // other sports use level offsets, and the aggregate is always anonymous.
   const rowSport = filterSport || AGGREGATE_SPORT;
   const personalized = Boolean(user) && !ignorePersonalization;
-  // The three recommendation rows only make sense in "recommended" order.
+  // The discovery rows only make sense in "recommended" order; they fill
+  // page 1, and the plain list starts on page 2.
   const showRows = sortMode === "recommended";
   const [currentRecommendationsVisible, setCurrentRecommendationsVisible] = useState(true);
   // Remember where the map is opened from, so its close button can return here.
   const from = location.pathname + location.search;
-  const [visibleSpotLimit, setVisibleSpotLimit] = useState(20);
-  // Once the visitor opts into the full catalogue, further batches stream in as
-  // they scroll toward the end (see the sentinel effect below).
-  const [browseAll, setBrowseAll] = useState(false);
-  const [, startRevealTransition] = useTransition();
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
   // Mobile search sheet (Airbnb-style full-screen flow); desktop keeps the
   // inline SearchBar dropdown. The sheet is a full-screen overlay that locks
   // body scroll while open, so we deliberately do NOT scroll to the top when
@@ -165,12 +158,13 @@ export default function Landing() {
   }, []);
 
   // First paint is a bounded bundle: 24 alphabetic cards plus any curated hero
-  // records. The 500-row catalogue is fetched only after the visitor asks to
-  // browse/filter/sort it, keeping payload, DB serialization and React work off
-  // the critical path.
+  // records. The 500-row catalogue is fetched only once a list page is shown
+  // or a filter/sort applies, keeping payload, DB serialization and React work
+  // off the critical path of page 1.
   const landing = useLandingSpots();
   const anyFilterActive = Boolean(filterSport) || Boolean(filterLevel);
-  const fullCatalogueEnabled = browseAll || anyFilterActive || sortMode === "az";
+  const listOnFirstPage = !showRows;
+  const fullCatalogueEnabled = page > 1 || listOnFirstPage || anyFilterActive;
   const fullCatalogue = useSpots({ limit: 500 }, fullCatalogueEnabled);
   const fullCatalogueData = fullCatalogueEnabled && !landing.stale && !fullCatalogue.stale && !fullCatalogue.error
     ? fullCatalogue.data : null;
@@ -191,35 +185,33 @@ export default function Landing() {
     if (sortMode === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "de"));
     return list;
   }, [spots, filterSport, filterLevel, sortMode]);
-  const visibleSpots = gridSpots.slice(0, visibleSpotLimit);
   // Count for the filter dialog's confirm button: exact once the full catalogue
   // backs the grid, the catalogue total otherwise, unknown while loading.
+  const listCount = fullCatalogueData ? gridSpots.length : catalogueTotal;
   const filterResultCount = spotsLoading ? null : fullCatalogueEnabled ? gridSpots.length : catalogueTotal;
 
-  // Reveal the next batch off the main thread so the tap (and each subsequent
-  // scroll step) stays responsive even while dozens of cards mount.
-  const revealMore = useCallback(() => {
-    startRevealTransition(() =>
-      setVisibleSpotLimit((n) => Math.min(n + SPOT_REVEAL_STEP, gridSpots.length)),
-    );
-  }, [gridSpots.length]);
-
-  // While browsing the full catalogue, load more as the end of the grid nears —
-  // a wide rootMargin means the next batch is ready before the visitor reaches
-  // the bottom, so scrolling never stalls waiting on a render.
-  useEffect(() => {
-    if (!browseAll || visibleSpotLimit >= gridSpots.length) return;
-    const sentinel = loadMoreRef.current;
-    if (!sentinel || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) revealMore();
-      },
-      { rootMargin: "800px 0px" },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [browseAll, visibleSpotLimit, gridSpots.length, revealMore]);
+  // Pages: with the discovery rows, page 1 holds them and the list runs from
+  // page 2; without them (A–Z) the list starts on page 1.
+  const listPages = Math.ceil(listCount / PAGE_SIZE);
+  const totalPages = listOnFirstPage ? Math.max(1, listPages) : listPages + 1;
+  const currentPage = Math.min(page, totalPages);
+  const showSections = !listOnFirstPage && currentPage === 1;
+  const listIndex = listOnFirstPage ? currentPage - 1 : currentPage - 2;
+  const pageSpots = showSections ? [] : gridSpots.slice(listIndex * PAGE_SIZE, (listIndex + 1) * PAGE_SIZE);
+  const pageHref = (target: number) => {
+    const params = new URLSearchParams(searchParams);
+    if (target <= 1) params.delete("page");
+    else params.set("page", String(target));
+    const query = params.toString();
+    return `/${query ? `?${query}` : ""}#${SPOTS_ANCHOR}`;
+  };
+  // A changed filter or order starts again on the first page.
+  const resetPage = () => {
+    if (page === 1) return;
+    const params = new URLSearchParams(searchParams);
+    params.delete("page");
+    setSearchParams(params, { replace: true });
+  };
 
   return (
     // `landing-ink` rebinds the ink tokens to the brand petrol for this page
@@ -293,37 +285,41 @@ export default function Landing() {
         </Suspense>
       )}
 
-      {/* 2 — Extended white section: aktuelle Top Spots (moved here onto the
-          white background) + all spots as Airbnb-style cards. The rounded sheet
-          rises over the hero for a seamless transition. */}
-      <section className="relative z-10 -mt-5 rounded-t-card bg-page">
+      {/* 2 — Extended white section, paged. Page 1: the discovery rows, the
+          map and the editorial rows; page 2 onwards: only the spot list. The
+          rounded sheet rises over the hero for a seamless transition. */}
+      <section id={SPOTS_ANCHOR} className="relative z-10 -mt-5 rounded-t-card bg-page">
         <div className="mx-auto w-full max-w-page px-4 pt-10 sm:px-10">
-          {/* Header row: the first-row heading (recommended mode) on the left
-              and the filter icon on the right, on the same line. In A–Z mode the
-              ranked rows are hidden, so only the filter icon remains. The single
-              "Filter" button opens a centred dialog with sort + sport + level (+ a
+          {/* Header row: the page's first heading on the left and the filter
+              icon on the right, on the same line. The single "Filter" button
+              opens a centred dialog with sort + sport + level (+ a
               personalization toggle when signed in). Sport applies to the rows
-              and the "Alle Spots" grid; level narrows the grid. */}
+              and the list; level narrows the list. */}
           <div className="mb-6 flex min-h-11 items-center justify-between gap-4">
-            {showRows && currentRecommendationsVisible ? (
-              <h2 className="text-lead font-semibold text-ink">
-                {t("recommendations.currentTitle")}
-              </h2>
+            {showSections ? (
+              currentRecommendationsVisible ? (
+                <h2 className="text-lead font-semibold text-ink">
+                  {t("recommendations.topTitle")}
+                </h2>
+              ) : (
+                <span aria-hidden />
+              )
             ) : (
-              <span aria-hidden />
+              <h2 className="text-lead font-semibold text-ink">{t("recommendations.allSpots")}</h2>
             )}
             <LandingFilters
               sort={sortMode}
-              onSort={setSortMode}
+              onSort={(value) => { resetPage(); setSortMode(value); }}
               sport={filterSport}
-              onSport={setFilterSport}
+              onSport={(value) => { resetPage(); setFilterSport(value); }}
               level={filterLevel}
-              onLevel={setFilterLevel}
+              onLevel={(value) => { resetPage(); setFilterLevel(value); }}
               resultCount={filterResultCount}
               showPersonalization={Boolean(user)}
               ignorePersonalization={ignorePersonalization}
               onIgnorePersonalization={setIgnorePersonalization}
               onReset={() => {
+                resetPage();
                 setSortMode("recommended");
                 setFilterSport("");
                 setFilterLevel("");
@@ -331,10 +327,10 @@ export default function Landing() {
             />
           </div>
 
-          {showRows && (
+          {showSections && (
             <>
               <RecommendationRow
-                title={t("recommendations.currentTitle")}
+                title={t("recommendations.topTitle")}
                 surface="now"
                 sport={rowSport}
                 personalized={personalized}
@@ -349,69 +345,75 @@ export default function Landing() {
                 className="mt-12"
                 defer
               />
+              <LandingRegionRow sport={rowSport} className="mt-12" />
+            </>
+          )}
+        </div>
+
+        {showSections && <LandingMap title={t("recommendations.map")} />}
+
+        <div className={`mx-auto max-w-page px-4 pb-16 sm:px-8 ${showSections ? "pt-12" : ""}`}>
+          {showSections && (
+            <>
               <RecommendationRow
-                title={t("recommendations.seasonTitle")}
+                title={t("recommendations.worldClassTitle")}
                 surface="season"
+                tier="world_class"
                 sport={rowSport}
-                personalized={personalized}
-                weeks={nextWeeks}
+                personalized={false}
+                defer
+              />
+              <RecommendationRow
+                title={t("recommendations.worthTripTitle")}
+                surface="season"
+                tier="worth_trip"
+                sport={rowSport}
+                personalized={false}
                 className="mt-12"
                 defer
               />
             </>
           )}
-        </div>
 
-        <LandingMap title={t("recommendations.map")} />
+          {!showSections && (
+            <>
+              {landing.stale && !fullCatalogueData && (
+                <p role="status" className="text-ui text-muted">{t("search.spotsSavedFallback")}</p>
+              )}
 
-        <div className="mx-auto max-w-page px-4 pb-16 pt-12 sm:px-8">
-          <h2 className="text-lead font-semibold text-ink">{t("recommendations.allSpots")}</h2>
-          {landing.stale && !fullCatalogueData && (
-            <p role="status" className="mt-2 text-ui text-muted">{t("search.spotsSavedFallback")}</p>
+              {spotsError && spots.length === 0 && (
+                <div className="max-w-2xl">
+                  <ErrorBanner
+                    title={t("search.spotsUnreachable")}
+                    message={spotsError}
+                    onRetry={reloadSpots}
+                  />
+                </div>
+              )}
+
+              {spotsLoading && pageSpots.length === 0 && (
+                <div className="grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5" aria-hidden>
+                  {Array.from({ length: 10 }).map((_, index) => (
+                    <div key={index} className="aspect-video animate-pulse rounded-card bg-band" />
+                  ))}
+                </div>
+              )}
+
+              {pageSpots.length > 0 && (
+                <div className="grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5">
+                  {pageSpots.map((spot) => (
+                    <SpotCard key={spot.id} spot={spot} eager={false} />
+                  ))}
+                </div>
+              )}
+
+              {anyFilterActive && gridSpots.length === 0 && spots.length > 0 && (
+                <p className="text-body text-muted">{t("search.noSpotsForSelection")}</p>
+              )}
+            </>
           )}
 
-          {spotsError && spots.length === 0 && (
-            <div className="mt-6 max-w-2xl">
-              <ErrorBanner
-                title={t("search.spotsUnreachable")}
-                message={spotsError}
-                onRetry={reloadSpots}
-              />
-            </div>
-          )}
-
-          {gridSpots.length > 0 && (
-            <div className="mt-6 grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5">
-              {visibleSpots.map((spot) => (
-                <SpotCard key={spot.id} spot={spot} eager={false} />
-              ))}
-            </div>
-          )}
-
-          {anyFilterActive && gridSpots.length === 0 && spots.length > 0 && (
-            <p className="mt-6 text-body text-muted">{t("search.noSpotsForSelection")}</p>
-          )}
-
-          {!spotsLoading && !browseAll && catalogueTotal > visibleSpotLimit && (
-            <div className="mt-10 flex justify-center">
-              <button
-                type="button"
-                onClick={() => {
-                  setBrowseAll(true);
-                  revealMore();
-                }}
-                className="min-h-11 px-5 py-2.5 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
-              >
-                {t("search.showAllSpots")}
-              </button>
-            </div>
-          )}
-
-          {/* Streaming sentinel — once "Alle Spots anzeigen" is pressed, this
-              marker below the grid pulls the next batch in as it nears view. */}
-          {browseAll && visibleSpotLimit < gridSpots.length && (
-            <div ref={loadMoreRef} aria-hidden className="h-px w-full" />
-          )}
+          <Pagination className="mt-12" page={currentPage} total={totalPages} hrefFor={pageHref} />
         </div>
       </section>
 
@@ -421,7 +423,7 @@ export default function Landing() {
           themes; elevation keeps the control distinct from the content.
           It appears once the hero search has docked into the header: over
           the hero the search is the one entry, and the pill used to sit on
-          the "Spot-Auswahl" heading at the fold (review F5, 2026-12-05). */}
+          the first row heading at the fold (review F5, 2026-12-05). */}
       {heroSearchDocked && (
         <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
       )}

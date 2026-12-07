@@ -19,7 +19,15 @@ export const en = {
     spots: "The spots", noSpots: "No spots match this selection.", map: "On the map", similar: "Similar regions",
   },
   dataHelp: { label: "Open explanation", suffix: "More under Data & questions" },
-  recommendations: { currentTitle: "Spot selection", nextWeekTitle: "Save for next week", seasonTitle: "Seasonal spot selection", allSpots: "Discover all spots", map: "Map" },
+  recommendations: {
+    currentTitle: "Spot selection", topTitle: "Current top spots", nextWeekTitle: "Save for next week", regionsTitle: "Regions to watch over the next 10 days",
+    worldClassTitle: "World class", worthTripTitle: "Worth a trip", allSpots: "All spots", map: "Map",
+    regionSpotsWind_one: "{{count}} spot with a wind window", regionSpotsWind_other: "{{count}} spots with a wind window",
+    regionSpotsWave_one: "{{count}} spot with a wave window", regionSpotsWave_other: "{{count}} spots with a wave window",
+    regionSpotsAny_one: "{{count}} spot with wind or waves", regionSpotsAny_other: "{{count}} spots with wind or waves",
+    regionDays_one: "on {{count}} day", regionDays_other: "on {{count}} days",
+  },
+  pagination: { label: "Pages", previous: "Previous page", next: "Next page", page: "Page {{page}}", status: "Page {{page}} of {{total}}" },
   landingFilters: { open: "Filter", title: "Filter", close: "Close", order: "Order", recommended: "Recommended", az: "A – Z", sport: "Sport", level: "Level", all: "All", ignorePersonalization: "Ignore personalisation", reset: "Reset", done: "Done", showSpots_one: "Show {{count}} spot", showSpots_other: "Show {{count}} spots" },
   // Mirrors the German `help` namespace key for key — see locales/de.ts.
   help: {

@@ -22,12 +22,12 @@ const spots = Array.from({ length: 36 }, (_, index) => ({
   typical_wave_height_m: null,
 }));
 
-test("all spots expand in place without a second catalogue request or scroll reset", async ({ page }) => {
+test("spot list is paged: rows on page 1, 30 spots per page after it", async ({ page }) => {
   let catalogueCalls = 0;
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
     // First paint is the bounded landing bundle; the 500-row catalogue is
-    // fetched only once the visitor asks to browse all.
+    // fetched only once a list page is opened.
     if (url.pathname === "/spots/landing") {
       return route.fulfill({ json: { spots: spots.slice(0, 24), total: spots.length, version: "t-1" } });
     }
@@ -46,18 +46,29 @@ test("all spots expand in place without a second catalogue request or scroll res
   });
 
   await page.goto("/");
-  await expect(page.locator("p", { hasText: /^Spot 19$/ })).toBeVisible();
-  await expect(page.locator("p", { hasText: /^Spot 20$/ })).toHaveCount(0);
+  // Page 1 carries the discovery rows only, no spot list.
+  const pager = page.getByRole("navigation", { name: "Seiten" });
+  await pager.scrollIntoViewIfNeeded();
+  await expect(pager.getByText("Seite 1 von 3")).toBeVisible();
+  await expect(page.locator("p", { hasText: /^Spot 0$/ })).toHaveCount(0);
 
-  const button = page.getByRole("button", { name: "Alle Spots anzeigen" });
-  await button.scrollIntoViewIfNeeded();
-  const before = await page.evaluate(() => window.scrollY);
-  await button.click();
+  await pager.getByRole("link", { name: "Seite 2" }).click();
+  await expect(page).toHaveURL(/[?&]page=2/);
+  await expect(page.getByRole("heading", { name: "Alle Spots" })).toBeVisible();
+  await expect(page.locator("p", { hasText: /^Spot 29$/ })).toBeVisible();
+  await expect(page.locator("p", { hasText: /^Spot 30$/ })).toHaveCount(0);
+  // List pages show no rows and no map.
+  await expect(page.locator("[data-recommendation-surface]")).toHaveCount(0);
 
+  await page.getByRole("navigation", { name: "Seiten" }).getByRole("link", { name: "Seite 3" }).click();
   await expect(page.locator("p", { hasText: /^Spot 35$/ })).toBeVisible();
-  const after = await page.evaluate(() => window.scrollY);
-  expect(after).toBeGreaterThan(before - 50);
+  await expect(page.locator("p", { hasText: /^Spot 29$/ })).toHaveCount(0);
+  // One catalogue request serves every list page (and the embedded map).
   expect(catalogueCalls).toBe(1);
+
+  // The browser's back button returns to the previous page.
+  await page.goBack();
+  await expect(page.locator("p", { hasText: /^Spot 29$/ })).toBeVisible();
 });
 
 test("hero search remains fully visible when opened after scrolling", async ({ page }, testInfo) => {

@@ -58,7 +58,15 @@ export const de = {
     spots: "Die Spots", noSpots: "Keine Spots für diese Auswahl.", map: "Auf der Karte", similar: "Ähnliche Regionen",
   },
   dataHelp: { label: "Erklärung öffnen", suffix: "Mehr unter Daten & Fragen" },
-  recommendations: { currentTitle: "Spot-Auswahl", nextWeekTitle: "Für nächste Woche vormerken", seasonTitle: "Saisonale Spot-Auswahl", allSpots: "Alle Spots entdecken", map: "Karte" },
+  recommendations: {
+    currentTitle: "Spot-Auswahl", topTitle: "Aktuelle Top-Spots", nextWeekTitle: "Für nächste Woche vormerken", regionsTitle: "Interessante Regionen der nächsten 10 Tage",
+    worldClassTitle: "World Class", worthTripTitle: "Eine Reise wert", allSpots: "Alle Spots", map: "Karte",
+    regionSpotsWind_one: "{{count}} Spot mit Windfenster", regionSpotsWind_other: "{{count}} Spots mit Windfenster",
+    regionSpotsWave_one: "{{count}} Spot mit Wellenfenster", regionSpotsWave_other: "{{count}} Spots mit Wellenfenster",
+    regionSpotsAny_one: "{{count}} Spot mit Wind oder Welle", regionSpotsAny_other: "{{count}} Spots mit Wind oder Welle",
+    regionDays_one: "an {{count}} Tag", regionDays_other: "an {{count}} Tagen",
+  },
+  pagination: { label: "Seiten", previous: "Vorherige Seite", next: "Nächste Seite", page: "Seite {{page}}", status: "Seite {{page}} von {{total}}" },
   landingFilters: { open: "Filter", title: "Filter", close: "Schließen", order: "Reihenfolge", recommended: "Empfohlen", az: "A – Z", sport: "Sportart", level: "Level", all: "Alle", ignorePersonalization: "Personalisierung ignorieren", reset: "Zurücksetzen", done: "Fertig", showSpots_one: "{{count}} Spot zeigen", showSpots_other: "{{count}} Spots zeigen" },
   // --- Daten & Fragen -------------------------------------------------------
   // One public page carries help, project background and contact (see
