@@ -1,16 +1,16 @@
 # --- Runtime ---
-fastapi==0.165.0
-uvicorn[standard]==0.54.0
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
 sqlalchemy==2.1.9
 geoalchemy2==0.21.0
 alembic==1.20.1
 psycopg[binary]==3.3.9
 pydantic==2.14.4
-pydantic-settings==2.16.3
+pydantic-settings==2.16.4
 redis==8.2.0
 shapely==2.2.0
 rasterio==1.4.4
-boto3==1.44.12
+boto3==1.44.18
 pyproj==3.7.2
 httpx==0.29.0            # Open-Meteo client (Sprint 3 live path) + test client
 python-multipart==0.0.34  # multipart/form-data parsing for the hero-image upload
@@ -18,7 +18,7 @@ pillow==13.0.0            # server-side hero-image dimension/format validation
 pillow-avif-plugin==1.6.0 # AVIF encode on upload (falls back to built-in WebP if absent)
 
 # --- Auth (Sprint A) ---
-bcrypt==5.0.0            # admin password hashing (used directly; passlib dropped)
+bcrypt==5.1.0            # admin password hashing (used directly; passlib dropped)
 PyJWT[crypto]==2.15.1   # session JWTs; [crypto] verifies Google/Apple ID tokens (RS256/ES256) and signs the Apple client secret
 email-validator==2.4.0  # Pydantic EmailStr validation
 
