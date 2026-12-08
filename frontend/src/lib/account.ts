@@ -523,6 +523,9 @@ export function isVisited(spotId: string): boolean {
   return visitsCache.some((visit) => visit.spotId === spotId);
 }
 
+/** Record a visit optimistically: a provisional entry (today, or the given
+ *  date) appears at once and is replaced by the server's row; a refusal
+ *  restores what was there before and rethrows. */
 export async function markVisited(
   spotId: string,
   input: { visitedAt?: string; outcome?: VisitedSpot["outcome"]; notes?: string | null } = {},
@@ -531,14 +534,37 @@ export async function markVisited(
     const date = new Date();
     return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   };
-  const visit = await call<VisitedSpot>(`/account/visits/${spotId}`, {
-    method: "PUT",
-    body: JSON.stringify({
-      visitedAt: input.visitedAt ?? localToday(),
-      outcome: input.outcome ?? null,
-      notes: input.notes ?? null,
-    }),
-  });
+  const body = {
+    visitedAt: input.visitedAt ?? localToday(),
+    outcome: input.outcome ?? null,
+    notes: input.notes ?? null,
+  };
+  const previous = visitsCache.find((item) => item.spotId === spotId) ?? null;
+  const provisional: VisitedSpot = {
+    id: previous?.id ?? `pending-${spotId}`,
+    spotId,
+    name: previous?.name ?? "",
+    region: previous?.region ?? null,
+    sports: previous?.sports ?? [],
+    ...body,
+  };
+  visitsCache = [provisional, ...visitsCache.filter((item) => item.spotId !== spotId)];
+  emit(VISITS_EVENT);
+  let visit: VisitedSpot;
+  try {
+    visit = await call<VisitedSpot>(`/account/visits/${spotId}`, {
+      method: "PUT",
+      body: JSON.stringify(body),
+    });
+  } catch (error) {
+    if (visitsCache.some((item) => item === provisional)) {
+      visitsCache = previous
+        ? visitsCache.map((item) => (item === provisional ? previous : item))
+        : visitsCache.filter((item) => item !== provisional);
+      emit(VISITS_EVENT);
+    }
+    throw error;
+  }
   visitsCache = [visit, ...visitsCache.filter((item) => item.spotId !== spotId)];
   emit(VISITS_EVENT);
   trackEvent("session_checkin", { spotId, surface: "spot" });
@@ -546,9 +572,19 @@ export async function markVisited(
 }
 
 export async function unmarkVisited(spotId: string): Promise<void> {
-  await call<void>(`/account/visits/${spotId}`, { method: "DELETE" });
+  const index = visitsCache.findIndex((item) => item.spotId === spotId);
+  const removed = index >= 0 ? visitsCache[index] : null;
   visitsCache = visitsCache.filter((item) => item.spotId !== spotId);
   emit(VISITS_EVENT);
+  try {
+    await call<void>(`/account/visits/${spotId}`, { method: "DELETE" });
+  } catch (error) {
+    if (removed && !visitsCache.some((item) => item.spotId === spotId)) {
+      visitsCache = [...visitsCache.slice(0, index), removed, ...visitsCache.slice(index)];
+      emit(VISITS_EVENT);
+    }
+    throw error;
+  }
 }
 
 // --- manual trip planner ---------------------------------------------------
@@ -632,38 +668,53 @@ export function isFavorite(spotId: string): boolean {
   return favCache.some((f) => f.id === spotId);
 }
 
-/** Toggle a spot's favourite state after the server confirms the mutation. */
+/** Toggle a spot's favourite state optimistically: the cache (and every
+ *  listener) flips at once, the request follows, and a refusal puts the entry
+ *  back where it was before the error is rethrown to the caller. */
 export async function toggleFavorite(spot: {
   id: string;
   name: string;
   region?: string | null;
   sports?: string[];
 }): Promise<boolean> {
-  const exists = favCache.some((f) => f.id === spot.id);
-  if (exists) {
+  if (favCache.some((f) => f.id === spot.id)) {
     await removeFavorite(spot.id);
     return false;
   }
-  await call<void>(`/account/favorites/${spot.id}`, { method: "PUT" });
-  favCache = [
-    {
-      id: spot.id,
-      name: spot.name,
-      region: spot.region ?? null,
-      sports: spot.sports ?? [],
-      addedAt: new Date().toISOString(),
-    },
-    ...favCache,
-  ];
+  const entry: FavoriteSpot = {
+    id: spot.id,
+    name: spot.name,
+    region: spot.region ?? null,
+    sports: spot.sports ?? [],
+    addedAt: new Date().toISOString(),
+  };
+  favCache = [entry, ...favCache];
   emit(FAVORITES_EVENT);
+  try {
+    await call<void>(`/account/favorites/${spot.id}`, { method: "PUT" });
+  } catch (error) {
+    favCache = favCache.filter((f) => f !== entry);
+    emit(FAVORITES_EVENT);
+    throw error;
+  }
   trackEvent("favorite_add", { spotId: spot.id, surface: "spot" });
   return true;
 }
 
 export async function removeFavorite(spotId: string): Promise<void> {
-  await call<void>(`/account/favorites/${spotId}`, { method: "DELETE" });
+  const index = favCache.findIndex((f) => f.id === spotId);
+  const removed = index >= 0 ? favCache[index] : null;
   favCache = favCache.filter((f) => f.id !== spotId);
   emit(FAVORITES_EVENT);
+  try {
+    await call<void>(`/account/favorites/${spotId}`, { method: "DELETE" });
+  } catch (error) {
+    if (removed && !favCache.some((f) => f.id === spotId)) {
+      favCache = [...favCache.slice(0, index), removed, ...favCache.slice(index)];
+      emit(FAVORITES_EVENT);
+    }
+    throw error;
+  }
   trackEvent("favorite_remove", { spotId, surface: "spot" });
 }
 

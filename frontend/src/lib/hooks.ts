@@ -193,7 +193,10 @@ export function useRiderSetupComplete(enabled: boolean): AsyncStateReloadable<bo
 
 /** A single spot (full record) + its region, adapted. */
 export function useSpot(id?: string): AsyncStateReloadable<Spot> {
-  const spot = useSwr(id ? `spot:${id}` : null, () => api.getSpot(id!));
+  const spot = useSwr(id ? `spot:${id}` : null, () => api.getSpot(id!), {
+    maxAgeMs: 60_000,
+    revalidateOnMount: "stale",
+  });
   const { i18n } = useTranslation();
   const locale = i18n.resolvedLanguage === "en" ? "en" : "de";
   const data = useMemo(

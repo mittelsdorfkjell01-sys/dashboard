@@ -10,16 +10,7 @@ from starlette.concurrency import run_in_threadpool
 
 from app.api import (
     account,
-    admin,
-    admin_operations,
-    admin_media,
-    admin_tides,
-    admin_moderation,
-    admin_users,
-    admin_weather,
-    admin_weather_fields,
     tide_stations,
-    auth,
     community,
     cron,
     events,
@@ -39,7 +30,6 @@ from app.public_messages import PublicMessageLocaleMiddleware
 from app.security_headers import SecurityHeadersMiddleware
 from app.health import check_database, check_redis
 from app.spatial_fields.static import ImmutableFieldStaticFiles
-from app.admin.realtime import bump_revision
 
 settings = get_settings()
 logger = logging.getLogger(__name__)
@@ -66,10 +56,13 @@ async def _publish_admin_changes(request: Request, call_next):
     """Signal every successful admin mutation from one central boundary."""
     response = await call_next(request)
     if (
-        request.url.path.startswith("/admin/")
+        settings.enable_admin_api
+        and request.url.path.startswith("/admin/")
         and request.method not in {"GET", "HEAD", "OPTIONS"}
         and 200 <= response.status_code < 400
     ):
+        from app.admin.realtime import bump_revision
+
         await run_in_threadpool(bump_revision)
     return response
 
@@ -205,6 +198,18 @@ app.include_router(cron.router)
 # Back office — auth + /admin* routers. Excluded on the public deployment
 # (ENABLE_ADMIN_API=false) so surfwinddata.com's origin exposes no admin surface.
 if settings.enable_admin_api:
+    from app.api import (
+        admin,
+        admin_media,
+        admin_moderation,
+        admin_operations,
+        admin_tides,
+        admin_users,
+        admin_weather,
+        admin_weather_fields,
+        auth,
+    )
+
     app.include_router(auth.router)
     app.include_router(admin.router)
     app.include_router(admin_operations.router)

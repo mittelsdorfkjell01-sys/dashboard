@@ -58,7 +58,12 @@ def test_landing_spots_is_bounded_and_reports_catalogue(client):
     assert response.headers["cache-control"] == LANDING_CACHE_CONTROL
     assert response.headers["cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
     assert response.headers["vercel-cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
-    assert "catalogue-query;dur=" in response.headers["server-timing"]
+    timing = response.headers["server-timing"]
+    assert "catalogue-connect;dur=" in timing
+    assert "catalogue-query;dur=" in timing
+    assert "wind-db;dur=" not in timing
+    assert "summary-build;dur=" in timing
+    assert "landing-json;dur=" in timing
 
 
 def test_legacy_catalogue_token_does_not_extend_cache_lifetime(client):
@@ -140,6 +145,8 @@ def test_get_spot_by_id(client):
     resp = client.get(f"/spots/{spot_id}")
     assert resp.status_code == 200
     assert resp.json()["id"] == spot_id
+    assert resp.headers["cache-control"] == PUBLIC_CACHE_CONTROL
+    assert "spot-query;dur=" in resp.headers["server-timing"]
 
 
 def test_get_spot_by_display_name_and_legacy_slug(client):

@@ -23,7 +23,18 @@ export default function SharedTrip() {
   return <>
     <LandingHeader onLight left={<PageBackLink />} />
     <main className="mx-auto min-h-[70vh] w-full max-w-content px-4 pb-8 pt-32 sm:px-6 sm:pb-12">
-      {!trip && !failed && <p role="status" className="py-16 text-center text-ui text-muted">{t("common.loading")}</p>}
+      {!trip && !failed && <div role="status" aria-busy="true">
+        <span className="sr-only">{t("common.loading")}</span>
+        {/* Placeholder in the shape of the trip: label, title, dates, then day tiles. */}
+        <div aria-hidden="true" className="animate-pulse motion-reduce:animate-none">
+          <div className="h-3 w-28 rounded-full bg-line" />
+          <div className="mt-3 h-8 w-2/3 rounded-full bg-line" />
+          <div className="mt-3 h-4 w-40 rounded-full bg-line" />
+          <div className="mt-8 space-y-4">
+            {[0, 1].map((i) => <div key={i} className="h-40 rounded-card border border-line bg-surface" />)}
+          </div>
+        </div>
+      </div>}
       {failed && <div role="alert" className="rounded-card border border-line bg-surface p-8 text-center"><h1 className="text-title font-semibold text-ink">{t("trips.sharedNotFound")}</h1><p className="mt-2 text-ui text-muted">{t("trips.sharedNotFoundBody")}</p></div>}
       {trip && <article>
         <p className="text-caption font-semibold uppercase tracking-wide text-muted">{t("trips.sharedLabel")}</p>

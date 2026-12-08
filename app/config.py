@@ -227,13 +227,12 @@ class Settings(BaseSettings):
     # Vercel Blob read/write token (required when media_backend="blob").
     blob_read_write_token: str | None = None
 
-    # Serverless DB pooling: on a short-lived serverless invocation, holding a
-    # SQLAlchemy pool is wrong (connections outlive the function / exhaust the
-    # server). True => NullPool (open+close per checkout); pair it with a
-    # server-side pooler (e.g. Neon's pooled endpoint). False => normal pool.
+    # Serverless functions reuse their process between requests. A very small
+    # per-instance pool avoids a fresh TCP/TLS+Postgres handshake on every read;
+    # set the size to zero to use NullPool and rely only on a server-side pooler.
     db_serverless: bool = False
-    # Bounded SQLAlchemy pool for the persistent VPS process. Serverless keeps
-    # using NullPool and ignores these values.
+    db_serverless_pool_size: int = Field(default=1, ge=0, le=5)
+    # Bounded SQLAlchemy pool for the persistent VPS process.
     db_pool_size: int = Field(default=10, ge=1, le=50)
     db_max_overflow: int = Field(default=10, ge=0, le=50)
     db_pool_timeout_seconds: int = Field(default=10, ge=1, le=120)

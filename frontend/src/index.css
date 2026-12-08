@@ -770,6 +770,39 @@ html { -webkit-tap-highlight-color: transparent; }
   .swd-drop { transform: none; }
 }
 
+/* Optimistic save (FavoriteButton, Variante A, 2026-12-07): the filled glyph
+   rises from the bottom inside the outline and drains back on a refusal. */
+.swd-fill-up { clip-path: inset(100% 0 0 0); transition: clip-path var(--sw-dur-slow) var(--sw-ease); }
+.swd-fill-up[data-on="true"] { clip-path: inset(0 0 0 0); }
+/* Optimistic check-in (VisitedButton): the ink disc grows from the centre,
+   the glyph turns white 90ms later, the same order as the drawn checkboxes. */
+.swd-grow-disc { transform: scale(0); transition: transform var(--sw-dur-base) var(--sw-ease); }
+.swd-grow-disc[data-on="true"] { transform: scale(1); }
+.swd-grow-glyph { transition: color var(--sw-dur-fast) var(--sw-ease); }
+.swd-grow-glyph[data-on="true"] { transition-delay: 90ms; }
+/* Optimistic removal (own comment): the row folds shut in 250ms and stays
+   folded until the server agrees; a refusal unfolds it again. */
+.swd-collapse { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 250ms var(--sw-ease), opacity var(--sw-dur-fast) var(--sw-ease); }
+.swd-collapse > * { min-height: 0; }
+.swd-collapse[data-gone="true"] { grid-template-rows: 0fr; opacity: 0; pointer-events: none; }
+.swd-collapse[data-gone="true"] > * { overflow: hidden; }
+/* A count that changes after a tap (UpvoteButton) rolls in from below. */
+.swd-count-in { display: inline-block; animation: swd-count-in var(--sw-dur-slow) var(--sw-ease); }
+@keyframes swd-count-in { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
+/* A refused optimistic action: its one factual line falls in 6px. */
+.swd-drop-in { animation: swd-drop-in var(--sw-dur-base) var(--sw-ease); }
+@keyframes swd-drop-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .swd-fill-up, .swd-grow-disc { transition: opacity var(--sw-dur-fast) var(--sw-ease); }
+  .swd-fill-up { clip-path: none; opacity: 0; }
+  .swd-fill-up[data-on="true"] { opacity: 1; }
+  .swd-grow-disc { transform: none; opacity: 0; }
+  .swd-grow-disc[data-on="true"] { opacity: 1; }
+  .swd-drop-in, .swd-count-in { animation-name: swd-fade-only; }
+  .swd-collapse { transition: opacity var(--sw-dur-fast) var(--sw-ease); }
+  @keyframes swd-fade-only { from { opacity: 0; } to { opacity: 1; } }
+}
+
 /* Dialog chassis (ui/Modal): the scrim fades, the card grows from 0.96 and
    fades in over 200ms; closing takes 150ms and takes no taps. */
 .swd-modal { opacity: 0; transition: opacity var(--sw-dur-fast) var(--sw-ease); }

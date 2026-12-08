@@ -1248,6 +1248,45 @@ test("Antworten sind nur eingerückt, ohne Thread-Linie, und die Aktionszeile bl
   }
 });
 
+test("Eigener Kommentar: Löschen klappt sofort zu und kommt bei einer Ablehnung zurück", async ({ page }) => {
+  await mockApi(page);
+  let refuse = true;
+  let deleted = false;
+  // Like the real server, the list no longer carries the comment once the
+  // delete went through (the page reloads the list after a change).
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/spots\/test\/tips$/, (route) => route.fulfill({ json: { items: deleted ? [] : [
+    { id: "own1", body: "Parkplatz am Nordende ist morgens frei.", title: null, author_name: "Ich", created_at: new Date().toISOString(), parent_id: null, upvotes: 0, viewer_is_author: true },
+  ] } }));
+  await page.route(/\/community\/comments\/tip\/own1(\?.*)?$/, async (route) => {
+    if (route.request().method() !== "DELETE") return route.fallback();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    return refuse
+      ? route.fulfill({ status: 409, json: { detail: "Kommentar hat Antworten." } })
+      : (deleted = true, route.fulfill({ status: 204, body: "" }));
+  });
+  await page.goto("/spot/test/info");
+  const text = page.getByText("Parkplatz am Nordende ist morgens frei.");
+  await expect(text).toBeVisible();
+
+  const remove = async () => {
+    await page.getByRole("button", { name: "Weitere Aktionen" }).click();
+    await page.getByRole("menuitem", { name: "Löschen" }).click();
+    await page.getByRole("button", { name: "Ja, löschen" }).click();
+  };
+
+  // Refused: the row folds away at once, then unfolds with the reason.
+  await remove();
+  await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(1);
+  await expect(page.getByRole("alert").filter({ hasText: "Antworten" })).toBeVisible();
+  await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(0);
+  await expect(text).toBeVisible();
+
+  // Accepted: the row stays gone.
+  refuse = false;
+  await remove();
+  await expect(text).toHaveCount(0);
+});
+
 test("Der Daten-Tab lässt sich für die Welle auslegen", async ({ page }) => {
   await mockApi(page);
   await page.goto("/spot/test/daten");

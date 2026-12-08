@@ -7,6 +7,7 @@ import { countryName } from "../lib/flags";
 import SpotImage from "./SpotImage";
 import SpotOriginMark from "./SpotOriginMark";
 import { spotPath } from "../lib/spotRoutes";
+import { prefetchSpotDetail } from "../lib/spotDetailPrefetch";
 import { currentWindPresentation } from "../lib/liveWindPresentation";
 import { useOptionalUnits } from "../context/PrefsContext";
 import { windValue as fmtWindValue, WIND_UNIT_SUFFIX, waveValue as fmtWaveValue, WAVE_UNIT_SUFFIX } from "../lib/units";
@@ -97,6 +98,11 @@ export default function SpotCard({
     <Link
       ref={linkRef}
       to={spotPath(spot)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") prefetchSpotDetail(spot.slug);
+      }}
+      onFocus={() => prefetchSpotDetail(spot.slug)}
+      onTouchStart={() => prefetchSpotDetail(spot.slug)}
       onClick={() => {
         if (surface) trackEvent("click", { spotId: spot.id, surface });
       }}

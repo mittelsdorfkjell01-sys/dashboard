@@ -7,7 +7,10 @@ import type { Spot } from "../lib/types";
 import { t } from "i18next";
 
 /** Compact save/bookmark toggle (no label). Logged out → sign-in prompt;
- *  logged in → the real favorites endpoint (`/account/favorites/:id`). */
+ *  logged in → the real favorites endpoint (`/account/favorites/:id`).
+ *  Optimistic: the mark fills the moment it is tapped (toggleFavorite flips
+ *  the cache first) and drains back with one factual line if the server
+ *  refuses. A second tap while a request is open is ignored, not queued. */
 export default function FavoriteButton({ spot }: { spot: Spot }) {
   const id = spot.uuid ?? spot.id;
   const { user } = useAuth();
@@ -33,7 +36,7 @@ export default function FavoriteButton({ spot }: { spot: Spot }) {
     setBusy(true);
     setError(null);
     try {
-      setFav(await toggleFavorite({ id, name: spot.name, region: spot.region, sports: spot.sports }));
+      await toggleFavorite({ id, name: spot.name, region: spot.region, sports: spot.sports });
     } catch {
       setError(t("spot.favorite.failed"));
     } finally {
@@ -41,25 +44,33 @@ export default function FavoriteButton({ spot }: { spot: Spot }) {
     }
   };
 
+  // The refusal line stays long enough to read, then leaves on its own.
+  useEffect(() => {
+    if (!error) return;
+    const timer = window.setTimeout(() => setError(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [error]);
+
   return (
     <span className="relative inline-flex">
     <button
       type="button"
       onClick={() => void onClick()}
-      disabled={busy}
+      aria-busy={busy}
       aria-pressed={fav}
       aria-label={fav ? t("spot.favorite.remove") : t("spot.favorite.add")}
       title={fav ? t("spot.favorite.saved") : t("spot.favorite.add")}
-      className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-[background-color,transform] duration-fast hover:bg-band active:scale-[0.97] active:bg-band motion-reduce:active:scale-100 disabled:opacity-60 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      className="grid h-11 w-11 place-items-center rounded-full border border-line text-ink transition-[background-color,transform] duration-fast hover:bg-band active:scale-[0.97] active:bg-band motion-reduce:active:scale-100 focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
-      {/* Both glyphs stay mounted and cross-fade, so saving fills the mark
-          softly instead of swapping it. */}
+      {/* Both glyphs stay mounted; the filled one rises from the bottom
+          inside the outline (Variante A) and drains back on a refusal. */}
       <BookmarkIcon className="col-start-1 row-start-1 text-lead" />
       <BookmarkFilledIcon
-        className={`col-start-1 row-start-1 text-lead transition-opacity duration-fast ${fav ? "opacity-100" : "opacity-0"}`}
+        data-on={fav}
+        className="swd-fill-up col-start-1 row-start-1 text-lead"
       />
     </button>
-    {error && <span role="alert" className="absolute left-0 top-full z-10 mt-1 w-44 rounded-card bg-danger-bg p-2 text-caption text-danger">{error}</span>}
+    {error && <span role="alert" className="absolute left-0 top-full z-10 mt-1 w-44 swd-drop-in rounded-card bg-danger-bg p-2 text-caption text-danger">{error}</span>}
     </span>
   );
 }

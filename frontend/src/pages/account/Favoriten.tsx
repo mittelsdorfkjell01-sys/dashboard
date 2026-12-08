@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ListRowsSkeleton } from "../../components/AsyncStates";
 import {
   getFavoritesState,
   removeFavorite,
@@ -36,7 +37,7 @@ export default function Favoriten() {
   };
 
   if (state.status === "loading" && state.items.length === 0)
-    return <AccountPage title={t("favorites.title")}><p role="status" className="py-12 text-center text-ui text-muted">{t("common.loading")}</p></AccountPage>;
+    return <AccountPage title={t("favorites.title")}><ListRowsSkeleton /></AccountPage>;
   if (state.status === "error")
     return <AccountPage title={t("favorites.title")}><div role="alert" className="rounded-card border border-line p-6 text-ui"><p>{state.error}</p><button type="button" onClick={() => void refreshFavorites()} className="mt-3 min-h-11 font-semibold underline">{t("common.retry")}</button></div></AccountPage>;
 
