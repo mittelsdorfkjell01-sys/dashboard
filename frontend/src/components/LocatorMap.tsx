@@ -22,6 +22,8 @@ import { standardStyle, type MapGround, type MapView } from "./locator/standardS
 import { t } from "i18next";
 import { windDirectionLabel } from "../lib/labels";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
+import { useSiteTheme } from "../lib/theme";
+import { finiteDeg, roseSvg, type LocatorRose } from "./locator/rose";
 
 const INITIAL_ZOOM = 12;
 const MAX_ZOOM = 18.5;
@@ -80,27 +82,12 @@ function poiElement(poi: MapPoi): HTMLButtonElement {
 
 const COMPASS_KEYS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"] as const;
 
-/** The inflow fan around the page's own spot (variant C, chosen 2026-12-06;
- *  replaces the 2026-12-05 ring with one arrowhead): a soft slate sector of
- *  ±24° on the side the wind comes FROM, fading out towards the spot, closed
- *  by a thin white arc. A spread, not a single degree — the forecast direction
- *  is a reading with some width, and the fan says so without a number. Drawn
- *  pointing north and rotated by `dir`, the forecast summary's current hour in
- *  meteorological "comes from" degrees. No centre line (owner's call). */
-const WIND_RING_SVG =
-  '<svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">' +
-  '<defs><linearGradient id="swd-locator-wind-fan" gradientUnits="userSpaceOnUse" x1="100" y1="8" x2="100" y2="100">' +
-  '<stop offset="0" stop-color="#2F475A" stop-opacity="0.55"/>' +
-  '<stop offset="1" stop-color="#2F475A" stop-opacity="0"/>' +
-  "</linearGradient></defs>" +
-  '<path d="M100 100 L62.58 15.95 A92 92 0 0 1 137.42 15.95 Z" fill="url(#swd-locator-wind-fan)"/>' +
-  '<path d="M62.58 15.95 A92 92 0 0 1 137.42 15.95" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>' +
-  "</svg>";
-
-function applyWindRing(button: HTMLElement, dir: number | null | undefined, name: string) {
+function applyRose(button: HTMLElement, rose: LocatorRose, name: string) {
   const spotLabel = t("locator.spotLabel", { name });
+  const windDir = finiteDeg(rose.windDir);
+  const swellDir = finiteDeg(rose.swellDir);
   let ring = button.querySelector<HTMLElement>(".swd-locator-wind");
-  if (dir == null || !Number.isFinite(dir)) {
+  if (windDir == null && swellDir == null) {
     ring?.remove();
     button.setAttribute("aria-label", spotLabel);
     button.removeAttribute("title");
@@ -110,14 +97,16 @@ function applyWindRing(button: HTMLElement, dir: number | null | undefined, name
     ring = document.createElement("span");
     ring.className = "swd-locator-wind";
     ring.setAttribute("aria-hidden", "true");
-    ring.innerHTML = WIND_RING_SVG;
     button.prepend(ring);
   }
-  ring.style.transform = `rotate(${((dir % 360) + 360) % 360}deg)`;
-  const key = COMPASS_KEYS[Math.round((((dir % 360) + 360) % 360) / 22.5) % 16];
-  const wind = t("locator.windNow", { dir: windDirectionLabel(key) });
-  button.setAttribute("aria-label", `${spotLabel}. ${wind}`);
-  button.setAttribute("title", wind);
+  ring.innerHTML = roseSvg(rose);
+  const label = (deg: number) => windDirectionLabel(COMPASS_KEYS[Math.round(deg / 22.5) % 16]);
+  const parts = [
+    windDir != null ? t("locator.windNow", { dir: label(windDir) }) : null,
+    swellDir != null ? t("locator.swellNow", { dir: label(swellDir) }) : null,
+  ].filter(Boolean).join(". ");
+  button.setAttribute("aria-label", `${spotLabel}. ${parts}`);
+  button.setAttribute("title", parts);
 }
 
 /**
@@ -135,7 +124,7 @@ export default function LocatorMap({
   sports,
   name = "Spot",
   timeZone,
-  windDir = null,
+  rose = null,
 }: {
   coords: [number, number];
   /** Herkunft des Spots — variiert nur die Füllung des Pins. */
@@ -145,14 +134,17 @@ export default function LocatorMap({
   name?: string;
   /** IANA-Zeitzone des Spots — für „Geöffnet/Geschlossen“ in der Ortskachel. */
   timeZone?: string | null;
-  /** Aktuelle Windrichtung laut Vorhersage (Grad, „kommt aus“); null = kein Ring. */
-  windDir?: number | null;
+  /** Wind und Welle der aktuellen Vorhersagestunde; null = keine Rose. */
+  rose?: LocatorRose | null;
 }) {
   const [lat, lng] = coords;
   const originsMixed = useSpotOriginsMixed();
   const units = useOptionalUnits();
   const [view, setView] = useState<MapView>({ ground: "map", globe: false });
   const viewRef = useRef<MapView>(view);
+  // Light mode draws the Papier ground, dark mode Schiefer und Sand (2026-12-07).
+  const theme = useSiteTheme();
+  const themeRef = useRef(theme);
   const [layersOpen, setLayersOpen] = useState(false);
   const layersRef = useRef<HTMLDivElement>(null);
   const { location, save: saveLocation, syncError } = useMapLocation();
@@ -165,7 +157,11 @@ export default function LocatorMap({
   const poiMarkersRef = useRef(new Map<string, { marker: maplibregl.Marker; element: HTMLButtonElement; poi: MapPoi }>());
   const userMarkerRef = useRef<maplibregl.Marker | null>(null);
   const spotElementRef = useRef<HTMLButtonElement | null>(null);
-  const windDirRef = useRef<number | null>(windDir);
+  const roseWindDir = rose?.windDir ?? null;
+  const roseWind = rose?.wind ?? null;
+  const roseGust = rose?.gust ?? null;
+  const roseSwellDir = rose?.swellDir ?? null;
+  const roseRef = useRef<LocatorRose>({ windDir: roseWindDir, wind: roseWind, gust: roseGust, swellDir: roseSwellDir });
   const poiAbortRef = useRef<AbortController | null>(null);
   const poiRequestedRef = useRef(false);
   const selectedIdRef = useRef<string | null>(null);
@@ -275,9 +271,16 @@ export default function LocatorMap({
   // Declared before the map effect, so the ref holds the direction by the
   // time that effect builds the spot marker; later changes restyle it here.
   useEffect(() => {
-    windDirRef.current = windDir;
-    if (spotElementRef.current) applyWindRing(spotElementRef.current, windDir, name);
-  }, [windDir, name]);
+    roseRef.current = { windDir: roseWindDir, wind: roseWind, gust: roseGust, swellDir: roseSwellDir };
+    if (spotElementRef.current) applyRose(spotElementRef.current, roseRef.current, name);
+  }, [roseWindDir, roseWind, roseGust, roseSwellDir, name]);
+
+  // A theme switch restyles the ground; markers are DOM and stay put.
+  useEffect(() => {
+    if (themeRef.current === theme) return;
+    themeRef.current = theme;
+    mapRef.current?.setStyle(standardStyle(viewRef.current, theme), { diff: false });
+  }, [theme]);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -287,7 +290,7 @@ export default function LocatorMap({
     try {
       map = new maplibregl.Map({
         container,
-        style: standardStyle(viewRef.current),
+        style: standardStyle(viewRef.current, themeRef.current),
         center: [lng, lat],
         zoom: INITIAL_ZOOM,
         minZoom: 2,
@@ -365,7 +368,7 @@ export default function LocatorMap({
     // The page's own spot is the chosen spot: the slate disc with its sport
     // glyph, as on /map (2026-11-28).
     spotElement.innerHTML = selectedSpotHtml(sports);
-    applyWindRing(spotElement, windDirRef.current, name);
+    applyRose(spotElement, roseRef.current, name);
     spotElementRef.current = spotElement;
     spotElement.addEventListener("click", (event) => {
       event.stopPropagation();
@@ -541,7 +544,7 @@ export default function LocatorMap({
     setTilesIncomplete(false);
     tileErrorRef.current = false;
     // A fresh style re-requests every tile; markers are DOM and stay put.
-    map.setStyle(standardStyle(viewRef.current), { diff: false });
+    map.setStyle(standardStyle(viewRef.current, themeRef.current), { diff: false });
   }, []);
 
   // Karte or Luftbild, flat or as a globe. The globe flies out to the whole
@@ -552,7 +555,7 @@ export default function LocatorMap({
     if (!map || (next.ground === previous.ground && next.globe === previous.globe)) return;
     viewRef.current = next;
     setView(next);
-    map.setStyle(standardStyle(next), { diff: false });
+    map.setStyle(standardStyle(next, themeRef.current), { diff: false });
     if (next.globe === previous.globe) return;
     const duration = reducedMotion() ? 0 : 1600;
     if (next.globe) {

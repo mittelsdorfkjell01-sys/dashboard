@@ -706,6 +706,7 @@ export const en = {
     routeNeedsStart: "Set your location to see travel times.",
     spotLabel: "Spot {{name}}",
     windNow: "Wind now (forecast): from {{dir}}",
+    swellNow: "Swell now (forecast): from {{dir}}",
     spot: "Spot",
     crowFlies: "{{distance}} from you as the crow flies",
     denied: "Location access denied. Choose it on the map.",

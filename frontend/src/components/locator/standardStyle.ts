@@ -1,12 +1,15 @@
 import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
+import type { Theme } from "../../lib/theme";
 import { DEM_URL, GLYPHS_URL, IMAGERY_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../../lib/mapTileSources";
 
 /**
- * The spot map's ground (2026-11-28: the same look as /map, "Schiefer und
- * Sand"): ONE mid-tone map for both themes — sand-grey land with a soft
- * relief, a sea that deepens from pale shallows to slate blue (Mapzen
- * terrain tiles), muted streets and dark names. The card, sheets and
- * controls around it still follow the theme; the map does not.
+ * The spot map's ground, the same look as /map. Dark mode keeps "Schiefer
+ * und Sand" (2026-11-28): sand-grey land with a soft relief, a sea that
+ * deepens from pale shallows to slate blue (Mapzen terrain tiles), muted
+ * streets and dark names. Light mode has its own "Papier" ground since
+ * 2026-12-07 (owner's pick from five drafts): the mid tone sat as a dark
+ * block on the white page, so land goes near-white and warm, streets white
+ * and the sea pale.
  *
  * Before: an Apple-like light map (2026-11-17) that turned dark and subdued
  * in dark mode (2026-11-22), with four layers Karte/Gelände/Luftbild/Globus
@@ -25,8 +28,8 @@ const FONT_ITALIC = ["Noto Sans Italic"];
 
 const NAME: ExpressionSpecification = ["coalesce", ["get", "name:de"], ["get", "name"]];
 
-/** Schiefer und Sand at street level; land, water and coast as on /map
- *  (public-map/mapStyle.ts `GROUND`). */
+/** Schiefer und Sand at street level (dark mode); land, water and coast as on
+ *  /map (public-map/mapStyle.ts `GROUND`). */
 const MID = {
   land: "#BDB6A8",
   urban: "#B6AFA1",
@@ -47,6 +50,32 @@ const MID = {
   labelSoft: "#4F4940",
   waterLabel: "#21425A",
   halo: "rgba(214,208,195,0.85)",
+  relief: { shadow: "rgba(70,56,36,0.42)", highlight: "rgba(255,255,255,0.26)" },
+};
+
+/** Papier (light mode, 2026-12-07); land, water and coast as on /map
+ *  (public-map/mapStyle.ts `PAPER_GROUND`). */
+const PAPER: typeof MID = {
+  land: "#F1EEE8",
+  urban: "#EAE6DE",
+  park: "#DDE5D0",
+  wood: "#D3DDC6",
+  sand: "#F3EBD6",
+  water: "#C6DCE8",
+  waterLine: "#9DB8C8",
+  building: "#E2DDD3",
+  buildingEdge: "#D2CCC0",
+  roadCase: "#DAD4C8",
+  road: "#FFFFFF",
+  highway: "#F7E3A6",
+  highwayCase: "#D9C07F",
+  rail: "#C9C3B8",
+  path: "#CFC8BB",
+  label: "#3A352E",
+  labelSoft: "#5E574D",
+  waterLabel: "#2E5672",
+  halo: "rgba(241,238,232,0.85)",
+  relief: { shadow: "rgba(70,56,36,0.3)", highlight: "rgba(255,255,255,0.4)" },
 };
 
 /**
@@ -62,6 +91,9 @@ const MID = {
  */
 const SEA_DEPTH: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
   -6000, "#3B5F7B", -2000, "#4A7391", -200, "#5F8AA6", -60, "#7EA6BE", -20, "rgba(163,194,211,0)"];
+/** The same depth steps, lighter, for the Papier sea. */
+const SEA_DEPTH_PAPER: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
+  -6000, "#7FA5BC", -2000, "#8FB4CC", -200, "#A2C2D6", -60, "#B4CFDF", -20, "rgba(198,220,232,0)"];
 const SEA_DEPTH_OPACITY: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 7, 1, 10, 0];
 
 const roadWidth = (base: number, z18: number): ExpressionSpecification =>
@@ -75,8 +107,8 @@ export type MapGround = "map" | "satellite";
 export interface MapView { ground: MapGround; globe: boolean }
 
 
-export function standardStyle(view: MapView = { ground: "map", globe: false }): StyleSpecification {
-  const style = view.ground === "satellite" ? satelliteStyle() : groundStyle();
+export function standardStyle(view: MapView = { ground: "map", globe: false }, theme: Theme = "light"): StyleSpecification {
+  const style = view.ground === "satellite" ? satelliteStyle() : groundStyle(theme);
   if (!view.globe) return style;
   style.projection = { type: "globe" };
   style.sky = { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] };
@@ -127,8 +159,8 @@ function satelliteStyle(): StyleSpecification {
   };
 }
 
-function groundStyle(): StyleSpecification {
-  const C = MID;
+function groundStyle(theme: Theme): StyleSpecification {
+  const C = theme === "dark" ? MID : PAPER;
   return {
     version: 8,
     glyphs: GLYPHS_URL,
@@ -142,7 +174,7 @@ function groundStyle(): StyleSpecification {
       // and stays out of the sea.
       {
         id: "relief", type: "hillshade", source: "dem",
-        paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": "rgba(70,56,36,0.42)", "hillshade-highlight-color": "rgba(255,255,255,0.26)", "hillshade-accent-color": "rgba(0,0,0,0)" },
+        paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": C.relief.shadow, "hillshade-highlight-color": C.relief.highlight, "hillshade-accent-color": "rgba(0,0,0,0)" },
       },
       {
         id: "urban", type: "fill", source: "base", "source-layer": "landuse",
@@ -171,7 +203,7 @@ function groundStyle(): StyleSpecification {
         paint: { "fill-color": C.park, "fill-opacity": 0.7 },
       },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": C.water } },
-      { id: "sea-depth", type: "color-relief", source: "dem", paint: { "color-relief-color": SEA_DEPTH, "color-relief-opacity": SEA_DEPTH_OPACITY } },
+      { id: "sea-depth", type: "color-relief", source: "dem", paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
       {
         id: "waterway", type: "line", source: "base", "source-layer": "waterway",
         paint: { "line-color": C.waterLine, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 16, 2.5] },

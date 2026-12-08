@@ -957,6 +957,7 @@ export const de = {
     routeNeedsStart: "Lege deinen Standort fest, um Fahrzeiten zu sehen.",
     spotLabel: "Spot {{name}}",
     windNow: "Wind jetzt laut Vorhersage: aus {{dir}}",
+    swellNow: "Dünung jetzt laut Vorhersage: aus {{dir}}",
     spot: "Spot",
     crowFlies: "{{distance}} Luftlinie von dir",
     denied: "Standortfreigabe abgelehnt. Wähle ihn auf der Karte.",

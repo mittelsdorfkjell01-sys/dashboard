@@ -157,6 +157,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const { units } = usePrefs();
   const originsMixed = useSpotOriginsMixed();
   const theme = useSiteTheme();
+  const themeRef = useRef(theme);
   const embeddedRef = useRef(Boolean(embedded));
   const urlQuery = useRef(new URLSearchParams(embedded ? "" : window.location.search)).current;
   const initialUrl = useRef(embedded
@@ -210,7 +211,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const camera = { center: initialUrl.current.center, zoom: toCanvasZoom(initialUrl.current.zoom) };
     try {
       ground = new maplibregl.Map({
-        container: groundRef.current, style: groundStyle(viewRef.current), ...camera,
+        container: groundRef.current, style: groundStyle(viewRef.current, themeRef.current), ...camera,
         minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, dragRotate: false, pitchWithRotate: false,
         // Names fade in and out as they win or lose their place (2026-12-02;
         // before 0, so labels blinked on every zoom step).
@@ -600,7 +601,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const { mask } = layersRef.current;
     if (!map) return;
     spotStateRef.current = { ...spotStateRef.current, ink: next.ground === "satellite" ? "light" : "dark" };
-    map.setStyle(groundStyle(next), { diff: false });
+    map.setStyle(groundStyle(next, themeRef.current), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     if (next.globe === previous.globe) return;
     const duration = reducedMotion() ? 0 : 1600;
@@ -609,6 +610,14 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     if (next.globe && map.getZoom() > 2.6) map.flyTo({ zoom: 1.6, duration });
     else if (!next.globe && map.getZoom() < 3) map.flyTo({ zoom: 4, duration });
   }, [map]);
+
+  // A theme switch restyles the ground (Papier in light, Schiefer und Sand in
+  // dark, 2026-12-07); weather layers and spots go back in on style.load.
+  useEffect(() => {
+    if (themeRef.current === theme) return;
+    themeRef.current = theme;
+    map?.setStyle(groundStyle(viewRef.current, theme), { diff: false });
+  }, [map, theme]);
 
   // A style still loading gets the coastline from its own style.load.
   useEffect(() => {

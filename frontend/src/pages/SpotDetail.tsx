@@ -28,6 +28,7 @@ import { useSpot, useSpotLive, useSpotForecast, useSpotForecastSummary, useSpotB
 import { useCommunityFeed } from "../lib/communityHooks";
 import { facilitiesFromMap } from "../lib/spotView";
 import { mapLinkProps } from "../lib/mapLinks";
+import { primarySwell } from "../lib/waveReading";
 import { spotPath } from "../lib/spotRoutes";
 import { prefetchSpotMaps } from "../lib/mapPrefetch";
 
@@ -379,7 +380,7 @@ export default function SpotDetail() {
                       {mapReady ? (
                         <LocatorMapBoundary coords={spot.coords}>
                           <Suspense fallback={<MapPlaceholder />}>
-                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} windDir={forecastSummary?.hour?.dir ?? null} />
+                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} rose={forecastSummary?.hour ? { windDir: forecastSummary.hour.dir, wind: forecastSummary.hour.wind, gust: forecastSummary.hour.gust, swellDir: primarySwell(forecastSummary.hour)?.fromDeg ?? null } : null} />
                           </Suspense>
                         </LocatorMapBoundary>
                       ) : (

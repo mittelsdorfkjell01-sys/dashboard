@@ -376,9 +376,9 @@ test("Spot-Karte zeigt die Standardkarte mit bloßen Glyphen als Bedienelementen
   expect(tiles.tiles).toBeGreaterThan(0);
   // The spot page no longer shrinks its desktop body with CSS zoom.
   expect(await root.evaluate((element) => Number.parseFloat(getComputedStyle(element).zoom))).toBeCloseTo(1, 5);
-  // The map keeps the mid tone of /map in both themes (2026-11-28).
+  // Light mode draws the Papier ground, as /map (2026-12-07).
   await expect(root).not.toHaveClass(/sw-theme-light/);
-  await expect(root).toHaveCSS("background-color", "rgb(189, 182, 168)");
+  await expect(root).toHaveCSS("background-color", "rgb(241, 238, 232)");
   // The page's own spot is the chosen-spot pin shared with /map (2026-11-28):
   // a 26px slate disc with the glyph of its sport.
   await expect(map.locator(".swd-locator-spot .swd-mark-selected")).toHaveCSS("width", "26px");
@@ -623,15 +623,15 @@ test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced
   expect((await openLink.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   const sheetBox = await spotSheet.boundingBox();
   expect((sheetBox?.x ?? 0) + (sheetBox?.width ?? 0)).toBeLessThanOrEqual(390);
-  // Since 2026-11-28 the card follows the site theme, the map does not: it
-  // keeps the mid tone of /map ("Schiefer und Sand"), its glyphs and spot dot.
+  // Card and ground follow the site theme (ground since 2026-12-07: Papier in
+  // light, Schiefer und Sand in dark, as /map); glyphs and spot dot stay.
   const mapRoot = map.locator(".swd-locator-map");
   const zoomIn = map.getByRole("button", { name: "Vergrößern" });
   const dot = map.locator(".swd-locator-spot .swd-mark-selected");
   const glyph = await zoomIn.evaluate((element) => getComputedStyle(element).color);
   const ring = await dot.evaluate((element) => getComputedStyle(element).backgroundColor);
   await expect(spotSheet).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(mapRoot).toHaveCSS("background-color", "rgb(189, 182, 168)");
+  await expect(mapRoot).toHaveCSS("background-color", "rgb(241, 238, 232)");
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await expect(spotSheet).toHaveCSS("background-color", "rgb(26, 31, 36)");
   await expect(mapRoot).toHaveCSS("background-color", "rgb(189, 182, 168)");
@@ -820,11 +820,12 @@ test("Info-Locator bleibt statisch und nutzt genau einen schlanken Forecast-Abru
   await locatorRegion.evaluate((element) => element.scrollIntoView({ block: "center" }));
   await expect(page.locator(".swd-locator-map")).toBeVisible();
   await expect(page.locator(".swd-locator-map [data-observation-type]")).toHaveCount(0);
-  // The spot carries the inflow fan of the forecast's current wind (dir 247 →
-  // WSW) on the upwind side; the button names it for screen readers.
+  // The spot carries the wind/wave rose of the forecast's current hour: the
+  // wind window (dir 247 → WSW) on the upwind side; the button names it for
+  // screen readers.
   const spotMark = page.locator(".swd-locator-spot");
   await expect(spotMark.locator(".swd-locator-wind")).toHaveCount(1);
-  await expect(spotMark.locator(".swd-locator-wind")).toHaveCSS("transform", /matrix/);
+  await expect(spotMark.locator('.swd-locator-wind path[data-rose="wind"]')).toHaveCount(1);
   await expect(spotMark).toHaveAttribute("aria-label", /Wind jetzt laut Vorhersage: aus WSW/);
   await expect(page.getByRole("region", { name: "Sicherheit", exact: true })).toBeVisible();
   await expect(page.getByText("Eine Reise wert")).toBeVisible();

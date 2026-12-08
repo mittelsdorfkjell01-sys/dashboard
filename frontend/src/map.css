@@ -139,10 +139,12 @@
   --map-dot-ring: #FFFFFF;
   contain: layout paint;
   isolation: isolate;
-  /* Before the first tile: the map's own land colour (MID.land in
-     locator/standardStyle.ts), the same in both themes since 2026-11-28. */
-  background: #BDB6A8;
+  /* Before the first tile: the map's own land colour (PAPER.land / MID.land
+     in locator/standardStyle.ts) — Papier in light, Schiefer und Sand in
+     dark since 2026-12-07. */
+  background: #F1EEE8;
 }
+[data-theme="dark"] .swd-locator-map { background: #BDB6A8; }
 .swd-locator-map[data-ground="satellite"] { background: #2A3A44; }
 /* Since 2026-11-28 the map keeps one mid tone in both themes, so glyphs,
    the spot dot and the category names keep their light-mode inks; dark mode
@@ -281,27 +283,22 @@
 .swd-locator-spot:hover .swd-locator-dot { transform: scale(1.15); }
 .swd-locator-spot:focus-visible { outline: 2px solid var(--map-selection); outline-offset: -4px; }
 
-/* Current wind (forecast) at the page's spot: a slate inflow fan on the
-   upwind side, fading towards the spot and closed by a white arc (variant C,
-   2026-12-06; before, a white ring with one arrowhead). Same two colours as
-   the spot mark — white edge on slate — so it reads as part of the mark. Behind the mark
-   (z-index -1 stays inside the marker's own stacking context, which
-   MapLibre's transform creates) and never takes a tap; centred with margins,
-   not translate, so the rotation is its only transform. */
+/* Wind and wave rose at the page's spot (locator/rose.ts, 2026-12-07;
+   before, a slate inflow fan): a white circle, the light-blue wind window
+   with its gust window reaching past it, and the dark-blue swell cone.
+   Behind the mark (z-index -1 stays inside the marker's own stacking
+   context, which MapLibre's transform creates) and never takes a tap;
+   centred with margins, not translate. */
 .swd-locator-wind {
   position: absolute;
   top: 50%;
   left: 50%;
   z-index: -1;
-  width: 200px;
-  height: 200px;
-  margin: -100px 0 0 -100px;
+  width: 320px;
+  height: 320px;
+  margin: -160px 0 0 -160px;
   line-height: 0;
   pointer-events: none;
-  transition: transform var(--sw-dur-base) var(--sw-ease);
-}
-@media (prefers-reduced-motion: reduce) {
-  .swd-locator-wind { transition: none; }
 }
 
 /* The rider's own position, as Apple draws it: a blue dot in a white ring
