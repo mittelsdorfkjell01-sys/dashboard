@@ -43,15 +43,10 @@ export default defineConfig(({ command, mode }) => {
         },
       },
       {
-        name: "public-landing-boot-only",
+        name: "admin-landing-app-bootstrap",
         transformIndexHtml(html, context) {
           if (!adminBuild || !context.filename.endsWith("landing.html")) return html;
-          return html
-            .replace(
-              /\s*<!-- public-landing-boot:start -->[\s\S]*?<!-- public-landing-boot:end -->/g,
-              "",
-            )
-            .replace("/src/landingBootstrap.ts", "/src/main.tsx");
+          return html.replace("/src/landingBootstrap.ts", "/src/main.tsx");
         },
       },
       {

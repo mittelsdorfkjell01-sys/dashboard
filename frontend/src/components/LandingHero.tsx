@@ -54,19 +54,20 @@ function shuffleWithSeed<T>(items: readonly T[], seed: number): T[] {
   return result;
 }
 
-/** Keep SPA-entry performance predictable: prefer a responsive hosted AVIF for
- * the first slide, then retain the shuffled curated reel behind it. */
+/** Pick the first responsive image from this visit's shuffled reel. */
 export function orderLandingHeroSlides(
   slides: readonly Spot[],
   seed: number,
 ): Spot[] {
   if (slides.length <= 1) return [...slides];
-  const fastFirst = slides.filter(
-    (spot) => spot.heroDelivery !== "hotlinked" && hasResponsiveHeroDelivery(spot),
+  const responsiveIds = new Set(
+    slides.filter(hasResponsiveHeroDelivery).map((spot) => spot.id),
   );
-  if (fastFirst.length === 0) return shuffleWithSeed(slides, seed);
-  const first = fastFirst[0];
-  return [first, ...shuffleWithSeed(slides.filter((spot) => spot.id !== first.id), seed)];
+  const shuffled = shuffleWithSeed(slides, seed);
+  const first = shuffled.find((spot) => responsiveIds.has(spot.id));
+  return first
+    ? [first, ...shuffled.filter((spot) => spot.id !== first.id)]
+    : shuffled;
 }
 
 /** The admin selection is authoritative: unselected hero images must never
@@ -98,19 +99,13 @@ export function hasResponsiveHeroDelivery(spot: Spot): boolean {
  * swiped or clicked. The only control is a small text CTA at the bottom-right
  * that jumps to whichever spot is currently on screen.
  *
- * Falls back to the static brand hero when no selected spot carries a usable
- * image (e.g. a fresh seed database or an intentionally empty selection).
+ * Holds the brand field when no selected spot carries a usable image (e.g. a
+ * fresh seed database or an intentionally empty selection).
  */
-export default function LandingHero({
-  spots,
-  ready = true,
-}: {
+export default function LandingHero({ spots }: {
   spots: Spot[];
-  /** True once a catalogue (cached or live) is known. Until then an empty
-   *  reel means "still loading", not "deliberately empty selection". */
   ready?: boolean;
 }) {
-  const [hasBootHero] = useState(() => Boolean(document.getElementById("landing-boot-hero")));
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -182,25 +177,9 @@ export default function LandingHero({
     return () => window.clearInterval(timer);
   }, [reduce, count]);
 
-  // The static boot photo (landing.html, Baleal) only bridges the first paint.
-  // It is not part of the curated reel, so it may stay only while no selection
-  // is known yet; as soon as one is (cache or live), the reel takes over and
-  // its first slide fades in over it. Before 2026-12-04 the boot photo
-  // replaced the reel for the whole visit, which made the admin selection
-  // ineffective for every direct visit to "/".
-  if (count === 0 && hasBootHero && !ready) {
-    return (
-      <>
-        <HeaderWash />
-        <HeroSpotLink to="/spot/baleal" label={t("search.toSpot", { name: "Baleal" })} />
-      </>
-    );
-  }
-
   if (count === 0) {
-    // While the catalogue loads (and for a deliberately empty selection) show a
-    // calm brand-dark field — never the old /hero-surfwind stock photo, which is
-    // not part of the admin-curated rotation and used to flash in on reload.
+    // Keep the hero on its brand field until the chosen reel image is known;
+    // this avoids flashing a fixed placeholder photo before the random slide.
     return (
       <>
         <div className="absolute inset-0 z-0 hero-reel-gradient" aria-hidden />
@@ -219,9 +198,7 @@ export default function LandingHero({
           instant before the first selected hero decodes. */}
       <div
         className={`pointer-events-none absolute inset-0 z-0 select-none ${
-          // With the boot photo underneath, no dark base: the first slide
-          // fades in over that photo instead of over a black frame.
-          hasBootHero ? "" : "hero-reel-base"
+          "hero-reel-base"
         }`}
         aria-hidden
       >

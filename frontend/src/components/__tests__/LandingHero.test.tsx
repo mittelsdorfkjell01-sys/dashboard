@@ -71,7 +71,7 @@ describe("hasResponsiveHeroDelivery", () => {
 });
 
 describe("orderLandingHeroSlides", () => {
-  it("uses a responsive hosted image first and retains every curated slide", () => {
+  it("randomizes the first responsive image per seed and retains every curated slide", () => {
     const remote = spot("remote", {
       hero: "https://images.unsplash.com/photo-123",
       heroDelivery: "hotlinked",
@@ -83,16 +83,18 @@ describe("orderLandingHeroSlides", () => {
       heroDelivery: "hosted",
     });
 
-    const ordered = orderLandingHeroSlides([remote, hosted], 123);
+    const slides = [remote, hosted];
+    const ordered = orderLandingHeroSlides(slides, 123);
 
-    expect(ordered[0].id).toBe("hosted");
+    expect(ordered).toEqual(orderLandingHeroSlides(slides, 123));
     expect(ordered.map((item) => item.id).sort()).toEqual(["hosted", "remote"]);
+    expect(new Set(Array.from({ length: 32 }, (_, seed) => orderLandingHeroSlides(slides, seed)[0].id))).toEqual(
+      new Set(["hosted", "remote"]),
+    );
   });
 });
 
-describe("LandingHero with the static boot photo", () => {
-  // landing.html paints a fixed Baleal photo before React mounts. It may only
-  // bridge loading; the admin selection must take over afterwards.
+describe("LandingHero before the catalogue arrives", () => {
   const selected = spot("selected", {
     name: "Gewählt",
     heroReel: true,
@@ -101,44 +103,42 @@ describe("LandingHero with the static boot photo", () => {
     heroCredit: { provider: "unsplash" } as Spot["heroCredit"],
   });
 
-  async function renderWithBoot(props: { spots: Spot[]; ready: boolean }) {
+  async function renderLandingHero(spots: Spot[]) {
     const { renderToStaticMarkup } = await import("react-dom/server");
     const { MemoryRouter } = await import("react-router-dom");
     const { default: LandingHero } = await import("../LandingHero");
     const g = globalThis as Record<string, unknown>;
-    const previous = { document: g.document, localStorage: g.localStorage };
-    g.document = { getElementById: (id: string) => (id === "landing-boot-hero" ? {} : null) };
+    const previous = { localStorage: g.localStorage };
     g.localStorage = { getItem: () => null, setItem: () => undefined };
     try {
       return renderToStaticMarkup(
         <MemoryRouter>
-          <LandingHero {...props} />
+          <LandingHero spots={spots} />
         </MemoryRouter>,
       );
     } finally {
-      g.document = previous.document;
       g.localStorage = previous.localStorage;
     }
   }
 
-  it("keeps the boot photo only while no selection is known", async () => {
-    const html = await renderWithBoot({ spots: [], ready: false });
-    expect(html).toContain("Zum Spot Baleal");
+  it("shows the neutral hero field until the chosen reel image is available", async () => {
+    const html = await renderLandingHero([]);
+    expect(html).toContain("hero-reel-gradient");
     expect(html).not.toContain("<img");
+    expect(html).not.toContain("Zum Spot Baleal");
   });
 
-  it("hands over to the curated reel once the selection is known", async () => {
-    const html = await renderWithBoot({ spots: [selected], ready: true });
+  it("renders the curated reel over its brand base", async () => {
+    const html = await renderLandingHero([selected]);
     expect(html).toContain("photo-selected");
     expect(html).toContain("Zum Spot Gewählt");
     expect(html).not.toContain("Zum Spot Baleal");
-    // No dark base: the first slide fades in over the boot photo.
-    expect(html).not.toContain("hero-reel-base");
+    expect(html).toContain("hero-reel-base");
   });
 
-  it("drops the boot photo for a deliberately empty selection", async () => {
+  it("shows the brand field for a deliberately empty selection", async () => {
     const unselected = { ...selected, heroReel: false };
-    const html = await renderWithBoot({ spots: [unselected], ready: true });
+    const html = await renderLandingHero([unselected]);
     expect(html).not.toContain("Zum Spot Baleal");
     expect(html).toContain("hero-reel-gradient");
   });
