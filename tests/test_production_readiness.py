@@ -70,7 +70,7 @@ def test_api_smoke_requires_database_attestation(monkeypatch):
             return [{"id": "region-1"}]
         if path.startswith("/search?"):
             return {"spots": [{"id": "spot-1"}]}
-        if path == "/spots/spot-1/live":
+        if path in ("/spots/spot-1/live", "/spots/spot-1/forecast"):
             return {"spot_id": "spot-1"}
         raise AssertionError(path)
 

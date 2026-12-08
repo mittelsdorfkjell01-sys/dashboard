@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session, contains_eager, defer, load_only, noload, se
 
 from app.api._http_cache import (
     set_catalog_version_cache,
+    set_landing_cache,
     set_forecast_cache,
     set_live_cache,
     set_public_cache,
@@ -295,10 +296,10 @@ def landing_spots(db: Session = Depends(get_db)) -> Response:
     timings["landing-json"] = (serialized - validated) * 1000
     timings["landing-handler"] = (serialized - started) * 1000
     response = Response(content=body, media_type="application/json")
-    # This route deliberately has no browser or shared HTTP response cache.
-    response.headers["Cache-Control"] = "no-store"
-    response.headers["CDN-Cache-Control"] = "no-store"
-    response.headers["Vercel-CDN-Cache-Control"] = "no-store"
+    # Short shared cache (5 min, see _http_cache): the single query above keeps
+    # a cold request fast, the edge keeps most requests off the database
+    # (decided 2026-12-08 over a no-store variant).
+    set_landing_cache(response)
     response.headers["Server-Timing"] = ", ".join(
         f"{name};dur={duration:.1f}" for name, duration in timings.items()
     )
@@ -780,9 +781,7 @@ def get_spot(
     body = payload.model_dump_json(exclude={"overrides", "finish_rank"})
     serialized = perf_counter()
     response = Response(content=body, media_type="application/json")
-    response.headers["Cache-Control"] = "no-store"
-    response.headers["CDN-Cache-Control"] = "no-store"
-    response.headers["Vercel-CDN-Cache-Control"] = "no-store"
+    set_public_cache(response)
     response.headers["Server-Timing"] = ", ".join(
         (
             f"spot-query;dur={(queried - started) * 1000:.1f}",

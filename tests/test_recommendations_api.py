@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import math
 import time
 import uuid
@@ -17,7 +17,7 @@ from app.account.security import create_app_session_token, hash_password
 from app.config import get_settings
 from app.csrf import new_csrf_token
 from app.live.cache import InMemoryCache
-from app.live.deps import get_cache
+from app.live.deps import get_cache, get_om_client
 from app.main import app
 from app.models import (
     AppUser,
@@ -31,6 +31,31 @@ from app.models import (
     SpotWeatherSector,
     UserEvent,
 )
+
+
+def _forecast(*_args, **_kwargs):
+    start = datetime(2026, 7, 1, 9, tzinfo=timezone.utc)
+    return {
+        "days": [
+            {
+                "date": (start + timedelta(days=day)).date().isoformat(),
+                "local_date": (start + timedelta(days=day)).date().isoformat(),
+                "confidence": 0.9,
+                "hours": [
+                    {
+                        "time": (start + timedelta(days=day, hours=hour)).isoformat(),
+                        "wind": 21,
+                        "gust": 25,
+                        "dir": 180,
+                        "is_day": True,
+                        "sst": 19,
+                    }
+                    for hour in range(4)
+                ],
+            }
+            for day in range(10)
+        ]
+    }
 
 
 def _account(db, style_weights: dict[str, int]) -> AppUser:
@@ -72,7 +97,7 @@ def _client(user: AppUser | None = None) -> TestClient:
 
 
 @pytest.fixture
-def recommendation_catalog(db):
+def recommendation_catalog(db, monkeypatch):
     suffix = uuid.uuid4().hex[:8]
     region = Region(
         slug=f"recommendation-{suffix}",
@@ -118,15 +143,19 @@ def recommendation_catalog(db):
     big_air_user = _account(db, {"freeride": 0, "big_air": 3})
     cache = InMemoryCache()
     app.dependency_overrides[get_cache] = lambda: cache
+    app.dependency_overrides[get_om_client] = lambda: object()
+    monkeypatch.setattr("app.live.service.get_forecast_series", _forecast)
     yield region, spots, freeride_user, big_air_user
     app.dependency_overrides.pop(get_cache, None)
+    app.dependency_overrides.pop(get_om_client, None)
 
 
-def test_catalog_surfaces_and_cache_headers(recommendation_catalog):
+def test_all_surfaces_and_cache_headers(recommendation_catalog):
     region, _spots, freeride_user, _big_air_user = recommendation_catalog
     anon = _client()
     calls = [
         {"surface": "now"},
+        {"surface": "next_week"},
         {"surface": "season", "month": 7},
         {"surface": "region", "region_id": str(region.id)},
     ]
@@ -199,6 +228,56 @@ def test_recommendation_query_validation():
     assert client.get("/recommendations", params={"sport": "bogus"}).status_code == 422
 
 
+@pytest.fixture
+def windsurf_catalog(db, monkeypatch):
+    suffix = uuid.uuid4().hex[:8]
+    region = Region(
+        slug=f"windsurf-{suffix}",
+        name=f"Windsurf {suffix}",
+        center=from_shape(Point(10.0, 54.0), srid=4326),
+    )
+    db.add(region)
+    db.flush()
+    spot = Spot(
+        slug=f"windsurf-spot-{suffix}",
+        name=f"Windsurf Spot {suffix}",
+        region_id=region.id,
+        location=from_shape(Point(10.0, 54.0), srid=4326),
+        sports=["windsurf"],
+        water_type=["sea"],
+        bottom_type=["sand"],
+        level=["advanced"],
+        status="published",
+        facing=180,
+        editorial={"usable_wind_directions": [{"min": 120, "max": 240}]},
+    )
+    db.add(spot)
+    db.commit()
+    cache = InMemoryCache()
+    app.dependency_overrides[get_cache] = lambda: cache
+    app.dependency_overrides[get_om_client] = lambda: object()
+    monkeypatch.setattr("app.live.service.get_forecast_series", _forecast)
+    yield region, spot
+    app.dependency_overrides.pop(get_cache, None)
+    app.dependency_overrides.pop(get_om_client, None)
+
+
+def test_non_kite_and_aggregate_fall_back_to_catalog_until_gated(windsurf_catalog):
+    region, spot = windsurf_catalog
+    client = _client()
+
+    # The mocked forecast blows 21 kt from 180° — squarely in the windsurf band
+    # and the spot's usable window, so the categorical engine rates it "gut".
+    windsurf = client.get("/recommendations", params={"sport": "windsurf", "surface": "now"})
+    assert windsurf.status_code == 200, windsurf.text
+    assert windsurf.headers["cache-control"].startswith("public")
+    assert windsurf.headers["x-surfwinddata-decision-mode"] == "catalog-manual"
+    # Membership, not an exclusive list: the suite shares one database, so any
+    # other published windsurf spot a neighbouring fixture left behind is
+    # legitimately rated by the same mocked forecast and joins the surface.
+    assert str(spot.id) in [row["id"] for row in windsurf.json()]
+    assert all("score" not in row and "rating" not in row for row in windsurf.json())
+
     # The "all" aggregate spans every sport and ranks the same windsurf spot in
     # via its best sport.
     aggregate = client.get("/recommendations", params={
@@ -246,6 +325,23 @@ def test_checkin_is_attributed_to_recent_recommendation(db, recommendation_catal
     assert invalid.status_code == 422
 
 
+def test_only_forecast_ranked_surfaces_are_audited(db, recommendation_catalog):
+    region, _spots, user, _other = recommendation_catalog
+    client = _client(user)
+    region_response = client.get("/spots", params={
+        "region_id": str(region.id), "sport": "kitesurf",
+    })
+    search_response = client.get("/search", params={
+        "q": region.name, "sport": "kitesurf",
+    })
+    assert region_response.status_code == search_response.status_code == 200
+    db.expire_all()
+    surfaces = set(db.scalars(select(RecommendationLog.surface).where(
+        RecommendationLog.app_user_id == user.id,
+        RecommendationLog.surface.in_(("region", "search")),
+    )))
+    assert region_response.headers["x-surfwinddata-decision-mode"] == "catalog-manual"
+    assert surfaces == {"search"}
 
 
 def test_recommendations_api_local_p95_budget(recommendation_catalog):

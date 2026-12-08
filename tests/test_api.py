@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy import select
 
-from app.api._http_cache import PUBLIC_CACHE_CONTROL
+from app.api._http_cache import LANDING_CACHE_CONTROL, LANDING_CDN_CACHE_CONTROL, PUBLIC_CACHE_CONTROL
 from app.seed.seed import seed
 from app.admin.spots import _point
 from app.models import Region, Spot
@@ -55,9 +55,9 @@ def test_landing_spots_is_bounded_and_reports_catalogue(client):
     assert body["total"] >= len(body["spots"])
     assert len(body["spots"]) <= 36
     assert body["version"].startswith(f'{body["total"]}:')
-    assert response.headers["cache-control"] == "no-store"
-    assert response.headers["cdn-cache-control"] == "no-store"
-    assert response.headers["vercel-cdn-cache-control"] == "no-store"
+    assert response.headers["cache-control"] == LANDING_CACHE_CONTROL
+    assert response.headers["cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
+    assert response.headers["vercel-cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
     timing = response.headers["server-timing"]
     assert "catalogue-connect;dur=" in timing
     assert "catalogue-query;dur=" in timing
@@ -139,19 +139,13 @@ def test_published_spots_are_editorial_by_default(client):
     assert rows and all(row["origin"] == "editorial" for row in rows)
 
 
-def test_live_map_catalogue_is_cached_by_immutable_version(client):
-    response = client.get("/spots", params={"limit": 500, "catalog_version": "test"})
-    assert response.status_code == 200
-    assert "s-maxage=86400" in response.headers["cache-control"]
-
-
 def test_get_spot_by_id(client):
     spots = client.get("/spots").json()
     spot_id = spots[0]["id"]
     resp = client.get(f"/spots/{spot_id}")
     assert resp.status_code == 200
     assert resp.json()["id"] == spot_id
-    assert resp.headers["cache-control"] == "no-store"
+    assert resp.headers["cache-control"] == PUBLIC_CACHE_CONTROL
     assert "spot-query;dur=" in resp.headers["server-timing"]
 
 

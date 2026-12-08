@@ -136,7 +136,8 @@ function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean
  *
  * Since stage 2 (2026-12-05) everything up to the spot marks is ONE MapLibre
  * map: field, particles and arrows are custom layers between the ground and
- * the names. Only the hidden water mask is a second map (wave map only).
+ * the names. Only the hidden water mask is a second map, built on the
+ * first visit to the wave map.
  */
 export default function PublicMap({ embedded, onSpotSelect }: {
   /** Docked inside a page (results, region, landing): starts on Spots with
@@ -197,13 +198,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const [mapError, setMapError] = useState<string | null>(null);
   const [viewport, setViewport] = useState<{ center: [number, number]; bounds: FieldViewportBounds }>();
   const layersRef = useRef<{ field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; mask?: MapLibreMap; waterMask?: WaterMaskTexture }>({});
+  /** Creates the hidden water mask on first use (set by the map effect). */
+  const ensureMaskRef = useRef<() => MapLibreMap | undefined>(() => undefined);
   const spotNamesRef = useRef(new Map<string, string>());
   const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", ink: "dark" });
 
   useEffect(() => {
     if (!groundRef.current || !maskRef.current) return;
     let ground: MapLibreMap;
-    let mask: MapLibreMap;
+    const maskContainer = maskRef.current;
     const camera = { center: initialUrl.current.center, zoom: toCanvasZoom(initialUrl.current.zoom) };
     try {
       ground = new maplibregl.Map({
@@ -222,23 +225,38 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         },
       });
       ground.touchZoomRotate.disableRotation();
-      // Hidden water mask (white = sea) that cuts the wave colour at the real
-      // coastline; its pixels are read by the field layer, hence preserved.
-      mask = new maplibregl.Map({
-        container: maskRef.current, style: waterMaskStyle(viewRef.current), ...camera,
-        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, interactive: false, renderWorldCopies: false, fadeDuration: 0,
-        canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
-      });
     } catch (error) {
       setMapError(error instanceof Error ? error.message : t("map.startFailed"));
       return;
     }
-    layersRef.current.mask = mask;
-    const waterMask = new WaterMaskTexture(() => (modeRef.current === "waves" ? mask.getCanvas() : null));
+    const waterMask = new WaterMaskTexture(() => (modeRef.current === "waves" ? layersRef.current.mask?.getCanvas() ?? null : null));
     layersRef.current.waterMask = waterMask;
-    // The mask paints a frame after the camera moved; repaint the ground
-    // with its new picture, so the coast cut never trails behind a pan.
-    mask.on("render", () => { waterMask.markDirty(); if (modeRef.current === "waves") ground.triggerRepaint(); });
+    // Hidden water mask (white = sea) that cuts the wave colour at the real
+    // coastline; its pixels are read by the field layer, hence preserved.
+    // Built on the first visit to the wave map (2026-12-06): Spots and Wind —
+    // and so every map embedded in a page — never need it, and it cost a
+    // WebGL context and a tile load each.
+    ensureMaskRef.current = () => {
+      if (layersRef.current.mask) return layersRef.current.mask;
+      let mask: MapLibreMap;
+      try {
+        mask = new maplibregl.Map({
+          container: maskContainer, style: waterMaskStyle(viewRef.current),
+          center: ground.getCenter(), zoom: ground.getZoom(),
+          minZoom: viewRef.current.globe ? 0.6 : 1.5, maxZoom: MAX_ZOOM, attributionControl: false, interactive: false, renderWorldCopies: false, fadeDuration: 0,
+          canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
+        });
+      } catch {
+        // Without the mask the wave colour stops at the model's coarse coast.
+        return undefined;
+      }
+      mask.jumpTo({ padding: ground.getPadding() });
+      // The mask paints a frame after the camera moved; repaint the ground
+      // with its new picture, so the coast cut never trails behind a pan.
+      mask.on("render", () => { waterMask.markDirty(); if (modeRef.current === "waves") ground.triggerRepaint(); });
+      layersRef.current.mask = mask;
+      return mask;
+    };
     // The weather layers, between the ground and the names (stage 2,
     // 2026-12-05). Every style load (Karte / Luftbild, globe) starts without
     // them, so they go in again each time.
@@ -297,9 +315,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       // brought to the camera when the wave map opens. The padding travels
       // too (2026-11-21): `easeTo({ padding })` on a spot tap keeps it on the
       // ground map, and without it the mask sat offset from the ground.
-      if (modeRef.current === "waves") mask.jumpTo({ center: ground.getCenter(), zoom: ground.getZoom(), padding: ground.getPadding() });
+      if (modeRef.current === "waves") layersRef.current.mask?.jumpTo({ center: ground.getCenter(), zoom: ground.getZoom(), padding: ground.getPadding() });
     });
-    const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); mask.resize(); }));
+    const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); layersRef.current.mask?.resize(); }));
     resize.observe(groundRef.current);
     // Coarser ground and relief tiles are fetched ahead while the map idles,
     // so zooming out finds them in the cache (2026-12-02).
@@ -314,8 +332,11 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       layersRef.current.arrows?.destroy();
       layersRef.current.field?.destroy();
       waterMask.destroy();
+      const mask = layersRef.current.mask;
       layersRef.current = {};
-      mask.remove();
+      ensureMaskRef.current = () => undefined;
+      // MapLibre frees each map's WebGL context on remove.
+      mask?.remove();
       ground.remove();
       setMap(null);
     };
@@ -488,10 +509,13 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     return () => { map.off("move", onMove); map.off("moveend", onMoveEnd); };
   }, [map, mode, source, fieldAt]);
 
-  // The mask only follows the camera on the wave map; catch it up on entry.
+  // The mask only follows the camera on the wave map: built on the first
+  // entry, caught up on every later one.
   useEffect(() => {
-    const { mask, waterMask } = layersRef.current;
-    if (!map || !mask || mode !== "waves") return;
+    if (!map || mode !== "waves") return;
+    const mask = ensureMaskRef.current();
+    const { waterMask } = layersRef.current;
+    if (!mask) return;
     mask.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), padding: map.getPadding() });
     // Whatever it last drew belongs to an older camera.
     waterMask?.markDirty();
