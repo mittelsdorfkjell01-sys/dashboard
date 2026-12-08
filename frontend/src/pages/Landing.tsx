@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import LandingHeader from "../components/LandingHeader";
 import LandingHero from "../components/LandingHero";
@@ -9,7 +9,6 @@ import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
 import LandingFilters from "../components/LandingFilters";
 import { useLandingSpots, useSpots } from "../lib/hooks";
-import { MapIcon } from "../lib/icons";
 import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
@@ -37,7 +36,8 @@ const PublicMap = lazy(() => import("../public-map/PublicMap"));
 
 /**
  * The site's one map, embedded on the landing page (2026-12-02): all spots,
- * with Spots / Wind / Wellen. MapLibre and its tiles are heavy, so the map
+ * Spots only and without the mode switch since 2026-12-06 (before Spots /
+ * Wind / Wellen). MapLibre and its tiles are heavy, so the map
  * only mounts once its frame comes near the viewport; until then the frame
  * holds its height, so nothing below jumps.
  */
@@ -64,7 +64,7 @@ function LandingMap({ title }: { title: string }) {
       >
         {near ? (
           <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
-            <PublicMap embedded={{}} />
+            <PublicMap embedded={{ spotsOnly: true }} />
           </Suspense>
         ) : (
           <div className="h-full w-full bg-band" />
@@ -172,9 +172,11 @@ export default function Landing() {
   const anyFilterActive = Boolean(filterSport) || Boolean(filterLevel);
   const fullCatalogueEnabled = browseAll || anyFilterActive || sortMode === "az";
   const fullCatalogue = useSpots({ limit: 500 }, fullCatalogueEnabled);
+  const fullCatalogueData = fullCatalogueEnabled && !landing.stale && !fullCatalogue.stale && !fullCatalogue.error
+    ? fullCatalogue.data : null;
   const spots = useMemo(
-    () => fullCatalogue.data ?? landing.data?.spots ?? [],
-    [fullCatalogue.data, landing.data],
+    () => fullCatalogueData ?? landing.data?.spots ?? [],
+    [fullCatalogueData, landing.data],
   );
   const catalogueTotal = landing.data?.total ?? spots.length;
   const spotsLoading = landing.loading || (fullCatalogueEnabled && fullCatalogue.loading && !fullCatalogue.data);
@@ -252,8 +254,8 @@ export default function Landing() {
           <div id="landing-search" className="relative z-modal w-full max-w-content">
             <span data-landing-header-sentinel aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" />
             {/* Mobile pill; hidden (kept in layout) while the sheet is open. At
-                the header line it disappears at once and an inert copy folds
-                into the header lupe (`data-landing-search-fold`, LandingHeader). */}
+                the header line it disappears at once and the header lupe fades
+                in (no fold on phones since 2026-12-06 — desktop only). */}
             <div
               data-landing-search-fold
               className={`sm:hidden ${searchOpen ? "invisible" : ""} ${
@@ -310,36 +312,23 @@ export default function Landing() {
             ) : (
               <span aria-hidden />
             )}
-            <div className="flex items-center gap-2">
-              {showRows && currentRecommendationsVisible && (
-                <Link
-                  to={spotMapHref()}
-                  state={{ from }}
-                  aria-label={t("search.openMap")}
-                  className="hidden min-h-11 shrink-0 items-center gap-2 px-2 text-body font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70 lg:inline-flex"
-                >
-                  <MapIcon className="text-lead" />
-                  <span className="hidden sm:inline">{t("recommendations.map")}</span>
-                </Link>
-              )}
-              <LandingFilters
-                sort={sortMode}
-                onSort={setSortMode}
-                sport={filterSport}
-                onSport={setFilterSport}
-                level={filterLevel}
-                onLevel={setFilterLevel}
-                resultCount={filterResultCount}
-                showPersonalization={Boolean(user)}
-                ignorePersonalization={ignorePersonalization}
-                onIgnorePersonalization={setIgnorePersonalization}
-                onReset={() => {
-                  setSortMode("recommended");
-                  setFilterSport("");
-                  setFilterLevel("");
-                }}
-              />
-            </div>
+            <LandingFilters
+              sort={sortMode}
+              onSort={setSortMode}
+              sport={filterSport}
+              onSport={setFilterSport}
+              level={filterLevel}
+              onLevel={setFilterLevel}
+              resultCount={filterResultCount}
+              showPersonalization={Boolean(user)}
+              ignorePersonalization={ignorePersonalization}
+              onIgnorePersonalization={setIgnorePersonalization}
+              onReset={() => {
+                setSortMode("recommended");
+                setFilterSport("");
+                setFilterLevel("");
+              }}
+            />
           </div>
 
           {showRows && (
@@ -377,6 +366,9 @@ export default function Landing() {
 
         <div className="mx-auto max-w-page px-4 pb-16 pt-12 sm:px-8">
           <h2 className="text-lead font-semibold text-ink">{t("recommendations.allSpots")}</h2>
+          {landing.stale && !fullCatalogueData && (
+            <p role="status" className="mt-2 text-ui text-muted">{t("search.spotsSavedFallback")}</p>
+          )}
 
           {spotsError && spots.length === 0 && (
             <div className="mt-6 max-w-2xl">
@@ -426,8 +418,13 @@ export default function Landing() {
       {/* Mobile: floating map access, bottom-centre — mirrors the results page's
           "Karte" pill instead of a fixed icon in the topspots row header. Its
           semantic page colours follow the surrounding background in both
-          themes; elevation keeps the control distinct from the content. */}
-      <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
+          themes; elevation keeps the control distinct from the content.
+          It appears once the hero search has docked into the header: over
+          the hero the search is the one entry, and the pill used to sit on
+          the "Spot-Auswahl" heading at the fold (review F5, 2026-12-05). */}
+      {heroSearchDocked && (
+        <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
+      )}
 
       <Footer />
     </div>

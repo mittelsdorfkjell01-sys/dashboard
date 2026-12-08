@@ -11,7 +11,7 @@ import CommentAuthChoiceDialog from "./CommentAuthChoiceDialog";
 import OverlayPanel from "./OverlayPanel";
 import ImageCredit from "./ImageCredit";
 import { fromGalleryPhoto } from "../lib/imageCredit";
-import { responsiveImageAttributes } from "../lib/heroSource";
+import { galleryImageAttributes } from "../lib/heroSource";
 import { t } from "i18next";
 
 /**
@@ -162,7 +162,7 @@ function JustifiedGallery({
                 className="group relative shrink-0 overflow-hidden rounded-card bg-band"
               >
                 <img
-                  {...responsiveImageAttributes(
+                  {...galleryImageAttributes(
                     resolveMediaUrl(tile.photo.url),
                     tile.photo.width,
                     "(max-width: 639px) 50vw, 33vw",
@@ -301,7 +301,7 @@ function Lightbox({
 
           <motion.img
             key={photo.id}
-            {...responsiveImageAttributes(
+            {...galleryImageAttributes(
               resolveMediaUrl(photo.url),
               photo.width,
               "100vw",

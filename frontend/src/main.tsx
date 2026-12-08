@@ -22,6 +22,7 @@ import { PrefsProvider } from "./context/PrefsContext";
 import { SpotOriginProvider } from "./context/SpotOriginContext";
 import { initializeTheme } from "./lib/theme";
 import { registerTileCache } from "./lib/tileCache";
+import { loadSpotDetailPage } from "./lib/spotDetailPrefetch";
 // Side-effect import: initialises i18next before the first component renders.
 import { DEFAULT_LOCALE, preferredLocale } from "./lib/i18n";
 
@@ -47,7 +48,7 @@ const frontendRoot = (bootstrapState.root ??= ReactDOM.createRoot(rootElement));
 // /map is the site's one public map (public-map/, 2026-11-19). The old
 // two-engine page (pages/MapView.tsx) and wind map were deleted 2026-11-28.
 const MapView = React.lazy(() => import("./public-map/PublicMap"));
-const SpotDetail = React.lazy(() => import("./pages/SpotDetail"));
+const SpotDetail = React.lazy(loadSpotDetailPage);
 const RegionDetail = React.lazy(() => import("./pages/RegionDetail"));
 const SearchResults = React.lazy(() => import("./pages/SearchResults"));
 const Impressum = React.lazy(() => import("./pages/Impressum"));

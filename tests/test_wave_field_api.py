@@ -210,9 +210,7 @@ def test_wind_manifest_route_forwards_the_requested_instant(monkeypatch) -> None
     instant = NOW + timedelta(hours=96)
     request = Request({"type": "http", "method": "GET", "path": "/weather-fields/wind", "headers": []})
     response = SimpleNamespace(headers={}, status_code=200)
-    weather_fields.wind_field_manifest(
-        request=request,
-        response=response,
+    params = dict(
         model=None,
         lat=54.4,
         lon=10.2,
@@ -223,5 +221,17 @@ def test_wind_manifest_route_forwards_the_requested_instant(monkeypatch) -> None
         valid_at=instant,
         db=SimpleNamespace(get_bind=lambda: object()),
     )
+    payload = weather_fields.wind_field_manifest(request=request, response=response, **params)
 
     assert seen["valid_at"] == instant
+    assert payload
+    etag = response.headers["ETag"]
+    conditional = Request({
+        **request.scope, "headers": [(b"if-none-match", etag.encode())],
+    })
+    revalidated = SimpleNamespace(headers={}, status_code=200)
+    assert weather_fields.wind_field_manifest(
+        request=conditional, response=revalidated, **params
+    ) == {}
+    assert revalidated.status_code == 304
+    assert revalidated.headers["ETag"] == etag

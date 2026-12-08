@@ -77,11 +77,12 @@ test("results keep their editorial page structure on mobile", async ({ page }) =
   expect(Math.round(footer!.y + footer!.height)).toBeGreaterThanOrEqual(851);
 });
 
-test("the results page shows the one map, on Spots with the mode switch, framed on the hits", async ({ page }) => {
+test("the results page docks a minimal Spots map that stays put and hands a chosen spot to the column", async ({ page }) => {
   // Since 2026-11-28 what sits beside the results from lg up is the site's one
-  // map (public-map/), embedded: no back button and no second search inside
-  // it. Since 2026-12-02 it starts on Spots with Wind and Wellen one tap away
-  // (2026-11-28 to 12-01 Spots only). Before, the old wind map.
+  // map (public-map/), embedded. Since 2026-12-06 it is minimal: Spots only,
+  // no mode switch, no list or layer glyph, no spot bar — a spot chosen on it
+  // leads the result column instead. Its top is flush with the first result
+  // row and it does not move while the results scroll.
   await mockSearch(page);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/search?q=Tarifa");
@@ -92,16 +93,43 @@ test("the results page shows the one map, on Spots with the mode switch, framed 
   const map = page.locator(".swd-pm.is-embedded");
   await expect(map).toBeVisible();
   await expect(map).toHaveClass(/is-spots/);
-  await expect(map.getByRole("group", { name: "Kartenmodus" }).getByRole("button")).toHaveText([/Spots/, /Wind/, /Wellen/]);
+  await expect(map.getByRole("group", { name: "Kartenmodus" })).toHaveCount(0);
+  await expect(map.getByRole("button", { name: "Ebenen" })).toHaveCount(0);
+  await expect(map.getByRole("button", { name: "Spots im Ausschnitt" })).toHaveCount(0);
   await expect(map.getByRole("button", { name: "Vergrößern" })).toBeVisible();
   await expect(map.getByRole("button", { name: "Zurück" })).toHaveCount(0);
 
-  // The result column keeps its own measure beside the map rather than
-  // stretching across the whole page.
+  // The result column keeps its own measure beside the map, and the map's top
+  // edge is level with the first result row.
   const mapBox = (await map.boundingBox())!;
-  const grid = page.locator("main section div.grid").first();
-  const gridBox = (await grid.boundingBox())!;
+  const firstRow = page.locator("main section").filter({ has: page.locator("div.grid") }).first();
+  const rowBox = (await firstRow.boundingBox())!;
+  const gridBox = (await firstRow.locator("div.grid").first().boundingBox())!;
   expect(gridBox.x + gridBox.width).toBeLessThanOrEqual(mapBox.x + 1);
+  expect(Math.abs(rowBox.y - mapBox.y)).toBeLessThanOrEqual(1);
+
+  // Steady: a scroll leaves the map exactly where it was.
+  await page.evaluate(() => {
+    const spacer = document.createElement("div");
+    spacer.style.height = "1600px";
+    document.querySelector("main section")!.parentElement!.appendChild(spacer);
+  });
+  await page.mouse.move(200, 600);
+  await page.mouse.wheel(0, 300);
+  await page.waitForTimeout(600);
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+  const scrolledBox = (await map.boundingBox())!;
+  expect(Math.abs(scrolledBox.y - mapBox.y)).toBeLessThanOrEqual(0.5);
+
+  // A spot chosen on the map (keyboard twin of the drawn mark) becomes the
+  // first tile of the column; there is no bar on the map.
+  const mark = map.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Valdevaqueros" });
+  await mark.focus();
+  await page.keyboard.press("Enter");
+  const picked = page.locator("main section").filter({ has: page.getByRole("heading", { name: "Auf der Karte gewählt" }) });
+  await expect(picked).toBeVisible();
+  await expect(picked.getByRole("link", { name: /^Valdevaqueros/ })).toBeVisible();
+  await expect(map.locator(".swd-pm-dock a")).toHaveCount(0);
 });
 
 test("on mobile the results page offers the map as a framed link, not a second map", async ({ page }) => {
@@ -162,17 +190,14 @@ test("search is the filled-action exception and loads regions on demand", async 
 
   await page.goto("/");
 
-  // The hero search entry is the landing's one filled affordance; the map
-  // entry beside "Aktuelle Top Spots" stays a ghost link.
+  // The hero search entry is the landing's one filled affordance. The map
+  // link beside the filter is gone since 2026-12-06 (the map sits on the page).
   const heroSearch = page
     .locator("#landing-search")
     .getByRole("button", { name: "Jetzt suchen" });
   await expect(heroSearch).toBeVisible();
-
-  const mapBackground = await page
-    .getByRole("link", { name: "Karte öffnen" })
-    .evaluate((node) => getComputedStyle(node).backgroundColor);
-  expect(mapBackground).toBe("rgba(0, 0, 0, 0)");
+  await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Karte öffnen" })).toHaveCount(0);
 
   // Regions are only fetched once the search is actually opened.
   expect(regionCalls).toBe(0);
@@ -186,4 +211,12 @@ test("search is the filled-action exception and loads regions on demand", async 
   expect(submitBackground).not.toBe("rgba(0, 0, 0, 0)");
 
   await expect.poll(() => regionCalls).toBe(1);
+  await page.keyboard.press("Escape");
+
+  // The map further down is Spots only, without the Spots/Wind/Wellen switch.
+  const landingMap = page.locator(".swd-pm.is-embedded");
+  await page.getByRole("region", { name: "Karte", exact: true }).scrollIntoViewIfNeeded();
+  await expect(landingMap).toBeVisible();
+  await expect(landingMap).toHaveClass(/is-spots/);
+  await expect(landingMap.getByRole("group", { name: "Kartenmodus" })).toHaveCount(0);
 });

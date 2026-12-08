@@ -1,0 +1,294 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lacanau-ocean-plage-centrale",
+        "name": "Lacanau-Océan – Plage Centrale",
+        "region_slug": "gironde",
+        "location": [
+          -1.2029,
+          45.0006
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "school": {
+            "available": true,
+            "note": "Lacanau Surf Club in der Maison de la Glisse oberhalb der Plage Centrale."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Lacanau Océan – La Centrale",
+            "La Centrale",
+            "Plage Centrale de Lacanau"
+          ],
+          "description": "Die Plage Centrale liegt am Atlantik vor dem Ortszentrum von Lacanau-Océan. West- bis Nordwestdünung trifft auf Sandbänke, an denen Links- und Rechtswellen brechen. Am Strand wurden Wettbewerbe des Lacanau Pro ausgetragen. Stufen führen vom Ortszentrum hinunter zum Strand. Oberhalb liegt die Maison de la Glisse mit dem Lacanau Surf Club.",
+          "description_en": "Plage Centrale lies on the Atlantic in front of Lacanau-Océan town centre. Westerly to north-westerly swell reaches sandbanks where lefts and rights break. The beach has hosted Lacanau Pro competitions. Steps lead down to the beach from the town centre. The Maison de la Glisse above the beach is home to Lacanau Surf Club.",
+          "safety_notice": "Zwischen den Sandbänken können starke Rückströmungen entstehen. Bei gutem Wellengang teilen sich viele Boards die Brechpunkte. Laut Stadt Lacanau gilt während der Strandaufsicht für Surfbretter ein Abstand von mindestens 20 Metern zu beiden Seiten der markierten Badezone. Vor dem Einstieg die aktuelle Markierung prüfen.",
+          "safety_notice_en": "Strong rip currents can form between the sandbanks. When the surf is good, many boards share the peaks. The town of Lacanau requires surfboards to stay at least 20 metres clear on either side of the marked swimming area during lifeguard hours. Check the current markers before entering."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "location",
+          "url": "https://www.swelly-surf.com/surf-report/gironde/lacanau/centrale",
+          "title": "Surf report Centrale, Lacanau",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Sportbezogener Kartenpunkt 45.0006, −1.2029.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.swelly-surf.com/surf-report/gironde/lacanau/centrale",
+          "title": "Surf report Centrale, Lacanau",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Atlantikstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.swelly-surf.com/surf-report/gironde/lacanau/centrale",
+          "title": "Surf report Centrale, Lacanau",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.swelly-surf.com/surf-report/gironde/lacanau/centrale",
+          "title": "Surf report Centrale, Lacanau",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Je nach Dünung kleine bis größere Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.swelly-surf.com/surf-report/gironde/lacanau/centrale",
+          "title": "Surf report Centrale, Lacanau",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Surf im Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.swelly-surf.com/surf-report/gironde/lacanau/centrale",
+          "title": "Surf report Centrale, Lacanau",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Dünung aus W bis NW und Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.swelly-surf.com/surf-report/gironde/lacanau/centrale",
+          "title": "Surf report Centrale, Lacanau",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Dünung aus W bis NW und Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.swelly-surf.com/surf-report/gironde/lacanau/centrale",
+          "title": "Surf report Centrale, Lacanau",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Rückströmungen und hohe Frequentierung am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.swelly-surf.com/surf-report/gironde/lacanau/centrale",
+          "title": "Surf report Centrale, Lacanau",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Rückströmungen und hohe Frequentierung am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-spot.fr/lacanau/la-centrale-lacanau/",
+          "title": "Surf Report La Centrale Lacanau",
+          "publisher": "Surf-Spot.fr",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Links- und Rechtswellen an den Sandbänken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-spot.fr/lacanau/la-centrale-lacanau/",
+          "title": "Surf Report La Centrale Lacanau",
+          "publisher": "Surf-Spot.fr",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Links- und Rechtswellen an den Sandbänken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-spot.fr/lacanau/la-centrale-lacanau/",
+          "title": "Surf Report La Centrale Lacanau",
+          "publisher": "Surf-Spot.fr",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Viele Boards am Break.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-spot.fr/lacanau/la-centrale-lacanau/",
+          "title": "Surf Report La Centrale Lacanau",
+          "publisher": "Surf-Spot.fr",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Viele Boards am Break.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://www.lacanau.fr/album/lacanau-pro-2022/",
+          "title": "Lacanau Pro 2022",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Plage Centrale von Lacanau Océan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_slug",
+          "url": "https://www.lacanau.fr/album/lacanau-pro-2022/",
+          "title": "Lacanau Pro 2022",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Lacanau-Océan in Gironde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.lacanau.fr/album/lacanau-pro-2022/",
+          "title": "Lacanau Pro 2022",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Surf-Wettbewerb an der Plage Centrale.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.lacanau.fr/album/lacanau-pro-2022/",
+          "title": "Lacanau Pro 2022",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Offener Sandbankbreak und wiederholter Austragungsort eines WSL-Qualifying-Series-Wettbewerbs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.lacanau.fr/album/lacanau-pro-2022/",
+          "title": "Lacanau Pro 2022",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Plage Centrale in Lacanau Océan, auch La Centrale.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.lacanau.fr/album/lacanau-pro-2022/",
+          "title": "Lacanau Pro 2022",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Austragungsort des Lacanau Pro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.lacanau.fr/album/lacanau-pro-2022/",
+          "title": "Lacanau Pro 2022",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Austragungsort des Lacanau Pro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.lacanau.fr/lacanau/3-poles-3-ambiances/",
+          "title": "3 pôles, 3 ambiances",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Stufenzugang aus dem Ortszentrum.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.lacanau.fr/lacanau/3-poles-3-ambiances/",
+          "title": "3 pôles, 3 ambiances",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Stufenzugang aus dem Ortszentrum.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.lacanau.fr/point-d-interet/maison-de-la-glisse/",
+          "title": "Maison de la Glisse",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Standort Lacanau Surf Club direkt oberhalb der Plage Centrale.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.lacanau.fr/point-d-interet/maison-de-la-glisse/",
+          "title": "Maison de la Glisse",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Maison de la Glisse mit Surfclub.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.lacanau.fr/point-d-interet/maison-de-la-glisse/",
+          "title": "Maison de la Glisse",
+          "publisher": "Ville de Lacanau",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Maison de la Glisse mit Surfclub.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://politique.pappers.fr/commune/document/da5b4890b18c250753e8257f1a4e528e",
+          "title": "Arrêté AR2026-0461, art. 1 B",
+          "publisher": "Ville de Lacanau (Kopie bei Pappers)",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Kommunaler Erlass nennt Baïnes und legt beidseitigen Abstand von 20 m zur bewachten Badezone fest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://politique.pappers.fr/commune/document/da5b4890b18c250753e8257f1a4e528e",
+          "title": "Arrêté AR2026-0461, art. 1 B",
+          "publisher": "Ville de Lacanau (Kopie bei Pappers)",
+          "checked_at": "2026-12-05T16:28:04+01:00",
+          "note": "Kommunaler Erlass nennt Baïnes und legt beidseitigen Abstand von 20 m zur bewachten Badezone fest.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

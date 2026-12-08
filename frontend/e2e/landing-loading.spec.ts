@@ -160,8 +160,8 @@ test("mobile hero search disappears at the header boundary", async ({ page }, te
   await expect(wordmark).toHaveCSS("transform", "none");
   await expect(wordmark.locator(".wordmark").first()).toHaveCSS("font-size", "19px");
 
-  // The header lupe shows at once; the pill folds in under it and the
-  // temporary copy is gone again.
+  // Mobile has no fold (desktop only since 2026-12-06): the header lupe fades
+  // in and no temporary copy is ever created.
   await expect(page.getByRole("button", { name: "Suche öffnen" })).toHaveCSS("opacity", "1");
   await expect(page.locator("[data-landing-search-fold-ghost]")).toHaveCount(0);
 });

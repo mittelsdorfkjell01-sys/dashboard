@@ -15,9 +15,11 @@ import { DEM_URL, GLYPHS_URL, IMAGERY_URL, VECTOR_TILEJSON_URL as TILES_URL } fr
  * Two grounds — "map" (the drawn one) and "satellite" (Esri imagery, cleared)
  * — and either can be shown flat or as a globe.
  *
- * The style is split in maps that share one camera: the GROUND under the
- * field canvases and the NAMES above them, so place names stay legible on top
- * of a full-colour wind field, plus a hidden WATER MASK for the wave colour.
+ * Since stage 2 (2026-12-05) ONE style: the ground, then the weather layers
+ * (custom layers, inserted before `NAMES_FROM`), then relief, coastline and
+ * place names, then the spots. Before the names sat in a second, transparent
+ * map above the field canvases. A hidden WATER MASK map stays for the wave
+ * colour.
  */
 export type MapGround = "map" | "satellite";
 export interface GroundView { ground: MapGround; globe: boolean }
@@ -106,86 +108,84 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }):
       { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": GROUND.border, "line-width": 0.8, "line-dasharray": [3, 2] } },
     );
   }
-  const style: StyleSpecification = { version: 8, sources, layers };
+  layers.push(...nameLayers(view));
+  const style: StyleSpecification = { version: 8, glyphs: GLYPHS_URL, sources, layers };
   if (view.globe) style.sky = { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] };
   return projection(style, view);
 }
 
-/** Names only, drawn above the field. Countries at low zoom, cities from
- *  4.5, towns from 7, villages from 10 (canvas zoom) — sparse, because the
- *  spot marks also need room. */
-export function namesStyle(view: GroundView = { ground: "map", globe: false }): StyleSpecification {
+/** The first layer above the weather: the custom layers go in before it. */
+export const NAMES_FROM = "relief-over";
+
+/** Relief, coastline and names, drawn above the field. Countries at low
+ *  zoom, cities from 4.5, towns from 7, villages from 10 (canvas zoom) —
+ *  sparse, because the spot marks also need room. */
+function nameLayers(view: GroundView): LayerSpecification[] {
   const n = NAMES[view.ground];
   const halo = { "text-halo-color": n.halo, "text-halo-width": n.haloWidth };
-  const sources: StyleSpecification["sources"] = { base: { type: "vector", url: TILES_URL } };
-  const relief: LayerSpecification[] = [];
-  if (view.ground === "map") {
-    // The relief again ABOVE the colour field (2026-12-02), so the terrain
-    // keeps its shape under a strong wind colour. Same tiles as the ground
-    // (browser cache); shadows only, highlights barely, so the colour itself
-    // is not washed out. Wind map only (showCoastline).
-    sources.dem = { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", maxzoom: 12 };
-    relief.push({ id: "relief-over", type: "hillshade", source: "dem", layout: { visibility: "none" }, paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "rgba(40,32,20,0.38)", "hillshade-highlight-color": "rgba(255,255,255,0.1)", "hillshade-accent-color": "rgba(0,0,0,0)" } });
-  }
-  return projection({
-    version: 8,
-    glyphs: GLYPHS_URL,
-    sources,
-    layers: [
-      ...relief,
-      // The coastline ABOVE the colour field, so the land stays readable
-      // under a full wind field (2026-11-20).
-      { id: "coastline", type: "line", source: "base", "source-layer": "water", paint: { "line-color": n.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 10, 0.8] }, layout: { visibility: "none" } },
-      // Names (2026-12-02, "die Texte sind noch nicht optimal"): a clearer
-      // hierarchy — country < city < town < village — that grows with the
-      // zoom, cities from far out and towns a step later. When two names
-      // collide the more important one wins: MapLibre places the TOPMOST
-      // layer first, so the layers run from least to most important (water,
-      // village, town, city, country), and within a layer `symbol-sort-key`
-      // puts the lower OpenMapTiles `rank` first. A capital is never pushed
-      // out by a village. Still no halo on the drawn map (2026-11-21).
-      {
-        id: "water-name", type: "symbol", source: "base", "source-layer": "water_name", minzoom: 3,
-        filter: ["any", [">=", ["zoom"], 6], classIn("ocean", "sea")],
-        layout: { "text-field": NAME, "text-font": FONT_ITALIC, "text-size": ["interpolate", ["linear"], ["zoom"], 3, 11, 8, 13], "text-max-width": 8, "text-letter-spacing": 0.04, "text-padding": 6 },
-        paint: { "text-color": n.water, ...halo },
-      },
-      {
-        id: "village", type: "symbol", source: "base", "source-layer": "place", minzoom: 10,
-        filter: classIn("village"),
-        layout: { "text-field": NAME, "text-font": FONT, "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 13, 13], "text-max-width": 8, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 4 },
-        paint: { "text-color": n.village, ...halo },
-      },
-      {
-        id: "town", type: "symbol", source: "base", "source-layer": "place", minzoom: 7,
-        filter: classIn("town"),
-        layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": ["interpolate", ["linear"], ["zoom"], 7, 11, 12, 14], "text-max-width": 8, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 4 },
-        paint: { "text-color": n.town, ...halo },
-      },
-      {
-        id: "city", type: "symbol", source: "base", "source-layer": "place", minzoom: 4.5,
-        filter: classIn("city"),
-        layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": ["interpolate", ["linear"], ["zoom"], 4.5, 11, 8, 14, 12, 16], "text-max-width": 8, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 4 },
-        paint: { "text-color": n.town, ...halo },
-      },
-      {
-        id: "country", type: "symbol", source: "base", "source-layer": "place", maxzoom: 6,
-        filter: classIn("country"),
-        layout: { "text-field": NAME, "text-font": FONT, "text-size": ["interpolate", ["linear"], ["zoom"], 2, 10, 5, 13], "text-transform": "uppercase", "text-letter-spacing": 0.12, "text-max-width": 7, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 6 },
-        paint: { "text-color": n.country, ...halo },
-      },
-    ],
-  }, view);
+  // The relief again ABOVE the colour field (2026-12-02), so the terrain
+  // keeps its shape under a strong wind colour. Shadows only, highlights
+  // barely, so the colour itself is not washed out. Wind map only
+  // (showCoastline). On imagery there is no relief, but the layer still
+  // marks where the names begin (`NAMES_FROM`), so it stays, hidden.
+  const reliefOver: LayerSpecification = view.ground === "map"
+    ? { id: NAMES_FROM, type: "hillshade", source: "dem", layout: { visibility: "none" }, paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "rgba(40,32,20,0.38)", "hillshade-highlight-color": "rgba(255,255,255,0.1)", "hillshade-accent-color": "rgba(0,0,0,0)" } }
+    : { id: NAMES_FROM, type: "background", layout: { visibility: "none" }, paint: { "background-color": "rgba(0,0,0,0)" } };
+  return [
+    reliefOver,
+    // The coastline ABOVE the colour field, so the land stays readable
+    // under a full wind field (2026-11-20).
+    { id: "coastline", type: "line", source: "base", "source-layer": "water", paint: { "line-color": n.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 10, 0.8] }, layout: { visibility: "none" } },
+    // Names (2026-12-02, "die Texte sind noch nicht optimal"): a clearer
+    // hierarchy — country < city < town < village — that grows with the
+    // zoom, cities from far out and towns a step later. When two names
+    // collide the more important one wins: MapLibre places the TOPMOST
+    // layer first, so the layers run from least to most important (water,
+    // village, town, city, country), and within a layer `symbol-sort-key`
+    // puts the lower OpenMapTiles `rank` first. A capital is never pushed
+    // out by a village. Still no halo on the drawn map (2026-11-21).
+    {
+      id: "water-name", type: "symbol", source: "base", "source-layer": "water_name", minzoom: 3,
+      filter: ["any", [">=", ["zoom"], 6], classIn("ocean", "sea")],
+      layout: { "text-field": NAME, "text-font": FONT_ITALIC, "text-size": ["interpolate", ["linear"], ["zoom"], 3, 11, 8, 13], "text-max-width": 8, "text-letter-spacing": 0.04, "text-padding": 6 },
+      paint: { "text-color": n.water, ...halo },
+    },
+    {
+      id: "village", type: "symbol", source: "base", "source-layer": "place", minzoom: 10,
+      filter: classIn("village"),
+      layout: { "text-field": NAME, "text-font": FONT, "text-size": ["interpolate", ["linear"], ["zoom"], 10, 11, 13, 13], "text-max-width": 8, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 4 },
+      paint: { "text-color": n.village, ...halo },
+    },
+    {
+      id: "town", type: "symbol", source: "base", "source-layer": "place", minzoom: 7,
+      filter: classIn("town"),
+      layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": ["interpolate", ["linear"], ["zoom"], 7, 11, 12, 14], "text-max-width": 8, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 4 },
+      paint: { "text-color": n.town, ...halo },
+    },
+    {
+      id: "city", type: "symbol", source: "base", "source-layer": "place", minzoom: 4.5,
+      filter: classIn("city"),
+      layout: { "text-field": NAME, "text-font": FONT_BOLD, "text-size": ["interpolate", ["linear"], ["zoom"], 4.5, 11, 8, 14, 12, 16], "text-max-width": 8, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 4 },
+      paint: { "text-color": n.town, ...halo },
+    },
+    {
+      id: "country", type: "symbol", source: "base", "source-layer": "place", maxzoom: 6,
+      filter: classIn("country"),
+      layout: { "text-field": NAME, "text-font": FONT, "text-size": ["interpolate", ["linear"], ["zoom"], 2, 10, 5, 13], "text-transform": "uppercase", "text-letter-spacing": 0.12, "text-max-width": 7, "symbol-sort-key": ["coalesce", ["get", "rank"], 99], "text-padding": 6 },
+      paint: { "text-color": n.country, ...halo },
+    },
+  ];
 }
 
 /** The coastline over the field is for the wind map only: on Spots the ground
- *  already shows the coast, on Waves the colour itself stops at it. */
+ *  already shows the coast, on Waves the colour itself stops at it. Takes
+ *  effect only once the style has loaded. */
 export function showCoastline(map: MapLibreMap, visible: boolean, relief = false) {
   if (map.getLayer("coastline")) map.setLayoutProperty("coastline", "visibility", visible ? "visible" : "none");
   // The relief over the field only on the wind map: there the colour covers
   // the land. On waves the land stays clear, and a second relief over it
   // would double the ground's own shading.
-  if (map.getLayer("relief-over")) map.setLayoutProperty("relief-over", "visibility", visible && relief ? "visible" : "none");
+  if (map.getLayer(NAMES_FROM)?.type === "hillshade") map.setLayoutProperty(NAMES_FROM, "visibility", visible && relief ? "visible" : "none");
 }
 
 /** On the globe a place can sit behind the planet; marks and arrows skip it. */

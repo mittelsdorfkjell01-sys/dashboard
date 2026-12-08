@@ -1,0 +1,348 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "benodet-le-letty-mer-blanche",
+        "name": "Bénodet – Le Letty, Mer Blanche",
+        "region_slug": "bretagne",
+        "location": [
+          -4.09019,
+          47.86266
+        ],
+        "sports": [
+          "kitesurf",
+          "windsurf",
+          "wing"
+        ],
+        "water_type": [
+          "lagoon"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten in Strandnähe laut Tourismusbüro, unter anderem bei Saint-Gilles."
+          },
+          "school": {
+            "available": true,
+            "note": "UCPA, Route du Letty, mit Kite-, Windsurf- und Wingfoilangebot."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Le Letty",
+            "Plage du Letty",
+            "Lagune du Letty",
+            "Mer Blanche Bénodet",
+            "Anse du Groasguen"
+          ],
+          "description": "Le Letty liegt südöstlich von Bénodet am Eingang der Mer Blanche. Der Sandriegel von Mousterlin trennt die Lagune vom offenen Atlantik. Mit der Tide füllt und leert sich das Becken. Bei ausreichend Wasser findet man auf der Lagunenseite flaches Wasser. Die örtliche UCPA-Schule nutzt je nach Tide und Bedingungen die Lagunen- oder die Atlantikseite. Der Strand ist über den Küstenweg und die Route du Letty erreichbar.",
+          "description_en": "Le Letty lies southeast of Bénodet at the entrance to the Mer Blanche. The Mousterlin sand spit separates the lagoon from the open Atlantic. The basin fills and empties with the tide. When there is enough water, the lagoon side offers flat water. The local UCPA school uses the lagoon or Atlantic side depending on the tide and conditions. The beach can be reached from the coastal path and Route du Letty.",
+          "safety_notice": "In der Engstelle bei Groasguen kann starker Gezeitenstrom entstehen, und Sandbänke fallen trocken. Auf Badegäste und andere Wassersportler achten. Vor dem Start den nutzbaren Zugang, die Tidenphase und die aktuelle Regelung für freies Fahren prüfen. Fouesnant markiert am Sandriegel saisonale Schutzzonen für Brutvögel.",
+          "safety_notice_en": "Strong tidal currents can develop at the narrow inlet near Groasguen, and sandbanks dry out. Watch for swimmers and other watersports users. Before launching, check the usable access, the stage of the tide and the current rules for independent riders. Fouesnant marks seasonal protection areas for nesting birds on the sand spit."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Strandzugang Le Letty. Den aktuellen, für freies Kiten geeigneten Bereich vor Ort klären.",
+            "hazards": "Starker Gezeitenstrom am Laguneneingang und trockenfallende Bänke."
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Sportzentrum an der Route du Letty. Das örtliche Angebot nutzt abhängig von der Tide die Lagunen- oder Atlantikseite.",
+            "hazards": "Gezeitenstrom und trockenfallende Sandbänke."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/07/B%C3%A9nodet_-_Le_Letty.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:B%C3%A9nodet_-_Le_Letty.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Citizen lambda",
+          "delivery": "hotlinked",
+          "width": 800,
+          "height": 265,
+          "focal": {
+            "x": 59,
+            "y": 52
+          },
+          "focal_mobile": {
+            "x": 61,
+            "y": 52
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:04:46+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.benodet.fr/offres/plage-du-letty-benodet-fr-5671398/",
+          "title": "Plage du Letty",
+          "publisher": "Office de Tourisme de Bénodet",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Örtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.benodet.fr/offres/plage-du-letty-benodet-fr-5671398/",
+          "title": "Plage du Letty",
+          "publisher": "Office de Tourisme de Bénodet",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Lagune der Mer Blanche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.benodet.fr/offres/plage-du-letty-benodet-fr-5671398/",
+          "title": "Plage du Letty",
+          "publisher": "Office de Tourisme de Bénodet",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Sandstrand mit flachen Bereichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.benodet.fr/offres/plage-du-letty-benodet-fr-5671398/",
+          "title": "Plage du Letty",
+          "publisher": "Office de Tourisme de Bénodet",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Le Letty und Mer Blanche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.benodet.fr/offres/plage-du-letty-benodet-fr-5671398/",
+          "title": "Plage du Letty",
+          "publisher": "Office de Tourisme de Bénodet",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Zugang, Lagune und flaches Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.benodet.fr/offres/plage-du-letty-benodet-fr-5671398/",
+          "title": "Plage du Letty",
+          "publisher": "Office de Tourisme de Bénodet",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Access, lagoon and flat water.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.benodet.fr/offres/plage-du-letty-benodet-fr-5671398/",
+          "title": "Plage du Letty",
+          "publisher": "Office de Tourisme de Bénodet",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Parkmöglichkeiten in Strandnähe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.ucpa.com/destination/village-sportif/benodet-glenan",
+          "title": "Village sportif Bénodet",
+          "publisher": "UCPA",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Kite, Windsurf und Wingfoil beim UCPA-Zentrum.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.ucpa.com/destination/village-sportif/benodet-glenan",
+          "title": "Village sportif Bénodet",
+          "publisher": "UCPA",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Tidenlagune und Atlantikseite mit konkretem Mehrsport-Angebot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.ucpa.com/destination/village-sportif/benodet-glenan",
+          "title": "Village sportif Bénodet",
+          "publisher": "UCPA",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Angebot am Schulstandort Route du Letty.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.ucpa.com/onelife/sejour/sfabenve1-full-windsurf-happy-summer-vacances",
+          "title": "Full Windsurf Bénodet",
+          "publisher": "UCPA",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Tidebedingt ruhigeres Wasser auf der Lagunenseite, offener Atlantik auf der anderen Seite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.ucpa.com/onelife/sejour/sfabenve1-full-windsurf-happy-summer-vacances",
+          "title": "Full Windsurf Bénodet",
+          "publisher": "UCPA",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Freies Fahren bei ausreichendem Wasserstand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.ucpa.com/onelife/sejour/sfabenve1-full-windsurf-happy-summer-vacances",
+          "title": "Full Windsurf Bénodet",
+          "publisher": "UCPA",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Schule wechselt abhängig von Tide und Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.ucpa.com/onelife/sejour/sfabenve1-full-windsurf-happy-summer-vacances",
+          "title": "Full Windsurf Bénodet",
+          "publisher": "UCPA",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "School switches depending on tide and conditions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.ucpa.com/onelife/sejour/sfabenve1-full-windsurf-happy-summer-vacances",
+          "title": "Full Windsurf Bénodet",
+          "publisher": "UCPA",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Betreiber nutzt abhängig von der Tide beide Seiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/aem-natura-2000/docob_glenan_tome_i.pdf#page=397",
+          "title": "Document d’objectifs Natura 2000 – Archipel des Glénan",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Historische Bestandsaufnahme für freies Kitesurfen im Bereich Letty–Mer Blanche, ohne aktuelle Freigabe am Einzelzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/aem-natura-2000/docob_glenan_tome_i.pdf#page=397",
+          "title": "Document d’objectifs Natura 2000 – Archipel des Glénan",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Regionale Nutzung ist belegt. Aktuelle örtliche Grenzen sind vorab zu prüfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.sortir-en-bretagne.fr/visiter-4461/benodet/blog.html",
+          "title": "Plage du Letty",
+          "publisher": "Sortir en Bretagne",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Publizierter Strandpunkt. Straßenzugang und Lagunenseite anhand des Ortsplans geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.benodet.fr/wp-content/uploads/sites/2/2025/05/plan-de-benodet-2025-1.pdf#page=2",
+          "title": "Plan de Bénodet",
+          "publisher": "Office de Tourisme de Bénodet",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Offizieller Plan mit Plage du Letty an der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.benodet.fr/wp-content/uploads/sites/2/2025/05/plan-de-benodet-2025-1.pdf#page=2",
+          "title": "Plan de Bénodet",
+          "publisher": "Office de Tourisme de Bénodet",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Mer Blanche und Le Letty.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.lemonde.fr/m-styles/article/2024/06/29/en-bretagne-les-sables-emouvants-de-la-mer-blanche_6245158_4497319.html",
+          "title": "En Bretagne, les sables émouvants de la mer Blanche",
+          "publisher": "Le Monde",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Starke Strömung bei Groasguen, trockenfallende Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.lemonde.fr/m-styles/article/2024/06/29/en-bretagne-les-sables-emouvants-de-la-mer-blanche_6245158_4497319.html",
+          "title": "En Bretagne, les sables émouvants de la mer Blanche",
+          "publisher": "Le Monde",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Strong tidal current near Groasguen and exposed sandbanks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.lemonde.fr/m-styles/article/2024/06/29/en-bretagne-les-sables-emouvants-de-la-mer-blanche_6245158_4497319.html",
+          "title": "En Bretagne, les sables émouvants de la mer Blanche",
+          "publisher": "Le Monde",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Redaktionelle Einstufung für selbstständiges Fahren an einer Gezeitenlagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://www.lemonde.fr/m-styles/article/2024/06/29/en-bretagne-les-sables-emouvants-de-la-mer-blanche_6245158_4497319.html",
+          "title": "En Bretagne, les sables émouvants de la mer Blanche",
+          "publisher": "Le Monde",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Gezeitenströme und trockenfallende Bänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.lemonde.fr/m-styles/article/2024/06/29/en-bretagne-les-sables-emouvants-de-la-mer-blanche_6245158_4497319.html",
+          "title": "En Bretagne, les sables émouvants de la mer Blanche",
+          "publisher": "Le Monde",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Gezeitenströme und trockenfallende Bänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://ville-fouesnant.fr/wp-content/uploads/2026/03/2026-AT-150-Reglementation-sur-la-zone-naturelle-de-la-plage-de-Kerler-jusqua-la-fleche-de-la-Mer-Blanche.pdf#page=1",
+          "title": "Arrêté AT-2026/150",
+          "publisher": "Ville de Fouesnant",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Verordnung schützt abgesteckte Brutbereiche des Sandriegels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://ville-fouesnant.fr/wp-content/uploads/2026/03/2026-AT-150-Reglementation-sur-la-zone-naturelle-de-la-plage-de-Kerler-jusqua-la-fleche-de-la-Mer-Blanche.pdf#page=1",
+          "title": "Arrêté AT-2026/150",
+          "publisher": "Ville de Fouesnant",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Order protects marked nesting areas on the spit.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:B%C3%A9nodet_-_Le_Letty.jpg",
+          "title": "Bénodet – Le Letty",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T03:05:31+01:00",
+          "note": "Historische Ansicht des Eingangs zur Mer Blanche von Citizen lambda. CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

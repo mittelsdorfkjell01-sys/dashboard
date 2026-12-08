@@ -4,9 +4,10 @@
 // cache (see ./swr): navigating between pages renders cached data instantly and
 // refreshes in the background instead of re-showing a skeleton and re-fetching.
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOptionalAuth } from "../context/AuthContext";
+import { useSpotCatalogVersion } from "../context/SpotOriginContext";
 import type { Spot } from "./types";
 import * as api from "./api";
 import { adaptSpot, adaptSpots } from "./adapt";
@@ -29,21 +30,60 @@ export interface LandingSpotsData {
   version: string;
 }
 
+const LANDING_FALLBACK_MS = 60 * 60_000;
+
 /** Bounded first-paint catalogue plus every curated landing hero. */
 export function useLandingSpots(): AsyncStateReloadable<LandingSpotsData> {
-  const state = usePersistentSwr("spots:landing", api.getLandingSpots, {
-    storageKey: "swd.landing-spots.v1",
-    // Render the last successful public catalogue synchronously after a longer
-    // absence; mount always refreshes it in the background.
-    maxAgeMs: 7 * 24 * 60 * 60 * 1000,
+  const key = "spots:landing";
+  const catalogue = useSpotCatalogVersion(true);
+  const liveVersion = catalogue.data?.version;
+  const [offline, setOffline] = useState(() => typeof navigator !== "undefined" && !navigator.onLine);
+  useEffect(() => {
+    const update = () => setOffline(!navigator.onLine);
+    window.addEventListener("offline", update);
+    window.addEventListener("online", update);
+    return () => {
+      window.removeEventListener("offline", update);
+      window.removeEventListener("online", update);
+    };
+  }, []);
+  const state = usePersistentSwr(key, () => {
+    const loaded = peek<api.LandingSpotsResponse>(key)?.data?.version;
+    return api.getLandingSpots(loaded && liveVersion !== loaded ? liveVersion : undefined);
+  }, {
+    storageKey: "swd.landing-spots.v2",
+    maxAgeMs: LANDING_FALLBACK_MS,
+  }, {
+    maxAgeMs: 5 * 60_000,
+    refreshIntervalMs: 5 * 60_000,
+    refreshOnReconnect: true,
   });
+  const lastMismatch = useRef<string | null>(null);
+  const loadedVersion = state.data?.version;
+  useEffect(() => {
+    if (!liveVersion || !loadedVersion || liveVersion === loadedVersion) {
+      lastMismatch.current = null;
+      return;
+    }
+    if (lastMismatch.current !== liveVersion && !state.refreshing) {
+      lastMismatch.current = liveVersion;
+      state.reload();
+    }
+  }, [liveVersion, loadedVersion, state.refreshing, state.reload]);
+  const savedAt = peek(key)?.ts;
+  const expired = useDeadlinePassed(savedAt === undefined ? NaN : savedAt + LANDING_FALLBACK_MS);
   const data = useMemo(
-    () => state.data
+    () => state.data && !expired
       ? { ...state.data, spots: adaptSpots(state.data.spots, new Map()) }
       : null,
-    [state.data],
+    [state.data, expired],
   );
-  return { ...state, data };
+  return {
+    ...state,
+    data,
+    loading: state.loading || (expired && state.refreshing),
+    stale: Boolean(data && (offline || state.stale || state.error || (liveVersion && liveVersion !== loadedVersion))),
+  };
 }
 
 /** Spots (+ their regions), adapted. Regions come from the shared cache, so a
@@ -153,7 +193,10 @@ export function useRiderSetupComplete(enabled: boolean): AsyncStateReloadable<bo
 
 /** A single spot (full record) + its region, adapted. */
 export function useSpot(id?: string): AsyncStateReloadable<Spot> {
-  const spot = useSwr(id ? `spot:${id}` : null, () => api.getSpot(id!));
+  const spot = useSwr(id ? `spot:${id}` : null, () => api.getSpot(id!), {
+    maxAgeMs: 60_000,
+    revalidateOnMount: "stale",
+  });
   const { i18n } = useTranslation();
   const locale = i18n.resolvedLanguage === "en" ? "en" : "de";
   const data = useMemo(
@@ -218,6 +261,14 @@ export interface WindClimatologyV3State {
 
 const V3_DEBOUNCE_MS = 300;
 
+/** Whether this build may ask the public V3 endpoints at all. They answer 404
+ *  for every spot while the server's WIND_CLIMATOLOGY_V3_PUBLIC_ENABLED is off
+ *  (the default), so asking anyway cost each spot visit failed requests and
+ *  console errors before the V2 fallback (F10, 2026-12-05). Mirrors that switch:
+ *  turn both on together. With a server allowlist, spots outside it still get
+ *  their 404 and fall back to V2 as before. */
+export const WIND_CLIMATOLOGY_V3_PUBLIC = import.meta.env.VITE_WIND_CLIMATOLOGY_V3_PUBLIC === "true";
+
 /** Phase 5 public V3 weekly-reliability data. Debounces the selection (slider
  *  drags don't fire a request per pixel), caches per spot+variant via the
  *  shared SWR store, and keeps the previous variant's data visible while a
@@ -280,7 +331,9 @@ export function useWindClimatologyV3(
  *  the Daten tab it usually costs no extra request. */
 export function useSpotBestSeason(spotId?: string): { start_date: string; end_date: string } | null {
   const [directionMode, setDirectionMode] = useState<api.WindDirectionMode>("all");
-  const v3 = useWindClimatologyV3(spotId, { minWindKn: 15, maxWindKn: 20, directionMode }, Boolean(spotId));
+  // No V3 → no season line; the request would only come back 404.
+  const enabled = Boolean(spotId) && WIND_CLIMATOLOGY_V3_PUBLIC;
+  const v3 = useWindClimatologyV3(spotId, { minWindKn: 15, maxWindKn: 20, directionMode }, enabled);
   useEffect(() => {
     // `direction` is optional-chained too: the guard above only covers a
     // missing payload, and a payload without that block crashed the whole spot
@@ -308,10 +361,11 @@ export function useSpotsLive(
   enabled = true,
 ): AsyncStateReloadable<Map<string, api.LiveConditionsRead>> {
   // Sort for a stable cache key regardless of input order.
-  const key = enabled && ids.length ? `live-batch:${[...ids].sort().join(",")}` : null;
+  const sortedIds = [...new Set(ids)].sort();
+  const key = enabled && sortedIds.length ? `live-batch:${sortedIds.join(",")}` : null;
   const state = useSwr(key, async () => {
     const chunks: string[][] = [];
-    for (let i = 0; i < ids.length; i += 20) chunks.push(ids.slice(i, i + 20));
+    for (let i = 0; i < sortedIds.length; i += 20) chunks.push(sortedIds.slice(i, i + 20));
     const results = await Promise.all(chunks.map((chunk) => api.getSpotsLive(chunk)));
     return results.flat();
   });
@@ -325,10 +379,39 @@ export function useSpotsLive(
 /** Normalized 10-day forecast with hourly detail across the full horizon. */
 export function useSpotForecast(id?: string): AsyncStateReloadable<NormalizedForecastSeries> {
   const enabled = import.meta.env.VITE_WEATHER_POLLING_ENABLED === "true";
-  return useSwr(id ? `forecast:${id}` : null, () => api.getSpotForecast(id!, 10), enabled ? {
+  const state = useSwr(id ? `forecast:${id}` : null, () => api.getSpotForecast(id!, 10), enabled ? {
     refreshIntervalMs: 45 * 60_000, jitterRatio: 0.15,
     refreshOnFocus: true, refreshOnReconnect: true, maxAgeMs: 60 * 60_000,
   } : {});
+  const expired = useDeadlinePassed(state.data?.valid_until ? Date.parse(state.data.valid_until) : NaN);
+  const data = useMemo(() => expired && state.data
+    ? {
+        ...state.data,
+        stale: true,
+        availability: state.data.availability && {
+          atmosphere: staleAvailability(state.data.availability.atmosphere),
+          solar: staleAvailability(state.data.availability.solar),
+          marine: staleAvailability(state.data.availability.marine),
+        },
+      }
+    : state.data, [expired, state.data]);
+  return { ...state, data };
+}
+
+const staleAvailability = (status: api.AvailabilityStatus | null) =>
+  status === "available" ? "available_stale" : status;
+
+function useDeadlinePassed(deadline: number): boolean {
+  const [, rerender] = useState(0);
+  useEffect(() => {
+    if (!Number.isFinite(deadline)) return;
+    const timer = window.setTimeout(
+      () => rerender((value) => value + 1),
+      Math.max(0, deadline - Date.now()),
+    );
+    return () => window.clearTimeout(timer);
+  }, [deadline]);
+  return Number.isFinite(deadline) && Date.now() >= deadline;
 }
 
 /**
@@ -346,7 +429,7 @@ export function prefetchSpotForecast(id: string): void {
 /** Forecast hour nearest to now for lightweight hints on the Info tab. */
 export function useSpotForecastSummary(id?: string): AsyncStateReloadable<api.ForecastSummaryRead> {
   const enabled = import.meta.env.VITE_WEATHER_POLLING_ENABLED === "true";
-  return useSwr(id ? `forecast-summary:${id}` : null, () => api.getSpotForecastSummary(id!), {
+  const state = useSwr(id ? `forecast-summary:${id}` : null, () => api.getSpotForecastSummary(id!), {
     revalidateOnMount: "stale",
     maxAgeMs: 60 * 60_000,
     ...(enabled ? {
@@ -354,6 +437,8 @@ export function useSpotForecastSummary(id?: string): AsyncStateReloadable<api.Fo
       refreshOnFocus: true, refreshOnReconnect: true,
     } : {}),
   });
+  const expired = useDeadlinePassed(state.data?.valid_until ? Date.parse(state.data.valid_until) : NaN);
+  return { ...state, data: expired && state.data ? { ...state.data, hour: null } : state.data };
 }
 
 /** Region season aggregate (52 weeks). Best-effort. */

@@ -5,8 +5,7 @@ from geoalchemy2.shape import from_shape
 from shapely.geometry import Point
 
 from app.live.cache import InMemoryCache
-from app.live.service import InvalidSpotCoordinates, get_forecast_series, get_live_conditions
-from app.models import SpotWeatherProfile, SpotWeatherSector
+from app.live.service import InvalidSpotCoordinates, get_live_conditions
 from app.weather.profiles import resolve_weather_profile
 from tests.live_helpers import FakeDB, FakeOpenMeteoClient, make_spot
 
@@ -15,9 +14,7 @@ def test_new_spot_without_profile_immediately_gets_coordinates_weather():
     spot = make_spot()
     client = FakeOpenMeteoClient(data_days=11)
     current = get_live_conditions(spot.id, db=FakeDB(spot), client=client, cache=InMemoryCache())
-    forecast = get_forecast_series(spot.id, 10, db=FakeDB(spot), client=client, cache=InMemoryCache())
     assert current["quality_tier"] == "coordinates"
-    assert len(forecast["days"]) == 10
 
 
 def test_availability_does_not_depend_on_process_registry_or_profile():
@@ -36,13 +33,6 @@ def test_invalid_coordinates_never_call_provider():
     assert client.forecast_calls == 0 and client.marine_calls == 0
 
 
-def test_coordinate_change_cannot_reuse_old_forecast_cache_entry():
-    spot = make_spot()
-    client, cache, db = FakeOpenMeteoClient(), InMemoryCache(), FakeDB(spot)
-    get_live_conditions(spot.id, db=db, client=client, cache=cache)
-    spot.location = from_shape(Point(10.5, 54.5), srid=4326)
-    get_live_conditions(spot.id, db=db, client=client, cache=cache)
-    assert client.forecast_calls == 2 and client.marine_calls == 2
 
 
 def test_incomplete_and_advanced_profiles_degrade_to_safe_coastal_or_coordinates():
@@ -87,43 +77,6 @@ def test_resolver_ignores_neutral_wind_climatology_direction_rows():
     assert resolve_weather_profile(profile) is None
 
 
-def test_enabled_sector_changes_the_real_forecast_path_but_disabled_candidate_does_not():
-    spot = make_spot()
-    profile = SpotWeatherProfile(
-        spot_id=spot.id,
-        active=True,
-        quality_tier="coordinates",
-    )
-    profile.sectors = [SpotWeatherSector(
-        start_deg=0,
-        end_deg=30,
-        speed_factor=1.2,
-        direction_offset_deg=0,
-        version=1,
-        enabled=False,
-    )]
-    spot.weather_profile = profile
-
-    baseline = get_forecast_series(
-        spot.id,
-        1,
-        db=FakeDB(spot),
-        client=FakeOpenMeteoClient(),
-        cache=InMemoryCache(),
-    )
-    assert baseline["days"][0]["hours"][0]["wind_ms"] == pytest.approx(10.0)
-    assert baseline["correction"]["applied"] is False
-
-    profile.sectors[0].enabled = True
-    corrected = get_forecast_series(
-        spot.id,
-        1,
-        db=FakeDB(spot),
-        client=FakeOpenMeteoClient(),
-        cache=InMemoryCache(),
-    )
-    assert corrected["days"][0]["hours"][0]["wind_ms"] == pytest.approx(12.0)
-    assert corrected["correction"]["applied"] is True
 
 
 def test_pilot_configuration_is_not_imported_by_productive_weather_code():

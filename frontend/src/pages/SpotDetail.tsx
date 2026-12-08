@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ErrorInfo, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type ErrorInfo, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18next from "i18next";
@@ -34,12 +34,24 @@ import { prefetchSpotMaps } from "../lib/mapPrefetch";
 const SPOT_INFO_GRID = "lg:grid-cols-[minmax(320px,1fr)_minmax(420px,560px)_minmax(320px,1fr)]";
 const LocatorMap = lazy(() => import("../components/LocatorMap"));
 
+/** React Router's position in this tab's history (0 = first in-app entry). */
+function historyIndex(): number | null {
+  const idx = (window.history.state as { idx?: unknown } | null)?.idx;
+  return typeof idx === "number" ? idx : null;
+}
+
 export default function SpotDetail() {
   const { spotName } = useParams();
   const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const activeTab = location.pathname.endsWith("/daten") ? "daten" : "info";
+  // Back-glyph bookkeeping (see goBack): the history position this spot was
+  // entered at. React Router keeps an `idx` in history.state: a push (a tab
+  // switch) raises it, a replace (canonical slug, the Windmonate selection in
+  // the query) keeps it — router state would not survive those replaces.
+  // Re-read when another spot is opened from this one.
+  const entryIndex = useMemo(() => (spotName ? historyIndex() : null), [spotName]);
   const reduceMotion = useReducedMotion();
 
   // Info ↔ Daten (chosen 2026-11-24, "Untergrund blendet mit"): the light
@@ -153,9 +165,20 @@ export default function SpotDetail() {
     return () => window.clearTimeout(timer);
   }, [loading, spotLng, spotLat]);
 
-  // From a spot page the back arrow always returns to the landing page,
-  // regardless of the active tab (Info/Daten) or how the visitor arrived.
-  const goBack = () => navigate("/");
+  // The back glyph returns to where the visitor came from — search results
+  // with their query and filters, the map, a region — and skips the Info/Daten
+  // tab switches made on this page. Until 2026-12-05 it always went to "/",
+  // which dropped the result list mid-comparison. A direct visit (shared
+  // link, new tab) has no in-app origin and still lands on the start page.
+  // Only history steps are used, never a URL taken from router state.
+  const goBack = () => {
+    const current = historyIndex();
+    if (entryIndex == null || current == null || entryIndex <= 0) {
+      navigate("/");
+      return;
+    }
+    navigate(-(Math.max(current - entryIndex, 0) + 1));
+  };
 
   if (loading) {
     return (
@@ -304,12 +327,21 @@ export default function SpotDetail() {
                     onExpandedChange={setDescriptionExpanded}
                   />
                   {/* Save, share, visited, trip, edit — under the text they
-                      act on, at every width (2026-12-05). Collapsed, the
-                      description takes what is left of the column and this
-                      row closes it flush with the gallery's bottom edge;
-                      expanded, the row simply follows the text. One copy,
-                      never a CSS-hidden second one (see SpotActions). */}
-                  <SpotActions spot={spot} spotId={spotId} className="mt-5" />
+                      act on, at every width, centred (2026-12-06). Collapsed
+                      on desktop the row stands in the middle of the space
+                      between the description's end and the gallery's bottom
+                      edge; `min-h-28` keeps that zone open, so a long text
+                      clips (with its fade) instead of pushing the row onto
+                      the gallery's foot. Expanded, the row simply follows the
+                      text. One copy, never a CSS-hidden second one (see
+                      SpotActions). */}
+                  <div
+                    className={`mt-5 flex justify-center ${
+                      descriptionExpanded ? "" : "lg:mt-0 lg:min-h-28 lg:flex-1 lg:items-center"
+                    }`}
+                  >
+                    <SpotActions spot={spot} spotId={spotId} className="justify-center" />
+                  </div>
                 </section>
 
                 <div
@@ -326,19 +358,20 @@ export default function SpotDetail() {
                 </div>
 
                 {/* Profile column, running the gallery's full height on
-                    desktop (2026-12-05): the safety notices head it, the
-                    level/water/bottom/wind facts and the facilities hang from
-                    its foot, so the facilities end flush with the gallery. */}
+                    desktop: safety notices, the level/water/bottom/wind facts
+                    and the facilities stand in it with equal space around
+                    and between them (2026-12-06, `justify-evenly`; before,
+                    the facts and facilities hung from the foot and left a
+                    hole under the notices). */}
                 <aside
                   aria-label={t("spot.profileSection")}
-                  className="order-2 flex min-w-0 flex-col gap-6 lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
+                  className="order-2 flex min-w-0 flex-col gap-6 lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:justify-evenly lg:self-start"
                 >
                   <SpotConditionHints spot={spot} forecast={forecastSummary} inset={false} className="" />
                   <SpotProfileCard
                     spot={spot}
                     bestSeason={bestSeason}
                     facilities={facilities}
-                    className="lg:flex-1"
                   />
                 </aside>
                   {spot.coords ? (

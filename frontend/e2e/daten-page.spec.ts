@@ -251,7 +251,7 @@ async function mockApi(page: Page, photos: CommunityImage[] = [], withWeatherFie
   }
 }
 
-test("Galeriebilder werden vor dem Öffnen geladen und liegen im ersten Overlay-Frame bereit", async ({ page }) => {
+test("Galerie lädt nur das sichtbare Foto und wärmt das nächste erst beim Griff zu den Pfeilen", async ({ page }) => {
   const photos: CommunityImage[] = [1, 2].map((id) => ({
     id: `gallery-${id}`,
     url: `/media/gallery-${id}.svg`,
@@ -274,8 +274,16 @@ test("Galeriebilder werden vor dem Öffnen geladen und liegen im ersten Overlay-
   await mockApi(page, photos);
   await page.goto("/spot/test/info");
   await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
+  const tileImage = page.locator(".spot-media-frame img");
+  await tileImage.scrollIntoViewIfNeeded();
+  await expect(tileImage).toHaveJSProperty("complete", true);
+  // Review F2 (2026-12-05): every photo used to be preloaded on mount, which
+  // cost several MB of off-screen originals on the first visit.
+  expect([...requested].some((url) => url.includes("gallery-2"))).toBe(false);
+
+  // Reaching for the arrows warms the photo that comes next.
+  await page.getByRole("button", { name: "Nächstes Bild" }).focus();
   await expect.poll(() => requested.size).toBe(2);
-  await expect(page.locator(".spot-media-frame img")).toHaveJSProperty("complete", true);
 
   await page.getByRole("button", { name: "Fotogalerie öffnen" }).click();
   await expect(page.getByRole("heading", { name: "Fotogalerie" })).toBeVisible();
@@ -403,6 +411,77 @@ test("Spot-Karte zeigt die Standardkarte mit bloßen Glyphen als Bedienelementen
   await map.getByRole("button", { name: "Kartenquellen anzeigen" }).click();
   await expect(map.getByRole("complementary", { name: "Kartenquellen" })).toContainText("OpenFreeMap");
   await expect(map.getByRole("complementary", { name: "Kartenquellen" })).toContainText("OpenStreetMap");
+});
+
+test("Spot-Karte zoomt gesperrt per Zwei-Finger-Pinch, ohne den Vollbildmodus zu öffnen", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Touch-Pinch nur im Handy-Profil");
+  await mockMapTiles(page);
+  const map = await openLocator(page);
+  const root = map.locator(".swd-locator-map");
+  await expect(root).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
+  await expect(root).toHaveCSS("touch-action", "pan-x pan-y");
+  const box = (await root.boundingBox())!;
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  const before = Number(await root.getAttribute("data-current-zoom"));
+
+  // Real touch input (synthetic TouchEvents miss the browser's own handling).
+  const cdp = await page.context().newCDPSession(page);
+  const fingers = (gap: number) => [
+    { x: cx - gap, y: cy, id: 0 },
+    { x: cx + gap, y: cy, id: 1 },
+  ];
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(20) });
+  for (const gap of [30, 45, 60, 80]) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(gap) });
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+
+  // Spread 4× → two zoom levels in; the page is not zoomed and no fullscreen opens.
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeGreaterThan(before + 1.5);
+  await expect(root).toHaveAttribute("data-fullscreen", "false");
+  expect(await page.evaluate(() => window.visualViewport?.scale ?? 1)).toBeCloseTo(1, 2);
+});
+
+test("Spot-Karte zoomt gesperrt per Trackpad-Pinch, das Mausrad scrollt weiter die Seite", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Trackpad und Mausrad nur auf dem Desktop");
+  await mockMapTiles(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const map = await openLocator(page);
+  const root = map.locator(".swd-locator-map");
+  await expect(root).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
+  await expect(root).toHaveAttribute("data-map-active", "false");
+  // Locked, the browser keeps one-finger scrolling but leaves the pinch to the map.
+  await expect(root).toHaveCSS("touch-action", "pan-x pan-y");
+
+  const box = await root.boundingBox();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  const before = Number(await root.getAttribute("data-current-zoom"));
+
+  // A trackpad pinch arrives as wheel + ctrlKey. It zooms the map, and the
+  // page itself is not zoomed (the event is taken).
+  const taken = await root.evaluate((element) => {
+    const event = new WheelEvent("wheel", { deltaY: -120, ctrlKey: true, bubbles: true, cancelable: true, clientX: element.getBoundingClientRect().left + 100, clientY: element.getBoundingClientRect().top + 100 });
+    element.querySelector("button[aria-label]")!.dispatchEvent(event);
+    return event.defaultPrevented;
+  });
+  expect(taken).toBe(true);
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeGreaterThan(before + 0.3);
+  await expect(root).toHaveAttribute("data-map-active", "false");
+
+  // Pinching out zooms back.
+  const zoomed = Number(await root.getAttribute("data-current-zoom"));
+  await page.keyboard.down("Control");
+  await page.mouse.wheel(0, 120);
+  await page.keyboard.up("Control");
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeLessThan(zoomed - 0.3);
+
+  // A plain wheel stays the page's: it scrolls, the map keeps its zoom.
+  const settled = Number(await root.getAttribute("data-current-zoom"));
+  const scrollBefore = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrollBefore + 50);
+  expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(settled, 3);
 });
 
 test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Details", async ({ page }) => {
@@ -642,6 +721,22 @@ test("Daten-Seite zeigt Meteogramm und Ausblick", async ({ page }) => {
   await expect(page.locator("#spot-meteogram-scroll [data-forecast-day]")).toHaveCount(10);
 });
 
+test("Offene Daten-Seite kennzeichnet den Forecast nach Ablauf", async ({ page }) => {
+  const start = Date.parse("2026-09-05T08:30:00Z");
+  await page.clock.install({ time: start });
+  await mockApi(page);
+  await page.route("**/spots/test/forecast?*", (route) =>
+    route.fulfill({ json: { ...forecast, valid_until: new Date(start + 60_000).toISOString() } }),
+  );
+  await page.goto("/spot/test/daten");
+  await expect(page.getByRole("group", { name: "Meteogramm — Zeitpunkt wählen" })).toBeVisible();
+  await expect(page.getByText("Ältere Vorhersage", { exact: false })).toHaveCount(0);
+  await page.clock.fastForward(60_000);
+  const notice = page.getByText("Ältere Vorhersage", { exact: false });
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText("Europe/Berlin");
+});
+
 test("Daten-Seite kennzeichnet den kostenlosen Meeresspiegel-Fallback eindeutig", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await mockApi(page);
@@ -725,8 +820,8 @@ test("Info-Locator bleibt statisch und nutzt genau einen schlanken Forecast-Abru
   await locatorRegion.evaluate((element) => element.scrollIntoView({ block: "center" }));
   await expect(page.locator(".swd-locator-map")).toBeVisible();
   await expect(page.locator(".swd-locator-map [data-observation-type]")).toHaveCount(0);
-  // The spot carries a ring with the forecast's current wind (dir 247 → WSW),
-  // the arrowhead on the upwind side; the button names it for screen readers.
+  // The spot carries the inflow fan of the forecast's current wind (dir 247 →
+  // WSW) on the upwind side; the button names it for screen readers.
   const spotMark = page.locator(".swd-locator-spot");
   await expect(spotMark.locator(".swd-locator-wind")).toHaveCount(1);
   await expect(spotMark.locator(".swd-locator-wind")).toHaveCSS("transform", /matrix/);
@@ -777,7 +872,7 @@ test("Info-Hinweise bleiben auf kleinen Displays ohne Seitenüberlauf lesbar", a
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("Aktionen unter der Beschreibung, Hinweise oben im Profil, Ausstattung bündig mit der Galerie", async ({ page }) => {
+test("Aktionen mittig unter der Beschreibung, Profilspalte gleichmäßig verteilt", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockApi(page);
   // From `lg` the collapsed description takes whatever height the column has
@@ -832,23 +927,26 @@ test("Aktionen unter der Beschreibung, Hinweise oben im Profil, Ausstattung bün
   await expect(facilityTable.getByText("Camping")).toHaveCount(0);
   await expect(facilityTable.getByText("Direkt am Deich")).toHaveCount(0);
 
-  // Bottom up: facilities flush with the gallery's foot, the specs directly
-  // above them, the safety notices above the specs.
+  // Evenly spaced (2026-12-06): notices, then the specs, then the facilities,
+  // all inside the gallery's height with room above, between and below.
   const level = profile.getByText("Level", { exact: true });
   const [tableBox, levelBox, hintsBox] = await Promise.all([
     facilityTable.boundingBox(), level.boundingBox(), hintsCard.boundingBox(),
   ]);
   const galleryBottom = collapsedGallery!.y + collapsedGallery!.height;
-  expect(Math.abs(tableBox!.y + tableBox!.height - galleryBottom)).toBeLessThanOrEqual(2);
-  expect(levelBox!.y).toBeLessThan(tableBox!.y);
+  expect(hintsBox!.y).toBeGreaterThan(collapsedGallery!.y + 2);
   expect(hintsBox!.y + hintsBox!.height).toBeLessThanOrEqual(levelBox!.y);
+  expect(levelBox!.y).toBeLessThan(tableBox!.y);
+  expect(tableBox!.y + tableBox!.height).toBeLessThan(galleryBottom - 2);
 
-  // Collapsed, the action row closes the description column on the gallery's
-  // bottom edge; it sits below the text.
-  const description = details.getByText(/Ein vielseitiger Küstenspot/);
-  const [descriptionBox, actionsBox] = await Promise.all([description.boundingBox(), favorite.boundingBox()]);
-  expect(actionsBox!.y).toBeGreaterThanOrEqual(descriptionBox!.y + descriptionBox!.height - 1);
-  expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
+  // Collapsed, the action row stands centred under the description, halfway
+  // between the text block's end ("Mehr anzeigen") and the gallery's foot.
+  const [moreBox, actionsBox, detailsBox] = await Promise.all([more.boundingBox(), favorite.boundingBox(), details.boundingBox()]);
+  const row = details.locator(".spot-actions-row");
+  const rowBox = (await row.boundingBox())!;
+  const rowMid = actionsBox!.y + actionsBox!.height / 2;
+  expect(Math.abs(rowMid - (moreBox!.y + moreBox!.height + galleryBottom) / 2)).toBeLessThanOrEqual(3);
+  expect(Math.abs(rowBox.x + rowBox.width / 2 - (detailsBox!.x + detailsBox!.width / 2))).toBeLessThanOrEqual(2);
 
   await more.click();
   const less = details.getByRole("button", { name: "Weniger anzeigen" });
@@ -1055,6 +1153,27 @@ test("Beim Runterscrollen bleibt oben links ein Zurück-Pfeil, auf Info und Date
   await expect(page).toHaveURL(/\/$/);
 });
 
+test("Zurück-Pfeil führt zur Suche mit Query zurück, auch nach einem Tab-Wechsel", async ({ page }) => {
+  await mockApi(page);
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/search/, (route) => route.fulfill({ json: {
+    resolved: "entities",
+    regionen: [],
+    spots: [{ id: "test", slug: "test", name: "Alcyons", location: { lat: 54.4, lon: 10.2 }, sports: ["kitesurf"], score: 0.8 }],
+    treffer: 1,
+  } }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/search?q=Alcyons&sport=kitesurf");
+  await page.getByRole("link", { name: /Alcyons/ }).first().click();
+  await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
+  await page.getByRole("tab", { name: "Daten" }).click();
+  // The canonical slug replaces "test" with "laboe", and the Windmonate
+  // module writes its selection into the query: both are replaces.
+  await expect(page).toHaveURL(/\/spot\/[^/]+\/daten/);
+  await page.locator("[data-page-back]").click();
+  // Back to the result list with its query, not to "/" (review F3, 2026-12-05).
+  await expect(page).toHaveURL(/\/search\?q=Alcyons&sport=kitesurf$/);
+});
+
 test("Änderung vorschlagen: beschriftete Felder, Senden bleibt bei kleiner Höhe erreichbar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await mockApi(page);
@@ -1127,6 +1246,45 @@ test("Antworten sind nur eingerückt, ohne Thread-Linie, und die Aktionszeile bl
       expect(row, `meta row at ${width}px`).toBeLessThanOrEqual(56);
     }
   }
+});
+
+test("Eigener Kommentar: Löschen klappt sofort zu und kommt bei einer Ablehnung zurück", async ({ page }) => {
+  await mockApi(page);
+  let refuse = true;
+  let deleted = false;
+  // Like the real server, the list no longer carries the comment once the
+  // delete went through (the page reloads the list after a change).
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/spots\/test\/tips$/, (route) => route.fulfill({ json: { items: deleted ? [] : [
+    { id: "own1", body: "Parkplatz am Nordende ist morgens frei.", title: null, author_name: "Ich", created_at: new Date().toISOString(), parent_id: null, upvotes: 0, viewer_is_author: true },
+  ] } }));
+  await page.route(/\/community\/comments\/tip\/own1(\?.*)?$/, async (route) => {
+    if (route.request().method() !== "DELETE") return route.fallback();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    return refuse
+      ? route.fulfill({ status: 409, json: { detail: "Kommentar hat Antworten." } })
+      : (deleted = true, route.fulfill({ status: 204, body: "" }));
+  });
+  await page.goto("/spot/test/info");
+  const text = page.getByText("Parkplatz am Nordende ist morgens frei.");
+  await expect(text).toBeVisible();
+
+  const remove = async () => {
+    await page.getByRole("button", { name: "Weitere Aktionen" }).click();
+    await page.getByRole("menuitem", { name: "Löschen" }).click();
+    await page.getByRole("button", { name: "Ja, löschen" }).click();
+  };
+
+  // Refused: the row folds away at once, then unfolds with the reason.
+  await remove();
+  await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(1);
+  await expect(page.getByRole("alert").filter({ hasText: "Antworten" })).toBeVisible();
+  await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(0);
+  await expect(text).toBeVisible();
+
+  // Accepted: the row stays gone.
+  refuse = false;
+  await remove();
+  await expect(text).toHaveCount(0);
 });
 
 test("Der Daten-Tab lässt sich für die Welle auslegen", async ({ page }) => {

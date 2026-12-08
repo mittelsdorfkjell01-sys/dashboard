@@ -1,0 +1,286 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "bretagne",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "slug": "plovan-ru-vein",
+        "name": "Plovan – Plage de Ru Vein",
+        "location": [
+          -4.3759918,
+          47.9086331
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "toilet": {
+            "available": true,
+            "note": "Toiletten laut amtlichem Badeprofil."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Plage de Plovan",
+            "Ru Vein",
+            "Ruvein",
+            "Rue Veïn"
+          ],
+          "description": "Ru Vein ist der südliche Zugang zum langen Strand von Plovan in der Bucht von Audierne. Atlantische Dünung trifft hier auf eine offene Sandküste mit einem Kieswall oberhalb des Strandes. Bei Ebbe liegt mehr Sand frei. Eine Straße führt von Plovan zum Strand und zum saisonalen Rettungsposten.",
+          "description_en": "Ru Vein is the southern access to the long Plovan beach in Audierne Bay. Atlantic swell reaches this open sandy coast, with a shingle ridge above the beach. More sand is exposed at low tide. A road from Plovan leads to the beach and its seasonal lifeguard station.",
+          "safety_notice": "Zwischen den Sandbänken können seewärtige Strömungen entstehen. Bei auflaufendem Wasser reicht die Brandung näher an den Kieswall. Die Préfecture maritime de l’Atlantique verlangt Abstand zur markierten Badezone. Vor dem Einstieg Strömung, Rückweg und die Beflaggung am Rettungsposten prüfen.",
+          "safety_notice_en": "Rip currents can form between the sandbanks. On the incoming tide, surf reaches closer to the shingle ridge. The Préfecture maritime de l’Atlantique requires board users to stay clear of the marked bathing zone. Check the current, your exit and the flags at the lifeguard station before entering."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/0/08/Plovan_02_Cordon_de_galets_de_la_Baie_d%27Audierne_entre_Kerbinigou_et_Ru_Vein.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plovan_02_Cordon_de_galets_de_la_Baie_d%27Audierne_entre_Kerbinigou_et_Ru_Vein.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Moreau.henri",
+          "delivery": "hotlinked",
+          "width": 3072,
+          "height": 2304,
+          "focal": {
+            "x": 31,
+            "y": 41
+          },
+          "focal_mobile": {
+            "x": 31,
+            "y": 43
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:18:04+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.plovan.bzh/decouvrir-plovan/balades-et-idees-de-sorties/",
+          "title": "Balades et idées de sorties",
+          "publisher": "Ville de Plovan",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Badeabschnitt Ru Vein am Strand von Plovan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.plovan.bzh/decouvrir-plovan/balades-et-idees-de-sorties/",
+          "title": "Balades et idées de sorties",
+          "publisher": "Ville de Plovan",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Sandstrand mit Kieswall.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.plovan.bzh/decouvrir-plovan/balades-et-idees-de-sorties/",
+          "title": "Balades et idées de sorties",
+          "publisher": "Ville de Plovan",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Atlantikküste in der Bucht von Audierne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.plovan.bzh/decouvrir-plovan/balades-et-idees-de-sorties/",
+          "title": "Balades et idées de sorties",
+          "publisher": "Ville de Plovan",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Gemeinde beschreibt den langen Strand als Ort für Boardsport.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.plovan.bzh/decouvrir-plovan/balades-et-idees-de-sorties/",
+          "title": "Balades et idées de sorties",
+          "publisher": "Ville de Plovan",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Ru Vein und Plage de Plovan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.plovan.bzh/decouvrir-plovan/balades-et-idees-de-sorties/",
+          "title": "Balades et idées de sorties",
+          "publisher": "Ville de Plovan",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Offener Strand, Kieswall und Sand bei Ebbe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.plovan.bzh/decouvrir-plovan/balades-et-idees-de-sorties/",
+          "title": "Balades et idées de sorties",
+          "publisher": "Ville de Plovan",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Offener Strand, Kieswall und Sand bei Ebbe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.plovan.bzh/decouvrir-plovan/balades-et-idees-de-sorties/",
+          "title": "Balades et idées de sorties",
+          "publisher": "Ville de Plovan",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Kieswall oberhalb der bei Ebbe freiliegenden Sandfläche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.plovan.bzh/decouvrir-plovan/balades-et-idees-de-sorties/",
+          "title": "Balades et idées de sorties",
+          "publisher": "Ville de Plovan",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Kieswall oberhalb der bei Ebbe freiliegenden Sandfläche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.destination-paysbigouden.com/a-voir-a-faire/activites/plage-de-ru-vein-plovan-fr-5773070/",
+          "title": "Plage de Ru Vein",
+          "publisher": "Destination Pays Bigouden",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Im offiziellen Routenplaner 47.9086331, −4.3759918. Strandzugang von Plovan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.destination-paysbigouden.com/a-voir-a-faire/activites/plage-de-ru-vein-plovan-fr-5773070/",
+          "title": "Plage de Ru Vein",
+          "publisher": "Destination Pays Bigouden",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Zugang und Wache in der Saison.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.destination-paysbigouden.com/a-voir-a-faire/activites/plage-de-ru-vein-plovan-fr-5773070/",
+          "title": "Plage de Ru Vein",
+          "publisher": "Destination Pays Bigouden",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Zugang und Wache in der Saison.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://baignades.sante.gouv.fr/baignades/consultSite.do?annee=2026&dptddass=029&impression=yes&isite=029001935&modeDetailImp=1&plv=no&site=029001935",
+          "title": "Ru Vein 2026",
+          "publisher": "Ministère chargé de la santé",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Toiletten gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://baignades.sante.gouv.fr/baignades/consultSite.do?annee=2026&dptddass=029&impression=yes&isite=029001935&modeDetailImp=1&plv=no&site=029001935",
+          "title": "Ru Vein 2026",
+          "publisher": "Ministère chargé de la santé",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Markierung und Rettungsposten am saisonal überwachten Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://baignades.sante.gouv.fr/baignades/consultSite.do?annee=2026&dptddass=029&impression=yes&isite=029001935&modeDetailImp=1&plv=no&site=029001935",
+          "title": "Ru Vein 2026",
+          "publisher": "Ministère chargé de la santé",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Markierung und Rettungsposten am saisonal überwachten Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/arretes/1364376042-1985-0724.pdf#page=2",
+          "title": "Arrêté concernant le littoral de la baie d’Audierne",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Art. 2, 3 und 6 nennen das Surfen an der Küste und das Ausschließen von Sportgerät aus der markierten Badezone in Ruvein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/arretes/1364376042-1985-0724.pdf#page=2",
+          "title": "Arrêté concernant le littoral de la baie d’Audierne",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Art. 2, 3 und 6 nennen das Surfen an der Küste und das Ausschließen von Sportgerät aus der markierten Badezone in Ruvein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.begoodnride.bzh/spots",
+          "title": "Site Plovan",
+          "publisher": "BeGoodnRide",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Weitläufiger offener Wellenabschnitt der Audierne-Bucht mit eigenem Plovan-Zugang und lokalem Sportbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.begoodnride.bzh/spots",
+          "title": "Site Plovan",
+          "publisher": "BeGoodnRide",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Wellenbedingungen für Boardsport im Plovan-Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.begoodnride.bzh/spots",
+          "title": "Site Plovan",
+          "publisher": "BeGoodnRide",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Lokale Schule beschreibt Baïnes im Abschnitt und getrennte Zonen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.begoodnride.bzh/spots",
+          "title": "Site Plovan",
+          "publisher": "BeGoodnRide",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Lokale Schule beschreibt Baïnes im Abschnitt und getrennte Zonen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://bzhsurfschool.com/les-spots/",
+          "title": "Penhors – Plovan",
+          "publisher": "BZH Surf School",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Surfschule belegt Wellenreiten am Strand von Plovan, Kurse weiter nördlich bei Palud Gronval.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovan_02_Cordon_de_galets_de_la_Baie_d%27Audierne_entre_Kerbinigou_et_Ru_Vein.JPG",
+          "title": "Cordon de galets vu de Ru Vein",
+          "publisher": "Wikimedia Commons / Moreau.henri",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Blick von Ru Vein auf den Nordabschnitt des Strandes. CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Plovan_02_Cordon_de_galets_de_la_Baie_d%27Audierne_entre_Kerbinigou_et_Ru_Vein.JPG",
+          "title": "Cordon de galets vu de Ru Vein",
+          "publisher": "Wikimedia Commons / Moreau.henri",
+          "checked_at": "2026-12-05T03:19:37+01:00",
+          "note": "Freigabe unter CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

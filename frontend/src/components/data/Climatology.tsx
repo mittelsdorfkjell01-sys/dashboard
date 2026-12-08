@@ -1,10 +1,11 @@
 import Segmented from "../ui/Segmented";
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent, type RefObject } from "react";
 import type { WindClimatologyRead, WindClimatologySection, WindWindowKey } from "../../lib/api";
 import { useWindClimatology } from "../../lib/hooks";
 import { InfoIcon } from "../../lib/icons";
 import type { Spot } from "../../lib/types";
 import { windColor } from "../../lib/windScale";
+import { useSiteTheme } from "../../lib/theme";
 import YearRangeSlider from "./YearRangeSlider";
 import { t } from "i18next";
 import { intlLocale, pick as pickLocale } from "../../lib/i18n/locale";
@@ -312,6 +313,88 @@ export default function Climatology({ spot }: { spot: Spot }) {
 
 // --- Raster: 12 months × 4 quarters ---------------------------------------
 
+/** "#rrggbb" or "rgb(r, g, b)" → [r, g, b], or null for anything else. */
+export function parseRgb(value: string): [number, number, number] | null {
+  const text = value.trim();
+  const hex = text.match(/^#([0-9a-f]{6})$/i)?.[1];
+  if (hex) return [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)) as [number, number, number];
+  const rgb = text.match(/^rgba?\(\s*(\d+)[,\s]+(\d+)[,\s]+(\d+)/i);
+  return rgb ? [Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] : null;
+}
+
+function relativeLuminance([r, g, b]: [number, number, number]): number {
+  const lin = (c: number) => {
+    const v = c / 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+}
+
+function contrastRatio(a: [number, number, number], b: [number, number, number]): number {
+  const [hi, lo] = [relativeLuminance(a), relativeLuminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/** Close enough to the cell's `color-mix(in oklab, …)` for a contrast check:
+ *  the margin in RASTER_MIN_CONTRAST covers the difference. */
+function mixRgb(a: [number, number, number], b: [number, number, number], share: number): [number, number, number] {
+  return a.map((c, i) => Math.round(c * share + b[i] * (1 - share))) as [number, number, number];
+}
+
+/** 4.5:1 is WCAG AA for the raster's small figures; 0.15 of headroom absorbs
+ *  the sRGB-vs-oklab difference of the estimate above. */
+const RASTER_MIN_CONTRAST = 4.65;
+
+export interface RasterPalette {
+  band: [number, number, number];
+  ink: [number, number, number];
+  page: [number, number, number];
+}
+
+/**
+ * How deep the raster colour may go and which figure colour each depth gets.
+ * Mid tones of a window hue can sit where neither the dark ink nor the light
+ * page colour reaches 4.5:1 (axe on 2026-12-05: 3.65:1 on 15–20 kn), so the
+ * depth scale stops before the first such tone. The order of the tones — and
+ * with it the reading "deeper = more" — stays intact; only the top end is
+ * compressed for hues that need it.
+ */
+export function rasterInkScale(hex: string, palette: RasterPalette, floor = 14): {
+  maxMix: number;
+  inkFor: (mix: number) => "ink" | "page";
+} {
+  const hue = parseRgb(hex);
+  const best = (mix: number) => {
+    const ground = hue ? mixRgb(hue, palette.band, mix / 100) : palette.band;
+    const ink = contrastRatio(palette.ink, ground);
+    const page = contrastRatio(palette.page, ground);
+    return ink >= page ? { key: "ink" as const, ratio: ink } : { key: "page" as const, ratio: page };
+  };
+  let maxMix = floor;
+  for (let mix = floor + 1; mix <= 100; mix += 1) {
+    if (best(mix).ratio < RASTER_MIN_CONTRAST) break;
+    maxMix = mix;
+  }
+  return { maxMix, inkFor: (mix) => best(mix).key };
+}
+
+/** The raster's resolved theme colours, read where the raster renders (so a
+ *  theme switch or a scoped token override is honoured). Null until read. */
+function useRasterPalette(ref: RefObject<HTMLElement | null>): RasterPalette | null {
+  const theme = useSiteTheme();
+  const [palette, setPalette] = useState<RasterPalette | null>(null);
+  useLayoutEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const style = getComputedStyle(node);
+    const band = parseRgb(style.getPropertyValue("--sw-band"));
+    const ink = parseRgb(style.getPropertyValue("--sw-ink"));
+    const page = parseRgb(style.getPropertyValue("--sw-page"));
+    setPalette(band && ink && page ? { band, ink, page } : null);
+  }, [ref, theme]);
+  return palette;
+}
+
 function Raster({
   sections, values, unit, hex, windowKey, current, today, onPick,
 }: {
@@ -328,6 +411,9 @@ function Raster({
   const min = valid.length ? Math.min(...valid) : 0;
   const max = valid.length ? Math.max(...valid) : 0;
   const quarters = sections.slice(0, 4);
+  const rasterRef = useRef<HTMLDivElement | null>(null);
+  const palette = useRasterPalette(rasterRef);
+  const scale = useMemo(() => (palette ? rasterInkScale(hex, palette) : null), [hex, palette]);
 
   // One tab stop for all 48 cells: arrows move by month (←/→) and quarter (↑/↓).
   const onKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -348,9 +434,15 @@ function Raster({
     if (!section) return <span key={`empty-${index}`} />;
     // Colour depth from the year's lowest to its highest value in this window.
     const share = value == null ? 0 : max > min ? (value - min) / (max - min) : 1;
-    const mix = value == null ? 0 : Math.round(14 + share * 86);
-    // Dark figures on the light yellow of 20–30 kn once it is saturated.
-    const ink = value == null ? "var(--sw-muted)" : windowKey === "20_30" && mix > 45 ? "var(--sw-page)" : mix < 30 ? "var(--sw-ink-soft)" : "var(--sw-ink)";
+    // With the theme colours known, depth stops where the figures would drop
+    // below 4.5:1 and each cell takes the better-reading figure colour.
+    const mix = value == null ? 0 : Math.round(14 + share * ((scale?.maxMix ?? 100) - 14));
+    const ink = value == null
+      ? "var(--sw-muted)"
+      : scale
+        ? scale.inkFor(mix) === "page" ? "var(--sw-page)" : "var(--sw-ink)"
+        // Before the colours are read (first layout pass, tests): the former rule.
+        : windowKey === "20_30" && mix > 45 ? "var(--sw-page)" : mix < 30 ? "var(--sw-ink-soft)" : "var(--sw-ink)";
     const number = value == null ? "–" : unit === "hours" ? value.toFixed(1).replace(".", decimalSep()) : value > 0 && value < 1 ? value.toFixed(1).replace(".", decimalSep()) : Math.round(value);
     const isCurrent = index === current;
     return (
@@ -387,6 +479,7 @@ function Raster({
   return (
     <div>
       <div
+        ref={rasterRef}
         data-wind-raster
         role="group"
         aria-label={t("climate.rasterLabel", { unit: unit === "percent" ? t("climate.percentOfDaylight") : t("climate.hoursPerDay") })}

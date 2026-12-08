@@ -461,9 +461,10 @@ def public_payload(snapshot):
     data["models"] = []
     data["product"] = "Surfwinddata Forecast"
     data["updated_at"] = snapshot.generated_at.isoformat()
+    data["valid_until"] = snapshot.valid_until.isoformat()
     data["confidence_note"] = "Berechneter Forecast mit modellabhängiger Unsicherheit."
     data["attributions"] = snapshot.attributions
-    data["stale"] = snapshot.valid_until < datetime.now(timezone.utc)
+    data["stale"] = snapshot.valid_until <= datetime.now(timezone.utc)
     if data["stale"]:
         data["availability"] = {
             key: "available_stale" if value == "available" else value

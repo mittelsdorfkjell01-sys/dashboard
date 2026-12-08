@@ -66,3 +66,75 @@
   am Strand und südwärts gerichtete Strömung. Die Kitezulassung am konkreten
   Strandabschnitt ist noch offen.
   [Sicherheitsprofil](https://www.valencia.es/documents/20142/31897641/20250417%2BProyecto%2Bdel%2BPlan%2Bde%2BSeguridad%2By%2BSalvamento%2Bde%2BPlayas%2Bde%2BValencia.pdf/0dd11dbe-6cc5-513c-4319-644531ffa7d6?t=1744886357357#page=17)
+- **Saint-Jean-de-Luz – Lafiténia**, `cf7f63f2-372c-401e-83b5-fe0d835333af`,
+  21 Feldbelege. Der Spotführer belegt die lange Rechte und die kürzere Linke.
+  Sicherheitshinweise behandeln tideabhängig überdeckte Felsen und Andrang.
+  Der Duplikat-Check meldete Erromardie in 1.335 m Entfernung. Strand und
+  Reefbreak sind eigenständig. Die Ausnahme steht im Audit.
+  [Rechercheakte](saint-jean-de-luz-lafitenia.json)
+- **Saint-Jean-de-Luz – Plage de Mayarco**, `589aab5f-c3fd-4b31-ad6c-558e4d60f57f`,
+  17 Feldbelege. Eigener Strand und Einstieg mit Riffplatte zwischen Lafiténia
+  und Cénitz. Die Abstände zu Lafiténia (455 m) und Erromardie (1.734 m)
+  wurden vor der Anlage geprüft und im Audit begründet. Der Entwurf hat
+  vorerst keine redaktionelle Einstufung.
+  [Rechercheakte](saint-jean-de-luz-mayarco.json)
+- **Crozon – Plage de la Palue**, `a1ee1260-17a7-486a-8ff7-3943afcd892a`,
+  22 Feldbelege. Die Akte unterscheidet den Surfstrand vom Badeverbot und
+  belegt Rückströmungen an wandernden Sandrinnen sowie die Notrufsäule.
+  Die Region Bretagne wurde über den Admin-Dienst angelegt.
+  [Rechercheakte](crozon-la-palue.json)
+- **Crozon – Plage de Goulien**, `c1b5e4cb-c664-4810-b973-e828a995a8bb`,
+  23 Feldbelege. Der Marker bezeichnet den Zugang im Süden der Bucht.
+  Der Strandbescheid 386-2026 schließt Surf, Kite und Windsurf während
+  der Aufsicht aus der markierten Badezone aus.
+  [Rechercheakte](crozon-plage-de-goulien.json)
+- **Belle-Île-en-Mer – Plage de Donnant**, `53a53888-1b74-42f8-a86f-d5e1ca47aa96`,
+  23 Feldbelege. Küstenzugänge über Bangor und Sauzon sind dokumentiert.
+  Der Sicherheitshinweis behandelt Brandung, den Rückweg bei auflaufendem
+  Wasser, sommerliche Aufsicht und örtliche Absperrungen am Kliff.
+  [Rechercheakte](belle-ile-en-mer-plage-de-donnant.json)
+- **Erdeven – Plage de Kerhillio**, `78ba3b0b-704f-48eb-872c-0518a2be33a0`,
+  30 Feldbelege. Der Marker liegt zwischen den uferseitigen Grenzpunkten
+  der Kitezone nahe Zugang 30. Der Erlass 2026-150 unterscheidet die
+  Kitezone 27–28 von der Mischzone 28–30 und regelt Sperrfenster um
+  bestimmte Hochwasser. Der Kiteclub warnt vor Rückströmung und Pfählen.
+  [Rechercheakte](erdeven-kerhillio.json)
+- **Guidel-Plages – Plage du Loc’h**, `f9f7405d-8a2b-4ba6-b620-adaf5afb7c9c`,
+  22 Feldbelege. Der allgemeine Listeneintrag wurde am eigenständigen
+  Surfstrand Loc’h verortet. Der Bescheid 2026_96 nennt Kite am Loc’h
+  von September bis Juni. Im Juli und August liegen die ausgewiesenen
+  Kitebereiche an La Falaise und Fort Bloqué.
+  [Rechercheakte](guidel-plages-plage-du-loch.json)
+- **Bénodet – Le Letty, Mer Blanche**, `ae7bb2c9-8671-4e61-9a6e-fb0188fe2cfe`,
+  28 Feldbelege. Die Akte unterscheidet die tideabhängige Lagune von
+  der Atlantikseite und belegt Strömung bei Groasguen, Trockenfallen und
+  markierte Brutbereiche. Das aktuelle Gebiet für freies Kiten ist offen.
+  [Rechercheakte](benodet-le-letty-mer-blanche.json)
+- **Saint-Briac-sur-Mer – Dame Jouanne**, `7917c9bb-2a6e-404a-beb0-449b22df5787`,
+  20 Feldbelege. Der Ort im Sprintplan liegt außerhalb der Bretagne. Der
+  namensgleiche dokumentierte Surfspot liegt vor Saint-Briac-sur-Mer.
+  Reefbreak, freiliegender Fels und Gezeitenzugang sind erfasst. Eine
+  redaktionelle Einstufung bleibt offen.
+  [Rechercheakte](saint-briac-sur-mer-dame-jouanne.json)
+- **Audierne – La Gamelle**, `d64f747f-bf29-47a8-a554-c90ede1906db`,
+  20 Feldbelege. Die Koordinaten zeigen den ungefähren Surfpeak vor
+  Trescadec. Die historische Seemarke Gamelle Ouest liegt an anderer
+  Stelle. Sicherheitshinweise behandeln das flache Riff bei
+  Niedrigwasser und die Hafenzufahrt. Das Headerfoto ist offen.
+  [Rechercheakte](audierne-la-gamelle.json)
+- **Guéthary – Parlementia**, `fc18ef59-2417-4a40-b3cb-7587922d7dd7`,
+  24 Feldbelege. Das Außenriff und die innere Sektion sind beschrieben.
+  Der Sicherheitshinweis behandelt den langen Paddelweg und mögliche
+  Sperren bei Überflutungsgefahr. Der Strand liegt auf der Grenze zu Bidart.
+  Die Ausnahme vom 2-km-Duplikat-Check für Mayarco (1.727 m) ist im Audit begründet.
+  [Rechercheakte](guethary-parlementia.json)
+- **Hendaye – Les Deux Jumeaux**. Das Tourismusbüro unterscheidet den
+  namensgleichen Pointbreak vom Casino-Beachbreak. Der veröffentlichte
+  Strandpunkt liegt östlich des im Strandbescheid begrenzten Surfsektors C.
+  Der aktuell nutzbare Zugang zum felsnahen Peak ist offen.
+  [Strandregelung](https://www.hendaye-tourisme.fr/plage-plaisance/infos-plages/)
+- **Cap de la Chèvre**. Die Gemeinde beschreibt das Kap als
+  Küstenabschnitt mit mehreren Stränden und einer Badesperre auf der
+  Westseite. Als eigenständiger Surfpoint ist der Listeneintrag noch
+  nicht eindeutig zuordenbar. La Palue ist bereits erfasst.
+  [Stadt Crozon](https://www.crozon.bzh/plage-et-greve/presentation-generale/)

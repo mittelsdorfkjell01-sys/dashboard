@@ -541,8 +541,10 @@ export default function MobileSearchSheet({
                   }
                   placeholder={t("search.wherePlaceholder")}
                   aria-label={t("search.wherePlaceholder")}
+                  aria-describedby={whereOnly ? undefined : "mobile-search-enter"}
                   className="search-plain w-full border-0 bg-transparent text-body text-ink outline-none ring-0 placeholder:text-muted focus:outline-none focus:ring-0"
                 />
+                {!whereOnly && <span id="mobile-search-enter" className="sr-only">{t("search.enterNext")}</span>}
                 </form>
                 <div className="mt-3">
                   {placeLoading ? (

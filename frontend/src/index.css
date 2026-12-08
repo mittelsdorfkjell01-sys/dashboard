@@ -570,6 +570,20 @@ html { -webkit-tap-highlight-color: transparent; }
   .hero-reel-gradient {
     background-image: linear-gradient(to bottom, #2A2420 0%, #241C17 50%, #161210 100%);
   }
+  /* White fade across the top of the hero, under the header bar (restored
+     2026-12-06 after its removal on 2026-12-05). The landing header's ink is
+     brand-dark on every photo (`.on-hero-ink`); this keeps a light field
+     behind the header row on any image and fades out before the bar's lower
+     edge, leaving the rest of the photo untouched. */
+  .hero-top-wash {
+    background-image: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.82) 0%,
+      rgba(255, 255, 255, 0.62) 38%,
+      rgba(255, 255, 255, 0.28) 70%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
   /* --- Landing ink -------------------------------------------------------
      The start page writes in the brand petrol — the same slate #2F475A the switch
      track uses — instead of the warm near-black the rest of the site keeps.
@@ -756,6 +770,39 @@ html { -webkit-tap-highlight-color: transparent; }
   .swd-drop { transform: none; }
 }
 
+/* Optimistic save (FavoriteButton, Variante A, 2026-12-07): the filled glyph
+   rises from the bottom inside the outline and drains back on a refusal. */
+.swd-fill-up { clip-path: inset(100% 0 0 0); transition: clip-path var(--sw-dur-slow) var(--sw-ease); }
+.swd-fill-up[data-on="true"] { clip-path: inset(0 0 0 0); }
+/* Optimistic check-in (VisitedButton): the ink disc grows from the centre,
+   the glyph turns white 90ms later, the same order as the drawn checkboxes. */
+.swd-grow-disc { transform: scale(0); transition: transform var(--sw-dur-base) var(--sw-ease); }
+.swd-grow-disc[data-on="true"] { transform: scale(1); }
+.swd-grow-glyph { transition: color var(--sw-dur-fast) var(--sw-ease); }
+.swd-grow-glyph[data-on="true"] { transition-delay: 90ms; }
+/* Optimistic removal (own comment): the row folds shut in 250ms and stays
+   folded until the server agrees; a refusal unfolds it again. */
+.swd-collapse { display: grid; grid-template-rows: 1fr; opacity: 1; transition: grid-template-rows 250ms var(--sw-ease), opacity var(--sw-dur-fast) var(--sw-ease); }
+.swd-collapse > * { min-height: 0; }
+.swd-collapse[data-gone="true"] { grid-template-rows: 0fr; opacity: 0; pointer-events: none; }
+.swd-collapse[data-gone="true"] > * { overflow: hidden; }
+/* A count that changes after a tap (UpvoteButton) rolls in from below. */
+.swd-count-in { display: inline-block; animation: swd-count-in var(--sw-dur-slow) var(--sw-ease); }
+@keyframes swd-count-in { from { opacity: 0; transform: translateY(60%); } to { opacity: 1; transform: none; } }
+/* A refused optimistic action: its one factual line falls in 6px. */
+.swd-drop-in { animation: swd-drop-in var(--sw-dur-base) var(--sw-ease); }
+@keyframes swd-drop-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .swd-fill-up, .swd-grow-disc { transition: opacity var(--sw-dur-fast) var(--sw-ease); }
+  .swd-fill-up { clip-path: none; opacity: 0; }
+  .swd-fill-up[data-on="true"] { opacity: 1; }
+  .swd-grow-disc { transform: none; opacity: 0; }
+  .swd-grow-disc[data-on="true"] { opacity: 1; }
+  .swd-drop-in, .swd-count-in { animation-name: swd-fade-only; }
+  .swd-collapse { transition: opacity var(--sw-dur-fast) var(--sw-ease); }
+  @keyframes swd-fade-only { from { opacity: 0; } to { opacity: 1; } }
+}
+
 /* Dialog chassis (ui/Modal): the scrim fades, the card grows from 0.96 and
    fades in over 200ms; closing takes 150ms and takes no taps. */
 .swd-modal { opacity: 0; transition: opacity var(--sw-dur-fast) var(--sw-ease); }
@@ -764,8 +811,16 @@ html { -webkit-tap-highlight-color: transparent; }
 .swd-modal[data-shown="true"] > [role="dialog"] { transform: none; transition-duration: var(--sw-dur-base); }
 .swd-modal:not([data-shown="true"]) { pointer-events: none; }
 .swd-modal[data-motion="fade"] > [role="dialog"] { transform: none; }
+/* Grows out of its trigger into the centre and back (Modal motion="origin",
+   the landing filter since 2026-12-06). Variables are set by Modal. */
+.swd-modal[data-motion="origin"] > [role="dialog"] {
+  transform: translate(var(--swd-origin-x, 0px), var(--swd-origin-y, 0px)) scale(var(--swd-origin-s, 0.96));
+  transform-origin: center;
+}
+.swd-modal[data-motion="origin"][data-shown="true"] > [role="dialog"] { transform: none; }
 @media (prefers-reduced-motion: reduce) {
-  .swd-modal > [role="dialog"] { transform: none; }
+  .swd-modal > [role="dialog"],
+  .swd-modal[data-motion="origin"] > [role="dialog"] { transform: none; }
 }
 
 /* Photo reveal (lib/useImageReveal): fades in and settles from 1.04 once
@@ -906,17 +961,24 @@ html { -webkit-tap-highlight-color: transparent; }
   .swd-switch-thumb, .swd-switch-thumb[data-on="true"] { transition: none; }
 }
 
-/* The burger menu as a drawer (2026-11-27, "Schublade mit Fotokopf"): the
-   panel slides in from the left over a dimmed page in 300 ms on the house
-   curve and out in 200 ms; while it leaves it takes no taps. Reduced motion:
-   it only fades. */
-.swd-drawer-panel { translate: -100% 0; transition: translate var(--sw-dur-slow) var(--sw-ease); }
-.swd-drawer-scrim { background: rgba(14, 17, 20, 0.42); opacity: 0; transition: opacity var(--sw-dur-slow) var(--sw-ease); }
-.swd-drawer[data-shown="true"] .swd-drawer-panel { translate: 0 0; }
-.swd-drawer[data-shown="true"] .swd-drawer-scrim { opacity: 1; }
-.swd-drawer[data-leaving="true"] .swd-drawer-panel,
-.swd-drawer[data-leaving="true"] .swd-drawer-scrim { transition-duration: var(--sw-dur-base); }
-.swd-drawer[data-leaving="true"] { pointer-events: none; }
+/* The burger menu as a panel at the burger (2026-12-06, replacing the
+   full-page drawer of 2026-11-27): it simply appears in place — a short fade
+   while it settles from 97% out of the burger's corner — and leaves faster;
+   while it leaves it takes no taps. Reduced motion: it only fades. */
+.swd-menu-pop {
+  opacity: 0;
+  scale: 0.97;
+  transform-origin: top right;
+  transition: opacity var(--sw-dur-fast) var(--sw-ease), scale var(--sw-dur-fast) var(--sw-ease);
+}
+.swd-menu-pop[data-shown="true"] { opacity: 1; scale: 1; }
+.swd-menu-pop[data-leaving="true"] { pointer-events: none; transition-duration: 120ms; }
+/* The burger folds into a cross while the menu is open: the outer lines
+   meet in the centre and turn, the middle one fades. */
+.swd-burger path { transform-box: view-box; transform-origin: 12px 12px; transition: transform var(--sw-dur-base) var(--sw-ease), opacity var(--sw-dur-fast) var(--sw-ease); }
+.swd-burger[data-open="true"] [data-line="top"] { transform: translateY(5px) rotate(45deg); }
+.swd-burger[data-open="true"] [data-line="mid"] { opacity: 0; }
+.swd-burger[data-open="true"] [data-line="bottom"] { transform: translateY(-5px) rotate(-45deg); }
 /* The photo head: darkened toward its foot, where the name or the welcome
    sits, so the white type reads on any part of the wave, with no shadow on
    the letters. */
@@ -924,29 +986,13 @@ html { -webkit-tap-highlight-color: transparent; }
 /* Spot vorschlagen: a dashed outline, an empty place to fill. */
 .swd-spot-tile { border: 1.5px dashed var(--sw-line); }
 .swd-spot-tile-mark { border: 1.5px solid var(--sw-line); }
-/* "B · Seite tritt zurück": the page behind the open drawer shrinks, rounds
-   its corners and sinks onto a dark ground (AccountMenu sets the class and
-   the scroll position; the drawer is out on data-receded="true"). Fixed bars
-   inside #root follow the transform for that moment. */
-.swd-page-recede-ground { position: fixed; inset: 0; z-index: -1; background: #0E1114; }
-.swd-page-recede {
-  background: var(--sw-page);
-  transform-origin: 50% calc(var(--recede-y, 0px) + 50vh);
-  clip-path: xywh(0 var(--recede-y, 0px) 100% 100vh round 0);
-  transition: transform var(--sw-dur-base) var(--sw-ease), clip-path var(--sw-dur-base) var(--sw-ease);
-}
-.swd-page-recede[data-receded="true"] {
-  transform: scale(0.92);
-  clip-path: xywh(0 var(--recede-y, 0px) 100% 100vh round 26px);
-  transition-duration: var(--sw-dur-slow);
-}
 /* The page you are on: a pale slate behind the row, its symbol in the
    accent. (Tailwind cannot fade a CSS-variable colour like bg-teal/10.) */
 .swd-menu-row[aria-current="page"] { background: color-mix(in srgb, var(--sw-teal) 11%, transparent); color: var(--sw-ink); font-weight: 500; }
 .swd-menu-row[aria-current="page"] svg { color: var(--sw-accent); }
 @media (prefers-reduced-motion: reduce) {
-  .swd-drawer-panel { translate: 0 0; opacity: 0; transition: opacity var(--sw-dur-fast) linear; }
-  .swd-drawer[data-shown="true"] .swd-drawer-panel { opacity: 1; }
+  .swd-menu-pop { scale: 1; transition: opacity var(--sw-dur-fast) linear; }
+  .swd-burger path { transition: none; }
 }
 
 /* Map pins (2026-11-28, "J · Ruhiger Punkt, lauter Tippunkt"), the same on

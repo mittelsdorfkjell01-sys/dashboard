@@ -12,12 +12,11 @@ type Item = { label: string; value: string };
 /**
  * The Info tab's profile column, beside the community gallery.
  *
- * Read from the foot up (2026-12-05): the facilities end flush with the
- * gallery's bottom edge, the four spec cards (level, water, bottom, best wind
- * direction) stand directly above them, and the safety notices — rendered by
- * the page above this card — head the column. From `lg` the card takes the
- * column height left under the notices and pushes its specs + facilities
- * block down with `mt-auto`, so the bottom edge holds at any gallery size.
+ * From `lg` the card dissolves (`lg:contents`): its blocks — best season,
+ * the four spec cards (level, water, bottom, best wind direction) and the
+ * facilities — become direct children of the page's profile column, which
+ * spaces them evenly with the safety notices above (2026-12-06). Before, the
+ * specs and facilities hung from the column's foot with `mt-auto`.
  *
  * "Beste Reisezeit" keeps its own block at the top of the card when the spot
  * has a climatology for it — it is a different kind of statement (a derived
@@ -47,7 +46,7 @@ export default function SpotProfileCard({
   if (items.length === 0 && !bestSeason && facilities.length === 0) return null;
 
   return (
-    <div className={`flex min-w-0 flex-col gap-4 ${className}`}>
+    <div className={`flex min-w-0 flex-col gap-4 lg:contents ${className}`}>
       {bestSeason && (
         <div className="min-w-0">
           <p className="text-caption font-medium uppercase tracking-caps text-muted">
@@ -68,8 +67,8 @@ export default function SpotProfileCard({
         </div>
       )}
 
-      {/* Specs and facilities, hung from the column's foot. */}
-      <div className="flex min-w-0 flex-col gap-6 lg:mt-auto">
+      {/* Specs and facilities; on `lg` both are spaced by the column. */}
+      <div className="flex min-w-0 flex-col gap-6 lg:contents">
         {/* Phones put the four facts side by side as one band of tiles, label
             over value: on a narrow screen the column is the whole page width,
             and four full-width rows cost four scroll-lengths for twelve words.
@@ -114,8 +113,7 @@ export default function SpotProfileCard({
           ))}
         </div>
 
-        {/* Facilities, the column's last block, flush with the gallery's
-            bottom edge. No frame, no fill, no rules between the rows — a
+        {/* Facilities, the column's last block. No frame, no fill, no rules between the rows — a
             heading and a list, standing on the page like the rest of the
             column (DESIGN.md, The No Tile Background Rule / The Earned Line
             Rule). Six amenities of the same kind need spacing to be read as

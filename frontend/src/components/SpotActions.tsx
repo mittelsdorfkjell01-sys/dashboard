@@ -28,7 +28,7 @@ export default function SpotActions({
 }) {
   const { t } = useTranslation();
   return (
-    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+    <div className={`spot-actions-row flex flex-wrap items-center gap-2 ${className}`}>
       <FavoriteButton spot={spot} />
       <ShareButton spot={spot} />
       {spotId && <VisitedButton spotId={spotId} />}

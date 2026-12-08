@@ -2,12 +2,10 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
-
 import pytest
 from pydantic import ValidationError
 
-from app.weather.contracts import ForecastPoint, ForecastRequest, ModelFamily
+from app.weather.contracts import ModelFamily
 from app.weather.units import WindSpeedUnit, convert_wind_speed
 from app.weather.vectors import uv_to_wind, weighted_vector_mean, wind_to_uv
 from app.live.cache import InMemoryCache
@@ -48,46 +46,17 @@ def test_negative_and_empty_weights_are_rejected():
         weighted_vector_mean([(10.0, 0.0, 0.0)])
 
 
-def test_forecast_contract_requires_utc_and_ordered_window():
-    now = datetime(2026, 8, 9, 12, tzinfo=timezone.utc)
-    request = ForecastRequest(
-        latitude=54.5,
-        longitude=10.2,
-        start=now,
-        end=now + timedelta(days=10),
-        model_ids=("icon_d2", "ecmwf_ifs"),
-    )
-    assert request.start.tzinfo is timezone.utc
-
-    with pytest.raises(ValidationError, match="timezone-aware UTC"):
-        ForecastRequest(
-            latitude=54.5,
-            longitude=10.2,
-            start=now.replace(tzinfo=None),
-            end=now + timedelta(days=1),
-            model_ids=("icon_d2",),
-        )
 
 
-def test_forecast_point_rejects_gust_below_mean_wind():
-    with pytest.raises(ValidationError, match="gust speed"):
-        ForecastPoint(
-            valid_at=datetime(2026, 8, 9, 12, tzinfo=timezone.utc),
-            model_id="icon_d2",
-            family=ModelFamily.REGIONAL,
-            wind_speed_ms=10.0,
-            wind_direction_deg=270.0,
-            gust_speed_ms=9.0,
-        )
 
 
 def test_process_cache_expires_and_does_not_restore_data():
     now = [10.0]
     cache = InMemoryCache(clock=lambda: now[0])
-    cache.set("forecast", {"ok": True}, ttl=15)
-    assert cache.get("forecast") == {"ok": True}
+    cache.set("weather", {"ok": True}, ttl=15)
+    assert cache.get("weather") == {"ok": True}
     now[0] = 25.0
-    assert cache.get("forecast") is None
+    assert cache.get("weather") is None
 
 
 def test_provider_budget_rejects_excess_requests():

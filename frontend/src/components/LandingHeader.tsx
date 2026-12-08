@@ -24,9 +24,11 @@ const SearchBar = lazy(() => import("./SearchBar"));
  * hero (spot/region pages keep this). With `sticky`, it's fixed and turns into a
  * solid, slightly smaller sticky bar once the hero is scrolled past (~half a
  * viewport) — a translucent surface appears and the padding tightens. On the
- * landing, once scrolled the hero search folds into the header ("Zur Lupe
- * falten", see lib/searchFold): the bare lupe on mobile (opens the full-screen
- * sheet), the compact SearchBar pill on desktop (opens the expanding overlay).
+ * landing, once scrolled the hero search hands over to the header: on desktop
+ * it folds into the compact SearchBar pill ("Zur Lupe falten", see
+ * lib/searchFold; opens the expanding overlay); on mobile the hero pill fades
+ * out and the bare lupe fades in (opens the full-screen sheet) — the fold is
+ * desktop only since 2026-12-06.
  */
 export default function LandingHeader({
   left,
@@ -191,11 +193,14 @@ export default function LandingHeader({
         frame = window.requestAnimationFrame(start);
         return;
       }
-      const source = [...document.querySelectorAll<HTMLElement>("[data-landing-search-fold] button")].find(
-        (button) => button.getBoundingClientRect().width > 0,
-      );
-      fold =
-        !reduce && layer && target && source ? playSearchFold(layer, source, target, desktop ? "pill" : "glyph") : null;
+      // Desktop only (2026-12-06): on phones the hero pill simply fades out
+      // and the header lupe fades in, as before the fold existed.
+      const source = desktop
+        ? [...document.querySelectorAll<HTMLElement>("[data-landing-search-fold] button")].find(
+            (button) => button.getBoundingClientRect().width > 0,
+          )
+        : undefined;
+      fold = !reduce && layer && target && source ? playSearchFold(layer, source, target, "pill") : null;
       if (!fold) {
         setFoldLanded(true);
         return;
@@ -232,9 +237,10 @@ export default function LandingHeader({
   // into the opaque surface. While it is on the photo, its ink is theme-fixed
   // brand-dark (`.on-hero-ink`) rather than the old white-on-photo treatment:
   // white vanished on bright heroes, and the theme ink would vanish in dark
-  // mode, so the hero carries a light wash under the bar (`.hero-top-wash`) and
-  // the bar stays dark on every image in both themes. Once docked the bar is a
-  // normal themed surface again and the themed ink is the correct colour.
+  // mode, so the bar stays dark on every image in both themes, over the white
+  // fade the hero lays under it (`.hero-top-wash`, back since 2026-12-06).
+  // Once docked the bar is a normal themed surface again and the themed ink
+  // is the correct colour.
   const onHero = sticky && !docked;
   const heroInk = onHero ? "on-hero-ink" : "";
   // The bar normally sits at `z-header` (1000), below the landing's hero search
@@ -375,15 +381,22 @@ export default function LandingHeader({
 
           {/* Mobile: a bare magnifying-glass icon — same de-chromed treatment as
               ResultsHeader's (no teal fill/box), in the ink token so it stays
-              readable on the hardened white bar. The hero pill folds into it on
-              dock (see the fold above); it shows once the fold lands. */}
+              readable on the hardened white bar. It fades in on dock; the hero
+              pill does not fold into it (the fold is desktop only). */}
           {onMobileSearch && (
             <button
               ref={mobileTargetRef}
               type="button"
               onClick={(event) => onMobileSearch(event.currentTarget)}
               aria-label={t("header.openSearch")}
-              style={targetStyle()}
+              // Mobile has no fold (desktop only since 2026-12-06): docking
+              // fades the lupe in after a short delay, once the wordmark has
+              // begun gliding clear of centre; un-docking hides it at once so
+              // the returning wordmark never passes over a visible lupe.
+              style={{
+                ...targetStyle(),
+                transition: docked ? "opacity 260ms ease 140ms" : "opacity 0s",
+              }}
               className="absolute left-1/2 top-1/2 grid h-11 w-11 -translate-x-1/2 -translate-y-1/2 place-items-center text-ink active:scale-[0.97] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:hidden"
             >
               <SearchIcon className="text-lead" />

@@ -63,6 +63,15 @@ function cookieValue(name: string): string | undefined {
     ?.slice(name.length + 1);
 }
 
+/** Whether this browser may hold an account or admin session. The server sets
+ *  the readable `swd_csrf` cookie together with every session cookie (and for
+ *  at least as long), so without it the httpOnly session cannot exist either:
+ *  a guest's session lookup can be answered without a request that would only
+ *  come back 401. Same signal `addAuthHeaders` already relies on. */
+export function hasSessionHint(): boolean {
+  return typeof document !== "undefined" && Boolean(cookieValue("swd_csrf"));
+}
+
 export function addAuthHeaders(path: string, method: string, headers: Record<string, string>): void {
   if (["GET", "HEAD"].includes(method) && cookieValue("swd_csrf")) {
     headers.Authorization = "Session";

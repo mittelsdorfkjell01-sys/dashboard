@@ -1,12 +1,13 @@
-import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap, PointLike } from "maplibre-gl";
+import type { GeoJSONSource, LayerSpecification, LngLatLike, Map as MapLibreMap, PointLike } from "maplibre-gl";
 import type { Spot } from "../lib/types";
 import { clusterSize } from "./spotImages";
 
 /**
- * The spots as MapLibre layers in the names map (2026-12-03), above the
- * colour field and below nothing. Until then they were DOM buttons that
+ * The spots as MapLibre layers (2026-12-03), above the colour field and
+ * the place names and below nothing. Before they were DOM buttons that
  * React re-projected on every camera frame (SpotMarks); MapLibre now moves
- * them with the map on its own. Keyboard and screen readers reach them
+ * them with the map on its own. Until 2026-12-05 they lived in a second,
+ * transparent names map; since stage 2 in the one map. Keyboard and screen readers reach them
  * through SpotKeyList, which lists what these layers show.
  *
  * Same behaviour as before: groups dissolve into single spots from shared
@@ -175,10 +176,28 @@ export function visibleSpotMarks(map: MapLibreMap): SpotMark[] {
   return marks.map(({ x: _x, y: _y, ...mark }) => mark as SpotMark);
 }
 
-/** The canvas zoom a tap on a group flies to: where it splits, at most to
- *  where single spots begin. */
-export async function clusterZoom(map: MapLibreMap, clusterId: number): Promise<number> {
+/** Where a tap on a group flies to (2026-12-06): close enough that all its
+ *  spots just fit the view — a group of two lands about where a single spot
+ *  tap does — never closer than `maxZoom` (the single-spot zoom) and never
+ *  less close than where the group splits. Before, it stopped at the split. */
+export async function clusterCamera(
+  map: MapLibreMap,
+  clusterId: number,
+  maxZoom: number,
+): Promise<{ center: LngLatLike; zoom: number }> {
   const source = map.getSource(SOURCE) as GeoJSONSource | undefined;
-  const expansion = source ? await source.getClusterExpansionZoom(clusterId) : canvas(SINGLES_FROM_ZOOM);
-  return Math.min(expansion, canvas(SINGLES_FROM_ZOOM));
+  if (!source) throw new Error("spot source missing");
+  const [expansion, leaves] = await Promise.all([
+    source.getClusterExpansionZoom(clusterId),
+    source.getClusterLeaves(clusterId, Infinity, 0),
+  ]);
+  const points = leaves.flatMap((leaf) => leaf.geometry.type === "Point" ? [leaf.geometry.coordinates as [number, number]] : []);
+  if (!points.length) throw new Error("empty group");
+  const lngs = points.map((point) => point[0]);
+  const lats = points.map((point) => point[1]);
+  const bounds: [[number, number], [number, number]] = [[Math.min(...lngs), Math.min(...lats)], [Math.max(...lngs), Math.max(...lats)]];
+  const fit = map.cameraForBounds(bounds, { padding: 80, maxZoom });
+  const center = fit?.center ?? points[0];
+  const zoom = Math.min(maxZoom, Math.max(expansion, fit?.zoom ?? expansion));
+  return { center, zoom };
 }

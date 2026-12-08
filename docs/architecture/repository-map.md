@@ -55,13 +55,15 @@ Local defaults: frontend `5173`, API `8000`, PostgreSQL `5432`, Redis `6379`.
 ### Public map catalogue
 
 ```text
-MapView
-  -> GET /spots/version (short edge cache)
-  -> GET /spots?catalog_version=... (immutable versioned edge cache)
+PublicMap
+  -> GET /spots?limit=500 (current catalogue, short edge cache)
   -> SpotSummary
   -> adaptSpots
   -> GeoJSON in publicMap/SpotMap
 ```
+
+`GET /spots/version` signals catalogue changes and mixed origins. It does not
+identify a retrievable immutable catalogue snapshot.
 
 ### Spot detail weather
 

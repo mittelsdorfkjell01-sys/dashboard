@@ -1,0 +1,228 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "saint-jean-de-luz-mayarco",
+        "name": "Saint-Jean-de-Luz – Plage de Mayarco",
+        "region_slug": "basque-country",
+        "location": [
+          -1.62581,
+          43.4179
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": null,
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeit am Strand."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Mayarco",
+            "Mayarko",
+            "Plage de Mayarco",
+            "Spot de Mayarco"
+          ],
+          "description": "Mayarco liegt an der Atlantikküste im Viertel Acotz zwischen Lafiténia und Cénitz. Vor dem rund 400 Meter langen Sandstrand bricht eine vergleichsweise sanfte Riffwelle. Das Tourismusbüro nennt Niedrigwasser bis mittlere Tide als übliches Fenster. Der Zugang liegt unterhalb des Campingplatzes Tamaris. In Strandnähe gibt es einen Parkplatz.",
+          "description_en": "Mayarco lies on the Atlantic coast in the Acotz district between Lafiténia and Cénitz. A relatively soft reef wave breaks off the roughly 400-metre sandy beach. The tourist office describes low to mid tide as the usual window. Access is below the Tamaris campsite. There is a car park near the beach.",
+          "safety_notice": "Die Welle bricht über einer Felsplatte mit Sandflächen. Vor dem Einstieg bei wechselndem Wasserstand prüfen, wo Fels freiliegt und wo der Rückweg frei ist. Im Sommer auf Badegäste achten und die örtlich markierten Badezonen freihalten.",
+          "safety_notice_en": "The wave breaks over a rock slab with patches of sand. Before entering on a changing tide, check where rock is exposed and where you have a clear exit. In summer, watch for swimmers and keep clear of the marked swimming areas."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Akotz_%28St.Jean-de-Luz%2C_Pyr-Atl.%2C_Fr%29_Plage_de_Mayarco.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Akotz_(St.Jean-de-Luz,_Pyr-Atl.,_Fr)_Plage_de_Mayarco.JPG",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Havang(nl)",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 3000,
+          "focal": {
+            "x": 42,
+            "y": 54
+          },
+          "focal_mobile": {
+            "x": 38,
+            "y": 53
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T02:56:26+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Amtliches Spotprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Surfen am Reefbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Vergleichsweise sanfte Riffwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Sandstrand, Felsplatte mit Sand im Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Strand, Kurzform und Surfspotname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Lage, Riffwelle, Tide, Zugang und Parken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Location, reef wave, tides, access and parking.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Felsplatte im Gezeitenbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Rock slab in the tidal zone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.saint-jean-de-luz.com/sit/spot-de-mayarco/",
+          "title": "Spot de Mayarco",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Parkmöglichkeit am Spot ausgewiesen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00093-plage-de-mayarco/",
+          "title": "Plage de Mayarco",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Publizierte Strandposition, unabhängiger Zugang zu Mayarco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00093-plage-de-mayarco/",
+          "title": "Plage de Mayarco",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00093-plage-de-mayarco/",
+          "title": "Plage de Mayarco",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Sommerlicher Badebetrieb am überwachten Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00093-plage-de-mayarco/",
+          "title": "Plage de Mayarco",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Summer bathing at the supervised beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Akotz_(St.Jean-de-Luz,_Pyr-Atl.,_Fr)_Plage_de_Mayarco.JPG",
+          "title": "Plage de Mayarco",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Historische Aufnahme von 2010 mit Sand, Uferfelsen und Felsplatte, CC0 1.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://commons.wikimedia.org/wiki/File:Akotz_(St.Jean-de-Luz,_Pyr-Atl.,_Fr)_Plage_de_Mayarco.JPG",
+          "title": "Plage de Mayarco",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T02:58:03+01:00",
+          "note": "Der Bildquelleneintrag verweist auf die basque Namensform; Mayarko wird auch lokal verwendet.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

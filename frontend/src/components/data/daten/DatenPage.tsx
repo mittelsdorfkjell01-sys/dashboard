@@ -6,7 +6,9 @@ import Segmented from "../../ui/Segmented";
 import { useDatenFocus } from "./datenFocus";
 import type { NormalizedForecastSeries } from "../../../lib/forecastNormalization";
 import { formatMonthDayRange } from "../../../lib/bestSeason";
-import MapPill from "../../MapPill";
+import { Link } from "react-router-dom";
+import { InfoIcon, MapIcon } from "../../../lib/icons";
+import { intlLocale } from "../../../lib/i18n/locale";
 import { SpotDataScopeProvider } from "../../../state/SpotDataScope";
 import { EmptyState } from "../../AsyncStates";
 import "./daten-theme.css";
@@ -49,6 +51,12 @@ export default function DatenPage({
   bestSeason?: { start_date: string; end_date: string } | null;
 }) {
   const hasForecast = !!forecast && forecast.days.length > 0;
+  const generatedAt = forecast?.stale ? Date.parse(forecast.generated_at) : NaN;
+  const forecastStand = forecast?.stale && Number.isFinite(generatedAt)
+    ? new Intl.DateTimeFormat(intlLocale(), {
+        dateStyle: "medium", timeStyle: "short", timeZone: forecast.timezone,
+      }).format(generatedAt)
+    : null;
   const hasMarineWater = (spot.waterTypes ?? []).some((kind) =>
     kind === "ocean" || kind === "sea" || kind === "lagoon",
   );
@@ -110,20 +118,44 @@ export default function DatenPage({
               )}
             </div>
 
-            {/* The page's core answer — "when should I go?" — surfaced right up
-                top as a jump link to the detailed Windmonate section below, so
-                it isn't buried under the near-term forecast. */}
-            {bestSeason && (
-              <a
-                href="#windmonate"
-                onClick={jumpToWindmonate}
-                className="group mt-3 inline-flex items-center gap-1.5 text-ui font-medium text-ink underline decoration-ink/40 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-              >
-                {t("data.bestSeasonLink", { range: formatMonthDayRange(bestSeason.start_date, bestSeason.end_date) })}
-                <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">↓</span>
-              </a>
+            {/* Two header links. The page's core answer — "when should I go?" —
+                as a jump to the detailed Windmonate section below, so it isn't
+                buried under the near-term forecast. And the map: it lives here
+                since 2026-12-05; as a floating pill it covered forecast values
+                in the meteogram while the visitor scrolled (review F5). It
+                opens the shared weather map zoomed to this spot, locked to the
+                wind field: on a spot surface there is nothing to toggle to. */}
+            {(bestSeason || spot.coords) && (
+              <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
+                {bestSeason && (
+                  <a
+                    href="#windmonate"
+                    onClick={jumpToWindmonate}
+                    className="group inline-flex min-h-11 items-center gap-1.5 text-ui font-medium text-ink underline decoration-ink/40 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  >
+                    {t("data.bestSeasonLink", { range: formatMonthDayRange(bestSeason.start_date, bestSeason.end_date) })}
+                    <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">↓</span>
+                  </a>
+                )}
+                {spot.coords && (
+                  <Link
+                    to={windMapHref([spot.coords[1], spot.coords[0]], SPOT_FOCUS_ZOOM, { toggle: false })}
+                    aria-label={t("map.openMap")}
+                    className="inline-flex min-h-11 items-center gap-1.5 text-ui font-medium text-ink underline decoration-ink/40 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                  >
+                    {t("map.pill")} <MapIcon aria-hidden className="text-body" />
+                  </Link>
+                )}
+              </div>
             )}
           </header>
+
+          {hasForecast && forecast.stale && (
+            <p role="status" className="mt-4 flex items-start gap-2 text-ui text-muted">
+              <InfoIcon aria-hidden className="mt-0.5 shrink-0" />
+              {forecastStand ? t("data.forecastStaleSince", { date: forecastStand, zone: forecast.timezone }) : t("data.forecastStale")}
+            </p>
+          )}
 
           {/* 0) Compact multi-day overview — mini wind bars per day; click a day
               to jump the meteogram below to it (Windfinder-style day tabs). */}
@@ -188,17 +220,6 @@ export default function DatenPage({
           </section>
         </div>
 
-        {/* Floating map access, bottom-centre — mirrors the landing / results
-            "Karte" pill (filled, no stroke, travels with the scroll). It opens
-            the shared weather map zoomed to this spot, locked to the wind
-            field: on a spot surface there is nothing to toggle to. */}
-        {spot.coords && (
-          <MapPill
-            to={windMapHref([spot.coords[1], spot.coords[0]], SPOT_FOCUS_ZOOM, { toggle: false })}
-            ground="band"
-            className="text-ink"
-          />
-        )}
       </div>
     </SpotDataScopeProvider>
   );

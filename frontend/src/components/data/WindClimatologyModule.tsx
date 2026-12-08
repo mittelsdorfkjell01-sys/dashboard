@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useId, useRef, useState, type RefObject } from "react";
 import { useSearchParams } from "react-router-dom";
 import type { WindClimatologyV3Read, WindClimatologyV3Week, WindDirectionMode } from "../../lib/api";
-import { usePersistedState, useWindClimatologyV3, type WindClimatologyV3Selection } from "../../lib/hooks";
+import { WIND_CLIMATOLOGY_V3_PUBLIC, usePersistedState, useWindClimatologyV3, type WindClimatologyV3Selection } from "../../lib/hooks";
 import type { Spot } from "../../lib/types";
 import { formatMonthDayRange } from "../../lib/bestSeason";
 import { ChevronDownIcon } from "../../lib/icons";
@@ -109,7 +109,8 @@ export default function WindClimatologyModule({ spot }: { spot: Spot }) {
   );
   const [yearWindow, setYearWindow] = useState<{ fromYear: number; toYear: number } | null>(null);
 
-  const v3 = useWindClimatologyV3(spot.id, selection, true, yearWindow);
+  // V3 off in this build: straight to V2 below, no request that can only 404.
+  const v3 = useWindClimatologyV3(spot.id, selection, WIND_CLIMATOLOGY_V3_PUBLIC, yearWindow);
 
   // Default to the spot's usable-direction filter once we learn it exists,
   // unless the user (or an explicit URL) already made a direction choice.
@@ -142,7 +143,7 @@ export default function WindClimatologyModule({ spot }: { spot: Spot }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selection.minWindKn, selection.maxWindKn, selection.directionMode]);
 
-  if (v3.notFound) return <Suspense fallback={<div className="h-40 animate-pulse bg-band" role="status" aria-label={t("climate.v3.loadingAria")} />}><ClimatologyV2 spot={spot} /></Suspense>;
+  if (!WIND_CLIMATOLOGY_V3_PUBLIC || v3.notFound) return <Suspense fallback={<div className="h-40 animate-pulse bg-band" role="status" aria-label={t("climate.v3.loadingAria")} />}><ClimatologyV2 spot={spot} /></Suspense>;
 
   if (!v3.ready && !v3.data) {
     if (v3.error) return <V3ErrorState message={v3.error} />;
