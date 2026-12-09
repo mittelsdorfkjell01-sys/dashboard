@@ -90,9 +90,12 @@ export default function AdminHero() {
     }
   };
 
-  // Keep tiles in place while their selection changes so scrolling stays steady.
+  // Keep selected hero images at the top; sort alphabetically within each group.
   const ordered = useMemo(() => {
-    return [...spots].sort((a, b) => a.name.localeCompare(b.name));
+    return [...spots].sort((a, b) =>
+      Number(Boolean(b.image?.hero_reel)) - Number(Boolean(a.image?.hero_reel)) ||
+      a.name.localeCompare(b.name),
+    );
   }, [spots]);
 
   const inReel = spots.filter((s) => s.image?.hero_reel).length;
