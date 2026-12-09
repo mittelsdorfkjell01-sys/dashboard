@@ -48,12 +48,11 @@ def test_list_spots_structure_and_coords(client):
     assert "kitesurf" in los_lances["sports"]
 
 
-def test_landing_spots_is_bounded_and_reports_catalogue(client):
+def test_landing_spots_reports_catalogue(client):
     response = client.get("/spots/landing")
     assert response.status_code == 200
     body = response.json()
     assert body["total"] >= len(body["spots"])
-    assert len(body["spots"]) <= 36
     assert body["version"].startswith(f'{body["total"]}:')
     assert response.headers["cache-control"] == LANDING_CACHE_CONTROL
     assert response.headers["cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
@@ -64,6 +63,36 @@ def test_landing_spots_is_bounded_and_reports_catalogue(client):
     assert "wind-db;dur=" not in timing
     assert "summary-build;dur=" in timing
     assert "landing-json;dur=" in timing
+
+
+def test_landing_spots_includes_every_selected_hero(client, db):
+    region = db.scalar(select(Region).where(Region.slug == "tarifa"))
+    selected = [
+        Spot(
+            slug=f"landing-hero-rotation-{index}",
+            name=f"ZZZ Landing Hero Rotation {index:02d}",
+            region_id=region.id,
+            location=_point(36.1, -5.7),
+            sports=["kitesurf"],
+            status="published",
+            image={
+                "url": f"https://example.com/landing-hero-{index}.jpg",
+                "hero_reel": True,
+            },
+        )
+        for index in range(14)
+    ]
+    db.add_all(selected)
+    db.commit()
+    try:
+        response = client.get("/spots/landing")
+        assert response.status_code == 200
+        returned_ids = {spot["id"] for spot in response.json()["spots"]}
+        assert {str(spot.id) for spot in selected} <= returned_ids
+    finally:
+        for spot in selected:
+            db.delete(spot)
+        db.commit()
 
 
 def test_legacy_catalogue_token_does_not_extend_cache_lifetime(client):

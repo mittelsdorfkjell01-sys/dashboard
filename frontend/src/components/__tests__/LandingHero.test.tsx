@@ -34,15 +34,15 @@ describe("selectLandingHeroSlides", () => {
     expect(selectLandingHeroSlides([spot("a"), spot("b", { heroReel: false })])).toEqual([]);
   });
 
-  it("ignores selected spots without a usable hero and caps the reel", () => {
-    const selected = Array.from({ length: 14 }, (_, index) =>
+  it("includes every selected spot that has a hero", () => {
+    const selected = Array.from({ length: 18 }, (_, index) =>
       spot(String(index), { heroReel: true }),
     );
     selected.unshift(spot("missing-image", { hero: undefined, heroReel: true }));
 
     const slides = selectLandingHeroSlides(selected);
 
-    expect(slides).toHaveLength(12);
+    expect(slides).toHaveLength(18);
     expect(slides.some((slide) => slide.id === "missing-image")).toBe(false);
   });
 });

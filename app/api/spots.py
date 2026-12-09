@@ -62,7 +62,6 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/spots", tags=["spots"])
 
 LANDING_CARD_LIMIT = 24
-LANDING_HERO_LIMIT = 12
 
 
 @router.get("/{spot_id}/tides", response_model=PublicTideRead, tags=["tides"])
@@ -242,7 +241,6 @@ def landing_spots(db: Session = Depends(get_db)) -> Response:
             ~Spot.id.in_(select(initial_ids.c.id)),
         )
         .order_by(Spot.name)
-        .limit(LANDING_HERO_LIMIT)
         .cte("landing_hero_ids")
     )
     selected_ids = union(

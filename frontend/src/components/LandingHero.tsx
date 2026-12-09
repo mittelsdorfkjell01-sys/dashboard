@@ -8,9 +8,8 @@ import type { Spot } from "../lib/types";
 import { t } from "i18next";
 
 const ADVANCE_MS = 60000;
-const MAX_SLIDES = 12;
 
-// Persist the small curated reel so a returning visitor paints a real hero
+// Persist the curated reel so a returning visitor paints a real hero
 // immediately while the bounded `/spots/landing` response revalidates it.
 const REEL_CACHE_KEY = "swd.hero-reel.v1";
 
@@ -73,9 +72,7 @@ export function orderLandingHeroSlides(
 /** The admin selection is authoritative: unselected hero images must never
  * leak into the landing reel, including when the selection is empty. */
 export function selectLandingHeroSlides(spots: Spot[]): Spot[] {
-  return spots
-    .filter((spot) => Boolean(spot.hero && spot.heroReel))
-    .slice(0, MAX_SLIDES);
+  return spots.filter((spot) => Boolean(spot.hero && spot.heroReel));
 }
 
 /** A full-screen reel image must have a width-aware delivery path. Old hosted
@@ -118,10 +115,10 @@ export default function LandingHero({ spots }: {
   // reel never reshuffles under the auto-advance.
   const [seed] = useState(() => Math.floor(Math.random() * 0x100000000));
 
-  // Only real hero photos explicitly curated in the admin Hero tab may enter
-  // the reel. An empty selection deliberately uses the static brand hero.
+  // Every hero photo explicitly curated in the admin Hero tab enters the reel.
+  // An empty selection deliberately uses the static brand hero.
   const liveSlides = useMemo(
-    () => selectLandingHeroSlides(spots).filter(hasResponsiveHeroDelivery),
+    () => selectLandingHeroSlides(spots),
     [spots],
   );
 
@@ -129,21 +126,19 @@ export default function LandingHero({ spots }: {
   // catalogue is still in flight.
   const cachedSlidesRef = useRef<Spot[] | null>(null);
   if (cachedSlidesRef.current === null) {
-    cachedSlidesRef.current = selectLandingHeroSlides(loadCachedReel()).filter(
-      hasResponsiveHeroDelivery,
-    );
+    cachedSlidesRef.current = selectLandingHeroSlides(loadCachedReel());
   }
 
-  // Persist the curated reel (in catalogue order, before shuffling) so the next
-  // load can paint it immediately.
+  // Persist even an empty selection so a cleared reel does not survive in the
+  // browser cache. Before the catalogue arrives, keep the previous reel for LCP.
   useEffect(() => {
-    if (liveSlides.length > 0) saveCachedReel(liveSlides);
-  }, [liveSlides]);
+    if (spots.length > 0) saveCachedReel(liveSlides);
+  }, [liveSlides, spots.length]);
 
   const slides = useMemo(() => {
-    const source = liveSlides.length > 0 ? liveSlides : cachedSlidesRef.current!;
+    const source = spots.length > 0 ? liveSlides : cachedSlidesRef.current!;
     return orderLandingHeroSlides(source, seed);
-  }, [liveSlides, seed]);
+  }, [liveSlides, seed, spots.length]);
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [preloadNeighbours, setPreloadNeighbours] = useState(false);
