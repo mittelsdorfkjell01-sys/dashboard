@@ -62,6 +62,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/spots", tags=["spots"])
 
 LANDING_CARD_LIMIT = 24
+LANDING_PAGE_SIZE = LANDING_CARD_LIMIT
 
 
 @router.get("/{spot_id}/tides", response_model=PublicTideRead, tags=["tides"])
@@ -218,12 +219,18 @@ def _summary_options(*, load_region: bool = True):
 
 
 @router.get("/landing", response_model=LandingSpots)
-def landing_spots(db: Session = Depends(get_db)) -> Response:
-    """Return only what the landing page needs before the visitor browses all.
+def landing_spots(
+    db: Session = Depends(get_db),
+    page: int = Query(default=1, ge=1, le=10_000),
+    sport: str | None = Query(default=None),
+    level: str | None = Query(default=None),
+    sort: Literal["recommended", "az"] = Query(default="recommended"),
+) -> Response:
+    """Return one landing catalogue page without loading the full catalogue.
 
-    The first cards stay alphabetic while curated hero records are appended if
-    they sit beyond that window. This replaces the former 500-row first-paint
-    request without losing an editor-selected hero image.
+    The unfiltered first page keeps the existing alphabetical window and adds
+    curated hero spots beyond it. Later pages continue alphabetically while
+    excluding every spot already shown on that first page.
     """
     started = perf_counter()
     initial_ids = (
@@ -246,21 +253,65 @@ def landing_spots(db: Session = Depends(get_db)) -> Response:
     selected_ids = union(
         select(initial_ids.c.id), select(hero_ids.c.id)
     ).cte("landing_spot_ids")
+    published_filters = [Spot.status == PUBLISHED]
+    if sport is not None:
+        published_filters.append(Spot.sports.any(sport))
+    if level is not None:
+        published_filters.append(Spot.level.any(level))
+
     catalogue_stats = (
         select(
             func.count(Spot.id).label("total"),
             func.max(Spot.updated_at).label("latest"),
+            func.count(Spot.id)
+            .filter(Spot.origin == "community")
+            .label("community_count"),
         )
         .where(Spot.status == PUBLISHED)
         .cte("landing_catalogue_stats")
     )
+    filtered_stats = (
+        select(func.count(Spot.id).label("total"))
+        .where(*published_filters)
+        .cte("landing_filtered_stats")
+    )
+    if sport is not None or level is not None or sort == "az":
+        page_ids = (
+            select(Spot.id.label("id"))
+            .where(*published_filters)
+            .order_by(Spot.name, Spot.id)
+            .offset((page - 1) * LANDING_PAGE_SIZE)
+            .limit(LANDING_PAGE_SIZE)
+            .cte("landing_page_ids")
+        )
+    elif page == 1:
+        page_ids = selected_ids
+    else:
+        page_ids = (
+            select(Spot.id.label("id"))
+            .where(
+                Spot.status == PUBLISHED,
+                ~Spot.id.in_(select(selected_ids.c.id)),
+            )
+            .order_by(Spot.name, Spot.id)
+            .offset((page - 2) * LANDING_PAGE_SIZE)
+            .limit(LANDING_PAGE_SIZE)
+            .cte("landing_page_ids")
+        )
     db.connection()
     connected = perf_counter()
     records = db.execute(
-        select(Spot, catalogue_stats.c.total, catalogue_stats.c.latest)
+        select(
+            Spot,
+            filtered_stats.c.total,
+            catalogue_stats.c.total,
+            catalogue_stats.c.latest,
+            catalogue_stats.c.community_count,
+        )
         .select_from(catalogue_stats)
-        .outerjoin(selected_ids, true())
-        .outerjoin(Spot, Spot.id == selected_ids.c.id)
+        .join(filtered_stats, true())
+        .outerjoin(page_ids, true())
+        .outerjoin(Spot, Spot.id == page_ids.c.id)
         .outerjoin(Spot.region)
         .options(
             *_summary_options(load_region=False),
@@ -268,9 +319,15 @@ def landing_spots(db: Session = Depends(get_db)) -> Response:
         )
         .order_by(Spot.name)
     ).all()
-    rows = [spot for spot, _total, _latest in records if spot is not None]
+    rows = [
+        spot
+        for spot, _total, _catalogue_total, _latest, _community_count in records
+        if spot is not None
+    ]
     count = records[0][1] if records else 0
-    latest = records[0][2] if records else None
+    catalogue_count = records[0][2] if records else 0
+    latest = records[0][3] if records else None
+    community_count = records[0][4] if records else 0
     queried = perf_counter()
     timings: dict[str, float] = {}
     # Landing cards and the hero do not render monthly climatology availability.
@@ -283,7 +340,9 @@ def landing_spots(db: Session = Depends(get_db)) -> Response:
     payload = LandingSpots(
         spots=summaries,
         total=count,
-        version=f"{count}:{latest_token}",
+        version=f"{catalogue_count}:{latest_token}",
+        page_size=LANDING_PAGE_SIZE,
+        origins_mixed=bool(community_count) and community_count < catalogue_count,
     )
     validated = perf_counter()
     body = payload.model_dump_json()

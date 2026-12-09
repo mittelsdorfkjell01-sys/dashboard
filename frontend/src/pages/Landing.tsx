@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import LandingHeader from "../components/LandingHeader";
 import LandingHero from "../components/LandingHero";
 import MobileSearchTrigger from "../components/MobileSearchTrigger";
@@ -8,12 +8,14 @@ import SpotCard from "../components/SpotCard";
 import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
 import LandingFilters from "../components/LandingFilters";
-import { useLandingSpots, useSpots } from "../lib/hooks";
+import { useLandingSpotPage, useLandingSpots } from "../lib/hooks";
 import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { useAuth } from "../context/AuthContext";
+import { useSetLandingSpotOriginsMixed } from "../context/SpotOriginContext";
 import { useTranslation } from "react-i18next";
+import { ChevronLeftIcon, ChevronRightIcon } from "../lib/icons";
 
 type SortMode = "recommended" | "az";
 
@@ -73,11 +75,20 @@ function LandingMap({ title }: { title: string }) {
     </section>
   );
 }
-// "Alle Spots anzeigen" used to jump the grid from 20 to the full catalogue
-// (up to 500 cards) in a single render — a long synchronous mount/layout that
-// froze the tap for a second or more. Reveal one screen's worth at a time
-// instead and let the rest stream in on scroll, so each step stays cheap.
-const SPOT_REVEAL_STEP = 40;
+type LandingPageItem = number | "leading-gap" | "trailing-gap";
+
+function landingPageItems(current: number, total: number): LandingPageItem[] {
+  if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
+
+  const items: LandingPageItem[] = [1];
+  const first = Math.max(2, current - 1);
+  const last = Math.min(total - 1, current + 1);
+  if (first > 2) items.push("leading-gap");
+  for (let page = first; page <= last; page += 1) items.push(page);
+  if (last < total - 1) items.push("trailing-gap");
+  items.push(total);
+  return items;
+}
 
 /**
  * "surfwind data" landing. Two parts that flow into each other on scroll:
@@ -91,14 +102,6 @@ export default function Landing() {
   const { t } = useTranslation();
   const location = useLocation();
   const { user } = useAuth();
-  useEffect(() => {
-    const bootHero = document.getElementById("landing-boot-hero");
-    return () => {
-      // StrictMode runs an extra development cleanup while the URL is still
-      // `/`; only remove the boot layer after a real navigation away.
-      if (window.location.pathname !== "/") bootHero?.remove();
-    };
-  }, []);
   // Global landing filters (opened from the "Filter" panel, top-right). "" = no
   // constraint on that axis; sort defaults to "recommended".
   const [filterSport, setFilterSport] = useState<string>("");
@@ -121,12 +124,8 @@ export default function Landing() {
   const [currentRecommendationsVisible, setCurrentRecommendationsVisible] = useState(true);
   // Remember where the map is opened from, so its close button can return here.
   const from = location.pathname + location.search;
-  const [visibleSpotLimit, setVisibleSpotLimit] = useState(20);
-  // Once the visitor opts into the full catalogue, further batches stream in as
-  // they scroll toward the end (see the sentinel effect below).
-  const [browseAll, setBrowseAll] = useState(false);
-  const [, startRevealTransition] = useTransition();
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const [cataloguePage, setCataloguePage] = useState(1);
+  const spotListHeadingRef = useRef<HTMLHeadingElement | null>(null);
   // Mobile search sheet (Airbnb-style full-screen flow); desktop keeps the
   // inline SearchBar dropdown. The sheet is a full-screen overlay that locks
   // body scroll while open, so we deliberately do NOT scroll to the top when
@@ -165,61 +164,54 @@ export default function Landing() {
   }, []);
 
   // First paint is a bounded bundle: 24 alphabetic cards plus any curated hero
-  // records. The 500-row catalogue is fetched only after the visitor asks to
-  // browse/filter/sort it, keeping payload, DB serialization and React work off
-  // the critical path.
+  // records. Further pages are fetched only when requested.
   const landing = useLandingSpots();
-  const anyFilterActive = Boolean(filterSport) || Boolean(filterLevel);
-  const fullCatalogueEnabled = browseAll || anyFilterActive || sortMode === "az";
-  const fullCatalogue = useSpots({ limit: 500 }, fullCatalogueEnabled);
-  const fullCatalogueData = fullCatalogueEnabled && !landing.stale && !fullCatalogue.stale && !fullCatalogue.error
-    ? fullCatalogue.data : null;
-  const spots = useMemo(
-    () => fullCatalogueData ?? landing.data?.spots ?? [],
-    [fullCatalogueData, landing.data],
-  );
-  const catalogueTotal = landing.data?.total ?? spots.length;
-  const spotsLoading = landing.loading || (fullCatalogueEnabled && fullCatalogue.loading && !fullCatalogue.data);
-  const spotsError = spots.length === 0 ? (landing.error ?? fullCatalogue.error) : undefined;
-  const reloadSpots = fullCatalogueEnabled ? fullCatalogue.reload : landing.reload;
-  // "Alle Spots" grid honours the global filters: sport membership + level,
-  // then sort (recommended = catalogue order, or A–Z by name).
-  const gridSpots = useMemo(() => {
-    let list = spots;
-    if (filterSport) list = list.filter((spot) => (spot.sports ?? []).includes(filterSport));
-    if (filterLevel) list = list.filter((spot) => (spot.level ?? []).includes(filterLevel));
-    if (sortMode === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "de"));
-    return list;
-  }, [spots, filterSport, filterLevel, sortMode]);
-  const visibleSpots = gridSpots.slice(0, visibleSpotLimit);
-  // Count for the filter dialog's confirm button: exact once the full catalogue
-  // backs the grid, the catalogue total otherwise, unknown while loading.
-  const filterResultCount = spotsLoading ? null : fullCatalogueEnabled ? gridSpots.length : catalogueTotal;
-
-  // Reveal the next batch off the main thread so the tap (and each subsequent
-  // scroll step) stays responsive even while dozens of cards mount.
-  const revealMore = useCallback(() => {
-    startRevealTransition(() =>
-      setVisibleSpotLimit((n) => Math.min(n + SPOT_REVEAL_STEP, gridSpots.length)),
-    );
-  }, [gridSpots.length]);
-
-  // While browsing the full catalogue, load more as the end of the grid nears —
-  // a wide rootMargin means the next batch is ready before the visitor reaches
-  // the bottom, so scrolling never stalls waiting on a render.
+  const setLandingOriginsMixed = useSetLandingSpotOriginsMixed();
   useEffect(() => {
-    if (!browseAll || visibleSpotLimit >= gridSpots.length) return;
-    const sentinel = loadMoreRef.current;
-    if (!sentinel || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) revealMore();
-      },
-      { rootMargin: "800px 0px" },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [browseAll, visibleSpotLimit, gridSpots.length, revealMore]);
+    if (landing.data) {
+      setLandingOriginsMixed(Boolean(landing.data.origins_mixed));
+    }
+  }, [landing.data?.version, landing.data?.origins_mixed, setLandingOriginsMixed]);
+  const anyFilterActive = Boolean(filterSport) || Boolean(filterLevel);
+  const filteredCatalogue = anyFilterActive || sortMode === "az";
+  const landingPageQuery = filteredCatalogue
+    ? {
+        page: cataloguePage,
+        version: landing.data?.version,
+        sort: sortMode,
+        ...(filterSport ? { sport: filterSport } : {}),
+        ...(filterLevel ? { level: filterLevel } : {}),
+      }
+    : cataloguePage > 1
+      ? { page: cataloguePage, version: landing.data?.version, sort: "recommended" as const }
+      : null;
+  const requestedPage = useLandingSpotPage(landingPageQuery);
+  const currentPageData = landingPageQuery ? requestedPage.data : landing.data;
+  const pageSpots = currentPageData?.spots ?? [];
+  const catalogueTotal = currentPageData?.total ?? landing.data?.total ?? 0;
+  const pageSize = currentPageData?.page_size ?? landing.data?.page_size ?? 24;
+  const pageCount = filteredCatalogue
+    ? Math.max(1, Math.ceil(catalogueTotal / pageSize))
+    : Math.max(
+        1,
+        1 + Math.ceil(Math.max(0, catalogueTotal - (landing.data?.spots.length ?? 0)) / pageSize),
+      );
+  const spotsLoading = landingPageQuery ? requestedPage.loading : landing.loading;
+  const spotsError = landingPageQuery ? requestedPage.error : landing.error;
+  const spotsStale = landingPageQuery ? requestedPage.stale : landing.stale;
+  const reloadSpots = landingPageQuery ? requestedPage.reload : landing.reload;
+  const filterResultCount = spotsLoading ? null : catalogueTotal;
+
+  const changePage = (page: number) => {
+    if (page === cataloguePage || page < 1 || page > pageCount) return;
+    setCataloguePage(page);
+    requestAnimationFrame(() => {
+      spotListHeadingRef.current?.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    });
+  };
 
   return (
     // `landing-ink` rebinds the ink tokens to the brand petrol for this page
@@ -239,7 +231,7 @@ export default function Landing() {
           zoom-in) and the page stops reflowing every scroll frame (no stutter).
           The old `dvh` recalculated continuously as the chrome animated. */}
       <section className="relative flex min-h-[92svh] flex-col overflow-hidden sm:min-h-[100svh]">
-        <LandingHero spots={spots} ready={Boolean(landing.data)} />
+        <LandingHero spots={landing.data?.spots ?? []} />
 
         <h1 className="sr-only">
           {t("search.landingH1")}
@@ -314,11 +306,20 @@ export default function Landing() {
             )}
             <LandingFilters
               sort={sortMode}
-              onSort={setSortMode}
+              onSort={(value) => {
+                setSortMode(value);
+                setCataloguePage(1);
+              }}
               sport={filterSport}
-              onSport={setFilterSport}
+              onSport={(value) => {
+                setFilterSport(value);
+                setCataloguePage(1);
+              }}
               level={filterLevel}
-              onLevel={setFilterLevel}
+              onLevel={(value) => {
+                setFilterLevel(value);
+                setCataloguePage(1);
+              }}
               resultCount={filterResultCount}
               showPersonalization={Boolean(user)}
               ignorePersonalization={ignorePersonalization}
@@ -339,6 +340,7 @@ export default function Landing() {
                 sport={rowSport}
                 personalized={personalized}
                 hideHeader
+                defer
                 onVisibilityChange={setCurrentRecommendationsVisible}
               />
               <RecommendationRow
@@ -365,12 +367,21 @@ export default function Landing() {
         <LandingMap title={t("recommendations.map")} />
 
         <div className="mx-auto max-w-page px-4 pb-16 pt-12 sm:px-8">
-          <h2 className="text-lead font-semibold text-ink">{t("recommendations.allSpots")}</h2>
-          {landing.stale && !fullCatalogueData && (
+          <h2
+            ref={spotListHeadingRef}
+            className="scroll-mt-24 text-lead font-semibold text-ink"
+          >
+            {t("recommendations.allSpots")}
+          </h2>
+          {spotsStale && (
             <p role="status" className="mt-2 text-ui text-muted">{t("search.spotsSavedFallback")}</p>
           )}
 
-          {spotsError && spots.length === 0 && (
+          {spotsLoading && pageSpots.length === 0 && (
+            <p role="status" className="mt-6 text-ui text-muted">{t("common.loading")}</p>
+          )}
+
+          {spotsError && pageSpots.length === 0 && (
             <div className="mt-6 max-w-2xl">
               <ErrorBanner
                 title={t("search.spotsUnreachable")}
@@ -380,37 +391,64 @@ export default function Landing() {
             </div>
           )}
 
-          {gridSpots.length > 0 && (
+          {pageSpots.length > 0 && (
             <div className="mt-6 grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5">
-              {visibleSpots.map((spot) => (
+              {pageSpots.map((spot) => (
                 <SpotCard key={spot.id} spot={spot} eager={false} />
               ))}
             </div>
           )}
 
-          {anyFilterActive && gridSpots.length === 0 && spots.length > 0 && (
+          {filteredCatalogue && !spotsLoading && catalogueTotal === 0 && (
             <p className="mt-6 text-body text-muted">{t("search.noSpotsForSelection")}</p>
           )}
 
-          {!spotsLoading && !browseAll && catalogueTotal > visibleSpotLimit && (
-            <div className="mt-10 flex justify-center">
+          {pageCount > 1 && (
+            <nav
+              className="mt-10 flex flex-wrap items-center justify-center gap-2"
+              aria-label={t("landingPages.label")}
+            >
               <button
                 type="button"
-                onClick={() => {
-                  setBrowseAll(true);
-                  revealMore();
-                }}
-                className="min-h-11 px-5 py-2.5 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
+                aria-label={t("landingPages.previous")}
+                disabled={cataloguePage <= 1 || spotsLoading}
+                onClick={() => changePage(cataloguePage - 1)}
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-band disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-action dark:hover:bg-band-dark"
               >
-                {t("search.showAllSpots")}
+                <ChevronLeftIcon aria-hidden="true" />
               </button>
-            </div>
-          )}
-
-          {/* Streaming sentinel — once "Alle Spots anzeigen" is pressed, this
-              marker below the grid pulls the next batch in as it nears view. */}
-          {browseAll && visibleSpotLimit < gridSpots.length && (
-            <div ref={loadMoreRef} aria-hidden className="h-px w-full" />
+              {landingPageItems(cataloguePage, pageCount).map((item) => (
+                typeof item === "number" ? (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-label={t("landingPages.page", { page: item })}
+                    aria-current={item === cataloguePage ? "page" : undefined}
+                    disabled={spotsLoading}
+                    onClick={() => changePage(item)}
+                    className={`flex min-h-11 min-w-11 items-center justify-center rounded-card px-3 text-ui font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-action ${item === cataloguePage
+                      ? "bg-ocean-action text-white dark:bg-ocean-action-dark"
+                      : "text-ink hover:bg-band dark:hover:bg-band-dark"} disabled:cursor-wait`}
+                  >
+                    {item}
+                  </button>
+                ) : (
+                  <span key={item} aria-hidden="true" className="px-1 text-ui text-muted">…</span>
+                )
+              ))}
+              <button
+                type="button"
+                aria-label={t("landingPages.next")}
+                disabled={cataloguePage >= pageCount || spotsLoading}
+                onClick={() => changePage(cataloguePage + 1)}
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-band disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-action dark:hover:bg-band-dark"
+              >
+                <ChevronRightIcon aria-hidden="true" />
+              </button>
+              <span className="sr-only" aria-live="polite">
+                {t("landingPages.status", { current: cataloguePage, total: pageCount })}
+              </span>
+            </nav>
           )}
         </div>
       </section>

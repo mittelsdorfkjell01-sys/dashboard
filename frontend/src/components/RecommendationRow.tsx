@@ -92,19 +92,34 @@ export default function RecommendationRow({
   const spots = (data ?? []).slice(0, MAX_TILES);
   const [loadLive, setLoadLive] = useState(false);
 
+  useEffect(() => {
+    if (!requestEnabled || !spots.length || loadLive) return;
+    const section = sectionRef.current;
+    if (!section || !("IntersectionObserver" in window)) {
+      setLoadLive(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setLoadLive(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px" },
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, [requestEnabled, spots.length, loadLive]);
+
   // A category is useful while it loads or when it has data. Once the request
   // settles without rows, hide the complete category instead of exposing an
-  // error/empty panel. Cached rows stay visible if a background refresh fails.
+  // error/empty panel. Live weather is fetched only when its cards enter view.
   const visible = loading || spots.length > 0;
   useEffect(() => {
     if (requestEnabled) onVisibilityChange?.(visible);
   }, [onVisibilityChange, requestEnabled, visible]);
 
-  useEffect(() => {
-    if (!spots.length) return;
-    const timer = window.setTimeout(() => setLoadLive(true), 800);
-    return () => window.clearTimeout(timer);
-  }, [spots.length]);
   const { data: live } = useSpotsLive(spots.map((spot) => spot.id), requestEnabled && loadLive);
 
   if (!requestEnabled) {

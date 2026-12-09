@@ -4,10 +4,9 @@
 // cache (see ./swr): navigating between pages renders cached data instantly and
 // refreshes in the background instead of re-showing a skeleton and re-fetching.
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOptionalAuth } from "../context/AuthContext";
-import { useSpotCatalogVersion } from "../context/SpotOriginContext";
 import type { Spot } from "./types";
 import * as api from "./api";
 import { adaptSpot, adaptSpots } from "./adapt";
@@ -28,6 +27,8 @@ export interface LandingSpotsData {
   spots: Spot[];
   total: number;
   version: string;
+  page_size: number;
+  origins_mixed: boolean;
 }
 
 const LANDING_FALLBACK_MS = 60 * 60_000;
@@ -35,8 +36,6 @@ const LANDING_FALLBACK_MS = 60 * 60_000;
 /** Bounded first-paint catalogue plus every curated landing hero. */
 export function useLandingSpots(): AsyncStateReloadable<LandingSpotsData> {
   const key = "spots:landing";
-  const catalogue = useSpotCatalogVersion(true);
-  const liveVersion = catalogue.data?.version;
   const [offline, setOffline] = useState(() => typeof navigator !== "undefined" && !navigator.onLine);
   useEffect(() => {
     const update = () => setOffline(!navigator.onLine);
@@ -48,8 +47,7 @@ export function useLandingSpots(): AsyncStateReloadable<LandingSpotsData> {
     };
   }, []);
   const state = usePersistentSwr(key, () => {
-    const loaded = peek<api.LandingSpotsResponse>(key)?.data?.version;
-    return api.getLandingSpots(loaded && liveVersion !== loaded ? liveVersion : undefined);
+    return api.getLandingSpots();
   }, {
     storageKey: "swd.landing-spots.v2",
     maxAgeMs: LANDING_FALLBACK_MS,
@@ -58,18 +56,6 @@ export function useLandingSpots(): AsyncStateReloadable<LandingSpotsData> {
     refreshIntervalMs: 5 * 60_000,
     refreshOnReconnect: true,
   });
-  const lastMismatch = useRef<string | null>(null);
-  const loadedVersion = state.data?.version;
-  useEffect(() => {
-    if (!liveVersion || !loadedVersion || liveVersion === loadedVersion) {
-      lastMismatch.current = null;
-      return;
-    }
-    if (lastMismatch.current !== liveVersion && !state.refreshing) {
-      lastMismatch.current = liveVersion;
-      state.reload();
-    }
-  }, [liveVersion, loadedVersion, state.refreshing, state.reload]);
   const savedAt = peek(key)?.ts;
   const expired = useDeadlinePassed(savedAt === undefined ? NaN : savedAt + LANDING_FALLBACK_MS);
   const data = useMemo(
@@ -82,8 +68,31 @@ export function useLandingSpots(): AsyncStateReloadable<LandingSpotsData> {
     ...state,
     data,
     loading: state.loading || (expired && state.refreshing),
-    stale: Boolean(data && (offline || state.stale || state.error || (liveVersion && liveVersion !== loadedVersion))),
+    stale: Boolean(data && (offline || state.stale || state.error)),
   };
+}
+
+/** Load one additional landing catalogue page only when the visitor opens it. */
+export function useLandingSpotPage(
+  query: api.LandingSpotPageQuery | null,
+): AsyncStateReloadable<LandingSpotsData> {
+  const key = query ? `spots:landing-page:${JSON.stringify(query)}` : null;
+  const state = useSwr(
+    key,
+    () => api.getLandingSpotPage(query!),
+    {
+      maxAgeMs: 5 * 60_000,
+      revalidateOnMount: "stale",
+      refreshOnReconnect: true,
+    },
+  );
+  const data = useMemo(
+    () => state.data
+      ? { ...state.data, spots: adaptSpots(state.data.spots, new Map()) }
+      : null,
+    [state.data],
+  );
+  return { ...state, data };
 }
 
 /** Spots (+ their regions), adapted. Regions come from the shared cache, so a

@@ -102,11 +102,13 @@ class SpotSummary(BaseModel):
 
 
 class LandingSpots(BaseModel):
-    """Small first-paint catalogue: visible cards plus curated hero records."""
+    """One bounded page from the public landing catalogue."""
 
     spots: list[SpotSummary]
     total: int
     version: str
+    page_size: int
+    origins_mixed: bool = False
 
 
 class SpotRead(BaseModel):

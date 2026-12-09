@@ -54,6 +54,7 @@ def test_landing_spots_reports_catalogue(client):
     body = response.json()
     assert body["total"] >= len(body["spots"])
     assert body["version"].startswith(f'{body["total"]}:')
+    assert body["origins_mixed"] is False
     assert response.headers["cache-control"] == LANDING_CACHE_CONTROL
     assert response.headers["cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
     assert response.headers["vercel-cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
@@ -153,6 +154,7 @@ def test_catalog_version_reports_mixed_origins_only_once_both_exist(client, db):
     db.commit()
     try:
         assert client.get("/spots/version").json()["origins_mixed"] is True
+        assert client.get("/spots/landing").json()["origins_mixed"] is True
         summary = next(
             row for row in client.get("/spots").json() if row["slug"] == spot.slug
         )

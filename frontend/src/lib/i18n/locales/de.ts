@@ -60,6 +60,7 @@ export const de = {
   dataHelp: { label: "Erklärung öffnen", suffix: "Mehr unter Daten & Fragen" },
   recommendations: { currentTitle: "Spot-Auswahl", nextWeekTitle: "Für nächste Woche vormerken", seasonTitle: "Saisonale Spot-Auswahl", allSpots: "Alle Spots entdecken", map: "Karte" },
   landingFilters: { open: "Filter", title: "Filter", close: "Schließen", order: "Reihenfolge", recommended: "Empfohlen", az: "A – Z", sport: "Sportart", level: "Level", all: "Alle", ignorePersonalization: "Personalisierung ignorieren", reset: "Zurücksetzen", done: "Fertig", showSpots_one: "{{count}} Spot zeigen", showSpots_other: "{{count}} Spots zeigen" },
+  landingPages: { label: "Seiten der Spotliste", previous: "Vorherige Seite", next: "Nächste Seite", page: "Seite {{page}}", status: "Seite {{current}} von {{total}}" },
   // --- Daten & Fragen -------------------------------------------------------
   // One public page carries help, project background and contact (see
   // pages/Fragen.tsx); it replaced the former FAQ/Kontakt/UeberUns pages, where
@@ -1203,7 +1204,6 @@ export const de = {
     spotsSavedFallback: "Gespeicherte Spotliste · Änderungen sind möglicherweise noch nicht sichtbar.",
     savedSearchResults: "Gespeicherte Suchergebnisse · Änderungen sind möglicherweise noch nicht sichtbar.",
     noSpotsForSelection: "Keine Spots für diese Auswahl.",
-    showAllSpots: "Alle Spots anzeigen",
     moreRegions: "Weitere Regionen",
     moreRegionsLede: "Weitere Reviere entdecken",
     toSpot: "Zum Spot {{name}}",

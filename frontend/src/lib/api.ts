@@ -559,10 +559,26 @@ export interface LandingSpotsResponse {
   spots: SpotSummary[];
   total: number;
   version: string;
+  page_size: number;
+  origins_mixed: boolean;
+}
+
+export interface LandingSpotPageQuery {
+  page: number;
+  version?: string;
+  sport?: string;
+  level?: string;
+  sort?: "recommended" | "az";
 }
 
 export const getLandingSpots = (version?: string) =>
   request<LandingSpotsResponse>(`/spots/landing${qs({ version })}`, { auth: "omit" });
+
+export const getLandingSpotPage = (query: LandingSpotPageQuery) =>
+  request<LandingSpotsResponse>(
+    `/spots/landing${qs(query as unknown as Record<string, unknown>)}`,
+    { auth: "omit" },
+  );
 
 export interface SpotCatalogVersion {
   version: string;
@@ -599,7 +615,26 @@ export const getRecommendations = (params: RecommendationQuery) =>
     `/recommendations${qs(params as unknown as Record<string, unknown>)}`,
   );
 
-export const getSpot = (id: string) => request<SpotRead>(`/spots/${id}`, { auth: "omit" });
+type InitialSpotBootstrap = {
+  slug: string;
+  promise: Promise<SpotRead | undefined>;
+};
+
+declare global {
+  interface Window {
+    __SWD_INITIAL_SPOT__?: InitialSpotBootstrap;
+  }
+}
+
+export const getSpot = (id: string): Promise<SpotRead> => {
+  const initial = typeof window !== "undefined" ? window.__SWD_INITIAL_SPOT__ : undefined;
+  if (initial?.slug === id) {
+    return initial.promise.then((spot) =>
+      spot ?? request<SpotRead>(`/spots/${id}`, { auth: "omit" }),
+    );
+  }
+  return request<SpotRead>(`/spots/${id}`, { auth: "omit" });
+};
 
 export type MapPoiCategory = "parking" | "cafe" | "bar" | "surf_school" | "campsite";
 

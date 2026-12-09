@@ -1,9 +1,10 @@
 """Hero-image requirements, validation, re-encoding and on-disk storage.
 
 Uploads are validated (min dimensions + landscape for hero, max bytes), then
-**re-encoded server-side**: downscaled to a sane max width and converted to AVIF
-(falls back to built-in WebP if the AVIF plugin isn't installed). So a large,
-heavy original is accepted but only a small optimised file is stored/served.
+**re-encoded server-side**: downscaled to a sane max width and converted to
+AVIF. The pinned encoder is required, so stored output does not silently vary by
+deployment environment. A large original is accepted but only an optimised AVIF
+set is stored and served.
 
 The frontend gate in ``frontend/src/components/ImageUpload.tsx`` (``HERO_REQ``)
 mirrors the *input* rules (min 3840×2000, landscape, ≤ 40 MB); the backend
@@ -59,7 +60,7 @@ RESPONSIVE_IMAGE_MARKER = "-responsive"
 # next larger source.
 MIN_VARIANT_BYTE_SAVING = 0.15
 
-# Accepted *input* content types -> canonical extension (output is avif/webp).
+# Accepted input types; every newly stored image is AVIF.
 _CONTENT_TYPE_EXT = {
     "image/jpeg": "jpg",
     "image/png": "png",
@@ -77,7 +78,6 @@ def _avif_available() -> bool:
 
 
 AVIF_AVAILABLE = _avif_available()
-OUTPUT_EXT = "avif" if AVIF_AVAILABLE else "webp"
 
 
 @dataclass(frozen=True)
@@ -97,20 +97,19 @@ def _encode_pillow_image(img, *, quality: int) -> tuple[bytes, str]:
     save_kwargs = {}
     if icc_profile := img.info.get("icc_profile"):
         save_kwargs["icc_profile"] = icc_profile
-    if AVIF_AVAILABLE:
-        img.save(
-            out,
-            format="AVIF",
-            quality=quality,
-            speed=6,
-            subsampling="4:2:0",
-            **save_kwargs,
+    if not AVIF_AVAILABLE:
+        raise RuntimeError(
+            "AVIF image encoding is unavailable; install the pinned pillow-avif-plugin"
         )
-        ext = "avif"
-    else:
-        img.save(out, format="WEBP", quality=quality, method=6, **save_kwargs)
-        ext = "webp"
-    return out.getvalue(), ext
+    img.save(
+        out,
+        format="AVIF",
+        quality=quality,
+        speed=6,
+        subsampling="4:2:0",
+        **save_kwargs,
+    )
+    return out.getvalue(), "avif"
 
 
 def _normalized_rgb_image(source):
@@ -294,7 +293,7 @@ def reencode_image(
     max_width: int,
     quality: int = HERO_OUT_QUALITY,
 ) -> tuple[bytes, str, int, int]:
-    """Downscale to ``max_width`` and encode to AVIF (or WebP). Returns
+    """Downscale to ``max_width`` and encode to AVIF. Returns
     ``(bytes, ext, width, height)``. Raises :class:`HeroImageError` if unreadable."""
     encoded = reencode_image_set(
         data, max_width=max_width, quality=quality, variant_widths=()

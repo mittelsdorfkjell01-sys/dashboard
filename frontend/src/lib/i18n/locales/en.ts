@@ -21,6 +21,7 @@ export const en = {
   dataHelp: { label: "Open explanation", suffix: "More under Data & questions" },
   recommendations: { currentTitle: "Spot selection", nextWeekTitle: "Save for next week", seasonTitle: "Seasonal spot selection", allSpots: "Discover all spots", map: "Map" },
   landingFilters: { open: "Filter", title: "Filter", close: "Close", order: "Order", recommended: "Recommended", az: "A – Z", sport: "Sport", level: "Level", all: "All", ignorePersonalization: "Ignore personalisation", reset: "Reset", done: "Done", showSpots_one: "Show {{count}} spot", showSpots_other: "Show {{count}} spots" },
+  landingPages: { label: "Spot list pages", previous: "Previous page", next: "Next page", page: "Page {{page}}", status: "Page {{current}} of {{total}}" },
   // Mirrors the German `help` namespace key for key — see locales/de.ts.
   help: {
     title: "Data & questions",
@@ -952,7 +953,6 @@ export const en = {
     spotsSavedFallback: "Saved spot list · Recent changes may be missing.",
     savedSearchResults: "Saved search results · Recent changes may be missing.",
     noSpotsForSelection: "No spots for this selection.",
-    showAllSpots: "Show all spots",
     moreRegions: "More regions",
     moreRegionsLede: "Discover more areas",
     toSpot: "Go to the spot {{name}}",
