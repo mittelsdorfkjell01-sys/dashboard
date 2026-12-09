@@ -45,6 +45,43 @@ describe("attachPinchZoom", () => {
     expect(easeTo).not.toHaveBeenCalled();
   });
 
+  it("blocks touchmove only while two fingers are down, so one finger scrolls freely", () => {
+    const element = host();
+    const added: string[] = [];
+    const add = element.addEventListener.bind(element);
+    element.addEventListener = ((type: string, listener: EventListener, options?: AddEventListenerOptions) => {
+      if (options && options.passive === false) added.push(type);
+      add(type, listener, options);
+    }) as typeof element.addEventListener;
+    const { map, state } = fakeMap();
+    attachPinchZoom(element, map, { touch: true });
+    const touch = (type: string, points: [number, number][]) =>
+      Object.assign(new Event(type, { cancelable: true }), {
+        touches: points.map(([clientX, clientY]) => ({ clientX, clientY })),
+      });
+
+    // Only the wheel blocks at rest; one finger adds nothing that blocks.
+    expect(added).toEqual(["wheel"]);
+    element.dispatchEvent(touch("touchstart", [[10, 10]]));
+    const oneFinger = touch("touchmove", [[10, 40]]);
+    element.dispatchEvent(oneFinger);
+    expect(added).toEqual(["wheel"]);
+    expect(oneFinger.defaultPrevented).toBe(false);
+
+    // Two fingers: the pinch zooms the map and keeps it from the page.
+    element.dispatchEvent(touch("touchstart", [[0, 0], [100, 0]]));
+    const spread = touch("touchmove", [[0, 0], [200, 0]]);
+    element.dispatchEvent(spread);
+    expect(spread.defaultPrevented).toBe(true);
+    expect(state.zoom).toBeCloseTo(9);
+
+    // Lifting a finger removes the blocking listener again.
+    element.dispatchEvent(touch("touchend", [[0, 0]]));
+    const after = touch("touchmove", [[0, 30]]);
+    element.dispatchEvent(after);
+    expect(after.defaultPrevented).toBe(false);
+  });
+
   it("stays out while disabled, clamps to the zoom range and detaches", () => {
     const element = host();
     const { map, state, easeTo } = fakeMap(17.9);

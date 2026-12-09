@@ -27,3 +27,20 @@ export function formatMonthDayRange(startDate: string, endDate: string): string 
   if (startMonth === endMonth) return `${startDay}.–${endDay}. ${MONTHS[startMonth - 1]}`;
   return `${startDay}. ${MONTHS[startMonth - 1]} – ${endDay}. ${MONTHS[endMonth - 1]}`;
 }
+
+/** Which of the twelve months (index 0 = January) a "MM-DD" best-season
+ *  window touches, wrapping across the new year (e.g. 11-15 → 03-10 marks
+ *  Nov, Dec, Jan, Feb, Mar). Feeds the month strip on the Info tab. */
+export function seasonMonths(startDate: string, endDate: string): boolean[] {
+  const start = Number(startDate.split("-")[0]) - 1;
+  const end = Number(endDate.split("-")[0]) - 1;
+  const months = Array<boolean>(12).fill(false);
+  if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || start > 11 || end < 0 || end > 11) {
+    return months;
+  }
+  for (let m = start; ; m = (m + 1) % 12) {
+    months[m] = true;
+    if (m === end) break;
+  }
+  return months;
+}

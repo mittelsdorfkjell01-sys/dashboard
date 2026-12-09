@@ -873,7 +873,7 @@ test("Info-Hinweise bleiben auf kleinen Displays ohne Seitenüberlauf lesbar", a
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("Aktionen mittig unter der Beschreibung, Profilspalte gleichmäßig verteilt", async ({ page }) => {
+test("Sicherheitskachel unter der Beschreibung, Aktionen in der Profilspalte", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockApi(page);
   // From `lg` the collapsed description takes whatever height the column has
@@ -902,18 +902,22 @@ test("Aktionen mittig unter der Beschreibung, Profilspalte gleichmäßig verteil
   await expect(more).toBeVisible();
   await expect(profile).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 
-  // The safety notices head the profile column (2026-12-05) — flat, with no
-  // visible heading — and are no longer in the description column.
-  const hintsCard = profile.getByRole("region", { name: "Sicherheit", exact: true });
+  // The safety notices are one tile under the description (2026-12-08):
+  // one tone step, no visible heading, and one red glyph for the whole group.
+  const hintsCard = details.getByRole("region", { name: "Sicherheit", exact: true });
   await expect(hintsCard).toBeVisible();
-  await expect(hintsCard).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(profile.getByRole("heading", { name: "Sicherheit", exact: true })).toHaveCount(0);
-  await expect(details.getByRole("region", { name: "Sicherheit", exact: true })).toHaveCount(0);
+  await expect(hintsCard).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(hintsCard).toHaveCSS("border-top-width", "0px");
+  await expect(details.getByRole("heading", { name: "Sicherheit", exact: true })).toHaveCount(0);
+  await expect(profile.getByRole("region", { name: "Sicherheit", exact: true })).toHaveCount(0);
+  expect(await hintsCard.locator("svg.text-danger").count()).toBeLessThanOrEqual(1);
 
-  // The actions: one copy, under the description, not under the gallery.
+  // The actions: one copy, in the profile column, not under the description
+  // and not under the gallery.
   const favorite = page.locator(".spot-detail-content-grid").getByRole("button", { name: "Zu Favoriten hinzufügen" });
   await expect(favorite).toHaveCount(1);
-  await expect(details.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toBeVisible();
+  await expect(profile.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toBeVisible();
+  await expect(details.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
   await expect(page.locator(".spot-gallery-compact").getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
 
   const [collapsedGallery, collapsedProfile] = await Promise.all([gallery.boundingBox(), profile.boundingBox()]);
@@ -928,56 +932,53 @@ test("Aktionen mittig unter der Beschreibung, Profilspalte gleichmäßig verteil
   await expect(facilityTable.getByText("Camping")).toHaveCount(0);
   await expect(facilityTable.getByText("Direkt am Deich")).toHaveCount(0);
 
-  // Evenly spaced (2026-12-06): notices, then the specs, then the facilities,
-  // all inside the gallery's height with room above, between and below.
+  // Top to bottom in the profile column: actions, the facts, the facilities,
+  // all inside the gallery's height.
   const level = profile.getByText("Level", { exact: true });
-  const [tableBox, levelBox, hintsBox] = await Promise.all([
-    facilityTable.boundingBox(), level.boundingBox(), hintsCard.boundingBox(),
+  const [tableBox, levelBox, actionsBox, hintsBox] = await Promise.all([
+    facilityTable.boundingBox(), level.boundingBox(), favorite.boundingBox(), hintsCard.boundingBox(),
   ]);
   const galleryBottom = collapsedGallery!.y + collapsedGallery!.height;
-  expect(hintsBox!.y).toBeGreaterThan(collapsedGallery!.y + 2);
-  expect(hintsBox!.y + hintsBox!.height).toBeLessThanOrEqual(levelBox!.y);
+  expect(actionsBox!.y).toBeGreaterThanOrEqual(collapsedGallery!.y - 1);
+  expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(levelBox!.y);
   expect(levelBox!.y).toBeLessThan(tableBox!.y);
-  expect(tableBox!.y + tableBox!.height).toBeLessThan(galleryBottom - 2);
-
-  // Collapsed, the action row stands centred under the description, halfway
-  // between the text block's end ("Mehr anzeigen") and the gallery's foot.
-  const [moreBox, actionsBox, detailsBox] = await Promise.all([more.boundingBox(), favorite.boundingBox(), details.boundingBox()]);
-  const row = details.locator(".spot-actions-row");
-  const rowBox = (await row.boundingBox())!;
-  const rowMid = actionsBox!.y + actionsBox!.height / 2;
-  expect(Math.abs(rowMid - (moreBox!.y + moreBox!.height + galleryBottom) / 2)).toBeLessThanOrEqual(3);
-  expect(Math.abs(rowBox.x + rowBox.width / 2 - (detailsBox!.x + detailsBox!.width / 2))).toBeLessThanOrEqual(2);
+  expect(tableBox!.y + tableBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
+  // Collapsed, the long description clips so the safety tile still closes
+  // the text column inside the gallery's height.
+  expect(hintsBox!.y + hintsBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
 
   await more.click();
   const less = details.getByRole("button", { name: "Weniger anzeigen" });
   await expect(less).toBeVisible();
   const expandedGallery = await gallery.boundingBox();
   expect(Math.abs(expandedGallery!.height - collapsedGallery!.height)).toBeLessThanOrEqual(1);
-  // Expanded, the row follows the text and stays reachable.
+  // Expanded, the safety tile follows the text and stays reachable.
+  await expect(hintsCard).toBeVisible();
   await expect(favorite).toBeVisible();
   await less.click();
   await expect(more).toBeVisible();
 });
 
-test("Aktionen stehen auf dem Handy unter der Beschreibung, vor Karte und Galerie", async ({ page }) => {
-  // On a phone the gallery is the fourth block, below the locator map. The
-  // action row stays with the description and exists exactly once.
+test("Aktionen stehen auf dem Handy in der Profilspalte, vor Karte und Galerie", async ({ page }) => {
+  // On a phone the profile column follows the description, and the gallery
+  // is the fourth block, below the locator map. The action row exists once.
   await page.setViewportSize({ width: 390, height: 900 });
   await mockApi(page);
   await page.goto("/spot/test/info");
   const grid = page.locator(".spot-detail-content-grid");
-  const details = page.getByRole("region", { name: "Spotbeschreibung" });
+  const profile = page.getByRole("complementary", { name: "Spotprofil und Ausstattung" });
   const favorite = grid.getByRole("button", { name: "Zu Favoriten hinzufügen" });
   await expect(favorite).toHaveCount(1);
-  await expect(details.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toBeVisible();
+  await expect(profile.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toBeVisible();
 
-  const [actions, galleryColumn, locator] = await Promise.all([
+  const [actions, hints, galleryColumn, locator] = await Promise.all([
     favorite.boundingBox(),
+    page.getByRole("region", { name: "Sicherheit", exact: true }).boundingBox(),
     page.locator(".spot-gallery-compact").boundingBox(),
     page.getByRole("region", { name: "Lage", exact: true }).boundingBox(),
   ]);
   expect(actions).not.toBeNull();
+  expect(hints!.y).toBeLessThan(actions!.y);
   expect(actions!.y).toBeLessThan(locator!.y);
   expect(actions!.y).toBeLessThan(galleryColumn!.y);
 });

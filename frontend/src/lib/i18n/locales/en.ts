@@ -450,7 +450,6 @@ export const en = {
       bottom: "Bottom",
       bestDirection: "Best wind direction",
       bestSeason: "Best time to travel",
-      bestSeasonNote: "Most reliable wind period of the year",
       windMonths: "Wind months",
       facilities: "Facilities",
     },

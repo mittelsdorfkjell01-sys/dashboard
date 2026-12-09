@@ -175,13 +175,12 @@ export const addStaticSpotImages = addDots;
 
 /**
  * Cluster counts and spot names are drawn when MapLibre first asks for them
- * (`styleimagemissing` answers synchronously). Ids carry what to draw:
+ * (`setMissingStyleImageResolver` resolves them before rendering). Ids carry what to draw:
  * `swd-cluster:<count>`, `swd-name:<dark|light>:<spotId>` — dark ink on the
  * drawn map, white on imagery (`--pm-name-ink`). Register once per map.
  */
 export function drawSpotImagesOnDemand(map: MapLibreMap, names: () => Map<string, string>) {
-  const onMissing = (event: { id: string }) => {
-    const { id } = event;
+  const resolveMissing = (id: string) => {
     if (id.startsWith("swd-cluster:")) addCluster(map, id, Number(id.slice("swd-cluster:".length)));
     else if (id.startsWith("swd-name:")) {
       const [, ink, spotId] = id.split(":");
@@ -189,6 +188,6 @@ export function drawSpotImagesOnDemand(map: MapLibreMap, names: () => Map<string
       if (name) addName(map, id, name, ink === "light" ? RING : MARK_INK);
     }
   };
-  map.on("styleimagemissing", onMissing);
-  return () => { map.off("styleimagemissing", onMissing); };
+  map.setMissingStyleImageResolver(resolveMissing);
+  return () => { map.setMissingStyleImageResolver(null); };
 }

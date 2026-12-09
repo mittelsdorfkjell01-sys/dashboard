@@ -50,10 +50,6 @@ export function attachPinchZoom(
   const spread = (touches: TouchList) =>
     Math.hypot(touches[0].clientX - touches[1].clientX, touches[0].clientY - touches[1].clientY);
 
-  const onTouchStart = (event: TouchEvent) => {
-    if (event.touches.length !== 2 || !enabled()) { pinch = null; return; }
-    pinch = { distance: spread(event.touches) || 1, zoom: map.getZoom() };
-  };
   const onTouchMove = (event: TouchEvent) => {
     if (!pinch || event.touches.length !== 2 || !enabled()) return;
     event.preventDefault();
@@ -64,22 +60,39 @@ export function attachPinchZoom(
       (a.clientY + b.clientY) / 2,
     );
   };
+  // The blocking (non-passive) touchmove listener exists only while two
+  // fingers are down (2026-12-08). Attached for good, it made Safari wait for
+  // the main thread on every one-finger scroll that started on the map — the
+  // Lage map is nearly a phone screen wide, and the page stuttered there.
+  let blocking = false;
+  const stopBlocking = () => {
+    if (!blocking) return;
+    blocking = false;
+    element.removeEventListener("touchmove", onTouchMove);
+  };
+  const onTouchStart = (event: TouchEvent) => {
+    if (event.touches.length !== 2 || !enabled()) { pinch = null; stopBlocking(); return; }
+    pinch = { distance: spread(event.touches) || 1, zoom: map.getZoom() };
+    if (!blocking) {
+      blocking = true;
+      element.addEventListener("touchmove", onTouchMove, { passive: false });
+    }
+  };
   const onTouchEnd = (event: TouchEvent) => {
-    if (event.touches.length < 2) pinch = null;
+    if (event.touches.length < 2) { pinch = null; stopBlocking(); }
   };
 
   element.addEventListener("wheel", onWheel, { passive: false });
   if (options.touch) {
     element.addEventListener("touchstart", onTouchStart, { passive: true });
-    element.addEventListener("touchmove", onTouchMove, { passive: false });
-    element.addEventListener("touchend", onTouchEnd);
-    element.addEventListener("touchcancel", onTouchEnd);
+    element.addEventListener("touchend", onTouchEnd, { passive: true });
+    element.addEventListener("touchcancel", onTouchEnd, { passive: true });
   }
   return () => {
     element.removeEventListener("wheel", onWheel);
     element.removeEventListener("touchstart", onTouchStart);
-    element.removeEventListener("touchmove", onTouchMove);
     element.removeEventListener("touchend", onTouchEnd);
     element.removeEventListener("touchcancel", onTouchEnd);
+    stopBlocking();
   };
 }

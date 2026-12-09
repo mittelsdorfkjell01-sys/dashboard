@@ -290,11 +290,10 @@ export default function SpotDetail() {
                 } as CSSProperties}
               >
                 {/* Collapsed, this column is exactly as tall as the gallery
-                    tile — the same measured height the spec column uses — so
-                    all three end on the gallery's bottom edge and the safety
-                    card closes the column there. Expanded, the height is
-                    released: the description has taken the safety card's space
-                    and must be allowed to run past the tile. */}
+                    tile — the same measured height the profile column uses —
+                    so the description clips before the safety tile under it
+                    would cross the gallery's bottom edge. Expanded, the height
+                    is released and the text may run past the tile. */}
                 <section
                   aria-label={t("spot.descriptionSection")}
                   className={`order-1 flex min-w-0 flex-col ${
@@ -327,22 +326,16 @@ export default function SpotDetail() {
                     text={spot.description || t("spot.noDescription")}
                     onExpandedChange={setDescriptionExpanded}
                   />
-                  {/* Save, share, visited, trip, edit — under the text they
-                      act on, at every width, centred (2026-12-06). Collapsed
-                      on desktop the row stands in the middle of the space
-                      between the description's end and the gallery's bottom
-                      edge; `min-h-28` keeps that zone open, so a long text
-                      clips (with its fade) instead of pushing the row onto
-                      the gallery's foot. Expanded, the row simply follows the
-                      text. One copy, never a CSS-hidden second one (see
-                      SpotActions). */}
-                  <div
-                    className={`mt-5 flex justify-center ${
-                      descriptionExpanded ? "" : "lg:mt-0 lg:min-h-28 lg:flex-1 lg:items-center"
-                    }`}
-                  >
-                    <SpotActions spot={spot} spotId={spotId} className="justify-center" />
-                  </div>
+                  {/* Safety notices as one tile under the text they qualify
+                      (2026-12-08; before, at the head of the profile column).
+                      It never shrinks: collapsed on desktop the description
+                      above clips (with its fade) so the tile always closes
+                      the column inside the gallery's height. */}
+                  <SpotConditionHints
+                    spot={spot}
+                    forecast={forecastSummary}
+                    className="mt-6 shrink-0"
+                  />
                 </section>
 
                 <div
@@ -359,20 +352,20 @@ export default function SpotDetail() {
                 </div>
 
                 {/* Profile column, running the gallery's full height on
-                    desktop: safety notices, the level/water/bottom/wind facts
-                    and the facilities stand in it with equal space around
-                    and between them (2026-12-06, `justify-evenly`; before,
-                    the facts and facilities hung from the foot and left a
-                    hole under the notices). */}
+                    desktop (2026-12-08): best-season tile, the spot's actions,
+                    the two-by-two facts and the facilities, with the free
+                    space shared between them. The action row lives here now —
+                    one copy, never a CSS-hidden second one (see SpotActions). */}
                 <aside
                   aria-label={t("spot.profileSection")}
-                  className="order-2 flex min-w-0 flex-col gap-6 lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:justify-evenly lg:self-start"
+                  className="order-2 flex min-w-0 flex-col lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
                 >
-                  <SpotConditionHints spot={spot} forecast={forecastSummary} inset={false} className="" />
                   <SpotProfileCard
                     spot={spot}
                     bestSeason={bestSeason}
                     facilities={facilities}
+                    actions={<SpotActions spot={spot} spotId={spotId} className="w-full justify-between" />}
+                    className="lg:flex-1 lg:justify-between"
                   />
                 </aside>
                   {spot.coords ? (

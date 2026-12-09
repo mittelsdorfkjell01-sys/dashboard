@@ -701,7 +701,6 @@ export const de = {
       bottom: "Untergrund",
       bestDirection: "Beste Windrichtung",
       bestSeason: "Beste Reisezeit",
-      bestSeasonNote: "Verlässlichste Windzeit im Jahr",
       windMonths: "Windmonate",
       facilities: "Ausstattung",
     },

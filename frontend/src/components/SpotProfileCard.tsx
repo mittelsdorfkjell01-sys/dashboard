@@ -1,36 +1,44 @@
+import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import Facilities from "./Facilities";
 import { bottomTypeLabel, levelLabel, waterTypeLabel, windDirectionLabel } from "../lib/labels";
 import type { Facility, Spot } from "../lib/types";
-import { ChevronRightIcon } from "../lib/icons";
 import { spotPath } from "../lib/spotRoutes";
-import { formatMonthDayRange } from "../lib/bestSeason";
+import { formatMonthDayRange, seasonMonths } from "../lib/bestSeason";
 import { t } from "i18next";
+
+/** Month initials for the strip; the same twelve letters in German and English. */
+const MONTH_INITIALS = "JFMAMJJASOND".split("");
 
 type Item = { label: string; value: string };
 
 /**
- * The Info tab's profile column, beside the community gallery.
+ * The Info tab's profile column, beside the community gallery (2026-12-08):
  *
- * From `lg` the card dissolves (`lg:contents`): its blocks — best season,
- * the four spec cards (level, water, bottom, best wind direction) and the
- * facilities — become direct children of the page's profile column, which
- * spaces them evenly with the safety notices above (2026-12-06). Before, the
- * specs and facilities hung from the column's foot with `mt-auto`.
+ *   1. "Beste Reisezeit" as a tile — label, the window, and a strip of the
+ *      twelve months with the window's months filled. The whole tile links to
+ *      the Windmonate chart; no explanatory sentence, the strip says it.
+ *   2. The spot's actions (save, share, visited, trip, edit), passed in as
+ *      `actions` so the row is still rendered exactly once (see SpotActions).
+ *   3. Level, water, bottom and best wind direction as two-by-two tiles, at
+ *      every width — the same band as on phones.
+ *   4. The facilities.
  *
- * "Beste Reisezeit" keeps its own block at the top of the card when the spot
- * has a climatology for it — it is a different kind of statement (a derived
- * window, with a link into the chart), not another label/value pair.
+ * On `lg` the page stretches the column to the gallery's height and the four
+ * blocks share the free space between them (`justify-between`).
  */
 export default function SpotProfileCard({
   spot,
   bestSeason = null,
   facilities = [],
+  actions,
   className = "",
 }: {
   spot: Spot;
   bestSeason?: { start_date: string; end_date: string } | null;
   facilities?: Facility[];
+  /** The action row, placed between the season tile and the facts. */
+  actions?: ReactNode;
   className?: string;
 }) {
   const items: Item[] = [
@@ -43,92 +51,77 @@ export default function SpotProfileCard({
     },
   ].filter((i) => Boolean(i.value));
 
-  if (items.length === 0 && !bestSeason && facilities.length === 0) return null;
+  if (items.length === 0 && !bestSeason && facilities.length === 0 && !actions) return null;
+  const months = bestSeason ? seasonMonths(bestSeason.start_date, bestSeason.end_date) : null;
 
   return (
-    <div className={`flex min-w-0 flex-col gap-4 lg:contents ${className}`}>
-      {bestSeason && (
-        <div className="min-w-0">
-          <p className="text-caption font-medium uppercase tracking-caps text-muted">
-            {t("spot.profile.bestSeason")}
-          </p>
-          <p className="mt-1.5 break-words text-lead font-semibold leading-[1.15] text-ink">
-            {formatMonthDayRange(bestSeason.start_date, bestSeason.end_date)}
-          </p>
-          <p className="mt-1 text-caption leading-snug text-muted">
-            {t("spot.profile.bestSeasonNote")}
-          </p>
-          <Link
-            to={`${spotPath(spot, "daten")}#windmonate`}
-            className="mt-2 inline-flex items-center gap-0.5 text-caption font-medium text-accent transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            {t("spot.profile.windMonths")} <ChevronRightIcon width={14} height={14} />
-          </Link>
-        </div>
+    <div className={`flex min-w-0 flex-col gap-6 ${className}`}>
+      {bestSeason && months && (
+        /* One tile, one link: the window and where it sits in the year. The
+           tile lifts itself by one tone step (The Unframed Tile Rule); the
+           filled months are the accent, the rest a hairline tone. */
+        <Link
+          to={`${spotPath(spot, "daten")}#windmonate`}
+          className="block min-w-0 rounded-card bg-tile px-4 py-4 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <span className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+            <span className="text-micro font-medium uppercase tracking-caps text-muted">
+              {t("spot.profile.bestSeason")}
+            </span>
+            <span className="text-ui font-semibold text-ink">
+              {formatMonthDayRange(bestSeason.start_date, bestSeason.end_date)}
+            </span>
+          </span>
+          <span className="sr-only">, {t("spot.profile.windMonths")}</span>
+          <span aria-hidden className="mt-3 grid grid-cols-12 gap-0.5">
+            {months.map((on, index) => (
+              <span key={index} className="flex min-w-0 flex-col items-center gap-1">
+                <span className={`h-1.5 w-full rounded-full ${on ? "bg-accent" : "bg-line"}`} />
+                <span className={`text-micro ${on ? "text-ink" : "text-muted"}`}>
+                  {MONTH_INITIALS[index]}
+                </span>
+              </span>
+            ))}
+          </span>
+        </Link>
       )}
 
-      {/* Specs and facilities; on `lg` both are spaced by the column. */}
-      <div className="flex min-w-0 flex-col gap-6 lg:contents">
-        {/* Phones put the four facts side by side as one band of tiles, label
-            over value: on a narrow screen the column is the whole page width,
-            and four full-width rows cost four scroll-lengths for twelve words.
+      {actions}
 
-            Stroke only, never a fill (DESIGN.md, The No Tile Background Rule):
-            the outline is what separates four equal values standing next to
-            each other, and that is the whole job it has.
-
-            Two per row, two rows. Four across fit the width but not the
-            words: a 390px phone left about 67px of text per tile, and no
-            readable size fits "Fortgeschritten" in that, so every long value
-            broke into syllables. At two per row each value stands on one line.
-
-            No frame (DESIGN.md, The Unframed Tile Rule): one step of tone
-            lifts the tile off the page — `--sw-tile`, which moves 2% away from
-            `--sw-page` in whichever direction the theme has room (down on the
-            light page, up on the dark one). The tone carries the whole
-            separation, so the tile is given real room inside rather than a
-            hairline around it.
-
-            The two lines are a label and a reading, and they now look like it:
-            the label keeps the house versal spacing at the 10px rung, the
-            reading sits a step above it at 12px. Same size for both, pressed
-            together, was what made the block read as scrappy. `auto-rows-fr`
-            squares the two rows off against each other, and the content hangs
-            from the top so the labels line up across a row even when one of
-            them wraps. From `lg` the column
-            is a column again: label left, reading right. */}
-        <div className="grid auto-rows-fr grid-cols-2 gap-2 lg:flex lg:flex-col lg:gap-2">
+      {/* Two by two at every width: label over reading, one tone step, no
+          frame (DESIGN.md, The Unframed Tile Rule). Two per row so a value
+          like "Fortgeschritten" stays on one line; `auto-rows-fr` squares the
+          rows off, and the content hangs from the top so labels line up. */}
+      {items.length > 0 && (
+        <div className="grid auto-rows-fr grid-cols-2 gap-2">
           {items.map((item) => (
             <dl
               key={item.label}
-              className="flex min-w-0 flex-col rounded-card bg-tile px-3 py-3.5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:px-4 lg:py-3"
+              className="flex min-w-0 flex-col rounded-card bg-tile px-3 py-3.5"
             >
-              <dt className="hyphens-auto break-words text-micro font-medium uppercase tracking-caps leading-tight text-muted lg:shrink-0 lg:hyphens-none lg:text-caption">
+              <dt className="hyphens-auto break-words text-micro font-medium uppercase tracking-caps leading-tight text-muted">
                 {item.label}
               </dt>
-              <dd className="mt-1.5 min-w-0 hyphens-auto break-words text-caption font-normal leading-snug text-ink lg:mt-0 lg:text-right">
+              <dd className="mt-1.5 min-w-0 hyphens-auto break-words text-caption font-normal leading-snug text-ink">
                 {item.value}
               </dd>
             </dl>
           ))}
         </div>
+      )}
 
-        {/* Facilities, the column's last block. No frame, no fill, no rules between the rows — a
-            heading and a list, standing on the page like the rest of the
-            column (DESIGN.md, The No Tile Background Rule / The Earned Line
-            Rule). Six amenities of the same kind need spacing to be read as
-            a list, not a grid drawn around them. */}
-        {facilities.length > 0 && (
-          <div className="min-w-0">
-            <h2 className="text-caption font-medium uppercase tracking-caps text-muted">
-              {t("spot.profile.facilities")}
-            </h2>
-            <div className="mt-2">
-              <Facilities items={facilities} variant="table" />
-            </div>
+      {/* Facilities, the column's last block: a heading and a list on the
+          page, no frame and no rules between the rows (The Earned Line Rule). */}
+      {facilities.length > 0 && (
+        <div className="min-w-0">
+          <h2 className="text-caption font-medium uppercase tracking-caps text-muted">
+            {t("spot.profile.facilities")}
+          </h2>
+          <div className="mt-2">
+            <Facilities items={facilities} variant="table" />
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

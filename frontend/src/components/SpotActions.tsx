@@ -10,9 +10,9 @@ import type { Spot } from "../lib/types";
 /**
  * The spot's own actions: save, share, visited, plan a trip, suggest an edit.
  *
- * One row, rendered once: under the description in the Info tab's left
- * column, at every width (2026-12-05 — before that it sat under the gallery
- * on desktop and at the head of the profile column on phones). Never
+ * One row, rendered once: in the Info tab's profile column, under the
+ * best-season tile, at every width (2026-12-08 — from 2026-12-05 it stood
+ * under the description; before that under the gallery on desktop). Never
  * duplicate it behind `hidden lg:flex` / `lg:hidden`: a CSS-hidden copy keeps
  * its listeners and has already cost this app a bug where an invisible
  * desktop control swallowed taps meant for the mobile one.
