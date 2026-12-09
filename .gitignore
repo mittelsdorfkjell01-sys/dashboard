@@ -52,7 +52,14 @@ Thumbs.db
 
 # Local screenshots / runtime media (not source)
 screens/
+/screenshots/
+/screenshots-mobile/
 /data/media/
+
+# Machine-local work and test artifacts
+/.local-only/
+/.playwright-mcp/
+/.vscode/
 
 # Local worker counters and production-operation evidence
 /data/weather-smoke-budget.json
