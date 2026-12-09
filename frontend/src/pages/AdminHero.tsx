@@ -141,6 +141,11 @@ export default function AdminHero() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {ordered.map((spot) => {
             const on = Boolean(spot.image?.hero_reel);
+            const width = spot.image?.width;
+            const height = spot.image?.height;
+            const resolution = width && height
+              ? `${width.toLocaleString()} × ${height.toLocaleString()} px`
+              : "Auflösung nicht verfügbar";
             const region = [spot.region_name, countryName(spot.region_country ?? undefined)]
               .filter(Boolean)
               .join(" · ");
@@ -200,6 +205,7 @@ export default function AdminHero() {
                 <div className="mt-2 min-w-0">
                   <p className="truncate text-label font-medium text-admin-fg">{spot.name}</p>
                   {region && <p className="truncate text-caption text-admin-muted">{region}</p>}
+                  <p className="text-caption text-admin-muted">Auflösung: {resolution}</p>
                 </div>
               </div>
             );
