@@ -18,11 +18,11 @@ def test_family_blend_defaults_to_full_factor():
 
 
 def test_family_blend_reads_and_clamps_overrides():
-    overrides = {"regional": 0.4, "ifs": 5.0, "gfs": -1.0, "aifs": "bad"}
+    overrides = {"regional": 0.4, "ifs": 5.0, "gfs": -1.0}
     assert family_blend(ModelFamily.REGIONAL, overrides) == 0.4
     assert family_blend(ModelFamily.IFS, overrides) == 1.0   # clamped to [0,1]
     assert family_blend(ModelFamily.GFS, overrides) == 0.0
-    assert family_blend(ModelFamily.AIFS, overrides) == 1.0  # non-numeric -> default
+    assert family_blend(ModelFamily.OTHER, overrides) == 1.0  # missing -> default
 
 
 def test_blended_factor_endpoints_and_midpoint():

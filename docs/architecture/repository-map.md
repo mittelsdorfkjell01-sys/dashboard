@@ -125,17 +125,6 @@ Use `./scripts/check.ps1 <area>` with one of:
 
 Start narrow. Expand only when imports, contracts, or failing tests prove a wider dependency.
 
-## Excluded by default
-
-Do not load these into agent context unless directly requested:
-
-- `.git/`, `node_modules/`, `frontend/dist/`
-- `data/`, `reports/`, screenshots and downloaded geodata/weather inputs
-- `.pytest_cache/`, `.ruff_cache/`, `__pycache__/`
-- `.codex/*.log`, review transcripts and local runtime output
-- `frontend/tsconfig.tsbuildinfo`
-- `.env` and all credential/token files
-
 ## Validation ladder
 
 1. Syntax/type or pure unit check closest to the edit.

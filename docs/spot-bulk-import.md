@@ -25,7 +25,7 @@ python -m app.importers.spots .\imports\spots.json
 Mit einem abweichenden Audit-Namen:
 
 ```powershell
-python -m app.importers.spots .\imports\spots.csv --actor "codex-import-2026-08"
+python -m app.importers.spots .\imports\spots.csv --actor "catalog-import-2026-08"
 ```
 
 Der Import ist transaktional: Spot und feldbezogene Quellen werden gemeinsam

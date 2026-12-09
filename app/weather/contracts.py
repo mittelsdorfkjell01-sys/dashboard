@@ -12,7 +12,6 @@ class ModelFamily(StrEnum):
     REGIONAL = "regional"
     IFS = "ifs"
     GFS = "gfs"
-    AIFS = "aifs"
     ICON_GLOBAL = "icon_global"
     ENSEMBLE = "ensemble"
     OTHER = "other"

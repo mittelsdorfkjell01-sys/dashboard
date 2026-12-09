@@ -175,8 +175,7 @@ Alles darunter erklaert, warum.
 10. **320px und Touch:** kein horizontaler Ueberlauf bei 320px, jedes
     Bedienelement mindestens 44px hoch.
 
-Beim Arbeiten laedt der Skill `design-system` (`.claude/skills/design-system/`)
-genau diese Liste plus die Named Rules; dieses Dokument bleibt die Begruendung.
+Diese Liste und die Named Rules bilden gemeinsam die Gestaltungsgrundlage.
 
 ## Wenn eine Entscheidung einer Regel widerspricht
 

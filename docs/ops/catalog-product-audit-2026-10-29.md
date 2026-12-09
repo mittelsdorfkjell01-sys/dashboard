@@ -12,8 +12,7 @@ The command is read-only.
 
 ## Revision and access boundary
 
-- Active worktree: `codex/launch-readiness-2026-10-27` at
-  `05394e4a7f5e191a39892fb868f70ec49e7a6fd1`.
+- Examined revision: `05394e4a7f5e191a39892fb868f70ec49e7a6fd1`.
 - Default branch: `origin/main` at
   `0e15da6a70fa8f70f96cd6e5fdf037005fd49c85`.
 - The active branch is one commit ahead of `origin/main`.

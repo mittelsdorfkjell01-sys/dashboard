@@ -2,8 +2,6 @@
 # serverless bundle. The UI is installed and built by Vercel from frontend/.
 .git
 .github
-.agents
-.claude
 .impeccable
 .vercel
 .gitignore
@@ -13,8 +11,6 @@
 .pytest_cache
 .ruff_cache
 .playwright-mcp
-.codex-log
-graphify-out
 screens
 screenshots-mobile
 test-results
