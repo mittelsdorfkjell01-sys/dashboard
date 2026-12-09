@@ -2,7 +2,6 @@
 # serverless bundle. The UI is installed and built by Vercel from frontend/.
 .git
 .github
-.impeccable
 .vercel
 .gitignore
 .gitattributes

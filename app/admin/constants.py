@@ -255,7 +255,7 @@ def validate_editorial(value: dict | None) -> dict | None:
     if offshore is not None and not isinstance(offshore, bool):
         raise ValueError("editorial.beginner_offshore_ok must be a boolean")
     # German is the source text; ``*_en`` carries the English version of the
-    # same content (see AGENTS.md, "Spot texts"). Both safety fields share
+    # same content (see the editorial content guidance). Both safety fields share
     # one normalisation so neither language can drift into a longer format.
     for key in SAFETY_NOTICE_KEYS:
         if key not in cleaned:

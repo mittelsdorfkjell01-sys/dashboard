@@ -570,7 +570,7 @@ test.fixme("the wind map carries the same overlay furniture as the spot map", as
   await expect(page.locator(".swd-country-label", { hasText: "Deutschland" })).toBeHidden();
 
   await page.screenshot({
-    path: `../.impeccable/review/${testInfo.project.name === "chromium-mobile" ? "mobile" : "desktop"}.png`,
+    path: `../.local-only/review/${testInfo.project.name === "chromium-mobile" ? "mobile" : "desktop"}.png`,
     fullPage: true,
   });
 });
@@ -813,7 +813,7 @@ test.fixme("a tap on open water opens the forecast sheet for that coordinate", a
   expect(sheetBox!.y - (clockBox!.y + clockBox!.height)).toBeLessThan(24);
 
   await page.screenshot({
-    path: `../.impeccable/review/${testInfo.project.name === "chromium-mobile" ? "mobile-sheet" : "desktop-sheet"}.png`,
+    path: `../.local-only/review/${testInfo.project.name === "chromium-mobile" ? "mobile-sheet" : "desktop-sheet"}.png`,
     fullPage: true,
   });
 

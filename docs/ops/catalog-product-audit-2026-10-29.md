@@ -16,8 +16,7 @@ The command is read-only.
 - Default branch: `origin/main` at
   `0e15da6a70fa8f70f96cd6e5fdf037005fd49c85`.
 - The active branch is one commit ahead of `origin/main`.
-- Pre-existing worktree changes under `.impeccable/`, `AGENTS.md`, and `.vscode/`
-  were not changed by this work.
+- Pre-existing local worktree changes were not changed by this work.
 - Public catalogue and detail APIs were reachable read-only. Their deployed
   revision could not be proven, so runtime observations are not attributed to a
   commit.

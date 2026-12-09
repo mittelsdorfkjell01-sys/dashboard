@@ -202,7 +202,7 @@ test("a rider profile switch changes the server search order", async ({ page }) 
 test("captures anonymous and two rider orders for the same region", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes("mobile"), "One desktop evidence set is sufficient");
   await mockPublicApi(page);
-  const output = path.resolve(process.cwd(), "../.impeccable/review");
+  const output = path.resolve(process.cwd(), "../.local-only/review");
   mkdirSync(output, { recursive: true });
   for (const profile of ["anonymous", "freeride", "bigair"] as const) {
     if (profile === "anonymous") await page.context().clearCookies();

@@ -1,7 +1,6 @@
 # Keep the build context small and never bake secrets or local state into the image.
 .git
 .gitignore
-.impeccable
 .venv
 **/__pycache__
 *.py[cod]

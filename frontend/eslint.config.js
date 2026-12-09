@@ -64,7 +64,7 @@ export default tseslint.config(
       // Design-token enforcement: error/success colour must come from the
       // sw-danger/sw-success (public) or admin-danger/admin-success (admin)
       // tokens, never raw Tailwind red/green — the raw shades don't adapt to
-      // dark mode and drift silently (see frontend/AGENTS.md).
+      // dark mode and drift silently.
       "no-restricted-syntax": ["error", ...designTokenSelectors],
     },
   },
