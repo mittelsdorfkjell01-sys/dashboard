@@ -28,7 +28,9 @@ async function mockCatalogue(page: Page, originsMixed: boolean) {
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/spots/landing") {
-      return route.fulfill({ json: { spots, total: spots.length, version: "t-1" } });
+      // The landing bundle carries the catalogue's origin mix itself since
+      // 2026-12-09 (a84c8fd3); the page no longer asks /spots/version for it.
+      return route.fulfill({ json: { spots, total: spots.length, page_size: 24, version: "t-1", origins_mixed: originsMixed } });
     }
     if (url.pathname === "/spots") return route.fulfill({ json: spots });
     if (url.pathname === "/spots/version") {

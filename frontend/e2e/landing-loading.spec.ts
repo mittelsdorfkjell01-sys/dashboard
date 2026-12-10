@@ -22,22 +22,24 @@ const spots = Array.from({ length: 36 }, (_, index) => ({
   typical_wave_height_m: null,
 }));
 
-test("all spots expand in place without a second catalogue request or scroll reset", async ({ page }) => {
+test("further spots come page by page, never as the whole catalogue", async ({ page }) => {
+  // Since 2026-12-09 (a84c8fd3) the landing list is paged: the first paint is
+  // the bounded bundle of 24, each further page is one request for 24 more.
+  // The former "Alle Spots anzeigen" button and its 500-row catalogue fetch
+  // are gone.
+  const pageRequests: string[] = [];
   let catalogueCalls = 0;
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
-    // First paint is the bounded landing bundle; the 500-row catalogue is
-    // fetched only once the visitor asks to browse all.
     if (url.pathname === "/spots/landing") {
-      return route.fulfill({ json: { spots: spots.slice(0, 24), total: spots.length, version: "t-1" } });
+      const pageNo = Number(url.searchParams.get("page") ?? 1);
+      if (pageNo > 1) pageRequests.push(url.searchParams.toString());
+      const start = (pageNo - 1) * 24;
+      return route.fulfill({ json: { spots: spots.slice(start, start + 24), total: spots.length, page_size: 24, version: "t-1", origins_mixed: false } });
     }
     if (url.pathname === "/spots") {
       catalogueCalls += 1;
-      expect(url.searchParams.get("limit")).toBe("500");
       return route.fulfill({ json: spots });
-    }
-    if (url.pathname === "/spots/top" || url.pathname === "/spots/live") {
-      return route.fulfill({ json: [] });
     }
     if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
       return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
@@ -46,18 +48,17 @@ test("all spots expand in place without a second catalogue request or scroll res
   });
 
   await page.goto("/");
-  await expect(page.locator("p", { hasText: /^Spot 19$/ })).toBeVisible();
-  await expect(page.locator("p", { hasText: /^Spot 20$/ })).toHaveCount(0);
+  await expect(page.locator("p", { hasText: /^Spot 23$/ })).toBeVisible();
+  await expect(page.locator("p", { hasText: /^Spot 24$/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Seite 1", exact: true })).toHaveAttribute("aria-current", "page");
 
-  const button = page.getByRole("button", { name: "Alle Spots anzeigen" });
-  await button.scrollIntoViewIfNeeded();
-  const before = await page.evaluate(() => window.scrollY);
-  await button.click();
-
+  await page.getByRole("button", { name: "Seite 2", exact: true }).click();
   await expect(page.locator("p", { hasText: /^Spot 35$/ })).toBeVisible();
-  const after = await page.evaluate(() => window.scrollY);
-  expect(after).toBeGreaterThan(before - 50);
-  expect(catalogueCalls).toBe(1);
+  await expect(page.locator("p", { hasText: /^Spot 23$/ })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Seite 2", exact: true })).toHaveAttribute("aria-current", "page");
+  expect(pageRequests).toHaveLength(1);
+  expect(pageRequests[0]).toContain("page=2");
+  expect(catalogueCalls).toBe(0);
 });
 
 test("hero search remains fully visible when opened after scrolling", async ({ page }, testInfo) => {
