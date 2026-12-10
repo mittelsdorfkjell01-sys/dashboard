@@ -39,7 +39,11 @@ if (noIndex(indexHtml) !== noIndex(appHtml)) {
   console.error("index.html and app.html disagree on search-engine indexing.");
   process.exit(1);
 }
-if (!isAdminBuild && !indexHtml.includes("landing-boot-hero")) {
+// The landing document is recognised by its own entry script
+// (landingBootstrap.ts → assets/landing-*.js). Until 2026-12-08 it also
+// carried an inline boot hero (#landing-boot-hero), which the randomised
+// curated hero replaced; the check looked for that and failed ever since.
+if (!isAdminBuild && !/src="\/assets\/landing-[^"]+\.js"/.test(indexHtml)) {
   console.error("Public build: dist/index.html must be the landing boot document.");
   process.exit(1);
 }
