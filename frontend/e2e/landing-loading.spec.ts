@@ -60,8 +60,8 @@ test("all spots expand in place without a second catalogue request or scroll res
   expect(catalogueCalls).toBe(1);
 });
 
-test("hero search remains fully visible when opened after scrolling", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name.includes("mobile"), "Desktop hero search uses the inline panel");
+test("hero search rebuilds the page with the field on top when opened after scrolling", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes("mobile"), "Desktop: opened from the hero bar after scrolling");
 
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
@@ -77,27 +77,27 @@ test("hero search remains fully visible when opened after scrolling", async ({ p
 
   await page.goto("/");
   await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.42));
-  await page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" }).click();
+  await page.locator("#landing-search").getByRole("button", { name: "Spot suchen oder Trip planen" }).click();
 
-  const stack = page.getByTestId("desktop-search-stack");
-  const panel = page.getByTestId("desktop-search-panel");
-  await expect(stack).toBeVisible();
-  await expect(panel).toBeVisible();
-  await expect(page.getByRole("combobox", { name: "Region oder Spot suchen" })).toBeFocused();
-
-  const box = await stack.boundingBox();
-  const panelBox = await panel.boundingBox();
-  const viewport = page.viewportSize();
+  const search = page.getByRole("dialog", { name: "Suche" });
+  const field = search.getByRole("searchbox", { name: "Welcher Spot?" });
+  await expect(field).toBeFocused();
+  // The field settles at the top of the rebuilt page, the switches below it.
+  await expect.poll(async () => (await field.boundingBox())?.y ?? -1).toBeLessThan(160);
+  const box = await field.boundingBox();
+  const toggle = await search.getByRole("button", { name: "Trip planen" }).boundingBox();
   expect(box).not.toBeNull();
-  expect(panelBox).not.toBeNull();
-  expect(viewport).not.toBeNull();
-  expect(box!.y).toBeGreaterThanOrEqual(23);
-  expect(panelBox!.y).toBeGreaterThanOrEqual(box!.y + 56 + 11);
-  expect(panelBox!.y + panelBox!.height).toBeLessThanOrEqual(viewport!.height - 23);
+  expect(toggle).not.toBeNull();
+  expect(box!.y).toBeGreaterThanOrEqual(0);
+  expect(toggle!.y).toBeGreaterThan(box!.y + box!.height);
+
+  // Typing lists the named spot; the list carries no extra captions.
+  await field.fill(spots[0].name);
+  await expect(search.getByRole("button", { name: new RegExp(spots[0].name) }).first()).toBeVisible();
 });
 
 test("mobile search contains focus and returns it to its trigger", async ({ page }, testInfo) => {
-  test.skip(!testInfo.project.name.includes("mobile"), "Mobile search uses the full-screen sheet");
+  test.skip(!testInfo.project.name.includes("mobile"), "Mobile: the hero bar opens the page-wide search");
 
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
@@ -112,17 +112,22 @@ test("mobile search contains focus and returns it to its trigger", async ({ page
   });
 
   await page.goto("/");
-  const trigger = page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" });
+  const trigger = page.locator("#landing-search").getByRole("button", { name: "Spot suchen oder Trip planen" });
   await trigger.click();
 
   const dialog = page.getByRole("dialog", { name: "Suche" });
   const close = dialog.getByRole("button", { name: "Schließen" });
-  await expect(close).toBeFocused();
+  await expect(dialog.getByRole("searchbox", { name: "Welcher Spot?" })).toBeFocused();
 
+  // Focus stays inside: back from the field to the close control, then it
+  // wraps to the last control of the page.
   await page.keyboard.press("Shift+Tab");
-  await expect(dialog.getByRole("button", { name: "Suchen", exact: true })).toBeFocused();
+  await expect(close).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(dialog.getByRole("button", { name: "Trip planen" })).toBeFocused();
 
   await close.click();
+  await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
 });
 
@@ -143,7 +148,7 @@ test("mobile hero search disappears at the header boundary", async ({ page }, te
 
   await page.goto("/");
   const sentinel = page.locator("[data-landing-header-sentinel]");
-  const trigger = page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" });
+  const trigger = page.locator("#landing-search").getByRole("button", { name: "Spot suchen oder Trip planen" });
   const sentinelBox = await sentinel.boundingBox();
   expect(sentinelBox).not.toBeNull();
 

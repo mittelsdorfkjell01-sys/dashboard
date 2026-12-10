@@ -35,7 +35,7 @@ const PublicMap = lazy(() => import("../public-map/PublicMap"));
 /** Breadcrumb + heading — shared by every axis so it can sit either above the
  *  content (loading/error/best-weeks) or inside the split-view grid (so its
  *  row lines up with the map). */
-function ResultHead({ heading }: { heading: string }) {
+function ResultHead({ heading, sub }: { heading: string; sub?: string | null }) {
   return (
     <>
       <nav className="text-caption font-medium text-muted">
@@ -44,7 +44,10 @@ function ResultHead({ heading }: { heading: string }) {
         <span className="mx-1.5 text-muted">›</span>
         <span className="text-ink">{t("search.search")}</span>
       </nav>
-      <h1 className="mt-2 text-heading font-semibold leading-tight text-balance text-ink">{heading}</h1>
+      {/* Since 2026-12-04 a quieter head (title size, medium weight): the
+          answer below carries the page, not the heading. */}
+      <h1 className="mt-2 text-title font-medium text-balance text-ink">{heading}</h1>
+      {sub && <p className="mt-0.5 text-ui text-muted">{sub}</p>}
     </>
   );
 }
@@ -66,7 +69,7 @@ function SpotRow({
   if (spots.length === 0) return null;
   return (
     <section className="pt-2">
-      <h2 className="text-title font-semibold text-ink">{title}</h2>
+      <h2 className="text-lead font-medium text-ink">{title}</h2>
       <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
         {spots.map((spot) => (
           <div key={spot.id}>
@@ -89,7 +92,7 @@ function RegionRow({
   if (regions.length === 0) return null;
   return (
     <section className="pt-2">
-      <h2 className="text-title font-semibold text-ink">{title}</h2>
+      <h2 className="text-lead font-medium text-ink">{title}</h2>
       <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
         {regions.map((r, i) => (
           <div key={r.slug || i}>
@@ -218,7 +221,27 @@ function useSimilarSpots(spotId: string | undefined, sport?: string): Spot[] {
   return spots;
 }
 
-/** Resolve light search hits to full catalogue Spots (image/region/meta). */
+/** A hit the loaded catalogue page does not hold, as a minimal tile. */
+function hitToSpot(hit: api.SearchSpot): Spot {
+  return {
+    id: hit.id,
+    uuid: hit.id,
+    slug: hit.slug,
+    name: hit.name,
+    region: "",
+    origin: hit.origin ?? "editorial",
+    wind: 0,
+    tags: [],
+    image: "",
+    coords: hit.location ? [hit.location.lat, hit.location.lon] : undefined,
+    sports: hit.sports,
+  };
+}
+
+/** Resolve light search hits to full catalogue Spots (image/region/meta).
+ *  The catalogue is only its first page (100 spots by name), so a hit outside
+ *  it falls back to a minimal tile instead of vanishing — and the server's
+ *  order (direct hit first) is kept. */
 function enrichSpots(hits: api.SearchSpot[], catalogue: Spot[]): Spot[] {
   const bySlug = new Map<string, Spot>();
   const byId = new Map<string, Spot>();
@@ -227,7 +250,7 @@ function enrichSpots(hits: api.SearchSpot[], catalogue: Spot[]): Spot[] {
     byId.set(s.id, s);
     if (s.uuid) byId.set(s.uuid, s);
   }
-  return hits.map((h) => bySlug.get(h.slug) ?? byId.get(h.id)).filter((s): s is Spot => Boolean(s));
+  return hits.map((h) => bySlug.get(h.slug) ?? byId.get(h.id) ?? hitToSpot(h));
 }
 
 // --- page ------------------------------------------------------------------
@@ -380,6 +403,7 @@ export default function SearchResults() {
       : monthName ? t("search.bestRegionsMonth", { month: monthName }) : t("search.bestRegions")
     : nearby && geocodeName
     ? result?.resolved === "area" ? t("search.spotsIn", { name: geocodeName }) : t("search.spotsNear", { name: geocodeName })
+    : placeEntity && q ? t("search.whenTo", { name: q })
     : q ? t("search.resultsFor", { q }) : t("search.search");
   const pageLoading = loading || (discovery && catalogueLoading && !catalogue);
   const criticalError = error ?? (discovery && !catalogue ? catalogueError : null);
@@ -450,6 +474,18 @@ export default function SearchResults() {
     [result, regionById],
   );
 
+  // Under "Wann nach …?" only where the place lies: a spot's region, a
+  // region's country — no kind label, no counts.
+  const headSub = useMemo(() => {
+    if (!showSearch || !placeEntity) return null;
+    if (regionId) {
+      const code = regionById.get(regionId)?.country;
+      return code ? countryName(code) ?? code : null;
+    }
+    const spot = directSpots.find((s) => s.uuid === spotId || s.id === spotId);
+    return spot?.regionName || spot?.region || null;
+  }, [showSearch, placeEntity, regionId, spotId, regionById, directSpots]);
+
   // What the companion map should be looking at, in the order the search
   // itself resolved: a named region is an area, so it gets the region frame;
   // otherwise the hits (or, on the discovery view, what's performing) are
@@ -501,13 +537,13 @@ export default function SearchResults() {
 
         {!pageLoading && !criticalError && showSearch && view === "regionen" && viewSpots.length > 0 && (
           <div className={RESULTS_COLUMN}>
-            <ResultHead heading={heading} />
+            <ResultHead heading={heading} sub={headSub} />
             <RegionWindView spots={viewSpots} month={focusMonth} />
           </div>
         )}
 
         {!pageLoading && !criticalError && (discovery || showBestRegions || showSearch) && !(showSearch && view === "regionen" && viewSpots.length > 0) && (
-          <ResultsLayout frame={mapFrame} head={<ResultHead heading={heading} />}>
+          <ResultsLayout frame={mapFrame} head={<ResultHead heading={heading} sub={headSub} />}>
             {originsMixed && (
               <OriginFacet active={originFilter} onChange={setOriginFilter} />
             )}

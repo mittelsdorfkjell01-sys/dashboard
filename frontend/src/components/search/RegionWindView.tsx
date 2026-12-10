@@ -150,7 +150,7 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
         {groups.map(([region, list]) => (
           <section key={region} aria-label={region}>
             <div className="flex items-baseline justify-between gap-3 border-b border-line pb-2">
-              <h2 className="text-lead font-semibold text-ink">{region}</h2>
+              <h2 className="text-lead font-medium text-ink">{region}</h2>
               <span className="text-caption text-muted">{list.length === 1 ? t("search.spotCountOne") : t("search.spotCount", { count: list.length })}</span>
             </div>
             <div className="mt-1 grid gap-0.5">

@@ -32,6 +32,7 @@ export default function LandingHeader({
   sticky = false,
   mobileSpotControls = false,
   onMobileSearch,
+  onSearch,
   onLight = false,
   showMenu = false,
 }: {
@@ -47,6 +48,9 @@ export default function LandingHeader({
   /** Landing only: once scrolled, a compact search pill docks into the header
    *  (mobile), replacing the wordmark next to the menu. Tapping it fires this. */
   onMobileSearch?: (trigger: HTMLButtonElement) => void;
+  /** Desktop: the docked pill opens the page-wide search (SearchTakeover)
+   *  instead of the floating SearchBar panel. */
+  onSearch?: (trigger: HTMLButtonElement) => void;
   /** The bar sits on the light page instead of the dark hero (legal, 404,
    *  error/not-found states). Switches the white hero tagline to a readable
    *  ink token so it doesn't vanish and fail colour contrast. */
@@ -267,7 +271,10 @@ export default function LandingHeader({
                   mobileSpotControls ? "hidden sm:flex" : "flex"
                 }`}
               >
-                <Wordmark size="md" />
+                {/* Hero pages (spot, region) carry the same lockup as the
+                    landing hero at rest; the light pages (legal, 404) keep the
+                    compact one, matching the results header. */}
+                <Wordmark size={onLight ? "md" : "xl"} />
               </Link>
             )}
 
@@ -286,9 +293,22 @@ export default function LandingHeader({
                   transition: docked ? "opacity 260ms ease 140ms" : "opacity 0s",
                 }}
               >
-                <Suspense fallback={<div aria-hidden className="h-10 w-48 rounded-card bg-surface shadow-card" />}>
-                  <SearchBar variant="pill" />
-                </Suspense>
+                {onSearch ? (
+                  <button
+                    type="button"
+                    onClick={(event) => onSearch(event.currentTarget)}
+                    className="flex min-h-11 max-w-full items-center gap-2.5 rounded-card border border-line bg-surface py-1 pl-4 pr-1 text-ui font-medium text-ink shadow-card transition-shadow hover:shadow-float"
+                  >
+                    <span className="truncate">{t("search.takeover.trigger")}</span>
+                    <span className="grid h-7 w-7 shrink-0 place-items-center text-ink">
+                      <SearchIcon className="text-ui" />
+                    </span>
+                  </button>
+                ) : (
+                  <Suspense fallback={<div aria-hidden className="h-10 w-48 rounded-card bg-surface shadow-card" />}>
+                    <SearchBar variant="pill" />
+                  </Suspense>
+                )}
               </div>
             )}
           </div>

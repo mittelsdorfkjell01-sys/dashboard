@@ -151,6 +151,50 @@ def _rank_rows(rows, sport, time_context, profile, db, scorer, variant=None) -> 
     return [_ranked_brief(r) for r in ranked]
 
 
+_MIN_PREFIX_PIN = 3
+
+
+def _is_direct_hit(query: str, spot: Any) -> bool:
+    """The visitor named this spot: exact name/alias, or a name prefix (>= 3 chars).
+
+    Both normalisations are tried — the stored ``normalized_name`` comes from
+    :func:`app.names.normalize_name` (casefold + Latin fold), the entity index
+    queries with :func:`app.search.text.normalize`.
+    """
+    from app.names import normalize_name
+    from app.search.text import _aliases, normalize
+
+    candidates = {c for c in (normalize(query), normalize_name(query).strip()) if c}
+    if not candidates:
+        return False
+    name = getattr(spot, "normalized_name", None) or normalize(getattr(spot, "name", "") or "")
+    if name in candidates:
+        return True
+    if any(normalize(alias) in candidates for alias in _aliases(spot)):
+        return True
+    return any(len(c) >= _MIN_PREFIX_PIN and name.startswith(c) for c in candidates)
+
+
+def _direct_hits_first(query: str, matched_spots: list[Any], spots_out: list[dict]) -> list[dict]:
+    """Lift the spots the query names above the score-ranked neighbourhood.
+
+    The neighbourhood ranking (score x distance) decides the order of everything
+    *around* a named spot; the named spot itself is what the visitor asked for and
+    always comes first. Order among direct hits follows the entity index (exact
+    before prefix). A direct hit the sport filter excluded stays excluded.
+    """
+    order = {
+        str(spot.id): i
+        for i, spot in enumerate(matched_spots)
+        if _is_direct_hit(query, spot)
+    }
+    if not order:
+        return spots_out
+    direct = sorted((s for s in spots_out if s["id"] in order), key=lambda s: order[s["id"]])
+    rest = [s for s in spots_out if s["id"] not in order]
+    return direct + rest
+
+
 # --- orchestration ---------------------------------------------------------
 
 def search(
@@ -180,6 +224,7 @@ def search(
         if anchor is not None:
             rows = search_nearby_spots(anchor, sport, db=db, variant=variant)
             spots_out = _rank_rows(rows, sport, time_context, profile, db, scorer, variant)
+            spots_out = _direct_hits_first(query, matched_spots, spots_out)
         else:
             spots_out = [spot_brief(s) for s in matched_spots]
         regions_out = [_region_brief(r) for r in regionen]

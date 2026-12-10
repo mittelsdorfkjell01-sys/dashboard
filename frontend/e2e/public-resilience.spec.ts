@@ -39,15 +39,19 @@ test("landing, discovery and map expose recoverable data outages", async ({ page
 test("mobile search keeps choices manageable and touch targets usable", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes("mobile"), "Mobile interaction check");
   await page.goto("/");
-  await page.getByRole("button", { name: "Jetzt suchen" }).click();
+  await page.getByRole("button", { name: "Spot suchen oder Trip planen" }).click();
   const dialog = page.getByRole("dialog", { name: "Suche" });
-  await dialog.getByRole("button", { name: /Wann/ }).click();
+  await dialog.getByRole("button", { name: "Trip planen" }).click();
+  await dialog.getByRole("button", { name: "Ich weiß, wann" }).click();
 
-  const dayButtons = dialog.getByRole("button", { name: /^\d+\. / });
-  await expect(dayButtons.first()).toBeVisible();
-  expect(await dayButtons.count()).toBeLessThanOrEqual(31);
+  // Twelve months as one grid, not a day calendar.
+  const monthButtons = dialog.getByRole("group", { name: "Monat" }).getByRole("button");
+  await expect(monthButtons.first()).toBeVisible();
+  expect(await monthButtons.count()).toBe(12);
 
-  const smallTargets = await dialog.locator("button:visible").evaluateAll((buttons) =>
+  // The segmented switches extend their 40px pills to a 44px target with a
+  // ::before layer (see ui/Segmented), which a bounding box cannot see.
+  const smallTargets = await dialog.locator('button:visible:not([class*="before:absolute"])').evaluateAll((buttons) =>
     buttons
       .map((button) => ({ label: button.getAttribute("aria-label") || button.textContent?.trim(), rect: button.getBoundingClientRect() }))
       .filter(({ rect }) => rect.width < 44 || rect.height < 44)

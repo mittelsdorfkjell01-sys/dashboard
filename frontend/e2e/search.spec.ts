@@ -141,7 +141,7 @@ test("results switch between the tiles and the region view with wind months", as
   await expect(tabs.getByRole("tab", { name: "Übersicht" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("link", { name: /Laboe/ }).first()).toBeVisible();
 
-  await tabs.getByRole("tab", { name: "Nach Region" }).click();
+  await tabs.getByRole("tab", { name: "Windmonate" }).click();
   await expect(page).toHaveURL(/view=regionen/);
   await expect(page.getByRole("heading", { name: "Kieler Bucht" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Fehmarn" })).toBeVisible();

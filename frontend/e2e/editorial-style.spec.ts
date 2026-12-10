@@ -166,7 +166,7 @@ test("search is the filled-action exception and loads regions on demand", async 
   // entry beside "Aktuelle Top Spots" stays a ghost link.
   const heroSearch = page
     .locator("#landing-search")
-    .getByRole("button", { name: "Jetzt suchen" });
+    .getByRole("button", { name: "Spot suchen oder Trip planen" });
   await expect(heroSearch).toBeVisible();
 
   const mapBackground = await page
@@ -178,7 +178,12 @@ test("search is the filled-action exception and loads regions on demand", async 
   expect(regionCalls).toBe(0);
   await heroSearch.click();
 
-  const submit = page.getByRole("button", { name: "Suchen", exact: true });
+  // The page rebuilds into the search; its one filled action is the
+  // "Ich weiß, wann" submit.
+  const search = page.getByRole("dialog", { name: "Suche" });
+  await search.getByRole("button", { name: "Trip planen" }).click();
+  await search.getByRole("button", { name: "Ich weiß, wann" }).click();
+  const submit = search.getByRole("button", { name: "Regionen zeigen" });
   await expect(submit).toBeVisible();
   const submitBackground = await submit.evaluate(
     (node) => getComputedStyle(node).backgroundColor,

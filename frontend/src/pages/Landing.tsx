@@ -13,7 +13,6 @@ import { countryName } from "../lib/flags";
 import { MapIcon } from "../lib/icons";
 import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
-import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { useAuth } from "../context/AuthContext";
 import { useTranslation } from "react-i18next";
 
@@ -32,8 +31,7 @@ function isoWeek(date: Date): number {
   return Math.ceil(((d.getTime() - yearStart.getTime()) / 86400000 + 1) / 7);
 }
 
-const SearchBar = lazy(() => import("../components/SearchBar"));
-const MobileSearchSheet = lazy(() => import("../components/MobileSearchSheet"));
+const SearchTakeover = lazy(() => import("../components/search/SearchTakeover"));
 const PublicMap = lazy(() => import("../public-map/PublicMap"));
 
 /**
@@ -129,11 +127,11 @@ export default function Landing() {
   const [browseAll, setBrowseAll] = useState(false);
   const [, startRevealTransition] = useTransition();
   const loadMoreRef = useRef<HTMLDivElement | null>(null);
-  // Mobile search sheet (Airbnb-style full-screen flow); desktop keeps the
-  // inline SearchBar dropdown. The sheet is a full-screen overlay that locks
-  // body scroll while open, so we deliberately do NOT scroll to the top when
-  // opening: the visitor stays exactly where they were and, on close, keeps
-  // scrolling from that same point.
+  // The search rebuilds the page around the bar (SearchTakeover, since
+  // 2026-12-04) on phones and desktops alike — it replaced the mobile bottom
+  // sheet and the desktop floating panel. It locks body scroll while open, so
+  // we deliberately do NOT scroll to the top when opening: the visitor stays
+  // exactly where they were and, on close, keeps scrolling from that point.
   const [searchOpen, setSearchOpen] = useState(false);
   // Mobile: once the hero search pill reaches the header line it must vanish —
   // the docked header lupe takes over — instead of scrolling up over the fixed
@@ -141,18 +139,18 @@ export default function Landing() {
   const [heroSearchDocked, setHeroSearchDocked] = useState(false);
   const [mobileSearchLoaded, setMobileSearchLoaded] = useState(false);
   const mobileSearchTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const desktopSearch = useDesktopViewport();
   const openSearch = (trigger: HTMLButtonElement) => {
     mobileSearchTriggerRef.current = trigger;
     setMobileSearchLoaded(true);
     setSearchOpen(true);
   };
+  const closeSearch = useCallback(() => setSearchOpen(false), []);
 
-  // Warm the search-sheet chunk on idle so the first tap — from the hero pill or
-  // the docked header lupe — opens instantly, with no lazy-chunk stall before
-  // the slide-up begins.
+  // Warm the search chunk on idle so the first tap — from the hero bar or the
+  // docked header — opens instantly, with no lazy-chunk stall before the
+  // page starts rebuilding.
   useEffect(() => {
-    const preload = () => void import("../components/MobileSearchSheet");
+    const preload = () => void import("../components/search/SearchTakeover");
     const idle = window as typeof window & {
       requestIdleCallback?: (cb: () => void) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -251,7 +249,7 @@ export default function Landing() {
     // only (see index.css) — the start page's dark type is the switch blue,
     // every other page keeps the warm near-black.
     <div className="landing-ink relative">
-      <LandingHeader sticky showMenu onMobileSearch={openSearch} />
+      <LandingHeader sticky showMenu onMobileSearch={openSearch} onSearch={openSearch} />
 
       {/* 1 — Hero screen. The hero image sits at z-0 (a positioned descendant, so
           it paints above the page's white background but below the search bar).
@@ -272,29 +270,23 @@ export default function Landing() {
 
         <div className="flex-1" />
 
-        {/* Search — vertically centered in the desktop hero. On mobile it is the search
-            entry and docks into the header once scrolled (see LandingHeader);
-            the inline SearchBar dropdown takes over from sm. */}
+        {/* Search — vertically centered in the desktop hero. One bar on every
+            size: tapping it rebuilds the page into the search (SearchTakeover).
+            On mobile it docks into the header once scrolled (see LandingHeader). */}
         <div className="flex justify-center px-4 pb-32 sm:absolute sm:inset-0 sm:items-center sm:px-6 sm:pb-0">
           <div id="landing-search" className="relative z-modal w-full max-w-content">
             <span data-landing-header-sentinel aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" />
-            {/* Mobile pill; hidden (kept in layout) while the sheet is open. It
-                disappears immediately at the header line so it cannot overlap it. */}
+            {/* The bar; hidden (kept in layout) while the search is open, because
+                the search's own field has glided out of it. On mobile it also
+                disappears at the header line so it cannot overlap the bar. */}
             <div
-              className={`sm:hidden ${searchOpen ? "invisible" : ""} ${
+              className={`${searchOpen ? "invisible" : ""} ${
                 heroSearchDocked
-                  ? "invisible pointer-events-none opacity-0"
+                  ? "invisible pointer-events-none opacity-0 sm:visible sm:pointer-events-auto sm:opacity-100"
                   : "opacity-100 transition-opacity duration-base"
               }`}
             >
-              <MobileSearchTrigger onClick={openSearch} label={t("search.searchNow")} />
-            </div>
-            <div className="hidden sm:block">
-              {desktopSearch && (
-                <Suspense fallback={<div aria-hidden className="h-14 w-full rounded-card bg-surface/90 shadow-float" />}>
-                  <SearchBar />
-                </Suspense>
-              )}
+              <MobileSearchTrigger onClick={openSearch} label={t("search.takeover.trigger")} />
             </div>
           </div>
         </div>
@@ -302,10 +294,10 @@ export default function Landing() {
 
       {mobileSearchLoaded && (
         <Suspense fallback={null}>
-          <MobileSearchSheet
+          <SearchTakeover
             open={searchOpen}
-            onClose={() => setSearchOpen(false)}
-            returnFocusRef={mobileSearchTriggerRef}
+            onClose={closeSearch}
+            originRef={mobileSearchTriggerRef}
           />
         </Suspense>
       )}
