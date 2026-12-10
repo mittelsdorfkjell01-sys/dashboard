@@ -102,6 +102,78 @@ archive before provisioning a distinct cache/control namespace; never edit
 its run ID or evidence in place. The existing production-scoped GitHub Shadow
 workflow is **not** the Canary scheduler.
 
+### Persistent host-local Canary scheduler
+
+After the two-job persistence proof, schema check and a successful manual
+`canary-start`, install the checked-in host-local units. Do not enable the
+timer before `canary-start`: a missing control state is an intentional hard
+failure, not an instruction to create a new run automatically.
+
+```bash
+sudo install -m 0644 ops/systemd/surfwind-live-wind-canary.service /etc/systemd/system/
+sudo install -m 0644 ops/systemd/surfwind-live-wind-canary.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now surfwind-live-wind-canary.timer
+systemctl list-timers surfwind-live-wind-canary.timer
+```
+
+The root-owned `/etc/surfwind/live-wind-canary.env` must contain the isolated
+staging database and Redis targets, absolute persistent cache path and ID,
+Canary/run/runner identities, probe checksum, pinned repository directory and
+deployed commit, plus the fail-closed values documented above. Never reuse the
+production `DIRECT_DATABASE_URL`. The wrapper rejects a dirty checkout or a
+different commit, gives every invocation a distinct runner-job identity and
+uses the existing Canary cycle lock as well as a host-level `flock`.
+
+The timer performs only internal Shadow analysis. Public `forecast` continues
+to use the independent model-forecast path, `current` remains the model
+nowcast, and the UI falls back to the explicitly labelled model baseline while
+LiveWind is absent or unavailable. Starting or stopping this timer therefore
+does not publish a station adjustment and does not mutate Forecast values.
+
+To pause collection without deleting evidence, run `canary-pause` and stop the
+timer. Resume requires the reviewed `canary-resume` transition before starting
+the timer again. `canary-stop` is terminal for that run identity.
+
+### Continuous nonproduction Shadow collection
+
+The 72-hour Canary proves technical continuity; it is not the 14/28-day
+evidence window. After a completed and reviewed Canary, stop its timer and use
+the long-running raw-capture and Shadow-analysis timers against the same
+isolated nonproduction database, Redis and exact-run cache:
+
+```bash
+sudo install -m 0644 ops/systemd/surfwind-capture.{service,timer} /etc/systemd/system/
+sudo install -m 0644 ops/systemd/surfwind-live-wind-shadow.{service,timer} /etc/systemd/system/
+sudo install -m 0644 ops/systemd/surfwind-live-wind-shadow-doctor.{service,timer} /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now surfwind-capture.timer
+sudo systemctl enable --now surfwind-live-wind-shadow.timer
+sudo systemctl enable --now surfwind-live-wind-shadow-doctor.timer
+```
+
+Raw capture runs first at minute `03/10`; residual/analysis/holdout work follows
+at `08/10`. Both services share `/run/surfwind-livewind/capture.lock`, so a slow
+capture cannot overlap the analysis or change first-seen evidence mid-cycle.
+The later service does not re-fetch model or station data: it consumes the
+persisted raw capture, computes exact-run residuals, queues a fair spot batch,
+drains Shadow jobs, builds immutable holdouts and runs the operational doctor.
+
+The wrapper validates the same authorized `raw_only` staging identity before
+analysis and rejects production, an enabled public region, a non-Shadow stage,
+a disabled baseline kill switch, schema drift, cache drift, a dirty checkout or
+a changed commit. Its enqueue result states `forecast_mutated=false` and
+`public_effect=none`. Do not run the 72-hour Canary timer and the continuous
+Shadow timer together. The public UI continues showing Forecast and the model
+Nowcast/Baseline throughout collection.
+
+The independent fifteen-minute Doctor timer verifies exact-model freshness,
+provider receipt/cycle health and LiveWind scheduler/analysis health. It uses a
+separate read-side lock so it can detect a stuck analysis instead of being
+silenced by the analysis lock. Critical alerts produce a nonzero service result
+for the host monitoring system; warning-only late-but-operational observations
+remain visible without pretending the collector is dead.
+
 `LIVE_WIND_VERIFICATION_MAX_SUBGROUP_REGRESSION_MS` alone no longer opens the
 gate. A reviewed `LIVE_WIND_VERIFICATION_SUBGROUP_POLICY_VERSION` must be set
 before creating immutable holdout evidence; the version and limit become part

@@ -1,0 +1,12 @@
+[Unit]
+Description=Check nonproduction LiveWind shadow liveness every fifteen minutes
+
+[Timer]
+OnCalendar=*-*-* *:01/15:00 UTC
+Persistent=true
+RandomizedDelaySec=20s
+AccuracySec=15s
+Unit=surfwind-live-wind-shadow-doctor.service
+
+[Install]
+WantedBy=timers.target

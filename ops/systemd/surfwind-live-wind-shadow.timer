@@ -1,0 +1,12 @@
+[Unit]
+Description=Schedule nonproduction LiveWind shadow analysis every ten minutes
+
+[Timer]
+OnCalendar=*-*-* *:08/10:00 UTC
+Persistent=true
+RandomizedDelaySec=20s
+AccuracySec=15s
+Unit=surfwind-live-wind-shadow.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,18 @@
+[Unit]
+Description=Surfwind isolated nonproduction LiveWind shadow cycle
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=surfwind
+Group=surfwind
+EnvironmentFile=/etc/surfwind/live-wind-canary.env
+RuntimeDirectory=surfwind-livewind-canary
+RuntimeDirectoryPreserve=yes
+UMask=0077
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+TimeoutStartSec=930
+ExecStart=/usr/bin/flock --nonblock /run/surfwind-livewind-canary/cycle.lock /usr/bin/env bash ${LIVE_WIND_REPOSITORY_DIR}/scripts/run_live_wind_canary_job.sh cycle

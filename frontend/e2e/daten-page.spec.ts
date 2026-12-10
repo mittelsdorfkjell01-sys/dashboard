@@ -252,6 +252,22 @@ test("fehlendes LiveWind fällt sichtbar auf den Modell-Nowcast zurück", async 
   await expect(page.getByText(/keine ausreichend aktuellen Stationsresiduen/)).toBeVisible();
 });
 
+test("Forecast bleibt sichtbar, wenn die Live-Anbindung während Shadow ausfällt", async ({ page }) => {
+  await mockApi(page);
+  await page.route(
+    /^http:\/\/(?:localhost|127\.0\.0\.1):8000\/spots\/test\/live$/,
+    (route) => route.fulfill({ status: 503, json: { detail: "LiveWind shadow unavailable" } }),
+  );
+
+  await page.goto("/spot/test/daten");
+
+  await expect(page.locator("#spot-meteogram-scroll [data-forecast-day]")).toHaveCount(10);
+  await expect(page.getByText("MO 14.09", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Aktuelle Bedingungen" })).toBeVisible();
+  await expect(page.locator('[data-live-wind-status="unavailable"]')).toBeVisible();
+  await expect(page.getByRole("button", { name: "Aktuelle Bedingungen erneut laden" })).toBeVisible();
+});
+
 test("Info-Locator bleibt statisch und lädt kein LiveWind", async ({ page }) => {
   let liveRequests = 0;
   page.on("request", (request) => {
