@@ -18,6 +18,7 @@ import SpotProfileCard from "../components/SpotProfileCard";
 import SpotActions from "../components/SpotActions";
 import SpotDescription from "../components/SpotDescription";
 import SpotConditionHints from "../components/SpotConditionHints";
+import SpotLiveReadings from "../components/SpotLiveReadings";
 import SpotEditorialClassification from "../components/SpotEditorialClassification";
 import { EditorialHero, SectionBand } from "../components/editorial";
 import { ErrorBanner } from "../components/AsyncStates";
@@ -303,8 +304,10 @@ export default function SpotDetail() {
                   }`}
                 >
                   {/* Spot identity — shared with the Daten tab. */}
+                  {/* Classification and credit as the eyebrow over the name
+                      (2026-12-10), not as a line under it. */}
+                  <SpotEditorialClassification spot={spot} className="mb-2" />
                   <SpotTitle spot={spot} />
-                  <SpotEditorialClassification spot={spot} />
 
                   {/* Sports are plain label + white check, not
                       filled pills — datengetrieben aus spot.sports. */}
@@ -331,10 +334,15 @@ export default function SpotDetail() {
                       It never shrinks: collapsed on desktop the description
                       above clips (with its fade) so the tile always closes
                       the column inside the gallery's height. */}
+                  {/* Collapsed on desktop the spacer takes the free height, so
+                      the tile sits at the column's foot, level with the
+                      gallery's bottom edge (2026-12-10); it never drops under
+                      24px, because the description above shrinks first. */}
+                  <div aria-hidden className="h-6 shrink-0 lg:h-auto lg:min-h-6 lg:flex-1" />
                   <SpotConditionHints
                     spot={spot}
                     forecast={forecastSummary}
-                    className="mt-6 shrink-0"
+                    className="shrink-0"
                   />
                 </section>
 
@@ -364,12 +372,17 @@ export default function SpotDetail() {
                     spot={spot}
                     bestSeason={bestSeason}
                     facilities={facilities}
-                    actions={<SpotActions spot={spot} spotId={spotId} className="w-full justify-between" />}
+                    actions={<SpotActions spot={spot} spotId={spotId} className="mt-3 lg:mt-6" />}
                     className="lg:flex-1 lg:justify-between"
                   />
                 </aside>
                   {spot.coords ? (
-                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-3 min-w-0 lg:order-4 lg:col-span-2">
+                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-3 flex min-w-0 flex-col lg:order-4 lg:col-span-2">
+                      {/* The current hour over the map, one quiet line (2026-12-10,
+                          Variante A). On desktop the map takes the rest of the
+                          row, so the row still matches the gallery's height. */}
+                      <SpotLiveReadings forecast={forecastSummary} className="mb-3" />
+                      <div className="min-h-0 min-w-0 lg:flex-1">
                       {mapReady ? (
                         <LocatorMapBoundary coords={spot.coords}>
                           <Suspense fallback={<MapPlaceholder />}>
@@ -379,6 +392,7 @@ export default function SpotDetail() {
                       ) : (
                         <MapPlaceholder />
                       )}
+                      </div>
                     </section>
                   ) : (
                     <div aria-hidden className="order-3 lg:order-4 lg:col-span-2" />

@@ -288,6 +288,17 @@ test("Galerie lädt nur das sichtbare Foto und wärmt das nächste erst beim Gri
   await page.getByRole("button", { name: "Fotogalerie öffnen" }).click();
   await expect(page.getByRole("heading", { name: "Fotogalerie" })).toBeVisible();
   await expect(page.locator('[role="dialog"] button.group img')).toHaveCount(2);
+
+  // Locking the gallery must not add scrollbar compensation on top of the
+  // globally reserved scrollbar gutter on desktop.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", { name: "Fotogalerie" })).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const rootWidth = await page.locator("#root").evaluate((root) => root.getBoundingClientRect().width);
+  await page.getByRole("button", { name: "Fotogalerie öffnen" }).click();
+  await expect(page.getByRole("heading", { name: "Fotogalerie" })).toBeVisible();
+  await expect.poll(() => page.locator("#root").evaluate((root) => root.getBoundingClientRect().width)).toBe(rootWidth);
+  await expect(page.locator("body")).not.toHaveCSS("padding-right", "15px");
 });
 
 // The spot map draws OpenFreeMap vector tiles. An empty protobuf is a valid,
@@ -827,6 +838,17 @@ test("Info-Locator bleibt statisch und nutzt genau einen schlanken Forecast-Abru
   await expect(spotMark.locator(".swd-locator-wind")).toHaveCount(1);
   await expect(spotMark.locator('.swd-locator-wind path[data-rose="wind"]')).toHaveCount(1);
   await expect(spotMark).toHaveAttribute("aria-label", /Wind jetzt laut Vorhersage: aus WSW/);
+  // The current hour as one line over the map (2026-12-10, Variante A):
+  // 14:00 Berlin, 9 kn from WSW, gusts 14, total sea 2,5 m at 8 s, water 18°.
+  const live = locatorRegion.getByRole("group", { name: "Live-Werte" });
+  await expect(live).toBeVisible();
+  await expect(live).toContainText("Jetzt · 14:00");
+  await expect(live).toContainText("9 kn WSW");
+  await expect(live).toContainText("Böen 14 kn");
+  await expect(live).toContainText("Welle 2,5 m · 8 s");
+  await expect(live).toContainText("Wasser 18°");
+  const [liveBox, mapBox] = await Promise.all([live.boundingBox(), page.locator(".swd-locator-map").boundingBox()]);
+  expect(liveBox!.y + liveBox!.height).toBeLessThanOrEqual(mapBox!.y);
   await expect(page.getByRole("region", { name: "Sicherheit", exact: true })).toBeVisible();
   await expect(page.getByText("Eine Reise wert")).toBeVisible();
   await expect(page.getByText(/Community · Lena K\./)).toBeVisible();

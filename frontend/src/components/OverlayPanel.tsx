@@ -82,20 +82,16 @@ export default function OverlayPanel({
     const scrollY = window.scrollY;
     const prevOverflow = body.style.overflow;
     const prevHtmlOverflow = documentElement.style.overflow;
-    const prevPaddingRight = body.style.paddingRight;
     const rootWasInert = appRoot?.inert ?? false;
-    const scrollbar = window.innerWidth - documentElement.clientWidth;
 
     lenis?.stop();
     if (appRoot) appRoot.inert = true;
     body.style.overflow = "hidden";
     documentElement.style.overflow = "hidden";
-    if (scrollbar > 0) body.style.paddingRight = `${scrollbar}px`;
 
     return () => {
       body.style.overflow = prevOverflow;
       documentElement.style.overflow = prevHtmlOverflow;
-      body.style.paddingRight = prevPaddingRight;
       if (appRoot) appRoot.inert = rootWasInert;
       lenis?.start();
       if (lenis) lenis.scrollTo(scrollY, { immediate: true, force: true });

@@ -60,7 +60,7 @@ export default function Facilities({
         </thead>
         {/* Spacing, not rules: six rows of the same kind read as a list on
             their own (DESIGN.md, The Earned Line Rule). */}
-        <tbody className="flex flex-col gap-1.5">
+        <tbody className="flex flex-col gap-3 lg:gap-4">
           {items.map((f) => {
             const Icon = facilityIcon[f.kind];
             const absent = f.available === false;
@@ -69,14 +69,14 @@ export default function Facilities({
             return (
               <tr key={f.kind} className="flex min-w-0 items-center justify-between gap-3">
                 <th scope="row" className="min-w-0 text-left font-normal">
-                  <span className="flex min-w-0 items-center gap-2.5">
+                  <span className="flex min-w-0 items-center gap-3">
                     <Icon
-                      width={16}
-                      height={16}
+                      width={20}
+                      height={20}
                       className={`shrink-0 ${absent ? "text-muted opacity-50" : unknown ? "text-muted opacity-40" : "text-ink-soft"}`}
                     />
                     <span
-                      className={`break-words text-caption font-medium leading-tight ${absent ? "text-muted" : unknown ? "text-muted" : "text-ink"}`}
+                      className={`break-words text-ui font-medium leading-tight ${absent ? "text-muted" : unknown ? "text-muted" : "text-ink"}`}
                     >
                       {f.title}
                     </span>
@@ -91,12 +91,12 @@ export default function Facilities({
                       the eye scans those, and the exception is the one that
                       has to be read. */}
                   {unknown ? (
-                    <span className="whitespace-nowrap text-caption leading-tight text-muted">
+                    <span className="whitespace-nowrap text-ui leading-tight text-muted">
                       {status}
                     </span>
                   ) : (
                     <span
-                      className={`inline-grid h-5 w-5 place-items-center ${f.available === true ? "text-ink" : "text-muted"}`}
+                      className={`inline-grid h-6 w-6 place-items-center ${f.available === true ? "text-ink" : "text-muted"}`}
                       // A bare <span> may not carry aria-label (axe
                       // aria-prohibited-attr); as an image it may, and the
                       // status is still read once, from this label.
@@ -105,9 +105,9 @@ export default function Facilities({
                       title={status}
                     >
                       {f.available === true ? (
-                        <CheckCircleIcon checkOnly width={14} height={14} aria-hidden />
+                        <CheckCircleIcon checkOnly width={16} height={16} aria-hidden />
                       ) : (
-                        <CloseIcon width={14} height={14} aria-hidden />
+                        <CloseIcon width={16} height={16} aria-hidden />
                       )}
                     </span>
                   )}

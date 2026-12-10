@@ -45,7 +45,7 @@ export const de = {
   },
   header: {
     searchPlaceholder: "Ort, Region oder Spot",
-    tagline: "Die besten Surfspots im Überblick",
+    tagline: "Spots und Bedingungen im Überblick",
     openSearch: "Suche öffnen",
     addSpots: "Spots hinzufügen",
   },
@@ -122,13 +122,13 @@ export const de = {
     project: {
       what: {
         title: "Was Surfwinddata ist",
-        p1: "Surfwinddata ist eine Sammlung von Wassersport-Spots mit den Daten, die du für deine Planung brauchst. Zu jedem Spot stehen redaktionelle Angaben wie Einstieg, Wassercharakter, örtliche Regeln und geeignete Sportarten neben Vorhersage, Gezeiten und saisonalen Windverhältnissen. Denn ein Ort ist mehr als ein Wetterwert.",
-        p2: "Surfwinddata wird von einem kleinen Team entwickelt, das selbst begeistert auf dem Wasser ist – beim Kitesurfen und in anderen Wassersportarten. Es ist ein Projekt von der Community für die Community: Wer einen Spot kennt, eine geänderte Regel bemerkt oder einen Fehler findet, macht den Katalog für alle besser.",
+        p1: "Die Karte zeigt die Lage der Spots. Auf den Spotseiten stehen Wetterdaten, Gezeiten und örtliche Hinweise.",
+        p2: "Ein kleines Team betreibt Surfwinddata. Du kannst fehlende Spots vorschlagen oder Fehler melden. Die Redaktion prüft Spotvorschläge vor der Veröffentlichung.",
         p3: "Surfwinddata ist nicht darauf ausgelegt, Gewinn zu machen. Derzeit gibt es keine Werbung und keine Bezahlfunktion. Wenn sich das Projekt künftig selbst tragen muss, fließen die Einnahmen in gute Daten und eine stabile Serverleistung, nicht in Profit. Deine Daten werden nicht verkauft. Welche Dienste technisch eingesetzt werden, steht in der <privacy>Datenschutzerklärung</privacy>, wer hinter dem Projekt steht, im <imprint>Impressum</imprint>.",
       },
       browse: {
         title: "Suchen oder stöbern",
-        p1: "Manchmal steht der Ort fest, und du willst wissen, was dich dort erwartet. Manchmal steht das Zeitfenster fest – ein Wochenende, eine Reise – und du suchst passende Orte. Und manchmal stöberst du einfach durch die Sammlung und triffst auf Spots, die du vorher gar nicht auf dem Schirm hattest. Surfwinddata soll beides können: gezielt suchen und frei entdecken. Was davon noch nicht nutzbar ist, ist als „Geplant“ gekennzeichnet.",
+        p1: "Suche nach einem Ort, einer Region oder einem Spot. Über die Karte siehst du die Umgebung. Noch nicht verfügbare Funktionen sind als „Geplant“ gekennzeichnet.",
       },
       limits: {
         title: "Daten und ihre Grenzen",
@@ -332,7 +332,7 @@ export const de = {
       notEmergency: "Diese Kontaktadresse ist kein Notfall- oder Rettungsdienst.",
     },
     outro: {
-      claim: "Spots entdecken. Bedingungen verstehen. Zeit auf dem Wasser planen.",
+      claim: "Finde einen Spot und prüfe seine Daten.",
       discover: "Spots entdecken",
       suggest: "Spot vorschlagen",
     },
@@ -695,6 +695,13 @@ export const de = {
     showMore: "Mehr anzeigen",
     hideValidity: "Gültigkeit der Vorhersage ausblenden",
     showValidity: "Gültigkeit der Vorhersage anzeigen",
+    live: {
+      label: "Live-Werte",
+      now: "Jetzt · {{time}}",
+      gust: "Böen",
+      wave: "Welle",
+      water: "Wasser",
+    },
     profile: {
       level: "Level",
       water: "Gewässer",
@@ -1197,7 +1204,7 @@ export const de = {
     waterType: "Wasserart",
     style: "Fahrstil",
     bottom: "Untergrund",
-    landingH1: "surfwind data · die beste Sammlung von Surfspots und Windspots",
+    landingH1: "surfwind data · Finde Spots und vergleiche ihre Bedingungen.",
     openMap: "Karte öffnen",
     spotsUnreachable: "Die Spots sind gerade nicht erreichbar.",
     spotsSavedFallback: "Gespeicherte Spotliste · Änderungen sind möglicherweise noch nicht sichtbar.",

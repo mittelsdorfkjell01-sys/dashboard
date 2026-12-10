@@ -95,5 +95,9 @@ export function spotMapHref(
 export function updateFieldUrl(patch: Partial<FieldUrlState>, replace = true): void {
   const search = fieldUrlSearch(window.location.search, patch);
   const url = `${window.location.pathname}${search}${window.location.hash}`;
-  window.history[replace ? "replaceState" : "pushState"](null, "", url);
+  // Keep React Router's entry state (`idx`, `key`): writing null here made
+  // the entry look like a fresh tab, so after panning the map the back arrow
+  // fell back to the start page and a return lost its remembered state.
+  if (replace) window.history.replaceState(window.history.state, "", url);
+  else window.history.pushState(null, "", url);
 }
