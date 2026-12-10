@@ -36,6 +36,8 @@ import {
   useUnsavedChangesGuard,
 } from "../../lib/useUnsavedChangesGuard";
 import Switch from "../../components/ui/Switch";
+import ThemeToggle from "../../components/ThemeToggle";
+import LanguageSwitcher from "../../components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
 /**
@@ -73,6 +75,7 @@ export default function Einstellungen() {
         {/* Units first: the burger menu's "Einstellungen" row leads here for
             them (2026-11-27). */}
         <UnitsSection />
+        <DisplaySection />
         <SportConditionsSection onDirtyChange={setConditionsDirty} />
         <AccountSection onProfileDirty={setProfileDirty} onEmailDirty={setEmailDirty} onPasswordDirty={setPasswordDirty} />
         <PrivacySection onDirtyChange={(dirty) => setDirty("delete-account", dirty)} />
@@ -94,6 +97,7 @@ function GuestSettings() {
     <AccountPage title={t("settings.pageTitle")}>
       <div className="space-y-10">
         <UnitsSection />
+        <DisplaySection />
         <Section title={t("settings.guest.title")} description={t("settings.guest.description")}>
           <Link to={signIn} className="inline-flex min-h-11 items-center rounded-card bg-ink px-5 text-ui font-semibold text-surface">
             {t("menu.signIn")}
@@ -197,6 +201,21 @@ function UnitsSection() {
       </div>
       {saving && <p role="status" className="mt-2 text-caption text-muted">{t("settings.units.saving")}</p>}
       {error && <div role="alert" className="mt-2 text-caption text-danger">{error} <button type="button" onClick={retrySave} disabled={saving} className="min-h-11 font-semibold underline">{t("common.retry")}</button></div>}
+    </Section>
+  );
+}
+
+// --- Display: dark mode and language (moved here from the burger menu,
+// 2026-12-10) ------------------------------------------------------------------
+
+function DisplaySection() {
+  const { t } = useTranslation();
+  return (
+    <Section title={t("settings.display.title")}>
+      <div className="-mx-3 max-w-sm">
+        <ThemeToggle variant="switch" />
+        <LanguageSwitcher variant="sheet" />
+      </div>
     </Section>
   );
 }

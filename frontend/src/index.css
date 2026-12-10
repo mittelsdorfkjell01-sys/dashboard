@@ -961,37 +961,41 @@ html { -webkit-tap-highlight-color: transparent; }
   .swd-switch-thumb, .swd-switch-thumb[data-on="true"] { transition: none; }
 }
 
-/* The burger menu as a panel at the burger (2026-12-06, replacing the
-   full-page drawer of 2026-11-27): it simply appears in place — a short fade
-   while it settles from 97% out of the burger's corner — and leaves faster;
-   while it leaves it takes no taps. Reduced motion: it only fades. */
-.swd-menu-pop {
-  opacity: 0;
-  scale: 0.97;
-  transform-origin: top right;
-  transition: opacity var(--sw-dur-fast) var(--sw-ease), scale var(--sw-dur-fast) var(--sw-ease);
+/* The burger menu (2026-12-10). From 640px it is a panel over the right half
+   of the page that grows out of the burger: its clip starts as a point at the
+   burger's centre (--menu-ox from the right edge, --menu-oy from the top), so
+   nothing shows before it opens, and opens to the full panel. On phones it is
+   a sheet that rises from the bottom. Its content fades in once the surface
+   is mostly there. While it leaves it takes no taps. Reduced motion: fades. */
+.swd-menu-panel {
+  --menu-ease: cubic-bezier(0.76, 0, 0.2, 1);
+  clip-path: inset(var(--menu-oy, 2.75rem) var(--menu-ox, 2.75rem) calc(100% - var(--menu-oy, 2.75rem)) calc(100% - var(--menu-ox, 2.75rem)) round 1.375rem);
+  transition: clip-path 560ms var(--menu-ease);
 }
-.swd-menu-pop[data-shown="true"] { opacity: 1; scale: 1; }
-.swd-menu-pop[data-leaving="true"] { pointer-events: none; transition-duration: 120ms; }
+.swd-menu-panel[data-shown="true"] { clip-path: inset(0 0 0 0 round 0); }
+.swd-menu-sheet {
+  transform: translateY(100%);
+  border-radius: 1.375rem 1.375rem 0 0;
+  transition: transform 520ms cubic-bezier(0.32, 0.72, 0, 1), border-radius 520ms ease;
+}
+.swd-menu-sheet[data-shown="true"] { transform: none; border-radius: 0; }
+.swd-menu-panel[data-leaving="true"], .swd-menu-sheet[data-leaving="true"] { pointer-events: none; }
+.swd-menu-content { opacity: 0; transition: opacity 200ms ease; }
+[data-shown="true"] > .swd-menu-content { opacity: 1; transition: opacity 260ms ease 220ms; }
+/* The spot tile's photo: darkened at the top, where its words sit, so the
+   white type reads with no shadow on the letters. */
+.swd-menu-tile-shade { background: linear-gradient(180deg, rgba(14, 17, 20, 0.5) 0%, rgba(14, 17, 20, 0) 55%); }
 /* The burger folds into a cross while the menu is open: the outer lines
    meet in the centre and turn, the middle one fades. */
 .swd-burger path { transform-box: view-box; transform-origin: 12px 12px; transition: transform var(--sw-dur-base) var(--sw-ease), opacity var(--sw-dur-fast) var(--sw-ease); }
 .swd-burger[data-open="true"] [data-line="top"] { transform: translateY(5px) rotate(45deg); }
 .swd-burger[data-open="true"] [data-line="mid"] { opacity: 0; }
 .swd-burger[data-open="true"] [data-line="bottom"] { transform: translateY(-5px) rotate(-45deg); }
-/* The photo head: darkened toward its foot, where the name or the welcome
-   sits, so the white type reads on any part of the wave, with no shadow on
-   the letters. */
-.swd-drawer-photo-shade { background: linear-gradient(180deg, rgba(14, 17, 20, 0.15) 0%, rgba(14, 17, 20, 0.62) 100%); }
-/* Spot vorschlagen: a dashed outline, an empty place to fill. */
-.swd-spot-tile { border: 1.5px dashed var(--sw-line); }
-.swd-spot-tile-mark { border: 1.5px solid var(--sw-line); }
-/* The page you are on: a pale slate behind the row, its symbol in the
-   accent. (Tailwind cannot fade a CSS-variable colour like bg-teal/10.) */
-.swd-menu-row[aria-current="page"] { background: color-mix(in srgb, var(--sw-teal) 11%, transparent); color: var(--sw-ink); font-weight: 500; }
-.swd-menu-row[aria-current="page"] svg { color: var(--sw-accent); }
 @media (prefers-reduced-motion: reduce) {
-  .swd-menu-pop { scale: 1; transition: opacity var(--sw-dur-fast) linear; }
+  .swd-menu-panel, .swd-menu-panel[data-shown="true"] { clip-path: none; opacity: 0; transition: opacity var(--sw-dur-fast) linear; }
+  .swd-menu-sheet, .swd-menu-sheet[data-shown="true"] { transform: none; border-radius: 0; opacity: 0; transition: opacity var(--sw-dur-fast) linear; }
+  .swd-menu-panel[data-shown="true"], .swd-menu-sheet[data-shown="true"] { opacity: 1; }
+  .swd-menu-content, [data-shown="true"] > .swd-menu-content { transition: none; }
   .swd-burger path { transition: none; }
 }
 

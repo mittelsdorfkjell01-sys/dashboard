@@ -402,6 +402,8 @@ export const de = {
     explore: "Entdecken",
     suggestSpot: "Spot vorschlagen",
     suggestSpotHint: "Ein Spot fehlt? Schick ihn uns.",
+    savedSpots: "Gespeicherte Spots",
+    report: "Fehler melden",
     favorites: "Favoriten",
     visited: "Besuchte Spots",
     welcome: "Willkommen",
@@ -428,6 +430,7 @@ export const de = {
   },
   settings: {
     pageTitle: "Einstellungen",
+    display: { title: "Darstellung" },
     planned: "Geplant",
     guest: {
       title: "Mehr mit Konto",

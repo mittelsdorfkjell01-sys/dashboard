@@ -335,7 +335,7 @@ export const en = {
   menu: {
     trigger: "Account menu", account: "Account", close: "Close menu", areas: "Account sections",
     myProfile: "My profile",
-    signIn: "Sign in", planned: "Planned", signOut: "Sign out", explore: "Explore", suggestSpot: "Suggest a spot", suggestSpotHint: "Missing a spot? Send it to us.", favorites: "Favourites", visited: "Visited spots", welcome: "Welcome", welcomeHint: "Sign in for favourites and visited spots",
+    signIn: "Sign in", planned: "Planned", signOut: "Sign out", explore: "Explore", suggestSpot: "Suggest a spot", suggestSpotHint: "Missing a spot? Send it to us.", savedSpots: "Saved spots", report: "Report", favorites: "Favourites", visited: "Visited spots", welcome: "Welcome", welcomeHint: "Sign in for favourites and visited spots",
     search: {
       label: "Search the menu", clear: "Clear search", results: "Results",
       empty: "Nothing found for “{{query}}”.", feature: "Feature", page: "Page", map: "Wind map",
@@ -353,6 +353,7 @@ export const en = {
   },
   settings: {
     pageTitle: "Settings", planned: "Planned",
+    display: { title: "Display" },
     guest: { title: "More with an account", description: "Your units apply in this browser. With an account you can also set your sports, conditions and notifications." },
     units: {
       title: "Units & display", description: "Your selection applies wherever wind, wave height, temperature and distance are shown.",
