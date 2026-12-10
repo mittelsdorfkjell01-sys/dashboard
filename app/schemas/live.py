@@ -124,7 +124,7 @@ class CoordinateRead(BaseModel):
 
 
 class ValueProvenance(BaseModel):
-    """Canonical provenance shared by point weather values (weather-v4)."""
+    """Canonical provenance shared by point weather values (weather-v6)."""
 
     contract_version: Literal["weather-v6"] = "weather-v6"
     source_type: Literal["measurement", "model_nowcast", "forecast"]
