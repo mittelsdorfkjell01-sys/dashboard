@@ -9,10 +9,14 @@ import { clusterSize } from "./spotImages";
  * them with the map on its own. Keyboard and screen readers reach them
  * through SpotKeyList, which lists what these layers show.
  *
- * Same behaviour as before: groups dissolve into single spots from shared
- * (256 px) zoom 8, the catchment is 44 px at that scale, names appear on the
- * Spots map from shared zoom 10, the chosen spot is always drawn (on top,
- * never inside a group) with its name in every mode.
+ * Groups hold as long as their spots would overlap (2026-12-04, before they
+ * dissolved at a fixed shared zoom 8 and left the dots on top of each other);
+ * the catchment is 44 px at shared scale. Names appear on the Spots map from
+ * shared zoom 8 (2026-12-04, before 10) and never cover a dot or group: those enter the collision
+ * index and are placed first, a name without room is left out. The chosen
+ * spot is always drawn (on top, never inside a group) with its name in every
+ * mode. While a tapped group blooms (clusterBloom.ts) its spots are `held`:
+ * kept out of every layer until the overlay hands them back.
  */
 
 const SOURCE = "swd-spots";
@@ -26,10 +30,12 @@ export const SPOT_LAYER = {
 } as const;
 const HIT_LAYERS = [SPOT_LAYER.selected, SPOT_LAYER.dot, SPOT_LAYER.cluster];
 
-/** Groups dissolve into single spots from this shared (Leaflet) zoom on. */
-const SINGLES_FROM_ZOOM = 8;
-/** In Spots mode, names appear from this shared zoom. */
-const NAME_MIN_ZOOM = 10;
+/** Groups form up to this canvas zoom, one under the map's deepest (13). */
+const CLUSTER_MAX_ZOOM = 12;
+/** In Spots mode, names appear from this shared zoom: a stretch of coast
+ *  (2026-12-04, user decision; before 10, which read as too late). Safe this
+ *  far out because a name never covers a mark and is left out without room. */
+const NAME_MIN_ZOOM = 8;
 /** Shared zoom is Leaflet's 256 px convention, the canvas works in 512 px. */
 const canvas = (sharedZoom: number) => sharedZoom - 1;
 
@@ -42,6 +48,8 @@ export interface SpotLayerState {
   spotsMode: boolean;
   /** Name ink: dark on the drawn map, white on imagery. */
   ink: "dark" | "light";
+  /** Spots of a blooming group, drawn by the overlay instead. */
+  held?: ReadonlySet<string> | null;
 }
 
 function kindOf(spot: Spot, originsMixed: boolean): SpotKind {
@@ -53,7 +61,7 @@ function collection(state: SpotLayerState): GeoJSON.FeatureCollection<GeoJSON.Po
   return {
     type: "FeatureCollection",
     features: state.spots.flatMap((spot) => spot.coords
-      ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [spot.coords[1], spot.coords[0]] }, properties: { spotId: spot.id, kind: kindOf(spot, state.originsMixed) } }]
+      ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [spot.coords[1], spot.coords[0]] }, properties: { spotId: spot.id, kind: kindOf(spot, state.originsMixed), held: state.held?.has(spot.id) ? 1 : 0 } }]
       : []),
   };
 }
@@ -69,33 +77,49 @@ function selectedCollection(state: SpotLayerState): GeoJSON.FeatureCollection<Ge
 }
 
 const notSelected = (state: SpotLayerState) => ["!=", ["get", "spotId"], state.selected?.spot.id ?? ""];
+/** Not held by a bloom: a dot's own flag, a group's sum of its spots' flags. */
+const free = ["==", ["get", "held"], 0];
+const singleFilter = (state: SpotLayerState) => ["all", ["!", ["has", "point_count"]], notSelected(state), free];
 
 function layers(state: SpotLayerState): LayerSpecification[] {
   const nameImage = ["concat", `swd-name:${state.ink}:`, ["get", "spotId"]];
-  const fixed = { "icon-allow-overlap": true, "icon-ignore-placement": true } as const;
+  // Marks always show (allow-overlap) but take up room (no ignore-placement),
+  // so the names, placed after them, keep off them (2026-12-04). No extra
+  // padding (the default is 2 px): the image's halo margin is room enough.
+  const mark = { "icon-allow-overlap": true, "icon-padding": 0 } as const;
   return [
     {
-      id: SPOT_LAYER.cluster, type: "symbol", source: SOURCE, filter: ["has", "point_count"],
-      layout: { ...fixed, "icon-image": ["concat", "swd-cluster:", ["to-string", ["get", "point_count"]]] },
+      // Lowest layer, placed last: a name gives way to every mark and to
+      // another name, never a mark to a name. Hidden while the camera moves
+      // on its own (`showSpotNames`), back with a short fade.
+      id: SPOT_LAYER.name, type: "symbol", source: SOURCE, minzoom: canvas(NAME_MIN_ZOOM),
+      filter: singleFilter(state),
+      // Each mark's collision box includes its halo margin (6 px round the
+      // dot), so the name starts just below its own dot's box — at 12 px it
+      // met its own dot and was never shown (2026-12-04). Per kind, so the
+      // visible gap is the same ~11 px under every dot.
+      layout: {
+        visibility: state.spotsMode ? "visible" : "none", "icon-image": nameImage, "icon-anchor": "top", "icon-padding": 1,
+        "icon-offset": ["match", ["get", "kind"], "editorial", ["literal", [0, 18]], "community", ["literal", [0, 15]], ["literal", [0, 17]]],
+      },
+      paint: { "icon-opacity": 1, "icon-opacity-transition": { duration: 200, delay: 0 } },
+    },
+    {
+      id: SPOT_LAYER.cluster, type: "symbol", source: SOURCE, filter: ["all", ["has", "point_count"], free],
+      layout: { ...mark, "icon-image": ["concat", "swd-cluster:", ["to-string", ["get", "point_count"]]] },
     },
     {
       id: SPOT_LAYER.dot, type: "symbol", source: SOURCE,
-      filter: ["all", ["!", ["has", "point_count"]], notSelected(state)],
-      layout: { ...fixed, "icon-image": ["match", ["get", "kind"], "editorial", "swd-dot-editorial", "community", "swd-dot-community", "swd-dot"] },
-    },
-    {
-      // A name may give way to another name, never a dot to a name.
-      id: SPOT_LAYER.name, type: "symbol", source: SOURCE, minzoom: canvas(NAME_MIN_ZOOM),
-      filter: ["all", ["!", ["has", "point_count"]], notSelected(state)],
-      layout: { visibility: state.spotsMode ? "visible" : "none", "icon-image": nameImage, "icon-anchor": "top", "icon-offset": [0, 12], "icon-padding": 2 },
+      filter: singleFilter(state),
+      layout: { ...mark, "icon-image": ["match", ["get", "kind"], "editorial", "swd-dot-editorial", "community", "swd-dot-community", "swd-dot"] },
     },
     {
       id: SPOT_LAYER.selected, type: "symbol", source: SELECTED_SOURCE,
-      layout: { ...fixed, "icon-image": ["get", "image"] },
+      layout: { ...mark, "icon-image": ["get", "image"] },
     },
     {
       id: SPOT_LAYER.selectedName, type: "symbol", source: SELECTED_SOURCE,
-      layout: { ...fixed, "icon-image": nameImage, "icon-anchor": "top", "icon-offset": [0, 17] },
+      layout: { ...mark, "icon-image": nameImage, "icon-anchor": "top", "icon-offset": [0, 17] },
     },
   ] as LayerSpecification[];
 }
@@ -105,22 +129,23 @@ export function installSpotLayers(map: MapLibreMap, state: SpotLayerState) {
   if (map.getSource(SOURCE)) return;
   map.addSource(SOURCE, {
     type: "geojson", data: collection(state), cluster: true,
-    // 44 px at shared zoom = 22 px on the 512 px canvas; groups up to shared 7.
-    clusterRadius: 22, clusterMaxZoom: canvas(SINGLES_FROM_ZOOM) - 1,
+    // 44 px at shared zoom = 22 px on the 512 px canvas.
+    clusterRadius: 22, clusterMaxZoom: CLUSTER_MAX_ZOOM,
+    clusterProperties: { held: ["+", ["get", "held"]] },
   });
   map.addSource(SELECTED_SOURCE, { type: "geojson", data: selectedCollection(state) });
   for (const layer of layers(state)) map.addLayer(layer);
 }
 
 /** Pushes a changed state into installed layers. */
-export function updateSpotLayers(map: MapLibreMap, state: SpotLayerState, changed: { spots?: boolean; selected?: boolean; mode?: boolean }) {
+export function updateSpotLayers(map: MapLibreMap, state: SpotLayerState, changed: { spots?: boolean; selected?: boolean; mode?: boolean; held?: boolean }) {
   const source = map.getSource(SOURCE) as GeoJSONSource | undefined;
   if (!source) return;
-  if (changed.spots) source.setData(collection(state));
+  if (changed.spots || changed.held) source.setData(collection(state));
   if (changed.selected) {
     (map.getSource(SELECTED_SOURCE) as GeoJSONSource).setData(selectedCollection(state));
-    map.setFilter(SPOT_LAYER.dot, ["all", ["!", ["has", "point_count"]], notSelected(state)] as never);
-    map.setFilter(SPOT_LAYER.name, ["all", ["!", ["has", "point_count"]], notSelected(state)] as never);
+    map.setFilter(SPOT_LAYER.dot, singleFilter(state) as never);
+    map.setFilter(SPOT_LAYER.name, singleFilter(state) as never);
   }
   if (changed.mode) map.setLayoutProperty(SPOT_LAYER.name, "visibility", state.spotsMode ? "visible" : "none");
 }
@@ -175,10 +200,73 @@ export function visibleSpotMarks(map: MapLibreMap): SpotMark[] {
   return marks.map(({ x: _x, y: _y, ...mark }) => mark as SpotMark);
 }
 
-/** The canvas zoom a tap on a group flies to: where it splits, at most to
- *  where single spots begin. */
-export async function clusterZoom(map: MapLibreMap, clusterId: number): Promise<number> {
+/** Spot names in or out, with the layer's short fade (a bloom or a flight). */
+export function showSpotNames(map: MapLibreMap, shown: boolean) {
+  if (map.getLayer(SPOT_LAYER.name)) map.setPaintProperty(SPOT_LAYER.name, "icon-opacity", shown ? 1 : 0);
+}
+
+/** Every spot inside a group. */
+export async function clusterLeaves(map: MapLibreMap, clusterId: number): Promise<Array<{ spotId: string; lngLat: [number, number] }>> {
   const source = map.getSource(SOURCE) as GeoJSONSource | undefined;
-  const expansion = source ? await source.getClusterExpansionZoom(clusterId) : canvas(SINGLES_FROM_ZOOM);
-  return Math.min(expansion, canvas(SINGLES_FROM_ZOOM));
+  if (!source) return [];
+  const leaves = await source.getClusterLeaves(clusterId, Infinity, 0);
+  return leaves.flatMap((leaf) => {
+    const mark = markOf(leaf);
+    return mark?.kind === "spot" ? [{ spotId: mark.spotId, lngLat: mark.lngLat }] : [];
+  });
+}
+
+/** Resolves once the spot tiles for the current view are ready (or after
+ *  `timeout` ms, so a slow worker never stalls a bloom). */
+export function whenSpotsReady(map: MapLibreMap, timeout = 500): Promise<void> {
+  return new Promise((resolve) => {
+    if (map.getSource(SOURCE) && map.isSourceLoaded(SOURCE)) { resolve(); return; }
+    const timer = window.setTimeout(done, timeout);
+    function onData(event: { sourceId?: string }) {
+      if (event.sourceId === SOURCE && map.isSourceLoaded(SOURCE)) done();
+    }
+    function done() { window.clearTimeout(timer); map.off("sourcedata", onData); resolve(); }
+    map.on("sourcedata", onData);
+  });
+}
+
+/** Resolves once the map draws any of these spots itself again (or after
+ *  `timeout` ms), so the bloom overlay is never removed before them. */
+export function whenSpotsDrawn(map: MapLibreMap, spotIds: ReadonlySet<string>, timeout = 3000): Promise<void> {
+  return new Promise((resolve) => {
+    const drawn = () => map.getLayer(SPOT_LAYER.dot) !== undefined
+      && map.queryRenderedFeatures({ layers: [SPOT_LAYER.dot, SPOT_LAYER.cluster] }).some((feature) => {
+        const props = feature.properties ?? {};
+        return props.cluster ? false : spotIds.has(String(props.spotId));
+      });
+    if (drawn()) { resolve(); return; }
+    const timer = window.setTimeout(done, timeout);
+    function onRender() { if (drawn()) done(); }
+    function done() { window.clearTimeout(timer); map.off("render", onRender); resolve(); }
+    map.on("render", onRender);
+  });
+}
+
+export type HeldMark =
+  | { kind: "spot"; spotKind: SpotKind; lngLat: [number, number] }
+  | { kind: "cluster"; count: number; lngLat: [number, number] };
+
+/** What the held spots will be at the current zoom — single dots and the
+ *  groups that still hold — for the bloom overlay to open into. */
+export function heldMarks(map: MapLibreMap): HeldMark[] {
+  if (!map.getSource(SOURCE)) return [];
+  const seen = new Set<string>();
+  const marks: HeldMark[] = [];
+  for (const feature of map.querySourceFeatures(SOURCE)) {
+    if (feature.geometry.type !== "Point" || !Number(feature.properties?.held)) continue;
+    const props = feature.properties ?? {};
+    const lngLat = feature.geometry.coordinates as [number, number];
+    const key = props.cluster ? `c${props.cluster_id}` : String(props.spotId);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    marks.push(props.cluster
+      ? { kind: "cluster", count: Number(props.point_count), lngLat }
+      : { kind: "spot", spotKind: (props.kind as SpotKind) ?? "plain", lngLat });
+  }
+  return marks;
 }
