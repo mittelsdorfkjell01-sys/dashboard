@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { IMAGE_ACCEPT, ImageConversionError, normalizeImageFile } from "../lib/imageNormalize";
 
 /** Hero-image requirements — kept in one place so the disclaimer and the
  *  validation gate can never drift apart. Mirrors the generation pipeline
@@ -6,8 +7,10 @@ import { useRef, useState } from "react";
 export const HERO_REQ = {
   minWidth: 3840,
   minHeight: 2000,
+  // What validateHeroFile sees: HEIC/HEIF/AVIF are converted to JPEG first
+  // (lib/imageNormalize), so the gate itself only knows these three.
   formats: ["image/jpeg", "image/png", "image/webp"],
-  formatLabel: "JPG, PNG oder WebP",
+  formatLabel: "JPG, PNG, WebP, HEIC oder AVIF",
   // Generous original: the server downscales + re-encodes to AVIF/WebP on upload.
   maxBytes: 40 * 1024 * 1024, // 40 MB
 };
@@ -80,6 +83,16 @@ export default function ImageUpload({
     setFileName(null);
     if (!file) return;
 
+    try {
+      file = await normalizeImageFile(file);
+    } catch (err) {
+      setFileName(file.name);
+      setResult({
+        ok: false,
+        reason: err instanceof ImageConversionError ? err.message : "Bild konnte nicht gelesen werden.",
+      });
+      return;
+    }
     const res = await validateHeroFile(file);
     setResult(res);
     setFileName(file.name);
@@ -120,7 +133,7 @@ export default function ImageUpload({
         <input
           ref={inputRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp"
+          accept={IMAGE_ACCEPT}
           className="hidden"
           onChange={(e) => handleFile(e.target.files?.[0])}
         />
@@ -130,7 +143,7 @@ export default function ImageUpload({
           className="flex w-full flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-accent/30 bg-surface px-4 py-8 text-center transition-colors hover:border-accent/50 hover:bg-teal/[0.04]"
         >
           <span className="text-ui font-medium text-accent">Bild auswählen</span>
-          <span className="text-caption text-muted">JPG/PNG · min. {HERO_REQ.minWidth}px breit</span>
+          <span className="text-caption text-muted">JPG/PNG/HEIC · min. {HERO_REQ.minWidth}px breit</span>
         </button>
       </div>
 
