@@ -79,7 +79,7 @@ function provenanceTiming(provenance: WeatherProvenance | null | undefined) {
   return valid && captured ? pick(`Gültig: ${valid} · Stand: ${captured}`, `Valid: ${valid} · Issued: ${captured}`) : null;
 }
 
-function usableForecast(provenance: WeatherProvenance | null | undefined) {
+export function usableForecast(provenance: WeatherProvenance | null | undefined) {
   return Boolean(
     provenance &&
       provenance.source_type === "forecast" &&

@@ -201,3 +201,53 @@ test("desktop hero search folds into the header pill", async ({ page }, testInfo
   await expect(heroTrigger).toBeVisible();
   await expect(headerPill).toHaveCount(0);
 });
+
+test("back from a spot returns to the same catalogue page and scroll position", async ({ page }) => {
+  // 60 spots: the bundle carries 24, then pages of 24 (2026-12-10: the back
+  // arrow must return to the landing page as it was left, not to the top).
+  const catalogue = Array.from({ length: 60 }, (_, index) => ({ ...spots[index % spots.length], id: `00000000-0000-4000-9000-${String(index).padStart(12, "0")}`, slug: `spot-${index}`, name: `Spot ${index}` }));
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/spots/landing") {
+      const pageNo = Number(url.searchParams.get("page") ?? 1);
+      const start = pageNo === 1 ? 0 : 24 + (pageNo - 2) * 24;
+      return route.fulfill({ json: { spots: catalogue.slice(start, start + 24), total: catalogue.length, page_size: 24, version: "t-1" } });
+    }
+    const one = url.pathname.match(/^\/spots\/(spot-\d+)$/);
+    if (one) {
+      const found = catalogue.find((entry) => entry.slug === one[1]);
+      return route.fulfill({ json: { ...found, status: "published", origin: "official", editorial: { description: "Testspot." } } });
+    }
+    if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
+      return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
+    }
+    if (/^\/spots\/[^/]+\/(forecast|live|wind-climatology)/.test(url.pathname)) {
+      return route.fulfill({ status: 404, json: { detail: "none" } });
+    }
+    return route.fulfill({ json: [] });
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Seite 2", exact: true }).click();
+  const card = page.locator("p", { hasText: /^Spot 40$/ });
+  await expect(card).toBeVisible();
+  await card.scrollIntoViewIfNeeded();
+  await page.mouse.move(200, 300);
+  await page.mouse.wheel(0, 150);
+  await page.waitForTimeout(600);
+  const before = await page.evaluate(() => window.scrollY);
+  expect(before).toBeGreaterThan(300);
+
+  await card.click();
+  await expect(page).toHaveURL(/\/spot\/spot-40/);
+  // A tab switch on the spot page is not a step of its own for the arrow.
+  await page.getByRole("tab", { name: "Daten" }).click();
+  await expect(page).toHaveURL(/\/daten/);
+  await page.locator("[data-page-back]").click();
+
+  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+  await expect(page.getByRole("button", { name: "Seite 2", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(card).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 40);
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(before + 40);
+});

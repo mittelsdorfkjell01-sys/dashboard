@@ -475,7 +475,7 @@ html { -webkit-tap-highlight-color: transparent; }
     aspect-ratio: 2 / 3;
   }
 
-  .spot-locator-compact > div > div:first-child {
+  .spot-locator-compact .swd-locator-map > div:first-child {
     aspect-ratio: auto;
     height: 100%;
   }
@@ -521,7 +521,7 @@ html { -webkit-tap-highlight-color: transparent; }
       aspect-ratio: 2 / 3;
     }
 
-    .spot-locator-compact > div > div:first-child {
+    .spot-locator-compact .swd-locator-map > div:first-child {
       aspect-ratio: auto;
       height: 100%;
     }

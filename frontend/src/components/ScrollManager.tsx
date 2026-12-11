@@ -4,26 +4,151 @@
 // single place that owns programmatic scrolling, so there are no competing
 // scrollTo calls fighting Lenis.
 
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import { useLocation, useNavigationType } from "react-router-dom";
 import { getLenis } from "../lib/lenis";
+import { flushHistoryEntries, historyEntryId, readHistoryEntry, writeHistoryEntry } from "../lib/historyEntry";
 
-const scrollPositions = new Map<string, number>();
 let pendingSpotTabScroll: number | null = null;
 
+// The browser's own restoration jumps before React has rendered the page it
+// returns to, and then fights Lenis; this component restores instead.
+if (typeof window !== "undefined" && "scrollRestoration" in window.history) {
+  window.history.scrollRestoration = "manual";
+}
+
+/** How long a return keeps waiting for its page to grow tall enough. */
+const RESTORE_TIMEOUT_MS = 4000;
+/** Once reached, the position is held until the height stops changing. */
+const RESTORE_SETTLE_MS = 600;
+
+/**
+ * Scroll to `target` once the page is tall enough to hold it, and hold it
+ * there while the page settles. A page the visitor returns to reloads its
+ * lists and images, so right after the step back it is often still shorter
+ * than the spot the visitor left — one immediate scrollTo landed on a
+ * clamped, wrong position (2026-12-10: "die Landingpage soll den letzten
+ * Stand haben"). Reaching the target once is not enough either: a list that
+ * swaps its placeholder for the real cards shrinks for a moment, the browser
+ * clamps, and the page grows back without the position. Stops as soon as the
+ * visitor scrolls, taps or types themselves.
+ */
+function restoreWhenReady(target: number): () => void {
+  // Nothing remembered (a first load also counts as a step in history):
+  // start at the top once and hold nothing, so the page's own scrolling —
+  // an anchor, a search panel — is not pulled back.
+  if (target <= 0) {
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+    return () => {};
+  }
+  let done = false;
+  let observer: ResizeObserver | null = null;
+  let timeout = 0;
+  let poll = 0;
+  let lastHeight = -1;
+  let stableSince = 0;
+  const jump = (y: number) => {
+    const lenis = getLenis();
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(y, { immediate: true, force: true });
+    } else {
+      window.scrollTo(0, y);
+    }
+  };
+  const stop = () => {
+    if (done) return;
+    done = true;
+    observer?.disconnect();
+    window.clearTimeout(timeout);
+    window.clearInterval(poll);
+    for (const type of ["wheel", "touchstart", "keydown", "pointerdown"] as const) {
+      window.removeEventListener(type, stop, true);
+    }
+  };
+  const attempt = () => {
+    if (done) return;
+    const height = document.documentElement.scrollHeight;
+    const max = height - window.innerHeight;
+    const want = Math.min(target, Math.max(0, max));
+    if (Math.abs(window.scrollY - want) > 2) jump(want);
+    const now = performance.now();
+    if (height !== lastHeight) {
+      lastHeight = height;
+      stableSince = now;
+    }
+    if (max >= target && now - stableSince >= RESTORE_SETTLE_MS) stop();
+  };
+  attempt();
+  if ("ResizeObserver" in window) {
+    observer = new ResizeObserver(attempt);
+    observer.observe(document.body);
+  }
+  poll = window.setInterval(attempt, 100);
+  timeout = window.setTimeout(stop, RESTORE_TIMEOUT_MS);
+  for (const type of ["wheel", "touchstart", "keydown", "pointerdown"] as const) {
+    window.addEventListener(type, stop, { capture: true, passive: true });
+  }
+  return stop;
+}
+
 export default function ScrollManager() {
-  const { pathname, hash, key, state } = useLocation();
+  const location = useLocation();
+  const { pathname, hash, key, state } = location;
   const navigationType = useNavigationType();
   // The page the last run saw. A change of the query only (a switch that
   // writes its state into the link: Wind/Welle, the Windmonate windows, the
   // results view) is the same page — it keeps its scroll position.
   const lastPathname = useRef(pathname);
+  const entryId = historyEntryId(location);
+  const entryRef = useRef(entryId);
 
+  // The position of the page on screen. Reading scrollY when the route
+  // changes is too late: by then the next page has replaced this one and a
+  // shorter page has already clamped it. So the scroll listener keeps the
+  // last value in a ref — a number, nothing else, while the visitor scrolls
+  // (2026-12-10: writing the entry store, and with it sessionStorage, during
+  // the scroll cost main-thread time on phones) — and the entry is written
+  // once, when it is left: on a route change and when the tab is hidden.
+  const lastScrollY = useRef(typeof window === "undefined" ? 0 : window.scrollY);
   useLayoutEffect(() => {
+    entryRef.current = entryId;
+    const leaving = entryId;
+    // A page that opens at the top fires no scroll event: take its position
+    // once the frame is laid out, so the ref never carries the last page's.
+    let measured = false;
+    const frame = window.requestAnimationFrame(() => {
+      measured = true;
+      lastScrollY.current = window.scrollY;
+    });
     return () => {
-      scrollPositions.set(key, window.scrollY);
+      window.cancelAnimationFrame(frame);
+      // Left within its first frame: nothing reliable to keep for it.
+      if (measured) writeHistoryEntry(leaving, "scrollY", Math.round(lastScrollY.current));
     };
-  }, [key]);
+  }, [entryId]);
+  useEffect(() => {
+    const onScroll = () => { lastScrollY.current = window.scrollY; };
+    const onHide = () => {
+      if (document.visibilityState !== "hidden") return;
+      writeHistoryEntry(entryRef.current, "scrollY", Math.round(lastScrollY.current));
+      flushHistoryEntries();
+    };
+    const onPageHide = () => {
+      writeHistoryEntry(entryRef.current, "scrollY", Math.round(lastScrollY.current));
+      flushHistoryEntries();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    document.addEventListener("visibilitychange", onHide);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      document.removeEventListener("visibilitychange", onHide);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const lenis = getLenis();
@@ -33,7 +158,9 @@ export default function ScrollManager() {
     // Spot-detail tabs are two real routes, but visually they are one page.
     // Keep the target across canonical replace navigations and repeat the
     // restoration while the destination swaps its loading shell for content.
-    const startsSpotTabNavigation = typeof state?.preserveScroll === "number";
+    // Only on the switch itself: a later step back onto that entry still
+    // carries the value, but returns to where the visitor last was instead.
+    const startsSpotTabNavigation = navigationType !== "POP" && typeof state?.preserveScroll === "number";
     if (startsSpotTabNavigation) {
       pendingSpotTabScroll = state.preserveScroll;
     }
@@ -110,10 +237,14 @@ export default function ScrollManager() {
     // soll nicht neu laden, sondern am gleichen Punkt weitermachen").
     if (samePage && navigationType !== "POP") return;
 
-    const target = navigationType === "POP" ? scrollPositions.get(key) ?? 0 : 0;
-    if (lenis) lenis.scrollTo(target, { immediate: true });
-    else window.scrollTo(0, target);
-  }, [pathname, hash, key, navigationType, state]);
+    // A step back or forward returns to where that page was left.
+    if (navigationType === "POP") {
+      const target = readHistoryEntry<number>(entryId, "scrollY") ?? 0;
+      return restoreWhenReady(target);
+    }
+    if (lenis) lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
+  }, [pathname, hash, key, navigationType, state, entryId]);
 
   return null;
 }

@@ -39,7 +39,10 @@ if (noIndex(indexHtml) !== noIndex(appHtml)) {
   console.error("index.html and app.html disagree on search-engine indexing.");
   process.exit(1);
 }
-if (!isAdminBuild && !indexHtml.includes("landing-boot-hero")) {
+// The landing document is recognised by its own preload of the landing spot
+// list; the SPA shell never carries it. (Until 2026-12-08 the marker was the
+// static boot hero, removed when the hero became a randomised curated pick.)
+if (!isAdminBuild && !indexHtml.includes('href="/api/spots/landing"')) {
   console.error("Public build: dist/index.html must be the landing boot document.");
   process.exit(1);
 }
