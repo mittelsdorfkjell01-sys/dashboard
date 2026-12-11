@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { usePresence } from "../../lib/usePresence";
+import { useInMenuPanel } from "../../lib/menuPanel";
 
 // Nested modals used to leave their background inert. Each modal snapshotted
 // body.children on open and restored to that snapshot on close, so when a
@@ -92,6 +93,9 @@ export default function Modal({
   /** The element the card grows out of with motion="origin" — the trigger. */
   origin?: RefObject<HTMLElement | null>;
 }) {
+  // A dialog opened from a page in the burger menu's panel must sit above
+  // the menu, not under it.
+  const inMenu = useInMenuPanel();
   const cardRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
@@ -170,7 +174,7 @@ export default function Modal({
       ref={overlayRef}
       data-shown={open && presence.shown}
       data-motion={motion}
-      className="swd-modal fixed inset-0 z-modal grid place-items-center bg-black/30 p-4"
+      className={`swd-modal fixed inset-0 ${inMenu ? "z-menu-dialog" : "z-modal"} grid place-items-center bg-black/30 p-4`}
       onClick={open ? onClose : undefined}
     >
       <div

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useBlocker } from "react-router-dom";
+import { useMenuPanelDirty } from "./menuPanel";
 
 function normalizeFormValue(value: unknown): unknown {
   if (value instanceof File) {
@@ -56,6 +57,15 @@ export function useUnsavedChangesGuard() {
   const shouldBlock = useCallback(() => dirtyScopes.current.size > 0, []);
   const blocker = useBlocker(shouldBlock);
   const dirty = dirtyScopes.current.size > 0;
+
+  // Inside the burger menu's panel, closing it is no navigation: tell the
+  // panel, which asks before it throws the changes away.
+  const reportToPanel = useMenuPanelDirty();
+  useEffect(() => {
+    if (!reportToPanel) return;
+    reportToPanel(dirty);
+    return () => reportToPanel(false);
+  }, [dirty, reportToPanel]);
 
   useEffect(() => {
     if (!dirty) return;

@@ -1,67 +1,77 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType, type SVGProps } from "react";
+import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
+import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { UserIcon } from "../lib/icons";
+import { ChevronLeftIcon, UserIcon } from "../lib/icons";
 import { useAuth } from "../context/AuthContext";
-import { initialsOf } from "../lib/initials";
-import { sportLabel } from "../lib/labels";
-import ThemeToggle from "./ThemeToggle";
-import LanguageSwitcher from "./LanguageSwitcher";
 import { consumeAccountMenuRequest } from "../lib/accountMenuReturn";
 import { usePresence } from "../lib/usePresence";
+import { useDesktopViewport } from "../lib/useAutoHideHeader";
+import { CONTACT_TOPICS_ANCHOR } from "../lib/infoSections";
+import { InMenuPanel, MenuPanelDirty } from "../lib/menuPanel";
+import ConfirmDialog from "./ui/ConfirmDialog";
 import type { PlainTranslationKey } from "../lib/i18n";
 
-/** The menu fades and settles in over 150ms and out over 120ms (index.css `.swd-menu-pop`). */
-const MENU_CLOSE_MS = 120;
-
-type Icon = ComponentType<SVGProps<SVGSVGElement>>;
+/** The panel grows out of the burger (index.css `.swd-menu-panel`, 560ms) or
+ *  the sheet rises (`.swd-menu-sheet`, 520ms); it stays mounted while it
+ *  folds back. */
+const MENU_CLOSE_MS = 560;
 
 interface NavItem {
   /** Catalogue key, resolved at render — see lib/i18n/locales/de.ts. */
   key: PlainTranslationKey;
   to: string;
-  icon: Icon;
   /** Only for a signed-in visitor (the pages behind it need an account). */
   signedIn?: boolean;
-  /** The page offers "Zurück" into the menu (lib/accountMenuReturn). */
-  fromMenu?: boolean;
 }
 
+/** The account pages that open inside the panel (2026-12-10). They are the
+ *  same components as the /konto/* routes, loaded on first use. */
+const SCREENS = {
+  profile: lazy(() => import("../pages/account/Profil")),
+  setup: lazy(() => import("../pages/account/MeinSetup")),
+  saved: lazy(() => import("../pages/account/Favoriten")),
+  settings: lazy(() => import("../pages/account/Einstellungen")),
+} satisfies Record<string, ComponentType>;
+type Screen = keyof typeof SCREENS;
+const isScreen = (value: string): value is Screen => value in SCREENS;
+
 /**
- * The menu's rows, in the order the user set on 2026-11-27: Mein Setup,
- * Favoriten, Besuchte Spots, Einstellungen (for everyone — signed out the
- * units), Reiseplaner, Daten & Fragen, Kontakt. Suggesting a spot is not a
- * row but its own tile above the switches.
- * The wind map and the start page are not rows any more; the legal pages
- * stay in the footer.
+ * The large rows, in the order the user set on 2026-12-10: Profil, Mein
+ * Setup, Gespeicherte Spots, and Einstellungen last. Each opens its page in
+ * the panel. Visited spots live in the profile only; the trip planner is
+ * linked from there too.
  */
-const NAV: NavItem[] = [
-  { key: "accountNav.setup", to: "/konto/setup", icon: SetupGlyph, signedIn: true },
-  { key: "menu.favorites", to: "/konto/favoriten", icon: FavoritesGlyph, signedIn: true },
-  { key: "menu.visited", to: "/konto/besucht", icon: VisitedGlyph, signedIn: true },
+const NAV: (Omit<NavItem, "to"> & { screen: Screen })[] = [
+  { key: "accountNav.profile", screen: "profile", signedIn: true },
+  { key: "accountNav.setup", screen: "setup", signedIn: true },
+  { key: "menu.savedSpots", screen: "saved", signedIn: true },
   // Open to everyone: signed out it shows the units, which live in the browser.
-  { key: "accountNav.settings", to: "/konto/einstellungen", icon: SettingsGlyph },
-  { key: "accountNav.trips", to: "/konto/reisen", icon: TripsGlyph, signedIn: true },
-  { key: "siteLinks.faq", to: "/fragen", icon: FaqGlyph, fromMenu: true },
-  { key: "siteLinks.contact", to: "/kontakt", icon: ContactGlyph, fromMenu: true },
+  { key: "accountNav.settings", screen: "settings" },
+];
+
+/** The small links above the spot tile; each page offers "Zurück" into the
+ *  menu (lib/accountMenuReturn). */
+const SMALL: NavItem[] = [
+  { key: "siteLinks.contact", to: "/kontakt" },
+  { key: "siteLinks.faq", to: "/fragen" },
+  { key: "menu.report", to: `/kontakt#${CONTACT_TOPICS_ANCHOR}` },
 ];
 
 /**
- * The burger menu shared by every public header. Since 2026-12-06 it is a
- * panel that opens right at the burger again (as before the full-page drawer
- * of 2026-11-27), only a little larger than the old dropdown; the burger
- * itself turns into a cross while it is open and closes it.
+ * The burger menu shared by every public header (redesign 2026-12-10).
  *
- *   1. a photo head with, at its lower edge: who you are — initials, name and
- *      sports — leading to the profile; signed out a welcome and sign-in,
- *   2. the rows, each with a fine grey line symbol ("1 · Fein", 1.5 line,
- *      2026-11-27); the page you are on is tinted,
- *   3. a dashed tile to suggest a spot, like an empty place to fill,
- *   4. at the foot: the two display switches (dark mode, language).
+ * From 640px it is a panel over the right half of the page that grows out of
+ * the burger; on phones a sheet that rises from the bottom. Either way the
+ * burger turns into a cross in its own place, and the cross closes it again.
  *
- * Signing out lives on the settings page. Focus moves into the panel and is
- * kept there; Escape, a tap outside or the cross closes it, and focus
- * returns to the burger.
+ *   1. the large rows (Profil, Mein Setup, Gespeicherte Spots, Einstellungen),
+ *   2. at the foot, small: Kontakt · Daten & Fragen · Fehler melden,
+ *   3. a photo tile to suggest a spot, nearly to the panel's edges.
+ *
+ * Dark mode and language moved to the settings page ("Darstellung"); signing
+ * out lives there too. Focus moves into the panel and is kept there; Escape,
+ * a tap outside or the cross closes it, and focus returns to the burger.
  */
 export default function AccountMenu({
   bareOnMobile = false,
@@ -80,7 +90,10 @@ export default function AccountMenu({
   const { t } = useTranslation();
   const location = useLocation();
   const [open, setOpen] = useState(false);
+  const [startScreen, setStartScreen] = useState<Screen | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const crossRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     onOpenChange?.(open);
@@ -88,36 +101,69 @@ export default function AccountMenu({
 
   // A page reached from this menu can send the visitor back into it (see
   // lib/accountMenuReturn). The request outlives the history step; the first
-  // menu to mount afterwards takes it.
+  // menu to mount afterwards takes it. Any other navigation — a link inside a
+  // page in the panel — closes the menu.
   useEffect(() => {
-    if (consumeAccountMenuRequest()) setOpen(true);
+    const request = consumeAccountMenuRequest();
+    if (request === null) {
+      setOpen(false);
+      return;
+    }
+    setStartScreen(isScreen(request) ? request : null);
+    setOpen(true);
   }, [location.key]);
 
+  // A page in the panel with unsaved changes (settings) asks before the menu
+  // closes or steps back to its rows. `confirm` holds the step to take once
+  // the visitor agrees to throw the changes away.
+  const dirtyRef = useRef(false);
+  const reportDirty = useCallback((dirty: boolean) => {
+    dirtyRef.current = dirty;
+  }, []);
+  const [confirm, setConfirm] = useState<(() => void) | null>(null);
+  const guarded = useCallback((step: () => void) => {
+    if (dirtyRef.current) setConfirm(() => step);
+    else step();
+  }, []);
+
   // Stable on purpose: the panel's open effect depends on it.
-  const close = useCallback(() => setOpen(false), []);
+  const close = useCallback(() => guarded(() => setOpen(false)), [guarded]);
+  useEffect(() => {
+    if (!open) dirtyRef.current = false;
+  }, [open]);
   const panel = usePresence(open, MENU_CLOSE_MS);
 
-  const rootRef = useRef<HTMLDivElement>(null);
-
-  // A tap or click anywhere outside the burger and its panel closes the menu.
+  // A tap or click anywhere outside the panel and the cross closes the menu.
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(e.target as Node)) setOpen(false);
+      const target = e.target as Node;
+      // A dialog opened from a page in the panel (delete account, unsaved
+      // changes) sits outside it but belongs to it.
+      if (target instanceof Element && target.closest('[role="dialog"],[role="alertdialog"]')) return;
+      if (panelRef.current?.contains(target) || crossRef.current?.contains(target) || triggerRef.current?.contains(target)) return;
+      close();
     };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
-  }, [open]);
+  }, [open, close]);
 
   return (
-    <div ref={rootRef} className="relative">
+    <div className="relative">
       <button
         ref={triggerRef}
         type="button"
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (open) {
+            close();
+            return;
+          }
+          setStartScreen(null);
+          setOpen(true);
+        }}
         aria-haspopup="dialog"
         aria-expanded={open}
-        aria-label={t(open ? "menu.close" : "menu.trigger")}
+        aria-label={t("menu.trigger")}
         className={`flex h-11 w-11 items-center justify-center p-0 text-ink transition-opacity hover:opacity-60 sm:w-auto sm:gap-2.5 sm:px-2 ${bareOnMobile ? "max-sm:justify-end" : ""} ${onHero ? "on-hero-ink" : ""}`}
       >
         <BurgerGlyph open={open} className="text-lead" />
@@ -126,7 +172,38 @@ export default function AccountMenu({
         </span>
       </button>
 
-      {panel.mounted && <MenuPanel shown={panel.shown} leaving={!open} onClose={close} returnFocusRef={triggerRef} />}
+      {panel.mounted &&
+        createPortal(
+          <MenuPanel
+            shown={panel.shown}
+            leaving={!open}
+            onClose={close}
+            triggerRef={triggerRef}
+            panelRef={panelRef}
+            crossRef={crossRef}
+            startScreen={startScreen}
+            guarded={guarded}
+            reportDirty={reportDirty}
+          />,
+          document.body,
+        )}
+      {/* Inside the menu: the dialog takes the layer above it (ui/Modal). */}
+      <InMenuPanel.Provider value={true}>
+        <ConfirmDialog
+          open={confirm !== null}
+          title={t("menu.unsaved.title")}
+          message={t("menu.unsaved.message")}
+          confirmText={t("menu.unsaved.confirm")}
+          variant="danger"
+          onCancel={() => setConfirm(null)}
+          onConfirm={() => {
+            const step = confirm;
+            setConfirm(null);
+            dirtyRef.current = false;
+            step?.();
+          }}
+        />
+      </InMenuPanel.Provider>
     </div>
   );
 }
@@ -154,44 +231,99 @@ function BurgerGlyph({ open, className }: { open: boolean; className?: string })
   );
 }
 
-const ROW_FOCUS =
+const FOCUS =
   "focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ink";
+
+interface Anchor {
+  /** The burger glyph's box on screen, where the cross sits. */
+  top: number;
+  left: number;
+  width: number;
+  height: number;
+}
 
 function MenuPanel({
   shown,
   leaving,
   onClose,
-  returnFocusRef,
+  triggerRef,
+  panelRef,
+  crossRef,
+  startScreen,
+  guarded,
+  reportDirty,
 }: {
   shown: boolean;
-  /** Closing: the panel is still fading out and must not take taps. */
+  /** Closing: the panel is still folding back and must not take taps. */
   leaving: boolean;
   onClose: () => void;
-  returnFocusRef: React.RefObject<HTMLButtonElement | null>;
+  triggerRef: React.RefObject<HTMLButtonElement | null>;
+  panelRef: React.RefObject<HTMLDivElement | null>;
+  crossRef: React.RefObject<HTMLButtonElement | null>;
+  /** Open straight on this page (coming back after a language change). */
+  startScreen: Screen | null;
+  /** Runs a step at once, or after the visitor agreed to drop unsaved changes. */
+  guarded: (step: () => void) => void;
+  reportDirty: (dirty: boolean) => void;
 }) {
   const { t } = useTranslation();
   const { user } = useAuth();
   const location = useLocation();
-  const panelRef = useRef<HTMLDivElement>(null);
+  const desktop = useDesktopViewport();
+  const [screen, setScreen] = useState<Screen | null>(startScreen);
+  const scrollRef = useRef<HTMLDivElement>(null);
   // Read through a ref so the effect below runs once per opening.
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
+  const [anchor, setAnchor] = useState<Anchor | null>(null);
+
+  // The cross sits exactly where the burger's glyph is, and the panel grows
+  // out of its centre.
+  useLayoutEffect(() => {
+    const place = () => {
+      const glyph = triggerRef.current?.querySelector("svg") ?? triggerRef.current;
+      if (!glyph) return;
+      const r = glyph.getBoundingClientRect();
+      setAnchor({ top: r.top, left: r.left, width: r.width, height: r.height });
+    };
+    place();
+    window.addEventListener("resize", place);
+    return () => window.removeEventListener("resize", place);
+  }, [triggerRef]);
+
+  // The page behind does not scroll while the menu is out.
+  useEffect(() => {
+    // The page keeps its scrollbar gutter (index.css `scrollbar-gutter:
+    // stable`), so nothing shifts sideways.
+    const root = document.documentElement;
+    const before = root.style.overflow;
+    root.style.overflow = "hidden";
+    return () => {
+      root.style.overflow = before;
+    };
+  }, []);
 
   useEffect(() => {
-    const trigger = returnFocusRef.current;
+    const trigger = triggerRef.current;
     panelRef.current?.querySelector<HTMLElement>("a[href],button:not([disabled])")?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        // A dialog opened from a page in the panel closes first, on its own.
+        const active = document.activeElement;
+        if (active && !panelRef.current?.contains(active) && active !== crossRef.current && active.closest('[role="dialog"],[role="alertdialog"]')) return;
+        // Handled here: the same key must not reach the "unsaved changes"
+        // dialog it may open (ui/Modal listens on window) and close it again.
+        e.stopPropagation();
         onCloseRef.current();
         return;
       }
       if (e.key !== "Tab") return;
-      // The burger (now the cross) is part of the loop, so it can close too.
+      // The cross is part of the loop, so it can close too.
       const inPanel = panelRef.current?.querySelectorAll<HTMLElement>(
         'a[href],button:not([disabled]),input,select,textarea,[tabindex]:not([tabindex="-1"])',
       );
       if (!inPanel || inPanel.length === 0) return;
-      const focusables = trigger ? [trigger, ...inPanel] : [...inPanel];
+      const focusables = crossRef.current ? [crossRef.current, ...inPanel] : [...inPanel];
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
       if (e.shiftKey && document.activeElement === first) {
@@ -206,218 +338,193 @@ function MenuPanel({
     return () => {
       document.removeEventListener("keydown", onKey);
       // Only pull focus back when it was lost with the panel (Escape, a
-      // link) — not from wherever a tap outside put it.
+      // link, the cross) — not from wherever a tap outside put it.
       if (!document.activeElement || document.activeElement === document.body) {
         trigger?.focus();
       }
     };
-  }, [returnFocusRef]);
+  }, [triggerRef, panelRef, crossRef]);
 
-  // Hang the panel from the burger's right edge, but keep 12px clear of both
-  // screen edges: on phones the burger sits further in than the panel is
-  // narrow, and the panel would otherwise run off the left side.
-  useLayoutEffect(() => {
-    const place = () => {
-      const panel = panelRef.current;
-      const anchor = panel?.offsetParent;
-      if (!panel || !anchor) return;
-      const right = anchor.getBoundingClientRect().right;
-      const margin = 12;
-      const shift = Math.max(0, margin - (right - panel.offsetWidth));
-      panel.style.right = `${-shift}px`;
-    };
-    place();
-    window.addEventListener("resize", place);
-    return () => window.removeEventListener("resize", place);
-  }, []);
+  // Switching between the rows and a page: start at the top, and move focus
+  // to the first control (the back link on a page, the first row otherwise).
+  const firstScreen = useRef(true);
+  useEffect(() => {
+    if (firstScreen.current) {
+      firstScreen.current = false;
+      return;
+    }
+    scrollRef.current?.scrollTo({ top: 0 });
+    panelRef.current?.querySelector<HTMLElement>("a[href],button:not([disabled])")?.focus();
+  }, [screen, panelRef]);
 
   const here = location.pathname + location.search;
   const signInHref = `/anmelden?redirect=${encodeURIComponent(here)}`;
   const rows = NAV.filter((item) => !item.signedIn || user);
-  const sports = user?.preferences?.sports ?? [];
+
+  // Where the panel's clip starts: the burger's centre, measured from the
+  // panel's right and top edges (the panel hugs the right edge of the screen).
+  const origin = anchor
+    ? {
+        ["--menu-ox" as string]: `${Math.max(0, window.innerWidth - (anchor.left + anchor.width / 2))}px`,
+        ["--menu-oy" as string]: `${anchor.top + anchor.height / 2}px`,
+        // The panel reaches over the scrollbar gutter; its content keeps the
+        // same margin on the right as on the left.
+        ["--menu-gutter" as string]: `${Math.max(0, window.innerWidth - document.documentElement.clientWidth)}px`,
+      }
+    : undefined;
 
   return (
-    <div
-      ref={panelRef}
-      role="dialog"
-      aria-label={t("menu.trigger")}
-      data-shown={shown}
-      data-leaving={leaving}
-      className="swd-menu-pop absolute right-0 top-[calc(100%+0.5rem)] z-menu flex max-h-[calc(100svh-5rem)] w-[min(24rem,calc(100vw-1.5rem))] flex-col overflow-y-auto overscroll-contain rounded-card bg-surface shadow-float ring-1 ring-line"
-    >
-        {/* Photo head: who you are, or a welcome with sign-in, at the lower
-            edge of the photo. The photo is the house wave (the sign-in
-            page's), darkened toward its foot so the white type reads without
-            any shadow on the letters. */}
-        <div className="relative flex min-h-32 shrink-0 flex-col justify-end overflow-hidden px-5 pb-4 pt-10">
-          <img src="/hero-auth-640.webp" alt="" aria-hidden="true" className="absolute inset-0 h-full w-full object-cover" />
-          <span aria-hidden="true" className="swd-drawer-photo-shade absolute inset-0" />
-          {user ? (
-            <Link to="/konto/profil" onClick={onClose} className={`relative flex items-center gap-3 self-start text-on-photo ${ROW_FOCUS}`}>
-              <span className="grid h-12 w-12 shrink-0 on-hero-ink place-items-center rounded-full bg-on-photo text-body font-semibold text-ink">
-                {initialsOf(user.displayName, user.email)}
-              </span>
-              <span>
-                <span className="block text-lead font-semibold leading-tight">{user.displayName || t("menu.myProfile")}</span>
-                {sports.length > 0 && <span className="block text-caption opacity-90">{sports.map(sportLabel).join(" · ")}</span>}
-              </span>
-            </Link>
+    <>
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={t("menu.trigger")}
+        data-shown={shown}
+        data-leaving={leaving}
+        style={origin}
+        // right: over the page's scrollbar gutter too, to the screen's edge.
+        className={`fixed inset-y-0 right-[calc(100%-100vw)] z-menu bg-surface text-ink ${
+          desktop ? "swd-menu-panel w-[min(100vw,max(26rem,50vw))]" : "swd-menu-sheet left-0"
+        }`}
+      >
+        <div
+          ref={scrollRef}
+          className="swd-menu-content flex h-full flex-col overflow-y-auto overscroll-contain pl-3 pr-[calc(0.75rem+var(--menu-gutter,0px))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-24"
+        >
+          {screen ? (
+            <MenuPanelDirty.Provider value={reportDirty}>
+              <ScreenView screen={screen} anchor={anchor} onBack={() => guarded(() => setScreen(null))} />
+            </MenuPanelDirty.Provider>
           ) : (
-            <div className="relative flex flex-col items-start gap-3 text-on-photo">
-              <span>
-                <span className="block text-lead font-semibold leading-tight">{t("menu.welcome")}</span>
-                <span className="block text-caption opacity-90">{t("menu.welcomeHint")}</span>
-              </span>
-              <Link
-                to={signInHref}
-                onClick={onClose}
-                className={`flex min-h-11 items-center gap-2 on-hero-ink rounded-full bg-on-photo px-4 text-ui font-semibold text-ink ${ROW_FOCUS}`}
-              >
-                <UserIcon className="text-body" />
-                {t("menu.signIn")}
-              </Link>
-            </div>
+            <MenuRows user={Boolean(user)} rows={rows} signInHref={signInHref} onClose={onClose} onOpen={setScreen} />
           )}
         </div>
+      </div>
 
-        <nav aria-label={t("menu.explore")} className="flex flex-col px-3 pt-3">
-          {rows.map(({ key, to, icon: Icon, fromMenu }) => {
-            const current = location.pathname === to;
-            return (
-              <Link
-                key={to}
-                to={to}
-                state={fromMenu ? { fromMenu: true } : undefined}
-                onClick={onClose}
-                aria-current={current ? "page" : undefined}
-                className={`swd-menu-row flex min-h-11 items-center gap-3 rounded-card px-3 text-ui text-ink-soft transition-colors hover:bg-band ${ROW_FOCUS}`}
-              >
-                <Icon className="shrink-0 text-lead text-muted" />
-                <span className="flex-1">{t(key)}</span>
-              </Link>
-            );
-          })}
-        </nav>
+      {/* The cross, in the burger's own place and above the panel. */}
+      {anchor && (
+        <button
+          ref={crossRef}
+          type="button"
+          onClick={onClose}
+          aria-label={t("menu.close")}
+          aria-expanded={!leaving}
+          style={{
+            top: anchor.top + anchor.height / 2 - 22,
+            left: anchor.left + anchor.width / 2 - 22,
+          }}
+          className={`fixed z-menu grid h-11 w-11 place-items-center text-ink transition-opacity hover:opacity-60 ${FOCUS}`}
+        >
+          <BurgerGlyph open={shown} className="text-lead" />
+        </button>
+      )}
+    </>
+  );
+}
 
-        {/* Suggesting a spot: a dashed tile of its own above the switches,
-            like an empty place waiting to be filled ("4 · Foto läuft aus",
-            2026-11-27). Signed out it leads through sign-in. */}
-        <div className="mt-auto px-3 pt-6">
-          <Link
-            to="/konto/spots"
-            onClick={onClose}
-            aria-current={location.pathname === "/konto/spots" ? "page" : undefined}
-            className={`swd-spot-tile flex items-center gap-4 rounded-card p-4 text-ink transition-colors hover:bg-band ${ROW_FOCUS}`}
-          >
-            <span className="swd-spot-tile-mark grid h-11 w-11 shrink-0 place-items-center rounded-full text-muted">
-              <SuggestSpotGlyph className="text-lead" />
-            </span>
-            <span className="min-w-0 flex-1">
-              <span className="block text-ui font-semibold">{t("menu.suggestSpot")}</span>
-              <span className="block text-caption text-muted">{t("menu.suggestSpotHint")}</span>
-            </span>
+/** A page in the panel: "‹ Menü" at the top, level with the cross, then the
+ *  page itself without its page frame (lib/menuPanel). */
+function ScreenView({ screen, anchor, onBack }: { screen: Screen; anchor: Anchor | null; onBack: () => void }) {
+  const { t } = useTranslation();
+  const Page = SCREENS[screen];
+  return (
+    <>
+      {/* The page scrolls under a quiet band that keeps "Menü" and the cross
+          clear (no line, no shadow). */}
+      <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-10 h-20 bg-surface" />
+      <button
+        type="button"
+        onClick={onBack}
+        style={anchor ? { top: anchor.top + anchor.height / 2 - 22 } : undefined}
+        className={`absolute left-3 top-4 z-10 flex min-h-11 items-center gap-1 text-caption text-muted transition-colors hover:text-ink ${FOCUS}`}
+      >
+        <ChevronLeftIcon className="text-body" />
+        {t("menu.backToMenu")}
+      </button>
+      <InMenuPanel.Provider value={true}>
+        <Suspense fallback={<p role="status" className="text-caption text-muted">{t("common.loading")}</p>}>
+          <Page />
+        </Suspense>
+      </InMenuPanel.Provider>
+    </>
+  );
+}
+
+/** The menu itself: the large rows, the small links, the spot tile. */
+function MenuRows({
+  user,
+  rows,
+  signInHref,
+  onClose,
+  onOpen,
+}: {
+  user: boolean;
+  rows: typeof NAV;
+  signInHref: string;
+  onClose: () => void;
+  onOpen: (screen: Screen) => void;
+}) {
+  const { t } = useTranslation();
+  const location = useLocation();
+  return (
+    <>
+      <nav aria-label={t("menu.explore")} className="flex flex-col gap-1">
+        {!user && (
+          <Link to={signInHref} onClick={onClose} className={`flex min-h-11 items-center self-start text-lead font-medium transition-opacity hover:opacity-60 ${FOCUS}`}>
+            {t("menu.signIn")}
           </Link>
-        </div>
+        )}
+        {rows.map(({ key, screen }) => (
+          <button
+            key={screen}
+            type="button"
+            onClick={() => onOpen(screen)}
+            className={`flex min-h-11 items-center self-start text-lead font-medium transition-opacity hover:opacity-60 ${FOCUS}`}
+          >
+            {t(key)}
+          </button>
+        ))}
+      </nav>
 
-        {/* The foot: the two display switches as before. */}
-        <div className="px-3 pb-3 pt-4">
-          <div className="border-t border-line px-3 pt-2">
-            <ThemeToggle variant="menu" />
-            <LanguageSwitcher variant="menu" />
-          </div>
-        </div>
-    </div>
-  );
-}
+      <div className="min-h-10 flex-1" />
 
-/* ── The menu's symbols, "1 · Fein" (user pick 2026-11-27) ─────────────────
- * One family drawn for this menu: an even 1.5 line in the muted grey, round
- * caps and joins, on the 24 grid. The words lead; the symbols only go along. */
+      <nav aria-label={t("menu.areas")} className="flex flex-wrap gap-x-7">
+        {SMALL.map(({ key, to }) => (
+          <Link
+            key={key}
+            to={to}
+            state={{ fromMenu: true }}
+            onClick={onClose}
+            className={`flex min-h-11 items-center text-caption text-muted transition-colors hover:text-ink ${FOCUS}`}
+          >
+            {t(key)}
+          </Link>
+        ))}
+      </nav>
 
-function Glyph({ children, ...props }: SVGProps<SVGSVGElement>) {
-  return (
-    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" {...props}>
-      {children}
-    </svg>
-  );
-}
-
-/** Mein Setup: a board. */
-function SetupGlyph(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Glyph {...props}>
-      <path d="M12 2.5c3.1 3 4.4 7 4.4 10.3 0 4.6-2.1 8.2-4.4 8.7-2.3-.5-4.4-4.1-4.4-8.7C7.6 9.5 8.9 5.5 12 2.5Z" />
-      <path d="M12 7v10" />
-    </Glyph>
-  );
-}
-
-/** Favoriten: a heart. */
-function FavoritesGlyph(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Glyph {...props}>
-      <path d="M12 20.2s-7.6-4.6-7.6-10.4A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.6 2.5c0 5.8-7.6 10.4-7.6 10.4Z" />
-    </Glyph>
-  );
-}
-
-/** Besuchte Spots: a pin with a tick. */
-function VisitedGlyph(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Glyph {...props}>
-      <path d="M12 21.2s-6.8-5.8-6.8-11.4a6.8 6.8 0 0 1 13.6 0c0 5.6-6.8 11.4-6.8 11.4Z" />
-      <path d="m9.2 9.9 1.9 1.9 3.7-3.7" />
-    </Glyph>
-  );
-}
-
-/** Einstellungen: a cog. */
-function SettingsGlyph(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Glyph {...props}>
-      <path d="M10.3 2.8h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.9l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.9L4.2 8.2l1.7-2.9 2.3.8 1.6-.9.5-2.4Z" />
-      <circle cx="12" cy="12" r="2.6" />
-    </Glyph>
-  );
-}
-
-/** Reiseplaner: a calendar. */
-function TripsGlyph(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Glyph {...props}>
-      <path d="M5.2 5.2h13.6a1.7 1.7 0 0 1 1.7 1.7v11.9a1.7 1.7 0 0 1-1.7 1.7H5.2a1.7 1.7 0 0 1-1.7-1.7V6.9a1.7 1.7 0 0 1 1.7-1.7Z" />
-      <path d="M3.5 10h17M8 14h2M14 14h2M8 17h2M8 3v3.4M16 3v3.4" />
-    </Glyph>
-  );
-}
-
-/** Daten & Fragen: a question mark in a circle. */
-function FaqGlyph(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Glyph {...props}>
-      <circle cx="12" cy="12" r="9" />
-      <path d="M9.6 9.4a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6" />
-      <circle cx="12" cy="16.9" r="1.1" fill="currentColor" stroke="none" />
-    </Glyph>
-  );
-}
-
-/** Kontakt: an envelope. */
-function ContactGlyph(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Glyph {...props}>
-      <path d="M5 5.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" />
-      <path d="m4 7.5 8 5.6 8-5.6" />
-    </Glyph>
-  );
-}
-
-/** Spot vorschlagen: a pin with a plus. */
-function SuggestSpotGlyph(props: SVGProps<SVGSVGElement>) {
-  return (
-    <Glyph {...props}>
-      <path d="M12 21.2s-6.8-5.8-6.8-11.4a6.8 6.8 0 0 1 13.6 0c0 5.6-6.8 11.4-6.8 11.4Z" />
-      <path d="M12 6.8v6M9 9.8h6" />
-    </Glyph>
+      {/* Suggesting a spot: a photo tile that runs nearly to the panel's
+          edges (2026-12-10). Signed out it leads through sign-in. */}
+      <Link
+        to="/konto/spots"
+        onClick={onClose}
+        aria-current={location.pathname === "/konto/spots" ? "page" : undefined}
+        className={`relative mt-2 block h-[clamp(12rem,32svh,18rem)] shrink-0 overflow-hidden rounded-card text-on-photo ${FOCUS}`}
+      >
+        <img
+          src="/hero-auth-960.webp"
+          srcSet="/hero-auth-640.webp 640w, /hero-auth-960.webp 960w, /hero-auth-1280.webp 1280w"
+          sizes="(min-width: 640px) 50vw, 100vw"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <span aria-hidden="true" className="swd-menu-tile-shade absolute inset-0" />
+        <span className="relative block px-5 pt-4">
+          <span className="block text-body font-medium">{t("menu.suggestSpot")}</span>
+          <span className="block text-caption opacity-90">{t("menu.suggestSpotHint")}</span>
+        </span>
+      </Link>
+    </>
   );
 }

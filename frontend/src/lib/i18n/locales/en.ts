@@ -326,7 +326,7 @@ export const en = {
     loadFailed: "Visited spots could not be loaded.", actionFailed: "The visit could not be saved.", visitedOn: "Visited on {{date}}", feedback: "Feedback", outcome: "Was the visit worthwhile?", noOutcome: "No rating", worthwhile: "Worthwhile", neutral: "Neutral", notWorthwhile: "Not worthwhile", notes: "What matched the spot information, and what did not?", save: "Save feedback",
   },
   favorites: {
-    title: "Saved", emptyTitle: "Nothing saved yet", emptyBody: "Use the bookmark on a spot to collect it here.", discover: "Discover spots",
+    title: "Saved spots", emptyTitle: "Nothing saved yet", emptyBody: "Use the bookmark on a spot to collect it here.", discover: "Discover spots",
     count_one: "{{count}} spot saved", count_other: "{{count}} spots saved", removeFailed: "The spot could not be removed. Please try again.", remove: "Remove {{name}} from saved spots", plan: "Plan",
     compare: "Compare spots", compareHint: "Only available structured details are compared. Missing values remain unknown.", property: "Property", sports: "Sports", level: "Level", water: "Water character", region: "Region", unknown: "Unknown",
   },
@@ -335,7 +335,7 @@ export const en = {
   menu: {
     trigger: "Account menu", account: "Account", close: "Close menu", areas: "Account sections",
     myProfile: "My profile",
-    signIn: "Sign in", planned: "Planned", signOut: "Sign out", explore: "Explore", suggestSpot: "Suggest a spot", suggestSpotHint: "Missing a spot? Send it to us.", favorites: "Favourites", visited: "Visited spots", welcome: "Welcome", welcomeHint: "Sign in for favourites and visited spots",
+    signIn: "Sign in", planned: "Planned", signOut: "Sign out", explore: "Explore", suggestSpot: "Suggest a spot", suggestSpotHint: "Missing a spot? Send it to us.", savedSpots: "Saved spots", backToMenu: "Menu", unsaved: { title: "Unsaved changes", message: "Closing now discards the changes you have not saved yet.", confirm: "Discard changes" }, report: "Report", favorites: "Favourites", visited: "Visited spots", welcome: "Welcome", welcomeHint: "Sign in for favourites and visited spots",
     search: {
       label: "Search the menu", clear: "Clear search", results: "Results",
       empty: "Nothing found for “{{query}}”.", feature: "Feature", page: "Page", map: "Wind map",
@@ -353,10 +353,12 @@ export const en = {
   },
   settings: {
     pageTitle: "Settings", planned: "Planned",
+    display: { title: "Display" },
+    rows: { email: "Email", password: "Password", change: "Change" },
     guest: { title: "More with an account", description: "Your units apply in this browser. With an account you can also set your sports, conditions and notifications." },
     units: {
-      title: "Units & display", description: "Your selection applies wherever wind, wave height, temperature and distance are shown.",
-      wind: "Wind", wave: "Wave height", temp: "Temperature", distance: "Distance",
+      title: "Units", description: "Your selection applies wherever wind, wave height, temperature and distance are shown.",
+      wind: "Wind", wave: "Wave height", temp: "Temperature", distance: "Distance", measures: "Measurements", metric: "Metric", imperial: "Imperial",
       preview: "Preview: wind {{wind}} · wave {{wave}} · water {{water}} · station {{station}}", saving: "Saving units …",
     },
     account: { title: "Account", description: "Your personal details and password." },

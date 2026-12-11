@@ -15,6 +15,8 @@ import { t } from "i18next";
 interface PrefsValue {
   units: Units;
   setUnit: <K extends keyof Units>(key: K, value: Units[K]) => void;
+  /** Several units at once, saved in one request (e.g. "Metrisch | Imperial"). */
+  updateUnits: (patch: Partial<Units>) => void;
   retrySave: () => void;
   saving: boolean;
   error: string | null;
@@ -122,6 +124,12 @@ export function PrefsProvider({ children }: { children: ReactNode }) {
         retrySave: () => saveUnits(units),
         setUnit: (key, val) => {
           const next = { ...units, [key]: val };
+          setUnits(next);
+          setError(null);
+          saveUnits(next);
+        },
+        updateUnits: (patch) => {
+          const next = { ...units, ...patch };
           setUnits(next);
           setError(null);
           saveUnits(next);
