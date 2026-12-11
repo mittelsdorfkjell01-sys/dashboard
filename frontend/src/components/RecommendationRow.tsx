@@ -5,12 +5,13 @@ import SpotCard from "./SpotCard";
 
 const GRID =
   "grid auto-rows-fr grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5";
-const MAX_TILES = 5;
+/** One full row of the widest (five-column) grid. */
+const ROW_TILES = 5;
 
 function RowSkeleton() {
   return (
     <div className={GRID} aria-hidden>
-      {Array.from({ length: MAX_TILES }).map((_, index) => (
+      {Array.from({ length: ROW_TILES }).map((_, index) => (
         <div key={index}>
           <div className="aspect-video animate-pulse rounded-card bg-band" />
           <div className="space-y-2 pt-3">
@@ -35,6 +36,7 @@ export default function RecommendationRow({
   className = "",
   defer = false,
   hideHeader = false,
+  maxTiles = ROW_TILES,
   onVisibilityChange,
 }: {
   title: string;
@@ -53,6 +55,9 @@ export default function RecommendationRow({
   defer?: boolean;
   /** Suppress the row's own title/action header (rendered by the parent instead). */
   hideHeader?: boolean;
+  /** Most spots to show. Above five the grid wraps into further rows, in the
+   *  order the backend ranks them (strongest first, left to right). */
+  maxTiles?: number;
   /** Keep parent-owned chrome in sync when this category has no usable data. */
   onVisibilityChange?: (visible: boolean) => void;
 }) {
@@ -86,10 +91,10 @@ export default function RecommendationRow({
     region_id: regionId,
     month,
     weeks,
-    limit: MAX_TILES,
+    limit: maxTiles,
     personalized: personalized ? undefined : false,
   }, requestEnabled);
-  const spots = (data ?? []).slice(0, MAX_TILES);
+  const spots = (data ?? []).slice(0, maxTiles);
   const [loadLive, setLoadLive] = useState(false);
 
   useEffect(() => {

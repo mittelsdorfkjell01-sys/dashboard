@@ -1,0 +1,214 @@
+"""Landing rows "Aktuelle Topspots" / "Für nächste Woche vormerken": the
+published threshold rule, strongest-first order and next-week de-duplication."""
+
+from __future__ import annotations
+
+from datetime import datetime, timedelta, timezone
+import uuid
+
+import pytest
+from fastapi.testclient import TestClient
+from geoalchemy2.shape import from_shape
+from shapely.geometry import Point
+
+from app.live.cache import InMemoryCache
+from app.live.deps import get_cache, get_om_client
+from app.main import app
+from app.models import Region, Spot
+from app.recommendations.landing import (
+    MIN_WINDOW_HOURS,
+    NEXT_WEEK_DAYS,
+    NOW_DAYS,
+    DayResult,
+    SpotWindows,
+    day_qualifies,
+    day_result,
+    hour_qualifies,
+    rank_for,
+)
+from app.scoring.params import get_params
+
+KITE = get_params("kitesurf")
+SURF = get_params("surf")
+OPEN = {"facing": 180, "usable_wind_directions": [{"min": 0, "max": 359}]}
+
+
+def _hour(**values) -> dict:
+    return {"is_day": True, "dir": 180, **values}
+
+
+# --- the rule itself -------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("wind", "expected"),
+    [(12.9, False), (13, True), (24, True), (35, True), (35.1, False), (None, False)],
+)
+def test_wind_threshold_is_13_to_35_knots(wind, expected):
+    assert hour_qualifies(_hour(wind=wind), "kitesurf", OPEN, KITE) is expected
+
+
+def test_wind_hour_keeps_the_direction_gate():
+    blocked = {"facing": 180, "usable_wind_directions": [{"min": 0, "max": 90}]}
+    assert hour_qualifies(_hour(wind=14, dir=180), "kitesurf", blocked, KITE) is False
+    assert hour_qualifies(_hour(wind=14, dir=45), "kitesurf", blocked, KITE) is True
+
+
+def test_night_hours_never_count():
+    assert hour_qualifies({"is_day": False, "wind": 20, "dir": 180}, "kitesurf", OPEN, KITE) is False
+
+
+@pytest.mark.parametrize(
+    ("swell", "period", "wind", "wind_dir", "expected"),
+    [
+        (0.8, 8, 5, 180, True),
+        (0.7, 10, 5, 180, False),  # too small
+        (1.5, 7, 5, 180, False),  # period too short
+        (1.2, 10, 18, 170, False),  # strong onshore wind spoils it
+        (1.2, 10, 18, 0, True),  # same strength offshore is fine
+    ],
+)
+def test_surf_threshold(swell, period, wind, wind_dir, expected):
+    hour = _hour(swell=swell, period=period, wind=wind, dir=wind_dir)
+    assert hour_qualifies(hour, "surf", {"facing": 180}, SURF) is expected
+
+
+def test_day_needs_consecutive_window():
+    good, calm = _hour(wind=18), _hour(wind=6)
+    scattered = {"hours": [good, calm, good, calm, good, calm]}
+    window = {"hours": [calm] + [good] * MIN_WINDOW_HOURS + [calm]}
+    assert day_qualifies(scattered, "kitesurf", OPEN, KITE) is False
+    assert day_qualifies(window, "kitesurf", OPEN, KITE) is True
+
+
+def test_day_strength_is_the_best_window_against_the_threshold():
+    winds = [14, 14, 14, 26, 26, 26, 14]
+    result = day_result({"hours": [_hour(wind=w) for w in winds]}, "kitesurf", OPEN, KITE)
+    assert result is not None
+    assert result.strength == pytest.approx(26 / 13)
+    assert result.hours == len(winds)
+
+    waves = [_hour(swell=1.6, period=10, wind=5)] * MIN_WINDOW_HOURS
+    surf = day_result({"hours": waves}, "surf", {"facing": 180}, SURF)
+    assert surf is not None and surf.strength == pytest.approx(2.0)
+
+
+def test_rank_orders_strongest_first_then_days_then_hours():
+    a, b, c, d = (uuid.uuid4() for _ in range(4))
+    windows = {
+        a: SpotWindows(a, "A", {0: DayResult(1.2, 3)}),
+        b: SpotWindows(b, "B", {0: DayResult(1.2, 3), 1: DayResult(1.1, 3)}),
+        c: SpotWindows(c, "C", {1: DayResult(2.0, 3)}),
+        d: SpotWindows(d, "D", {0: DayResult(1.2, 8)}),
+    }
+    assert rank_for(windows, NOW_DAYS) == [c, b, d, a]
+    assert rank_for(windows, NEXT_WEEK_DAYS) == []
+
+
+def test_next_week_needs_only_one_good_day():
+    a = uuid.uuid4()
+    windows = {a: SpotWindows(a, "A", {7: DayResult(1.0, 3)})}
+    assert rank_for(windows, NEXT_WEEK_DAYS) == [a]
+
+
+# --- API -------------------------------------------------------------------
+
+
+def _forecast_for(now_wind: dict[str, float], later_wind: dict[str, float]):
+    start = datetime(2026, 7, 1, 9, tzinfo=timezone.utc)
+
+    def series(spot_id, *_args, **_kwargs):
+        days = []
+        for day in range(10):
+            winds = now_wind if day < 2 else later_wind
+            # Next week: only one good day (day 5) is enough to qualify.
+            wind = winds.get(str(spot_id), 5) if day < 2 or day == 5 else 5
+            days.append({
+                "date": (start + timedelta(days=day)).date().isoformat(),
+                "hours": [
+                    {
+                        "time": (start + timedelta(days=day, hours=hour)).isoformat(),
+                        "wind": wind,
+                        "dir": 180,
+                        "is_day": True,
+                    }
+                    for hour in range(4)
+                ],
+            })
+        return {"days": days}
+
+    return series
+
+
+@pytest.fixture
+def landing_catalog(db, monkeypatch):
+    suffix = uuid.uuid4().hex[:8]
+    region = Region(
+        slug=f"landing-{suffix}", name=f"Landing {suffix}",
+        center=from_shape(Point(10.0, 54.0), srid=4326),
+    )
+    db.add(region)
+    db.flush()
+    spots = []
+    for index in range(5):
+        spot = Spot(
+            slug=f"landing-{index}-{suffix}",
+            name=f"Landing {index} {suffix}",
+            region_id=region.id,
+            location=from_shape(Point(10.0 + index / 10, 54.0), srid=4326),
+            sports=["wing"],
+            water_type=["sea"],
+            bottom_type=["sand"],
+            level=["advanced"],
+            status="published",
+            facing=180,
+            editorial={"usable_wind_directions": [{"min": 120, "max": 240}]},
+        )
+        db.add(spot)
+        spots.append(spot)
+    db.commit()
+    ids = [str(spot.id) for spot in spots]
+    # Now: spot 1 blows harder than spot 0. Later: spots 2 (16 kn) and 3
+    # (28 kn) are fresh, spots 0+1 repeat; spot 4 never qualifies.
+    monkeypatch.setattr(
+        "app.live.service.get_forecast_series",
+        _forecast_for(
+            now_wind={ids[0]: 16, ids[1]: 24},
+            later_wind={ids[0]: 20, ids[1]: 20, ids[2]: 16, ids[3]: 28},
+        ),
+    )
+    cache = InMemoryCache()
+    app.dependency_overrides[get_cache] = lambda: cache
+    app.dependency_overrides[get_om_client] = lambda: object()
+    yield region, spots
+    app.dependency_overrides.pop(get_cache, None)
+    app.dependency_overrides.pop(get_om_client, None)
+
+
+def _ids(response, spots) -> list[str]:
+    assert response.status_code == 200, response.text
+    assert response.headers["x-surfwinddata-decision-mode"] == "forecast-threshold"
+    assert all("score" not in row and "rating" not in row for row in response.json())
+    ours = {str(spot.id) for spot in spots}
+    return [row["id"] for row in response.json() if row["id"] in ours]
+
+
+def test_now_lists_qualifying_spots_strongest_first(landing_catalog):
+    _region, spots = landing_catalog
+    response = TestClient(app).get(
+        "/recommendations", params={"sport": "wing", "surface": "now", "limit": 15},
+    )
+    assert _ids(response, spots) == [str(spots[1].id), str(spots[0].id)]
+
+
+def test_next_week_lists_fresh_spots_strongest_first(landing_catalog):
+    _region, spots = landing_catalog
+    response = TestClient(app).get(
+        "/recommendations", params={"sport": "wing", "surface": "next_week", "limit": 15},
+    )
+    week = _ids(response, spots)
+    # Fresh spots first, strongest first; with fewer than five fresh spots the
+    # row fills up with the repeats from "now". Spot 4 never qualifies.
+    assert week[:2] == [str(spots[3].id), str(spots[2].id)]
+    assert set(week[2:]) == {str(spots[0].id), str(spots[1].id)}
+    assert str(spots[4].id) not in week

@@ -23,6 +23,9 @@ type SortMode = "recommended" | "az";
 // The recommendation surfaces serve every sport plus the cross-sport aggregate;
 // "all" (no sport filter) ranks each spot by the single sport it is best for.
 const AGGREGATE_SPORT = "all";
+// "Aktuelle Topspots" and "Für nächste Woche vormerken" list every qualifying
+// spot up to three full rows of the five-column grid, strongest first.
+const LANDING_ROW_TILES = 15;
 
 /** ISO week (1-53) for a date, used to build the climatology "next weeks" window. */
 function isoWeek(date: Date): number {
@@ -344,6 +347,7 @@ export default function Landing() {
                 personalized={personalized}
                 hideHeader
                 defer
+                maxTiles={LANDING_ROW_TILES}
                 onVisibilityChange={setCurrentRecommendationsVisible}
               />
               <RecommendationRow
@@ -353,6 +357,7 @@ export default function Landing() {
                 personalized={personalized}
                 className="mt-12"
                 defer
+                maxTiles={LANDING_ROW_TILES}
               />
               <RecommendationRow
                 title={t("recommendations.seasonTitle")}
@@ -462,7 +467,7 @@ export default function Landing() {
           themes; elevation keeps the control distinct from the content.
           It appears once the hero search has docked into the header: over
           the hero the search is the one entry, and the pill used to sit on
-          the "Spot-Auswahl" heading at the fold (review F5, 2026-12-05). */}
+          the "Aktuelle Topspots" heading at the fold (review F5, 2026-12-05). */}
       {heroSearchDocked && (
         <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
       )}
