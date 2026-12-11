@@ -13,6 +13,7 @@ import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { useAuth } from "../context/AuthContext";
+import { useHistoryEntryState } from "../lib/historyEntry";
 import { useSetLandingSpotOriginsMixed } from "../context/SpotOriginContext";
 import { useTranslation } from "react-i18next";
 import { ChevronLeftIcon, ChevronRightIcon } from "../lib/icons";
@@ -103,12 +104,14 @@ export default function Landing() {
   const location = useLocation();
   const { user } = useAuth();
   // Global landing filters (opened from the "Filter" panel, top-right). "" = no
-  // constraint on that axis; sort defaults to "recommended".
-  const [filterSport, setFilterSport] = useState<string>("");
-  const [filterLevel, setFilterLevel] = useState<string>("");
-  const [sortMode, setSortMode] = useState<SortMode>("recommended");
+  // constraint on that axis; sort defaults to "recommended". These and the
+  // catalogue page belong to the history entry: stepping back from a spot
+  // returns to the same page and filters (2026-12-10), a new visit starts fresh.
+  const [filterSport, setFilterSport] = useHistoryEntryState<string>("landing.sport", "");
+  const [filterLevel, setFilterLevel] = useHistoryEntryState<string>("landing.level", "");
+  const [sortMode, setSortMode] = useHistoryEntryState<SortMode>("landing.sort", "recommended");
   // Signed-in only: rank like a logged-out visitor (ignore the rider profile).
-  const [ignorePersonalization, setIgnorePersonalization] = useState(false);
+  const [ignorePersonalization, setIgnorePersonalization] = useHistoryEntryState("landing.ignorePersonalization", false);
   // Climatology "next ~2 months" window for the last recommendation row.
   const nextWeeks = useMemo(() => {
     const start = isoWeek(new Date());
@@ -124,7 +127,7 @@ export default function Landing() {
   const [currentRecommendationsVisible, setCurrentRecommendationsVisible] = useState(true);
   // Remember where the map is opened from, so its close button can return here.
   const from = location.pathname + location.search;
-  const [cataloguePage, setCataloguePage] = useState(1);
+  const [cataloguePage, setCataloguePage] = useHistoryEntryState("landing.page", 1);
   const spotListHeadingRef = useRef<HTMLHeadingElement | null>(null);
   // Mobile search sheet (Airbnb-style full-screen flow); desktop keeps the
   // inline SearchBar dropdown. The sheet is a full-screen overlay that locks

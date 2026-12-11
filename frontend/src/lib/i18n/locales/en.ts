@@ -9,7 +9,7 @@ export const en = {
   common: { loading: "Loading…", retry: "Try again", back: "Back", cancel: "Cancel", close: "Close", sending: "Sending…" },
   siteLinks: { faq: "Data & questions", contact: "Contact", terms: "Terms of use", imprint: "Legal notice", privacy: "Privacy" },
   footer: { copyright: "© {{year}} surfwind data" },
-  header: { searchPlaceholder: "Place, region or spot", tagline: "A clear view of the best surf spots", openSearch: "Open search", addSpots: "Add spots" },
+  header: { searchPlaceholder: "Place, region or spot", tagline: "Spots and conditions at a glance", openSearch: "Open search", addSpots: "Add spots" },
   language: { label: "Language", german: "Deutsch", english: "English", switchTo: "Switch to {{language}}" },
   region: {
     notFound: "Region not found", overview: "Overview", backOverview: "Back to overview",
@@ -75,13 +75,13 @@ export const en = {
     project: {
       what: {
         title: "What Surfwinddata is",
-        p1: "Surfwinddata is a collection of watersports spots with the data you need to plan. Each spot shows editorial details such as the launch, water character, local rules and suitable sports next to the forecast, tides and seasonal wind. A place is more than a weather value.",
-        p2: "Surfwinddata is built by a small team of people who are passionate about the water themselves – kitesurfing and other watersports. It is a project by the community, for the community: anyone who knows a spot, notices a changed rule or finds an error makes the catalogue better for everyone.",
+        p1: "The map shows where each spot is. Spot pages provide weather data, tides and local guidance.",
+        p2: "A small team runs Surfwinddata. You can suggest missing spots or report errors. The editorial team reviews spot suggestions before publication.",
         p3: "Surfwinddata is not designed to make a profit. There are currently no ads and no paid features. If the project ever needs to pay for itself, the income will go into good data and reliable servers, not into profit. Your data is not sold. The services in use are listed in the <privacy>privacy notice</privacy>, and who is behind the project is stated in the <imprint>legal notice</imprint>.",
       },
       browse: {
         title: "Search or browse",
-        p1: "Sometimes the place is set and you want to know what to expect there. Sometimes the time is set – a weekend, a trip – and you are looking for places. And sometimes you just browse the collection and come across spots you had never thought of. Surfwinddata aims to do both: targeted search and open discovery. Anything not yet available is marked “Planned”.",
+        p1: "Search for a place, region or spot. Use the map to see the surrounding area. Features that are not available yet are marked “Planned”.",
       },
       limits: {
         title: "Data and its limits",
@@ -285,7 +285,7 @@ export const en = {
       notEmergency: "This contact address is not an emergency or rescue service.",
     },
     outro: {
-      claim: "Discover spots. Understand conditions. Plan your time on the water.",
+      claim: "Find a spot and check its data.",
       discover: "Discover spots",
       suggest: "Suggest a spot",
     },
@@ -444,6 +444,13 @@ export const en = {
     showMore: "Show more",
     hideValidity: "Hide forecast validity",
     showValidity: "Show forecast validity",
+    live: {
+      label: "Live readings",
+      now: "Now · {{time}}",
+      gust: "Gusts",
+      wave: "Waves",
+      water: "Water",
+    },
     profile: {
       level: "Level",
       water: "Water",
@@ -946,7 +953,7 @@ export const en = {
     waterType: "Water type",
     style: "Riding style",
     bottom: "Bottom",
-    landingH1: "surfwind data · the best collection of surf spots and wind spots",
+    landingH1: "surfwind data · Find spots and compare conditions.",
     openMap: "Open map",
     spotsUnreachable: "The spots cannot be reached right now.",
     spotsSavedFallback: "Saved spot list · Recent changes may be missing.",

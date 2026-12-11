@@ -262,12 +262,14 @@ def _season_components(
     spot: Spot,
     rider: RiderContext,
     *,
-    db: Session,
     window: dict,
     location: LocationBucket | None,
+    params: dict[str, Any],
 ) -> Components:
     profile = _profile_for_scoring(rider)
-    ranked = rank_by_timewindow([spot], window, rider.sport, profile, db=db)[0]
+    ranked = rank_by_timewindow(
+        [spot], window, rider.sport, profile, params=params
+    )[0]
     climatology_fit = 0.65 * float(ranked["coverage"]) + 0.35 * float(ranked["intensity"])
     return Components(
         feasibility=1.0 if climatology_fit > 0 else 0.0,
@@ -371,7 +373,13 @@ def _evaluate(
             continue
         try:
             components = (
-                _season_components(spot, rider, db=db, window=window, location=location)
+                _season_components(
+                    spot,
+                    rider,
+                    window=window,
+                    location=location,
+                    params=params,
+                )
                 if surface == RecommendationSurface.SEASON
                 else _forecast_components(
                     spot,

@@ -1,5 +1,7 @@
 # Wetterdaten W1 – globaler Datenvertrag
 
+Status: historisches W1-Design für `weather-v2`; der aktuelle öffentliche Vertrag steht in [Weather and waves backend contract](./weather-waves-contract.md). Dieses Dokument beschreibt weder die vollständige aktuelle Payload noch ersetzt es den aktuellen Vertrag.
+
 Stand: 2026-08-13. W1 erweitert den bestehenden Open-Meteo-Übergangspfad additiv. Der öffentliche Produktname bleibt **Surfwinddata Forecast**; Windkonsens, Gewichte und Geoprofilphysik werden nicht geändert.
 
 ## Vertrag und Einheiten

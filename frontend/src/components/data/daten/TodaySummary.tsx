@@ -12,6 +12,7 @@ import type { DatenFocus } from "./datenFocus";
 import WeatherGlyph, { weatherLabel } from "./WeatherGlyph";
 import { t } from "i18next";
 import { intlLocale } from "../../../lib/i18n/locale";
+import { dateTimeFormat } from "../../../lib/intlFormat";
 
 // Celestial-body colours — the only chroma on the sky arc besides the glow:
 // the warm/cool of sun vs moon, one tone per theme (daten-theme.css).
@@ -267,7 +268,7 @@ const clamp01 = (v: number) => Math.max(0, Math.min(1, v));
 function fmtHM(iso: string, timezone?: string): string {
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return "—";
-  return new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: timezone || "UTC" }).format(d);
+  return dateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: timezone || "UTC" }).format(d);
 }
 
 function SkyArc({

@@ -97,7 +97,7 @@ export default function SpotProfileCard({
           {items.map((item) => (
             <dl
               key={item.label}
-              className="flex min-w-0 flex-col rounded-card bg-tile px-3 py-3.5"
+              className="flex min-h-[5.5rem] min-w-0 flex-col rounded-card bg-tile px-3 py-4 lg:min-h-[6.5rem] lg:py-5"
             >
               <dt className="hyphens-auto break-words text-micro font-medium uppercase tracking-caps leading-tight text-muted">
                 {item.label}
@@ -117,7 +117,7 @@ export default function SpotProfileCard({
           <h2 className="text-caption font-medium uppercase tracking-caps text-muted">
             {t("spot.profile.facilities")}
           </h2>
-          <div className="mt-2">
+          <div className="mt-3">
             <Facilities items={facilities} variant="table" />
           </div>
         </div>

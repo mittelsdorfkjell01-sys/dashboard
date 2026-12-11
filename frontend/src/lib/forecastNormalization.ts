@@ -8,6 +8,7 @@ import type {
   ForecastTimezoneStatus,
   SpreadBand,
 } from "./api";
+import { dateTimeFormat } from "./intlFormat";
 
 export type ForecastDiagnosticCode =
   | "invalid_timezone"
@@ -122,7 +123,7 @@ export function resolveForecastTimezone(value: unknown): ForecastTimezoneStatus 
 }
 
 function localParts(instant: Date, timezone: string) {
-  const parts = new Intl.DateTimeFormat("en-CA", {
+  const parts = dateTimeFormat("en-CA", {
     timeZone: timezone,
     year: "numeric", month: "2-digit", day: "2-digit",
     hour: "2-digit", minute: "2-digit", hourCycle: "h23",
@@ -132,7 +133,7 @@ function localParts(instant: Date, timezone: string) {
   const localTime = `${part("hour")}:${part("minute")}`;
   const localHour = Number(part("hour"));
   const localMinute = localHour * 60 + Number(part("minute"));
-  const offset = new Intl.DateTimeFormat("en", { timeZone: timezone, timeZoneName: "shortOffset" })
+  const offset = dateTimeFormat("en", { timeZone: timezone, timeZoneName: "shortOffset" })
     .formatToParts(instant).find((item) => item.type === "timeZoneName")?.value ?? "UTC";
   return { localDate, localTime, localTimeWithOffset: `${localTime} ${offset}`, localHour, localMinute };
 }
