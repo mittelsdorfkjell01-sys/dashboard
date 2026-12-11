@@ -26,9 +26,10 @@ test("further spots come page by page, never as the whole catalogue", async ({ p
   // Since 2026-12-09 (a84c8fd3) the landing list is paged: the first paint is
   // the bounded bundle of 24, each further page is one request for 24 more.
   // The former "Alle Spots anzeigen" button and its 500-row catalogue fetch
-  // are gone.
+  // are gone. The embedded landing map still loads its own `/spots` list when
+  // it nears the viewport; it answers empty here, so every row on page 2 can
+  // only have come from the page request.
   const pageRequests: string[] = [];
-  let catalogueCalls = 0;
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/spots/landing") {
@@ -36,10 +37,6 @@ test("further spots come page by page, never as the whole catalogue", async ({ p
       if (pageNo > 1) pageRequests.push(url.searchParams.toString());
       const start = (pageNo - 1) * 24;
       return route.fulfill({ json: { spots: spots.slice(start, start + 24), total: spots.length, page_size: 24, version: "t-1", origins_mixed: false } });
-    }
-    if (url.pathname === "/spots") {
-      catalogueCalls += 1;
-      return route.fulfill({ json: spots });
     }
     if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
       return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
@@ -58,7 +55,6 @@ test("further spots come page by page, never as the whole catalogue", async ({ p
   await expect(page.getByRole("button", { name: "Seite 2", exact: true })).toHaveAttribute("aria-current", "page");
   expect(pageRequests).toHaveLength(1);
   expect(pageRequests[0]).toContain("page=2");
-  expect(catalogueCalls).toBe(0);
 });
 
 test("hero search remains fully visible when opened after scrolling", async ({ page }, testInfo) => {
