@@ -12,16 +12,18 @@ test("Sportarten und Bedingungen werden validiert und im Konto gespeichert", asy
     preferences: {} as Record<string, unknown>,
   };
   let saved: Record<string, unknown> | null = null;
-  const cors = {
-    "access-control-allow-origin": "http://127.0.0.1:4173",
+  const corsFor = (origin: string | undefined) => ({
+    // Mirror the preview server's origin, whatever port the run uses.
+    "access-control-allow-origin": origin ?? "http://127.0.0.1:4173",
     "access-control-allow-credentials": "true",
     "access-control-allow-methods": "GET, PATCH, OPTIONS",
     "access-control-allow-headers": "content-type,x-csrf-token",
-  };
+  });
 
   await page.route("http://127.0.0.1:8000/account/**", async (route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname;
+    const cors = corsFor(request.headers()["origin"]);
     if (request.method() === "OPTIONS") {
       await route.fulfill({ status: 204, headers: cors });
     } else if (path === "/account/me") {
