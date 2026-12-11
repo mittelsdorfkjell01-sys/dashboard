@@ -1,0 +1,288 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "belle-ile-en-mer-plage-de-donnant",
+        "name": "Belle-Île-en-Mer – Plage de Donnant",
+        "region_slug": "bretagne",
+        "location": [
+          -3.23702,
+          47.3257
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten an den Zugängen über Bangor und Sauzon."
+          },
+          "school": {
+            "available": true,
+            "note": "Der Belle-Île Surf Club trifft sich am Parkplatz auf der Seite von Sauzon."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Donnant",
+            "Plage de Donnant",
+            "Anse de Donnant",
+            "Port-Donnant"
+          ],
+          "description": "Donnant ist ein Sandstrand zwischen den felsigen Landspitzen an der Westküste von Belle-Île. Atlantikdünung läuft in die Bucht und bricht als Beachbreak. Ab Oktober bringen die Herbst- und Winterstürme laut Tourismusbüro oft kräftigere Wellen. Zu Fuß erreicht man den Strand von Petit-Cosquet auf der Seite von Bangor oder vom Menhir Jean auf der Seite von Sauzon. In der Bucht finden Kurse des Belle-Île Surf Club statt.",
+          "description_en": "Donnant is a sandy beach between rocky headlands on the west coast of Belle-Île. Atlantic swell runs into the bay and forms a beach break. From October, autumn and winter storms often bring more powerful waves, according to the tourist office. The beach can be reached on foot from Petit-Cosquet on the Bangor side or from Menhir Jean on the Sauzon side. Belle-Île Surf Club runs lessons in the bay.",
+          "safety_notice": "Bei kräftiger Atlantikdünung brechen schwere Wellen am Ufer. An den Felsrändern und bei auflaufendem Wasser einen freien Rückweg prüfen. Die Gemeinde Sauzon nennt eine Badeaufsicht im Juli und August. Vor dem Einstieg die Flaggen, den Badebereich und örtliche Absperrungen am Kliff beachten.",
+          "safety_notice_en": "In powerful Atlantic swell, heavy waves break close to shore. Check that you have a clear exit near the rocky sides of the bay and on a rising tide. The municipality of Sauzon lists lifeguard cover in July and August. Before entering, check the flags, the swimming area and any barriers by the cliffs."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Plage_de_Donnant_-_dsmm05333.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plage_de_Donnant_-_dsmm05333.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Pmau",
+          "delivery": "hotlinked",
+          "width": 4896,
+          "height": 3264,
+          "focal": {
+            "x": 43,
+            "y": 43
+          },
+          "focal_mobile": {
+            "x": 39,
+            "y": 42
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:00:22+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.belle-ile.com/offres/plage-de-donnant-bangor-fr-135898/",
+          "title": "Plage de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Offizieller Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.belle-ile.com/offres/plage-de-donnant-bangor-fr-135898/",
+          "title": "Plage de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Wellenreiten und Bodyboard belegt. Bodyboard hat keinen eigenen Sportschlüssel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.belle-ile.com/offres/plage-de-donnant-bangor-fr-135898/",
+          "title": "Plage de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.belle-ile.com/offres/plage-de-donnant-bangor-fr-135898/",
+          "title": "Plage de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.belle-ile.com/offres/plage-de-donnant-bangor-fr-135898/",
+          "title": "Plage de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Strand- und Buchtbezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.belle-ile.com/offres/plage-de-donnant-bangor-fr-135898/",
+          "title": "Plage de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Zugänge über Petit-Cosquet und Menhir Jean.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.belle-ile.com/offres/plage-de-donnant-bangor-fr-135898/",
+          "title": "Plage de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Access via Petit-Cosquet and Menhir Jean.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.belle-ile.com/offres/plage-de-donnant-bangor-fr-135898/",
+          "title": "Plage de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Parken an beiden Seiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.belle-ile.com/decouvrir/mes-envies-de-rencontres-avec-un-site-dexception/belle-ile-tonifiante-profiter-de-locean/surfer-a-donnant/",
+          "title": "Surfer à Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Stärkere Dünung ab Herbst.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.belle-ile.com/decouvrir/mes-envies-de-rencontres-avec-un-site-dexception/belle-ile-tonifiante-profiter-de-locean/surfer-a-donnant/",
+          "title": "Surfer à Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Surf im Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.belle-ile.com/decouvrir/mes-envies-de-rencontres-avec-un-site-dexception/belle-ile-tonifiante-profiter-de-locean/surfer-a-donnant/",
+          "title": "Surfer à Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Redaktionelle Einstufung für ungeführtes Surfen angesichts exponierter Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.belle-ile.com/decouvrir/mes-envies-de-rencontres-avec-un-site-dexception/belle-ile-tonifiante-profiter-de-locean/surfer-a-donnant/",
+          "title": "Surfer à Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Exponierter Insel-Beachbreak mit surfbarer Atlantikdünung und kräftigeren Wellen im Winterhalbjahr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.belle-ile.com/decouvrir/mes-envies-de-rencontres-avec-un-site-dexception/belle-ile-tonifiante-profiter-de-locean/surfer-a-donnant/",
+          "title": "Surfer à Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Wellen und saisonale Abhängigkeit.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.belle-ile.com/decouvrir/mes-envies-de-rencontres-avec-un-site-dexception/belle-ile-tonifiante-profiter-de-locean/surfer-a-donnant/",
+          "title": "Surfer à Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Waves and seasonality.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.cirkwi.com/fr/point-interet/403016-plage-de-donnant",
+          "title": "Anse de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Strandpunkt des Tourismusbüros, keine Position eines festen Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.cirkwi.com/fr/point-interet/403016-plage-de-donnant",
+          "title": "Anse de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Felsig eingefasste Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.cirkwi.com/fr/point-interet/403016-plage-de-donnant",
+          "title": "Anse de Donnant",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Rocky edges to the bay.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.sauzon.fr/tourisme/sites-et-balades/plages.html",
+          "title": "Les plages",
+          "publisher": "Mairie de Sauzon",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Kräftige Brandung und sommerliche Aufsicht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.sauzon.fr/tourisme/sites-et-balades/plages.html",
+          "title": "Les plages",
+          "publisher": "Mairie de Sauzon",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Heavy surf and summer lifeguards.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.sauzon.fr/images/PJ/2022_30_%C3%A9boulement_petit_donnant.pdf#page=1",
+          "title": "Éboulement – Petit Donnant",
+          "publisher": "Mairie de Sauzon",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Historische Kliffsperrung als Anlass, Absperrungen aktuell zu beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.sauzon.fr/images/PJ/2022_30_%C3%A9boulement_petit_donnant.pdf#page=1",
+          "title": "Éboulement – Petit Donnant",
+          "publisher": "Mairie de Sauzon",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Historical cliff closure supports checking current barriers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.belle-ile.com/offres/belle-ile-surf-club-ecole-de-surf-sauzon-fr-501505/",
+          "title": "Belle Île Surf Club",
+          "publisher": "Office de Tourisme de Belle-Île-en-Mer",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Club und Kurs-Treffpunkt am Parkplatz Sauzon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_de_Donnant_-_dsmm05333.jpg",
+          "title": "Plage de Donnant – dsmm05333",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T03:01:04+01:00",
+          "note": "Geokodiertes Strandfoto von Pmau, CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

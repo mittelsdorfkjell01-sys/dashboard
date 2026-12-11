@@ -1,5 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { useLocation } from "react-router-dom";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import LandingHeader from "../components/LandingHeader";
 import LandingHero from "../components/LandingHero";
 import MobileSearchTrigger from "../components/MobileSearchTrigger";
@@ -8,14 +8,15 @@ import SpotCard from "../components/SpotCard";
 import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
 import LandingFilters from "../components/LandingFilters";
-import { useLandingSpots, useSpots } from "../lib/hooks";
-import { countryName } from "../lib/flags";
-import { MapIcon } from "../lib/icons";
+import { useLandingSpotPage, useLandingSpots } from "../lib/hooks";
 import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { useAuth } from "../context/AuthContext";
+import { useHistoryEntryState } from "../lib/historyEntry";
+import { useSetLandingSpotOriginsMixed } from "../context/SpotOriginContext";
 import { useTranslation } from "react-i18next";
+import { ChevronLeftIcon, ChevronRightIcon } from "../lib/icons";
 
 type SortMode = "recommended" | "az";
 
@@ -38,7 +39,8 @@ const PublicMap = lazy(() => import("../public-map/PublicMap"));
 
 /**
  * The site's one map, embedded on the landing page (2026-12-02): all spots,
- * with Spots / Wind / Wellen. MapLibre and its tiles are heavy, so the map
+ * Spots only and without the mode switch since 2026-12-06 (before Spots /
+ * Wind / Wellen). MapLibre and its tiles are heavy, so the map
  * only mounts once its frame comes near the viewport; until then the frame
  * holds its height, so nothing below jumps.
  */
@@ -65,7 +67,7 @@ function LandingMap({ title }: { title: string }) {
       >
         {near ? (
           <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
-            <PublicMap embedded={{}} />
+            <PublicMap embedded={{ spotsOnly: true }} />
           </Suspense>
         ) : (
           <div className="h-full w-full bg-band" />
@@ -74,11 +76,20 @@ function LandingMap({ title }: { title: string }) {
     </section>
   );
 }
-// "Alle Spots anzeigen" used to jump the grid from 20 to the full catalogue
-// (up to 500 cards) in a single render — a long synchronous mount/layout that
-// froze the tap for a second or more. Reveal one screen's worth at a time
-// instead and let the rest stream in on scroll, so each step stays cheap.
-const SPOT_REVEAL_STEP = 40;
+type LandingPageItem = number | "leading-gap" | "trailing-gap";
+
+function landingPageItems(current: number, total: number): LandingPageItem[] {
+  if (total <= 7) return Array.from({ length: total }, (_, index) => index + 1);
+
+  const items: LandingPageItem[] = [1];
+  const first = Math.max(2, current - 1);
+  const last = Math.min(total - 1, current + 1);
+  if (first > 2) items.push("leading-gap");
+  for (let page = first; page <= last; page += 1) items.push(page);
+  if (last < total - 1) items.push("trailing-gap");
+  items.push(total);
+  return items;
+}
 
 /**
  * "surfwind data" landing. Two parts that flow into each other on scroll:
@@ -92,22 +103,15 @@ export default function Landing() {
   const { t } = useTranslation();
   const location = useLocation();
   const { user } = useAuth();
-  useEffect(() => {
-    const bootHero = document.getElementById("landing-boot-hero");
-    return () => {
-      // StrictMode runs an extra development cleanup while the URL is still
-      // `/`; only remove the boot layer after a real navigation away.
-      if (window.location.pathname !== "/") bootHero?.remove();
-    };
-  }, []);
   // Global landing filters (opened from the "Filter" panel, top-right). "" = no
-  // constraint on that axis; sort defaults to "recommended".
-  const [filterSport, setFilterSport] = useState<string>("");
-  const [filterCountry, setFilterCountry] = useState<string>("");
-  const [filterLevel, setFilterLevel] = useState<string>("");
-  const [sortMode, setSortMode] = useState<SortMode>("recommended");
+  // constraint on that axis; sort defaults to "recommended". These and the
+  // catalogue page belong to the history entry: stepping back from a spot
+  // returns to the same page and filters (2026-12-10), a new visit starts fresh.
+  const [filterSport, setFilterSport] = useHistoryEntryState<string>("landing.sport", "");
+  const [filterLevel, setFilterLevel] = useHistoryEntryState<string>("landing.level", "");
+  const [sortMode, setSortMode] = useHistoryEntryState<SortMode>("landing.sort", "recommended");
   // Signed-in only: rank like a logged-out visitor (ignore the rider profile).
-  const [ignorePersonalization, setIgnorePersonalization] = useState(false);
+  const [ignorePersonalization, setIgnorePersonalization] = useHistoryEntryState("landing.ignorePersonalization", false);
   // Climatology "next ~2 months" window for the last recommendation row.
   const nextWeeks = useMemo(() => {
     const start = isoWeek(new Date());
@@ -123,21 +127,18 @@ export default function Landing() {
   const [currentRecommendationsVisible, setCurrentRecommendationsVisible] = useState(true);
   // Remember where the map is opened from, so its close button can return here.
   const from = location.pathname + location.search;
-  const [visibleSpotLimit, setVisibleSpotLimit] = useState(20);
-  // Once the visitor opts into the full catalogue, further batches stream in as
-  // they scroll toward the end (see the sentinel effect below).
-  const [browseAll, setBrowseAll] = useState(false);
-  const [, startRevealTransition] = useTransition();
-  const loadMoreRef = useRef<HTMLDivElement | null>(null);
+  const [cataloguePage, setCataloguePage] = useHistoryEntryState("landing.page", 1);
+  const spotListHeadingRef = useRef<HTMLHeadingElement | null>(null);
   // Mobile search sheet (Airbnb-style full-screen flow); desktop keeps the
   // inline SearchBar dropdown. The sheet is a full-screen overlay that locks
   // body scroll while open, so we deliberately do NOT scroll to the top when
   // opening: the visitor stays exactly where they were and, on close, keeps
   // scrolling from that same point.
   const [searchOpen, setSearchOpen] = useState(false);
-  // Mobile: once the hero search pill reaches the header line it must vanish —
-  // the docked header lupe takes over — instead of scrolling up over the fixed
-  // bar. Triggered at the same sentinel/point as the header hardening.
+  // Once the hero search reaches the header line it hands over to the header:
+  // it folds into the lupe (mobile) / compact pill (desktop) instead of
+  // scrolling up over the fixed bar. The header reports its single dock point
+  // (`onDockedChange`), so the hide and the fold start in the same commit.
   const [heroSearchDocked, setHeroSearchDocked] = useState(false);
   const [mobileSearchLoaded, setMobileSearchLoaded] = useState(false);
   const mobileSearchTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -165,93 +166,62 @@ export default function Landing() {
     return () => window.clearTimeout(timer);
   }, []);
 
-  // Mobile only: watch the same header sentinel and fade the hero search pill
-  // out the moment it reaches the header line, so it disappears into the
-  // hardening bar (which shows the lupe) instead of scrolling up over it.
-  useEffect(() => {
-    const nativeTouch = window.matchMedia("(pointer: coarse) and (hover: none)").matches;
-    if (!nativeTouch || !("IntersectionObserver" in window)) return;
-    const sentinel = document.querySelector<HTMLElement>("[data-landing-header-sentinel]");
-    if (!sentinel) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setHeroSearchDocked(!entry.isIntersecting),
-      { rootMargin: "-84px 0px 0px 0px", threshold: 0 },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, []);
   // First paint is a bounded bundle: 24 alphabetic cards plus any curated hero
-  // records. The 500-row catalogue is fetched only after the visitor asks to
-  // browse/filter/sort it, keeping payload, DB serialization and React work off
-  // the critical path.
+  // records. Further pages are fetched only when requested.
   const landing = useLandingSpots();
-  const anyFilterActive = Boolean(filterSport) || Boolean(filterCountry) || Boolean(filterLevel);
-  const fullCatalogueEnabled = browseAll || anyFilterActive || sortMode === "az";
-  const fullCatalogue = useSpots({ limit: 500 }, fullCatalogueEnabled);
-  const spots = useMemo(
-    () => fullCatalogue.data ?? landing.data?.spots ?? [],
-    [fullCatalogue.data, landing.data],
-  );
-  const catalogueTotal = landing.data?.total ?? spots.length;
-  const spotsLoading = landing.loading || (fullCatalogueEnabled && fullCatalogue.loading && !fullCatalogue.data);
-  const spotsError = spots.length === 0 ? (landing.error ?? fullCatalogue.error) : undefined;
-  const reloadSpots = fullCatalogueEnabled ? fullCatalogue.reload : landing.reload;
-  // Land options for the filter panel: distinct countries present in the loaded
-  // catalogue, sorted by their display name.
-  const countryOptions = useMemo(() => {
-    const seen = new Map<string, string>();
-    for (const spot of spots) {
-      const code = spot.regionCountry;
-      if (code && !seen.has(code)) seen.set(code, countryName(code) ?? code);
-    }
-    return [...seen.entries()]
-      .map(([code, name]) => ({ code, name }))
-      .sort((a, b) => a.name.localeCompare(b.name, "de"));
-  }, [spots]);
-
-  // "Alle Spots" grid honours the global filters: sport membership + land +
-  // level, then sort (recommended = catalogue order, or A–Z by name).
-  const gridSpots = useMemo(() => {
-    let list = spots;
-    if (filterSport) list = list.filter((spot) => (spot.sports ?? []).includes(filterSport));
-    if (filterCountry) list = list.filter((spot) => spot.regionCountry === filterCountry);
-    if (filterLevel) list = list.filter((spot) => (spot.level ?? []).includes(filterLevel));
-    if (sortMode === "az") list = [...list].sort((a, b) => a.name.localeCompare(b.name, "de"));
-    return list;
-  }, [spots, filterSport, filterCountry, filterLevel, sortMode]);
-  const visibleSpots = gridSpots.slice(0, visibleSpotLimit);
-
-  // Reveal the next batch off the main thread so the tap (and each subsequent
-  // scroll step) stays responsive even while dozens of cards mount.
-  const revealMore = useCallback(() => {
-    startRevealTransition(() =>
-      setVisibleSpotLimit((n) => Math.min(n + SPOT_REVEAL_STEP, gridSpots.length)),
-    );
-  }, [gridSpots.length]);
-
-  // While browsing the full catalogue, load more as the end of the grid nears —
-  // a wide rootMargin means the next batch is ready before the visitor reaches
-  // the bottom, so scrolling never stalls waiting on a render.
+  const setLandingOriginsMixed = useSetLandingSpotOriginsMixed();
   useEffect(() => {
-    if (!browseAll || visibleSpotLimit >= gridSpots.length) return;
-    const sentinel = loadMoreRef.current;
-    if (!sentinel || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) revealMore();
-      },
-      { rootMargin: "800px 0px" },
-    );
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [browseAll, visibleSpotLimit, gridSpots.length, revealMore]);
+    if (landing.data) {
+      setLandingOriginsMixed(Boolean(landing.data.origins_mixed));
+    }
+  }, [landing.data?.version, landing.data?.origins_mixed, setLandingOriginsMixed]);
+  const anyFilterActive = Boolean(filterSport) || Boolean(filterLevel);
+  const filteredCatalogue = anyFilterActive || sortMode === "az";
+  const landingPageQuery = filteredCatalogue
+    ? {
+        page: cataloguePage,
+        version: landing.data?.version,
+        sort: sortMode,
+        ...(filterSport ? { sport: filterSport } : {}),
+        ...(filterLevel ? { level: filterLevel } : {}),
+      }
+    : cataloguePage > 1
+      ? { page: cataloguePage, version: landing.data?.version, sort: "recommended" as const }
+      : null;
+  const requestedPage = useLandingSpotPage(landingPageQuery);
+  const currentPageData = landingPageQuery ? requestedPage.data : landing.data;
+  const pageSpots = currentPageData?.spots ?? [];
+  const catalogueTotal = currentPageData?.total ?? landing.data?.total ?? 0;
+  const pageSize = currentPageData?.page_size ?? landing.data?.page_size ?? 24;
+  const pageCount = filteredCatalogue
+    ? Math.max(1, Math.ceil(catalogueTotal / pageSize))
+    : Math.max(
+        1,
+        1 + Math.ceil(Math.max(0, catalogueTotal - (landing.data?.spots.length ?? 0)) / pageSize),
+      );
+  const spotsLoading = landingPageQuery ? requestedPage.loading : landing.loading;
+  const spotsError = landingPageQuery ? requestedPage.error : landing.error;
+  const spotsStale = landingPageQuery ? requestedPage.stale : landing.stale;
+  const reloadSpots = landingPageQuery ? requestedPage.reload : landing.reload;
+  const filterResultCount = spotsLoading ? null : catalogueTotal;
+
+  const changePage = (page: number) => {
+    if (page === cataloguePage || page < 1 || page > pageCount) return;
+    setCataloguePage(page);
+    requestAnimationFrame(() => {
+      spotListHeadingRef.current?.scrollIntoView({
+        block: "start",
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
+    });
+  };
 
   return (
     // `landing-ink` rebinds the ink tokens to the brand petrol for this page
     // only (see index.css) — the start page's dark type is the switch blue,
     // every other page keeps the warm near-black.
     <div className="landing-ink relative">
-      <LandingHeader sticky showMenu onMobileSearch={openSearch} />
+      <LandingHeader sticky showMenu onMobileSearch={openSearch} onDockedChange={setHeroSearchDocked} />
 
       {/* 1 — Hero screen. The hero image sits at z-0 (a positioned descendant, so
           it paints above the page's white background but below the search bar).
@@ -264,7 +234,7 @@ export default function Landing() {
           zoom-in) and the page stops reflowing every scroll frame (no stutter).
           The old `dvh` recalculated continuously as the chrome animated. */}
       <section className="relative flex min-h-[92svh] flex-col overflow-hidden sm:min-h-[100svh]">
-        <LandingHero spots={spots} />
+        <LandingHero spots={landing.data?.spots ?? []} />
 
         <h1 className="sr-only">
           {t("search.landingH1")}
@@ -278,9 +248,11 @@ export default function Landing() {
         <div className="flex justify-center px-4 pb-32 sm:absolute sm:inset-0 sm:items-center sm:px-6 sm:pb-0">
           <div id="landing-search" className="relative z-modal w-full max-w-content">
             <span data-landing-header-sentinel aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" />
-            {/* Mobile pill; hidden (kept in layout) while the sheet is open. It
-                disappears immediately at the header line so it cannot overlap it. */}
+            {/* Mobile pill; hidden (kept in layout) while the sheet is open. At
+                the header line it disappears at once and the header lupe fades
+                in (no fold on phones since 2026-12-06 — desktop only). */}
             <div
+              data-landing-search-fold
               className={`sm:hidden ${searchOpen ? "invisible" : ""} ${
                 heroSearchDocked
                   ? "invisible pointer-events-none opacity-0"
@@ -289,7 +261,13 @@ export default function Landing() {
             >
               <MobileSearchTrigger onClick={openSearch} label={t("search.searchNow")} />
             </div>
-            <div className="hidden sm:block">
+            {/* Desktop bar: same hand-off, folding into the header pill. */}
+            <div
+              data-landing-search-fold
+              className={`hidden sm:block ${
+                heroSearchDocked ? "invisible pointer-events-none" : ""
+              }`}
+            >
               {desktopSearch && (
                 <Suspense fallback={<div aria-hidden className="h-14 w-full rounded-card bg-surface/90 shadow-float" />}>
                   <SearchBar />
@@ -318,9 +296,9 @@ export default function Landing() {
           {/* Header row: the first-row heading (recommended mode) on the left
               and the filter icon on the right, on the same line. In A–Z mode the
               ranked rows are hidden, so only the filter icon remains. The single
-              "Filter" button opens a panel with sort + sport + land + level (+ a
+              "Filter" button opens a centred dialog with sort + sport + level (+ a
               personalization toggle when signed in). Sport applies to the rows
-              and the "Alle Spots" grid; land/level narrow the grid. */}
+              and the "Alle Spots" grid; level narrows the grid. */}
           <div className="mb-6 flex min-h-11 items-center justify-between gap-4">
             {showRows && currentRecommendationsVisible ? (
               <h2 className="text-lead font-semibold text-ink">
@@ -329,39 +307,32 @@ export default function Landing() {
             ) : (
               <span aria-hidden />
             )}
-            <div className="flex items-center gap-2">
-              {showRows && currentRecommendationsVisible && (
-                <Link
-                  to={spotMapHref()}
-                  state={{ from }}
-                  aria-label={t("search.openMap")}
-                  className="hidden min-h-11 shrink-0 items-center gap-2 px-2 text-body font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70 lg:inline-flex"
-                >
-                  <MapIcon className="text-lead" />
-                  <span className="hidden sm:inline">{t("recommendations.map")}</span>
-                </Link>
-              )}
-              <LandingFilters
-                sort={sortMode}
-                onSort={setSortMode}
-                sport={filterSport}
-                onSport={setFilterSport}
-                country={filterCountry}
-                onCountry={setFilterCountry}
-                countries={countryOptions}
-                level={filterLevel}
-                onLevel={setFilterLevel}
-                showPersonalization={Boolean(user)}
-                ignorePersonalization={ignorePersonalization}
-                onIgnorePersonalization={setIgnorePersonalization}
-                onReset={() => {
-                  setSortMode("recommended");
-                  setFilterSport("");
-                  setFilterCountry("");
-                  setFilterLevel("");
-                }}
-              />
-            </div>
+            <LandingFilters
+              sort={sortMode}
+              onSort={(value) => {
+                setSortMode(value);
+                setCataloguePage(1);
+              }}
+              sport={filterSport}
+              onSport={(value) => {
+                setFilterSport(value);
+                setCataloguePage(1);
+              }}
+              level={filterLevel}
+              onLevel={(value) => {
+                setFilterLevel(value);
+                setCataloguePage(1);
+              }}
+              resultCount={filterResultCount}
+              showPersonalization={Boolean(user)}
+              ignorePersonalization={ignorePersonalization}
+              onIgnorePersonalization={setIgnorePersonalization}
+              onReset={() => {
+                setSortMode("recommended");
+                setFilterSport("");
+                setFilterLevel("");
+              }}
+            />
           </div>
 
           {showRows && (
@@ -372,6 +343,7 @@ export default function Landing() {
                 sport={rowSport}
                 personalized={personalized}
                 hideHeader
+                defer
                 onVisibilityChange={setCurrentRecommendationsVisible}
               />
               <RecommendationRow
@@ -398,9 +370,21 @@ export default function Landing() {
         <LandingMap title={t("recommendations.map")} />
 
         <div className="mx-auto max-w-page px-4 pb-16 pt-12 sm:px-8">
-          <h2 className="text-lead font-semibold text-ink">{t("recommendations.allSpots")}</h2>
+          <h2
+            ref={spotListHeadingRef}
+            className="scroll-mt-24 text-lead font-semibold text-ink"
+          >
+            {t("recommendations.allSpots")}
+          </h2>
+          {spotsStale && (
+            <p role="status" className="mt-2 text-ui text-muted">{t("search.spotsSavedFallback")}</p>
+          )}
 
-          {spotsError && spots.length === 0 && (
+          {spotsLoading && pageSpots.length === 0 && (
+            <p role="status" className="mt-6 text-ui text-muted">{t("common.loading")}</p>
+          )}
+
+          {spotsError && pageSpots.length === 0 && (
             <div className="mt-6 max-w-2xl">
               <ErrorBanner
                 title={t("search.spotsUnreachable")}
@@ -410,37 +394,64 @@ export default function Landing() {
             </div>
           )}
 
-          {gridSpots.length > 0 && (
+          {pageSpots.length > 0 && (
             <div className="mt-6 grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5">
-              {visibleSpots.map((spot) => (
+              {pageSpots.map((spot) => (
                 <SpotCard key={spot.id} spot={spot} eager={false} />
               ))}
             </div>
           )}
 
-          {anyFilterActive && gridSpots.length === 0 && spots.length > 0 && (
+          {filteredCatalogue && !spotsLoading && catalogueTotal === 0 && (
             <p className="mt-6 text-body text-muted">{t("search.noSpotsForSelection")}</p>
           )}
 
-          {!spotsLoading && !browseAll && catalogueTotal > visibleSpotLimit && (
-            <div className="mt-10 flex justify-center">
+          {pageCount > 1 && (
+            <nav
+              className="mt-10 flex flex-wrap items-center justify-center gap-2"
+              aria-label={t("landingPages.label")}
+            >
               <button
                 type="button"
-                onClick={() => {
-                  setBrowseAll(true);
-                  revealMore();
-                }}
-                className="min-h-11 px-5 py-2.5 text-ui font-semibold text-ink transition-opacity hover:underline hover:underline-offset-4 hover:opacity-70"
+                aria-label={t("landingPages.previous")}
+                disabled={cataloguePage <= 1 || spotsLoading}
+                onClick={() => changePage(cataloguePage - 1)}
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-band disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-action dark:hover:bg-band-dark"
               >
-                {t("search.showAllSpots")}
+                <ChevronLeftIcon aria-hidden="true" />
               </button>
-            </div>
-          )}
-
-          {/* Streaming sentinel — once "Alle Spots anzeigen" is pressed, this
-              marker below the grid pulls the next batch in as it nears view. */}
-          {browseAll && visibleSpotLimit < gridSpots.length && (
-            <div ref={loadMoreRef} aria-hidden className="h-px w-full" />
+              {landingPageItems(cataloguePage, pageCount).map((item) => (
+                typeof item === "number" ? (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-label={t("landingPages.page", { page: item })}
+                    aria-current={item === cataloguePage ? "page" : undefined}
+                    disabled={spotsLoading}
+                    onClick={() => changePage(item)}
+                    className={`flex min-h-11 min-w-11 items-center justify-center rounded-card px-3 text-ui font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-action ${item === cataloguePage
+                      ? "bg-ocean-action text-white dark:bg-ocean-action-dark"
+                      : "text-ink hover:bg-band dark:hover:bg-band-dark"} disabled:cursor-wait`}
+                  >
+                    {item}
+                  </button>
+                ) : (
+                  <span key={item} aria-hidden="true" className="px-1 text-ui text-muted">…</span>
+                )
+              ))}
+              <button
+                type="button"
+                aria-label={t("landingPages.next")}
+                disabled={cataloguePage >= pageCount || spotsLoading}
+                onClick={() => changePage(cataloguePage + 1)}
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-band disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-action dark:hover:bg-band-dark"
+              >
+                <ChevronRightIcon aria-hidden="true" />
+              </button>
+              <span className="sr-only" aria-live="polite">
+                {t("landingPages.status", { current: cataloguePage, total: pageCount })}
+              </span>
+            </nav>
           )}
         </div>
       </section>
@@ -448,8 +459,13 @@ export default function Landing() {
       {/* Mobile: floating map access, bottom-centre — mirrors the results page's
           "Karte" pill instead of a fixed icon in the topspots row header. Its
           semantic page colours follow the surrounding background in both
-          themes; elevation keeps the control distinct from the content. */}
-      <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
+          themes; elevation keeps the control distinct from the content.
+          It appears once the hero search has docked into the header: over
+          the hero the search is the one entry, and the pill used to sit on
+          the "Spot-Auswahl" heading at the fold (review F5, 2026-12-05). */}
+      {heroSearchDocked && (
+        <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
+      )}
 
       <Footer />
     </div>

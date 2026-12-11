@@ -146,6 +146,9 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
   const [reported, setReported] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Optimistic delete: the row folds shut at once and is only taken out of
+  // the list once the server agrees; a refusal unfolds it with the reason.
+  const [removing, setRemoving] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const desktop = useDesktopViewport("(min-width: 640px)");
 
@@ -203,7 +206,7 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
     <button type="button" role="menuitem" className={menuItem} disabled={busy} onClick={() => { setMenuOpen(false); void run(() => reportTip(rawId), () => setReported(true)); }}>{t("comments.report")}</button>
   );
 
-  return <div className={`grid min-w-0 gap-x-3 ${post.kind !== "photo" ? "grid-cols-[auto_minmax(0,1fr)_auto]" : "grid-cols-[auto_minmax(0,1fr)]"}`}>
+  return <div className="swd-collapse" data-gone={removing} aria-hidden={removing || undefined}><div className={`grid min-w-0 gap-x-3 ${post.kind !== "photo" ? "grid-cols-[auto_minmax(0,1fr)_auto]" : "grid-cols-[auto_minmax(0,1fr)]"}`}>
     <span aria-hidden className={`grid shrink-0 place-items-center self-start rounded-full text-caption font-semibold ${avatar} ${anonymous ? "bg-band text-muted" : "text-white"}`} style={anonymous ? undefined : { backgroundColor: avatarColor(post.authorName) }}>{anonymous ? "?" : initials(post.authorName)}</span>
     <div className="min-w-0">
       {editing ? (
@@ -262,13 +265,20 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
           confirming ? (
             <>
               <span className="text-caption text-ink">{t("comments.confirmDelete")}</span>
-              <button type="button" disabled={busy} onClick={() => void run(async () => {
-                // The row goes at once; the reload behind it corrects the list
-                // if the request turns out to fail.
-                onRemoved?.(rawId);
-                await deleteOwnTip(rawId, token);
-                forgetWithdrawToken(rawId);
-              })} className="min-h-8 text-caption font-semibold text-danger disabled:opacity-50">{t("comments.yesDelete")}</button>
+              <button type="button" disabled={busy} onClick={() => {
+                setRemoving(true);
+                void run(async () => {
+                  try {
+                    await deleteOwnTip(rawId, token);
+                  } catch (e) {
+                    setRemoving(false);
+                    setConfirming(false);
+                    throw e;
+                  }
+                  forgetWithdrawToken(rawId);
+                  onRemoved?.(rawId);
+                });
+              }} className="min-h-8 text-caption font-semibold text-danger disabled:opacity-50">{t("comments.yesDelete")}</button>
               <button type="button" disabled={busy} onClick={() => setConfirming(false)} className={meta}>{t("comments.cancel")}</button>
             </>
           ) : (
@@ -331,7 +341,7 @@ function CommentRow({ post, compact = false, onChanged, onRemoved, onEdited, onR
         In the action row it made time · vote · Antworten · … wider than a
         reply's column (246px against 189px at 320), and the row broke. */}
     {post.kind !== "photo" && <div className="-mr-2 -mt-1.5 self-start"><UpvoteButton kind={post.kind} id={rawId} count={post.upvotes} active={post.viewerUpvoted} stacked /></div>}
-  </div>;
+  </div></div>;
 }
 
 function CommentSkeleton() { return <div role="status" aria-live="polite" className="space-y-7 py-2"><span className="sr-only">{t("comments.loading")}</span><div aria-hidden className="h-16 animate-pulse rounded-card bg-band"/><div aria-hidden className="h-16 animate-pulse rounded-card bg-band"/><div aria-hidden className="h-16 animate-pulse rounded-card bg-band"/></div>; }

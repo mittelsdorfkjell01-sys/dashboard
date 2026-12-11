@@ -1,7 +1,6 @@
 import LandingHeader from "../components/LandingHeader";
 import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
-import ScrollBackButton from "../components/ScrollBackButton";
 import LegalLanguageNote from "../components/LegalLanguageNote";
 import { IMPRESSUM_SECTIONS, legalTitle } from "../lib/infoSections";
 import { pick } from "../lib/i18n/locale";
@@ -29,7 +28,6 @@ export default function Impressum() {
       <LandingHeader onLight />
       <main className="mx-auto max-w-content px-4 pb-24 pt-32 sm:px-8">
         <PageBackLink className="mb-2" />
-        <ScrollBackButton />
         <h1 className="text-title font-semibold leading-tight text-ink">{pick("Impressum", "Legal notice")}</h1>
         <LegalLanguageNote />
         <div className="mt-5 space-y-4 text-ui leading-relaxed text-ink-soft">

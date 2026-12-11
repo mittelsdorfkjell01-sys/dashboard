@@ -22,23 +22,26 @@ const spots = Array.from({ length: 36 }, (_, index) => ({
   typical_wave_height_m: null,
 }));
 
-test("all spots expand in place without a second catalogue request or scroll reset", async ({ page }) => {
-  let catalogueCalls = 0;
+test("the spot list pages through numbered pages one bounded request per page", async ({ page }) => {
+  // Since 2026-12-07 the "Alle Spots" list pages with numbers (no more
+  // "Alle Spots anzeigen" expanding the 500-row catalogue in place): page 1 is
+  // the bounded landing bundle, every further page is its own small request.
+  const pageRequests: string[] = [];
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
-    // First paint is the bounded landing bundle; the 500-row catalogue is
-    // fetched only once the visitor asks to browse all.
     if (url.pathname === "/spots/landing") {
+      const requested = Number(url.searchParams.get("page") ?? "1");
+      if (requested > 1) {
+        pageRequests.push(url.search);
+        return route.fulfill({
+          json: { spots: spots.slice(24), total: spots.length, page: requested, page_size: 24, version: "t-1" },
+        });
+      }
       return route.fulfill({ json: { spots: spots.slice(0, 24), total: spots.length, version: "t-1" } });
     }
-    if (url.pathname === "/spots") {
-      catalogueCalls += 1;
-      expect(url.searchParams.get("limit")).toBe("500");
-      return route.fulfill({ json: spots });
-    }
-    if (url.pathname === "/spots/top" || url.pathname === "/spots/live") {
-      return route.fulfill({ json: [] });
-    }
+    // The search bar may warm its own spot index on idle; that is not
+    // the list's paging and is not counted here.
+    if (url.pathname === "/spots") return route.fulfill({ json: spots });
     if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
       return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
     }
@@ -46,18 +49,21 @@ test("all spots expand in place without a second catalogue request or scroll res
   });
 
   await page.goto("/");
-  await expect(page.locator("p", { hasText: /^Spot 19$/ })).toBeVisible();
-  await expect(page.locator("p", { hasText: /^Spot 20$/ })).toHaveCount(0);
+  await expect(page.locator("p", { hasText: /^Spot 23$/ })).toBeVisible();
+  await expect(page.locator("p", { hasText: /^Spot 24$/ })).toHaveCount(0);
 
-  const button = page.getByRole("button", { name: "Alle Spots anzeigen" });
-  await button.scrollIntoViewIfNeeded();
-  const before = await page.evaluate(() => window.scrollY);
-  await button.click();
+  const pages = page.getByRole("navigation", { name: "Seiten der Spotliste" });
+  await expect(pages.getByRole("button", { name: "Seite 1" })).toHaveAttribute("aria-current", "page");
+  await pages.getByRole("button", { name: "Seite 2" }).click();
 
   await expect(page.locator("p", { hasText: /^Spot 35$/ })).toBeVisible();
-  const after = await page.evaluate(() => window.scrollY);
-  expect(after).toBeGreaterThan(before - 50);
-  expect(catalogueCalls).toBe(1);
+  await expect(page.locator("p", { hasText: /^Spot 23$/ })).toHaveCount(0);
+  await expect(pages.getByRole("button", { name: "Seite 2" })).toHaveAttribute("aria-current", "page");
+  expect(pageRequests).toHaveLength(1);
+  expect(new URLSearchParams(pageRequests[0]).get("page")).toBe("2");
+  // The page change lands on the list's heading, not back at the top.
+  await expect(page.getByRole("heading", { name: "Alle Spots entdecken", exact: true })).toBeInViewport();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 });
 
 test("hero search remains fully visible when opened after scrolling", async ({ page }, testInfo) => {
@@ -76,7 +82,11 @@ test("hero search remains fully visible when opened after scrolling", async ({ p
   });
 
   await page.goto("/");
-  await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.42));
+  // Scrolled, but the bar is still below the header line: past it, the bar
+  // has already folded into the header pill (see the fold test below).
+  const sentinelBox = await page.locator("[data-landing-header-sentinel]").boundingBox();
+  expect(sentinelBox).not.toBeNull();
+  await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 120));
   await page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" }).click();
 
   const stack = page.getByTestId("desktop-search-stack");
@@ -155,4 +165,95 @@ test("mobile hero search disappears at the header boundary", async ({ page }, te
   const wordmark = page.locator("[data-landing-wordmark-glider]");
   await expect(wordmark).toHaveCSS("transform", "none");
   await expect(wordmark.locator(".wordmark").first()).toHaveCSS("font-size", "19px");
+
+  // Mobile has no fold (desktop only since 2026-12-06): the header lupe fades
+  // in and no temporary copy is ever created.
+  await expect(page.getByRole("button", { name: "Suche öffnen" })).toHaveCSS("opacity", "1");
+  await expect(page.locator("[data-landing-search-fold-ghost]")).toHaveCount(0);
+});
+
+test("desktop hero search folds into the header pill", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes("mobile"), "Desktop folds into the compact header pill");
+
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/spots/landing") {
+      return route.fulfill({ json: { spots: spots.slice(0, 24), total: spots.length, version: "t-1" } });
+    }
+    if (url.pathname === "/spots") return route.fulfill({ json: spots });
+    if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
+      return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
+    }
+    return route.fulfill({ json: [] });
+  });
+
+  await page.goto("/");
+  const heroTrigger = page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" });
+  await expect(heroTrigger).toBeVisible();
+  const sentinelBox = await page.locator("[data-landing-header-sentinel]").boundingBox();
+  expect(sentinelBox).not.toBeNull();
+
+  await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 40));
+  await expect(heroTrigger).toBeHidden();
+  const headerPill = page.locator("header").getByRole("button", { name: "Suchen", exact: true });
+  await expect(headerPill).toBeVisible();
+  await expect(headerPill.locator("xpath=..")).toHaveCSS("opacity", "1");
+  await expect(page.locator("[data-landing-search-fold-ghost]")).toHaveCount(0);
+  // The pill's label only appears once the fold has landed.
+  await expect(headerPill.locator("[data-fold-label]")).toHaveCSS("opacity", "1");
+
+  // Back on the hero: the bar returns at once and the header pill unmounts.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(heroTrigger).toBeVisible();
+  await expect(headerPill).toHaveCount(0);
+});
+
+test("back from a spot returns to the same catalogue page and scroll position", async ({ page }) => {
+  // 60 spots: the bundle carries 24, then pages of 24 (2026-12-10: the back
+  // arrow must return to the landing page as it was left, not to the top).
+  const catalogue = Array.from({ length: 60 }, (_, index) => ({ ...spots[index % spots.length], id: `00000000-0000-4000-9000-${String(index).padStart(12, "0")}`, slug: `spot-${index}`, name: `Spot ${index}` }));
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/spots/landing") {
+      const pageNo = Number(url.searchParams.get("page") ?? 1);
+      const start = pageNo === 1 ? 0 : 24 + (pageNo - 2) * 24;
+      return route.fulfill({ json: { spots: catalogue.slice(start, start + 24), total: catalogue.length, page_size: 24, version: "t-1" } });
+    }
+    const one = url.pathname.match(/^\/spots\/(spot-\d+)$/);
+    if (one) {
+      const found = catalogue.find((entry) => entry.slug === one[1]);
+      return route.fulfill({ json: { ...found, status: "published", origin: "official", editorial: { description: "Testspot." } } });
+    }
+    if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
+      return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
+    }
+    if (/^\/spots\/[^/]+\/(forecast|live|wind-climatology)/.test(url.pathname)) {
+      return route.fulfill({ status: 404, json: { detail: "none" } });
+    }
+    return route.fulfill({ json: [] });
+  });
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "Seite 2", exact: true }).click();
+  const card = page.locator("p", { hasText: /^Spot 40$/ });
+  await expect(card).toBeVisible();
+  await card.scrollIntoViewIfNeeded();
+  await page.mouse.move(200, 300);
+  await page.mouse.wheel(0, 150);
+  await page.waitForTimeout(600);
+  const before = await page.evaluate(() => window.scrollY);
+  expect(before).toBeGreaterThan(300);
+
+  await card.click();
+  await expect(page).toHaveURL(/\/spot\/spot-40/);
+  // A tab switch on the spot page is not a step of its own for the arrow.
+  await page.getByRole("tab", { name: "Daten" }).click();
+  await expect(page).toHaveURL(/\/daten/);
+  await page.locator("[data-page-back]").click();
+
+  await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
+  await expect(page.getByRole("button", { name: "Seite 2", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(card).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 40);
+  expect(await page.evaluate(() => window.scrollY)).toBeLessThan(before + 40);
 });

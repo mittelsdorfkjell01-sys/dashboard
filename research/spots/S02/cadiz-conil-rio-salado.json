@@ -1,0 +1,365 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cadiz-conil-rio-salado",
+        "name": "Conil de la Frontera – Río Salado",
+        "region_slug": "cadiz-andalucia",
+        "location": [
+          -6.0898415,
+          36.2709518
+        ],
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean",
+          "lagoon"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "style": [
+          "freestyle",
+          "freeride"
+        ],
+        "best_wind_directions": [
+          "S",
+          "SW",
+          "W",
+          "NW"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz im Süden der Strandpromenade nahe der Fußbrücke."
+          },
+          "school": {
+            "available": true,
+            "note": "Total Kitesurf Conil nutzt das Revier für Kurse."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Río Salado Conil",
+            "Conil – Río Salado",
+            "Los Bateles – Río Salado"
+          ],
+          "description": "An der Mündung des Río Salado grenzt der Sandstrand Los Bateles an einen Bereich mit flachen Sandbänken. Hinter der Sandbarre kann sich bei passendem Wasserstand ruhigeres Wasser bilden, während zur Atlantikseite Brandung einläuft. Das Nebeneinander von Flachwasser und offener Küste macht das Revier bei Poniente für Freeride und Kite-Freestyle interessant.",
+          "description_en": "At the mouth of the Río Salado, Los Bateles beach borders an area of shallow sandbanks. At a suitable water level, the sandbar can shelter calmer water while surf breaks on the Atlantic side. That combination draws freeriders and freestyle kiters when the westerly Poniente blows.",
+          "safety_notice": "Der sandige Untergrund ist an der Mündung teils sehr flach. Sandbänke, Tiefe und Strömung verändern sich mit der Tide. Bei vielen Badegästen wird die nutzbare Startfläche kleiner. Für Kite- und Windsurfen gelten die beschilderten und markierten Bereiche. Vor Ort prüfen, welcher Korridor freigegeben ist, und Abstand zu Badegästen halten.",
+          "safety_notice_en": "The sandy estuary mouth is very shallow in places. Sandbanks, water depth and currents change with the tide. Crowds of swimmers reduce the space available for launching. Kitesurfers and windsurfers should use the marked areas. Check locally which corridor is open and give swimmers room."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Strandzugang am Südende des Promenadenparkplatzes auf der Seite von Los Bateles.",
+            "launch_area": "Nur aktuell freigegebene und markierte Bereiche am Río Salado.",
+            "hazards": "Flache Sandbänke, Mündungsströmung und Badegäste.",
+            "local_rules": "Die Strandverordnung beschränkt Start und Nutzung auf ausgewiesene Flächen. Aktuelle Markierungen beachten.",
+            "discipline": [
+              "freeride",
+              "freestyle"
+            ]
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Nordseitiger Zugang bei Los Bateles. Nutzbare Tiefe vor Ort prüfen.",
+            "hazards": "Geringe Tiefe über Sandbänken und Strömung an der Mündung.",
+            "local_rules": "Freigegebene und markierte Wassersportbereiche beachten.",
+            "discipline": [
+              "freeride"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Es-rio-salado-conil.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Es-rio-salado-conil.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Kmtextor",
+          "retrieved_at": "2026-12-03T18:15:36+01:00",
+          "delivery": "hotlinked",
+          "width": 5472,
+          "height": 3648,
+          "focal": {
+            "x": 46,
+            "y": 39
+          },
+          "focal_mobile": {
+            "x": 45,
+            "y": 40
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.conildelafrontera.es/areas-y-servicios-municipales/turismo/987-playas-y-calas",
+          "title": "Playas y calas – Los Bateles",
+          "publisher": "Ayuntamiento de Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Amtliches Strandprofil belegt die Mündung, sandigen Untergrund, Holzstege und Wind- und Kitesurfen im mündungsnahen Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.conildelafrontera.es/areas-y-servicios-municipales/turismo/987-playas-y-calas",
+          "title": "Playas y calas – Los Bateles",
+          "publisher": "Ayuntamiento de Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Amtliches Strandprofil belegt die Mündung, sandigen Untergrund, Holzstege und Wind- und Kitesurfen im mündungsnahen Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.conildelafrontera.es/areas-y-servicios-municipales/turismo/987-playas-y-calas",
+          "title": "Playas y calas – Los Bateles",
+          "publisher": "Ayuntamiento de Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Amtliches Strandprofil belegt die Mündung, sandigen Untergrund, Holzstege und Wind- und Kitesurfen im mündungsnahen Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.conildelafrontera.es/areas-y-servicios-municipales/turismo/987-playas-y-calas",
+          "title": "Playas y calas – Los Bateles",
+          "publisher": "Ayuntamiento de Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Amtliches Strandprofil belegt die Mündung, sandigen Untergrund, Holzstege und Wind- und Kitesurfen im mündungsnahen Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.conildelafrontera.es/areas-y-servicios-municipales/turismo/987-playas-y-calas",
+          "title": "Playas y calas – Los Bateles",
+          "publisher": "Ayuntamiento de Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Amtliches Strandprofil belegt die Mündung, sandigen Untergrund, Holzstege und Wind- und Kitesurfen im mündungsnahen Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.conildelafrontera.es/areas-y-servicios-municipales/turismo/987-playas-y-calas",
+          "title": "Playas y calas – Los Bateles",
+          "publisher": "Ayuntamiento de Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Amtliches Strandprofil belegt die Mündung, sandigen Untergrund, Holzstege und Wind- und Kitesurfen im mündungsnahen Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin",
+          "url": "https://www.conildelafrontera.es/areas-y-servicios-municipales/turismo/987-playas-y-calas",
+          "title": "Playas y calas – Los Bateles",
+          "publisher": "Ayuntamiento de Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Amtliches Strandprofil belegt die Mündung, sandigen Untergrund, Holzstege und Wind- und Kitesurfen im mündungsnahen Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/171997412",
+          "title": "Südlicher Holzsteg Los Bateles",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Strandseitiges Stegende bei 36.2709518, −6.0898415, an der Mündungsseite von Los Bateles. Brücke, Sandbank und Steg wurden im Luftbild abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.openstreetmap.org/way/171997412",
+          "title": "Südlicher Holzsteg Los Bateles",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Strandseitiges Stegende bei 36.2709518, −6.0898415, an der Mündungsseite von Los Bateles. Brücke, Sandbank und Steg wurden im Luftbild abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.bopcadiz.es/export/sites/default/.boletines_pdf/2024/10_octubre/BOP208_28-10-24.pdf#page=21",
+          "title": "Ordenanza Municipal de Playas, BOP Cádiz 208",
+          "publisher": "Ayuntamiento de Conil / Diputación de Cádiz",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Art. 22 und die kommunalen Tatbestände verlangen die Beachtung autorisierter und markierter Bereiche. Keine pauschale Erlaubnis innerhalb der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.bopcadiz.es/export/sites/default/.boletines_pdf/2024/10_octubre/BOP208_28-10-24.pdf#page=21",
+          "title": "Ordenanza Municipal de Playas, BOP Cádiz 208",
+          "publisher": "Ayuntamiento de Conil / Diputación de Cádiz",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Art. 22 und die kommunalen Tatbestände verlangen die Beachtung autorisierter und markierter Bereiche. Keine pauschale Erlaubnis innerhalb der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.bopcadiz.es/export/sites/default/.boletines_pdf/2024/10_octubre/BOP208_28-10-24.pdf#page=21",
+          "title": "Ordenanza Municipal de Playas, BOP Cádiz 208",
+          "publisher": "Ayuntamiento de Conil / Diputación de Cádiz",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Art. 22 und die kommunalen Tatbestände verlangen die Beachtung autorisierter und markierter Bereiche. Keine pauschale Erlaubnis innerhalb der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteinsider.com/es/spots/conil-rio-salado-fontanilla-spain",
+          "title": "Río Salado – Einstieg und Sicherheit",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Tide, Strömung, Sandbänke und sommerliche Auslastung sind für die Entscheidung am Zugang relevant.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Es-rio-salado-conil.jpg",
+          "title": "Es-rio-salado-conil.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Kmtextor, CC BY-SA 4.0. Aufnahme 36.270479, −6.087571; die Vorschau zeigt Lagune, vorgelagerte Sandbarre und Kitebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Es-rio-salado-conil.jpg",
+          "title": "Es-rio-salado-conil.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Kmtextor, CC BY-SA 4.0. Aufnahme 36.270479, −6.087571; die Vorschau zeigt Lagune, vorgelagerte Sandbarre und Kitebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Es-rio-salado-conil.jpg",
+          "title": "Es-rio-salado-conil.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Kmtextor, CC BY-SA 4.0. Aufnahme 36.270479, −6.087571; die Vorschau zeigt Lagune, vorgelagerte Sandbarre und Kitebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://totalkitesurf.com/es/spots/conil-de-la-frontera/rio-salado",
+          "title": "Río Salado – Spotguide der lokalen Kiteschule",
+          "publisher": "Total Kitesurf Conil",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "S bis NW, Flachwasser bei passender Tide, Freestyle und Zugang am südlichen Parkplatz bei der Brücke. Saisonale Nutzungsangabe bedarf separater amtlicher Bestätigung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.bopcadiz.es/export/sites/default/.boletines_pdf/2024/10_octubre/BOP208_28-10-24.pdf#page=21",
+          "title": "Ordenanza Municipal de Playas, BOP Cádiz 208",
+          "publisher": "Ayuntamiento de Conil / Diputación de Cádiz",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Art. 22 und die kommunalen Tatbestände verlangen die Beachtung autorisierter und markierter Bereiche. Keine pauschale Erlaubnis innerhalb der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://kiteinsider.com/es/spots/conil-rio-salado-fontanilla-spain",
+          "title": "Río Salado – Einstieg und Sicherheit",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-03T18:15:36+01:00",
+          "note": "Tide, Strömung, Sandbänke und sommerliche Auslastung sind für die Entscheidung am Zugang relevant.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

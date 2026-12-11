@@ -1,0 +1,279 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-o-grove-a-lanzada",
+        "name": "O Grove – Praia da Lanzada",
+        "region_slug": "galicia",
+        "location": [
+          -8.87816,
+          42.45108
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Großer öffentlicher Parkplatz mit direkter Verbindung zum nördlichen Strandabschnitt."
+          },
+          "school": {
+            "available": true,
+            "note": "Prado Surf Escola ist für A Lanzada im Bildungsangebot der Xunta aufgeführt."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "A Lanzada",
+            "La Lanzada",
+            "Playa de A Lanzada",
+            "Praia da Lanzada (O Grove)"
+          ],
+          "description": "A Lanzada liegt westlich des Isthmus zwischen O Grove und Sanxenxo. Auf mehr als zwei Kilometern Sandstrand verteilt sich die Brandung auf mehrere Peaks, besonders bei Nordwestdünung. Je nach Wasserstand entstehen kurze oder länger laufende Sandbankwellen. Der Kartenpunkt führt vom großen Parkplatz in O Grove auf den Strand.",
+          "description_en": "A Lanzada lies on the Atlantic side of the isthmus linking O Grove and Sanxenxo. Several peaks break along more than two kilometres of sand, particularly with northwest swell. The shifting water level can produce both shorter and longer sandbank waves. The pin marks the beach access from the main O Grove car park.",
+          "safety_notice": "Über dem Sandboden entstehen kräftige Brandung und Rückströmungen, besonders im mittleren Strandabschnitt. An den äußeren Strandenden liegen Felsen. Bei Sommerbetrieb und guten Wellen teilen sich Badende und Surfende den Strand. Vor dem Einstieg Strömung und Rückweg beobachten sowie Flaggen und markierte Badebereiche beachten.",
+          "safety_notice_en": "Powerful surf and rip currents occur over the sand, especially along the central beach. There are rocks at the outer ends. Surfers and swimmers share the beach in summer and during good conditions. Check currents and exit options before entering, and follow flags and marked swimming zones."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/89/Lanzada_36-02ar.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Lanzada_36-02ar.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Lameiro",
+          "delivery": "hotlinked",
+          "width": 3884,
+          "height": 1776,
+          "focal": {
+            "x": 52,
+            "y": 53
+          },
+          "focal_mobile": {
+            "x": 60,
+            "y": 53
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T23:58:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.destinosalnes.com/es/ogrove-playa-lanzada/",
+          "title": "Playa A Lanzada – O Grove",
+          "publisher": "Mancomunidade do Salnés",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Offizieller Name A Lanzada im Abschnitt O Grove.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.destinosalnes.com/es/ogrove-playa-lanzada/",
+          "title": "Playa A Lanzada – O Grove",
+          "publisher": "Mancomunidade do Salnés",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Amtliche Zuordnung zu O Grove in Galicien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.destinosalnes.com/es/ogrove-playa-lanzada/",
+          "title": "Playa A Lanzada – O Grove",
+          "publisher": "Mancomunidade do Salnés",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Praia und Playa de A Lanzada bezeichnen denselben Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.destinosalnes.com/es/ogrove-playa-lanzada/",
+          "title": "Playa A Lanzada – O Grove",
+          "publisher": "Mancomunidade do Salnés",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Tourismusamt belegt regelmäßiges Surfen an A Lanzada.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.destinosalnes.com/es/ogrove-playa-lanzada/",
+          "title": "Playa A Lanzada – O Grove",
+          "publisher": "Mancomunidade do Salnés",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Der Strand liegt direkt am Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.destinosalnes.com/es/ogrove-playa-lanzada/",
+          "title": "Playa A Lanzada – O Grove",
+          "publisher": "Mancomunidade do Salnés",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Feiner weißer Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.destinosalnes.com/es/ogrove-playa-lanzada/",
+          "title": "Playa A Lanzada – O Grove",
+          "publisher": "Mancomunidade do Salnés",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Offene Atlantiklage, langer Strand und regelmäßige Surfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.destinosalnes.com/es/ogrove-playa-lanzada/",
+          "title": "Playa A Lanzada – O Grove",
+          "publisher": "Mancomunidade do Salnés",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Regionaler Beleg für offenen Sandstrand und Surfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://concellodogrove.es/upload/userfiles/suneditor/files/b63a66PPT_servizos_praias_2025_a_2027.pdf#page=11",
+          "title": "Gemeindeplan Stranddienste A Lanzada",
+          "publisher": "Concello do Grove",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Gemeindeplan kartiert Hauptparkplatz und den geraden Sandzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://concellodogrove.es/upload/userfiles/suneditor/files/b63a66PPT_servizos_praias_2025_a_2027.pdf#page=11",
+          "title": "Gemeindeplan Stranddienste A Lanzada",
+          "publisher": "Concello do Grove",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Amtlicher Lageplan dokumentiert den großen Strandparkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.887,42.447,-8.868,42.462&bboxSR=4326&imageSR=4326&size=950,750&format=jpg&f=image",
+          "title": "Luftbild A Lanzada – Strandzugang O Grove",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Marker am sandseitigen Ende des Zugangs vom großen Parkplatz. Der Peak ist nicht als fester Punkt modelliert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.887,42.447,-8.868,42.462&bboxSR=4326&imageSR=4326&size=950,750&format=jpg&f=image",
+          "title": "Luftbild A Lanzada – Strandzugang O Grove",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Blickrichtung des geokodierten Fotos folgt dem langen Strand in Richtung Sanxenxo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://o-grove.destino.gal/es/playa-a-lanzada-o-grove",
+          "title": "A Lanzada – Strand- und Sicherheitsprofil",
+          "publisher": "Destino O Grove",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Das Profil beschreibt je nach Seegang erhebliche Brandungsunterschiede.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://o-grove.destino.gal/es/playa-a-lanzada-o-grove",
+          "title": "A Lanzada – Strand- und Sicherheitsprofil",
+          "publisher": "Destino O Grove",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Stärkere Wellen und dokumentierte Rückströmungen begründen die Einstufung für Fortgeschrittene.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://o-grove.destino.gal/es/playa-a-lanzada-o-grove",
+          "title": "A Lanzada – Strand- und Sicherheitsprofil",
+          "publisher": "Destino O Grove",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Rückströmungen im mittleren Strandabschnitt und Felsen an beiden Enden sind dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://o-grove.destino.gal/es/playa-a-lanzada-o-grove",
+          "title": "A Lanzada – Strand- und Sicherheitsprofil",
+          "publisher": "Destino O Grove",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Ortsprofil belegt Rückströmung im Zentrum und Randfelsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://masmar.net/index.php/esl/layout/set/print/layout/set/print/Gu%C3%ADas/Playas/Pontevedra-Galicia/Playa-de-A-Lanzada-O-Grove-y-Sanxenxo",
+          "title": "A Lanzada – Küstenführer",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Mehrere Beachbreak-Peaks bei Nordwestdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://masmar.net/index.php/esl/layout/set/print/layout/set/print/Gu%C3%ADas/Playas/Pontevedra-Galicia/Playa-de-A-Lanzada-O-Grove-y-Sanxenxo",
+          "title": "A Lanzada – Küstenführer",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Küstenführer nennt mehrere Peaks und günstige Nordwestdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://masmar.net/index.php/esl/layout/set/print/layout/set/print/Gu%C3%ADas/Playas/Pontevedra-Galicia/Playa-de-A-Lanzada-O-Grove-y-Sanxenxo",
+          "title": "A Lanzada – Küstenführer",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Beleg für verschiedene Peaks und Nordwestdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.youtube.com/watch?v=hgl6A-0C46o",
+          "title": "Surf Rías Baixas Pro in O Grove",
+          "publisher": "Turismo Rías Baixas",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Sportlicher Reisegrund sind mehrere Peaks an einem langen offenen Sandstrand mit dokumentiertem europäischem Junior-Pro-Wettkampf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://centros.edu.xunta.gal/cfrpontevedra/aulavirtual/pluginfile.php/14887/mod_resource/content/1/Iniciacion_StandUpPaddle_Paddlesurf.pdf#page=4",
+          "title": "Prado Surf Escola in A Lanzada",
+          "publisher": "Xunta de Galicia",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Regionaler Schulführer nennt Prado Surf Escola am Abschnitt O Grove.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Lanzada_36-02ar.jpg",
+          "title": "Lanzada 36-02ar.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Eigenes Foto von Lameiro unter CC BY-SA 4.0, geokodiert am Holzweg in O Grove. Zeigt Sand, Brandung und Küstenverlauf nach Süden.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

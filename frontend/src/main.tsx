@@ -22,10 +22,23 @@ import { PrefsProvider } from "./context/PrefsContext";
 import { SpotOriginProvider } from "./context/SpotOriginContext";
 import { initializeTheme } from "./lib/theme";
 import { registerTileCache } from "./lib/tileCache";
+import { loadSpotDetailPage, prefetchSpotDetail } from "./lib/spotDetailPrefetch";
 // Side-effect import: initialises i18next before the first component renders.
 import { DEFAULT_LOCALE, preferredLocale } from "./lib/i18n";
 
 initializeTheme();
+
+// A direct Info URL is already a clear request for this spot. Start its small
+// public record fetch during app bootstrap, alongside the lazy route chunk,
+// instead of waiting for React Router and the page effect to mount.
+const initialSpotMatch = window.location.pathname.match(/^\/spot\/([^/]+)(?:\/(?:info|daten))?\/?$/);
+if (initialSpotMatch) {
+  try {
+    prefetchSpotDetail(decodeURIComponent(initialSpotMatch[1]));
+  } catch {
+    // A malformed encoded slug should fall through to normal route handling.
+  }
+}
 
 type FrontendBootstrapState = {
   generation: number;
@@ -47,7 +60,7 @@ const frontendRoot = (bootstrapState.root ??= ReactDOM.createRoot(rootElement));
 // /map is the site's one public map (public-map/, 2026-11-19). The old
 // two-engine page (pages/MapView.tsx) and wind map were deleted 2026-11-28.
 const MapView = React.lazy(() => import("./public-map/PublicMap"));
-const SpotDetail = React.lazy(() => import("./pages/SpotDetail"));
+const SpotDetail = React.lazy(loadSpotDetailPage);
 const RegionDetail = React.lazy(() => import("./pages/RegionDetail"));
 const SearchResults = React.lazy(() => import("./pages/SearchResults"));
 const Impressum = React.lazy(() => import("./pages/Impressum"));
@@ -181,12 +194,14 @@ async function bootstrap() {
   const router = createBrowserRouter([
     {
       element: (
-        <>
-          <ScrollManager />
-          <Suspense fallback={<RouteFallback />}>
-            <LocaleOutlet />
-          </Suspense>
-        </>
+        <SpotOriginProvider>
+          <>
+            <ScrollManager />
+            <Suspense fallback={<RouteFallback />}>
+              <LocaleOutlet />
+            </Suspense>
+          </>
+        </SpotOriginProvider>
       ),
       errorElement: <RouteError />,
       children: routes,
@@ -197,11 +212,9 @@ async function bootstrap() {
       <ErrorBoundary>
         <AuthProvider>
           <PrefsProvider>
-            <SpotOriginProvider>
-              <LenisProvider>
-                <RouterProvider router={router} />
-              </LenisProvider>
-            </SpotOriginProvider>
+            <LenisProvider>
+              <RouterProvider router={router} />
+            </LenisProvider>
           </PrefsProvider>
         </AuthProvider>
       </ErrorBoundary>

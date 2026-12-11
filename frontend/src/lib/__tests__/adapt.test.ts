@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Region, SpotRead, SpotSummary } from "../api";
+import { usableMediaUrl, type Region, type SpotRead, type SpotSummary } from "../api";
 import { adaptSpot, regionLabel } from "../adapt";
 
 const summary = (over: Partial<SpotSummary> = {}): SpotSummary => ({
@@ -69,17 +69,32 @@ describe("adaptSpot", () => {
     const s = adaptSpot(summary({
       origin: "community",
       contributor_name: "Lena K.",
-      editorial_classification: "worth_checking_out",
+      editorial_classification: "worth_trip",
     }), region);
     expect(s.origin).toBe("community");
     expect(s.contributorName).toBe("Lena K.");
-    expect(s.editorialClassification).toBe("worth_checking_out");
+    expect(s.editorialClassification).toBe("worth_trip");
   });
 
   it("leaves image empty when none is set (branded fallback, no picsum)", () => {
     const s = adaptSpot(summary({ image: null }), region);
     expect(s.image).toBe("");
     expect(s.hero).toBeUndefined();
+  });
+
+  it("treats seed sentinels and reserved example hosts as no image", () => {
+    for (const url of [
+      "https://placeholder.local/region/tarifa.jpg",
+      "https://example.com/img/tarifa.jpg",
+      "https://cdn.example.org/a.jpg",
+      "https://photos.invalid/a.jpg",
+    ]) {
+      expect(adaptSpot(summary({ image: { url } }), region).image).toBe("");
+      expect(usableMediaUrl(url)).toBeUndefined();
+    }
+    // A real host that merely contains the word stays usable.
+    expect(usableMediaUrl("https://example.community.org/a.jpg")).toBe("https://example.community.org/a.jpg");
+    expect(usableMediaUrl("https://images.unsplash.com/photo-1")).toBe("https://images.unsplash.com/photo-1");
   });
 
   it("resolves a stored image URL", () => {

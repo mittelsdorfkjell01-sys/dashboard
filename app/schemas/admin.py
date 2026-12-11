@@ -49,7 +49,7 @@ class SpotCreate(AdminWriteModel):
     facilities: dict[str, Any] | None = None
     facing: int | None = Field(default=None, ge=0, le=359)
     editorial_classification: Literal[
-        "world_class", "worth_trip", "worth_checking_out"
+        "world_class", "worth_trip"
     ] | None = None
     model_pref: str | None = Field(default=None, max_length=50)
     editorial: dict[str, Any] | None = None
@@ -109,7 +109,7 @@ class SpotUpdate(AdminWriteModel):
     facilities: dict[str, Any] | None = None
     facing: int | None = Field(default=None, ge=0, le=359)
     editorial_classification: Literal[
-        "world_class", "worth_trip", "worth_checking_out"
+        "world_class", "worth_trip"
     ] | None = None
     model_pref: str | None = Field(default=None, max_length=50)
     editorial: dict[str, Any] | None = None

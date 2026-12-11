@@ -21,8 +21,6 @@ from pydantic import BaseModel, EmailStr, Field, StrictInt, model_validator
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.account import rider as rider_service
-from app.account import trips as trip_service
 from app.account import oauth
 from app.account import service
 from app.account.email import MailUnavailable, send_account_link, send_account_notice
@@ -851,6 +849,8 @@ def delete_account(
 def get_rider_profile(
     user: AppUser = Depends(current_account), db: Session = Depends(get_db)
 ) -> dict:
+    from app.account import rider as rider_service
+
     return rider_service.get_profile(db, user)
 
 
@@ -860,6 +860,8 @@ def put_rider_profile(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import rider as rider_service
+
     try:
         result = rider_service.put_profile(
             db, user, body.model_dump(by_alias=False)
@@ -876,6 +878,8 @@ def get_rider_sport_profile(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import rider as rider_service
+
     try:
         return rider_service.get_sport_profile(db, user, sport)
     except ValueError as exc:
@@ -889,6 +893,8 @@ def put_rider_sport_profile(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import rider as rider_service
+
     try:
         result = rider_service.put_sport_profile(
             db, user, sport, body.model_dump(by_alias=False)
@@ -907,6 +913,8 @@ def put_rider_setup(
     db: Session = Depends(get_db),
 ) -> dict:
     """Save profile, sport preferences and quiver as one database transaction."""
+    from app.account import rider as rider_service
+
     try:
         rider_service.put_profile(db, user, body.profile.model_dump(by_alias=False))
         rider_service.put_sport_profile(
@@ -939,6 +947,8 @@ def get_gear(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import rider as rider_service
+
     try:
         return {"items": rider_service.list_gear(db, user, sport)}
     except ValueError as exc:
@@ -965,6 +975,8 @@ def create_gear(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import rider as rider_service
+
     try:
         result = rider_service.create_gear(db, user, body.model_dump(by_alias=False))
     except ValueError as exc:
@@ -980,6 +992,8 @@ def update_gear(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import rider as rider_service
+
     try:
         result = rider_service.update_gear(db, user, item_id, body.model_dump(by_alias=False))
     except LookupError as exc:
@@ -996,6 +1010,8 @@ def delete_gear(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> Response:
+    from app.account import rider as rider_service
+
     try:
         rider_service.delete_gear(db, user, item_id)
     except LookupError as exc:
@@ -1050,6 +1066,8 @@ def remove_visit(
 def list_trips(
     user: AppUser = Depends(current_account), db: Session = Depends(get_db)
 ) -> dict:
+    from app.account import trips as trip_service
+
     return {"items": trip_service.list_trips(db, user)}
 
 
@@ -1078,6 +1096,8 @@ def create_trip(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import trips as trip_service
+
     try:
         return trip_service.create_trip(db, user, body.model_dump(by_alias=False))
     except ValueError as exc:
@@ -1090,6 +1110,8 @@ def get_trip(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import trips as trip_service
+
     try:
         trip = trip_service._owned(db, user, trip_id)
     except LookupError as exc:
@@ -1104,6 +1126,8 @@ def update_trip(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import trips as trip_service
+
     try:
         return trip_service.update_trip(
             db, user, trip_id, body.model_dump(exclude_unset=True, by_alias=False)
@@ -1120,6 +1144,8 @@ def delete_trip(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> Response:
+    from app.account import trips as trip_service
+
     try:
         trip_service.delete_trip(db, user, trip_id)
     except LookupError as exc:
@@ -1133,6 +1159,8 @@ def copy_trip(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import trips as trip_service
+
     try:
         return trip_service.copy_trip(db, user, trip_id)
     except LookupError as exc:
@@ -1146,6 +1174,8 @@ def set_trip_sharing(
     user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
+    from app.account import trips as trip_service
+
     try:
         return trip_service.set_sharing(
             db, user, trip_id, enabled=body.enabled, share_notes=body.share_notes
@@ -1156,6 +1186,8 @@ def set_trip_sharing(
 
 @router.get("/trips/shared/{token}")
 def get_shared_trip(token: uuid.UUID, db: Session = Depends(get_db)) -> dict:
+    from app.account import trips as trip_service
+
     try:
         return trip_service.shared_trip(db, token)
     except LookupError as exc:

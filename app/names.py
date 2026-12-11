@@ -9,6 +9,16 @@ from sqlalchemy import select
 
 _SPACE = re.compile(r"\s+")
 _SLUG_SEP = re.compile(r"[^a-z0-9]+")
+_LATIN_NAME_FOLD = str.maketrans({
+    "ø": "o",
+    "đ": "d",
+    "ð": "d",
+    "þ": "th",
+    "ł": "l",
+    "æ": "ae",
+    "œ": "oe",
+    "ß": "ss",
+})
 
 
 def clean_display_name(value: str) -> str:
@@ -19,7 +29,9 @@ def clean_display_name(value: str) -> str:
 
 
 def normalize_name(value: str) -> str:
-    folded = unicodedata.normalize("NFKD", clean_display_name(value).casefold())
+    folded = unicodedata.normalize(
+        "NFKD", clean_display_name(value).casefold().translate(_LATIN_NAME_FOLD)
+    )
     return "".join(c for c in folded if not unicodedata.combining(c))
 
 

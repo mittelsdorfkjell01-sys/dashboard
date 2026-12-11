@@ -20,11 +20,11 @@ export default function SpotTitle({ spot }: { spot: Pick<Spot, "name" | "region"
         <SpotOriginMark origin={spot.origin} className="ml-2 align-baseline" />
       </h1>
       {(regionPart || country) && (
-        <p className="text-caption leading-tight text-ink-soft/80 sm:text-ui">
+        <p className="text-caption font-light leading-tight text-ink-soft/80">
           {regionPart && (
             <Link
               to={`/region/${regionSlug(spot.region)}`}
-              className="whitespace-nowrap font-medium text-ink transition-opacity hover:opacity-70 hover:underline"
+              className="whitespace-nowrap font-light text-ink-soft transition-opacity hover:opacity-70 hover:underline"
             >
               {regionPart}
             </Link>

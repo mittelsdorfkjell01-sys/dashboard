@@ -1,0 +1,323 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "basque-country",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "basque-sopelana-arriatera-atxabiribil",
+        "name": "Sopela – Arriatera / Atxabiribil",
+        "location": [
+          -2.99563,
+          43.3881
+        ],
+        "bottom_type": [
+          "mixed"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplätze an den Zugängen Arriatera und Atxabiribil."
+          },
+          "school": {
+            "available": true,
+            "note": "Peña Txuri Surf Eskola an der Playa de Arrietara."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Sopelana",
+            "Sopela Surf",
+            "Arriatera",
+            "Arrietara",
+            "Atxabiribil",
+            "Arriatera-Atxabiribil"
+          ],
+          "description": "Arriatera und Atxabiribil teilen sich einen offenen Strandbogen unter den Klippen von Sopela. Neben wechselnden Sandbank-Peaks bricht im Westteil bei auflaufendem Wasser die längere Rechte Sope Atrás. Am Ostende liegen die Felsabschnitte um El Peñón. Die unterschiedlichen Peaks sind der sportliche Reisegrund. Der Zugang führt über die Rampe auf der Arriatera-Seite.",
+          "description_en": "Arriatera and Atxabiribil share an open beach beneath the cliffs of Sopela. Alongside shifting sandbank peaks, the longer right at Sope Atrás breaks at the western end on a rising tide. The rocky El Peñón section lies at the eastern end. The variety of peaks makes the beach a surf destination. Access is via the ramp on the Arriatera side.",
+          "safety_notice": "Bei kräftiger Brandung entstehen Rückströmungen. Die Gemeinde nennt besonders die Strandmitte und den rechten Rand von Atxabiribil mit Blick aufs Meer. Felsrippen können bei höherem Wasser oder nach Sandumlagerungen verdeckt sein. An guten Tagen teilen sich viele Surfende und Badegäste den Strand. Zonenschilder beachten und Ein- und Ausstieg vor dem Paddeln ansehen.",
+          "safety_notice_en": "Heavy surf can generate rip currents. The town highlights the centre of the beach and the right edge of Atxabiribil when facing the sea. Higher water or shifting sand can conceal ribs of rock. Surfers and swimmers share the beach on good days. Follow the marked zones and check both entry and exit before paddling out."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Arriatera_-_Atxabiribil1.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Xabier",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Arriatera_-_Atxabiribil1.jpg",
+          "retrieved_at": "2026-12-03T18:13:43+01:00",
+          "delivery": "hotlinked",
+          "width": 4032,
+          "height": 3024,
+          "focal": {
+            "x": 52,
+            "y": 51
+          },
+          "focal_mobile": {
+            "x": 52,
+            "y": 51
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playas-de-arrietara-y-atxabiribil/",
+          "title": "Arriatera und Atxabiribil – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtlicher Name und gemeinsamer Strandbogen mit mehreren Surfsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playas-de-arrietara-y-atxabiribil/",
+          "title": "Arriatera und Atxabiribil – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtlicher Name und gemeinsamer Strandbogen mit mehreren Surfsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playas-de-arrietara-y-atxabiribil/",
+          "title": "Arriatera und Atxabiribil – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtlicher Name und gemeinsamer Strandbogen mit mehreren Surfsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playas-de-arrietara-y-atxabiribil/",
+          "title": "Arriatera und Atxabiribil – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtlicher Name und gemeinsamer Strandbogen mit mehreren Surfsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playas-de-arrietara-y-atxabiribil/",
+          "title": "Arriatera und Atxabiribil – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtlicher Name und gemeinsamer Strandbogen mit mehreren Surfsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playas-de-arrietara-y-atxabiribil/",
+          "title": "Arriatera und Atxabiribil – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtlicher Name und gemeinsamer Strandbogen mit mehreren Surfsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playas-de-arrietara-y-atxabiribil/",
+          "title": "Arriatera und Atxabiribil – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtlicher Name und gemeinsamer Strandbogen mit mehreren Surfsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playas-de-arrietara-y-atxabiribil/",
+          "title": "Arriatera und Atxabiribil – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtlicher Name und gemeinsamer Strandbogen mit mehreren Surfsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-3.0004,43.3870,-2.9914,43.3906&bboxSR=4326&imageSR=4326&size=1000,400&format=jpg&f=image",
+          "title": "Rampe im westlichen Arriatera-Abschnitt",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Übergang der Zickzackrampe auf den Sand bei etwa 43.38810, −2.99563. Die Wasserlinie wandert je nach Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.euskadi.eus/contenidos/anuncio_tablon/dpmt_escuelas_surf_sopela/eu_def/adjuntos/20251202_Beste_Informe-Euskoiker-Capacidad-Playas-Sopela.pdf#page=36",
+          "title": "Studie zur Wellenverteilung an den Stränden von Sopela",
+          "publisher": "Euskoiker / Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Abb. 3.16 dokumentiert Zugänge und Peaks. Felsrippen und wandernde Sandbänke sind kartiert. Der Bogen und El Peñón im Header stimmen mit den Ortsaufnahmen überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.euskadi.eus/contenidos/anuncio_tablon/dpmt_escuelas_surf_sopela/eu_def/adjuntos/20251202_Beste_Informe-Euskoiker-Capacidad-Playas-Sopela.pdf#page=36",
+          "title": "Studie zur Wellenverteilung an den Stränden von Sopela",
+          "publisher": "Euskoiker / Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Abb. 3.16 dokumentiert Zugänge und Peaks. Felsrippen und wandernde Sandbänke sind kartiert. Der Bogen und El Peñón im Header stimmen mit den Ortsaufnahmen überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.euskadi.eus/contenidos/anuncio_tablon/dpmt_escuelas_surf_sopela/eu_def/adjuntos/20251202_Beste_Informe-Euskoiker-Capacidad-Playas-Sopela.pdf#page=36",
+          "title": "Studie zur Wellenverteilung an den Stränden von Sopela",
+          "publisher": "Euskoiker / Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Abb. 3.16 dokumentiert Zugänge und Peaks. Felsrippen und wandernde Sandbänke sind kartiert. Der Bogen und El Peñón im Header stimmen mit den Ortsaufnahmen überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.euskadi.eus/contenidos/anuncio_tablon/dpmt_escuelas_surf_sopela/eu_def/adjuntos/20251202_Beste_Informe-Euskoiker-Capacidad-Playas-Sopela.pdf#page=36",
+          "title": "Studie zur Wellenverteilung an den Stränden von Sopela",
+          "publisher": "Euskoiker / Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Abb. 3.16 dokumentiert Zugänge und Peaks. Felsrippen und wandernde Sandbänke sind kartiert. Der Bogen und El Peñón im Header stimmen mit den Ortsaufnahmen überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.euskadi.eus/contenidos/anuncio_tablon/dpmt_escuelas_surf_sopela/eu_def/adjuntos/20251202_Beste_Informe-Euskoiker-Capacidad-Playas-Sopela.pdf#page=36",
+          "title": "Studie zur Wellenverteilung an den Stränden von Sopela",
+          "publisher": "Euskoiker / Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Abb. 3.16 dokumentiert Zugänge und Peaks. Felsrippen und wandernde Sandbänke sind kartiert. Der Bogen und El Peñón im Header stimmen mit den Ortsaufnahmen überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.euskadi.eus/contenidos/anuncio_tablon/dpmt_escuelas_surf_sopela/eu_def/adjuntos/20251202_Beste_Informe-Euskoiker-Capacidad-Playas-Sopela.pdf#page=36",
+          "title": "Studie zur Wellenverteilung an den Stränden von Sopela",
+          "publisher": "Euskoiker / Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Abb. 3.16 dokumentiert Zugänge und Peaks. Felsrippen und wandernde Sandbänke sind kartiert. Der Bogen und El Peñón im Header stimmen mit den Ortsaufnahmen überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://turismo.sopela.eus/en/arrietara-atxabiribil/",
+          "title": "Arrietara–Atxabiribil – Ortsprofil",
+          "publisher": "Turismo Sopela",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Beschreibt kräftige Brandung und gefährliche Strömungen in der Mitte und am rechten Rand von Atxabiribil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.escueladesurfsopelana.com/en/sopelana-beach/",
+          "title": "Surfing Sopelana Beach",
+          "publisher": "Peña Txuri Surf Eskola",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Lokale Schule beschreibt die Wahl unterschiedlicher Peaks je nach Bedingungen und Erfahrung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.escueladesurfsopelana.com/en/sopelana-beach/",
+          "title": "Surfing Sopelana Beach",
+          "publisher": "Peña Txuri Surf Eskola",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Lokale Schule beschreibt die Wahl unterschiedlicher Peaks je nach Bedingungen und Erfahrung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.escueladesurfsopelana.com/contacto-pena-txuri-surf-eskola/",
+          "title": "Anschrift Peña Txuri Surf Eskola",
+          "publisher": "Peña Txuri Surf Eskola",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Die Schule liegt direkt an Arrietara.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Arriatera_-_Atxabiribil1.jpg",
+          "title": "Arriatera – Atxabiribil1.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Xabier, CC BY-SA 4.0. Eigenaufnahme des Strandbogens mit Strandpromenade, Felszunge El Peñón und Bebauung oberhalb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Arriatera_-_Atxabiribil1.jpg",
+          "title": "Arriatera – Atxabiribil1.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Xabier, CC BY-SA 4.0. Eigenaufnahme des Strandbogens mit Strandpromenade, Felszunge El Peñón und Bebauung oberhalb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Arriatera_-_Atxabiribil1.jpg",
+          "title": "Arriatera – Atxabiribil1.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Xabier, CC BY-SA 4.0. Eigenaufnahme des Strandbogens mit Strandpromenade, Felszunge El Peñón und Bebauung oberhalb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playas-de-arrietara-y-atxabiribil/",
+          "title": "Arriatera und Atxabiribil – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtlicher Name und gemeinsamer Strandbogen mit mehreren Surfsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.euskadi.eus/contenidos/anuncio_tablon/dpmt_escuelas_surf_sopela/eu_def/adjuntos/20251202_Beste_Informe-Euskoiker-Capacidad-Playas-Sopela.pdf#page=36",
+          "title": "Studie zur Wellenverteilung an den Stränden von Sopela",
+          "publisher": "Euskoiker / Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Abb. 3.16 dokumentiert Zugänge und Peaks. Felsrippen und wandernde Sandbänke sind kartiert. Der Bogen und El Peñón im Header stimmen mit den Ortsaufnahmen überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.euskadi.eus/contenidos/anuncio_tablon/dpmt_escuelas_surf_sopela/eu_def/adjuntos/20251202_Beste_Informe-Euskoiker-Capacidad-Playas-Sopela.pdf#page=36",
+          "title": "Studie zur Wellenverteilung an den Stränden von Sopela",
+          "publisher": "Euskoiker / Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Abb. 3.16 dokumentiert Zugänge und Peaks. Felsrippen und wandernde Sandbänke sind kartiert. Der Bogen und El Peñón im Header stimmen mit den Ortsaufnahmen überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://turismo.sopela.eus/en/arrietara-atxabiribil/",
+          "title": "Arrietara–Atxabiribil – Ortsprofil",
+          "publisher": "Turismo Sopela",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Beschreibt kräftige Brandung und gefährliche Strömungen in der Mitte und am rechten Rand von Atxabiribil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.escueladesurfsopelana.com/en/sopelana-beach/",
+          "title": "Surfing Sopelana Beach",
+          "publisher": "Peña Txuri Surf Eskola",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Lokale Schule beschreibt die Wahl unterschiedlicher Peaks je nach Bedingungen und Erfahrung.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

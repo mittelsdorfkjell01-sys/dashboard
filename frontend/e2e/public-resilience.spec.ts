@@ -32,7 +32,9 @@ test("landing, discovery and map expose recoverable data outages", async ({ page
   await expect(page.getByText("Die Suche ist gerade nicht verfügbar.")).toBeVisible();
 
   await page.goto("/map");
-  await expect(page.getByText("Spots konnten nicht geladen werden.")).toBeVisible();
+  // The outage notice waits for the spot request to fail while the map boots;
+  // on the CI mobile profile that took longer than the default 5 s (2026-11-29).
+  await expect(page.getByText("Spots konnten nicht geladen werden.")).toBeVisible({ timeout: 15_000 });
   await expect(page.locator('[aria-label="Surfspot-Karte"]')).toHaveAttribute("aria-describedby", "public-map-help");
 });
 

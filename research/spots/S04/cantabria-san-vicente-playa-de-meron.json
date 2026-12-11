@@ -1,0 +1,344 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cantabria-san-vicente-playa-de-meron",
+        "name": "San Vicente de la Barquera – Playa de Merón",
+        "region_slug": "cantabria",
+        "location": [
+          -4.38337,
+          43.38978
+        ],
+        "sports": [
+          "surf"
+        ],
+        "facing": 342,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SE",
+          "S"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Gemeinsamer Parkplatz bei El Rosal und dem Merón-Strandabschnitt."
+          },
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          },
+          "school": {
+            "available": true,
+            "note": "Buena Onda am benachbarten El Rosal bietet Surfkurse an der Playa de Merón an."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa de Merón",
+            "Sable de Merón",
+            "San Vicente – Merón"
+          ],
+          "description": "Die Playa de Merón ist der offene Strandabschnitt östlich von El Rosal am Sable de Merón. An der nach Nordnordwest geöffneten Sandküste bildet Dünung aus West bis Nord mehrere linke und rechte Peaks. Die Form der Wellen hängt von den Sandbänken und der Tide ab. Südlicher bis südöstlicher Wind kommt vom Land. Der breite Sandstrand ist über die Zugänge am gemeinsamen Parkplatz von El Rosal und Merón erreichbar. In der Nähe gibt es Duschen, Toiletten und eine Surfschule.",
+          "description_en": "Playa de Merón is the exposed stretch east of El Rosal on the Sable de Merón. West to north swell produces several lefts and rights along the north-northwest-facing sandy coast. The shape of the waves depends on the sandbanks and the tide. Southerly to southeasterly winds blow from the land. The wide sandy beach is accessible from the car park shared by El Rosal and Merón. Showers, toilets and a surf school are nearby.",
+          "safety_notice": "Bei kräftiger Brandung bilden sich zwischen den Sandbänken Rückströmungen. Westlich bei El Rosal liegt die Ría mit Steinmolen, Tidenstrom und einer Hafenzufahrt für Boote. Den markierten Schwimm- und Schulbereichen sowie der Hafenzufahrt fernbleiben. Bei guten Wellen sind viele Surfende im Wasser. Vor dem Einstieg die tagesaktuellen Zonen, Flaggen und einen Rückweg über den Sand prüfen.",
+          "safety_notice_en": "In strong surf, rip currents form between the sandbanks. The estuary to the west by El Rosal has stone breakwaters, tidal currents and a harbour entrance used by boats. Stay clear of marked swimming and lesson areas and the harbour entrance. Good waves bring many surfers into the water. Before entering, check the zones marked that day, the flags and a way back across the sand."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://sanvicentedelabarquera.es/playa-del-meron/",
+          "title": "Sable de Merón und Besuchsinfrastruktur",
+          "publisher": "Turismo San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Amtlicher Strandname Sable de Merón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://sanvicentedelabarquera.es/playa-del-meron/",
+          "title": "Sable de Merón und Besuchsinfrastruktur",
+          "publisher": "Turismo San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Sable de Merón bezeichnet den zusammenhängenden Strand, Merón ist der Teilabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://sanvicentedelabarquera.es/playa-del-meron/",
+          "title": "Sable de Merón und Besuchsinfrastruktur",
+          "publisher": "Turismo San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Zusammenhängender Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://sanvicentedelabarquera.es/playa-del-meron/",
+          "title": "Sable de Merón und Besuchsinfrastruktur",
+          "publisher": "Turismo San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Offene Atlantikküste am Kantabrischen Meer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://sanvicentedelabarquera.es/playa-del-meron/",
+          "title": "Sable de Merón und Besuchsinfrastruktur",
+          "publisher": "Turismo San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Städtischer Tourismus nennt regelmäßige Nutzung für Surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sanvicentedelabarquera.es/playa-del-meron/",
+          "title": "Sable de Merón und Besuchsinfrastruktur",
+          "publisher": "Turismo San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Kräftiger Wellengang am offenen Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://sanvicentedelabarquera.es/playa-del-meron/",
+          "title": "Sable de Merón und Besuchsinfrastruktur",
+          "publisher": "Turismo San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Langer offener Strand mit mehreren Sandbank-Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://sanvicentedelabarquera.es/playa-del-meron/",
+          "title": "Sable de Merón und Besuchsinfrastruktur",
+          "publisher": "Turismo San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Surfstrand mit Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://turismo.aytosanvicentedelabarquera.es/wp-content/uploads/2023/08/Carta-de-Servicios-2023.pdf",
+          "title": "Carta de Servicios Playa de Merón",
+          "publisher": "Ayuntamiento de San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Parken an den Strandzugängen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://turismo.aytosanvicentedelabarquera.es/wp-content/uploads/2023/08/Carta-de-Servicios-2023.pdf",
+          "title": "Carta de Servicios Playa de Merón",
+          "publisher": "Ayuntamiento de San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Duschen im Strandservice.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://turismo.aytosanvicentedelabarquera.es/wp-content/uploads/2023/08/Carta-de-Servicios-2023.pdf",
+          "title": "Carta de Servicios Playa de Merón",
+          "publisher": "Ayuntamiento de San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Toiletten in der Strandinfrastruktur.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://turismo.aytosanvicentedelabarquera.es/wp-content/uploads/2023/08/Carta-de-Servicios-2023.pdf",
+          "title": "Carta de Servicios Playa de Merón",
+          "publisher": "Ayuntamiento de San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Abschnitte El Rosal und Merón mit eigenen Zugängen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.393,43.386,-4.372,43.398&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "Orthofoto vom Sable de Merón und der Ría",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Punkt am sandseitigen Zugang beim östlichen Abschnitt des gemeinsamen Strandparkplatzes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.393,43.386,-4.372,43.398&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "Orthofoto vom Sable de Merón und der Ría",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Strandachse im Bereich der Sandbank-Peaks ergibt rund 342°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://escueladesurfbuenaonda.com/las-2-mejores-playas-de-san-vicente-de-la-barquera-para-surfear/",
+          "title": "Lokale Schule zu den einzelnen Strandabschnitten",
+          "publisher": "Escuela de Surf Buena Onda",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Anbieter am Parkplatz im Abschnitt El Rosal, Kurse auch bei Merón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://escueladesurfbuenaonda.com/las-2-mejores-playas-de-san-vicente-de-la-barquera-para-surfear/",
+          "title": "Lokale Schule zu den einzelnen Strandabschnitten",
+          "publisher": "Escuela de Surf Buena Onda",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Reihenfolge der Strandabschnitte und Zugang zwischen El Rosal und Merón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://escueladesurfbuenaonda.com/las-2-mejores-playas-de-san-vicente-de-la-barquera-para-surfear/",
+          "title": "Lokale Schule zu den einzelnen Strandabschnitten",
+          "publisher": "Escuela de Surf Buena Onda",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Merón lies east of El Rosal, near the car park and the surf school.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://surfheight.com/playa-de-meron",
+          "title": "Spotprofil für Wind und Dünung",
+          "publisher": "Surf Height",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Offshore aus östlichen bis südlichen Richtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surfheight.com/playa-de-meron",
+          "title": "Spotprofil für Wind und Dünung",
+          "publisher": "Surf Height",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "West- bis Norddünung trifft auf Sandbänke, offener Strand mit mehreren Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surfheight.com/playa-de-meron",
+          "title": "Spotprofil für Wind und Dünung",
+          "publisher": "Surf Height",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "West to north swell and offshore winds from the easterly to southerly sector.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.youtube.com/watch?v=UKzLYuW5iUo",
+          "title": "Ortsbeobachtung der Sandbank-Peaks und Molen",
+          "publisher": "SurfSearchSpot",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Wechselnde Strandpeaks entsprechend Sandbanklage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.youtube.com/watch?v=UKzLYuW5iUo",
+          "title": "Ortsbeobachtung der Sandbank-Peaks und Molen",
+          "publisher": "SurfSearchSpot",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Several peaks that shift with the sandbanks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.youtube.com/watch?v=UKzLYuW5iUo",
+          "title": "Ortsbeobachtung der Sandbank-Peaks und Molen",
+          "publisher": "SurfSearchSpot",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Kräftige Strömung und Steinmolen an der benachbarten Ría.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.youtube.com/watch?v=UKzLYuW5iUo",
+          "title": "Ortsbeobachtung der Sandbank-Peaks und Molen",
+          "publisher": "SurfSearchSpot",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Current and rock breakwaters at the nearby estuary.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://transparencia.aytosanvicentedelabarquera.es/wp-content/uploads/2024/06/Ordenanza-uso-y-aprovechamiento-de-las-playas-de-San-Vicente-de-la-Barquera.pdf",
+          "title": "Strandordnung für Surf- und Badebereiche",
+          "publisher": "Ayuntamiento de San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Separate Nutzungszonen können nach Bedingungen und Saison wechseln.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://transparencia.aytosanvicentedelabarquera.es/wp-content/uploads/2024/06/Ordenanza-uso-y-aprovechamiento-de-las-playas-de-San-Vicente-de-la-Barquera.pdf",
+          "title": "Strandordnung für Surf- und Badebereiche",
+          "publisher": "Ayuntamiento de San Vicente de la Barquera",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Surf and bathing zones can change with conditions and season.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surfmocion.es/2015/04/12/surf-spot-playa-de-meron/",
+          "title": "Lokaler Surfbericht",
+          "publisher": "Surfmocion",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Bericht beschreibt unterschiedliche Strömungen und Nutzung der Teilabschnitte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surfmocion.es/2015/04/12/surf-spot-playa-de-meron/",
+          "title": "Lokaler Surfbericht",
+          "publisher": "Surfmocion",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "The local surf guide describes differing currents across the beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/images/es/sanvicentest2021-24docparainfpublica_tcm30-520305.pdf#page=6",
+          "title": "Gemeinsamer Parkplatz für Rosal und Merón",
+          "publisher": "Ayuntamiento de San Vicente de la Barquera / MITECO",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Die Gemeinde nennt den gemeinsamen Parkplatz unmittelbar für beide Abschnitte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/images/es/sanvicentest2021-24docparainfpublica_tcm30-520305.pdf#page=6",
+          "title": "Gemeinsamer Parkplatz für Rosal und Merón",
+          "publisher": "Ayuntamiento de San Vicente de la Barquera / MITECO",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Gemeinsamer Strandparkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/images/es/sanvicentest2021-24docparainfpublica_tcm30-520305.pdf#page=6",
+          "title": "Gemeinsamer Parkplatz für Rosal und Merón",
+          "publisher": "Ayuntamiento de San Vicente de la Barquera / MITECO",
+          "checked_at": "2026-12-04T16:28:00+01:00",
+          "note": "Shared beach car park serving El Rosal and Merón.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

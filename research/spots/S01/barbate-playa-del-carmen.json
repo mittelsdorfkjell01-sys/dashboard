@@ -1,0 +1,303 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "cadiz-andalucia",
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "barbate-playa-del-carmen",
+        "name": "Barbate – Playa del Carmen",
+        "location": [
+          -5.920153,
+          36.1863079
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "best_wind_directions": [
+          "W"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am Strand."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Strandtoiletten laut Tourismusportal."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut Tourismusportal."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa del Carmen",
+            "Playa Nuestra Señora del Carmen"
+          ],
+          "description": "An der Playa del Carmen liegt vor dem Ortskern von Barbate ein breiter Sandstrand. Bei westlichem Poniente, der schräg auflandig einfällt, entstehen am Sandstrand rollende Wellen, zwischen denen sich lange Freeride-Schläge fahren lassen. Der Spot liegt östlich des Hafens. Poniente ist hier laut Windsurfrevierführer seltener und schwächer als an anderen Stränden der Provinz.",
+          "safety_notice": "Am Westende liegen Hafenmole und Zufahrt des Fischerei- und Sporthafens. Die Hafenzufahrt und Manöverbereiche für Boote freihalten. Im Sommer ist der Strand stark besucht. Auf markierte Badezonen und örtliche Hinweise achten. Der mittlere Einstieg führt über Sand."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Strandseitiges Ende des mittleren Holzstegs am Paseo Marítimo.",
+            "hazards": "Fischerei- und Sportbootverkehr im Bereich der westlichen Hafenmole. Hohe Auslastung im Sommer.",
+            "discipline": [
+              "freeride"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Playa_de_Barbate_-_panoramio_%283%29.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Jorge Campos Pérez",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Barbate_-_panoramio_(3).jpg",
+          "retrieved_at": "2026-12-03T16:48:10+01:00",
+          "delivery": "hotlinked",
+          "width": 3564,
+          "height": 1500,
+          "focal": {
+            "x": 52,
+            "y": 47
+          },
+          "focal_mobile": {
+            "x": 62,
+            "y": 49
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/es/playa/carmen/",
+          "title": "El Carmen – offizielles Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Stadtstrand Barbate mit Sand, Windsurfnutzung, hoher Auslastung, Toiletten und Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/704186113",
+          "title": "Holzsteg an der Playa del Carmen",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Strandseitiges Ende des mittleren Stegs am Paseo Marítimo bei 36.1863079, −5.920153. Gebäudezeile und Verlauf der Stege im Luftbild abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.openstreetmap.org/way/704186113",
+          "title": "Holzsteg an der Playa del Carmen",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Strandseitiges Ende des mittleren Stegs am Paseo Marítimo bei 36.1863079, −5.920153. Gebäudezeile und Verlauf der Stege im Luftbild abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.puertosdeandalucia.es/puertos/puertos/cadiz/puerto-de-barbate",
+          "title": "Puerto de Barbate",
+          "publisher": "Agencia Pública de Puertos de Andalucía",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Belegt Fischerei- und Sporthafen westlich der Playa del Carmen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin",
+          "url": "https://www.puertosdeandalucia.es/puertos/puertos/cadiz/puerto-de-barbate",
+          "title": "Puerto de Barbate",
+          "publisher": "Agencia Pública de Puertos de Andalucía",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Belegt Fischerei- und Sporthafen westlich der Playa del Carmen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/2022-10/220722%20Resolucion%20DG%20Aprobando%20Plan%20Usos%20Barbate.pdf#page=33",
+          "title": "Hafennutzungsplan Barbate",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Die Karte zeigt Hafeneinfahrt und äußeren Manövrierbereich westlich des Stadtstrands.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://vadewind.com/app/preview/vadewind.php",
+          "title": "Windsurfrevierführer Playa del Carmen (Cádiz)",
+          "publisher": "Vadewind",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Westlicher Poniente schräg auflandig mit gut passierbaren Wellen, seltener und schwächer als an anderen Stränden. Parkplatz am Strand. Reisegrund Freeride bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://vadewind.com/app/preview/vadewind.php",
+          "title": "Windsurfrevierführer Playa del Carmen (Cádiz)",
+          "publisher": "Vadewind",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Westlicher Poniente schräg auflandig mit gut passierbaren Wellen, seltener und schwächer als an anderen Stränden. Parkplatz am Strand. Reisegrund Freeride bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://vadewind.com/app/preview/vadewind.php",
+          "title": "Windsurfrevierführer Playa del Carmen (Cádiz)",
+          "publisher": "Vadewind",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Westlicher Poniente schräg auflandig mit gut passierbaren Wellen, seltener und schwächer als an anderen Stränden. Parkplatz am Strand. Reisegrund Freeride bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://vadewind.com/app/preview/vadewind.php",
+          "title": "Windsurfrevierführer Playa del Carmen (Cádiz)",
+          "publisher": "Vadewind",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Westlicher Poniente schräg auflandig mit gut passierbaren Wellen, seltener und schwächer als an anderen Stränden. Parkplatz am Strand. Reisegrund Freeride bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin",
+          "url": "https://vadewind.com/app/preview/vadewind.php",
+          "title": "Windsurfrevierführer Playa del Carmen (Cádiz)",
+          "publisher": "Vadewind",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Westlicher Poniente schräg auflandig mit gut passierbaren Wellen, seltener und schwächer als an anderen Stränden. Parkplatz am Strand. Reisegrund Freeride bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://vadewind.com/app/preview/vadewind.php",
+          "title": "Windsurfrevierführer Playa del Carmen (Cádiz)",
+          "publisher": "Vadewind",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Westlicher Poniente schräg auflandig mit gut passierbaren Wellen, seltener und schwächer als an anderen Stränden. Parkplatz am Strand. Reisegrund Freeride bei Westwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Barbate_-_panoramio_(3).jpg",
+          "title": "Playa de Barbate – panoramio (3)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Jorge Campos Pérez, Lizenz CC BY-SA 3.0, verifiziertes Panoramio-Foto. Dokumentierter Aufnahmeort 36.186246, −5.919913; Strandpromenade und Sand im Bild sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Barbate_-_panoramio_(3).jpg",
+          "title": "Playa de Barbate – panoramio (3)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Jorge Campos Pérez, Lizenz CC BY-SA 3.0, verifiziertes Panoramio-Foto. Dokumentierter Aufnahmeort 36.186246, −5.919913; Strandpromenade und Sand im Bild sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Barbate_-_panoramio_(3).jpg",
+          "title": "Playa de Barbate – panoramio (3)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:48:10+01:00",
+          "note": "Jorge Campos Pérez, Lizenz CC BY-SA 3.0, verifiziertes Panoramio-Foto. Dokumentierter Aufnahmeort 36.186246, −5.919913; Strandpromenade und Sand im Bild sichtbar.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

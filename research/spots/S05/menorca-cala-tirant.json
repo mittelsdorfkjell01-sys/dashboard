@@ -1,0 +1,357 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "menorca-cala-tirant",
+        "name": "Cala Tirant – Arenal de Tirant",
+        "region_slug": "menorca",
+        "location": [
+          4.10786,
+          40.04486
+        ],
+        "facing": 350,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "NNW",
+          "N",
+          "NNE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "food": {
+            "available": true,
+            "note": "Bars und Restaurants in Platges de Fornells oberhalb des Strandes."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Cala Tirant",
+            "Arenal de Tirant",
+            "Badia de Tirant"
+          ],
+          "description": "Cala Tirant liegt an Menorcas Nordküste westlich von Fornells. Die Bucht öffnet sich nach Norden. Tramuntana drückt Norddünung und Wind in die Bucht, über dem Sandgrund in der Mitte bauen sich Wellen auf. Der Windsurfbereich funktioniert laut Revierbericht mit Wind zwischen Nordnordwest und Nordnordost. Bei kräftiger Tramuntana wird die Brandung deutlich größer. Der Zugang am Südostufer führt von Platges de Fornells zum Sand. Am felsigen Südwestende bei Codolar dreht die Welle weiter um die Landspitze.",
+          "description_en": "Cala Tirant lies on Menorca’s north coast west of Fornells. The bay opens to the north. The Tramuntana drives northerly swell and wind into the bay, building waves over the sandy bottom in the middle. The local guide reports that the windsurfing area works in winds from north-northwest to north-northeast. In a strong Tramuntana the surf becomes markedly larger. Access on the southeastern shore leads from Platges de Fornells onto the sand. At the rocky southwestern end by Codolar, the wave wraps further around the headland.",
+          "safety_notice": "Bei kräftigem Nordwind können sich in der Bucht starke Strömungen und hohe Brandung bilden. An den Rändern liegen Felsen und Untiefen. Der Ein- und Ausstieg bei Codolar führt über Fels. Vor dem Start Strömung, Wellenserien, Strandflaggen und den freien Rückweg am Sand prüfen. Bei Badebetrieb die ausgewiesenen Schwimmbereiche freihalten.",
+          "safety_notice_en": "Strong northerly winds can create powerful currents and large breaking waves inside the bay. Rocks and shoals lie near the edges. Entry and exit at Codolar cross rock. Before launching, check the currents, wave sets, beach flags and a clear return route onto the sand. When swimmers are present, keep clear of the designated swimming areas."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "wave_riding"
+            ],
+            "wind_directions": [
+              [
+                337.5,
+                360
+              ],
+              [
+                0,
+                22.5
+              ]
+            ],
+            "entry": "Sandzugang am Südostufer von Platges de Fornells. Codolar liegt am felsigen Südwestende.",
+            "hazards": "Starke Strömung und Brandung bei Tramuntana, Felsen und Untiefen an den Buchträndern.",
+            "local_rules": "Art. 73 des Küstenreglements schützt markierte Badezonen. Beschilderung und Strandflaggen prüfen."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Cala_Tirant.%28surfistas%29.Es_Mercadal.Menorca.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Cala_Tirant.(surfistas).Es_Mercadal.Menorca.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Carlos Venegas Gavilán",
+          "delivery": "hotlinked",
+          "width": 5312,
+          "height": 2988,
+          "focal": {
+            "x": 50,
+            "y": 45
+          },
+          "focal_mobile": {
+            "x": 42,
+            "y": 49
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:21:11+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.menorca.es/es/Cala_Tirant/8538",
+          "title": "Cala Tirant",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtliches Strandprofil Cala Tirant oder Arenal de Tirant.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.menorca.es/es/Cala_Tirant/8538",
+          "title": "Cala Tirant",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Cala Tirant, Arenal de Tirant und Name der Badia.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.menorca.es/es/Cala_Tirant/8538",
+          "title": "Cala Tirant",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Mittelmeerbucht an Menorcas Nordküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.menorca.es/es/Cala_Tirant/8538",
+          "title": "Cala Tirant",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sandstrand mit Felsen und Untiefen in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.menorca.es/es/Cala_Tirant/8538",
+          "title": "Cala Tirant",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Nordexposition, Sandufer und Lage bei Platges de Fornells.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.menorca.es/es/Cala_Tirant/8538",
+          "title": "Cala Tirant",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official profile confirms northern exposure, the sandy beach and the location by Platges de Fornells.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.menorca.es/es/Cala_Tirant/8538",
+          "title": "Cala Tirant",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Behörde nennt starke Strömung mit Nordwinden, Untiefen, Steine, Badebetrieb und Flaggen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.menorca.es/es/Cala_Tirant/8538",
+          "title": "Cala Tirant",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Island authority documents dangerous currents in strong N winds, shoals, rocks, bathing activity and flag signals.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.menorca.es/es/Cala_Tirant/8538",
+          "title": "Cala Tirant",
+          "publisher": "Consell Insular de Menorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtlich belegte Strömung bei Nordwind, Fels und Untiefen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Ortskundiger Bericht dokumentiert Windsurfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Moderate Welle, bei kräftiger Tramuntana groß.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "NNW bis NNE.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wellen-Windsurfen mit verschiedenem Winkel im Hauptbereich und bei Codolar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Bei stärkerer Tramuntana und bei Codolar technisch anspruchsvoll.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Worth a Trip aus der Sprintliste, sportlicher Grund ist die Welle bei nördlicher Tramuntana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Südostzugang, Wellen in der Buchtmitte, gesonderter Felsabschnitt Codolar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Local rider documents southeast access, waves in the centre and the separate Codolar rock entry.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Starkwindbrandung und felsiger Einstieg bei Codolar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Local guide identifies strong-wind surf and the rocky Codolar access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf ist belegt; Strömung, Brandung und felsiger Ausweichzugang begründen die Einschränkung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wellenreiten und Sprünge bei Tramuntana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.wind_directions",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "NNW bis NNE über Nord, als zwei Gradintervalle codiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/mallorca-menorca-formentera-und-ibiza-windsurfen-auf-den-balearen-mehr-als-malle/",
+          "title": "Windsurfen auf den Balearen – Cala Tirant und Codolar",
+          "publisher": "SURF, Jono Dunnett",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierguide setzt Start am Südostufer an und unterscheidet den Einstieg bei Codolar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.illesbalears.travel/index.php/es/menorca/playa-cala-tirant",
+          "title": "Playa Cala Tirant",
+          "publisher": "Turismo de las Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Gastronomie in Platges de Fornells, kein Service direkt am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.boe.es/buscar/pdf/2014/BOE-A-2014-10345-consolidado.pdf#page=38",
+          "title": "Reglamento General de Costas – artículo 73",
+          "publisher": "Boletín Oficial del Estado",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Keine Sportnavigation in markierten Badezonen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=4.099,40.041,4.114,40.052&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Cala Tirant und Platges de Fornells",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Punkt am südöstlichen Zugang am Sand, mit Land zwischen Cala Tirant und Ses Salines.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=4.099,40.041,4.114,40.052&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Cala Tirant und Platges de Fornells",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Buchtöffnung im Orthofoto ungefähr N mit etwas westlichem Anteil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Cala_Tirant.(surfistas).Es_Mercadal.Menorca.jpg",
+          "title": "Cala Tirant (surfistas), Es Mercadal",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Geokodierter Blick über Cala Tirant auf Platges de Fornells, Carlos Venegas Gavilán, CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import "../map.css";
 import { framingFor, REGION_FOCUS_ZOOM } from "../weather-map/camera";
 import LandingHeader from "../components/LandingHeader";
-import ScrollBackButton from "../components/ScrollBackButton";
+import { PinnedPageBack } from "../components/ScrollBackButton";
 import SpotCard from "../components/SpotCard";
 import RecommendationRow from "../components/RecommendationRow";
 import SimilarRegions from "../components/SimilarRegions";
@@ -13,11 +13,14 @@ import Footer from "../components/Footer";
 import { EditorialHero, SectionBand, Lede } from "../components/editorial";
 import { fromImageRecord } from "../lib/imageCredit";
 import { EmptyState, ErrorBanner, SpotGridSkeleton } from "../components/AsyncStates";
-import { ChevronDownIcon } from "../lib/icons";
 import type { RegionInfo } from "../lib/types";
 import { usableMediaUrl } from "../lib/api";
+import { countryName } from "../lib/flags";
 import { useRegionBySlug, useSpots, useSpotsLive } from "../lib/hooks";
 import DataHelpLink from "../components/DataHelpLink";
+import MapPill from "../components/MapPill";
+import { spotMapHref } from "../weather-map/fieldUrlState";
+import { useDesktopViewport } from "../lib/useAutoHideHeader";
 
 const PublicMap = lazy(() => import("../public-map/PublicMap"));
 import {
@@ -36,6 +39,9 @@ export default function RegionDetail() {
   const goBack = () => (window.history.length > 1 ? navigate(-1) : navigate("/"));
   const [searchParams, setSearchParams] = useSearchParams();
   const filters = parseFilters(searchParams);
+  // The map beside the lede is desktop-only; below lg it is a pill that opens
+  // the full map, so phones never load MapLibre for a map they cannot see.
+  const wideViewport = useDesktopViewport("(min-width: 1024px)");
   const setFilters = (next: FilterState) =>
     setSearchParams(filtersToSearchParams(next), { replace: true });
 
@@ -123,8 +129,14 @@ export default function RegionDetail() {
     );
   }
 
+  // Same rule as spot texts (lib/adapt.ts, localizedEditorialText): German is
+  // the source, a missing English version falls back to it instead of
+  // replacing the text with a "pending" note.
+  const germanDescription = backendRegion.description?.trim() ?? "";
   const description =
-    (i18n.resolvedLanguage === "en" ? backendRegion.description_en : backendRegion.description) ?? "";
+    i18n.resolvedLanguage === "en"
+      ? backendRegion.description_en?.trim() || germanDescription
+      : germanDescription;
 
   // A spot photo must not silently present itself as representative of a whole
   // region. Without a reviewed region image, use the designed fallback.
@@ -138,13 +150,17 @@ export default function RegionDetail() {
   const heroDelivery = backendRegion.image?.delivery;
 
   const withCoords = region.spots.filter((s) => s.coords);
+  // Framed so every spot of the region is in view (falls back to the region
+  // centre when no spot has coordinates yet).
+  const mapFrame = withCoords.length
+    ? framingFor(withCoords.map((spot) => spot.coords!)) ?? { center: [region.center[1], region.center[0]] as [number, number], zoom: REGION_FOCUS_ZOOM }
+    : null;
   const gridSpots = sortSpots(filterSpots(region.spots, filters), filters.sort);
   const spotCount = t("region.spotCount", { count: region.spots.length });
 
   return (
-    <div className="relative min-h-screen bg-page">
+    <div className="region-detail-page relative min-h-screen bg-page">
       <LandingHeader />
-      <ScrollBackButton onBack={goBack} />
 
       <main>
         <EditorialHero
@@ -157,44 +173,46 @@ export default function RegionDetail() {
           credit={heroCredit}
           delivery={heroDelivery}
         >
-          <button
-            type="button"
-            onClick={goBack}
-            aria-label={t("ui.back")}
-            data-page-back
-            className="back-glyph back-glyph-on-photo pointer-events-auto -ml-1"
-          >
-            <ChevronDownIcon width={24} height={24} className="rotate-90" />
-          </button>
+          {/* Pinned where it first stands, under the header's tagline
+              (2026-12-06): it stays at this height while the page scrolls. */}
+          <PinnedPageBack onBack={goBack} photoSelector=".region-detail-page main > :first-child" className="-ml-1" />
         </EditorialHero>
 
-        {/* Breadcrumb + region identity (moved off the hero) */}
+        {/* Region identity (2026-12-06): the name with its country beside it
+            on the same baseline — the same address line as a spot title —
+            and the number of spots underneath. The breadcrumb is gone: the
+            country sits by the name, the way back is the pinned arrow. */}
         <div className="mx-auto max-w-page px-4 pt-6 sm:px-8">
-          <nav className="text-ui font-medium text-muted">
-            {/* py/-my: a 44px tap target without moving the breadcrumb line. */}
-            <Link to="/" className="-my-3 inline-block py-3 hover:underline">
-              {t("region.overview")}
-            </Link>
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 className="text-heading font-semibold leading-tight text-balance text-ink sm:text-heading-lg">
+              {region.name}
+            </h1>
             {region.country && (
-              <>
-                <span className="mx-1.5 text-muted">›</span>
-                <span>{region.country}</span>
-              </>
+              <p className="whitespace-nowrap text-caption leading-tight text-ink-soft/80 sm:text-ui">
+                {countryName(region.country) ?? region.country}
+              </p>
             )}
-            <span className="mx-1.5 text-muted">›</span>
-            <span className="text-ink">{region.name}</span>
-          </nav>
-          <h1 className="mt-2 text-heading font-semibold leading-tight text-balance text-ink sm:text-heading-lg">
-            {region.name}
-          </h1>
+          </div>
           {spotCount && (
             <p className="mt-1 text-body font-medium text-ink-soft">{spotCount}</p>
           )}
         </div>
 
         {/* Lede */}
+        {/* Lede with the region's spot map beside it (Entwurf A, 2026-12-07):
+            framed on all of the region's spots, Spots only, no layer switch.
+            Below lg the map is the bottom pill instead. */}
         <SectionBand tone="page" pad="md">
-          <Lede>{description || t("region.descriptionPending")}</Lede>
+          <div className="grid items-start gap-10 lg:grid-cols-2">
+            <Lede>{description || t("region.descriptionPending")}</Lede>
+            {mapFrame && wideViewport && (
+              <div className="relative h-[360px] w-full overflow-hidden rounded-card" data-lenis-prevent>
+                <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
+                  <PublicMap embedded={{ ...mapFrame, spotsOnly: true }} />
+                </Suspense>
+              </div>
+            )}
+          </div>
         </SectionBand>
 
         <SectionBand tone="page" pad="md" width="spotBody">
@@ -237,24 +255,18 @@ export default function RegionDetail() {
           )}
         </SectionBand>
 
-        {/* Auf der Karte */}
-        {withCoords.length > 0 && (
-          <SectionBand tone="band" heading={t("region.map")}>
-            {/* The site's one map (2026-11-28), Spots only, framed on the
-                region's spots; before, a Leaflet map with Carto tiles. */}
-            <div className="relative h-[300px] w-full overflow-hidden rounded-card sm:h-[420px]" data-lenis-prevent>
-              <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
-                <PublicMap embedded={framingFor(withCoords.map((spot) => spot.coords!)) ?? { center: [region.center[1], region.center[0]], zoom: REGION_FOCUS_ZOOM }} />
-              </Suspense>
-            </div>
-          </SectionBand>
-        )}
-
         {/* Ähnliche Regionen */}
         <SectionBand tone="white">
           <SimilarRegions region={region} />
         </SectionBand>
       </main>
+
+      {mapFrame && (
+        <MapPill
+          to={spotMapHref(mapFrame.center, mapFrame.zoom, { spotsOnly: true })}
+          className="text-ink lg:hidden"
+        />
+      )}
 
       <Footer />
     </div>

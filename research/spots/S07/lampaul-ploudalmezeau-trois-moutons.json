@@ -1,0 +1,292 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lampaul-ploudalmezeau-trois-moutons",
+        "name": "Lampaul-Ploudalmézeau – Les Trois Moutons",
+        "region_slug": "bretagne",
+        "location": [
+          -4.6632,
+          48.572
+        ],
+        "sports": [
+          "kitesurf",
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "flach",
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "NE"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Zwei größere Parkplätze im Strandbereich."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Plage des Trois Moutons",
+            "Les 3 Moutons",
+            "Dunes de Tréompan"
+          ],
+          "description": "Les Trois Moutons ist ein langer Sandstrand an den Dünen von Tréompan westlich der Mündung des Aber Benoît. Bei Niedrigwasser entstehen geschützte Flachwasserbereiche. Bei auflaufendem Wasser kann Dünung über die Sandflächen laufen und Wellen bilden. Die Strandzugänge liegen an den Dünen mit Parkplätzen dahinter.",
+          "description_en": "Les Trois Moutons is a long sandy beach by the Tréompan dunes west of the Aber Benoît estuary. Sheltered patches of flat water form at low tide. On the incoming tide, swell can reach the sand flats and produce waves. The beach accesses run through the dunes with car parks behind them.",
+          "safety_notice": "In den sandigen Abschnitten liegen Felsplatten und vorgelagerte Riffe. Weiter draußen gibt es Strömung. Bei passendem Wind kann es unter Kitern und Windsurfern eng werden. Die Gemeinde beschreibt getrennte Schul- und freie Fahrbereiche. Vor dem Start die aktuellen Markierungen und die Abgrenzung zur Badezone prüfen.",
+          "safety_notice_en": "Rock shelves and reefs lie among the sandy sections. Currents occur further offshore. When the wind is favourable, the water can get crowded with kitesurfers and windsurfers. The municipality describes separate school and independent riding areas. Check the current markers and the boundary of the bathing zone before launching."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lampaul-ploudalmezeau.bzh/tourisme/la-plage-des-3-moutons/",
+          "title": "La plage des 3 moutons",
+          "publisher": "Mairie de Lampaul-Ploudalmézeau",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Amtlicher Name des Strandabschnitts.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://lampaul-ploudalmezeau.bzh/tourisme/la-plage-des-3-moutons/",
+          "title": "La plage des 3 moutons",
+          "publisher": "Mairie de Lampaul-Ploudalmézeau",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Strand am Ärmelkanal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://lampaul-ploudalmezeau.bzh/tourisme/la-plage-des-3-moutons/",
+          "title": "La plage des 3 moutons",
+          "publisher": "Mairie de Lampaul-Ploudalmézeau",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Felsen und Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lampaul-ploudalmezeau.bzh/tourisme/la-plage-des-3-moutons/",
+          "title": "La plage des 3 moutons",
+          "publisher": "Mairie de Lampaul-Ploudalmézeau",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Sandstrand und Dünen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lampaul-ploudalmezeau.bzh/tourisme/la-plage-des-3-moutons/",
+          "title": "La plage des 3 moutons",
+          "publisher": "Mairie de Lampaul-Ploudalmézeau",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Sandstrand und Dünen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://lampaul-ploudalmezeau.bzh/tourisme/la-plage-des-3-moutons/",
+          "title": "La plage des 3 moutons",
+          "publisher": "Mairie de Lampaul-Ploudalmézeau",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Namensgebende Felsen treten bei Niedrigwasser hervor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://lampaul-ploudalmezeau.bzh/tourisme/la-plage-des-3-moutons/",
+          "title": "La plage des 3 moutons",
+          "publisher": "Mairie de Lampaul-Ploudalmézeau",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Namensgebende Felsen treten bei Niedrigwasser hervor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.cartes-2-france.com/sport/E001I290990004/site-de-planche-a-voile-et-de-kite-surf.php",
+          "title": "Site de Planche à voile et de Kite Surf",
+          "publisher": "Cartes 2 France / Data ES",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Sportstandort aus Data ES. Repräsentativer Strandpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.cartes-2-france.com/sport/E001I290990004/site-de-planche-a-voile-et-de-kite-surf.php",
+          "title": "Site de Planche à voile et de Kite Surf",
+          "publisher": "Cartes 2 France / Data ES",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Data ES belegt Kite und Windsurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.pays-iroise.bzh/app/uploads/2024/07/2019_TROIS_MOUTONS.pdf#page=14",
+          "title": "Profil des eaux de baignade",
+          "publisher": "Pays d’Iroise",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Plage des Trois Moutons im Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.pays-iroise.bzh/app/uploads/2024/07/2019_TROIS_MOUTONS.pdf#page=14",
+          "title": "Profil des eaux de baignade",
+          "publisher": "Pays d’Iroise",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Felsplateau im Westen und Hinweise zum gemeinsamen Gebrauch des Strandes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.pays-iroise.bzh/app/uploads/2024/07/2019_TROIS_MOUTONS.pdf#page=14",
+          "title": "Profil des eaux de baignade",
+          "publisher": "Pays d’Iroise",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Felsplateau im Westen und Hinweise zum gemeinsamen Gebrauch des Strandes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Les 3 Moutons – Dunes de Tréompan",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Freeride und Wave.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Les 3 Moutons – Dunes de Tréompan",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Tideabhängiger Wechsel zwischen Flachwasser und Wellen bei auffrischendem Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Les 3 Moutons – Dunes de Tréompan",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Flachwasser bei Ebbe, je nach Dünung Wellen bei auflaufendem Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Les 3 Moutons – Dunes de Tréompan",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Der lokale Verein verwendet auch Dunes de Tréompan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Les 3 Moutons – Dunes de Tréompan",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Zwei Parkplätze an der Düne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Les 3 Moutons – Dunes de Tréompan",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Tideabhängige Flachwasserbereiche und Wellen, Parkplätze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Les 3 Moutons – Dunes de Tréompan",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Tideabhängige Flachwasserbereiche und Wellen, Parkplätze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Les 3 Moutons – Dunes de Tréompan",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Felsinseln und hoher Betrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Les 3 Moutons – Dunes de Tréompan",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Felsinseln und hoher Betrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://avel-west.com/spots/",
+          "title": "Plage des 3 Moutons",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Nordost als von der Schule bevorzugte Richtung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://avel-west.com/spots/",
+          "title": "Plage des 3 Moutons",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Riffe und Strömung weiter draußen. Saisonale Trennung von Schule und Badebereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://avel-west.com/spots/",
+          "title": "Plage des 3 Moutons",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Riffe und Strömung weiter draußen. Saisonale Trennung von Schule und Badebereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://lampaul-ploudalmezeau.bzh/images/documents/Pages_blanches_juin_2018_-_2.pdf#page=6",
+          "title": "Réglementation des sports nautiques",
+          "publisher": "Mairie de Lampaul-Ploudalmézeau",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Historischer Gemeindehinweis zu getrennten Schul-, freien Fahr- und Badebereichen. Aktuelle Markierung vor Ort abgleichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://lampaul-ploudalmezeau.bzh/images/documents/Pages_blanches_juin_2018_-_2.pdf#page=6",
+          "title": "Réglementation des sports nautiques",
+          "publisher": "Mairie de Lampaul-Ploudalmézeau",
+          "checked_at": "2026-12-05T03:16:28+01:00",
+          "note": "Historischer Gemeindehinweis zu getrennten Schul-, freien Fahr- und Badebereichen. Aktuelle Markierung vor Ort abgleichen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

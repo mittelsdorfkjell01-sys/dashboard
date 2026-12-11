@@ -221,6 +221,7 @@ def test_audit_actor_is_logged_in_email(client, db):
                 "name": f"Audit Spot {suffix}",
                 "slug": f"audit-spot-{suffix}",
                 "region_id": region_id,
+                "allow_duplicate": True,
                 "lat": 54.41,
                 "lon": 10.22,
                 "sports": ["kitesurf"],

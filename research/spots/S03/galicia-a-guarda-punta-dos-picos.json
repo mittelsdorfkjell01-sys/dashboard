@@ -1,0 +1,362 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-a-guarda-punta-dos-picos",
+        "name": "A Guarda – Punta dos Picos",
+        "region_slug": "galicia",
+        "location": [
+          -8.87324,
+          41.87162
+        ],
+        "sports": [
+          "surf"
+        ],
+        "facing": 260,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "best_wind_directions": [
+          "E",
+          "SE",
+          "S"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "shower": {
+            "available": true,
+            "note": "Dusche an der Praia do Muíño, außerhalb des Felsvorsprungs."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Toilette am Strand Praia do Muíño laut Gemeinde."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Punta dos Picos",
+            "Punta Barbela",
+            "O Muíño – Punta dos Picos",
+            "Praia do Muíño – Punta dos Picos"
+          ],
+          "description": "Punta dos Picos liegt am westlichen Ende der Praia do Muíño in Camposancos, an der Mündung des Miño in den Atlantik. An der dem Atlantik zugewandten Felskante geht der Sandstrand in eine Felszone über. Bei West- bis Nordwestdünung können hier schnelle linke und rechte Wellen brechen, vor allem im Herbst und Winter. Der Revierführer nennt niedriges bis mittleres auflaufendes Wasser und Wind aus Ost bis Süd als günstige Kombination. Der Zugang führt über den Sand zum westlichen Strandende. Dusche und Toilette liegen im bewirtschafteten Strandabschnitt von O Muíño.",
+          "description_en": "Punta dos Picos lies at the western end of Praia do Muíño in Camposancos, where the Miño flows into the Atlantic. Along the ocean-facing edge, the sandy beach gives way to rock. Fast lefts and rights can break here with west to northwest swell, particularly in autumn and winter. The spot guide lists a rising tide from low to mid water and winds from east through south as a favourable combination. The access follows the sand to the western end of the beach. The shower and toilet are in the serviced section of O Muíño beach.",
+          "safety_notice": "Am Übergang vom Sand zur Felskante liegen Steine, auch unter der Wasseroberfläche. An der Flussmündung kann die Strömung mit der Tide kräftig werden. Bei Wellen können Rückströmungen an der Felskante entstehen. Vor dem Einstieg Strömung und Rückweg beobachten, die Bojen der Badezone und örtliche Hinweise beachten. Die Stadt hatte am 1. September 2026 das vorübergehende Badeverbot nach einer erneuten Wasserprobe aufgehoben. Aktuelle Hinweise zur Wasserqualität vor Ort prüfen.",
+          "safety_notice_en": "There are rocks where the sand meets the rocky edge, including below the surface. The current at the river mouth can strengthen with the tide. Waves can produce rip currents along the rocky edge. Before entering, watch the current and exit route, and follow swimming-zone buoys and local notices. On 1 September 2026 the council lifted a temporary swimming ban after a repeat water test. Check current local water-quality notices."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://territorioeurbanismo.xunta.gal/sites/default/files/plan-basico-autonomico/Act%20202512/Gal/09_AnexoIX-II_PBA_Act202512_gal.pdf#page=707",
+          "title": "Plan Básico Autonómico – Punta Barbela / Punta dos Picos",
+          "publisher": "Xunta de Galicia",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Amtlicher Toponymnachweis in Camposancos (Santa Isabel), A Guarda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://territorioeurbanismo.xunta.gal/sites/default/files/plan-basico-autonomico/Act%20202512/Gal/09_AnexoIX-II_PBA_Act202512_gal.pdf#page=707",
+          "title": "Plan Básico Autonómico – Punta Barbela / Punta dos Picos",
+          "publisher": "Xunta de Galicia",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Der benannte Felsvorsprung gehört zu A Guarda, Pontevedra, Galicien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://territorioeurbanismo.xunta.gal/sites/default/files/plan-basico-autonomico/Act%20202512/Gal/09_AnexoIX-II_PBA_Act202512_gal.pdf#page=707",
+          "title": "Plan Básico Autonómico – Punta Barbela / Punta dos Picos",
+          "publisher": "Xunta de Galicia",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Die geografische Zuordnung führt nach Camposancos an die Miño-Mündung und weicht deutlich von der ungeprüften Sprintplan-Schätzung ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://territorioeurbanismo.xunta.gal/sites/default/files/plan-basico-autonomico/Act%20202512/Gal/09_AnexoIX-II_PBA_Act202512_gal.pdf#page=707",
+          "title": "Plan Básico Autonómico – Punta Barbela / Punta dos Picos",
+          "publisher": "Xunta de Galicia",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Punta Barbela und Punta dos Picos stehen in derselben amtlichen Kartierung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://mapas.turismoaguarda.es/es/playas/resource/r/playa-o-muino",
+          "title": "Offizielles Strandprofil O Muíño",
+          "publisher": "Turismo A Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Der Surfpeak liegt am Übergang von der letzten Flussbucht zum offenen Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://mapas.turismoaguarda.es/es/playas/resource/r/playa-o-muino",
+          "title": "Offizielles Strandprofil O Muíño",
+          "publisher": "Turismo A Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Offizielles Profil belegt den Sandstrand und Wege zum Ufer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://mapas.turismoaguarda.es/es/playas/resource/r/playa-o-muino",
+          "title": "Offizielles Strandprofil O Muíño",
+          "publisher": "Turismo A Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Dusche an Praia do Muíño im kommunalen Strandprofil belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://mapas.turismoaguarda.es/es/playas/resource/r/playa-o-muino",
+          "title": "Offizielles Strandprofil O Muíño",
+          "publisher": "Turismo A Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Toilette an Praia do Muíño belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://mapas.turismoaguarda.es/es/playas/resource/r/playa-o-muino",
+          "title": "Offizielles Strandprofil O Muíño",
+          "publisher": "Turismo A Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Belegt Lage an der Flussmündung sowie Dusche und WC am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://mapas.turismoaguarda.es/es/playas/resource/r/playa-o-muino",
+          "title": "Offizielles Strandprofil O Muíño",
+          "publisher": "Turismo A Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Belegt Lage an der Flussmündung sowie Dusche und WC am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://mapas.turismoaguarda.es/es/playas/resource/r/playa-o-muino",
+          "title": "Offizielles Strandprofil O Muíño",
+          "publisher": "Turismo A Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Kommunales Profil meldet Bojen im Baderevier am Strand, unabhängig vom Surfpeak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://mapas.turismoaguarda.es/es/playas/resource/r/playa-o-muino",
+          "title": "Offizielles Strandprofil O Muíño",
+          "publisher": "Turismo A Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Kommunales Profil meldet Bojen im Baderevier am Strand, unabhängig vom Surfpeak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.camaramar.com/webcam/o-muino-punta-dos-picos",
+          "title": "Örtliche Webcam und Wellenvorhersage Punta dos Picos",
+          "publisher": "Camaramar",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Die regionale Küstenkamera führt den Peak unter Punta dos Picos, O Muíño.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.camaramar.com/webcam/o-muino-punta-dos-picos",
+          "title": "Örtliche Webcam und Wellenvorhersage Punta dos Picos",
+          "publisher": "Camaramar",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Für Punta dos Picos bei O Muíño gibt es ein separates Wellenvorhersageprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Der lokale Break wird als Wellenreitspot mit Links- und Rechtswellen beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Der Revierführer nennt den Zustieg über Praia do Muíño zum rechten Strandende bei Blick zum Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Übergang von Sand zu Fels am Peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Unter passender Atlantikdünung schnelle bis hohle Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Felsen, Strömung, steiler Take-off und exponierte Flussmündung begründen die Einstufung für Fortgeschrittene.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Der Revierführer nennt Ost, Südost und Süd.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Pointbreak mit Links- und Rechtswellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Eigenständiger Wechsel von Sandstrand zu Fels mit schnellem Pointbreak bei passender West- bis Nordwestdünung; Bedingungen bleiben zur lokalen Gegenprüfung vermerkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Belegt Wellenrichtungen, Dünung, Tide, Fahrwind, Saison und Zugang am Strandende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Belegt Wellenrichtungen, Dünung, Tide, Fahrwind, Saison und Zugang am Strandende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Der Revierführer warnt vor Felsen und Rückströmungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/punta-dos-picos",
+          "title": "Revierprofil für Punta dos Picos",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Der Revierführer warnt vor Felsen und Rückströmungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.882,41.865,-8.862,41.878&bboxSR=4326&imageSR=4326&size=1000,650&format=jpg&f=image",
+          "title": "Orthofoto westliches Strandende O Muíño",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Marker am Rand des Sandes vor den flachen Felsplatten, nach Abgleich der Richtung von Land aus mit dem Revierführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.882,41.865,-8.862,41.878&bboxSR=4326&imageSR=4326&size=1000,650&format=jpg&f=image",
+          "title": "Orthofoto westliches Strandende O Muíño",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Felskante ist auf der Atlantikseite nach West bis Westsüdwest geöffnet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.882,41.865,-8.862,41.878&bboxSR=4326&imageSR=4326&size=1000,650&format=jpg&f=image",
+          "title": "Orthofoto westliches Strandende O Muíño",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Sichtbarer Übergang vom Sandstrand zum äußeren felsigen Vorsprung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.aguarda.es/o-concello-da-guarda-informa-do-levantamento-da-prohibicion-temporal-do-bano-na-praia-de-o-muino/",
+          "title": "Aufhebung des befristeten Badeverbots am 1. September 2026",
+          "publisher": "Concello da Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Gemeinde hebt das vorherige Badeverbot nach Prüfung der mikrobiologischen Werte ausdrücklich auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.aguarda.es/o-concello-da-guarda-informa-do-levantamento-da-prohibicion-temporal-do-bano-na-praia-de-o-muino/",
+          "title": "Aufhebung des befristeten Badeverbots am 1. September 2026",
+          "publisher": "Concello da Guarda",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Gemeinde hebt das vorherige Badeverbot nach Prüfung der mikrobiologischen Werte ausdrücklich auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.vigoe.es/comarcas/baixo-mino/a-guarda/amplio-operativo-de-emergencias-por-una-persona-en-apuros-mientras-navegaba-en-el-rio-mino/",
+          "title": "Rettungseinsatz vor O Muíño",
+          "publisher": "VigoÉ",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Bericht dokumentiert Schwierigkeiten bei der Rückkehr aus dem Wasser unmittelbar an der Miño-Mündung bei O Muíño.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.vigoe.es/comarcas/baixo-mino/a-guarda/amplio-operativo-de-emergencias-por-una-persona-en-apuros-mientras-navegaba-en-el-rio-mino/",
+          "title": "Rettungseinsatz vor O Muíño",
+          "publisher": "VigoÉ",
+          "checked_at": "2026-12-04T15:58:00+01:00",
+          "note": "Bericht dokumentiert Schwierigkeiten bei der Rückkehr aus dem Wasser unmittelbar an der Miño-Mündung bei O Muíño.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

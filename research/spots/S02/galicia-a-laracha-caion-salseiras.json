@@ -1,0 +1,343 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-a-laracha-caion-salseiras",
+        "name": "A Laracha – Caión (As Salseiras)",
+        "region_slug": "galicia",
+        "location": [
+          -8.609745,
+          43.315157
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandparkplatz direkt hinter dem Hauptzugang."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Aseos laut amtlichem Strandprofil."
+          },
+          "shower": {
+            "available": true,
+            "note": "Duschen laut amtlichem Strandprofil."
+          },
+          "school": {
+            "available": true,
+            "note": "Caion Surf House unterrichtet bei passenden Bedingungen an der Praia de Caión."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Praia das Salseiras",
+            "Playa de Caión",
+            "Caión – Salseira",
+            "Cayón"
+          ],
+          "description": "As Salseiras ist das Hauptrevier von Caión auf der Westseite der Halbinsel. Auf den Sandbänken entstehen mehrere Peaks. Neben einer Linken an den Felsen gibt es eine Rechte zum O Cárcere Vello hin, besonders bei mittlerer bis höherer Tide. Die geschütztere Lage bietet bei kleiner Dünung auch Bedingungen für Surfunterricht. Der Zugang führt über die Rampe am Hauptparkplatz.",
+          "description_en": "As Salseiras is the main surf beach at Caión on the west side of the peninsula. Several peaks form over the sandbanks. A left breaks near the rocks and a right can form towards O Cárcere Vello, especially from mid to higher tide. The more sheltered setting can suit surf lessons in smaller swell. The access ramp starts at the main car park.",
+          "safety_notice": "Die Rampe führt auf Sand. An den Strandrändern und zwischen den Buchten liegen Felsen. Bei größerer Dünung können starke Rückströmungen entstehen. Die Rettungskräfte markieren in der Saison gefährliche Bereiche entsprechend den Tagesbedingungen. Besonders bei vielen Badenden die aktuelle Einteilung der Bade- und Surfbereiche und Hinweise der Aufsicht beachten.",
+          "safety_notice_en": "The ramp leads onto sand. Rocks border the beach and separate the coves. Strong rip currents can form in bigger swell. During the season lifeguards mark hazardous areas based on the day’s conditions. Follow current swimming and surfing markings and lifeguard instructions, especially when the beach is crowded."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Cai%C3%B3n._Praia_das_Salseiras._13_Feb_08.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Cai%C3%B3n._Praia_das_Salseiras._13_Feb_08.jpg",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "credit": "Ramon Piñeiro",
+          "delivery": "hotlinked",
+          "width": 1024,
+          "height": 484,
+          "focal": {
+            "x": 50,
+            "y": 58
+          },
+          "focal_mobile": {
+            "x": 43,
+            "y": 57
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:29:13+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.spain.info/es/playa/salseira-caracoleiro/",
+          "title": "Caión – Salseira",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Amtlicher Name ist Caión – Salseira.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.spain.info/es/playa/salseira-caracoleiro/",
+          "title": "Caión – Salseira",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Amtliche Zuordnung zu A Laracha, A Coruña in Galicien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/es/playa/salseira-caracoleiro/",
+          "title": "Caión – Salseira",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Atlantischer Strand in der Costa da Morte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.spain.info/es/playa/salseira-caracoleiro/",
+          "title": "Caión – Salseira",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Staatliches Strandprofil führt eine Surfzone auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/es/playa/salseira-caracoleiro/",
+          "title": "Caión – Salseira",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Sand am Hauptstrand. Lokale Revierquelle dokumentiert Felsen an den Rändern.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/es/playa/salseira-caracoleiro/",
+          "title": "Caión – Salseira",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Spanisches Strandprofil führt Toiletten auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/es/playa/salseira-caracoleiro/",
+          "title": "Caión – Salseira",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Spanisches Strandprofil führt Duschen auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.spain.info/es/playa/salseira-caracoleiro/",
+          "title": "Caión – Salseira",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Caión und Salseira sind amtlich verwendete Bezeichnungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://cdmsurfgal.wordpress.com/2020/10/27/caion/",
+          "title": "Playa de Caión – Peaks",
+          "publisher": "CDMSurf",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Identifiziert eine linke Welle nahe dem Fels und eine rechte zur Nachbarbucht bei mittlerer bis hoher Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://cdmsurfgal.wordpress.com/2020/10/27/caion/",
+          "title": "Playa de Caión – Peaks",
+          "publisher": "CDMSurf",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Identifies neighbouring peaks, rock edges and the tide window described for each peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://cdmsurfgal.wordpress.com/2020/10/27/caion/",
+          "title": "Playa de Caión – Peaks",
+          "publisher": "CDMSurf",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Dokumentiert linke und rechte Wellen an den Sandbänken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://cdmsurfgal.wordpress.com/2020/10/27/caion/",
+          "title": "Playa de Caión – Peaks",
+          "publisher": "CDMSurf",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Dokumentiert die Felsen neben dem sandigen Wellenbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.alaracha.gal/gl/noticia/1846/a-temporada-do-servizo-de-salvamento-e-socorrismo-da-praia-de-caion-conclue-despoes-de-3-meses/",
+          "title": "Rettungsdienst und tagesaktuelle Gefahrenmarkierung",
+          "publisher": "Concello da Laracha",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Die Gemeinde berichtet von täglich verlagerter Gefahrenmarkierung anhand der stärksten Strömungen und verortet den Rettungsposten am Hauptzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.alaracha.gal/gl/noticia/1846/a-temporada-do-servizo-de-salvamento-e-socorrismo-da-praia-de-caion-conclue-despoes-de-3-meses/",
+          "title": "Rettungsdienst und tagesaktuelle Gefahrenmarkierung",
+          "publisher": "Concello da Laracha",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Municipality describes daily marking of dangerous current zones during lifeguard season.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.alaracha.gal/gl/noticia/1846/a-temporada-do-servizo-de-salvamento-e-socorrismo-da-praia-de-caion-conclue-despoes-de-3-meses/",
+          "title": "Rettungsdienst und tagesaktuelle Gefahrenmarkierung",
+          "publisher": "Concello da Laracha",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Die Gemeinde bestätigt den Rettungsposten am Hauptzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/playa-de-caion",
+          "title": "Caión – Surf- und Zugangsprofil",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Der Guide dokumentiert deutlich ausgeprägte Rückströmungen bei größerer Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/playa-de-caion",
+          "title": "Caión – Surf- und Zugangsprofil",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Regional surf guide reports pronounced rips when the swell grows.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/playa-de-caion",
+          "title": "Caión – Surf- und Zugangsprofil",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Kleiner Seegang mit Unterricht und kräftigere Dünung für erfahrene Surfer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surfmarket.org/es/olas/europa/galicia/playa-de-caion",
+          "title": "Caión – Surf- und Zugangsprofil",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Regelmäßig sandige Brandungswellen, bei größerem Swell kräftige Wellen belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://caionsurfhouse.com/escuela-surf-caion",
+          "title": "Caion Surf House – Surfkurse",
+          "publisher": "Caion Surf House",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Anbieter führt Unterricht an As Salseiras durch und wechselt bei ungünstigen Bedingungen den Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://caionsurfhouse.com/escuela-surf-caion",
+          "title": "Caion Surf House – Surfkurse",
+          "publisher": "Caion Surf House",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Schule dokumentiert betreute Nutzung bei passenden Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.mardecaion.com/es/ocio/item/41/ruta-por-la-playa/",
+          "title": "Promenade, Strandzugänge und Buchten",
+          "publisher": "Mar de Caión",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Projekt der Gemeinde trennt As Salseiras von O Caracoleiro und Cárcere Vello.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.mardecaion.com/es/ocio/item/41/ruta-por-la-playa/",
+          "title": "Promenade, Strandzugänge und Buchten",
+          "publisher": "Mar de Caión",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Strandparkplätze und Rampen im Ortsführer dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.mardecaion.com/es/ocio/item/41/ruta-por-la-playa/",
+          "title": "Promenade, Strandzugänge und Buchten",
+          "publisher": "Mar de Caión",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Stadtführer dokumentiert die Rampe zum Hauptstrand und getrennte Zugänge in die Nachbarbuchten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Galiciens Surfstrände – Caión",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Amtlicher Guide nennt Caión als regionales Referenzrevier und dokumentiert mehrere signifikante Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.613,43.3143,-8.606,43.3194&bboxSR=4326&imageSR=4326&size=1000,1000&format=jpg&f=image",
+          "title": "Luftbild – Hauptzugang Praia das Salseiras",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Landseitiges Rampenende direkt am Sand im Luftbild anhand Parkplatz, Promenade und Rampenverlauf bestimmt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.613,43.3143,-8.606,43.3194&bboxSR=4326&imageSR=4326&size=1000,1000&format=jpg&f=image",
+          "title": "Luftbild – Hauptzugang Praia das Salseiras",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Kurve der Bucht, gebogene Rampe und Bebauung auf der Landzunge im Luftbild mit dem Commons-Motiv abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Cai%C3%B3n._Praia_das_Salseiras._13_Feb_08.jpg",
+          "title": "Praia das Salseiras – Foto und Lizenz",
+          "publisher": "Ramon Piñeiro / Wikimedia Commons",
+          "checked_at": "2026-12-03T22:29:13+01:00",
+          "note": "Metadaten nennen As Salseiras in Caión. Die Aufnahme zeigt das Revier mit dem markanten Rampenbereich und der Landzunge. CC BY-SA 2.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

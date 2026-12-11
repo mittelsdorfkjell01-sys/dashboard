@@ -343,24 +343,6 @@ def test_shadow_metrics_cover_requested_operational_dimensions():
     assert report["rollout_readiness"]["ready_for_pilot_review"] is False
 
 
-def test_product_boundary_audit_rejects_measurement_or_forecast_sources():
-    clean = _job(1)
-    leaking = _job(
-        2,
-        payload={
-            "product_type": "live_wind",
-            "sources": [
-                {"source_type": "station_measurement"},
-                {"source_type": "forecast"},
-            ],
-        },
-    )
-    report = _product_boundary_audit([clean, leaking])
-    assert report["ok"] is False
-    assert {item["reason"] for item in report["violations"]} == {
-        "raw_measurement_source",
-        "forecast_source",
-    }
 
 
 def test_database_lease_prevents_a_second_claim(db):

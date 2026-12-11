@@ -38,9 +38,9 @@ export default function AdminHero() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [editing, setEditing] = useState<HeroSpot | null>(null);
+  const [savingIds, setSavingIds] = useState<Set<string>>(() => new Set());
 
   const load = useCallback(async () => {
-    setLoading(true);
     setError(null);
     try {
       const result = await getAdminSpots({ limit: 500, sort: "name" });
@@ -62,17 +62,40 @@ export default function AdminHero() {
   };
 
   const toggleReel = async (spot: HeroSpot, next: boolean) => {
-    const updated = await setSpotImageHeroReel(spot.id, next);
-    applyUpdate(updated);
+    const previous = Boolean(spot.image?.hero_reel);
+    setSavingIds((ids) => new Set(ids).add(spot.id));
+    setSpots((list) => list.map((item) => item.id === spot.id
+      ? { ...item, image: item.image ? { ...item.image, hero_reel: next } : item.image }
+      : item));
+    setEditing((current) => current?.id === spot.id && current.image
+      ? { ...current, image: { ...current.image, hero_reel: next } }
+      : current);
+    try {
+      const updated = await setSpotImageHeroReel(spot.id, next);
+      applyUpdate(updated);
+    } catch (reason) {
+      setSpots((list) => list.map((item) => item.id === spot.id
+        ? { ...item, image: item.image ? { ...item.image, hero_reel: previous } : item.image }
+        : item));
+      setEditing((current) => current?.id === spot.id && current.image
+        ? { ...current, image: { ...current.image, hero_reel: previous } }
+        : current);
+      setError(reason instanceof Error ? reason.message : "Speichern fehlgeschlagen.");
+    } finally {
+      setSavingIds((ids) => {
+        const nextIds = new Set(ids);
+        nextIds.delete(spot.id);
+        return nextIds;
+      });
+    }
   };
 
-  // Curated photos first, then the rest — same order as the reel would show.
+  // Keep selected hero images at the top; sort alphabetically within each group.
   const ordered = useMemo(() => {
-    return [...spots].sort((a, b) => {
-      const ar = a.image?.hero_reel ? 0 : 1;
-      const br = b.image?.hero_reel ? 0 : 1;
-      return ar - br || a.name.localeCompare(b.name);
-    });
+    return [...spots].sort((a, b) =>
+      Number(Boolean(b.image?.hero_reel)) - Number(Boolean(a.image?.hero_reel)) ||
+      a.name.localeCompare(b.name),
+    );
   }, [spots]);
 
   const inReel = spots.filter((s) => s.image?.hero_reel).length;
@@ -118,6 +141,11 @@ export default function AdminHero() {
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {ordered.map((spot) => {
             const on = Boolean(spot.image?.hero_reel);
+            const width = spot.image?.width;
+            const height = spot.image?.height;
+            const resolution = width && height
+              ? `${width.toLocaleString()} × ${height.toLocaleString()} px`
+              : "Auflösung nicht verfügbar";
             const region = [spot.region_name, countryName(spot.region_country ?? undefined)]
               .filter(Boolean)
               .join(" · ");
@@ -158,6 +186,7 @@ export default function AdminHero() {
                       type="checkbox"
                       checked={on}
                       onChange={(e) => void toggleReel(spot, e.target.checked)}
+                      disabled={savingIds.has(spot.id)}
                       className="h-4 w-4 accent-admin-primary"
                     />
                     In Rotation
@@ -176,6 +205,7 @@ export default function AdminHero() {
                 <div className="mt-2 min-w-0">
                   <p className="truncate text-label font-medium text-admin-fg">{spot.name}</p>
                   {region && <p className="truncate text-caption text-admin-muted">{region}</p>}
+                  <p className="text-caption text-admin-muted">Auflösung: {resolution}</p>
                 </div>
               </div>
             );

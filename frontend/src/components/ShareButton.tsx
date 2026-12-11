@@ -8,7 +8,7 @@ import { t } from "i18next";
  *  available (most desktops) it copies the link and briefly confirms. */
 export default function ShareButton({ spot }: { spot: Spot }) {
   const [copied, setCopied] = useState(false);
-  const timer = useRef<number>();
+  const timer = useRef<number>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 

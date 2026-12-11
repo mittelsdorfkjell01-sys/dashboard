@@ -1,0 +1,274 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "charente-maritime",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "editorial_classification": "worth_trip",
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "slug": "les-portes-en-re-le-lizay",
+        "name": "Les Portes-en-Ré – Le Lizay",
+        "location": [
+          -1.51581,
+          46.2568
+        ],
+        "bottom_type": [
+          "reef"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Kostenloser Parkplatz wenige Gehminuten vom Strand."
+          },
+          "school": {
+            "available": true,
+            "note": "Ré Surf betreibt einen Standort an der Plage du Lizay."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Le Lizay",
+            "Plage du Lizay",
+            "Pointe du Lizay"
+          ],
+          "description": "Le Lizay liegt an der Nordwestküste der Île de Ré bei Les Portes-en-Ré. Atlantikdünung aus westlichen Richtungen erreicht den Abschnitt. Über dem Felsplateau brechen Links- und Rechtswellen. Der Zugang führt über die Dünen hinter dem Strand. Ré Surf betreibt dort eine Surfschule.",
+          "description_en": "Le Lizay lies on the north-west coast of Île de Ré near Les Portes-en-Ré. Atlantic swell from westerly directions reaches this stretch of coast. Lefts and rights break over the rock shelf. Access runs over the dunes behind the beach. Ré Surf runs a surf school there.",
+          "safety_notice": "Bei niedriger Tide kann über dem Riff wenig Wasser stehen. Vor dem Einstieg Wassertiefe über dem Brechpunkt und den Ausstieg über den Strand prüfen. Bei Kursbetrieb auch auf andere Boards im Wasser achten.",
+          "safety_notice_en": "At low tide, there can be little water over the reef. Before entering, check the depth at the break and your exit across the beach. When lessons are running, watch for other boards in the water."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.iledere.com/organiser-activites-et-loisirs/sport-et-sensation/spots-de-surfs/",
+          "title": "Les spots de surf",
+          "publisher": "Destination Île de Ré",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Örtlicher Spot Le Lizay.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.iledere.com/organiser-activites-et-loisirs/sport-et-sensation/spots-de-surfs/",
+          "title": "Les spots de surf",
+          "publisher": "Destination Île de Ré",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Felsriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.iledere.com/organiser-activites-et-loisirs/sport-et-sensation/spots-de-surfs/",
+          "title": "Les spots de surf",
+          "publisher": "Destination Île de Ré",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Tourismusbüro kennzeichnet den Riffbreak für Fortgeschrittene.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.iledere.com/organiser-activites-et-loisirs/sport-et-sensation/spots-de-surfs/",
+          "title": "Les spots de surf",
+          "publisher": "Destination Île de Ré",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Eigenständiges Riff mit Links- und Rechtswellen an der exponierten Inselküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.iledere.com/organiser-activites-et-loisirs/sport-et-sensation/spots-de-surfs/",
+          "title": "Les spots de surf",
+          "publisher": "Destination Île de Ré",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Links- und Rechtswellen über Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.iledere.com/organiser-activites-et-loisirs/sport-et-sensation/spots-de-surfs/",
+          "title": "Les spots de surf",
+          "publisher": "Destination Île de Ré",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Links- und Rechtswellen über Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.iledere.com/organiser-activites-et-loisirs/sport-et-sensation/spots-de-surfs/",
+          "title": "Les spots de surf",
+          "publisher": "Destination Île de Ré",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Felsriff und Einfluss der Gezeiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.iledere.com/organiser-activites-et-loisirs/sport-et-sensation/spots-de-surfs/",
+          "title": "Les spots de surf",
+          "publisher": "Destination Île de Ré",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Felsriff und Einfluss der Gezeiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/2_10_les_sports_et_les_loisirs_nautiques.pdf#page=1",
+          "title": "Atlas de la mer et du littoral",
+          "publisher": "DIRM Sud-Atlantique",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Amtlich kartierter Surfspot Pointe du Lizay.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/2_10_les_sports_et_les_loisirs_nautiques.pdf#page=1",
+          "title": "Atlas de la mer et du littoral",
+          "publisher": "DIRM Sud-Atlantique",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/2_10_les_sports_et_les_loisirs_nautiques.pdf#page=1",
+          "title": "Atlas de la mer et du littoral",
+          "publisher": "DIRM Sud-Atlantique",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Pointe du Lizay im amtlichen Sportatlas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.cartes-2-france.com/sport/E001I172860004/site-de-surf.php",
+          "title": "Site de surf – Le Lizay",
+          "publisher": "Cartes 2 France / Data ES",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Sportstätte Data ES bei 46.25680, −1.51581. Repräsentativer Strandpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://re-surf.com/les-portes-en-re/",
+          "title": "École du Lizay",
+          "publisher": "Ré Surf",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Surfkurse am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://re-surf.com/les-portes-en-re/",
+          "title": "École du Lizay",
+          "publisher": "Ré Surf",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Kostenloser, strandnaher Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://re-surf.com/les-portes-en-re/",
+          "title": "École du Lizay",
+          "publisher": "Ré Surf",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Zugang über die Düne und Surfschule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://re-surf.com/les-portes-en-re/",
+          "title": "École du Lizay",
+          "publisher": "Ré Surf",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Zugang über die Düne und Surfschule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://re-surf.com/les-portes-en-re/",
+          "title": "École du Lizay",
+          "publisher": "Ré Surf",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Gruppenkurse am Strand und im Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://re-surf.com/les-portes-en-re/",
+          "title": "École du Lizay",
+          "publisher": "Ré Surf",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Gruppenkurse am Strand und im Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.openswells.com/surf-spots/ile-de-re-le-lizay",
+          "title": "Le Lizay",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.openswells.com/surf-spots/ile-de-re-le-lizay",
+          "title": "Le Lizay",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Direkt erreichbar für westliche Atlantikdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.openswells.com/surf-spots/ile-de-re-le-lizay",
+          "title": "Le Lizay",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Exposition gegenüber westlichem Swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.openswells.com/surf-spots/ile-de-re-le-lizay",
+          "title": "Le Lizay",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Exposition gegenüber westlichem Swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://yosurf.app/fr/spot/le-lizay",
+          "title": "Le Lizay",
+          "publisher": "Yosurf",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Der Surfguide nennt felsigen Grund am Einstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://yosurf.app/fr/spot/le-lizay",
+          "title": "Le Lizay",
+          "publisher": "Yosurf",
+          "checked_at": "2026-12-05T16:14:46+01:00",
+          "note": "Der Surfguide nennt felsigen Grund am Einstieg.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

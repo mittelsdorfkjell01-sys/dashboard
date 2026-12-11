@@ -263,3 +263,16 @@ function waveTile(z: number, x: number, y: number): Buffer {
   [100, 40, 180, 2480, 850].forEach((value, variable) => { for (let index = 0; index < cells; index += 1) body.writeInt16LE(value, (variable * cells + index) * 2); });
   return gzipSync(Buffer.concat([prefix, header, body]));
 }
+
+/**
+ * How long a spec waits for MapLibre to have drawn the spots (2026-12-07).
+ *
+ * The spot marks come from a GeoJSON source whose tile is cut in MapLibre's
+ * workers, queued behind the ground map's tiles. With a GPU that takes 2-4 s.
+ * The CI runners draw WebGL in software (SwiftShader) on two parallel
+ * workers; measured locally under the same conditions it took 8-12 s, on
+ * the wind map longest (the field and particles share the main thread). The
+ * 5 s default made every spec that waits on a drawn spot flaky there. This is
+ * a wait for slow drawing, not a performance budget.
+ */
+export const SPOTS_DRAWN = { timeout: 20_000 };

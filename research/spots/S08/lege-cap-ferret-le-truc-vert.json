@@ -1,0 +1,276 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lege-cap-ferret-le-truc-vert",
+        "name": "Lège-Cap-Ferret – Le Truc Vert",
+        "region_slug": "gironde",
+        "location": [
+          -1.252145,
+          44.714778
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "school": {
+            "available": true,
+            "note": "La Surferie unterrichtet am Strand und vermietet Surfboards und Neoprenanzüge."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Le Truc Vert",
+            "Plage océane du Truc Vert",
+            "Cap Ferret / Le Truc Vert"
+          ],
+          "description": "Le Truc Vert liegt auf der Atlantikseite der Halbinsel von Lège-Cap-Ferret. West- bis Nordwestdünung trifft auf wandernde Sandbänke, sodass sich die Brechpunkte verlagern. Ostwind kann die Wellen vom Land her glätten. Der Zugang führt über die Waldstraße und einen Holzsteg durch die Dünen. Am Strand gibt es eine Surfschule und einen Verleih.",
+          "description_en": "Le Truc Vert lies on the Atlantic side of the Lège-Cap-Ferret peninsula. Westerly to north-westerly swell reaches shifting sandbanks, so the peaks move. An easterly wind can smooth the waves from the land. Access is via the forest road and a boardwalk through the dunes. There is a surf school and equipment hire at the beach.",
+          "safety_notice": "Zwischen den Sandbänken können kräftige Rückströmungen seewärts ziehen. Die Strandaufsicht ist saisonal. Vor dem Einstieg Strömungsrinnen, die aktuelle Markierung der Badezone und den Ausstieg prüfen.",
+          "safety_notice_en": "Strong rip currents can run seawards between the sandbanks. Lifeguard cover is seasonal. Before entering, check for rip channels, look for the current swimming-area markers and identify your exit."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "location",
+          "url": "https://www.ultimatefrance.com/surfing/south-west-france/cap-ferret",
+          "title": "Surfing in Cap Ferret – Le Truc Vert",
+          "publisher": "Ultimate France",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Sportbezogener Kartenpunkt im Brandungsbereich. Koordinaten der Sportanlagen-Gruppe liegen dagegen mehrere Kilometer landeinwärts.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ultimatefrance.com/surfing/south-west-france/cap-ferret",
+          "title": "Surfing in Cap Ferret – Le Truc Vert",
+          "publisher": "Ultimate France",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.ultimatefrance.com/surfing/south-west-france/cap-ferret",
+          "title": "Surfing in Cap Ferret – Le Truc Vert",
+          "publisher": "Ultimate France",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Kleine bis größere Wellen je nach Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.ultimatefrance.com/surfing/south-west-france/cap-ferret",
+          "title": "Surfing in Cap Ferret – Le Truc Vert",
+          "publisher": "Ultimate France",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Dokumentierter Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.ultimatefrance.com/surfing/south-west-france/cap-ferret",
+          "title": "Surfing in Cap Ferret – Le Truc Vert",
+          "publisher": "Ultimate France",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Exponierter Atlantik-Break mit mobilen Sandbänken und mehreren möglichen Brechpunkten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.ultimatefrance.com/surfing/south-west-france/cap-ferret",
+          "title": "Surfing in Cap Ferret – Le Truc Vert",
+          "publisher": "Ultimate France",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Dünung, Ostwind, mobile Bänke und Waldstraße.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.ultimatefrance.com/surfing/south-west-france/cap-ferret",
+          "title": "Surfing in Cap Ferret – Le Truc Vert",
+          "publisher": "Ultimate France",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Dünung, Ostwind, mobile Bänke und Waldstraße.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ultimatefrance.com/surfing/south-west-france/cap-ferret",
+          "title": "Surfing in Cap Ferret – Le Truc Vert",
+          "publisher": "Ultimate France",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Starke Strömungen am Surfspot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ultimatefrance.com/surfing/south-west-france/cap-ferret",
+          "title": "Surfing in Cap Ferret – Le Truc Vert",
+          "publisher": "Ultimate France",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Starke Strömungen am Surfspot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://www.lege-capferret.com/activite/plage-oceane-du-truc-vert/",
+          "title": "Plage océane du Truc Vert",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Eindeutiger Strandname Le Truc Vert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_slug",
+          "url": "https://www.lege-capferret.com/activite/plage-oceane-du-truc-vert/",
+          "title": "Plage océane du Truc Vert",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Lège-Cap-Ferret, Gironde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.lege-capferret.com/activite/plage-oceane-du-truc-vert/",
+          "title": "Plage océane du Truc Vert",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Atlantikseite der Halbinsel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.lege-capferret.com/activite/plage-oceane-du-truc-vert/",
+          "title": "Plage océane du Truc Vert",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Wellenreiten und Surfschulen am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.lege-capferret.com/activite/plage-oceane-du-truc-vert/",
+          "title": "Plage océane du Truc Vert",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Le Truc Vert auf der Halbinsel, eigener Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.lege-capferret.com/activite/plage-oceane-du-truc-vert/",
+          "title": "Plage océane du Truc Vert",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Holzsteg durch die Dünen und Surfschulen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.lege-capferret.com/activite/plage-oceane-du-truc-vert/",
+          "title": "Plage océane du Truc Vert",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Holzsteg durch die Dünen und Surfschulen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.lege-capferret.com/activite/plage-oceane-du-truc-vert/",
+          "title": "Plage océane du Truc Vert",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Saisonaler Rettungsposten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.lege-capferret.com/activite/plage-oceane-du-truc-vert/",
+          "title": "Plage océane du Truc Vert",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Saisonaler Rettungsposten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.gironde.gouv.fr/sites/default/files/contenu/telechargement/87514/658498/file/GUIDE%20PLAISANCE%20%20Livret%202026.pdf#page=23",
+          "title": "Guide plaisance 2026 – Lège Cap Ferret",
+          "publisher": "Préfecture de la Gironde",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Starke Strömungen an der Ozeanküste und saisonale Strandaufsicht am Truc Vert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.gironde.gouv.fr/sites/default/files/contenu/telechargement/87514/658498/file/GUIDE%20PLAISANCE%20%20Livret%202026.pdf#page=23",
+          "title": "Guide plaisance 2026 – Lège Cap Ferret",
+          "publisher": "Préfecture de la Gironde",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Starke Strömungen an der Ozeanküste und saisonale Strandaufsicht am Truc Vert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.glissevolution.com/meteo-guide-des-spots/truc-vert-lege-cap-ferret",
+          "title": "Guide Truc Vert",
+          "publisher": "GlissEvolution",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Rückströmungen in Baïnes als lokale Gefahr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.glissevolution.com/meteo-guide-des-spots/truc-vert-lege-cap-ferret",
+          "title": "Guide Truc Vert",
+          "publisher": "GlissEvolution",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Rückströmungen in Baïnes als lokale Gefahr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.lege-capferret.com/location/la-surferie/",
+          "title": "La Surferie",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "La Surferie an der Plage du Truc Vert mit Board- und Neoprenverleih.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.lege-capferret.com/location/la-surferie/",
+          "title": "La Surferie",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Unterricht und Verleih am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.lege-capferret.com/location/la-surferie/",
+          "title": "La Surferie",
+          "publisher": "Office de Tourisme Lège-Cap-Ferret",
+          "checked_at": "2026-12-05T16:26:13+01:00",
+          "note": "Unterricht und Verleih am Strand.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

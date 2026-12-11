@@ -5,12 +5,29 @@
     <meta name="referrer" content="no-referrer" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>surfwind data — Wind &amp; Welle</title>
+    <title>surfwind data</title>
     <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin />
     <link rel="preconnect" href="https://services.arcgisonline.com" crossorigin />
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Start the public Info request while the browser is still parsing HTML.
+      // Landing uses landing.html and is intentionally unaffected.
+      (() => {
+        const match = location.pathname.match(/^\/spot\/([^/]+)(?:\/(?:info|daten))?\/?$/);
+        if (!match) return;
+        let slug;
+        try { slug = decodeURIComponent(match[1]); } catch { return; }
+        const state = { slug, promise: null };
+        state.promise = fetch(`/api/spots/${encodeURIComponent(slug)}`, {
+          credentials: "omit",
+          cache: "no-store",
+          headers: { "Accept": "application/json" },
+        }).then((response) => response.ok ? response.json() : undefined).catch(() => undefined);
+        window.__SWD_INITIAL_SPOT__ = state;
+      })();
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

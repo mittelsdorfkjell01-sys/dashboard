@@ -93,6 +93,7 @@ def spot_id(client):
     s = client.post("/admin/spots", json={
         "name": f"Comm Spot {suffix}", "slug": f"comm-spot-{suffix}",
         "region_id": rid, "lat": 54.41, "lon": 10.22, "sports": ["kitesurf"],
+        "allow_duplicate": True,  # 2 km duplicate rule; not under test here
         "water_type": ["sea"], "bottom_type": ["sand"], "level": ["beginner"],
         "water_character": ["chop"],
         "editorial": {"description": "Test spot for automated coverage."},

@@ -20,25 +20,8 @@ frontend/test-results/
 playwright-report/
 frontend/playwright-report/
 
-# Generated screenshots and local review/export output
-.impeccable/review/
+# Generated review/export output
 frontend/exports/
-
-# Generated local code knowledge graph
-/graphify-out/
-
-# Machine-local assistant configuration
-.claude/settings.local.json
-
-# Local agent runtime output (instructions/configuration stay trackable)
-!/.codex/
-/.codex/*
-!/.codex/agents/
-!/.codex/agents/gear-researcher.md
-.codex-log/
-.codex/*.log
-.codex/*.err.log
-.codex/*-request-review.txt
 
 # Env — never commit real secrets. Only the *.example templates are tracked.
 .env

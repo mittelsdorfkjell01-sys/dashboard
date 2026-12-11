@@ -1,0 +1,388 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "tenerife-los-realejos-el-socorro",
+        "name": "Los Realejos – El Socorro",
+        "region_slug": "tenerife",
+        "location": [
+          -16.60353,
+          28.39392
+        ],
+        "facing": 351,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SE",
+          "S",
+          "SW"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Stellplätze an der Zufahrt oberhalb des Strandes."
+          },
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true,
+            "note": "Strandlokal laut amtlichem Strandprofil."
+          },
+          "school": {
+            "available": true,
+            "note": "Surf- und Bodyboardschule an der Playa de El Socorro, beim Ayuntamiento gelistet."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa de El Socorro (Los Realejos)",
+            "Playa del Socorro (Los Realejos)",
+            "El Socorro de Los Realejos"
+          ],
+          "description": "El Socorro liegt unter der Steilküste von Los Realejos an Teneriffas Nordseite. Dünung aus Westnordwest bis Nordost erreicht den schwarzen Sandstrand. Die Sandbänke bilden wechselnde linke und rechte Peaks mit steilen Flanken und teils hohlen Abschnitten. Wind aus südlichen Richtungen begünstigt die Wellenform. Der offizielle Surfführer nennt mittleren bis hohen Wasserstand und ganzjährige Nutzung. Vom Abzweig am Mirador de San Pedro führt eine Straße bis an den Strand. Dort gibt es Parkplatz, Duschen, Toiletten und ein Strandlokal.",
+          "description_en": "El Socorro sits below the cliffs of Los Realejos on Tenerife’s north coast. Swell from west-northwest through northeast reaches the black sand beach. The sandbanks shape shifting left and right peaks with steep faces and some hollow sections. Southerly winds favour the wave shape. The official surf guide lists mid to high tide and year-round surfing. A road from the turn-off by the Mirador de San Pedro leads down to the beach. There is parking, along with showers, toilets and a beach bar.",
+          "safety_notice": "Bei kräftiger Atlantikdünung mit starker Brandung und Strömung rechnen. Zwischen Sandabschnitten und am Strandrand liegen runde Steine. Vor dem Einstieg Wellenserien und Strömung vom Ufer aus beobachten. El Socorro wird viel von Surfenden und Bodyboardern genutzt. Bei vollen Peaks Abstand halten, auf Badende am Ufer achten und Strandflaggen und Hinweise der Rettungskräfte befolgen.",
+          "safety_notice_en": "Expect strong surf and currents when Atlantic swell builds. Rounded stones sit between sandy stretches and along the beach edges. Watch a few sets and check the currents from shore before entering. El Socorro is popular with surfers and bodyboarders. Give others space at busy peaks, watch for swimmers near shore, and follow beach flags and lifeguards’ advice.",
+          "usable_swell_directions": [
+            {
+              "min": 292.5,
+              "max": 360
+            },
+            {
+              "min": 0,
+              "max": 45
+            }
+          ],
+          "tide": "Der offizielle Surfführer nennt mittlere bis hohe Tide als günstiges Fenster."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Playa_de_El_Socorro.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_El_Socorro.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Javier1989canario",
+          "delivery": "hotlinked",
+          "width": 4320,
+          "height": 3240,
+          "focal": {
+            "x": 57,
+            "y": 47
+          },
+          "focal_mobile": {
+            "x": 63,
+            "y": 46
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:38:46+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Amtliches Strandprofil ordnet den Strand Los Realejos zu.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Strandname mit Gemeindezusatz zur Abgrenzung von Güímar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Atlantik an der Nordküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Vulkanischer Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Parken an der Strandzufahrt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Duschen sind im Strandprofil gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Toiletten in der Strandausstattung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Strandlokal in der Strandausstattung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Lage, Anfahrt und Strandausstattung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Location, road access and beach facilities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Behörde warnt vor Brandung und Strömung, Bade- und Surfnutzung am selben Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.webtenerife.com/que-visitar/playas/el-socorro/",
+          "title": "Playa de El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Authority warns of waves and currents. Swimmers and surfers use the same beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.608,28.391,-16.601,28.397&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Strandzugangs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Strandseitiger Zugang vor der Parkstraße, mit dem amtlichen Strandprofil abgeglichen. Der Planwert lag mehrere Kilometer zu weit südlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Geprüfter Surfspot in Los Realejos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Sand und Rundsteine.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Brechende Wellen, teils hohl und mit steiler Flanke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Surf mit hohlen Abschnitten und Wellenflanken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Süd, Südost und Südwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Inselführer nennt Intermediate bis Expert. Im Modell Advanced und Expert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Ganzjährige Norddünung, mehrere Peaks und Surf-Infrastruktur. Redaktionell als Worth a Trip eingestuft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Swellrichtungen, Links und Rechts, Wellenform, Tide und Ganzjahresbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Swell directions, lefts and rights, wave shape, tide and year-round surfing.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.usable_swell_directions",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Offiziell WNW, NW, N und NE. In zwei Winkelsektoren über Nord abgebildet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://www.webtenerife.it/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=48",
+          "title": "Tenerife No Limits – El Socorro",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Mittlere bis hohe Tide laut Inselführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://tideit.app/en/spots/spain/los-realejos-el-socorro",
+          "title": "Los Realejos – El Socorro",
+          "publisher": "Tide It",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Strand 351°, mit Luftbild plausibilisiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://guiasurfcanarias.com/playa/tf-socorro",
+          "title": "Surf en Playa del Socorro",
+          "publisher": "Guía Surf Canarias",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Links und Rechts verlagern sich mit den Sandbänken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://guiasurfcanarias.com/playa/tf-socorro",
+          "title": "Surf en Playa del Socorro",
+          "publisher": "Guía Surf Canarias",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Left and right peaks shift with the sandbars.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://losrealejos.es/colectivos/escuela-de-surf-socorro/",
+          "title": "Escuela de Surf Socorro",
+          "publisher": "Ayuntamiento de Los Realejos",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Kommunale Auflistung der Surfschule an der Playa.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://socorroclassic.com/el-socorro/",
+          "title": "El Socorro – Socorro Classic",
+          "publisher": "Socorro Classic",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Traditionell belegte intensive Nutzung durch Surf und Bodyboard.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://socorroclassic.com/el-socorro/",
+          "title": "El Socorro – Socorro Classic",
+          "publisher": "Socorro Classic",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Long-standing shared use by surfers and bodyboarders.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_El_Socorro.JPG",
+          "title": "Playa de El Socorro",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:39:41+01:00",
+          "note": "Historische Strandansicht Los Realejos. Javier1989canario, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

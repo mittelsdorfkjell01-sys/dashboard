@@ -34,6 +34,16 @@ describe("cluster focus (tap on a group)", () => {
     const focus = clusterFocus({ points, zoom: 5, maxZoom: 13, view, padding: 64 });
     expect(focus.zoom).toBeCloseTo(5 + Math.log2(2) + 0.5, 5);
   });
+
+  it("flies as close as a single-spot tap while the whole group fits", () => {
+    // Separation alone would stop near 7.1; the single-spot zoom asks for 11.
+    const near = clusterFocus({ points: [{ x: 400, y: 300 }, { x: 410, y: 300 }], zoom: 5, maxZoom: 13, closeZoom: 11, view, padding: 64 });
+    expect(near.zoom).toBe(11);
+    // A wide group stops where it still fits, short of the single-spot zoom.
+    const wide = clusterFocus({ points: [{ x: 100, y: 300 }, { x: 700, y: 300 }], zoom: 5, maxZoom: 13, closeZoom: 11, view, padding: 64 });
+    expect(wide.zoom).toBeLessThan(11);
+    expect(600 * 2 ** (wide.zoom - 5)).toBeLessThanOrEqual(view.width - 2 * 64 + 1e-6);
+  });
 });
 
 describe("house easing", () => {

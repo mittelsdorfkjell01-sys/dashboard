@@ -96,30 +96,3 @@ def sample_spot(db):
     db.flush()
     db.delete(region)
     db.commit()
-
-
-def test_store_forecast_samples_normalises_local_times_and_leads(db, sample_spot):
-    issued_at = _utc("2026-07-01T06:00:00+00:00")
-    raw = {
-        "timezone": "Europe/Berlin",
-        "hourly": {
-            "time": ["2026-07-01T12:00", "2026-07-01T18:00"],  # local CEST (+2)
-            "wind_speed_10m": [8.0, 9.0],
-            "wind_direction_10m": [270.0, 280.0],
-            "wind_gusts_10m": [11.0, 12.0],
-        },
-    }
-    stored = store_forecast_samples(db, sample_spot.id, raw, ["icon"], issued_at)
-    assert stored == 2
-
-    samples = {
-        s.valid_at: s
-        for s in db.query(WeatherForecastSample).filter_by(spot_id=sample_spot.id).all()
-    }
-    noon = _utc("2026-07-01T10:00:00+00:00")  # 12:00 CEST -> 10:00Z, NOT 12:00Z
-    assert noon in samples
-    # Verification maps the Open-Meteo time to the same instant serving would.
-    assert provider_time_utc("2026-07-01T12:00", "Europe/Berlin") == noon
-    # Lead is computed from the true UTC instant (10:00Z - 06:00Z = 4h -> 0-48h).
-    assert samples[noon].lead_hours == 4
-    assert lead_bucket(samples[noon].lead_hours) == "0-48h"

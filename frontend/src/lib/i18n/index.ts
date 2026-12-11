@@ -46,6 +46,13 @@ export function preferredLocale(): Locale {
 }
 const startupLocale: Locale = isAdminPath() ? DEFAULT_LOCALE : preferredLocale();
 
+function updateDocumentTitle(locale: Locale): void {
+  if (typeof document === "undefined") return;
+  document.title = locale === "en"
+    ? "surfwind data · Wind & waves"
+    : "surfwind data · Wind & Welle";
+}
+
 export const resources = { de: { translation: de }, en: { translation: en } } as const;
 
 void i18next.use(initReactI18next).init({
@@ -66,10 +73,12 @@ void i18next.use(initReactI18next).init({
 
 // Node-environment unit tests load this module without a DOM.
 if (typeof document !== "undefined") document.documentElement.lang = startupLocale;
+updateDocumentTitle(startupLocale);
 
 i18next.on("languageChanged", (language) => {
   const locale: Locale = language === "en" ? "en" : "de";
   if (typeof document !== "undefined") document.documentElement.lang = locale;
+  updateDocumentTitle(locale);
   // Entering the admin switches to German for the visit only; the reader's
   // own choice for the public site stays saved.
   if (isAdminPath()) return;

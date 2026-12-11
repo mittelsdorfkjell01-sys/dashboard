@@ -1,0 +1,325 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "basque-country",
+        "sports": [
+          "surf"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "basque-plentzia-beach",
+        "name": "Plentzia – Playa de Plentzia",
+        "location": [
+          -2.9453349,
+          43.4103276
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "level": [
+          "beginner"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am Revier. Gebühren und Sommerregelungen offen."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche und barrierefreie Strandtoiletten."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut amtlichem Strandprofil."
+          },
+          "changing": {
+            "available": true,
+            "note": "Umkleiden laut amtlichem Strandprofil."
+          },
+          "food": {
+            "available": true,
+            "note": "Strandgastronomie laut amtlichem Strandprofil."
+          },
+          "school": {
+            "available": true,
+            "note": "Cabo Billano Surf Eskola am Paseo de Ondarreta."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Plentzia",
+            "Playa de Plentzia",
+            "Plentziako hondartza",
+            "Plencia"
+          ],
+          "description": "Die Bucht von Plentzia schützt den Sandstrand teilweise vor der offenen Biskaya. Bei kräftiger Dünung draußen formt sich innen eine lange, gut manövrierbare Linke. Das macht Plentzia zu einem Ausweichspot für erste Fahrten oder Longboards, wenn offene Strände zu viel Seegang bekommen. Der Zugang führt vom Paseo de Ondarreta auf den Sand.",
+          "safety_notice": "Der Surfeinstieg liegt am Sandstrand. Westlich davon trennen eine Mole und eine Fahrrinne die Bucht von der Butroe-Mündung. Abstand zur Mole halten und die Fahrrinne für Boote freihalten. Der Strand ist gut besucht. Flaggen, markierte Badezonen und Hinweise der Aufsicht beachten."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Plencia_-_playa.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Zarateman",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plencia_-_playa.jpg",
+          "retrieved_at": "2026-12-03T16:53:46+01:00",
+          "delivery": "hotlinked",
+          "width": 1280,
+          "height": 960,
+          "focal": {
+            "x": 53,
+            "y": 56
+          },
+          "focal_mobile": {
+            "x": 56,
+            "y": 55
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.classification",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.changing",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-plentzia/",
+          "title": "Playa de Plentzia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Angaben zum frequentierten Strand, den Einrichtungen und der langen Linken als Alternative bei kräftigem Seegang draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/1435735508",
+          "title": "Strandsteg an der Playa de Plentzia",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Strandseitiges Ende des kartierten Stegs an der Promenade bei 43.4103276, −2.9453349.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.euskadi.eus/equipamiento/zona-surf-plentzia/zona-surf-plentzia-zona-surf/131519501/web01-a2kijoko/es/",
+          "title": "Zona de Surf Plentzia",
+          "publisher": "Gobierno Vasco",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Sportflächenregister führt den Sandstrand am Paseo de Ondarreta auf. Der Einstieg liegt unmittelbar bei der ausgewiesenen Surfzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.euskadi.eus/equipamiento/zona-surf-plentzia/zona-surf-plentzia-zona-surf/131519501/web01-a2kijoko/es/",
+          "title": "Zona de Surf Plentzia",
+          "publisher": "Gobierno Vasco",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Sportflächenregister führt den Sandstrand am Paseo de Ondarreta auf. Der Einstieg liegt unmittelbar bei der ausgewiesenen Surfzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.euskadi.eus/equipamiento/zona-surf-plentzia/zona-surf-plentzia-zona-surf/131519501/web01-a2kijoko/es/",
+          "title": "Zona de Surf Plentzia",
+          "publisher": "Gobierno Vasco",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Sportflächenregister führt den Sandstrand am Paseo de Ondarreta auf. Der Einstieg liegt unmittelbar bei der ausgewiesenen Surfzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/eu_def/adjuntos/2023_09_Plentzia.pdf#page=1",
+          "title": "Badeprofil Plentzia",
+          "publisher": "Agencia Vasca del Agua / AZTI",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Belegt Nordwestschutz, Sandstrand, Butroe-Mündung und westlichen Trennwellenbrecher. Die im Bild sichtbare Molenlinie und die offene Bucht wurden gegen die amtliche Karte geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/eu_def/adjuntos/2023_09_Plentzia.pdf#page=1",
+          "title": "Badeprofil Plentzia",
+          "publisher": "Agencia Vasca del Agua / AZTI",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Belegt Nordwestschutz, Sandstrand, Butroe-Mündung und westlichen Trennwellenbrecher. Die im Bild sichtbare Molenlinie und die offene Bucht wurden gegen die amtliche Karte geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/eu_def/adjuntos/2023_09_Plentzia.pdf#page=1",
+          "title": "Badeprofil Plentzia",
+          "publisher": "Agencia Vasca del Agua / AZTI",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Belegt Nordwestschutz, Sandstrand, Butroe-Mündung und westlichen Trennwellenbrecher. Die im Bild sichtbare Molenlinie und die offene Bucht wurden gegen die amtliche Karte geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://turismo.euskadi.eus/es/surf-euskadi/",
+          "title": "Surfing Euskadi – Plentzia / Gorliz",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Geschützte Bucht für Einsteiger und Longboards, Ausweichmöglichkeit bei starkem Seegang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://turismo.euskadi.eus/es/surf-euskadi/",
+          "title": "Surfing Euskadi – Plentzia / Gorliz",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Geschützte Bucht für Einsteiger und Longboards, Ausweichmöglichkeit bei starkem Seegang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://turismo.euskadi.eus/es/surf-euskadi/",
+          "title": "Surfing Euskadi – Plentzia / Gorliz",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Geschützte Bucht für Einsteiger und Longboards, Ausweichmöglichkeit bei starkem Seegang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.euskadi.eus/contenidos/anuncio_tablon/dpmt_anun_harrobia_plentzia/es_def/adjuntos/INFORMACIoN-SOLICITUD-ACTIVIDADES-GORLIZ-2025-HARROBIA-IKASTOLA_signed.pdf#page=4",
+          "title": "Karte Zugang und Fahrrinne in der Bucht",
+          "publisher": "Harrobia Ikastola / Gobierno Vasco",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Der Nutzungsantrag 2025 kartiert die Fahrrinne getrennt vom Strandzugang. Keine Ableitung aktueller Sportzonen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://turismo.euskadi.eus/es/turismo-activo/cabo-billano-surf-eskola/webtur00-content/es/",
+          "title": "Cabo Billano Surf Eskola",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Surfschule am Paseo de Ondarreta.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plencia_-_playa.jpg",
+          "title": "Plencia – playa.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Zarateman, CC0 1.0. Vorschau geprüft. Aufnahme zeigt Sandstrand der Playa de Plentzia, linke Mole und das gegenüberliegende Kap aus Sicht des Strands.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Plencia_-_playa.jpg",
+          "title": "Plencia – playa.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Zarateman, CC0 1.0. Vorschau geprüft. Aufnahme zeigt Sandstrand der Playa de Plentzia, linke Mole und das gegenüberliegende Kap aus Sicht des Strands.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Plencia_-_playa.jpg",
+          "title": "Plencia – playa.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Zarateman, CC0 1.0. Vorschau geprüft. Aufnahme zeigt Sandstrand der Playa de Plentzia, linke Mole und das gegenüberliegende Kap aus Sicht des Strands.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

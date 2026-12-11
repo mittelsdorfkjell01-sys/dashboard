@@ -1,0 +1,360 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cantabria-loredo-isla-santa-marina",
+        "name": "Loredo – Isla de Santa Marina",
+        "region_slug": "cantabria",
+        "location": [
+          -3.72544,
+          43.46871
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "E",
+          "SE"
+        ],
+        "level": [
+          "expert"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz Playa de Loredo beim Campingplatz Derby. Entlang der Küste zu Fuß zum Mirador Los Tranquilos."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Isla Santa Marina",
+            "La Isla",
+            "Isla de los Jorganes",
+            "Derecha de Santa Marina"
+          ],
+          "description": "Vor Loredo liegt das Felsriff der Isla de Santa Marina. Kräftige Nordwestdünung baut an der Insel eine lange rechte Welle auf. Auf der Ostseite gibt es eine gesonderte Linke. Östlicher bis südöstlicher Wind kommt für die Rechte vom Land. Die Welle läuft vor allem bei größeren Dünungen im Herbst und Winter. Die Surf-Föderation nennt die Playa de Los Tranquilos als Ausgangspunkt zum Rauspaddeln. Vom Parkplatz an der Playa de Loredo führt der Küstenweg zum Mirador und hinunter zur Bucht.",
+          "description_en": "The rocky reef of Isla de Santa Marina lies off Loredo. Powerful northwest swell produces a long right-hander at the island. There is a separate left on the eastern side. Easterly to southeasterly winds blow offshore for the right. The wave mainly breaks in larger autumn and winter swells. The surf federation identifies Playa de Los Tranquilos as the starting point for the paddle out. From the car park at Playa de Loredo, the coastal path leads to the viewpoint and down to the cove.",
+          "safety_notice": "Die Welle bricht über flachen Felsplatten. Starke Dünung und Strömung können die Passage zwischen Festland und Insel sowie das Zurückpaddeln erschweren. Bei guten Bedingungen kann es an der Rechten voll werden. Bei Hochwasser bleibt in Los Tranquilos wenig Sand für den Ausstieg. Vor dem Rauspaddeln Wellenserien, Strömung und Rückweg zur Bucht beobachten.",
+          "safety_notice_en": "The wave breaks over shallow rock shelves. Strong swell and currents can make the passage between the mainland and the island, and the paddle back, difficult. The right-hander can get crowded in good conditions. At high tide, little sand remains for landing at Los Tranquilos. Watch the sets and current and check the return route to the cove before paddling out."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Isla_Santa_Marina_01.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Isla_Santa_Marina_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Fotografía: Luis Fermín Turiel / WikimediaCommons",
+          "delivery": "hotlinked",
+          "width": 4819,
+          "height": 3739,
+          "focal": {
+            "x": 50,
+            "y": 45
+          },
+          "focal_mobile": {
+            "x": 48,
+            "y": 46
+          },
+          "retrieved_at": "2026-12-04T16:20:00+01:00",
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.federacioncantabradesurf.com/10-cosas-que-debes-saber-sobre-el-santa-marina-challenge/",
+          "title": "Surf-Föderation zum Santa Marina Challenge",
+          "publisher": "Federación Cántabra de Surf",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Offizieller Name des Wettbewerbs und der Insel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.federacioncantabradesurf.com/10-cosas-que-debes-saber-sobre-el-santa-marina-challenge/",
+          "title": "Surf-Föderation zum Santa Marina Challenge",
+          "publisher": "Federación Cántabra de Surf",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Jorganes ist ein Alternativname der Insel, Derecha de Santa Marina der Name der Hauptwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.federacioncantabradesurf.com/10-cosas-que-debes-saber-sobre-el-santa-marina-challenge/",
+          "title": "Surf-Föderation zum Santa Marina Challenge",
+          "publisher": "Federación Cántabra de Surf",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Playa de Los Tranquilos ist der Ausgangspunkt für den Paddle-out.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.federacioncantabradesurf.com/10-cosas-que-debes-saber-sobre-el-santa-marina-challenge/",
+          "title": "Surf-Föderation zum Santa Marina Challenge",
+          "publisher": "Federación Cántabra de Surf",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Wettkampf auf der rechten Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.federacioncantabradesurf.com/10-cosas-que-debes-saber-sobre-el-santa-marina-challenge/",
+          "title": "Surf-Föderation zum Santa Marina Challenge",
+          "publisher": "Federación Cántabra de Surf",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Surf-Wettkampf auf der rechten Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.federacioncantabradesurf.com/10-cosas-que-debes-saber-sobre-el-santa-marina-challenge/",
+          "title": "Surf-Föderation zum Santa Marina Challenge",
+          "publisher": "Federación Cántabra de Surf",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Eigenständige NW-Rechte vor der Küste und erprobte Wettkampfwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.federacioncantabradesurf.com/10-cosas-que-debes-saber-sobre-el-santa-marina-challenge/",
+          "title": "Surf-Föderation zum Santa Marina Challenge",
+          "publisher": "Federación Cántabra de Surf",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Parkplatz beim Camping Derby mit Fußweg zum Mirador.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.federacioncantabradesurf.com/10-cosas-que-debes-saber-sobre-el-santa-marina-challenge/",
+          "title": "Surf-Föderation zum Santa Marina Challenge",
+          "publisher": "Federación Cántabra de Surf",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Rechte sowie Zustieg über Los Tranquilos bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.federacioncantabradesurf.com/10-cosas-que-debes-saber-sobre-el-santa-marina-challenge/",
+          "title": "Surf-Föderation zum Santa Marina Challenge",
+          "publisher": "Federación Cántabra de Surf",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "The federation identifies the right-hander and the paddle-out from Los Tranquilos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.730,43.466,-3.721,43.471&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "Orthofoto Los Tranquilos und Meerenge",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Punkt am Übergang vom Weg unter dem Mirador zum Sand von Los Tranquilos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.730,43.466,-3.721,43.471&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "Orthofoto Los Tranquilos und Meerenge",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Felsplatten in der Passage zum Inselriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.730,43.466,-3.721,43.471&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "Orthofoto Los Tranquilos und Meerenge",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Kantabrische Küste am Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/santa-marina",
+          "title": "Profil der Santa Marina",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Riff aus Fels; Sand und Fels in der Passage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/santa-marina",
+          "title": "Profil der Santa Marina",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Große, kräftige Nordwestdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/santa-marina",
+          "title": "Profil der Santa Marina",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Unter anderem E und SE.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/santa-marina",
+          "title": "Profil der Santa Marina",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Hohes Können für die häufig kräftige Riffwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/santa-marina",
+          "title": "Profil der Santa Marina",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Lange Rechte bei NW-Dünung. E und SE im empfohlenen Windsektor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/santa-marina",
+          "title": "Profil der Santa Marina",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Long right-hander in northwest swell, with easterly and southeasterly winds listed.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/santa-marina",
+          "title": "Profil der Santa Marina",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Felsgrund und hohe Auslastung bei passenden Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/cantabria/santa-marina",
+          "title": "Profil der Santa Marina",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Rocky bottom and crowds in good conditions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.watsaysurfschool.com/hacer-surf-en-invierno-en-cantabria/",
+          "title": "Lokaler Surfbericht zur Winterdünung",
+          "publisher": "Watsay Surf School",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Unterscheidet die Rechte und die eigenständige Linke auf der Ostseite. Winterdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.watsaysurfschool.com/hacer-surf-en-invierno-en-cantabria/",
+          "title": "Lokaler Surfbericht zur Winterdünung",
+          "publisher": "Watsay Surf School",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Distinguishes the main right from the separate east-side left and describes winter swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.watsaysurfschool.com/hacer-surf-en-invierno-en-cantabria/",
+          "title": "Lokaler Surfbericht zur Winterdünung",
+          "publisher": "Watsay Surf School",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Felsiger Zugang und kräftige Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.watsaysurfschool.com/hacer-surf-en-invierno-en-cantabria/",
+          "title": "Lokaler Surfbericht zur Winterdünung",
+          "publisher": "Watsay Surf School",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Rocky approach and strong surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.wavesafari.com/isla-santa-marina/",
+          "title": "Surfrevierführer mit Paddelstrecke",
+          "publisher": "Wave Safari",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Riff und Strömung bei stärkerer Dünung während der Querung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.wavesafari.com/isla-santa-marina/",
+          "title": "Surfrevierführer mit Paddelstrecke",
+          "publisher": "Wave Safari",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Reef and currents across the channel in stronger swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surfatodacosta.es/wp-content/uploads/sites/4/2018/04/Revista_RAM_2020_digital2-1.pdf#page=24",
+          "title": "Strandzugang über Mirador Los Tranquilos",
+          "publisher": "Municipio de Ribamontán al Mar",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Zugang vom Mirador zur Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surfatodacosta.es/wp-content/uploads/sites/4/2018/04/Revista_RAM_2020_digital2-1.pdf#page=24",
+          "title": "Strandzugang über Mirador Los Tranquilos",
+          "publisher": "Municipio de Ribamontán al Mar",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "The viewpoint gives access to the cove.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surfatodacosta.es/wp-content/uploads/sites/4/2018/04/Revista_RAM_2020_digital2-1.pdf#page=24",
+          "title": "Strandzugang über Mirador Los Tranquilos",
+          "publisher": "Municipio de Ribamontán al Mar",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Abhängigkeit des Fußzugangs von der Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surfatodacosta.es/wp-content/uploads/sites/4/2018/04/Revista_RAM_2020_digital2-1.pdf#page=24",
+          "title": "Strandzugang über Mirador Los Tranquilos",
+          "publisher": "Municipio de Ribamontán al Mar",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Tide affects access to the cove.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Isla_Santa_Marina_01.jpg",
+          "title": "Verortetes Foto der Isla de Santa Marina",
+          "publisher": "Wikimedia Commons / Luis Fermín Turiel",
+          "checked_at": "2026-12-04T16:20:00+01:00",
+          "note": "Motiv und Kameraposition stimmen. Lizenz CC BY-SA 4.0, vom Urheber gewünschte Namensnennung übernommen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

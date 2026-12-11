@@ -13,7 +13,7 @@ import { t } from "i18next";
  */
 export default function SimilarRegions({
   region,
-  limit = 4,
+  limit = 5,
 }: {
   region: RegionInfo;
   limit?: number;
@@ -59,7 +59,9 @@ export default function SimilarRegions({
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4">
+      {/* The spot grid of the region page above (2026-12-06): region tiles as
+          large as spot tiles, five to a row on desktop. */}
+      <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5">
         {ranked.map(({ r, list }) => (
           <RegionTile
             key={r.slug}

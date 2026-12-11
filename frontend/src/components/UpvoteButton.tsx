@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { ApiError, setCommentUpvote } from "../lib/api";
@@ -14,10 +14,17 @@ export default function UpvoteButton({ kind, id, count, active, stacked = false 
   const [pressed, setPressed] = useState(active);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
-  // A short pop on the arrow when the vote lands. The count already changes
-  // instantly; this is the part that makes the tap feel answered rather than
-  // merely recorded. Cleared on a timer so a second tap can play it again.
+  // The arrow lifts 2px when the vote lands (no scale, no overshoot: the
+  // house curve). The count already changes instantly and rolls in from
+  // below; together they make the tap feel answered rather than recorded.
   const [popping, setPopping] = useState(false);
+
+  // A refusal shows one factual line that leaves on its own.
+  useEffect(() => {
+    if (!error) return;
+    const timer = window.setTimeout(() => setError(""), 5000);
+    return () => window.clearTimeout(timer);
+  }, [error]);
 
   const toggle = async () => {
     if (!user) {
@@ -31,7 +38,7 @@ export default function UpvoteButton({ kind, id, count, active, stacked = false 
     setValue(Math.max(0, value + (next ? 1 : -1)));
     if (next) {
       setPopping(true);
-      window.setTimeout(() => setPopping(false), 220);
+      window.setTimeout(() => setPopping(false), 300);
     }
     setBusy(true);
     setError("");
@@ -48,14 +55,14 @@ export default function UpvoteButton({ kind, id, count, active, stacked = false 
     }
   };
 
-  return <span className="inline-flex items-center gap-1.5">
-    <button type="button" aria-pressed={pressed} disabled={busy} onClick={toggle} className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-card text-caption ${stacked ? "flex-col gap-0.5 px-1 py-1" : "gap-1.5 px-2"} font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${pressed ? "text-accent" : "text-muted hover:text-ink"}`}>
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" className={`transition-transform duration-base motion-reduce:transition-none ${popping ? "-translate-y-0.5 scale-125" : ""}`}><path d="m5 9 5-5 5 5M10 4v12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+  return <span className="relative inline-flex items-center gap-1.5">
+    <button type="button" aria-pressed={pressed} aria-busy={busy} onClick={() => void toggle()} className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-card text-caption ${stacked ? "flex-col gap-0.5 px-1 py-1" : "gap-1.5 px-2"} font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${pressed ? "text-accent" : "text-muted hover:text-ink"}`}>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" className={`transition-transform duration-slow motion-reduce:transition-none ${popping ? "-translate-y-0.5" : ""}`}><path d="m5 9 5-5 5 5M10 4v12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
       {/* No "0". A row of zeroes reads as an empty form; the arrow alone
           is an invitation, and the number appears once there is one. */}
-      {value > 0 && <span>{value}</span>}
+      {value > 0 && <span key={value} className="swd-count-in">{value}</span>}
       <span className="sr-only">{value === 1 ? "1 Upvote" : `${value} Upvotes`}</span>
     </button>
-    {error && <span role="alert" className="sr-only">{error}</span>}
+    {error && <span role="alert" className="swd-drop-in absolute right-0 top-full z-10 mt-1 w-44 rounded-card bg-danger-bg p-2 text-caption text-danger">{error}</span>}
   </span>;
 }

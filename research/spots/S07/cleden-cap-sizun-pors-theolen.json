@@ -1,0 +1,253 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "bretagne",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "slug": "cleden-cap-sizun-pors-theolen",
+        "name": "Cléden-Cap-Sizun – Pors Théolen",
+        "location": [
+          -4.671421,
+          48.0607
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "editorial": {
+          "aliases": [
+            "Pors Théolen",
+            "Porz Théolen",
+            "Pors Theolen",
+            "Plage de Théolen"
+          ],
+          "description": "Pors Théolen ist eine kleine Bucht unter den Klippen an der Nordküste des Cap Sizun. Nordwestliche Dünung kann in die Bucht einlaufen. Bei Ebbe liegt ein Sandabschnitt frei. Eine schmale Straße durch das Tal führt zur alten Sliprampe.",
+          "description_en": "Pors Théolen is a small cove beneath the cliffs on the north coast of Cap Sizun. North-westerly swell can reach the cove. A stretch of sand is exposed at low tide. A narrow road through the valley leads to the old slipway.",
+          "safety_notice": "An Ein- und Ausstieg liegen Felsen und Kies. Bei niedriger Tide kann ein Teil des Wracks der Premier sichtbar werden. Abstand zur Sliprampe halten, wenn dort Boote ins Wasser gelassen werden. Vor dem Einstieg Brandung und Rückweg aus der kleinen Bucht prüfen.",
+          "safety_notice_en": "Rocks and pebbles lie at the entry and exit. Part of the wreck of the Premier can become visible at low tide. Keep clear of the slipway while boats are launching. Check the surf and your exit from the small cove before entering."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Baie_Th%C3%A9olen.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Baie_Th%C3%A9olen.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Berrucomons",
+          "delivery": "hotlinked",
+          "width": 6976,
+          "height": 1988,
+          "focal": {
+            "x": 27,
+            "y": 43
+          },
+          "focal_mobile": {
+            "x": 22,
+            "y": 44
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:18:29+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://musee-maritime.fr/pors-theolen/",
+          "title": "Pors Théolen",
+          "publisher": "Musée maritime du Cap Sizun",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Benannter Port an der Küste von Cléden-Cap-Sizun.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://musee-maritime.fr/pors-theolen/",
+          "title": "Pors Théolen",
+          "publisher": "Musée maritime du Cap Sizun",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Atlantikküste des Cap Sizun.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://musee-maritime.fr/pors-theolen/",
+          "title": "Pors Théolen",
+          "publisher": "Musée maritime du Cap Sizun",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Bucht und ehemaliger Hafen mit Rampe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://musee-maritime.fr/pors-theolen/",
+          "title": "Pors Théolen",
+          "publisher": "Musée maritime du Cap Sizun",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Bucht und ehemaliger Hafen mit Rampe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://musee-maritime.fr/pors-theolen/",
+          "title": "Pors Théolen",
+          "publisher": "Musée maritime du Cap Sizun",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Felsen im Wasser und Zugang für Boote.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://musee-maritime.fr/pors-theolen/",
+          "title": "Pors Théolen",
+          "publisher": "Musée maritime du Cap Sizun",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Felsen im Wasser und Zugang für Boote.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.cleden-cap-sizun.com/ccs,plage-de-theolen.html",
+          "title": "Pors Théolen",
+          "publisher": "Cléden-Cap-Sizun, lokale Chronik",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "GPS 48.060700, −4.671421. Repräsentativer Strandpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.cleden-cap-sizun.com/ccs,plage-de-theolen.html",
+          "title": "Pors Théolen",
+          "publisher": "Cléden-Cap-Sizun, lokale Chronik",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Sand und Felsen im Uferbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.cleden-cap-sizun.com/ccs,plage-de-theolen.html",
+          "title": "Pors Théolen",
+          "publisher": "Cléden-Cap-Sizun, lokale Chronik",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Pors und Porz Théolen sowie Plage de Théolen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.cleden-cap-sizun.com/ccs,plage-de-theolen.html",
+          "title": "Pors Théolen",
+          "publisher": "Cléden-Cap-Sizun, lokale Chronik",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Schmale Talstraße, Sand bei Ebbe und alte Sliprampe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.cleden-cap-sizun.com/ccs,plage-de-theolen.html",
+          "title": "Pors Théolen",
+          "publisher": "Cléden-Cap-Sizun, lokale Chronik",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Schmale Talstraße, Sand bei Ebbe und alte Sliprampe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.cleden-cap-sizun.com/ccs,plage-de-theolen.html",
+          "title": "Pors Théolen",
+          "publisher": "Cléden-Cap-Sizun, lokale Chronik",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Reste der Premier bei niedriger Tide; Sliprampe zur Bootswasserung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.cleden-cap-sizun.com/ccs,plage-de-theolen.html",
+          "title": "Pors Théolen",
+          "publisher": "Cléden-Cap-Sizun, lokale Chronik",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Reste der Premier bei niedriger Tide; Sliprampe zur Bootswasserung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://wannasurf.com/spot/Europe/France/Brittany_South/pors_theolen/index.html",
+          "title": "Pors Theolen",
+          "publisher": "WannaSurf",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Konkreter Surfspot in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://wannasurf.com/spot/Europe/France/Brittany_South/pors_theolen/index.html",
+          "title": "Pors Theolen",
+          "publisher": "WannaSurf",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/cleden-pors-theolen",
+          "title": "Pors Théolen",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Für die Bucht beschriebene Dünung aus Nordwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/cleden-pors-theolen",
+          "title": "Pors Théolen",
+          "publisher": "Surf Cams",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Für die Bucht beschriebene Dünung aus Nordwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://hoanalu.ai/pors-theolen.html",
+          "title": "Pors Théolen",
+          "publisher": "Hoanalu",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Steine und Kies am Zugang. Felsen unabhängig vom maritimen Museum bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://hoanalu.ai/pors-theolen.html",
+          "title": "Pors Théolen",
+          "publisher": "Hoanalu",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Steine und Kies am Zugang. Felsen unabhängig vom maritimen Museum bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Baie_Th%C3%A9olen.JPG",
+          "title": "Baie Théolen",
+          "publisher": "Wikimedia Commons / Berrucomons",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Panorama der nachweislich richtigen Felsbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Baie_Th%C3%A9olen.JPG",
+          "title": "Baie Théolen",
+          "publisher": "Wikimedia Commons / Berrucomons",
+          "checked_at": "2026-12-05T03:19:35+01:00",
+          "note": "Freigabe unter CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

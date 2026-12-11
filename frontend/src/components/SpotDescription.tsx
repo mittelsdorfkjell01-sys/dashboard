@@ -76,15 +76,19 @@ export default function SpotDescription({
 
   return (
     <div
+      // Collapsed on desktop the block takes its natural height and only
+      // shrinks (clipping with the fade) when the text would crowd out the
+      // action row's zone below it (2026-12-06: the actions sit centred
+      // between the text's end and the gallery's foot, see SpotDetail).
       className={`mt-5 sm:mt-8 ${
-        expanded ? "" : "lg:flex lg:min-h-0 lg:flex-1 lg:flex-col"
+        expanded ? "" : "lg:flex lg:min-h-0 lg:shrink lg:flex-col"
       }`}
     >
       {/* Collapsed to three lines — enough to place the spot, short enough
           that the column stays calm. The last line fades into the page so the
           cut reads as "there is more" rather than as a hard crop; the fade is
           decorative and never covers the toggle. */}
-      <div ref={boxRef} className={`relative ${expanded ? "" : "lg:min-h-0 lg:flex-1"}`}>
+      <div ref={boxRef} className={`relative ${expanded ? "" : "lg:min-h-0 lg:shrink"}`}>
         <p
           ref={ref}
           className={`max-w-measure text-ui leading-relaxed text-ink-soft ${

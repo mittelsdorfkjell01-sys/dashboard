@@ -1,0 +1,376 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "mallorca-arenal-sa-rapita",
+        "name": "Sa Ràpita – S’Arenal",
+        "region_slug": "mallorca",
+        "location": [
+          2.95597,
+          39.36257
+        ],
+        "facing": 210,
+        "sports": [
+          "kitesurf",
+          "windsurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "best_wind_directions": [
+          "S",
+          "SSW",
+          "SW"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Gebührenpflichtiger Parkplatz am Strandzugang beim Club Nàutic."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Toiletten in der amtlichen Strandausstattung aufgeführt."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Sa Ràpita",
+            "S’Arenal de sa Ràpita",
+            "Playa del Arenal de la Rápita"
+          ],
+          "description": "S’Arenal beginnt an der Marina von Sa Ràpita und zieht sich auf Mallorcas Südküste bis Ses Covetes. Der Strand öffnet sich nach Südsüdwesten. Über dem flachen Sandgrund bleibt das Wasser oft glatt, bei mehr Wind entsteht kurzer Kabbel. Von Frühjahr bis Herbst kann sich thermischer Süd- bis Südwestwind aufbauen. Der westliche Zugang führt am Club Nàutic auf den Sand. Dort gibt es einen gebührenpflichtigen Parkplatz. Die Nutzung des Zugangs richtet sich nach der Saison und der örtlichen Betonnung.",
+          "description_en": "S’Arenal starts by Sa Ràpita’s marina and runs along Mallorca’s south coast to Ses Covetes. The beach faces south-southwest. The water is often smooth over the shallow sand, with short chop as the wind strengthens. Thermal winds from south to southwest can develop from spring to autumn. The western approach reaches the sand beside the yacht club. There is a paid car park there. Water access depends on the season and the local buoy markers.",
+          "safety_notice": "Nord- und Nordostwind wehen ablandig. Die Hafeneinfahrt und den Ankerschwerpunkt östlich bis südöstlich der Mole wegen Bootsverkehr meiden. In der Badesaison nur einen freigegebenen, markierten Zugang nutzen und außerhalb der Badezone fahren. Bei fehlender Freigabe am Strand bleiben. Im Naturpark das Material auf dem Strand vorbereiten und die geschützten Dünen freihalten.",
+          "safety_notice_en": "North and northeast winds blow offshore. Stay clear of boat traffic at the marina entrance and in the anchorage east to southeast of the breakwater. During the bathing season only use an authorised, marked access route and ride outside the swimming area. Stay ashore if access is unconfirmed. Rig on the beach within the natural park and keep clear of the protected dunes."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Westlicher Sandzugang am Club Nàutic. Marker zeigt den Strandzugang. Saisonale Betonnung und Freigabe vor Ort prüfen.",
+            "hazards": "Ablandiger Wind aus Nord bis Nordost, Badezone, Bootsverkehr und Ankerbereich an der Marina.",
+            "local_rules": "Art. 80 des Decret 27/2023 erlaubt Kitesurfen außerhalb von Badezonen. Im Sommer autorisierte Ein- und Ausfahrten nutzen. In der Nebensaison oder ohne Betonnung bezeichnet Art. 80 einen 100-m-Streifen am Ortsrand für die Ein- und Ausfahrt. Genaue Lage und aktuelle Freigabe lokal prüfen."
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Westlicher Sandzugang am Club Nàutic. Freigabe und Betonnung vor Ort prüfen.",
+            "hazards": "Ablandiger Wind aus Nord bis Nordost, Badezone und Bootsverkehr an der Marina."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Sa_R%C3%A0pita_Luftbild_01.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Sa_R%C3%A0pita_Luftbild_01.JPG",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "Olaf Tausch",
+          "delivery": "hotlinked",
+          "width": 4408,
+          "height": 3306,
+          "focal": {
+            "x": 66,
+            "y": 75
+          },
+          "focal_mobile": {
+            "x": 68,
+            "y": 79
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:29:11+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Amtliches Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Sa Ràpita und S’Arenal de sa Ràpita.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Strand reicht ins Mittelmeer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Feinsand und sandiger Grund vor dem Hafen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Windsurfnutzung belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Gebührenpflichtiger Parkplatz am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Sandküste, Marina und Parkplatz belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Sandy coastline, marina and car park documented.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Ankerbereich östlich bis südöstlich der Hafeneinfahrt, daher mit Bootsverkehr rechnen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.illesbalears.travel/en/mallorca/beach-sarenal-de-sa-rapita",
+          "title": "Beach S’Arenal de sa Ràpita",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Anchorage east to southeast of marina entrance, so expect boat traffic.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/en/beach/arenal-sa-rapita/",
+          "title": "Beach: S’Arenal de Sa Rápita",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Toiletten in den Einrichtungen der Playa verzeichnet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.spain.info/en/beach/arenal-sa-rapita/",
+          "title": "Beach: S’Arenal de Sa Rápita",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Sandzugang vom Club Nàutic belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=2.944,39.348,2.973,39.370&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Orthofoto der Marina und des Strandzugangs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Sandzugang wenige Dutzend Meter östlich der Marina, keine amtliche Korridorkoordinate.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://mallorcakiteschool.com/en/kitesurfing-in-sa-rapita-mallorca/",
+          "title": "Kitesurfing in Sa Rápita",
+          "publisher": "Mallorca Kiteschool",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Eigener Bericht einer Kitesession am Strand in der Nebensaison.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://mallorcakiteschool.com/en/kitesurfing-in-sa-rapita-mallorca/",
+          "title": "Kitesurfing in Sa Rápita",
+          "publisher": "Mallorca Kiteschool",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Kitesession am Sandstrand außerhalb der Badesaison dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Revierführer schätzt Südsüdwest (210°).",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Flachwasser und bei starkem Wind kurzer Kabbel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Südliche Thermik, vor allem Süd bis Südwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Flachwasser bei Südthermik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Flachwasser unterstützt zunehmende Erfahrung; wegen Zugang und Bootsverkehr konservative Zuordnung für selbstständig Fahrende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Langer Sandstrand und thermischer Südwind über flachem Sandgrund, redaktionell als Worth a Trip eingestuft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Wasser und Thermik von Frühjahr bis Herbst.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Water conditions and thermal winds from spring to autumn.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Ablandiger Nord- bis Nordostwind und geschützte Dünen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Offshore winds from north to northeast and protected dunes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://sociedaddelviento.com/en/spots/sa-rapita-es-trenc/",
+          "title": "Sa Ràpita – Es Trenc",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Ablandiger Nord- bis Nordostwind und Badebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.caib.es/eboibfront/pdf/ca/2023/59/1136114",
+          "title": "Decret 27/2023, Article 80",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Kitesurf außerhalb von Badezonen. Im Sommer Ein- und Ausfahrten mit Freigabe, sonst vorgeschriebener Streifen am Ortsrand. Weitere Beschränkungen per Beschluss möglich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.caib.es/eboibfront/pdf/ca/2023/59/1136114",
+          "title": "Decret 27/2023, Article 80",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Art. 80 legt Badezonenschutz und saisonal geregelte Zugänge fest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.caib.es/eboibfront/pdf/ca/2023/59/1136114",
+          "title": "Decret 27/2023, Article 80",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Article 80 defines swimming-zone protection and seasonal access rules.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Sa_R%C3%A0pita_Luftbild_01.JPG",
+          "title": "Sa Ràpita Luftbild 01",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:32:01+01:00",
+          "note": "Historisches Luftbild mit Hafen und Zugang unmittelbar östlich der Marina. Olaf Tausch, CC BY 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

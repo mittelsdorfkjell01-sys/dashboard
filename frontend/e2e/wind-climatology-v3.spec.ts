@@ -43,7 +43,7 @@ test("administrator verwaltet V3 ohne Providerabruf",async({page},testInfo)=>{
   await page.getByRole("button",{name:"20–30"}).click();
   await page.getByRole("button",{name:"Passende Richtungen"}).click();
   await expect(page.getByRole("img",{name:/Saisonwoche/})).toHaveCount(52);
-  if(process.env.CAPTURE_V3_REVIEW) await page.screenshot({path:`../.impeccable/review/${testInfo.project.name.includes("mobile")?"mobile":"desktop"}.png`,fullPage:true});
+  if(process.env.CAPTURE_V3_REVIEW) await page.screenshot({path:`../.local-only/review/${testInfo.project.name.includes("mobile")?"mobile":"desktop"}.png`,fullPage:true});
   page.once("dialog",d=>d.accept()); await page.getByRole("button",{name:"V3 neu berechnen"}).click();
   await expect(page.getByText("V3-Lauf wurde eingeplant.")).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
@@ -56,5 +56,5 @@ test("Betriebsansicht trennt V3 und Legacy eindeutig",async({page},testInfo)=>{
   await expect(page.getByRole("heading",{name:"Windklimatologie V3"})).toBeVisible();
   await expect(page.getByRole("heading",{name:"Legacy V1/V2"})).toBeVisible();
   await expect(page.getByText("Ein außergewöhnlich langer Spotname an der Nordseeküste")).toBeVisible();
-  if(process.env.CAPTURE_V3_REVIEW) await page.screenshot({path:`../.impeccable/review/operations-${testInfo.project.name.includes("mobile")?"mobile":"desktop"}.png`,fullPage:true});
+  if(process.env.CAPTURE_V3_REVIEW) await page.screenshot({path:`../.local-only/review/operations-${testInfo.project.name.includes("mobile")?"mobile":"desktop"}.png`,fullPage:true});
 });

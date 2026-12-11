@@ -71,7 +71,9 @@ export default function SpotTabs({
             <button
               key={tab.id}
               type="button"
-              ref={(el) => (tabRefs.current[i] = el)}
+              ref={el => {
+                (tabRefs.current[i] = el);
+              }}
               id={`tab-${tab.id}`}
               role="tab"
               aria-selected={active}

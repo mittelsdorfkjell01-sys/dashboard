@@ -1,0 +1,345 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "fuerteventura-caleta-de-fuste-el-castillo",
+        "name": "Caleta de Fuste – Playa del Castillo",
+        "region_slug": "fuerteventura",
+        "location": [
+          -13.859965,
+          28.392877
+        ],
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": null,
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am südlichen Strandzugang."
+          },
+          "shower": {
+            "available": true,
+            "note": "Im Strandprofil aufgeführt."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa del Castillo",
+            "El Castillo – Caleta de Fuste",
+            "Caleta de Fuste"
+          ],
+          "description": "Playa del Castillo ist eine geschützte Sandbucht an Fuerteventuras Ostküste. Bei ausreichend Wind eignet sich die Bucht für kurze Windsurf-Freeride-Einheiten. Der Korridor am südlichen Strandabschnitt führt zwischen Badezone und Sporthafen hinaus zum offenen Wasser.",
+          "description_en": "Playa del Castillo is a sheltered sandy bay on Fuerteventura’s east coast. With enough wind, the bay suits short freeride windsurfing sessions. A corridor at the southern end of the beach leads between the swimming area and marina out to open water.",
+          "safety_notice": "Der Einstieg liegt am Sandstrand. Seitlich begrenzen felsige Uferabschnitte und die Hafenmole die Bucht. Der Korridor trennt Windsurfer von Badenden und vom Bootsverkehr. Die aktuelle Beschilderung und Bojenlage vor dem Start prüfen. Außerhalb der Bucht fällt der Schutz vor dem offenen Atlantik weg.",
+          "safety_notice_en": "The entry is from sand. Rock shelves and the marina breakwater flank the bay. The corridor separates windsurfers from swimmers and boat traffic. Check signs and buoy positions before launching. Beyond the bay you are exposed to the open Atlantic."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Über den südwestlichen Zugang 6 zum Sandstrand. Der Kartenpunkt bezeichnet das strandseitige Ende des Nautikkorridors aus dem kommunalen Plan.",
+            "hazards": "Badezone, benachbarte Hafenmole mit Bootsverkehr und felsige Uferabschnitte an den Buchtflanken.",
+            "local_rules": "Die Gemeinde richtete einen markierten Zugang zum offenen Meer ein. Für den Einstieg die aktuell gültige Markierung nutzen und Badebereich und Hafenzufahrt freihalten.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "freeride"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a0/Antigua_Caleta_de_Fuste_-_Calle_de_Peatonal_Orchilla_-_Playa_del_Castillo_01_ies.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Antigua_Caleta_de_Fuste_-_Calle_de_Peatonal_Orchilla_-_Playa_del_Castillo_01_ies.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Frank Vincentz",
+          "delivery": "hotlinked",
+          "width": 5616,
+          "height": 3744,
+          "focal": {
+            "x": 46,
+            "y": 73
+          },
+          "focal_mobile": {
+            "x": 35,
+            "y": 75
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:22:23+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.spain.info/es/playa/caleta-fuste/",
+          "title": "Caleta de Fuste – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Spanisches Tourismusamt nennt Caleta de Fuste und Playa del Castillo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.spain.info/es/playa/caleta-fuste/",
+          "title": "Caleta de Fuste – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Amtliche Zuordnung zu Antigua auf Fuerteventura.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.spain.info/es/playa/caleta-fuste/",
+          "title": "Caleta de Fuste – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Strandname und alternative Ortsbezeichnung laut Tourismusamt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.spain.info/es/playa/caleta-fuste/",
+          "title": "Caleta de Fuste – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Windsurfunterricht wird im Strandprofil genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/es/playa/caleta-fuste/",
+          "title": "Caleta de Fuste – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Atlantikbucht an Fuerteventuras Ostküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/es/playa/caleta-fuste/",
+          "title": "Caleta de Fuste – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Amtliches Strandprofil nennt Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.spain.info/es/playa/caleta-fuste/",
+          "title": "Caleta de Fuste – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Amtliches Profil beschreibt ruhiges Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/es/playa/caleta-fuste/",
+          "title": "Caleta de Fuste – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Duschen als Strandservice genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/images/es/documentacion_solicitud_autorizacion-comprimido_tcm30-496975.pdf#page=32",
+          "title": "Playa del Castillo – Lageplan der Strandnutzung 2019–2023",
+          "publisher": "Ayuntamiento de Antigua / MITECO",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Landseitiges Ende des eingezeichneten Korridors nahe Acceso 6. Aus Plan 04 mit UTM-Referenz und Maßstab abgelesen, EPSG:4083 nach WGS84 umgerechnet und mit dem Luftbild abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/images/es/documentacion_solicitud_autorizacion-comprimido_tcm30-496975.pdf#page=32",
+          "title": "Playa del Castillo – Lageplan der Strandnutzung 2019–2023",
+          "publisher": "Ayuntamiento de Antigua / MITECO",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Lageplan zeigt Landzugang 6 und den vor diesem Strandabschnitt ansetzenden Korridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/images/es/documentacion_solicitud_autorizacion-comprimido_tcm30-496975.pdf#page=16",
+          "title": "Playa del Castillo – Antrag auf saisonale Strandnutzung",
+          "publisher": "Ayuntamiento de Antigua / MITECO",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Der Bericht nennt Parkmöglichkeiten nahe der südlichen Wassersportzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.lavozdefuerteventura.com/municipios/antigua/ayuntamiento-baliza-entrada-practicas-deportivas-vela-mar-abierto-playa-castillo/20210617165832003671.amp.html",
+          "title": "Einrichtung des Windsurfkorridors 2021",
+          "publisher": "La Voz de Fuerteventura",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Bericht zitiert die Gemeinde zur Einrichtung des Korridors getrennt von Badezone und Sporthafen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.lavozdefuerteventura.com/municipios/antigua/ayuntamiento-baliza-entrada-practicas-deportivas-vela-mar-abierto-playa-castillo/20210617165832003671.amp.html",
+          "title": "Einrichtung des Windsurfkorridors 2021",
+          "publisher": "La Voz de Fuerteventura",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Bericht dokumentiert die 2021 eingerichtete Passage vom Strand zur offenen See.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.lavozdefuerteventura.com/municipios/antigua/ayuntamiento-baliza-entrada-practicas-deportivas-vela-mar-abierto-playa-castillo/20210617165832003671.amp.html",
+          "title": "Einrichtung des Windsurfkorridors 2021",
+          "publisher": "La Voz de Fuerteventura",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Sportlich nutzbar über Korridor. Beschränkung durch Trennung von Badezone und Hafen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.lavozdefuerteventura.com/municipios/antigua/ayuntamiento-baliza-entrada-practicas-deportivas-vela-mar-abierto-playa-castillo/20210617165832003671.amp.html",
+          "title": "Einrichtung des Windsurfkorridors 2021",
+          "publisher": "La Voz de Fuerteventura",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Der Zugang wurde wegen Nutzungskonflikten mit Badenden und Sporthafen markiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.lavozdefuerteventura.com/municipios/antigua/ayuntamiento-baliza-entrada-practicas-deportivas-vela-mar-abierto-playa-castillo/20210617165832003671.amp.html",
+          "title": "Einrichtung des Windsurfkorridors 2021",
+          "publisher": "La Voz de Fuerteventura",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Nutzbares Revier mit beschränkter Fläche und Korridor zum offenen Wasser. Quellen belegen keinen besonderen sportlichen Reisegrund über die geschützte Bucht hinaus.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.lavozdefuerteventura.com/municipios/antigua/ayuntamiento-baliza-entrada-practicas-deportivas-vela-mar-abierto-playa-castillo/20210617165832003671.amp.html",
+          "title": "Einrichtung des Windsurfkorridors 2021",
+          "publisher": "La Voz de Fuerteventura",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Redaktionelle Einstufung für selbstständige Fahrten bei Korridornutzung und möglichem Übergang in den offenen Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://www.lavozdefuerteventura.com/municipios/antigua/ayuntamiento-baliza-entrada-practicas-deportivas-vela-mar-abierto-playa-castillo/20210617165832003671.amp.html",
+          "title": "Einrichtung des Windsurfkorridors 2021",
+          "publisher": "La Voz de Fuerteventura",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Für das selbstständige Durchfahren des Korridors Richtung offene See als Advanced bewertet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/FV/PMM_CFuste/pmm_cf/TIP/pmm_anti_mad.pdf#page=150",
+          "title": "Caleta de Fuste – Standortdiagnose",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Geschützte Bucht mit geringer Welle hinter den Buchtflanken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/FV/PMM_CFuste/pmm_cf/TIP/pmm_anti_mad.pdf#page=150",
+          "title": "Caleta de Fuste – Standortdiagnose",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Redaktionelle Zuordnung zu Freeride aus der dokumentierten geschützten Bucht und Windsurf-Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/FV/PMM_CFuste/pmm_cf/TIP/pmm_anti_mad.pdf#page=150",
+          "title": "Caleta de Fuste – Standortdiagnose",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Redaktionelle Zuordnung zu Freeride. Dokumentiert sind Windsurfen und geringe Welle in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.877,28.388,-13.850,28.405&bboxSR=4326&imageSR=4326&size=1000,725&format=jpg&f=image",
+          "title": "Luftbild – Playa del Castillo",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Das Luftbild bestätigt das planseitige Korridorende am sandigen Südwestufer der Bucht nahe dem Fußweg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.877,28.388,-13.850,28.405&bboxSR=4326&imageSR=4326&size=1000,725&format=jpg&f=image",
+          "title": "Luftbild – Playa del Castillo",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Luftbild zeigt felsige Flanken und die Hafenmole östlich der Startzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.877,28.388,-13.850,28.405&bboxSR=4326&imageSR=4326&size=1000,725&format=jpg&f=image",
+          "title": "Luftbild – Playa del Castillo",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Buchtform und charakteristische Hotelbebauung hinter dem Sandstrand im Luftbild abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Antigua_Caleta_de_Fuste_-_Calle_de_Peatonal_Orchilla_-_Playa_del_Castillo_01_ies.jpg",
+          "title": "Playa del Castillo vom Peatonal Orchilla – Original und Lizenz",
+          "publisher": "Frank Vincentz / Wikimedia Commons",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Metadaten nennen den konkreten Strand und den Aufnahmeweg. Die Aufnahme zeigt Bucht, Sandstrand und die charakteristische Hotelbebauung. CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.lavozdefuerteventura.com/municipios/antigua/ayuntamiento-baliza-entrada-practicas-deportivas-vela-mar-abierto-playa-castillo/20210617165832003671.amp.html",
+          "title": "Einrichtung des Windsurfkorridors 2021",
+          "publisher": "La Voz de Fuerteventura",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Bericht zitiert die Gemeinde zur Einrichtung des Korridors getrennt von Badezone und Sporthafen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.idecanarias.es/resources/PLA_ENP_URB/URB_PLA/FV/PMM_CFuste/pmm_cf/TIP/pmm_anti_mad.pdf#page=150",
+          "title": "Caleta de Fuste – Standortdiagnose",
+          "publisher": "Gobierno de Canarias",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Geschützte Bucht mit geringer Welle hinter den Buchtflanken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.877,28.388,-13.850,28.405&bboxSR=4326&imageSR=4326&size=1000,725&format=jpg&f=image",
+          "title": "Luftbild – Playa del Castillo",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:22:23+01:00",
+          "note": "Luftbild zeigt felsige Flanken und die Hafenmole östlich der Startzone.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

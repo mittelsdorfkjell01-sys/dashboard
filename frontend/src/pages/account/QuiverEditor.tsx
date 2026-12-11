@@ -100,7 +100,7 @@ export default function QuiverEditor({
     <div className="space-y-5">
       <div className="space-y-3">
         {kites.map((kite, index) => (
-          <div key={kite.clientId} className="border-b border-line pb-6 last:border-b-0">
+          <div key={kite.clientId} className="pb-6">
             <div className="grid items-end gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
               <Field label={t("acct.kiteN", { n: index + 1 })} hint={t("acct.catalogOrFree")}>
                 <Select
@@ -405,7 +405,7 @@ function CatalogSelection({
             <p className="mt-5 text-ui text-muted">{t("acct.noSpecs")}</p>
           )}
 
-          <div className="mt-5 border-t border-line pt-4">
+          <div className="mt-5 pt-4">
             <p className="text-caption text-muted">{t("acct.sourcesChecked")}</p>
             <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
               {sources.map((source) => (

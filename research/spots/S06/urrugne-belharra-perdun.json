@@ -1,0 +1,305 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "urrugne-belharra-perdun",
+        "name": "Urrugne – Belharra",
+        "region_slug": "basque-country",
+        "location": [
+          -1.7189,
+          43.4103
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "reef",
+          "rock"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "Belharra",
+            "Belharra-Perdun",
+            "Belhara Perdun",
+            "La vague Belharra"
+          ],
+          "description": "Belharra ist eine Big-Wave-Welle über einem Felsrücken vor der Corniche Basque bei Urrugne. Sie bricht gelegentlich bei außergewöhnlich kräftiger Atlantikdünung, vor allem im Herbst und Winter. Die Welle entsteht auf hoher See über dem Belharra-Perdun genannten Riff. Professionelle Big-Wave-Teams surfen sie mit Jet-Ski-Unterstützung. Einzelne Fahrten mit angepaddeltem Take-off sind ebenfalls dokumentiert.",
+          "description_en": "Belharra is a big wave that breaks over a rocky ridge off the Corniche Basque near Urrugne. It breaks occasionally in exceptionally strong Atlantic swell, mainly in autumn and winter. The wave forms offshore over a reef called Belharra-Perdun. Professional big-wave teams surf it with jet-ski support. A few paddle-in rides have also been documented.",
+          "safety_notice": "Das Riff liegt weit vor der Küste. Bei brechenden Großwellen drohen schwere Stürze, langes Untertauchen und schwierige Bergung. Bei Sturm oder schlechter Sicht ist auch die Unterstützung auf dem Wasser erschwert. Der Kartenpunkt bezeichnet das Offshore-Riff nur ungefähr. Belharra kommt ausschließlich für erfahrene Big-Wave-Teams mit eigenem Rettungskonzept und Unterstützung auf dem Wasser infrage.",
+          "safety_notice_en": "The reef lies well offshore. Breaking giant waves can cause severe falls and prolonged hold-downs, and make rescue difficult. Storms and poor visibility make on-water support harder. The map pin gives the approximate location of the offshore reef. Belharra is suitable only for experienced big-wave teams with their own rescue plan and on-water support."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Vague_Belharra.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Vague_Belharra.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Portable64fr",
+          "delivery": "hotlinked",
+          "width": 1769,
+          "height": 535,
+          "focal": {
+            "x": 69,
+            "y": 63
+          },
+          "focal_mobile": {
+            "x": 80,
+            "y": 63
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T01:37:12+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Belharra vor der Corniche Basque.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Big-Wave-Surfen von spezialisierten Profis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Unterseeischer Felsrücken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Atlantik vor der Corniche Basque.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Seltene, außergewöhnlich große Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Ausschließlich Experten für Großwellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Big-Wave-Surfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Eigenständiger und außergewöhnlicher Big-Wave-Spot vor Urrugne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Belharra und Namensgeber Belharra Perdun.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Entstehung bei starker Herbst- und Winterdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Formation in exceptional autumn and winter swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Sturmwelle vor der Küste und Nutzung durch eine kleine Gruppe erfahrener Profis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saint-jean-de-luz.com/visite/la-vague-geante-belharra/",
+          "title": "La vague géante Belharra",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Offshore storm wave surfed by a small number of experienced professionals.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.cape-na.fr/wp-content/uploads/2024/08/IndicePaysager_2024.pdf#page=124",
+          "title": "Localisation de Belhara Perdun",
+          "publisher": "CAPE’NA / CREOCEAN",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Seekartenbasis Shom bestätigt geografische Lage vor Urrugne. Marker ist eine Orientierung, kein Navigationspunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.cape-na.fr/wp-content/uploads/2024/08/IndicePaysager_2024.pdf#page=124",
+          "title": "Localisation de Belhara Perdun",
+          "publisher": "CAPE’NA / CREOCEAN",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Schreibweise Belhara Perdun auf der Seekartenabbildung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://fr.wikipedia.org/wiki/Belharra-Perdun",
+          "title": "Belharra-Perdun",
+          "publisher": "Wikipedia",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Veröffentlichte Position 43°24′37″ N, 1°43′08″ W, gerundet und gegen die Shom-Karte gegengeprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://scuba.guide/spot/belharra-perdun",
+          "title": "Belharra-Perdun",
+          "publisher": "Scuba Guide",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "OpenStreetMap-basierte zweite Punktlage in ungefähr 90 m Entfernung. Position bleibt angenähert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.redbull.com/fr-fr/justine-dupont-belharra-rame-vague-video",
+          "title": "Justine Dupont à la rame à Belharra",
+          "publisher": "Red Bull",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Dokumentierte Fahrt per Paddle-in.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.redbull.com/fr-fr/justine-dupont-belharra-rame-vague-video",
+          "title": "Justine Dupont à la rame à Belharra",
+          "publisher": "Red Bull",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Documented paddle-in ride.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://as.com/deportes_accion/surf/maud-le-car-surfea-por-primera-vez-la-ola-gigante-de-belharra-es-un-monstruo-que-te-arrastra-al-fondo-f202603-n/",
+          "title": "Maud Le Car surfea Belharra",
+          "publisher": "Diario AS",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Schilderung von Sturz, Sog und Jet-Ski-Absicherung aus der Perspektive der Athletin.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://as.com/deportes_accion/surf/maud-le-car-surfea-por-primera-vez-la-ola-gigante-de-belharra-es-un-monstruo-que-te-arrastra-al-fondo-f202603-n/",
+          "title": "Maud Le Car surfea Belharra",
+          "publisher": "Diario AS",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Athlete’s account of hold-down risk and safety watercraft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://as.com/deportes_accion/surf/maud-le-car-surfea-por-primera-vez-la-ola-gigante-de-belharra-es-un-monstruo-que-te-arrastra-al-fondo-f202603-n/",
+          "title": "Maud Le Car surfea Belharra",
+          "publisher": "Diario AS",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Dokumentierter Tow-in-Einsatz mit Jet-Ski.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://as.com/deportes_accion/surf/maud-le-car-surfea-por-primera-vez-la-ola-gigante-de-belharra-es-un-monstruo-que-te-arrastra-al-fondo-f202603-n/",
+          "title": "Maud Le Car surfea Belharra",
+          "publisher": "Diario AS",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Documented tow-in supported by a jet ski.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://as.com/deportes_accion/surf/herminia-despierta-tambien-la-ola-gigante-de-belharra-n/",
+          "title": "Hermínia despierta Belharra",
+          "publisher": "Diario AS",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Zeitweise sehr schlechte Sicht während einer Großwellensession.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://as.com/deportes_accion/surf/herminia-despierta-tambien-la-ola-gigante-de-belharra-n/",
+          "title": "Hermínia despierta Belharra",
+          "publisher": "Diario AS",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Periods of very poor visibility during a big-wave session.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Vague_Belharra.JPG",
+          "title": "Vague Belharra.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T01:37:49+01:00",
+          "note": "Historische Aufnahme von 2013 durch Portable64fr. Die Markierung des Surfers auf Commons dient dem mobilen Fokus.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

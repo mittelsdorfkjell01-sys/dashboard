@@ -1,0 +1,293 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "asturias-salinas-castrillon",
+        "name": "Castrillón – Playa de Salinas",
+        "region_slug": "asturias",
+        "location": [
+          -5.962195,
+          43.577106
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "facing": 343,
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am Strand und im Ort. Gebühren ungeprüft."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche und barrierefreie Toiletten laut Regionalportal."
+          },
+          "school": {
+            "available": true,
+            "note": "Horizon Escuela de Surf am Revier Salinas."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie an der Strandpromenade."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Salinas",
+            "Playa de Salinas"
+          ],
+          "description": "Salinas ist der stadtnahe Westteil eines langen asturischen Sandstrands, der nach Osten in El Espartal übergeht. Die offene Küste nimmt West- bis Nordwestswell auf, während wechselnde Sandbänke mehrere Peaks entstehen lassen. Bei kleinerem Seegang bietet der Strand lange Abschnitte für Longboards; hier wurden sowohl der European Tour of Longboard als auch spanische Meisterschaften ausgetragen.",
+          "safety_notice": "Rückströmungen verlagern sich mit Sandbänken, Wasserstand und Seegang. Die lokale Surfschule nennt besonders den Bereich bei La Peñona und die Rampe beim Ewan sowie Abschnitte nahe dem Rettungsposten. Bei guten Bedingungen und im Sommer kann es voll werden. Beim Ein- und Ausstieg Flaggen und Badezonen beachten und Abstand zu anderen Wassersportlern halten."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Playa_de_Salinas%2C_Castrill%C3%B3n.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Angelrtz",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Salinas,_Castrill%C3%B3n.jpg",
+          "retrieved_at": "2026-12-03T16:34:31+01:00",
+          "delivery": "hotlinked",
+          "width": 4224,
+          "height": 3168,
+          "focal": {
+            "x": 50,
+            "y": 57
+          },
+          "focal_mobile": {
+            "x": 62,
+            "y": 61
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-salinas",
+          "title": "Salinas Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Profil belegt Salinas in Castrillón, Sandgrund, Atlantiklage, Wellenreiten und Strandservices. Vom angrenzenden El Espartal abgegrenzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-salinas",
+          "title": "Salinas Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Profil belegt Salinas in Castrillón, Sandgrund, Atlantiklage, Wellenreiten und Strandservices. Vom angrenzenden El Espartal abgegrenzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-salinas",
+          "title": "Salinas Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Profil belegt Salinas in Castrillón, Sandgrund, Atlantiklage, Wellenreiten und Strandservices. Vom angrenzenden El Espartal abgegrenzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-salinas",
+          "title": "Salinas Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Profil belegt Salinas in Castrillón, Sandgrund, Atlantiklage, Wellenreiten und Strandservices. Vom angrenzenden El Espartal abgegrenzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-salinas",
+          "title": "Salinas Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Profil belegt Salinas in Castrillón, Sandgrund, Atlantiklage, Wellenreiten und Strandservices. Vom angrenzenden El Espartal abgegrenzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-salinas",
+          "title": "Salinas Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Profil belegt Salinas in Castrillón, Sandgrund, Atlantiklage, Wellenreiten und Strandservices. Vom angrenzenden El Espartal abgegrenzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-salinas",
+          "title": "Salinas Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Profil belegt Salinas in Castrillón, Sandgrund, Atlantiklage, Wellenreiten und Strandservices. Vom angrenzenden El Espartal abgegrenzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.turismoasturias.es/en/descubre/costa/playas/playa-de-salinas",
+          "title": "Salinas Beach",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Offizielles Profil belegt Salinas in Castrillón, Sandgrund, Atlantiklage, Wellenreiten und Strandservices. Vom angrenzenden El Espartal abgegrenzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-5.9640,43.57595,-5.9606,43.57815&bboxSR=4326&imageSR=4326&size=1000,647&format=jpg&f=image",
+          "title": "Luftbild der Strandpromenade von Salinas",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Visuell abgeglichener sandseitiger Rampenauslauf am Paseo nahe Ewan, aus dem georeferenzierten Luftbild abgelesen. Der Pin bezeichnet den Fußzugang, nicht den jeweils sicheren Wassereinstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.horizonescueladesurf.com/las-corrientes-en-el-surf-enemigas-o-aliadas/",
+          "title": "Corrientes de Salinas",
+          "publisher": "Horizon Escuela de Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Örtliche Schule beschreibt die Rampe am Ewan ausdrücklich. benennt dort sowie bei La Peñona und Rettungsposten variable Rückströmungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.horizonescueladesurf.com/las-corrientes-en-el-surf-enemigas-o-aliadas/",
+          "title": "Corrientes de Salinas",
+          "publisher": "Horizon Escuela de Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Örtliche Schule beschreibt die Rampe am Ewan ausdrücklich. benennt dort sowie bei La Peñona und Rettungsposten variable Rückströmungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.openstreetmap.org/way/1431505247",
+          "title": "Kartierter Weg oder Strandabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Gerundete seewärtige Normale NNW aus der örtlich WSW–ENE verlaufenden Küstenlinie nahe dem Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.horizonescueladesurf.com/como-leer-las-previsiones-de-surf-para-salinas/",
+          "title": "Previsiones de surf para Salinas",
+          "publisher": "Horizon Escuela de Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Lokale Schule belegt Kurse und stark wechselnde Bedingungen unter Berücksichtigung der Sandbänke. Kleine Wellen sind eine mögliche Nutzungsvariante, keine Obergrenze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.horizonescueladesurf.com/como-leer-las-previsiones-de-surf-para-salinas/",
+          "title": "Previsiones de surf para Salinas",
+          "publisher": "Horizon Escuela de Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Lokale Schule belegt Kurse und stark wechselnde Bedingungen unter Berücksichtigung der Sandbänke. Kleine Wellen sind eine mögliche Nutzungsvariante, keine Obergrenze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.horizonescueladesurf.com/como-leer-las-previsiones-de-surf-para-salinas/",
+          "title": "Previsiones de surf para Salinas",
+          "publisher": "Horizon Escuela de Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Lokale Schule belegt Kurse und stark wechselnde Bedingungen unter Berücksichtigung der Sandbänke. Kleine Wellen sind eine mögliche Nutzungsvariante, keine Obergrenze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.horizonescueladesurf.com/como-leer-las-previsiones-de-surf-para-salinas/",
+          "title": "Previsiones de surf para Salinas",
+          "publisher": "Horizon Escuela de Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Lokale Schule belegt Kurse und stark wechselnde Bedingungen unter Berücksichtigung der Sandbänke. Kleine Wellen sind eine mögliche Nutzungsvariante, keine Obergrenze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.federacionasturianadesurf.com/salinas-longboard-festival-2026/",
+          "title": "Salinas Longboard Festival 2026",
+          "publisher": "Federación Asturiana de Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "European Tour und spanische Meisterschaft im Longboard am Strand belegen die besondere Longboard-Nutzung des Reviers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.federacionasturianadesurf.com/salinas-longboard-festival-2026/",
+          "title": "Salinas Longboard Festival 2026",
+          "publisher": "Federación Asturiana de Surf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "European Tour und spanische Meisterschaft im Longboard am Strand belegen die besondere Longboard-Nutzung des Reviers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://margruesa.com/playa-salinas-asturias-surf/",
+          "title": "Salinas – guía de surf",
+          "publisher": "Mar Gruesa",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Belegt den Einfall von West- bis Nordwestswell und mehrere Abschnitte mit unterschiedlichen Sandbank-Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://margruesa.com/playa-salinas-asturias-surf/",
+          "title": "Salinas – guía de surf",
+          "publisher": "Mar Gruesa",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Spotguide beschreibt hohe Auslastung, besonders im Sommer bei wenig Swell in Alternativrevieren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.astursalud.es/documents/35439/38478/Gu%C3%ADa%2B_Playas%2Bsin%2BHumo_def.pdf/ea296fe2-2c6d-7e1b-37b1-cdc4f0d00519?t=1779958914275#page=14",
+          "title": "Guía de playas sin humo",
+          "publisher": "AsturSalud",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Regionaler Strandführer führt Zugang und Strandservices auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Salinas,_Castrill%C3%B3n.jpg",
+          "title": "Playa de Salinas, Castrillón.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Angelrtz, CC BY-SA 4.0. Motiv ist laut Metadaten die Playa de Salinas von Pinos Altos. Foto zeigt den Strandbogen und die Bebauung unmittelbar dahinter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.turismoasturias.es/descubre/naturaleza/otros-espacios/areas-recreativas/area-recreativa-pinos-altos-las-pineras-",
+          "title": "Área recreativa Pinos Altos",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Aussichtspunkt oberhalb von Salinas entspricht Blickrichtung und sichtbarer Strandkrümmung. Ortsbestimmung aus Motiv, nicht aus fehlendem GPS-Tag.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

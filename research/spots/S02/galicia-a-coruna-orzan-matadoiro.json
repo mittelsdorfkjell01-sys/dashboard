@@ -1,0 +1,343 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-a-coruna-orzan-matadoiro",
+        "name": "A Coruña – Orzán / O Matadoiro",
+        "region_slug": "galicia",
+        "location": [
+          -8.403596,
+          43.375161
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am Revier laut Stadt. Gebühren und Saisonbetrieb offen."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Im Strandprofil der Stadt aufgeführt."
+          },
+          "shower": {
+            "available": true,
+            "note": "Im Strandprofil der Stadt aufgeführt."
+          },
+          "school": {
+            "available": true,
+            "note": "Surfschule Galisurf am Orzán und Matadoiro."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Praia do Orzán",
+            "Playa del Orzán",
+            "Praia do Matadoiro",
+            "Playa del Matadero",
+            "O Matadeiro"
+          ],
+          "description": "Orzán ist ein Stadtstrand mit mehreren Peaks in der Atlantikbucht von A Coruña. Im nördlichen Abschnitt O Matadoiro kann bei Nordwestdünung eine schnelle Linke laufen. Der Zugang liegt an der Strandtreppe unterhalb der Promenade beim Surfbrunnen. Riazor liegt südwestlich hinter dem Wellenbrecher.",
+          "description_en": "Orzán is an urban surf beach with several peaks in A Coruña’s Atlantic bay. A fast left can form in northwest swell in the northern O Matadoiro section. Access is via the beach steps below the promenade by the surfers’ fountain. Riazor lies to the southwest beyond the breakwater.",
+          "safety_notice": "An der Strandtreppe erreicht man den Sand. An den Rändern von Matadoiro und an der Trennung zu Orzán liegen Felsen. Bei stärkerem Seegang und ablaufendem Wasser können an den Felsen kräftige Rückströmungen entstehen. Die Ecken sind an guten Tagen oft voll. Rote Flaggen und städtische Strandsperrungen gelten auch für Surfer. Saisonale Bade- und Sportzonen beachten.",
+          "safety_notice_en": "The steps lead onto sand. Rocks border Matadoiro and separate it from Orzán. Strong rip currents can form along the rocks in bigger surf and on a falling tide. The corners often get crowded on good days. Red flags and municipal beach closures also apply to surfers. Follow seasonal swimming and sports markings."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Playa_del_Matadero_%28izquierda%29_y_parte_de_la_Playa_del_Orz%C3%A1n_%28derecha%29_vistas_desde_el_Paseo_Mar%C3%ADtimo.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_del_Matadero_(izquierda)_y_parte_de_la_Playa_del_Orz%C3%A1n_(derecha)_vistas_desde_el_Paseo_Mar%C3%ADtimo.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Esdaknett",
+          "delivery": "hotlinked",
+          "width": 2592,
+          "height": 1456,
+          "focal": {
+            "x": 40,
+            "y": 39
+          },
+          "focal_mobile": {
+            "x": 35,
+            "y": 38
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:27:21+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.coruna.gal/web/gl/temas/sociedade-e-benestar/lecer-e-cultura/equipamentos-de-ocio/equipamento/praia-do-matadoiro/entidad/1161698925158",
+          "title": "Praia do Matadoiro – Strandprofil",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Die Stadt führt den Abschnitt als Praia do Matadoiro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.coruna.gal/web/gl/temas/sociedade-e-benestar/lecer-e-cultura/equipamentos-de-ocio/equipamento/praia-do-matadoiro/entidad/1161698925158",
+          "title": "Praia do Matadoiro – Strandprofil",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Amtliche Zuordnung zu A Coruña in Galicien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.coruna.gal/web/gl/temas/sociedade-e-benestar/lecer-e-cultura/equipamentos-de-ocio/equipamento/praia-do-matadoiro/entidad/1161698925158",
+          "title": "Praia do Matadoiro – Strandprofil",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Galicische und spanische Benennung im kommunalen Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.coruna.gal/web/gl/temas/sociedade-e-benestar/lecer-e-cultura/equipamentos-de-ocio/equipamento/praia-do-matadoiro/entidad/1161698925158",
+          "title": "Praia do Matadoiro – Strandprofil",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Atlantischer Strand in der Bucht von Orzán.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.coruna.gal/web/gl/temas/sociedade-e-benestar/lecer-e-cultura/equipamentos-de-ocio/equipamento/praia-do-matadoiro/entidad/1161698925158",
+          "title": "Praia do Matadoiro – Strandprofil",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Kommunales Strandprofil nennt groben Sand. Lokales Revierprofil dokumentiert Felsen an den Rändern.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.coruna.gal/web/gl/temas/sociedade-e-benestar/lecer-e-cultura/equipamentos-de-ocio/equipamento/praia-do-matadoiro/entidad/1161698925158",
+          "title": "Praia do Matadoiro – Strandprofil",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Stadt führt Surfen als sportliche Aktivität am Strand auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.coruna.gal/web/gl/temas/sociedade-e-benestar/lecer-e-cultura/equipamentos-de-ocio/equipamento/praia-do-matadoiro/entidad/1161698925158",
+          "title": "Praia do Matadoiro – Strandprofil",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Parken als Strandangebot genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.coruna.gal/web/gl/temas/sociedade-e-benestar/lecer-e-cultura/equipamentos-de-ocio/equipamento/praia-do-matadoiro/entidad/1161698925158",
+          "title": "Praia do Matadoiro – Strandprofil",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Toiletten vor Ort laut Stadt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.coruna.gal/web/gl/temas/sociedade-e-benestar/lecer-e-cultura/equipamentos-de-ocio/equipamento/praia-do-matadoiro/entidad/1161698925158",
+          "title": "Praia do Matadoiro – Strandprofil",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Duschen vor Ort laut Stadt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Orzán und O Matadeiro",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Regionaler Guide verwendet Orzán und O Matadeiro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Orzán und O Matadeiro",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Mehrere Peaks in Orzán mit O Matadeiro als hervorgehobener Welle im Winter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Orzán und O Matadeiro",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Regional tourism profile identifies the urban winter break and several surfable peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://blog.turismo.gal/las-mejores-playas-para-practicar-surf-en-galicia/",
+          "title": "Surfstrände Galiciens – Orzán und O Matadeiro",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Regionaler Surfklassiker und mehrere alternative Peaks bei passender Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Orzán und Matadoiro",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Kleiner Strand Matadero mit eigener Welle. Die örtliche Zuordnung grenzt Orzán und Riazor ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Orzán und Matadoiro",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Local spot guide describes the Matadero and Orzán sectors and their surfable corners.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Orzán und Matadoiro",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Beschreibt Rückströmung bei ablaufender Tide und kräftigem Seegang, Felsen und Auslastung der Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Orzán und Matadoiro",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Local guide identifies rocks, rip currents and crowded corners in working conditions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Orzán und Matadoiro",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Redaktionelle Einstufung für den Matadoiro-Peak bei dokumentierter Strömung und Felsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Orzán und Matadoiro",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Der lokale Guide beschreibt Wellen unterschiedlicher Größe und Wellenserien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://marusia.app/spot/orzan",
+          "title": "Praia do Orzán – Surfprofil",
+          "publisher": "Marusía",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Die schnelle Linke am Matadeiro und Dünung aus Nordwest bis Westnordwest sind als Revierbedingungen genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://marusia.app/spot/orzan",
+          "title": "Praia do Orzán – Surfprofil",
+          "publisher": "Marusía",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Dokumentiert mehrere surfbare Wellen am Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.coruna.gal/descarga/1453901995224/ordenanza-playas-2025.pdf#page=10",
+          "title": "Strandordnung A Coruña, Art. 21 und 26–28",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Art. 21, 26 und 28 beschreiben Sportzonen sowie das Verbot bei roter Flagge und die für Surfen geltenden Strandsperrungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.coruna.gal/descarga/1453901995224/ordenanza-playas-2025.pdf#page=10",
+          "title": "Strandordnung A Coruña, Art. 21 und 26–28",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Municipal arts. 21, 26 and 28 govern marked water sports areas, red flags and closures affecting surfing.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.coruna.gal/movilidad/es/actualidad/detalle-hemeroteca/infraestructuras-empieza-la-cuarta-fase-del-plan-de-renovacion-del-paseo-maritimo-entre-la-calle/suceso/1392343924946?argIdioma=es",
+          "title": "Strandtreppe am Matadero und Promenade",
+          "publisher": "Concello da Coruña",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Stadt nennt die Treppe von der Promenade zum Matadero und die getrennte Rampe zum Orzán.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.4062,43.3727,-8.4016,43.3762&bboxSR=4326&imageSR=4326&size=1000,950&format=jpg&f=image",
+          "title": "Luftbild – Matadoiro und Orzán Nord",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Strandseitiges Ende der Treppe unterhalb des Surfbrunnens im Luftbild lokalisiert. Tidenabhängige Wasserlinie bleibt beweglich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.4062,43.3727,-8.4016,43.3762&bboxSR=4326&imageSR=4326&size=1000,950&format=jpg&f=image",
+          "title": "Luftbild – Matadoiro und Orzán Nord",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Bucht, runder Vorsprung mit Surfbrunnen, Mauer und Sandstreifen wurden mit der Commons-Aufnahme abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://galisurf.es/",
+          "title": "Galisurf – Kurse am Orzán",
+          "publisher": "Galisurf",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Lokale Surfschule benennt Orzán und Matadero als Schulungsstandort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_del_Matadero_(izquierda)_y_parte_de_la_Playa_del_Orz%C3%A1n_(derecha)_vistas_desde_el_Paseo_Mar%C3%ADtimo.jpg",
+          "title": "Matadero und Orzán vom Paseo Marítimo – Original und Lizenz",
+          "publisher": "Esdaknett / Wikimedia Commons",
+          "checked_at": "2026-12-03T22:27:21+01:00",
+          "note": "Metadaten nennen beide Strandabschnitte. Treppe, Trennmauer, markanter Felsvorsprung und Sandbogen im Luftbild bestätigt. CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

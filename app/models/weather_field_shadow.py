@@ -127,6 +127,7 @@ class WeatherFieldShadowSample(Base, TimestampMixin):
             "horizon_bucket",
         ),
         Index("ix_weather_field_shadow_sample_spot", "spot_id", "valid_at"),
+        Index("ix_weather_field_shadow_sample_snapshot", "snapshot_id"),
     )
 
 

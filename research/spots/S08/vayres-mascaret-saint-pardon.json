@@ -1,0 +1,267 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "vayres-mascaret-saint-pardon",
+        "name": "Vayres – Mascaret de Saint-Pardon",
+        "region_slug": "gironde",
+        "location": [
+          -0.319552,
+          44.910274
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "Mascaret St Pardon",
+            "Mascaret de Saint-Pardon",
+            "Port de Saint-Pardon"
+          ],
+          "description": "Am Port de Saint-Pardon bei Vayres läuft der Mascaret die Dordogne hinauf. Bei großem Tidenhub und niedrigem Flussabfluss kann die einlaufende Flut eine surfbare Gezeitenwelle bilden. Der ersten Welle folgen weitere Wellen. Der Zugang zum Fluss führt über die Rampe am Hafen. Die Gemeinde Vayres veröffentlicht die erwarteten Durchgangszeiten.",
+          "description_en": "At Port de Saint-Pardon near Vayres, the tidal bore travels upstream along the Dordogne. When the tidal range is large and river discharge is low, the incoming tide can form a surfable wave. Further waves follow the first. The slipway at the port gives access to the river. The town of Vayres publishes the expected passage times.",
+          "safety_notice": "Die Rampe kann durch Schlamm rutschig sein. Beim Durchgang der Welle kehrt die Strömung um, und Surfer sowie Kajaks können dicht zusammenkommen. Laut Präfektur Gironde müssen Sportboote im ausgewiesenen Abschnitt grundsätzlich 30 Meter Abstand zu Wassersportlern halten. Vor dem Einstieg Strömung, Bootsverkehr und aktuelle Schifffahrtshinweise prüfen.",
+          "safety_notice_en": "Mud can make the slipway slippery. The current reverses as the wave passes, and surfers and kayaks can come close together. The Gironde prefecture generally requires pleasure boats in the designated stretch to keep 30 metres from watersports users. Check the current, boat traffic and navigation notices before entering."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/38/Cano%C3%ABs_et_surfs_sur_le_mascaret_de_la_Dordogne_%C3%A0_Saint-Pardon%2C_France.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Cano%C3%ABs_et_surfs_sur_le_mascaret_de_la_Dordogne_%C3%A0_Saint-Pardon,_France.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Le grand Cricri",
+          "delivery": "hotlinked",
+          "width": 1280,
+          "height": 960,
+          "focal": {
+            "x": 52,
+            "y": 59
+          },
+          "focal_mobile": {
+            "x": 43,
+            "y": 63
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T16:29:24+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://mairie-vayres.com/Le-Mascaret%2C84",
+          "title": "Le Mascaret",
+          "publisher": "Commune de Vayres",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Port de Saint-Pardon, Gemeinde Vayres.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_slug",
+          "url": "https://mairie-vayres.com/Le-Mascaret%2C84",
+          "title": "Le Mascaret",
+          "publisher": "Commune de Vayres",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Vayres im Département Gironde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://mairie-vayres.com/Le-Mascaret%2C84",
+          "title": "Le Mascaret",
+          "publisher": "Commune de Vayres",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Gemeinde dokumentiert Surfer und Kajaks auf der Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://mairie-vayres.com/Le-Mascaret%2C84",
+          "title": "Le Mascaret",
+          "publisher": "Commune de Vayres",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Le Mascaret am Port de Saint-Pardon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://mairie-vayres.com/Le-Mascaret%2C84",
+          "title": "Le Mascaret",
+          "publisher": "Commune de Vayres",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Surfbare Gezeitenwelle im Fluss statt Meeresdünung, abhängig von Tide und Abfluss.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://mairie-vayres.com/Le-Mascaret%2C84",
+          "title": "Le Mascaret",
+          "publisher": "Commune de Vayres",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Standort, Wellenzug und von der Gemeinde veröffentlichte Durchgangszeiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://mairie-vayres.com/Le-Mascaret%2C84",
+          "title": "Le Mascaret",
+          "publisher": "Commune de Vayres",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Standort, Wellenzug und von der Gemeinde veröffentlichte Durchgangszeiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://mairie-vayres.com/Le-Mascaret%2C84",
+          "title": "Le Mascaret",
+          "publisher": "Commune de Vayres",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Surfer und Kajaks gleichzeitig auf den ersten Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://mairie-vayres.com/Le-Mascaret%2C84",
+          "title": "Le Mascaret",
+          "publisher": "Commune de Vayres",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Surfer und Kajaks gleichzeitig auf den ersten Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.surf.fr/d/291-le-mascaret-de-saint-pardon",
+          "title": "Le Mascaret de Saint Pardon",
+          "publisher": "SURF.fr",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "GPS-Angabe des Wassereinstiegs an der Rampe, auf sechs Stellen gerundet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf.fr/d/291-le-mascaret-de-saint-pardon",
+          "title": "Le Mascaret de Saint Pardon",
+          "publisher": "SURF.fr",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Hauptwelle und kleinere Folgewellen am Mascaret.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf.fr/d/291-le-mascaret-de-saint-pardon",
+          "title": "Le Mascaret de Saint Pardon",
+          "publisher": "SURF.fr",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Surfen auf der Flutwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf.fr/d/291-le-mascaret-de-saint-pardon",
+          "title": "Le Mascaret de Saint Pardon",
+          "publisher": "SURF.fr",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Rampe als Einstieg, Folgewellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf.fr/d/291-le-mascaret-de-saint-pardon",
+          "title": "Le Mascaret de Saint Pardon",
+          "publisher": "SURF.fr",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Rampe als Einstieg, Folgewellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf.fr/d/291-le-mascaret-de-saint-pardon",
+          "title": "Le Mascaret de Saint Pardon",
+          "publisher": "SURF.fr",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Schlamm an der Rampe und Strömungsumkehr nach dem Durchgang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf.fr/d/291-le-mascaret-de-saint-pardon",
+          "title": "Le Mascaret de Saint Pardon",
+          "publisher": "SURF.fr",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Schlamm an der Rampe und Strömungsumkehr nach dem Durchgang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://collab.eptb-dordogne.fr/pfnfiles/DPF/RPP%20mascaret%20Dordogne%20-%2028%2004%202009.pdf#page=3",
+          "title": "Règlement particulier de police de la navigation du 28 avril 2009, art. 2, 3 et 5",
+          "publisher": "Préfecture de la Gironde / EPIDOR",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Niedriger Flussabfluss und hoher Gezeitenkoeffizient als Faktoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://collab.eptb-dordogne.fr/pfnfiles/DPF/RPP%20mascaret%20Dordogne%20-%2028%2004%202009.pdf#page=3",
+          "title": "Règlement particulier de police de la navigation du 28 avril 2009, art. 2, 3 et 5",
+          "publisher": "Préfecture de la Gironde / EPIDOR",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Niedriger Flussabfluss und hoher Gezeitenkoeffizient als Faktoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://collab.eptb-dordogne.fr/pfnfiles/DPF/RPP%20mascaret%20Dordogne%20-%2028%2004%202009.pdf#page=3",
+          "title": "Règlement particulier de police de la navigation du 28 avril 2009, art. 2, 3 et 5",
+          "publisher": "Préfecture de la Gironde / EPIDOR",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Abstand von 30 m für Sportboote zu Glissesportlern, mit Ausnahme für Hilfe und Rettung. Temporäre Hinweise beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://collab.eptb-dordogne.fr/pfnfiles/DPF/RPP%20mascaret%20Dordogne%20-%2028%2004%202009.pdf#page=3",
+          "title": "Règlement particulier de police de la navigation du 28 avril 2009, art. 2, 3 et 5",
+          "publisher": "Préfecture de la Gironde / EPIDOR",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Abstand von 30 m für Sportboote zu Glissesportlern, mit Ausnahme für Hilfe und Rettung. Temporäre Hinweise beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://dpf-dordogne.fr/arretes-de-police-de-navigation-dordogne-isle/",
+          "title": "Les arrêtés de police de navigation",
+          "publisher": "EPIDOR",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "EPIDOR führt die Verordnung von 2009 für den Bereich Vayres–Asques als einschlägig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://dpf-dordogne.fr/arretes-de-police-de-navigation-dordogne-isle/",
+          "title": "Les arrêtés de police de navigation",
+          "publisher": "EPIDOR",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "EPIDOR führt die Verordnung von 2009 für den Bereich Vayres–Asques als einschlägig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Cano%C3%ABs_et_surfs_sur_le_mascaret_de_la_Dordogne_%C3%A0_Saint-Pardon,_France.JPG",
+          "title": "Canoës et surfs sur le mascaret de la Dordogne à Saint-Pardon",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T16:29:24+01:00",
+          "note": "Historische Aufnahme der Welle am exakten Flussabschnitt, Originaldatei geöffnet. Le grand Cricri, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

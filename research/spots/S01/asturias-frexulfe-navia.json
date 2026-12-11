@@ -1,0 +1,340 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "asturias-frexulfe-navia",
+        "name": "Navia – Playa de Frexulfe",
+        "region_slug": "asturias",
+        "location": [
+          -6.6753885,
+          43.559122
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "bottom_type": [
+          "mixed"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "facing": 0,
+        "best_wind_directions": [
+          "S",
+          "SW"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Kostenlose Parkmöglichkeiten laut örtlicher Surfschule."
+          },
+          "shower": {
+            "available": true,
+            "note": "Duschen laut Betreiber vor Ort."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Toiletten laut regionaler Tourismusstelle."
+          },
+          "food": {
+            "available": true,
+            "note": "Café beziehungsweise Strandbar am Zugang."
+          },
+          "school": {
+            "available": true,
+            "note": "Fre Surf School am Strand mit Kursen und Verleih."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Frejulfe",
+            "Playa de Frejulfe",
+            "Sablera de Frexulfe"
+          ],
+          "description": "Frexulfe ist ein offener Beachbreak westlich von Puerto de Vega. Die Sandbänke bilden wechselnde linke und rechte Peaks, die bei Energie aus Norden oder Nordwesten schnelle Abschnitte entwickeln können. Je nach Wasserstand verlagert sich der Schwerpunkt vom östlichen Abschnitt an der Bachmündung Richtung westliche Klippen.",
+          "safety_notice": "Auch bei Sandgrund an den Peaks sind die Randbereiche felsig. Das offene Revier ist für kräftige Brandung und spürbare Strömungen bekannt. Der von der Tourismusstelle empfohlene Badeabschnitt liegt am geschützteren östlichen Ende bei der Bachmündung. Dort Badegästen Abstand lassen, Flaggen beachten und die Dünen über die Wege queren.",
+          "usable_swell_directions": [
+            {
+              "min": 303.75,
+              "max": 326.25
+            },
+            {
+              "min": 348.75,
+              "max": 11.25
+            }
+          ],
+          "tide": "Der Spotguide beschreibt auflaufendes Wasser als häufig günstig. Die Peaks wechseln mit der Tide. Konkrete Wasserstandsgrenzen sind offen."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Playa_de_Frejulfe_01.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Triedros",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Frejulfe_01.jpg",
+          "retrieved_at": "2026-12-03T16:34:31+01:00",
+          "delivery": "hotlinked",
+          "width": 4320,
+          "height": 3240,
+          "focal": {
+            "x": 50,
+            "y": 56
+          },
+          "focal_mobile": {
+            "x": 65,
+            "y": 56
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.asturias.es/documents/4911212/4919838/Tomo1B_MemoriaMEC.pdf/af1935cb-3346-2c14-f3f7-4a337b126ea4#page=23",
+          "title": "Plan Territorial Especial del Suelo de Costas de Asturias – Frexulfe",
+          "publisher": "Principado de Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Asturischer Raumordnungsplan bezeichnet den Atlantikstrand in Navia und begrenzt ihn durch die Küstenvorsprünge El Pico und Los Poyales.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.asturias.es/documents/4911212/4919838/Tomo1B_MemoriaMEC.pdf/af1935cb-3346-2c14-f3f7-4a337b126ea4#page=23",
+          "title": "Plan Territorial Especial del Suelo de Costas de Asturias – Frexulfe",
+          "publisher": "Principado de Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Asturischer Raumordnungsplan bezeichnet den Atlantikstrand in Navia und begrenzt ihn durch die Küstenvorsprünge El Pico und Los Poyales.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.asturias.es/documents/4911212/4919838/Tomo1B_MemoriaMEC.pdf/af1935cb-3346-2c14-f3f7-4a337b126ea4#page=23",
+          "title": "Plan Territorial Especial del Suelo de Costas de Asturias – Frexulfe",
+          "publisher": "Principado de Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Asturischer Raumordnungsplan bezeichnet den Atlantikstrand in Navia und begrenzt ihn durch die Küstenvorsprünge El Pico und Los Poyales.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.openstreetmap.org/way/165233392",
+          "title": "Kartierter Weg / Küstenabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Kartierter Name Frexulfe mit asturischer Bezeichnung Sablera de Frexulfe; die lokale Surfschule bestätigt Frejulfe als Schreibvariante.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/1548678542",
+          "title": "Kartierter Weg / Küstenabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Seeseitiges Ende der kartierten Holztreppe bei 43.559122, −6.6753885 als Strandzugang aus dem Bereich der Surfschule. Der Betreiberpunkt liegt landseitig, daher bewusst nicht als Einstieg gespeichert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://fresurfschool.es/es/como-llegar/",
+          "title": "Cómo llegar a la playa de Frexulfe",
+          "publisher": "Fre Surf School",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schule nennt den Ausgangspunkt bei 43.557872, −6.675983 und bestätigt Parkplatz, Duschen und Gastronomie. Von dort mit der OSM-Wegeführung abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://fresurfschool.es/es/como-llegar/",
+          "title": "Cómo llegar a la playa de Frexulfe",
+          "publisher": "Fre Surf School",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schule nennt den Ausgangspunkt bei 43.557872, −6.675983 und bestätigt Parkplatz, Duschen und Gastronomie. Von dort mit der OSM-Wegeführung abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://fresurfschool.es/es/como-llegar/",
+          "title": "Cómo llegar a la playa de Frexulfe",
+          "publisher": "Fre Surf School",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schule nennt den Ausgangspunkt bei 43.557872, −6.675983 und bestätigt Parkplatz, Duschen und Gastronomie. Von dort mit der OSM-Wegeführung abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://fresurfschool.es/es/como-llegar/",
+          "title": "Cómo llegar a la playa de Frexulfe",
+          "publisher": "Fre Surf School",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schule nennt den Ausgangspunkt bei 43.557872, −6.675983 und bestätigt Parkplatz, Duschen und Gastronomie. Von dort mit der OSM-Wegeführung abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Mehrere Surfpeaks sowie örtliche Schule und Verleih. Einsteigerangabe gilt nur bei kleinerem Seegang und geeignetem Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Mehrere Surfpeaks sowie örtliche Schule und Verleih. Einsteigerangabe gilt nur bei kleinerem Seegang und geeignetem Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Mehrere Surfpeaks sowie örtliche Schule und Verleih. Einsteigerangabe gilt nur bei kleinerem Seegang und geeignetem Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Mehrere Surfpeaks sowie örtliche Schule und Verleih. Einsteigerangabe gilt nur bei kleinerem Seegang und geeignetem Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Sandbänke und Felsbereiche, kräftige Wellen, Wind aus S/SW. N und NW als günstige Swellrichtungen. Eingetragene Winkelfenster geben die Kompasssektoren wieder.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Sandbänke und Felsbereiche, kräftige Wellen, Wind aus S/SW. N und NW als günstige Swellrichtungen. Eingetragene Winkelfenster geben die Kompasssektoren wieder.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Sandbänke und Felsbereiche, kräftige Wellen, Wind aus S/SW. N und NW als günstige Swellrichtungen. Eingetragene Winkelfenster geben die Kompasssektoren wieder.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.usable_swell_directions",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Sandbänke und Felsbereiche, kräftige Wellen, Wind aus S/SW. N und NW als günstige Swellrichtungen. Eingetragene Winkelfenster geben die Kompasssektoren wieder.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.openstreetmap.org/way/4808682",
+          "title": "Kartierter Weg / Küstenabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Sandbucht mit nahezu west-östlicher örtlicher Strandlinie und nördlicher Meerseite. Gerundete kartografische Ableitung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schnelle variable Links- und Rechtspeaks, bei auflaufendem Wasser oft günstig. Die mit der Tide wandernden Peaks und schnelle Sektionen sind der sportliche Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schnelle variable Links- und Rechtspeaks, bei auflaufendem Wasser oft günstig. Die mit der Tide wandernden Peaks und schnelle Sektionen sind der sportliche Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Schnelle variable Links- und Rechtspeaks, bei auflaufendem Wasser oft günstig. Die mit der Tide wandernden Peaks und schnelle Sektionen sind der sportliche Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/es/olas/europa/asturias/frexulfe?cat_id=8",
+          "title": "Playa de Frexulfe: Guía Surf de Olas y Playas",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Ausgeprägte Strömungen, felsige Randbereiche und kräftige Brandung werden spotspezifisch beschrieben. Keine kartierte Strömungsbahn.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://tierrasdelnaviaporcia.com/playa/playa-de-frexulfe/",
+          "title": "Playa de Frexulfe",
+          "publisher": "Tierras del Navia",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Regionalportal nennt kräftigen Wellengang, den geschützteren Badeabschnitt an der östlichen Bachmündung, Rettungsdienst und Toiletten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://tierrasdelnaviaporcia.com/playa/playa-de-frexulfe/",
+          "title": "Playa de Frexulfe",
+          "publisher": "Tierras del Navia",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Regionalportal nennt kräftigen Wellengang, den geschützteren Badeabschnitt an der östlichen Bachmündung, Rettungsdienst und Toiletten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Frejulfe_01.jpg",
+          "title": "Wikimedia-Dateibeschreibung",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Datei beschreibt Blick vom westlichen Kliff auf Frexulfe. CC BY-SA 4.0, Triedros. EXIF-GPS ist als mehrdeutig gekennzeichnet und wurde nicht als Ortsbeleg verwendet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.asturias.es/documents/4911212/4919838/Tomo1B_MemoriaMEC.pdf/af1935cb-3346-2c14-f3f7-4a337b126ea4#page=23",
+          "title": "Plan Territorial Especial del Suelo de Costas de Asturias – Frexulfe",
+          "publisher": "Principado de Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Unabhängiger Ortsabgleich: geschwungener Strand zwischen felsigen Vorsprüngen mit Dünen am östlichen Ende stimmt mit amtlicher Küstenbeschreibung und OSM-Strandkontur überein.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

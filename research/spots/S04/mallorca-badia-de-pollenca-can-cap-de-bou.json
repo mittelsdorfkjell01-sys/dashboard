@@ -1,0 +1,361 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "mallorca-badia-de-pollenca-can-cap-de-bou",
+        "name": "Badia de Pollença – Can Cap de Bou",
+        "region_slug": "mallorca",
+        "location": [
+          3.09285,
+          39.86461
+        ],
+        "facing": 48,
+        "sports": [
+          "windsurf",
+          "wing"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "best_wind_directions": [
+          "NE"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "Badia de Pollença",
+            "Bahía de Pollensa",
+            "Can Cap de Bou",
+            "Cap des Bou"
+          ],
+          "description": "Can Cap de Bou liegt am Südwestufer der Badia de Pollença auf Mallorca, vor dem Schutzgebiet s’Albufereta. Der schmale Strand ist nach Nordosten geöffnet und geht flach über Sand und Kies ins Wasser über. Im Sommer kann der thermische Embat aus Nordost auflandig in die Bucht wehen. Bei stärkerem Wind wird das Wasser kabbelig. Der Strand liegt direkt an der Ma-2220. Gegenüber am Resort PortBlue Club Pollentia gibt es eine Schule für Windsurf und Wingfoil.",
+          "description_en": "Can Cap de Bou lies on the southwestern shore of Mallorca’s Badia de Pollença, in front of the s’Albufereta nature reserve. The narrow beach faces northeast and slopes gently over sand and pebbles into the water. In summer, the thermal Embat can blow onshore into the bay from the northeast. The water becomes choppy in stronger wind. The beach lies directly beside the Ma-2220. Across the road at the PortBlue Club Pollentia resort there is a windsurf and wingfoil school.",
+          "safety_notice": "Im flachen Wasser können Finne und Foil aufsetzen. Bei auflandigem Nordostwind kann man zur schmalen Uferkante mit Steinen und der Straße dahinter versetzt werden. Die Schutzgebietsverwaltung verlangt markierte Kanäle für Ein- und Ausstieg. Vor dem Start die örtliche Abgrenzung der Badezone und die Beschilderung zum Vogelschutz vom 1. März bis 31. August prüfen.",
+          "safety_notice_en": "Fins and foils can hit the bottom in the shallows. Onshore northeasterly wind can push riders towards the narrow, rocky shore with the road behind it. The reserve authority requires marked channels for entering and leaving the water. Before launching, check the local boundaries of the swimming area and the bird protection signs from 1 March to 31 August."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Küstenabschnitt an der Ma-2220 gegenüber dem PortBlue Club Pollentia. Ein- und Ausfahrt nach örtlicher Kanalmarkierung.",
+            "hazards": "Flaches Wasser mit Steinen, auflandige Drift zur schmalen Uferkante.",
+            "local_rules": "Die Schutzgebietsverwaltung verlangt markierte Ein- und Ausfahrtskanäle. Saisonale Beschilderung zum Vogelschutz zwischen 1. März und 31. August beachten."
+          },
+          "foil": {
+            "suitability": "eingeschraenkt",
+            "entry": "Strandabschnitt gegenüber PortBlue Club Pollentia. Inshore-Tiefe am markierten Kanal vor dem Start prüfen.",
+            "hazards": "Flacher Uferbereich, vor allem bei Nordostwind Rückdrift zur Uferkante.",
+            "local_rules": "Die Schutzgebietsverwaltung verlangt markierte Ein- und Ausfahrtskanäle. Saisonale Beschilderung zum Vogelschutz zwischen 1. März und 31. August beachten."
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://mapas.alcudiamallorca.com/en/beaches/resource/the-marina-the-red-morer-and-can-cap-de-bou",
+          "title": "The Marina, the Red Morer and Can Cap de Bou",
+          "publisher": "Ajuntament d’Alcúdia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtlicher Reviername für Can Cap de Bou an der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://mapas.alcudiamallorca.com/en/beaches/resource/the-marina-the-red-morer-and-can-cap-de-bou",
+          "title": "The Marina, the Red Morer and Can Cap de Bou",
+          "publisher": "Ajuntament d’Alcúdia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Can Cap de Bou sowie Buchtbezeichnung im amtlichen Revierkontext.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://mapas.alcudiamallorca.com/en/beaches/resource/the-marina-the-red-morer-and-can-cap-de-bou",
+          "title": "The Marina, the Red Morer and Can Cap de Bou",
+          "publisher": "Ajuntament d’Alcúdia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Städtische Revierbeschreibung belegt Windsurfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://mapas.alcudiamallorca.com/en/beaches/resource/the-marina-the-red-morer-and-can-cap-de-bou",
+          "title": "The Marina, the Red Morer and Can Cap de Bou",
+          "publisher": "Ajuntament d’Alcúdia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Mittelmeerbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://mapas.alcudiamallorca.com/en/beaches/resource/the-marina-the-red-morer-and-can-cap-de-bou",
+          "title": "The Marina, the Red Morer and Can Cap de Bou",
+          "publisher": "Ajuntament d’Alcúdia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Offenes Windrevier für Windsurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://mapas.alcudiamallorca.com/en/beaches/resource/the-marina-the-red-morer-and-can-cap-de-bou",
+          "title": "The Marina, the Red Morer and Can Cap de Bou",
+          "publisher": "Ajuntament d’Alcúdia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Worth a Trip aus der Sprintliste, sportlicher Grund ist die sommerliche thermische Brise im Flachwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.portbluehotels.com/wp-content/uploads/2023/10/Responsabilidad-Social-Corporativa-PortBlue-Club-Pollentia-Resort-and-Spa-EN.pdf#page=9",
+          "title": "Local community information – Can Cap de Bou",
+          "publisher": "PortBlue Club Pollentia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sehr flaches Sandufer mit Steinen in Teilabschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.portbluehotels.com/wp-content/uploads/2023/10/Responsabilidad-Social-Corporativa-PortBlue-Club-Pollentia-Resort-and-Spa-EN.pdf#page=9",
+          "title": "Local community information – Can Cap de Bou",
+          "publisher": "PortBlue Club Pollentia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Geringer Anstieg des Untergrunds, Wind aus Nord/Nordost erzeugt Kabbel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.portbluehotels.com/wp-content/uploads/2023/10/Responsabilidad-Social-Corporativa-PortBlue-Club-Pollentia-Resort-and-Spa-EN.pdf#page=9",
+          "title": "Local community information – Can Cap de Bou",
+          "publisher": "PortBlue Club Pollentia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schmaler flacher Strand direkt an der Straße und gegenüber dem Resort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.portbluehotels.com/wp-content/uploads/2023/10/Responsabilidad-Social-Corporativa-PortBlue-Club-Pollentia-Resort-and-Spa-EN.pdf#page=9",
+          "title": "Local community information – Can Cap de Bou",
+          "publisher": "PortBlue Club Pollentia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Local operator documents shallow entry, pebbles and the coastal road.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.portbluehotels.com/wp-content/uploads/2023/10/Responsabilidad-Social-Corporativa-PortBlue-Club-Pollentia-Resort-and-Spa-EN.pdf#page=9",
+          "title": "Local community information – Can Cap de Bou",
+          "publisher": "PortBlue Club Pollentia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schmaler und teilweise steiniger Uferraum direkt unterhalb der Straße.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.portbluehotels.com/wp-content/uploads/2023/10/Responsabilidad-Social-Corporativa-PortBlue-Club-Pollentia-Resort-and-Spa-EN.pdf#page=9",
+          "title": "Local community information – Can Cap de Bou",
+          "publisher": "PortBlue Club Pollentia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Local profile describes the narrow beach, pebbles, shallow water and road.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.portbluehotels.com/wp-content/uploads/2023/10/Responsabilidad-Social-Corporativa-PortBlue-Club-Pollentia-Resort-and-Spa-EN.pdf#page=9",
+          "title": "Local community information – Can Cap de Bou",
+          "publisher": "PortBlue Club Pollentia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wenig Wasser über Sand und Stein, sehr schmale Uferfläche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.hazards",
+          "url": "https://www.portbluehotels.com/wp-content/uploads/2023/10/Responsabilidad-Social-Corporativa-PortBlue-Club-Pollentia-Resort-and-Spa-EN.pdf#page=9",
+          "title": "Local community information – Can Cap de Bou",
+          "publisher": "PortBlue Club Pollentia",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Flachwasser und Steine in Ufernähe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.mallorcakiteboarding.com/en/kitesurfing-school-mallorca/location",
+          "title": "Mallorca Kiteboarding Center location",
+          "publisher": "Mallorca Kiteboarding & SUP",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schule dokumentiert Windsurf und Wingfoil an diesem Standort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.mallorcakiteboarding.com/en/kitesurfing-school-mallorca/location",
+          "title": "Mallorca Kiteboarding Center location",
+          "publisher": "Mallorca Kiteboarding & SUP",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Anbieter belegt Schulbetrieb; Freeride-Nutzung ist zusätzlich in den Revierquellen dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.mallorcakiteboarding.com/en/kitesurfing-school-mallorca/location",
+          "title": "Mallorca Kiteboarding Center location",
+          "publisher": "Mallorca Kiteboarding & SUP",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schulstandort gegenüber dem Strand im PortBlue Club Pollentia.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.mallorcakiteboarding.com/en/kitesurfing-school-mallorca/location",
+          "title": "Mallorca Kiteboarding Center location",
+          "publisher": "Mallorca Kiteboarding & SUP",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Operator confirms the school location and its windsurf and wingfoil programmes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.mallorcakiteboarding.com/en/kitesurfing-school-mallorca/location",
+          "title": "Mallorca Kiteboarding Center location",
+          "publisher": "Mallorca Kiteboarding & SUP",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf-Schule an diesem Strandabschnitt und amtliches Revierprofil belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.suitability",
+          "url": "https://www.mallorcakiteboarding.com/en/kitesurfing-school-mallorca/location",
+          "title": "Mallorca Kiteboarding Center location",
+          "publisher": "Mallorca Kiteboarding & SUP",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wingfoil-Nutzung durch Schule belegt, flacher Uferbereich schränkt Einstieg ein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://kitesurfingmallorca.com/en/mallorca-wind-thermal-winds-effects-on-kitesurfing/",
+          "title": "Mallorca wind – thermal winds",
+          "publisher": "Kitesurfing Mallorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Nordöstlicher Embat in der Badia de Pollença.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://kitesurfingmallorca.com/en/mallorca-wind-thermal-winds-effects-on-kitesurfing/",
+          "title": "Mallorca wind – thermal winds",
+          "publisher": "Kitesurfing Mallorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lokale Schule beschreibt die Sommerthemik in der Bucht aus Nordost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://kitesurfingmallorca.com/en/mallorca-wind-thermal-winds-effects-on-kitesurfing/",
+          "title": "Mallorca wind – thermal winds",
+          "publisher": "Kitesurfing Mallorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Local school documents the northeasterly Embat in Pollença Bay.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://kitesurfingmallorca.com/en/mallorca-wind-thermal-winds-effects-on-kitesurfing/",
+          "title": "Mallorca wind – thermal winds",
+          "publisher": "Kitesurfing Mallorca",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Thermische Brise begründet Freeride bei passenden Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.illesbalears.cat/sites/espaisnaturalsprotegits/es/reserva_natural_de_salbufereta/",
+          "title": "Reserva Natural de s’Albufereta – actividades náuticas",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Behörde verlangt markierte Kanäle und Einschränkungen nach Beschilderung in der Brutzeit.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.illesbalears.cat/sites/espaisnaturalsprotegits/es/reserva_natural_de_salbufereta/",
+          "title": "Reserva Natural de s’Albufereta – actividades náuticas",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Reserve requires marked channels and seasonal signage from 1 March to 31 August.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.illesbalears.cat/sites/espaisnaturalsprotegits/es/reserva_natural_de_salbufereta/",
+          "title": "Reserva Natural de s’Albufereta – actividades náuticas",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Offizielle Regeln des Schutzgebiets zu Kanälen und Brutzeit.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.local_rules",
+          "url": "https://www.illesbalears.cat/sites/espaisnaturalsprotegits/es/reserva_natural_de_salbufereta/",
+          "title": "Reserva Natural de s’Albufereta – actividades náuticas",
+          "publisher": "Govern de les Illes Balears",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Offizielle Regeln des Schutzgebiets zu Kanälen und Brutzeit.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.075,39.862,3.101,39.882&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Küstenabschnitt Can Cap de Bou",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Punkt am Ufer nördlich des Resort-Haupteingangs. Die Koordinate markiert den Küstenabschnitt, keinen bestätigten Kanal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.075,39.862,3.101,39.882&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Küstenabschnitt Can Cap de Bou",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Aus Luftbild abgeleitete lokale Nordostausrichtung, Wind aus NE damit auflandig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.075,39.862,3.101,39.882&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Küstenabschnitt Can Cap de Bou",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Küstenstraße, Resort und schmaler Strand im Luftbild ersichtlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.075,39.862,3.101,39.882&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Küstenabschnitt Can Cap de Bou",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Uferabschnitt am Resort verortet. Starttiefe und Kanalposition vor Ort prüfen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

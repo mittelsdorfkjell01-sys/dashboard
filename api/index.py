@@ -16,11 +16,15 @@ DEPLOY-VERCEL.md.
 
 import os
 import sys
+from time import perf_counter
+
+_module_import_started = perf_counter()
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from app.main import app as _fastapi_app  # noqa: E402
 
+_module_import_ms = (perf_counter() - _module_import_started) * 1000
 _PREFIX = "/api"
 
 
@@ -37,4 +41,22 @@ async def app(scope, receive, send):
             scope = dict(scope)
             scope["path"] = new
             scope["raw_path"] = new.encode("utf-8")
-    await _fastapi_app(scope, receive, send)
+    async def send_with_import_timing(message):
+        if message.get("type") == "http.response.start":
+            headers = list(message.get("headers", []))
+            timing = f"app-import;dur={_module_import_ms:.1f}".encode("ascii")
+            existing = next(
+                (value for name, value in headers if name.lower() == b"server-timing"),
+                None,
+            )
+            if existing is None:
+                headers.append((b"server-timing", timing))
+            else:
+                headers = [
+                    (name, value + b", " + timing if name.lower() == b"server-timing" else value)
+                    for name, value in headers
+                ]
+            message = {**message, "headers": headers}
+        await send(message)
+
+    await _fastapi_app(scope, receive, send_with_import_timing)

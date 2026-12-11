@@ -16,6 +16,38 @@ export function SpotGridSkeleton({ count = 10 }: { count?: number }) {
   );
 }
 
+/** Placeholder rows in the shape of the account lists (Favoriten, Besuchte
+ *  Spots, Reiseplaner): same tile, padding and row height as the real rows,
+ *  so nothing below shifts when the list arrives. `lines` 3 is the taller trip
+ *  row (title, dates, route). */
+export function ListRowsSkeleton({
+  count = 4,
+  columns = 2,
+  lines = 2,
+}: {
+  count?: number;
+  columns?: 1 | 2;
+  lines?: 2 | 3;
+}) {
+  return (
+    <div role="status" aria-busy="true">
+      <span className="sr-only">{t("common.loading")}</span>
+      <ul aria-hidden="true" className={`grid grid-cols-1 gap-3 ${columns === 2 ? "sm:grid-cols-2" : ""}`}>
+        {Array.from({ length: count }).map((_, i) => (
+          <li key={i} className="flex animate-pulse items-center gap-3 rounded-card border border-line bg-surface p-3.5 motion-reduce:animate-none">
+            <div className="min-w-0 flex-1">
+              <div className="h-4 w-2/3 rounded-full bg-line" />
+              <div className="mt-2 h-3 w-1/2 rounded-full bg-line" />
+              {lines === 3 && <div className="mt-3 h-3 w-5/6 rounded-full bg-line" />}
+            </div>
+            <div className="h-11 w-11 shrink-0 rounded-card bg-line" />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** An inline error banner with an optional retry. Uses the app's own tokens
  *  (surface + hairline + the `orange` attention colour) so it reads as part of
  *  the warm sand/petrol system and stays correct in dark mode — no raw

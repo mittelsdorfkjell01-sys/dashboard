@@ -79,6 +79,30 @@ def test_spot_classifier_treats_curated_alias_as_exact_in_same_region():
     assert result.exact[0]["status"] == "draft"
 
 
+def test_spot_classifier_folds_scandinavian_and_german_name_variants():
+    assert normalize_name("Sørvik") == normalize_name("Sorvik")
+    assert normalize_name("Fähre") == normalize_name("Fahre")
+    assert normalize_name("Großstrand") == normalize_name("Grossstrand")
+
+
+def test_spot_classifier_flags_any_status_within_two_kilometres():
+    candidate = SimpleNamespace(
+        id=uuid.uuid4(), name="Completely Different Beach",
+        normalized_name=normalize_name("Completely Different Beach"),
+        region_id=uuid.uuid4(), location=_point(36.701, -2.798),
+        status="archived", editorial={},
+    )
+    result = find_spot_duplicates(
+        _Db([(candidate, "Almeria", 0.05)]),
+        name="New Candidate",
+        region_id=uuid.uuid4(),
+        lat=36.700,
+        lon=-2.797,
+    )
+    assert [item["status"] for item in result.likely] == ["archived"]
+    assert result.likely[0]["distance_m"] < 2_000
+
+
 def test_region_classifier_uses_country_without_coordinates_and_bounds_when_present():
     candidate = SimpleNamespace(
         id=uuid.uuid4(), name="Costa Nord", normalized_name=normalize_name("Costa Nord"),

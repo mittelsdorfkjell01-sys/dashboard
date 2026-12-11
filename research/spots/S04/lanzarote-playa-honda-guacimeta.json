@@ -1,0 +1,408 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lanzarote-playa-honda-guacimeta",
+        "name": "Playa Honda – Guacimeta",
+        "region_slug": "lanzarote",
+        "location": [
+          -13.59695,
+          28.94937
+        ],
+        "facing": 157,
+        "sports": [
+          "windsurf",
+          "wing"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "best_wind_directions": [
+          "E"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "Guacimeta",
+            "Playa de Guacimeta",
+            "Playa Honda"
+          ],
+          "description": "Guacimeta liegt am Südwestrand von Playa Honda an der Südostküste Lanzarotes. Der überwiegend sandige Strand fällt in einen Untergrund mit einzelnen Felsplatten ab. Ostwind kommt schräg auflandig und eignet sich für Freeride. Wenn es in Las Cucharas stärker bläst, wird der Abschnitt auch für Slalom und Windsurf-Foil genutzt. Wingfoiler fahren hier bei seitlichem Wind. Vom Ort führt die Strandpromenade direkt zum Sand.",
+          "description_en": "Guacimeta lies on the southwestern edge of Playa Honda on Lanzarote’s southeast coast. The mostly sandy beach slopes into water with scattered rock shelves. Easterly wind blows side-onshore and works for freeriding. When winds are stronger at Las Cucharas, the stretch is also used for slalom and windsurf foiling. Wingfoilers ride here in cross-shore wind. The seafront promenade leads directly from the village to the sand.",
+          "safety_notice": "Flache Felsplatten können vor dem Sandstrand dicht unter der Wasseroberfläche liegen. Bei auflandigem Wind kann Brandung den Ausstieg erschweren. Dreht der Wind ablandig, kann er am Ufer nachlassen und der Rückweg schwieriger werden. Die Strandordnung sperrt ausgewiesene Badezonen für Sportnavigation. Der Strand liegt am Flughafen. Den Bereich der Landebahn und ihres Anflugs freihalten.",
+          "safety_notice_en": "Shallow rock shelves can lie just below the surface off the sandy beach. In onshore wind, breaking waves can make getting out of the water harder. If the wind turns offshore, it can drop by the shore and make the return harder. Beach rules close designated swimming areas to recreational navigation. The beach lies by the airport. Keep clear of the runway and its approach."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Vom Ort über die Promenade und den Sandstrand von Guacimeta.",
+            "hazards": "Felsplatten, Badezonen und bei höherem Wellengang Uferbrandung.",
+            "local_rules": "Die Badezonen der Gemeinde sind für Sportnavigation gesperrt. Markierung der Badezone und ausgewiesene Zufahrt vor Ort beachten."
+          },
+          "foil": {
+            "suitability": "eingeschraenkt",
+            "entry": "Strandzugang am Guacimeta-Ufer. Die tatsächliche Starttiefe hängt vom Wasserstand und dem gewählten Zugang ab.",
+            "hazards": "Vulkanfels im flachen Uferbereich und Windschatten bei ablandiger Drehung.",
+            "local_rules": "Die Badezonen der Gemeinde sind für Sportnavigation gesperrt. Markierung der Badezone und ausgewiesene Zufahrt vor Ort beachten."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/44/Guacimeta_beach.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Guacimeta_beach.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "MoveinBlue",
+          "delivery": "hotlinked",
+          "width": 3264,
+          "height": 2448,
+          "focal": {
+            "x": 59,
+            "y": 57
+          },
+          "focal_mobile": {
+            "x": 68,
+            "y": 58
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:11:16+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierführer benennt Guacimeta ausdrücklich als den Abschnitt bei Playa Honda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Bezeichnungen Playa de Guacimeta und Playa Honda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf-Nutzung und Freeride belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Atlantik vor San Bartolomé.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sand und Fels im Revierführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Ost für Freeride in Guacimeta belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Ostwind-Freeride in Guacimeta.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Freeride und Windsurf-Racing im Guide, Rückkehr und Felsflächen bei der Einstufung berücksichtigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierführer nennt Ostwind, gemischten Grund und Zugang über Playa Honda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Island guide documents easterlies, sand and rock, and access through Playa Honda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierführer und Karte belegen Felsanteil und Start-/Landebahn in unmittelbarer Nähe, Brandung am Strand ist auf dem Revierfoto sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Island guide maps rocks and the runway nearby and shows breaking waves along the beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtlicher Revierführer führt Guacimeta für Windsurf-Freeride.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Freeride bei Ostwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=7",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Guacimeta",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Felsanteile und Uferbrandung bei Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/los-charcos-las-cucharas-und-co-die-besten-windsurf-spots-auf-lanzarote/",
+          "title": "Los Charcos, Las Cucharas und Co.",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf-Ausweichrevier mit Freeride, Slalom und Foil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/los-charcos-las-cucharas-und-co-die-besten-windsurf-spots-auf-lanzarote/",
+          "title": "Los Charcos, Las Cucharas und Co.",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Erprobtes Ausweichrevier für Slalom, Formula und Windsurf-Foil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/los-charcos-las-cucharas-und-co-die-besten-windsurf-spots-auf-lanzarote/",
+          "title": "Los Charcos, Las Cucharas und Co.",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Field report describes the alternative venue and slalom, formula and windsurf foiling.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.suitability",
+          "url": "https://www.surf-magazin.de/spots-und-reviere/international/spanien/los-charcos-las-cucharas-und-co-die-besten-windsurf-spots-auf-lanzarote/",
+          "title": "Los Charcos, Las Cucharas und Co.",
+          "publisher": "SURF",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "SURF berichtet über Windsurf-Foil; Tiefe und Badezonen begrenzen die Eignung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.youtube.com/watch?v=5q8iurIoSns",
+          "title": "Wing foiling Costa Tegise Lanzarote – Playa Honda",
+          "publisher": "Wingfoil-Fahrbericht",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Vor-Ort-Fahrbericht zeigt Wingfoil am Strand Playa Honda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.youtube.com/watch?v=5q8iurIoSns",
+          "title": "Wing foiling Costa Tegise Lanzarote – Playa Honda",
+          "publisher": "Wingfoil-Fahrbericht",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Fahrbericht und Strandaufnahmen stützen Flachwasser bis Windkabbel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.youtube.com/watch?v=5q8iurIoSns",
+          "title": "Wing foiling Costa Tegise Lanzarote – Playa Honda",
+          "publisher": "Wingfoil-Fahrbericht",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wingfoil-Nutzung bei seitlichem Wind im Fahrbericht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.youtube.com/watch?v=5q8iurIoSns",
+          "title": "Wing foiling Costa Tegise Lanzarote – Playa Honda",
+          "publisher": "Wingfoil-Fahrbericht",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "On-site footage and account show wingfoiling in cross-shore wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.youtube.com/watch?v=5q8iurIoSns",
+          "title": "Wing foiling Costa Tegise Lanzarote – Playa Honda",
+          "publisher": "Wingfoil-Fahrbericht",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Bei Drehung zum ablandigen Wind ließ der Wind im Fahrbericht am Ufer stark nach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.youtube.com/watch?v=5q8iurIoSns",
+          "title": "Wing foiling Costa Tegise Lanzarote – Playa Honda",
+          "publisher": "Wingfoil-Fahrbericht",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Rider reports a sharp drop in wind as the direction turned offshore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.hazards",
+          "url": "https://www.youtube.com/watch?v=5q8iurIoSns",
+          "title": "Wing foiling Costa Tegise Lanzarote – Playa Honda",
+          "publisher": "Wingfoil-Fahrbericht",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wind ließ in Richtung ablandig im Test deutlich nach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.lineaverdesanbartolome.es/documentacion/ordenanzas/ordenanza%20definitiva%20de%20las%20playas%20%20ya%20modificada%2008%2010%202014%20p.pdf#page=9",
+          "title": "Ordenanza definitiva de las playas",
+          "publisher": "Ayuntamiento de San Bartolomé",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Art. 70–74 trennen ausgewiesene Badebereiche und Sportnavigation.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.lineaverdesanbartolome.es/documentacion/ordenanzas/ordenanza%20definitiva%20de%20las%20playas%20%20ya%20modificada%2008%2010%202014%20p.pdf#page=9",
+          "title": "Ordenanza definitiva de las playas",
+          "publisher": "Ayuntamiento de San Bartolomé",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Articles 70–74 exclude recreational navigation from designated bathing areas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.lineaverdesanbartolome.es/documentacion/ordenanzas/ordenanza%20definitiva%20de%20las%20playas%20%20ya%20modificada%2008%2010%202014%20p.pdf#page=9",
+          "title": "Ordenanza definitiva de las playas",
+          "publisher": "Ayuntamiento de San Bartolomé",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Art. 72–74 über Nutzungsarten und Badezonen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.local_rules",
+          "url": "https://www.lineaverdesanbartolome.es/documentacion/ordenanzas/ordenanza%20definitiva%20de%20las%20playas%20%20ya%20modificada%2008%2010%202014%20p.pdf#page=9",
+          "title": "Ordenanza definitiva de las playas",
+          "publisher": "Ayuntamiento de San Bartolomé",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Art. 72–74 über Nutzungsarten und Badezonen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.604,28.943,-13.590,28.954&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Guacimeta und Playa Honda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Marker am Sandzugang nahe der Straßenquerung zum westlichen Ortsrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.604,28.943,-13.590,28.954&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Guacimeta und Playa Honda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lokale Uferlinie im Orthofoto ungefähr SSE.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.604,28.943,-13.590,28.954&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Guacimeta und Playa Honda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Promenade und Sandzugang sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.604,28.943,-13.590,28.954&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Guacimeta und Playa Honda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sandzugang verortet. Tiefe am Startpunkt nicht gemessen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Guacimeta_beach.JPG",
+          "title": "Guacimeta beach.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Geokodiertes Original des Sandstrandes mit Blick in Richtung Zugang, MoveinBlue, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

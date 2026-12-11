@@ -1,0 +1,93 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cadiz-cortadura",
+        "name": "Cádiz – Cortadura",
+        "region_slug": "cadiz-andalucia",
+        "location": [-6.2630553, 36.4802232],
+        "sports": ["kitesurf", "windsurf", "surf"],
+        "water_type": ["ocean"],
+        "bottom_type": ["mixed"],
+        "level": ["advanced"],
+        "best_wind_directions": ["W", "NW", "S"],
+        "facing": 250,
+        "style": ["freeride", "wave_riding"],
+        "facilities": {
+          "parking": {"available": true, "note": "Parkmöglichkeiten am Strandabschnitt; Belegung und Gebühren ungeprüft."},
+          "shower": {"available": true, "note": "Am Servicepunkt El Chato laut kommunalem Strandplan."},
+          "toilet": {"available": true, "note": "Am Servicepunkt El Chato laut kommunalem Strandplan."},
+          "changing": {"available": true, "note": "Am Servicepunkt El Chato laut kommunalem Strandplan."},
+          "food": {"available": true, "note": "Ventorrillo del Chato am Strandzugang."},
+          "school": {"available": true, "note": "Städtische Wassersportschule am nördlichen Abschnitt von Cortadura."}
+        },
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": ["Playa de Cortadura", "Playa de la Cortadura"],
+          "description": "Cortadura ist ein langer Atlantikstrand auf der Landenge zwischen Cádiz und San Fernando. Bei westlichem Poniente verbinden sich hier Wellen zum Abreiten mit langen Schlägen entlang der offenen Küste. Die Stadt weist Kitesurfen, Windsurfen und Wellenreiten unterschiedliche Strandabschnitte zu.",
+          "safety_notice": "Entlang des Sandstrands liegt eine felsige Uferplattform. Bei Brandung können Felsplatten im Wasser verdeckt sein. Levante aus Ost weht ablandig, Südost kann seitlich ablandig sein. Die Kitezone liegt südlich des Strandzugangs El Chato Richtung Torregorda. Aktuelle Bojen und Beschilderung beachten und Bade- und andere Sportzonen freihalten."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Kartierter Zugang El Chato. Die Kitezone ist ein eigener Abschnitt weiter südlich Richtung Torregorda.",
+            "launch_area": "Reservierte Kitezone zwischen El Chato und Torregorda laut kommunalem Plan von 2025.",
+            "hazards": "Felsplattform an der Atlantikküste, Brandung und ablandige Windkomponente bei Levante.",
+            "local_rules": "Aktuelle Strandbeschilderung und Bojen beachten. Die Stadt weist getrennte Bereiche für Kitesurf, Windsurf und Surf aus.",
+            "level": ["advanced"],
+            "discipline": ["freeride", "wave_riding"]
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "launch_area": "Separater Windsurfbereich nördlich von El Chato laut kommunalem Strandplan.",
+            "hazards": "Felsplattform und bei Poniente Brandung. Aktuelle Zonenmarkierung beachten."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/41/Cortadura.Cadiz._%287097299287%29.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "credit": "carlos de celis",
+          "credit_url": "https://www.flickr.com/people/25660313@N08/",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Cortadura.Cadiz._(7097299287).jpg",
+          "retrieved_at": "2026-12-03T15:43:18+01:00",
+          "delivery": "hotlinked",
+          "width": 2301,
+          "height": 538,
+          "focal": {"x": 50, "y": 53},
+          "focal_mobile": {"x": 36, "y": 55},
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {"field_path":"name","url":"https://turismo.cadiz.es/es/rutas-y-visitas-en-cadiz/playa-de-cortadura","title":"Playa de Cortadura","publisher":"Ayuntamiento de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Amtlicher Strandname und Lage an der Landenge Cádiz–San Fernando."},
+        {"field_path":"editorial.aliases","url":"https://www.openstreetmap.org/way/91048435","title":"Playa de la Cortadura","publisher":"OpenStreetMap","checked_at":"2026-12-03T15:43:18+01:00","note":"Kartierter alternativer Name mit Artikel la."},
+        {"field_path":"location","url":"https://www.openstreetmap.org/way/692634863","title":"Kartierter Strandzugang El Chato","publisher":"OpenStreetMap","checked_at":"2026-12-03T15:43:18+01:00","note":"Westliches Ende des Fußwegs am Strand bei 36.4802232, −6.2630553 als tatsächlicher Zugang, nicht Strandmittelpunkt oder Koordinate der Kitezone. Mit El-Chato-Serviceknoten des kommunalen Plans gegengeprüft."},
+        {"field_path":"location","url":"https://institucional.cadiz.es/sites/default/files/areamunicipal/documentos/Servicios%20Playa%20CORTADURA_2025.pdf","title":"Plano de Servicios de Cortadura 2025","publisher":"Ayuntamiento de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Gerenderter Plan zeigt den Zugang am Servicepunkt El Chato und die Kitezone separat in Richtung Torregorda."},
+        {"field_path":"region_id","url":"https://www.cadizturismo.com/es/playas/cortadura","title":"Cádiz – Cortadura","publisher":"Patronato Provincial de Turismo de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Stadt und Provinz Cádiz, Andalusien, Spanien."},
+        {"field_path":"sports","url":"https://institucional.cadiz.es/area/documento/plano-de-servicios-de-cortadura","title":"Plano de Servicios de Cortadura","publisher":"Ayuntamiento de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Kommunaler Plan führt Kite-, Windsurf- und Surfbereiche jeweils separat."},
+        {"field_path":"water_type","url":"https://www.miteco.gob.es/es/costas/temas/proteccion-costa/actuaciones-proteccion-costa/cadiz/110854-retirada-tablestacado-cortadura.html","title":"Retirada de tablestacado en la playa de Cortadura","publisher":"MITECO","checked_at":"2026-12-03T15:43:18+01:00","note":"Offene Atlantikseite der Landenge vor Cádiz."},
+        {"field_path":"bottom_type","url":"https://www.cadizturismo.com/es/playas/cortadura","title":"Cádiz – Cortadura","publisher":"Patronato Provincial de Turismo de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Sandiger Strand mit Felsplattform am Ufer. Tiefen und örtliche Grenzen sind nicht kartiert."},
+        {"field_path":"level","url":"https://sociedaddelviento.com/spots/cortadura/","title":"Cortadura: navegación y condiciones","publisher":"Sociedad del Viento","checked_at":"2026-12-03T15:43:18+01:00","note":"Kiteguide nennt intermedio als Mindestniveau, vorsichtig als Advanced abgebildet. Keine übertragene Aussage zu Surfkursen oder spezifischer Tide."},
+        {"field_path":"facing","url":"https://www.openstreetmap.org/way/516122838","title":"Küstenlinie Atlantikseite Cortadura","publisher":"OpenStreetMap","checked_at":"2026-12-03T15:43:18+01:00","note":"Aus örtlicher NNW–SSE-Küstenlinie westwärts abgeleitete, gerundete Normale um 250°, keine Vermessung."},
+        {"field_path":"best_wind_directions","url":"https://buscokite.com/kitesurf-playa-de-cortadura-cadiz/","title":"Kitesurf Playa de Cortadura – Cádiz","publisher":"Buscokite","checked_at":"2026-12-03T15:43:18+01:00","note":"Die lokale Spotbeschreibung nennt W, NW und S. Ost wird ausdrücklich als offshore geführt und nicht als beste Richtung übernommen."},
+        {"field_path":"style","url":"https://sociedaddelviento.com/spots/cortadura/","title":"Cortadura: navegación y condiciones","publisher":"Sociedad del Viento","checked_at":"2026-12-03T15:43:18+01:00","note":"Wellenreiten bei Poniente und Freeride innerhalb der Nutzungszone."},
+        {"field_path":"facilities","url":"https://institucional.cadiz.es/area/documento/plano-de-servicios-de-cortadura","title":"Plano de Servicios de Cortadura","publisher":"Ayuntamiento de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Am Servicepunkt El Chato sind WC, Dusche, Umkleide und Rettungseinrichtungen eingezeichnet. Saisonzeiten separat prüfen."},
+        {"field_path":"facilities.parking","url":"https://buscokite.com/kitesurf-playa-de-cortadura-cadiz/","title":"Kitesurf Playa de Cortadura – Cádiz","publisher":"Buscokite","checked_at":"2026-12-03T15:43:18+01:00","note":"Spotguide nennt einen größeren Parkplatz am Strand. Gebühren nicht belegt."},
+        {"field_path":"facilities.school","url":"https://turismo.cadiz.es/es/ocio-en-cadiz/escuela-na%C3%BAtica-municipal-de-cortadura","title":"Escuela Naútica Municipal de Cortadura","publisher":"Ayuntamiento de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Wassersportschule am nördlichen Cortadura-Abschnitt, nicht an der südlichen Kitezone."},
+        {"field_path":"facilities.food","url":"https://www.openstreetmap.org/way/166265447","title":"Ventorrillo del Chato","publisher":"OpenStreetMap","checked_at":"2026-12-03T15:43:18+01:00","note":"Restaurant am kartierten Zugangsbereich."},
+        {"field_path":"editorial.description","url":"https://buscokite.com/kitesurf-playa-de-cortadura-cadiz/","title":"Kitesurf Playa de Cortadura – Cádiz","publisher":"Buscokite","checked_at":"2026-12-03T15:43:18+01:00","note":"Sportlicher Reisegrund: Wellen bei Westwind kombiniert mit langen Schlägen an der weitläufigen Küste."},
+        {"field_path":"editorial.safety_notice","url":"https://institucional.cadiz.es/sites/default/files/areamunicipal/documentos/Servicios%20Playa%20CORTADURA_2025.pdf","title":"Plano de Servicios de Cortadura 2025","publisher":"Ayuntamiento de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Visuell geprüfter Zonenplan unterscheidet Kitezone südlich von El Chato, Windsurfbereich und Surfzone. Markierungen der laufenden Saison vor Ort prüfen."},
+        {"field_path":"editorial.safety_notice","url":"https://sociedaddelviento.com/spots/cortadura/","title":"Cortadura: seguridad y normas","publisher":"Sociedad del Viento","checked_at":"2026-12-03T15:43:18+01:00","note":"Levante ablandig, Südost seitlich ablandig, Fels Richtung San Fernando. Keine Annahme zu lokalen Strömungen oder Bootsfrequenz."},
+        {"field_path":"editorial.safety_notice","url":"https://www.cadizturismo.com/es/playas/cortadura","title":"Cádiz – Cortadura","publisher":"Patronato Provincial de Turismo de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Provinztourismus belegt die Felsplattform parallel zum Ufer."},
+        {"field_path":"editorial_classification","url":"https://buscokite.com/kitesurf-playa-de-cortadura-cadiz/","title":"Kitesurf Playa de Cortadura – Cádiz","publisher":"Buscokite","checked_at":"2026-12-03T15:43:18+01:00","note":"Wellen bei Poniente und lange Strecken am offenen Atlantik sind ein spotspezifischer sportlicher Reisegrund. Einstufung wartet auf redaktionelle Gegenprüfung."},
+        {"field_path":"variant.kitesurf:classic","url":"https://institucional.cadiz.es/area/documento/plano-de-servicios-de-cortadura","title":"Plano de Servicios de Cortadura","publisher":"Ayuntamiento de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Abgegrenzte Kitezone südlich von El Chato, mit Badeverbot in der Zone laut Plan."},
+        {"field_path":"variant.windsurf:fin","url":"https://institucional.cadiz.es/area/documento/plano-de-servicios-de-cortadura","title":"Plano de Servicios de Cortadura","publisher":"Ayuntamiento de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Separater Windsurfbereich im nördlicheren Strandabschnitt des gezeigten Reviers."},
+        {"field_path":"image","url":"https://commons.wikimedia.org/wiki/File:Cortadura.Cadiz._(7097299287).jpg","title":"Cortadura.Cadiz. (7097299287).jpg","publisher":"Wikimedia Commons","checked_at":"2026-12-03T15:43:18+01:00","note":"carlos de celis, CC BY 2.0. Metadaten nennen Cortadura und 36.482036, −6.267700, rund 460 m vom Zugang El Chato. Panorama visuell geprüft: Sandstrand und Cádiz-Silhouette im Norden, keine Person in Nahaufnahme."},
+        {"field_path":"image","url":"https://www.openstreetmap.org/?mlat=36.482036&mlon=-6.267700#map=15/36.4860/-6.2700","title":"Kartenabgleich Aufnahmepunkt Cortadura und Cádiz","publisher":"OpenStreetMap","checked_at":"2026-12-03T15:43:18+01:00","note":"Unabhängiger Ortsabgleich: markierter Aufnahmeort an der Cortadura-Küste, nördlich der Küstenbogen vor Cádiz und westlich des Stadtpanoramas das im Bild sichtbare Castillo de San Sebastián mit Leuchtturm. Bild zeigt das Revier, nicht die reservierte Kitezone."}
+      ]
+    }
+  ]
+}

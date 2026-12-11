@@ -1,0 +1,292 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lanzarote-haria-jameos-del-agua",
+        "name": "Haría – Jameos del Agua",
+        "region_slug": "lanzarote",
+        "location": [
+          -13.42864,
+          29.15528
+        ],
+        "facing": 110,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "NW"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz am Besucherzentrum. Von dort zu Fuß an die Küste."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Jameos del Agua",
+            "Bajo Jameos",
+            "Los Jameos Surf"
+          ],
+          "description": "Die Welle von Jameos del Agua liegt unterhalb des Besucherzentrums an der Ostküste von Lanzarote. Kräftige Nord- bis Nordwestdünung kann um die Nordküste in das Revier laufen. Über dem Lavariff bildet sich eine lange Linke mit zwei Abschnitten, die sich bei größerer Dünung verbinden können. Die kurze Rechte liegt in einem anderen Abschnitt. Nordwestwind kommt für die Linke schräg vom Land. Der Fußweg vom Besucherparkplatz führt zum steinigen Ufer am Bajo Jameos.",
+          "description_en": "The Jameos del Agua break lies below the visitor centre on Lanzarote’s east coast. Strong north to northwest swell can wrap around the northern coast into the break. A long left forms over the lava reef, with two sections that can connect in larger swell. The short right breaks in a different section. Northwesterly winds blow side-offshore for the left. A footpath leads from the visitor car park to the rocky shore at Bajo Jameos.",
+          "safety_notice": "Die Wellen brechen über flachem Vulkanfels. Ein- und Ausstieg führen über unebene Steine und können bei Hochwasser und Brandung schwieriger werden. Bei kräftiger Dünung kann Strömung über das Riff ziehen. Vor dem Einstieg Wellenserien, Wassertiefe und den Rückweg über das Felsufer prüfen.",
+          "safety_notice_en": "The waves break over shallow volcanic rock. Entry and exit cross uneven rocks and can be harder at high tide and in breaking surf. Strong swell can drive currents across the reef. Before entering, watch the sets, check the water depth and identify your return route across the rocky shore."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Amtliche Bezeichnung Jameos del Agua, Haría.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Spotmarker im Küstenabschnitt unterhalb des Zentrums. Zustieg zu Fuß vom großen Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Surf-Welle separat dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Surf über Vulkanriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Empfohlene größere Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Nordwest gehört zum im Revierführer genannten Windsektor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Eigenständige lange, hohle Linke mit zwei Verbindungsabschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Hohes Können für hohle Welle über flachem Fels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Parken bei Jameos del Agua.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Lange Linke und kurze, getrennte Rechte; größere Nord- bis Nordwestdünung und Fußzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=5",
+          "title": "Amtlicher Surf-Revierführer zu Jameos del Agua",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Long left, separate short right, north to northwest swell and access on foot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-jameos-del-agua/",
+          "title": "Offizielles Küstenprofil mit felsigem Ein- und Ausstieg",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Felsiger Einstieg ist bei Hochwasser schwieriger.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-jameos-del-agua/",
+          "title": "Offizielles Küstenprofil mit felsigem Ein- und Ausstieg",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Rocky entry is more complicated at high tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-jameos-del-agua/",
+          "title": "Offizielles Küstenprofil mit felsigem Ein- und Ausstieg",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Vulkanfels an der Einstiegsstelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-jameos-del-agua/",
+          "title": "Offizielles Küstenprofil mit felsigem Ein- und Ausstieg",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Fußweg ab Besucherparkplatz offiziell beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.434,29.152,-13.425,29.161&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Bajo Jameos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Punkt am steinigen Ufer im vom Surf-Revierführer markierten Abschnitt, getrennt vom Besucherzentrum.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.434,29.152,-13.425,29.161&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Bajo Jameos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Ostsüdost am Uferbogen geometrisch abgeschätzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.434,29.152,-13.425,29.161&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Bajo Jameos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.434,29.152,-13.425,29.161&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Bajo Jameos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Lavafelsen und Felsplattform am Ufer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lanzasurf.com/how-to-get-to-lanzasurf-famara-lanzarote/surf-map/",
+          "title": "Lokale Surfkarte zu den zwei Abschnitten der Linken",
+          "publisher": "Lanzasurf",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Zwei Abschnitte verbinden sich bei größerer Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lanzasurf.com/how-to-get-to-lanzasurf-famara-lanzarote/surf-map/",
+          "title": "Lokale Surfkarte zu den zwei Abschnitten der Linken",
+          "publisher": "Lanzasurf",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "The two sections of the left can connect in larger swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ilanzarote.com/spot-jameos-del-agua/",
+          "title": "Spotprofil für Surf über Lavariff",
+          "publisher": "iLanzarote",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Flaches Lavariff unter langer Linker.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ilanzarote.com/spot-jameos-del-agua/",
+          "title": "Spotprofil für Surf über Lavariff",
+          "publisher": "iLanzarote",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Long left over shallow lava reef.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteinsider.com/spots/jameos-del-agua-spain",
+          "title": "Ergänzende Beobachtung zu Strömung und Einstieg",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Lokales Revierprofil nennt starke Strömung und schwierigen Ausstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://kiteinsider.com/spots/jameos-del-agua-spain",
+          "title": "Ergänzende Beobachtung zu Strömung und Einstieg",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Strong currents and difficult entry and exit.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://canaryislandsexperience.com/en/lanzarote/beaches/bajo-jameos-beach/",
+          "title": "Küstenname Bajo Jameos",
+          "publisher": "Canary Islands Experience",
+          "checked_at": "2026-12-04T18:22:00+01:00",
+          "note": "Bajo Jameos ist der Name des vorgelagerten Küstenabschnitts.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "asturias-penarronda-castropol",
+        "name": "Castropol – Playa de Peñarronda",
+        "region_slug": "asturias",
+        "location": [
+          -6.9965468,
+          43.5521474
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "bottom_type": [
+          "sand"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "S"
+        ],
+        "facing": 0,
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandparkplätze, auch barrierefreie Plätze."
+          },
+          "shower": {
+            "available": true,
+            "note": "Duschen und barrierefreie Duschen am Strand."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Barrierefreie Toiletten laut Regionalportal."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie am Strand, saisonale Öffnung prüfen."
+          },
+          "school": {
+            "available": true,
+            "note": "Nordés SurfSchool in Peñarronda."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa de Penarronda",
+            "Penarronda",
+            "Peñarronda"
+          ],
+          "description": "Peñarronda ist eine offene Sandbucht zwischen Castropol und Tapia. West- bis Nordwestlagen können an wechselnden Sandbänken mehrere Peaks liefern, während leichter Südwind die Wellen glätten kann. Bei kleinerem Seegang gibt es Kursbetrieb, bei stärkerer Brandung ist das Revier anspruchsvoller.",
+          "safety_notice": "Peñarronda hat Sandgrund, aber in der Bucht liegt der große Fels El Castelo. An der Bachmündung können bei Brandung kräftige Strömungen auftreten. Abstand zur Felszone sowie zu Badenden und Surfkursen halten, Flaggen und saisonale Wasseraufsicht beachten. Die geschützten Dünen nur über markierte Wege queren."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Playa_Penarronda.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Vanbasten 23",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_Penarronda.jpg",
+          "retrieved_at": "2026-12-03T16:34:31+01:00",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 3000,
+          "focal": {
+            "x": 50,
+            "y": 43
+          },
+          "focal_mobile": {
+            "x": 70,
+            "y": 43
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtliches Strandprofil: offener feinsandiger Atlantikstrand, kräftiger Wellengang, Charakteristikum rundlicher Fels in der Bucht, teils Castropol und teils Tapia.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtliches Strandprofil: offener feinsandiger Atlantikstrand, kräftiger Wellengang, Charakteristikum rundlicher Fels in der Bucht, teils Castropol und teils Tapia.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtliches Strandprofil: offener feinsandiger Atlantikstrand, kräftiger Wellengang, Charakteristikum rundlicher Fels in der Bucht, teils Castropol und teils Tapia.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtliches Strandprofil: offener feinsandiger Atlantikstrand, kräftiger Wellengang, Charakteristikum rundlicher Fels in der Bucht, teils Castropol und teils Tapia.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtliches Strandprofil: offener feinsandiger Atlantikstrand, kräftiger Wellengang, Charakteristikum rundlicher Fels in der Bucht, teils Castropol und teils Tapia.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtliches Strandprofil: offener feinsandiger Atlantikstrand, kräftiger Wellengang, Charakteristikum rundlicher Fels in der Bucht, teils Castropol und teils Tapia.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/79650280",
+          "title": "Kartierter Weg / Küstenabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Seeseitiges Ende des kartierten Holzpfads im zentralen Strandbereich bei 43.5521474, −6.9965468. Gleicht den vorhandenen Strandprofilpunkt auf tatsächlichen Dünenzugang ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtliches Profil bestätigt Erschließung über Santa Gadía und Barres sowie einen Rampenzugang. Kartiert wird der Holzsteg, nicht der GPS-Strandmittelpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.turismoasturias.es/organiza-tu-viaje/deporte-y-aventura/aventura/nordes-surfschool",
+          "title": "Nordés SurfSchool",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtlich gelistete Surfschule vor Ort. Unterricht ist bei passenden Bedingungen auch für Anfänger eingerichtet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.turismoasturias.es/organiza-tu-viaje/deporte-y-aventura/aventura/nordes-surfschool",
+          "title": "Nordés SurfSchool",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtlich gelistete Surfschule vor Ort. Unterricht ist bei passenden Bedingungen auch für Anfänger eingerichtet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.turismoasturias.es/organiza-tu-viaje/deporte-y-aventura/aventura/nordes-surfschool",
+          "title": "Nordés SurfSchool",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtlich gelistete Surfschule vor Ort. Unterricht ist bei passenden Bedingungen auch für Anfänger eingerichtet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.turismoasturias.es/organiza-tu-viaje/deporte-y-aventura/aventura/nordes-surfschool",
+          "title": "Nordés SurfSchool",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtlich gelistete Surfschule vor Ort. Unterricht ist bei passenden Bedingungen auch für Anfänger eingerichtet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.openstreetmap.org/way/645861444",
+          "title": "Kartierter Weg / Küstenabschnitt",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Örtlicher Sandbogen an der Route nach Barres annähernd west-östlich, Meerseite im Norden. Gerundete Ausrichtung, keine Messung des Wellenpeaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://yosurf.app/es/spot/penarronda",
+          "title": "Guía de Peñarronda",
+          "publisher": "YoSurf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Surfguide nennt ablandigen Südwind und offenen Beachbreak. Beschreibung des Swells bleibt qualitativ.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://yosurf.app/es/spot/penarronda",
+          "title": "Guía de Peñarronda",
+          "publisher": "YoSurf",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Surfguide nennt ablandigen Südwind und offenen Beachbreak. Beschreibung des Swells bleibt qualitativ.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.castropol.es/ast/playa",
+          "title": "Playas – Conceyu de Castropol",
+          "publisher": "Conceyu de Castropol",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Die offene, dem Atlantik ausgesetzte Sandbucht fängt kräftigere Wellen. Nutzungsgrund sind Beachbreak-Peaks mit Optionen für Unterricht bei wenig Seegang und fordernde Bedingungen bei stärkerer Brandung; Reiseeinstufung noch redaktionell prüfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Strandprofil nennt Parkplätze, barrierefreie Duschen und WCs sowie Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Strandprofil nennt Parkplätze, barrierefreie Duschen und WCs sowie Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Strandprofil nennt Parkplätze, barrierefreie Duschen und WCs sowie Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Strandprofil nennt Parkplätze, barrierefreie Duschen und WCs sowie Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Amtlicher Beleg für El Castelo, Bachmündung, geschützte Dünen und saisonalen Rettungsdienst.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://elpais.com/elviajero/escapadas/2025-07-25/de-san-vicente-de-la-barquera-a-zarautz-10-playas-de-la-costa-norte-de-espana-para-este-verano.html",
+          "title": "Playas de la costa norte – Penarronda",
+          "publisher": "El País",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Lokalreportage belegt Strömungsgefahr an der Mündung sowie ausgewiesenen Surfbereich und Kurse.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_Penarronda.jpg",
+          "title": "Wikimedia-Dateibeschreibung",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Datei nennt Penarronda und verortet das Motiv bei 43.553940, −6.996230. Rechte: Vanbasten 23, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.turismoasturias.es/descubre/costa/playas/playa-de-penarronda",
+          "title": "Playa Penarronda",
+          "publisher": "Turismo Asturias",
+          "checked_at": "2026-12-03T16:34:31+01:00",
+          "note": "Visuell abgeglichen: Bachlauf, Sandbogen und einzeln stehender Fels El Castelo im Foto entsprechen dem amtlichen Strandprofil.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "camargue",
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "port-saint-louis-anse-de-carteau",
+        "name": "Port-Saint-Louis-du-Rhône – Anse de Carteau",
+        "location": [
+          4.8508742,
+          43.3857953
+        ],
+        "water_character": [
+          "flach",
+          "welle_klein"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkbereich neben der mit Holzpfosten markierten Kitefläche."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Anse de Carteau",
+            "Plage de Carteau",
+            "Carteau – Port-Saint-Louis-du-Rhône"
+          ],
+          "description": "Die Anse de Carteau ist eine flache Meeresbucht im Rhône-Delta. Die Landzunge They de la Gracieuse schirmt sie vom offenen Mittelmeer ab. Bei Südostwind können sich auch in der Bucht kurze Wellen bilden. Der Strandzugang liegt beim Parkplatz am Weiler Carteau.",
+          "description_en": "Anse de Carteau is a shallow bay in the Rhône delta. The They de la Gracieuse spit shelters it from the open Mediterranean. Short waves can form in the bay in a south-easterly wind. The beach access is by the car park at the hamlet of Carteau.",
+          "safety_notice": "In der Bucht verkehren Boote im Fahrwasser. Die FFVL weist darauf hin, dass die Muschelkulturen und die flachen Bereiche im Süden für Kite gesperrt sind. Bei Südostwind auf die von der FFVL beschriebene Stromleitung an der Bassine achten. Vor dem Start Fahrwasser und markierten Startbereich prüfen.",
+          "safety_notice_en": "Boats use the navigation channel in the bay. The FFVL identifies the shellfish beds and southern shallows as closed to kitesurfing. In a south-easterly wind, watch for the power line by the Bassine identified by the FFVL. Check the channel and marked launch area before launching."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Amtliche Bezeichnung Plage de Carteau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Kite und Windsurf an der Plage de Carteau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Meeresbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Seichte Bucht und Weiler Carteau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Seichte Bucht und Weiler Carteau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Muschelkulturen direkt in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Muschelkulturen direkt in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.cirkwi.com/fr/point-interet/3558132-la-plage-et-anse-de-carteau",
+          "title": "La plage et anse de Carteau",
+          "publisher": "Chemins des Parcs",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Parkportal mit 43.3857953, 4.8508742. Marker am Strandzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.cirkwi.com/fr/point-interet/3558132-la-plage-et-anse-de-carteau",
+          "title": "La plage et anse de Carteau",
+          "publisher": "Chemins des Parcs",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Anse und Plage de Carteau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.cirkwi.com/fr/point-interet/3558132-la-plage-et-anse-de-carteau",
+          "title": "La plage et anse de Carteau",
+          "publisher": "Chemins des Parcs",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Rhône-Delta und Landzunge They de la Gracieuse.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.cirkwi.com/fr/point-interet/3558132-la-plage-et-anse-de-carteau",
+          "title": "La plage et anse de Carteau",
+          "publisher": "Chemins des Parcs",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Rhône-Delta und Landzunge They de la Gracieuse.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Flachwasser und einzelne Wellen bei Südost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Freeride.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Vom offenen Meer abgeschirmte Flachwasserbucht mit lokaler Nutzung für Kite und Windsurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Bei Südost entstehen Wellen in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Bei Südost entstehen Wellen in der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://intranet.ffvl.fr/terrain/2073",
+          "title": "Terrain de pratique Carteau",
+          "publisher": "FFVL",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Parkplatz und durch Holzpfosten begrenzter Startbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://intranet.ffvl.fr/terrain/2073",
+          "title": "Terrain de pratique Carteau",
+          "publisher": "FFVL",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Fahrwasser, Sperre für Kite in Muschelkulturen und südlichen Untiefen sowie Stromleitung bei La Bassine.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://intranet.ffvl.fr/terrain/2073",
+          "title": "Terrain de pratique Carteau",
+          "publisher": "FFVL",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Fahrwasser, Sperre für Kite in Muschelkulturen und südlichen Untiefen sowie Stromleitung bei La Bassine.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.portsaintlouis-tourisme.fr/images/pdf/reglementation-pratique-du-kite-a-carteau.pdf",
+          "title": "Kite-Plan Carteau",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Zeigt Sperrzonen und weist auf Berufsverkehr sowie zu respektierende Fahrwasser hin.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.portsaintlouis-tourisme.fr/images/pdf/reglementation-pratique-du-kite-a-carteau.pdf",
+          "title": "Kite-Plan Carteau",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:04+01:00",
+          "note": "Zeigt Sperrzonen und weist auf Berufsverkehr sowie zu respektierende Fahrwasser hin.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

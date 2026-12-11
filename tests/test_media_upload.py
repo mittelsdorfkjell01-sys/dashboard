@@ -101,6 +101,7 @@ def spot_id(admin):
     s = admin.post("/admin/spots", json={
         "name": f"Up Spot {suffix}", "slug": f"up-spot-{suffix}",
         "region_id": rid, "lat": 54.41, "lon": 10.22, "sports": ["kitesurf"],
+        "allow_duplicate": True,  # 2 km duplicate rule; not under test here
     })
     return s.json()["id"]
 

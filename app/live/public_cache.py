@@ -408,6 +408,9 @@ def get_public_forecast(
     payload.pop("_cache_captured_at", None)
     fresh_until = _as_utc(payload.pop("_fresh_until", None))
     if fresh_until is not None:
+        # Older cache entries may predate the public valid_until field. Reuse
+        # their original freshness boundary instead of serving them no-store.
+        payload.setdefault("valid_until", fresh_until.isoformat())
         payload["stale"] = fresh_until < datetime.now(timezone.utc)
     return payload
 

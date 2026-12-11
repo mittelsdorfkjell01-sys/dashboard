@@ -11,7 +11,8 @@
   /* the ring around a dot and the mark inside it: the ground's opposite */
   --pm-ring: #FFFFFF;
   --pm-name-halo: #FFFFFF;
-  --pm-ground: #BDB6A8;
+  /* Papier in light, Schiefer und Sand in dark (mapStyle.ts, 2026-12-07). */
+  --pm-ground: #F1EEE8;
   /* Marks belong to the map, not the chrome: they stay the same in both themes. */
   --pm-mark-surface: #FFFFFF;
   --pm-mark-ink: #241C17;
@@ -32,9 +33,9 @@
   touch-action: none;
 }
 /* Dark (2026-11-20): light dots and glyphs with a dark ring/halo. */
-/* Since 2026-11-28 the MAP keeps one mid tone in both themes (Schiefer und
-   Sand); only the chrome turns dark. Spot marks, ground and halos therefore
-   stay as in light mode. */
+/* Dark mode draws Schiefer und Sand, light mode Papier (2026-12-07); both
+   are light grounds, so spot marks and halos stay as in light mode and only
+   the chrome turns dark. */
 .swd-pm.is-dark {
   --pm-glass: rgb(26 31 36 / 88%);
   --pm-tick: #3A3F44;
@@ -47,33 +48,18 @@
 
 /* Docked in a page (results, 2026-11-28): fills its frame instead of the window. */
 .swd-pm.is-embedded { position: absolute; }
+.swd-pm.is-dark { --pm-ground: #BDB6A8; }
 .swd-pm.is-ground-satellite { --pm-ground: #2A3A44; --pm-name-ink: #FFFFFF; }
 /* Behind the globe: a pale sky in the map's own mid tone. */
 .swd-pm.is-globe { background: radial-gradient(110% 85% at 50% 42%, #DCE3E7 0%, #B9C6CE 60%, #9AAAB5 100%); }
 /* `.swd-pm` in front: maplibre-gl.css (6.19) sets `.maplibregl-map
    { position: relative }` and can load after this file; at equal weight it
    won, the surfaces collapsed to no height and no spot was drawn. */
-.swd-pm .swd-pm-ground,
-.swd-pm .swd-pm-names { position: absolute; inset: 0; }
-.swd-pm-names { pointer-events: none; z-index: 5; }
-.swd-pm-names .maplibregl-canvas { background: transparent; }
+.swd-pm .swd-pm-ground { position: absolute; inset: 0; }
 /* The water mask renders off-screen-ish: laid out (MapLibre needs a size)
-   but never seen or hit. */
+   but never seen or hit. Colour field, particles and arrows are no canvases
+   of their own since stage 2 (2026-12-05): custom layers in the ground map. */
 .swd-pm .swd-pm-mask { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
-
-/* The field canvases live inside the ground map's container, in this order. */
-.swd-pm .swd-pm-field,
-.swd-pm .swd-pm-particles,
-.swd-pm .swd-pm-arrows {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-.swd-pm .swd-pm-field { z-index: 2; }
-.swd-pm .swd-pm-particles { z-index: 3; }
-.swd-pm .swd-pm-arrows { z-index: 4; }
 
 /* --- spot marks -------------------------------------------------------- */
 /* Since 2026-12-03 MapLibre draws the spots (spotLayers.ts / spotImages.ts,

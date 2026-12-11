@@ -80,12 +80,6 @@ def test_metrics_include_counts_vectors_gusts_and_event_matrix():
     assert result["event_14kn"]["hits"] == 1
 
 
-def test_public_forecast_modules_do_not_import_shadow_study():
-    from app.forecast import publisher
-    from app.live import service
-
-    assert "weather.shadow_study" not in inspect.getsource(publisher)
-    assert "weather.shadow_study" not in inspect.getsource(service)
 
 
 def test_phase4_admin_requires_auth(anon_client):

@@ -1,6 +1,7 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { usePresence } from "../../lib/usePresence";
+import { useInMenuPanel } from "../../lib/menuPanel";
 
 // Nested modals used to leave their background inert. Each modal snapshotted
 // body.children on open and restored to that snapshot on close, so when a
@@ -59,7 +60,10 @@ function popModalLock(): void {
  * the admin dialogs. Scrim + a surface card; closes on Esc or a scrim click;
  * traps focus and restores it to the trigger on close. No animation library:
  * the card grows from 0.96 and fades in over 200ms and leaves in 150ms, plain
- * CSS (.swd-modal, chosen 2026-11-24).
+ * CSS (.swd-modal, chosen 2026-11-24). `motion="fade"` drops the grow and
+ * only fades. `motion="origin"` with an `origin` element (the landing filter
+ * since 2026-12-06, before "fade"): the card grows out of that element into
+ * the centre, over it, and shrinks back into it on close.
  */
 export default function Modal({
   open,
@@ -68,6 +72,8 @@ export default function Modal({
   describedBy,
   children,
   cardClassName = "max-w-md rounded-lg bg-surface p-6",
+  motion = "grow",
+  origin,
 }: {
   open: boolean;
   onClose: () => void;
@@ -81,7 +87,15 @@ export default function Modal({
    *  surface in the admin theme. Everything else — focus trap, Esc, inert
    *  background, scroll lock — is shared. */
   cardClassName?: string;
+  /** "grow" (default): card grows from 0.96 while fading; "fade": opacity
+   *  only; "origin": grows out of `origin` into the centre. */
+  motion?: "grow" | "fade" | "origin";
+  /** The element the card grows out of with motion="origin" — the trigger. */
+  origin?: RefObject<HTMLElement | null>;
 }) {
+  // A dialog opened from a page in the burger menu's panel must sit above
+  // the menu, not under it.
+  const inMenu = useInMenuPanel();
   const cardRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
@@ -133,6 +147,25 @@ export default function Modal({
     };
   }, [open]);
 
+  // motion="origin": where the card sits relative to the trigger — measured
+  // when it mounts and again when it closes (the window may have changed in
+  // between). offset* ignore the card's own transform, so this is its resting
+  // place in the centre. CSS reads the three variables (.swd-modal).
+  useLayoutEffect(() => {
+    const card = cardRef.current;
+    const from = origin?.current;
+    if (motion !== "origin" || !card || !from) return;
+    const target = from.getBoundingClientRect();
+    const width = card.offsetWidth || 1;
+    const height = card.offsetHeight || 1;
+    const x = target.left + target.width / 2 - (card.offsetLeft + width / 2);
+    const y = target.top + target.height / 2 - (card.offsetTop + height / 2);
+    const scale = Math.max(0.08, Math.min(target.width / width, target.height / height));
+    card.style.setProperty("--swd-origin-x", `${Math.round(x)}px`);
+    card.style.setProperty("--swd-origin-y", `${Math.round(y)}px`);
+    card.style.setProperty("--swd-origin-s", scale.toFixed(3));
+  }, [motion, origin, open, presence.mounted]);
+
   // Rendered while open, and for the 150ms of the closing animation after.
   if (!open && !presence.mounted) return null;
 
@@ -140,7 +173,8 @@ export default function Modal({
     <div
       ref={overlayRef}
       data-shown={open && presence.shown}
-      className="swd-modal fixed inset-0 z-modal grid place-items-center bg-black/30 p-4"
+      data-motion={motion}
+      className={`swd-modal fixed inset-0 ${inMenu ? "z-menu-dialog" : "z-modal"} grid place-items-center bg-black/30 p-4`}
       onClick={open ? onClose : undefined}
     >
       <div

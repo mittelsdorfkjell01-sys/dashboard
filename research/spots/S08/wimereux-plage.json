@@ -1,0 +1,273 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "wimereux-plage",
+        "name": "Wimereux – Plage",
+        "region_slug": "cote-d-opale",
+        "location": [
+          1.6057,
+          50.7669
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "mixed"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Der Club Nautique weist einen kostenlosen Parkplatz an der Rue de la Libération aus."
+          },
+          "school": {
+            "available": true,
+            "note": "Wimereux Surf School am Strand."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Plage de Wimereux",
+            "Wimereux Centre Plage",
+            "Digue Promenade Michel Hamiot"
+          ],
+          "description": "Der Stadtstrand von Wimereux liegt an der Côte d’Opale vor der Digue Promenade Michel Hamiot. Bei Dünung aus Südwest können sich auf der auflaufenden Tide Wellen bilden. Der Strand ist über die Promenade zugänglich. Die Wimereux Surf School gibt am Strand Unterricht.",
+          "description_en": "Wimereux’s town beach lies on the Côte d’Opale in front of Digue Promenade Michel Hamiot. South-westerly swell can produce waves on the incoming tide. The beach is accessible from the promenade. Wimereux Surf School runs lessons at the beach.",
+          "safety_notice": "Im Surfbereich gibt es muschelbewachsene Felsstellen. Bei Hochwasser können Wellen bis an die Ufermauer reichen. Die Stadt kennzeichnet die Wassersportzone mit einer karierten Flagge. Vor dem Einstieg die Zonengrenzen, den getrennten Motorbootkorridor und den Rückweg prüfen.",
+          "safety_notice_en": "There are mussel-covered rocks in the surf area. At high tide, waves can reach the seawall. The town marks the watersports zone with a chequered flag. Before entering, check the zone boundaries, the separate motorboat channel and your route back."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/WimereuxBasseMaree_2015-08.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:WimereuxBasseMaree_2015-08.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Mussklprozz",
+          "delivery": "hotlinked",
+          "width": 4288,
+          "height": 2650,
+          "focal": {
+            "x": 50,
+            "y": 68
+          },
+          "focal_mobile": {
+            "x": 59,
+            "y": 70
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T16:25:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.plages.tv/surf/spot/plage-de-wimereux-62930",
+          "title": "Surf – Plage de Wimereux",
+          "publisher": "Plages.tv",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Stadtstrand an der Digue Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.plages.tv/surf/spot/plage-de-wimereux-62930",
+          "title": "Surf – Plage de Wimereux",
+          "publisher": "Plages.tv",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Wellenreiten am Stadtstrand dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.plages.tv/surf/spot/plage-de-wimereux-62930",
+          "title": "Surf – Plage de Wimereux",
+          "publisher": "Plages.tv",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Surfspot am Stadtstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.plages.tv/surf/spot/plage-de-wimereux-62930",
+          "title": "Surf – Plage de Wimereux",
+          "publisher": "Plages.tv",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Muschelbewachsene Felsstellen im sonst sandigen Strandbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.plages.tv/surf/spot/plage-de-wimereux-62930",
+          "title": "Surf – Plage de Wimereux",
+          "publisher": "Plages.tv",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Lokale Wellen bei Südwestdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.plages.tv/surf/spot/plage-de-wimereux-62930",
+          "title": "Surf – Plage de Wimereux",
+          "publisher": "Plages.tv",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Südwestdünung und auflaufende Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.plages.tv/surf/spot/plage-de-wimereux-62930",
+          "title": "Surf – Plage de Wimereux",
+          "publisher": "Plages.tv",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Südwestdünung und auflaufende Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.plages.tv/surf/spot/plage-de-wimereux-62930",
+          "title": "Surf – Plage de Wimereux",
+          "publisher": "Plages.tv",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Muschelbewachsene Felsstellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.plages.tv/surf/spot/plage-de-wimereux-62930",
+          "title": "Surf – Plage de Wimereux",
+          "publisher": "Plages.tv",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Muschelbewachsene Felsstellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://beachscout.eu/france/wimereux-centre-plage",
+          "title": "Wimereux Centre Plage – Location",
+          "publisher": "BeachScout (aus EU-Badegewässerdaten)",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Strandmarker Centre Plage. Die amtlich markierte Sportzone ist separat zu beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://beachscout.eu/france/wimereux-centre-plage",
+          "title": "Wimereux Centre Plage – Location",
+          "publisher": "BeachScout (aus EU-Badegewässerdaten)",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Eindeutiger Strandname, nicht Pointe aux Oies.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_slug",
+          "url": "https://beachscout.eu/france/wimereux-centre-plage",
+          "title": "Wimereux Centre Plage – Location",
+          "publisher": "BeachScout (aus EU-Badegewässerdaten)",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Pas-de-Calais an der Côte d’Opale.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://beachscout.eu/france/wimereux-centre-plage",
+          "title": "Wimereux Centre Plage – Location",
+          "publisher": "BeachScout (aus EU-Badegewässerdaten)",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Küstenstrand des Ärmelkanals.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ville-wimereux.fr/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&preview=1&task=file.download&token=&wpfd_category_id=164&wpfd_file_id=31482#page=5",
+          "title": "Arrêté 2025_029, art. 10",
+          "publisher": "Ville de Wimereux",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Karierte Flagge, definierte Sportzone und separater Motorbootkorridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ville-wimereux.fr/wp-admin/admin-ajax.php?action=wpfd&juwpfisadmin=false&preview=1&task=file.download&token=&wpfd_category_id=164&wpfd_file_id=31482#page=5",
+          "title": "Arrêté 2025_029, art. 10",
+          "publisher": "Ville de Wimereux",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Karierte Flagge, definierte Sportzone und separater Motorbootkorridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.pas-de-calais.gouv.fr/index.php/contenu/telechargement/33937/220165/file/Rapport%20de%20la%20Commission%20d%27enqu%C3%AAte-min-ilovepdf-compressed.pdf#page=98",
+          "title": "Commission d’enquête – Wimereux",
+          "publisher": "Préfecture du Pas-de-Calais",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Strand verschwindet bei Hochwasser weitgehend, Wellen erreichen die Ufermauer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.pas-de-calais.gouv.fr/index.php/contenu/telechargement/33937/220165/file/Rapport%20de%20la%20Commission%20d%27enqu%C3%AAte-min-ilovepdf-compressed.pdf#page=98",
+          "title": "Commission d’enquête – Wimereux",
+          "publisher": "Préfecture du Pas-de-Calais",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Strand verschwindet bei Hochwasser weitgehend, Wellen erreichen die Ufermauer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://liguesurfhautsdefrance.fr/wimereux-surf-school/",
+          "title": "Wimereux Surf School",
+          "publisher": "Ligue de surf des Hauts-de-France",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Surfschule und Club am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://liguesurfhautsdefrance.fr/wimereux-surf-school/",
+          "title": "Wimereux Surf School",
+          "publisher": "Ligue de surf des Hauts-de-France",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Surfunterricht am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://liguesurfhautsdefrance.fr/wimereux-surf-school/",
+          "title": "Wimereux Surf School",
+          "publisher": "Ligue de surf des Hauts-de-France",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Surfunterricht am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://club-nautique-wimereux.com/wp-content/uploads/2024/03/Plan-parking-gratuit.pdf#page=1",
+          "title": "Plan parking gratuit",
+          "publisher": "Club Nautique de Wimereux",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Kostenloser Parkplatz über Rue de la Libération laut Lageplan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:WimereuxBasseMaree_2015-08.jpg",
+          "title": "Wimereux à marée basse, août 2015",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T16:25:00+01:00",
+          "note": "Historisches Foto des Stadtstrands. Originaldatei geöffnet. Mussklprozz, CC BY-SA 4.0. Ausschnitte setzen Strand und Promenade in den Mittelpunkt.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

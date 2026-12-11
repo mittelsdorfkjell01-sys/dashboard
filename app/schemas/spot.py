@@ -10,7 +10,7 @@ from app.scoring.context import typical_figures
 
 
 EditorialClassification = Literal[
-    "world_class", "worth_trip", "worth_checking_out"
+    "world_class", "worth_trip"
 ]
 def _public_editorial(value: Any) -> dict[str, Any] | None:
     """Remove internal editorial controls from the public payload."""
@@ -102,11 +102,13 @@ class SpotSummary(BaseModel):
 
 
 class LandingSpots(BaseModel):
-    """Small first-paint catalogue: visible cards plus curated hero records."""
+    """One bounded page from the public landing catalogue."""
 
     spots: list[SpotSummary]
     total: int
     version: str
+    page_size: int
+    origins_mixed: bool = False
 
 
 class SpotRead(BaseModel):

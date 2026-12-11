@@ -1,8 +1,9 @@
-import type { Map as MapLibreMap } from "maplibre-gl";
+import type { CustomLayerInterface, Map as MapLibreMap } from "maplibre-gl";
 import type { FieldSource } from "../weather-map/FieldSource";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
+import { linkProgram, overlayState, QuadIndex, screenOf, WEATHER_LAYER } from "./overlayGl";
 import { t } from "i18next";
 
 /* ------------------------------------------------------------------------
@@ -18,6 +19,11 @@ import { t } from "i18next";
  * particle remembers its last positions and the canvas is CLEARED and redrawn
  * each frame: the tail is geometry, not leftover pixels, so nothing lingers.
  * Density came down at the same time so the base map stays readable.
+ *
+ * Stage 2 (2026-12-05): a MapLibre custom layer in the ground map. The
+ * streaks are quads with an antialiased edge, drawn in one call per frame;
+ * the map repaints itself while they run. Same widths, opacities and tails
+ * as the former 2D canvas.
  * ---------------------------------------------------------------------- */
 
 const AREA_PER_PARTICLE = 520;
@@ -37,59 +43,105 @@ interface Particle {
   dying: boolean;
 }
 
-export class ParticleLayer {
-  readonly canvas = document.createElement("canvas");
-  private readonly context: CanvasRenderingContext2D;
+/** Slower than this per frame (~30 fps), the streaks pause between frames. */
+const SLOW_FRAME_MS = 34;
+const MAX_PAUSE_MS = 400;
+/** Every streak segment is a quad this much wider than the line, for the edge. */
+const EDGE_PX = 1;
+
+export class ParticleLayer implements CustomLayerInterface {
+  readonly id = WEATHER_LAYER.particles;
+  readonly type = "custom" as const;
+  readonly renderingMode = "2d" as const;
+  private gl?: WebGL2RenderingContext;
+  private program?: WebGLProgram;
+  private buffer?: WebGLBuffer;
+  private readonly index = new QuadIndex();
+  private vertices = new Float32Array(0);
   private particles: Particle[] = [];
   private tiles: DecodedFieldTile[] = [];
   private source: FieldSource | null = null;
   private running = false;
-  private frame = 0;
   private last = 0;
   private dark = false;
-  private readonly onMove = () => this.clear();
+  private width = 0;
+  private height = 0;
+  private readonly onMove = () => this.reseed();
+  /** Frame pacing: when the last frame began, whether it drew streaks, and
+   *  the pending delayed repaint. */
+  private frameStart = 0;
+  private previousStart = 0;
+  private pause = 0;
+  private drew = false;
+  private timer = 0;
+  /** Since stage 2 every streak frame redraws the whole map. Where the map
+   *  cannot keep up (below ~30 fps: software rendering in CI, weak GPUs),
+   *  the next frame waits twice as long as a frame takes, so taps and
+   *  scrolling keep two thirds of the time. A frame's real cost is the gap between two frames
+   *  minus the pause put in — the drawing itself runs in the GPU process,
+   *  where the main thread cannot time it (2026-12-06). At 60 or 120 Hz
+   *  nothing waits. */
+  private readonly onRendered = () => {
+    if (!this.drew) return;
+    this.drew = false;
+    const start = this.frameStart;
+    const cost = start && this.previousStart ? Math.max(performance.now() - start, start - this.previousStart - this.pause) : 0;
+    this.previousStart = start;
+    this.frameStart = 0;
+    this.pause = 0;
+    if (!this.running || this.timer) return;
+    if (cost <= SLOW_FRAME_MS) { this.map.triggerRepaint(); return; }
+    this.pause = Math.min(MAX_PAUSE_MS, cost * 2);
+    this.timer = window.setTimeout(() => {
+      this.timer = 0;
+      if (this.running) this.map.triggerRepaint();
+      else this.pause = 0;
+    }, this.pause);
+  };
 
   constructor(private readonly map: MapLibreMap) {
-    this.canvas.className = "swd-pm-particles";
-    this.canvas.setAttribute("aria-hidden", "true");
-    map.getContainer().appendChild(this.canvas);
-    const context = this.canvas.getContext("2d");
-    if (!context) throw new Error(t("map.noAnimation"));
-    this.context = context;
     map.on("move", this.onMove);
+    map.on("render", this.onRendered);
   }
+
+  /** Called early in every frame (MapLibre's offscreen pass): the frame's start. */
+  prerender() { this.frameStart = performance.now(); }
 
   setDark(dark: boolean) { this.dark = dark; }
 
   setData(source: FieldSource | null, tiles: DecodedFieldTile[]) {
     this.source = source;
     this.tiles = tiles;
+    if (this.running) this.map.triggerRepaint();
   }
 
   setRunning(running: boolean) {
     if (running === this.running) return;
     this.running = running;
-    if (running) { this.last = 0; this.frame = requestAnimationFrame(this.step); }
-    else { cancelAnimationFrame(this.frame); this.clear(); }
+    this.last = 0;
+    this.previousStart = 0;
+    this.pause = 0;
+    this.map.triggerRepaint();
   }
 
-  private size() {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    const container = this.map.getContainer();
-    const width = container.clientWidth, height = container.clientHeight;
-    if (this.canvas.width !== Math.floor(width * ratio) || this.canvas.height !== Math.floor(height * ratio)) {
-      this.canvas.width = Math.floor(width * ratio);
-      this.canvas.height = Math.floor(height * ratio);
-    }
-    return { width, height, ratio };
+  onAdd(_map: MapLibreMap, gl: WebGL2RenderingContext) {
+    if (this.gl === gl && this.program) return;
+    this.gl = gl;
+    this.program = linkProgram(gl, `
+      attribute vec2 a_pos; attribute vec2 a_edge; uniform vec2 u_viewport; varying vec2 v_edge;
+      void main(){ vec2 c = a_pos / u_viewport * 2.0 - 1.0; gl_Position = vec4(c.x, -c.y, 0.0, 1.0); v_edge = a_edge; }
+    `, `
+      precision mediump float; uniform float u_half; uniform float u_ratio; varying vec2 v_edge;
+      void main(){ float cover = clamp(0.5 - (abs(v_edge.x) - u_half) * u_ratio, 0.0, 1.0); gl_FragColor = vec4(cover * v_edge.y); }
+    `);
+    const buffer = gl.createBuffer();
+    if (!buffer) throw new Error(t("map.noAnimation"));
+    this.buffer = buffer;
   }
 
   /** Screen-space trails belong to the old camera: drop them on a move. */
-  private clear() {
-    this.context.setTransform(1, 0, 0, 1, 0, 0);
-    this.context.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    const { width, height } = this.size();
-    for (const particle of this.particles) this.seed(particle, width, height, true);
+  private reseed() {
+    for (const particle of this.particles) this.seed(particle, this.width, this.height, true);
   }
 
   private seed(particle: Particle, width: number, height: number, spreadAge = false) {
@@ -98,17 +150,16 @@ export class ParticleLayer {
     particle.dying = false;
   }
 
-  private readonly step = (now: number) => {
-    this.frame = requestAnimationFrame(this.step);
+  render(gl: WebGL2RenderingContext) {
+    const source = this.source;
+    if (!this.running || !source || !this.tiles.length || !this.program || !this.buffer) { this.last = 0; this.previousStart = 0; return; }
+    // The next frame is asked for once this one is on screen (onRendered).
+    this.drew = true;
+    const now = performance.now();
     const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 1 / 60;
     this.last = now;
-    const source = this.source;
-    const { width, height, ratio } = this.size();
-    const context = this.context;
-    context.setTransform(1, 0, 0, 1, 0, 0);
-    context.clearRect(0, 0, this.canvas.width, this.canvas.height);
-    if (!source || !this.tiles.length) return;
-    context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const { width, height, ratio } = screenOf(this.map, gl);
+    if (width !== this.width || height !== this.height) { this.width = width; this.height = height; this.reseed(); }
 
     const target = Math.max(MIN_PARTICLES, Math.min(MAX_PARTICLES, Math.floor((width * height) / AREA_PER_PARTICLE)));
     while (this.particles.length < target) {
@@ -120,8 +171,14 @@ export class ParticleLayer {
 
     const centreLatitude = this.map.getCenter().lat;
     const pxPerMs = advectionPxPerSecond(metresPerPixel(this.map.getZoom(), centreLatitude));
-    const paths = TAIL_ALPHA.map(() => new Path2D());
     const span = TRAIL_POINTS - 1;
+    const base = this.dark ? 0.8 : 0.92;
+    const half = (this.dark ? 1.05 : 1.2) / 2;
+    const reach = half + EDGE_PX;
+    const needed = this.particles.length * span * 16;
+    if (this.vertices.length < needed) this.vertices = new Float32Array(needed);
+    const out = this.vertices;
+    let quads = 0;
 
     for (const particle of this.particles) {
       const trail = particle.trail;
@@ -146,28 +203,54 @@ export class ParticleLayer {
       // the opacity step, so the tail fades towards its end.
       const points = trail.length / 2;
       for (let k = 0; k < points - 1; k += 1) {
+        const x0 = trail[k * 2], y0 = trail[k * 2 + 1], x1 = trail[k * 2 + 2], y1 = trail[k * 2 + 3];
+        const length = Math.hypot(x1 - x0, y1 - y0);
+        if (length < 1e-3) continue;
         const fromHead = points - 2 - k;
-        const bucket = Math.min(TAIL_ALPHA.length - 1, Math.floor((fromHead * TAIL_ALPHA.length) / span));
-        const path = paths[bucket];
-        path.moveTo(trail[k * 2], trail[k * 2 + 1]);
-        path.lineTo(trail[k * 2 + 2], trail[k * 2 + 3]);
+        const alpha = TAIL_ALPHA[Math.min(TAIL_ALPHA.length - 1, Math.floor((fromHead * TAIL_ALPHA.length) / span))] * base;
+        const nx = (-(y1 - y0) / length) * reach, ny = ((x1 - x0) / length) * reach;
+        let o = quads * 16;
+        out[o++] = x0 + nx; out[o++] = y0 + ny; out[o++] = reach; out[o++] = alpha;
+        out[o++] = x0 - nx; out[o++] = y0 - ny; out[o++] = -reach; out[o++] = alpha;
+        out[o++] = x1 + nx; out[o++] = y1 + ny; out[o++] = reach; out[o++] = alpha;
+        out[o++] = x1 - nx; out[o++] = y1 - ny; out[o++] = -reach; out[o] = alpha;
+        quads += 1;
       }
     }
+    if (!quads) return;
 
-    context.lineCap = "round";
-    context.lineWidth = this.dark ? 1.05 : 1.2;
-    context.strokeStyle = "#ffffff";
-    const base = this.dark ? 0.8 : 0.92;
-    for (let index = TAIL_ALPHA.length - 1; index >= 0; index -= 1) {
-      context.globalAlpha = TAIL_ALPHA[index] * base;
-      context.stroke(paths[index]);
-    }
-    context.globalAlpha = 1;
-  };
+    overlayState(gl);
+    const program = this.program;
+    gl.useProgram(program);
+    gl.uniform2f(gl.getUniformLocation(program, "u_viewport"), width, height);
+    gl.uniform1f(gl.getUniformLocation(program, "u_half"), half);
+    gl.uniform1f(gl.getUniformLocation(program, "u_ratio"), ratio);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, out.subarray(0, quads * 16), gl.STREAM_DRAW);
+    const position = gl.getAttribLocation(program, "a_pos");
+    const edge = gl.getAttribLocation(program, "a_edge");
+    gl.enableVertexAttribArray(position);
+    gl.enableVertexAttribArray(edge);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 16, 0);
+    gl.vertexAttribPointer(edge, 2, gl.FLOAT, false, 16, 8);
+    this.index.bind(gl, quads);
+    gl.drawElements(gl.TRIANGLES, quads * 6, gl.UNSIGNED_INT, 0);
+    gl.disableVertexAttribArray(position);
+    gl.disableVertexAttribArray(edge);
+  }
 
   destroy() {
-    cancelAnimationFrame(this.frame);
+    window.clearTimeout(this.timer);
+    this.timer = 0;
     this.map.off("move", this.onMove);
-    this.canvas.remove();
+    this.map.off("render", this.onRendered);
+    const gl = this.gl;
+    if (!gl) return;
+    this.index.destroy(gl);
+    if (this.buffer) gl.deleteBuffer(this.buffer);
+    if (this.program) gl.deleteProgram(this.program);
+    this.gl = undefined;
+    this.program = undefined;
+    this.buffer = undefined;
   }
 }

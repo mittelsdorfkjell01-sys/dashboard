@@ -191,9 +191,6 @@ Ort“ und „Webcams“ aus dem 8-Punkte-Konzept, stehen sie *oben* bei der
 Ausstattung (sie gehören zum Spot), „Rund um den Spot“ bleibt *unten* (es gehört
 zur Umgebung).
 
-Referenz-Entwurf: Artefakt „Rund um den Spot“
-(https://claude.ai/artifact/LuzZXdhpa5aEfwPHBF1rqY), Version 3.
-
 ```
 ─────────────────────────────────────────
 RUND UM DEN SPOT

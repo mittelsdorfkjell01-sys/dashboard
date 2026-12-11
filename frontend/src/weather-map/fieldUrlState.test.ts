@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { fieldUrlSearch, parseFieldUrlState, windMapHref } from "./fieldUrlState";
+import { describe, expect, it, vi } from "vitest";
+import { fieldUrlSearch, parseFieldUrlState, updateFieldUrl, windMapHref } from "./fieldUrlState";
 
 describe("weather field URL state", () => {
   it("keeps the shared camera while switching into wind mode", () => {
@@ -39,5 +39,22 @@ describe("weather field URL state", () => {
 
     expect(new URLSearchParams(search).has("model")).toBe(false);
     expect(state.model).toBeUndefined();
+  });
+
+  it("keeps React Router's entry state when the camera is written to the URL", () => {
+    // Writing null made the map's history entry look like a fresh tab: its
+    // back arrow then fell back to the start page (2026-12-10).
+    const routerState = { usr: null, key: "map-entry", idx: 3 };
+    const replaceState = vi.fn();
+    vi.stubGlobal("window", {
+      location: { pathname: "/map", search: "?mode=spots", hash: "" },
+      history: { state: routerState, replaceState, pushState: vi.fn() },
+    });
+    try {
+      updateFieldUrl({ mode: "wind", center: [10, 54], zoom: 6 });
+      expect(replaceState).toHaveBeenCalledWith(routerState, "", expect.stringContaining("mode=wind"));
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });

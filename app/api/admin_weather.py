@@ -938,14 +938,24 @@ def batch_preview(
     from geoalchemy2.shape import to_shape
 
     spots = db.scalars(select(Spot).order_by(Spot.name).limit(limit)).all()
-    items = []
-    for spot in spots:
-        profile = db.scalar(
+    spot_ids = [spot.id for spot in spots]
+    profiles = (
+        db.scalars(
             select(SpotGeoProfileVersion).where(
-                SpotGeoProfileVersion.spot_id == spot.id,
+                SpotGeoProfileVersion.spot_id.in_(spot_ids),
                 SpotGeoProfileVersion.active.is_(True),
             )
-        )
+            .order_by(SpotGeoProfileVersion.version.desc())
+        ).all()
+        if spot_ids
+        else []
+    )
+    profiles_by_spot: dict[uuid.UUID, SpotGeoProfileVersion] = {}
+    for profile in profiles:
+        profiles_by_spot.setdefault(profile.spot_id, profile)
+    items = []
+    for spot in spots:
+        profile = profiles_by_spot.get(spot.id)
         if stale_only and profile is not None and profile.status == "ready":
             continue
         point = to_shape(spot.location)
@@ -1043,12 +1053,38 @@ def get_calibration(spot_id: uuid.UUID, db: Session = Depends(get_db)) -> dict:
             WeatherModelCalibration.spot_id == spot_id
         )
     ).all()
-    latest_observations = {}
-    for station in stations:
-        observation = db.scalar(select(WeatherObservation).where(
-            WeatherObservation.station_id == station.id
-        ).order_by(WeatherObservation.observed_at.desc()).limit(1))
-        latest_observations[station.id] = observation
+    station_ids = [station.id for station in stations]
+    latest_observations: dict[uuid.UUID, WeatherObservation | None] = {
+        station_id: None for station_id in station_ids
+    }
+    if station_ids:
+        ranked_observations = (
+            select(
+                WeatherObservation.id.label("observation_id"),
+                func.row_number()
+                .over(
+                    partition_by=WeatherObservation.station_id,
+                    order_by=(
+                        WeatherObservation.observed_at.desc(),
+                        WeatherObservation.id.desc(),
+                    ),
+                )
+                .label("station_rank"),
+            )
+            .where(WeatherObservation.station_id.in_(station_ids))
+            .subquery()
+        )
+        observations = db.scalars(
+            select(WeatherObservation)
+            .join(
+                ranked_observations,
+                ranked_observations.c.observation_id == WeatherObservation.id,
+            )
+            .where(ranked_observations.c.station_rank == 1)
+        ).all()
+        latest_observations.update(
+            {observation.station_id: observation for observation in observations}
+        )
     return {
         "stations": [
             {

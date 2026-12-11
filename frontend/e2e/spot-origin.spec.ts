@@ -28,7 +28,9 @@ async function mockCatalogue(page: Page, originsMixed: boolean) {
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/spots/landing") {
-      return route.fulfill({ json: { spots, total: spots.length, version: "t-1" } });
+      // The landing bundle carries the gate itself since the bounded
+      // first paint; /spots/version stays for the other spot lists.
+      return route.fulfill({ json: { spots, total: spots.length, version: "t-1", origins_mixed: originsMixed } });
     }
     if (url.pathname === "/spots") return route.fulfill({ json: spots });
     if (url.pathname === "/spots/version") {

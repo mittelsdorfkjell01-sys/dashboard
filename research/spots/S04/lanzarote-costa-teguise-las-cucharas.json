@@ -1,0 +1,464 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lanzarote-costa-teguise-las-cucharas",
+        "name": "Costa Teguise – Las Cucharas",
+        "region_slug": "lanzarote",
+        "location": [
+          -13.48764,
+          28.99917
+        ],
+        "facing": 132,
+        "sports": [
+          "windsurf",
+          "wing"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NE"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "school": {
+            "available": true,
+            "note": "Windsurfing Club Las Cucharas am Centro Comercial Las Maretas bietet Windsurf- und Wingfoil-Kurse und Material an."
+          },
+          "toilet": {
+            "available": true
+          },
+          "shower": {
+            "available": true
+          },
+          "food": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Las Cucharas",
+            "Costa Teguise",
+            "Playa de Las Cucharas"
+          ],
+          "description": "Las Cucharas ist eine nach Südosten geöffnete Bucht in Costa Teguise. Über Sand bleibt das Wasser in der inneren Bucht vergleichsweise ruhig. Draußen bildet Nordostdünung über dem Vulkanriff eine kurze, hohle Linke. Nord- bis Nordostpassat fällt besonders in der wärmeren Jahreshälfte häufig ein. In Strandnähe kann der Wind schwächer sein, außerhalb der Bucht nimmt er zu. Der markierte Wassersportkorridor beginnt am Sand vor Las Maretas. An der Promenade liegen Windsurf- und Wingfoilschulen, Gastronomie und Strandtoiletten.",
+          "description_en": "Las Cucharas is a southeast-facing bay in Costa Teguise. Over sand, the water in the inner bay remains relatively calm. Farther out, northeast swell produces a short, hollow left over the volcanic reef. Northerly to northeasterly trade winds are common, especially in the warmer half of the year. Wind can be lighter close to shore and stronger outside the bay. The marked watersports corridor starts on the sand in front of Las Maretas. There are windsurfing and wingfoil schools, food outlets and beach toilets along the promenade.",
+          "safety_notice": "Vulkanfels und das äußere Riff liegen teils knapp unter Wasser. Bei stärkerer Brandung und außerhalb der Badezone kann die Strömung zunehmen. Windsurfende müssen den markierten Korridor benutzen. Bei Kursbetrieb treffen mehrere Sportgeräte im selben Bereich zusammen. Vor dem Einstieg Flaggen, Tiefen und Windschatten im Rückweg prüfen. Mit dem Foil erst bei ausreichender Tiefe aufsteigen.",
+          "safety_notice_en": "Some volcanic rock and parts of the outer reef lie just below the surface. Currents can strengthen in heavier surf and outside the bathing area. Windsurfers must use the marked corridor. During lessons, several types of equipment share the same area. Before entering, check the flags, water depth and any wind shadow on the return route. Start foiling only once there is enough depth."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "entry": "Sandseitiger Ausgang des markierten Wassersportkorridors beim Centro Comercial Las Maretas.",
+            "discipline": [
+              "freeride",
+              "wave_riding"
+            ],
+            "local_rules": "Art. 68 Abs. 5 der Strandordnung schreibt den markierten Windsurfkorridor vor.",
+            "hazards": "Vulkanriff, zeitweise Strömung, Kursbetrieb und Windschatten beim Ufer."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Lanzarote_-_Playa_Las_Cucharas.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Lanzarote_-_Playa_Las_Cucharas.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "M.M.Minderhoud",
+          "delivery": "hotlinked",
+          "width": 3264,
+          "height": 2448,
+          "focal": {
+            "x": 52,
+            "y": 53
+          },
+          "focal_mobile": {
+            "x": 53,
+            "y": 52
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T18:13:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Amtlicher Name Las Cucharas in Costa Teguise.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Windsurfen in innerer Bucht und am Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Vulkanfels und Riff außerhalb der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Glatte Innenbucht und Brandung auf dem äußeren Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Geschützte Bucht mit getrenntem Wellenbereich und regelmäßigen Passatbedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Costa Teguise und Las Cucharas verknüpft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Geschützte Bucht mit einer hohlen Linken auf dem vorgelagerten Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Sheltered bay with a hollow left over an offshore reef.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Vulkanischer Grund beim Verlassen der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Volcanic bottom at the mouth of the bay.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Freeride innen, Wellenreiten weiter draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.hellocanaryislands.com/windsurfing/lanzarote/windsurfing-in-las-cucharas/",
+          "title": "Amtliches Revierprofil Las Cucharas",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Windsurfen für die innere Bucht und das Riff belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=161",
+          "title": "Teguise Strandordnung, Art. 68",
+          "publisher": "Boletín Oficial de la Provincia de Las Palmas",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Ausschließlich gekennzeichneter Windsurfkorridor für den Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=161",
+          "title": "Teguise Strandordnung, Art. 68",
+          "publisher": "Boletín Oficial de la Provincia de Las Palmas",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Zugangskorridor ist für Windsurfende vorgeschrieben, Badezone getrennt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=161",
+          "title": "Teguise Strandordnung, Art. 68",
+          "publisher": "Boletín Oficial de la Provincia de Las Palmas",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Mandatory marked access corridor for windsurfers and separate bathing areas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=168",
+          "title": "Anhang I mit Windsurfkorridor",
+          "publisher": "Ayuntamiento de Teguise",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Kartiert nautischen Zugang zwischen den beidseitigen Badezonen am mittleren Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.boplaspalmas.net/boletines/2025/17-10-25/17-10-25.pdf#page=168",
+          "title": "Anhang I mit Windsurfkorridor",
+          "publisher": "Ayuntamiento de Teguise",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Korridor am Sand vor der zentralen Promenade zwischen den Badezonen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.494,28.994,-13.481,29.004&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Las Cucharas",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Strandpunkt am Sand auf Höhe des amtlichen Korridors, anhand der Promenade und der Riffkante verortet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.494,28.994,-13.481,29.004&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Las Cucharas",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Zugang und innere Bucht öffnen sich nach Südosten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.494,28.994,-13.481,29.004&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Las Cucharas",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.494,28.994,-13.481,29.004&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Las Cucharas",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Sandy inner beach and volcanic shelves.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.494,28.994,-13.481,29.004&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Las Cucharas",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Buchtform und Bebauung im Hintergrund entsprechen dem Motiv.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://sportaway-lanzarote.com/",
+          "title": "Schulbetrieb Las Cucharas",
+          "publisher": "Windsurfing Club Las Cucharas",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Windsurf und Wingfoil-Kurse an demselben Revier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://sportaway-lanzarote.com/",
+          "title": "Schulbetrieb Las Cucharas",
+          "publisher": "Windsurfing Club Las Cucharas",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Anbieter für Windsurf und Wingfoil am Centro Comercial Las Maretas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://sportaway-lanzarote.com/",
+          "title": "Schulbetrieb Las Cucharas",
+          "publisher": "Windsurfing Club Las Cucharas",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Schulen an der Promenade, Einstieg bei Las Maretas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://sportaway-lanzarote.com/",
+          "title": "Schulbetrieb Las Cucharas",
+          "publisher": "Windsurfing Club Las Cucharas",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Schools and access by Las Maretas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.ventosurf.com/spot/costa-teguise-cucharas",
+          "title": "Passat und Binnenbucht",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "N- bis NE-Passat, stärkere Monate April bis Oktober.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.ventosurf.com/spot/costa-teguise-cucharas",
+          "title": "Passat und Binnenbucht",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Freeride und Wellenbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.ventosurf.com/spot/costa-teguise-cucharas",
+          "title": "Passat und Binnenbucht",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Glatte Bucht, mehr Kabbel und Wellen außerhalb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.ventosurf.com/spot/costa-teguise-cucharas",
+          "title": "Passat und Binnenbucht",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "N- bis NE-Passat, wärmere Saison und Windzunahme nach draußen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.ventosurf.com/spot/costa-teguise-cucharas",
+          "title": "Passat und Binnenbucht",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Northerly to northeasterly trades, more frequent in the warmer season.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/images/es/solicitud_tcm30-523278.pdf#page=17",
+          "title": "Strömung und betonnte Bucht",
+          "publisher": "Ayuntamiento de Teguise / MITECO",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Starke Strömungen außerhalb der ausgewiesenen Badezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/images/es/solicitud_tcm30-523278.pdf#page=17",
+          "title": "Strömung und betonnte Bucht",
+          "publisher": "Ayuntamiento de Teguise / MITECO",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "The coastal plan documents strong currents beyond the designated swimming area.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/images/es/solicitud_tcm30-523278.pdf#page=17",
+          "title": "Strömung und betonnte Bucht",
+          "publisher": "Ayuntamiento de Teguise / MITECO",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Strömung außerhalb der Badezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.planetwindsurfholidays.com/sports/spain/lanzarote-%28costa-teguise%29/windsurf-centre-880",
+          "title": "Revierbeobachtung Windschatten",
+          "publisher": "Planet Windsurf",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Windschatten in Ufernähe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.planetwindsurfholidays.com/sports/spain/lanzarote-%28costa-teguise%29/windsurf-centre-880",
+          "title": "Revierbeobachtung Windschatten",
+          "publisher": "Planet Windsurf",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Lighter wind close to shore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://turismolanzarote.com/de/beach/playa-las-cucharas/",
+          "title": "Strand und Einrichtungen",
+          "publisher": "Turismo Lanzarote",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Strandtoiletten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://turismolanzarote.com/de/beach/playa-las-cucharas/",
+          "title": "Strand und Einrichtungen",
+          "publisher": "Turismo Lanzarote",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Duschen am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://turismolanzarote.com/de/beach/playa-las-cucharas/",
+          "title": "Strand und Einrichtungen",
+          "publisher": "Turismo Lanzarote",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Gastronomie an der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Lanzarote_-_Playa_Las_Cucharas.jpg",
+          "title": "Lizenzierte Aufnahme Playa de Las Cucharas",
+          "publisher": "Wikimedia Commons / M.M.Minderhoud",
+          "checked_at": "2026-12-04T18:13:00+01:00",
+          "note": "Metaangaben, Strandschild und sichtbare Bucht bestätigen den Ort. CC BY-SA 3.0, gewünschter Credit übernommen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

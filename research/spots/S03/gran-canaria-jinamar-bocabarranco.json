@@ -1,0 +1,393 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "gran-canaria-jinamar-bocabarranco",
+        "name": "Jinámar – Playa de Bocabarranco",
+        "region_slug": "gran-canaria",
+        "location": [
+          -15.39754,
+          28.03171
+        ],
+        "sports": [
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "NW",
+          "N",
+          "NNE"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "Bocabarranco de Jinámar",
+            "Jinámar (Las Terrazas)",
+            "Playa de Jinámar – Media Luna"
+          ],
+          "description": "Vor Las Terrazas bricht bei Jinámar eine kräftige Links- und Rechtswelle über einem Mix aus Sand und Steinen. Nördliche bis nordwestliche Winde machen den offenen Strand für erfahrene Wellenkiter interessant. Der Kartenpunkt liegt am Sandzugang auf der Bocabarranco-Seite des Reviers.",
+          "description_en": "A powerful left and right breaks over sand and stones off Las Terrazas in Jinámar. Northerly to northwesterly winds make this exposed beach suitable for experienced wave kiters. The pin marks the sandy access on the Bocabarranco side of the area.",
+          "safety_notice": "Starke Strömungen können in Richtung des felsigen Ufers versetzen. Am Strand und im Wasser liegen Steine, am Rand auch Felsplatten. Bei großem Seegang und böigem Wind kann der schmale Startbereich rasch zu wenig Platz bieten. Abstand zu Menschen und Hunden am Strand halten, die Hinweise vor Ort beachten und vor dem Start einen freien Rückweg prüfen. Der Strand ist laut Infotafel unbewacht.",
+          "safety_notice_en": "Strong currents can carry riders towards the rocky shore. There are stones on the beach and in the water, with rock shelves along the sides. In heavy surf and gusty wind, the narrow launch can quickly become too restricted. Keep clear of people and dogs on the beach, follow local signs and identify a clear exit before launching. The beach has no lifeguard service according to the municipal sign."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Zu Fuß auf den offenen Bocabarranco-Sandstrand gegenüber Las Terrazas. Örtlichen Wegen und Schutzgebietsschildern folgen.",
+            "launch_area": "Nur bei ausreichendem freiem Sand abseits von Menschen, Hunden und Felsplatten.",
+            "hazards": "Starke Strömung zum felsigen Ufer, kräftige Wellen, Steine und böiger Wind bei wenig Startfläche.",
+            "local_rules": "Die städtische Tafel weist den getrennten Hundebereich sowie Naturschutzflächen aus. Örtliche Nutzungsbereiche und Markierungen beachten.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wave_riding"
+            ]
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-jinamar/",
+          "title": "Playa de Jinamar – Strandprofil",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Gemeindeprofil ordnet das von Las Terrazas aus sichtbare Revier Jinámar zu.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-jinamar/",
+          "title": "Playa de Jinamar – Strandprofil",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Gemeinsames Küstengebiet der Gemeinden Telde und Las Palmas de Gran Canaria.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-jinamar/",
+          "title": "Playa de Jinamar – Strandprofil",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Jinámar bezeichnet hier das Revier bei Las Terrazas. Der Eintrag konzentriert sich auf den Bocabarranco-Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-jinamar/",
+          "title": "Playa de Jinamar – Strandprofil",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Stadt nennt Kite regelmäßig in diesem Revier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-jinamar/",
+          "title": "Playa de Jinamar – Strandprofil",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Küstenstrand am Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-jinamar/",
+          "title": "Playa de Jinamar – Strandprofil",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Amtliche Zusammensetzung aus Sand und Steinen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-jinamar/",
+          "title": "Playa de Jinamar – Strandprofil",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Gemeinde dokumentiert starken Seegang, Steine und benachbarten Hundebereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.telde.es/areas/playas-y-medioambiente/playas/playas-ubicacion-y-servicios/playa-de-jinamar/",
+          "title": "Playa de Jinamar – Strandprofil",
+          "publisher": "Ayuntamiento de Telde",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Amtliche Quelle für Brandung, Untergrund und Hundebereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://lpamar.laspalmasgc.es/las-playas/bocabarranco/informacion/",
+          "title": "Bocabarranco – Información",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Stadt nennt den Strandabschnitt Bocabarranco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lpamar.laspalmasgc.es/las-playas/bocabarranco/informacion/",
+          "title": "Bocabarranco – Información",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Die Stadt führt Kitesurfen an Bocabarranco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://lpamar.laspalmasgc.es/las-playas/bocabarranco/informacion/",
+          "title": "Bocabarranco – Información",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Konkreter Name des für Kite beschriebenen Strandabschnitts.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.403,28.028,-15.392,28.038&bboxSR=4326&imageSR=4326&size=880,800&format=jpg&f=image",
+          "title": "Luftbild Bocabarranco – Zugang bei Las Terrazas",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Marker auf dem offenen Sand- und Steinstrand an der Mündung des vom Parkplatz her sichtbaren Fußwegs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.403,28.028,-15.392,28.038&bboxSR=4326&imageSR=4326&size=880,800&format=jpg&f=image",
+          "title": "Luftbild Bocabarranco – Zugang bei Las Terrazas",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Luftbild zeigt den Abgang bei Las Terrazas und trennt ihn von der felsigen Plattform.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Ausgeprägte Welle nach beiden Seiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Außerhalb des Wellenbrechers sind Erfahrung und ausreichende Kontrolle nötig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Wellenkite an einem kräftigen Links- und Rechtsbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Kanaren-Tourismus nennt konstante Winde und eine besonders hochwertige Welle für Wavekite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Behörde nennt Erfahrung für die Außenwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Wavekite und beidseitige Brechung belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Schnelle kräftige Wellen nach beiden Seiten, Untergrund gemischt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Regionaler Revierführer belegt Wellen und gemischten Grund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Regionaler Führer warnt vor Strömung zum felsigen Ufer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.hellocanaryislands.com/kitesurfing/gran-canaria/kitesurfing-at-jinamar-beach/",
+          "title": "Kitesurfing at Jinamar beach",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Gefahr der Versetzung zum Felsufer belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.paberwind.es/kitespots.html",
+          "title": "Jinámar – Kitespots Gran Canaria",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Örtliche Schule verortet den Kiteabschnitt direkt unterhalb Las Terrazas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.paberwind.es/kitespots.html",
+          "title": "Jinámar – Kitespots Gran Canaria",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Schule nennt Nordwest, Nord und Nordnordost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://www.paberwind.es/kitespots.html",
+          "title": "Jinámar – Kitespots Gran Canaria",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Schule nennt wenige Startmöglichkeiten und wenig Platz am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://www.paberwind.es/kitespots.html",
+          "title": "Jinámar – Kitespots Gran Canaria",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Wasserbetrieb erfordert Erfahrung und Rücksicht auf geringe Startfläche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://www.paberwind.es/kitespots.html",
+          "title": "Jinámar – Kitespots Gran Canaria",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Starke Wellen, wenig Strand und ein flacher Felsbereich an der rechten Seite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Media Luna (Jinámar) – örtliche Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Örtlicher Anbieter führt Media Luna (Jinámar) bei Las Terrazas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Media Luna (Jinámar) – örtliche Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Nordwestwind und offene Welle im örtlichen Revierführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Media Luna (Jinámar) – örtliche Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Lokaler Revierführer belegt Nordwestwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Media Luna (Jinámar) – örtliche Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Starke Strömungen, seitliche Felsbereiche und instabiler Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Media Luna (Jinámar) – örtliche Revierbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Örtlicher Führer belegt Strömung, Fels und Böigkeit.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/CARTEL-600X-1600-jinamar-y-bocabarranco-2.pdf#page=1",
+          "title": "Playas de Jinámar y Bocabaranco – Informationstafel",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Städtische Tafel unterscheidet Hundebereich, Schutzgebiet und Strandsektoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/CARTEL-600X-1600-jinamar-y-bocabarranco-2.pdf#page=1",
+          "title": "Playas de Jinámar y Bocabaranco – Informationstafel",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Städtische Tafel warnt vor starken Strömungen und bezeichnet die Strände als unbewacht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/CARTEL-600X-1600-jinamar-y-bocabarranco-2.pdf#page=1",
+          "title": "Playas de Jinámar y Bocabaranco – Informationstafel",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T00:02:00+01:00",
+          "note": "Städtische Tafel belegt fehlende Aufsicht und starke Strömungen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

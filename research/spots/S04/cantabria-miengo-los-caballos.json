@@ -1,0 +1,368 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cantabria-miengo-los-caballos",
+        "name": "Miengo – Los Caballos",
+        "region_slug": "cantabria",
+        "location": [
+          -4.02269,
+          43.44087
+        ],
+        "sports": [
+          "surf"
+        ],
+        "facing": 295,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SE",
+          "S"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "shower": {
+            "available": false
+          },
+          "toilet": {
+            "available": false
+          },
+          "food": {
+            "available": false
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Los Caballos",
+            "Playa de los Caballos",
+            "Umbreda",
+            "Cuchía – Los Caballos"
+          ],
+          "description": "Los Caballos liegt unter den Klippen von Cuchía in Miengo und öffnet sich nach Westnordwest. Bei kräftiger Nordwestdünung bildet sich über Sand und Fels vor allem eine Linke, daneben kann eine kurze Rechte laufen. Die Revierführer nennen niedrigen bis mittleren Wasserstand und Wind aus Südost bis Süd, der vom Land kommt. Solche Dünungen sind vor allem im Herbst und Winter zu erwarten. Von Cuchía führt der Küstenpfad zu einem steilen Abstieg. Am Strand gibt es keine Infrastruktur.",
+          "description_en": "Los Caballos lies below the cliffs at Cuchía in Miengo and faces west-northwest. Strong northwest swell produces mainly a left over sand and rock, with a short right also possible. Spot guides list low to mid tide and offshore winds from the southeast to south. Swell of this size is most likely in autumn and winter. A coastal path from Cuchía leads to a steep descent. There are no facilities on the beach.",
+          "safety_notice": "Felsplatten liegen zwischen den Sandflächen und am Klippenfuß. Kräftige Brandung kann bis an diese Felsen laufen und bei Hochwasser bleibt wenig Sand für den Ausstieg. Der steile Zustieg kann bei Nässe rutschig sein. Der Rettungsplan von Kantabrien führt den Strand ohne Aufsicht. Vor dem Einstieg die Lage der Felsplatten, Wellenserien und den Rückweg prüfen.",
+          "safety_notice_en": "Rock shelves lie between the sandy patches and at the foot of the cliffs. Strong surf can reach these rocks, and at high tide little sand remains for landing. The steep path can be slippery when wet. Cantabria's rescue plan lists the beach as unguarded. Before entering, check where the rock shelves are, watch the sets and identify your route back."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.aytomiengo.org/turismo/playas/playa-de-los-caballos/",
+          "title": "Strandverzeichnis und Einrichtungen",
+          "publisher": "Ayuntamiento de Miengo",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Amtlicher Name des Strandes in Cuchía.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.aytomiengo.org/turismo/playas/playa-de-los-caballos/",
+          "title": "Strandverzeichnis und Einrichtungen",
+          "publisher": "Ayuntamiento de Miengo",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Los Caballos ist der amtliche Kurzname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.aytomiengo.org/turismo/playas/playa-de-los-caballos/",
+          "title": "Strandverzeichnis und Einrichtungen",
+          "publisher": "Ayuntamiento de Miengo",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Sand und Felsen am Fuß des Kliffs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.aytomiengo.org/turismo/playas/playa-de-los-caballos/",
+          "title": "Strandverzeichnis und Einrichtungen",
+          "publisher": "Ayuntamiento de Miengo",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Kantabrische Küste am Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.aytomiengo.org/turismo/playas/playa-de-los-caballos/",
+          "title": "Strandverzeichnis und Einrichtungen",
+          "publisher": "Ayuntamiento de Miengo",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Laut Gemeinde keine Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.aytomiengo.org/turismo/playas/playa-de-los-caballos/",
+          "title": "Strandverzeichnis und Einrichtungen",
+          "publisher": "Ayuntamiento de Miengo",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Laut Gemeinde keine Toiletten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.aytomiengo.org/turismo/playas/playa-de-los-caballos/",
+          "title": "Strandverzeichnis und Einrichtungen",
+          "publisher": "Ayuntamiento de Miengo",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Laut Gemeinde weder Kiosk noch Restaurant am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.aytomiengo.org/turismo/playas/playa-de-los-caballos/",
+          "title": "Strandverzeichnis und Einrichtungen",
+          "publisher": "Ayuntamiento de Miengo",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Bestätigt Sand und Fels, Fußzugang und fehlende Infrastruktur.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.aytomiengo.org/turismo/playas/playa-de-los-caballos/",
+          "title": "Strandverzeichnis und Einrichtungen",
+          "publisher": "Ayuntamiento de Miengo",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "The municipality confirms sand and rocks, access on foot and the lack of facilities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/?mlat=43.4408707&mlon=-4.0226864#map=19/43.4408707/-4.0226864",
+          "title": "Küstenpfad über Los Caballos",
+          "publisher": "OpenStreetMap contributors",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Punkt am markanten Abzweig des Küstenpfads oberhalb von Los Caballos, nicht im Wasser. Der Weg ist im Orthofoto sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.030,43.437,-4.020,43.444&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "Orthofoto Playa de los Caballos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Zeigt den oberen Pfad und die Bucht unterhalb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.030,43.437,-4.020,43.444&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "Orthofoto Playa de los Caballos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Felsbucht öffnet sich nach Westnordwest, ca. 295°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.030,43.437,-4.020,43.444&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "Orthofoto Playa de los Caballos",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Felsplatten in der Brandungszone sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.islares.com/doc/rutas_costa_islares.pdf#page=40",
+          "title": "Plan für das Küstenwegenetz, Usgo–Cuchía",
+          "publisher": "Gobierno de Cantabria",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Küstenpfad und steiler Abstieg zum Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.islares.com/doc/rutas_costa_islares.pdf#page=40",
+          "title": "Plan für das Küstenwegenetz, Usgo–Cuchía",
+          "publisher": "Gobierno de Cantabria",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Steiler Pfad am Kliff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.islares.com/doc/rutas_costa_islares.pdf#page=40",
+          "title": "Plan für das Küstenwegenetz, Usgo–Cuchía",
+          "publisher": "Gobierno de Cantabria",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Steep access path from the cliff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surfmarket.org/ca/platges/europa/cantabria/los-caballos",
+          "title": "Revierprofil Los Caballos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Eigenständige Surf-Linke in Miengo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfmarket.org/ca/platges/europa/cantabria/los-caballos",
+          "title": "Revierprofil Los Caballos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Surfspot mit Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surfmarket.org/ca/platges/europa/cantabria/los-caballos",
+          "title": "Revierprofil Los Caballos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Eigenständige Welle über gemischtem Grund bei kräftiger NW-Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surfmarket.org/ca/platges/europa/cantabria/los-caballos",
+          "title": "Revierprofil Los Caballos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Unter anderem SE und S.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmarket.org/ca/platges/europa/cantabria/los-caballos",
+          "title": "Revierprofil Los Caballos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Linke über Sand und Fels, NW-Dünung und niedrige bis mittlere Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfmarket.org/ca/platges/europa/cantabria/los-caballos",
+          "title": "Revierprofil Los Caballos",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Left over sand and rock, northwest swell and low to mid tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://surf-cams.com/spot/cuchia-los-caballos",
+          "title": "Ergänzender Spotführer",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Kräftige Welle bei größerer Nordwestdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://surf-cams.com/spot/cuchia-los-caballos",
+          "title": "Ergänzender Spotführer",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "WNW mit 295°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://surf-cams.com/spot/cuchia-los-caballos",
+          "title": "Ergänzender Spotführer",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Offshore aus der Richtung Ostsüdost bis Süd.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/cuchia-los-caballos",
+          "title": "Ergänzender Spotführer",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Kurze Rechte neben der Linken. Bessere Phase Herbst bis Frühjahr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/cuchia-los-caballos",
+          "title": "Ergänzender Spotführer",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "A short right in addition to the left, with the main season from autumn through spring.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/cuchia-los-caballos",
+          "title": "Ergänzender Spotführer",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Scharfer Fels und bei Nässe rutschiger Abstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/cuchia-los-caballos",
+          "title": "Ergänzender Spotführer",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Sharp rock and a slippery descent.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=414420#page=18",
+          "title": "Rettungsplan mit Liste für Miengo",
+          "publisher": "Boletín Oficial de Cantabria",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Los Caballos wird als unbewacht geführt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://boc.cantabria.es/boces/verAnuncioAction.do?idAnuBlob=414420#page=18",
+          "title": "Rettungsplan mit Liste für Miengo",
+          "publisher": "Boletín Oficial de Cantabria",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Los Caballos is listed as unguarded.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://masmar.net/index.php/esl/Gu%C3%ADas/Playas/Cantabria/Playa-de-Los-Caballos-Umbreda-Miengo",
+          "title": "Los Caballos / Umbreda",
+          "publisher": "Masmar",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Umbreda als alternativer Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://es.wikiloc.com/rutas-senderismo/miengo-playas-la-robayera-usgo-los-caballos-y-marzan-y-puntas-del-aguila-del-cuerno-y-de-afuera-117165889",
+          "title": "Begehungsbericht zur Küste von Miengo",
+          "publisher": "Wikiloc",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Bei Springhochwasser bleibt nur ein schmaler Sandstreifen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://es.wikiloc.com/rutas-senderismo/miengo-playas-la-robayera-usgo-los-caballos-y-marzan-y-puntas-del-aguila-del-cuerno-y-de-afuera-117165889",
+          "title": "Begehungsbericht zur Küste von Miengo",
+          "publisher": "Wikiloc",
+          "checked_at": "2026-12-04T16:24:00+01:00",
+          "note": "Only a narrow strand remains at spring high tide.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

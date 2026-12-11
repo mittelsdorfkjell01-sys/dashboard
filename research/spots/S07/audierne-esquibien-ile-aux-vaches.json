@@ -1,0 +1,232 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "audierne-esquibien-ile-aux-vaches",
+        "name": "Audierne – Île aux Vaches, Lervily",
+        "region_slug": "bretagne",
+        "location": [
+          -4.558983,
+          48.000002
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "NE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "Île aux Vaches Lervily",
+            "L’Île aux Vaches",
+            "Esquibien Île aux Vaches",
+            "Pointe de Lervily – Île aux Vaches"
+          ],
+          "description": "Vor der Pointe de Lervily bei Esquibien bricht an der Île aux Vaches eine kräftige Rechtswelle über einem Felsplateau. Der Revierführer nennt Westsüdwestdünung und Wind aus Nordost. Die Welle hält auch große Dünung und unterscheidet sich vom weiter in der Bucht liegenden Riff La Gamelle. Vom Ortsbereich Sainte-Évette führt die Rue de Lervily zur Küste. Der Marker zeigt den ungefähren äußeren Peak.",
+          "description_en": "Off Pointe de Lervily near Esquibien, a powerful right breaks over a rock shelf by Île aux Vaches. The surf guide lists west-southwesterly swell and a north-easterly wind. The wave can hold large swell and is distinct from La Gamelle, which lies further inside the bay. Rue de Lervily leads from Sainte-Évette towards the coast. The marker shows the approximate outer peak.",
+          "safety_notice": "Die Welle bricht über einem flachen, unebenen Riff. Der Revierführer warnt vor Strömung und nennt auch Kite- und Windsurfverkehr. Bei größerer Dünung vor dem Einstieg Sets und einen erreichbaren Rückweg beobachten. Vom Hafen Sainte-Évette fährt die Fähre zur Île de Sein.",
+          "safety_notice_en": "The wave breaks over a shallow, uneven reef. The surf guide warns of current and also reports kitesurfers and windsurfers. In larger swell, watch the sets and identify a reachable exit before entering. The ferry to Île de Sein operates from Sainte-Évette harbour."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Eigenständiger Surfpeak an Île aux Vaches bei Lervily.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Felsriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Kräftige Rechtswelle, hält größere Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Nordost laut Revierführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Surf im Point- und Reefbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Redaktionelle Einstufung wegen Felsriff, Strömung und kräftiger Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Markante Rechtswelle mit Tragfähigkeit bei großer Atlantikdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Insel- und Spotbezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Rechte, Westsüdwestdünung, Nordostwind und allgemeiner Küstenzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Right, WSW swell, NE wind and general coast access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Felsriff, Strömung und andere Boardsportler.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-report.com/surf-info/pointe-lervily-esquibien-s1152.html",
+          "title": "Pointe de Lervily – Île aux Vaches",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Reef, current and other board users.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openswells.com/surf-spots/l-ile-aux-vaches-lervily",
+          "title": "L’île aux vaches – Lervily",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Publizierte Position des äußeren Peaks, getrennt von La Gamelle und Lervily Reef.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://surf-cams.com/spot/esquibien-lervily",
+          "title": "Esquibien – Pointe de Lervily",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://surf-cams.com/spot/esquibien-lervily",
+          "title": "Esquibien – Pointe de Lervily",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Flaches, unebenes Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/esquibien-lervily",
+          "title": "Esquibien – Pointe de Lervily",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Unregelmäßiger Felsboden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/esquibien-lervily",
+          "title": "Esquibien – Pointe de Lervily",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Uneven rock bottom.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://ports.bretagne.bzh/ports/audierne/",
+          "title": "Audierne – Port d’Esquibien",
+          "publisher": "Ports de Bretagne",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Fährbetrieb zur Île de Sein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://ports.bretagne.bzh/ports/audierne/",
+          "title": "Audierne – Port d’Esquibien",
+          "publisher": "Ports de Bretagne",
+          "checked_at": "2026-12-05T03:09:49+01:00",
+          "note": "Ferry traffic serving Île de Sein.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

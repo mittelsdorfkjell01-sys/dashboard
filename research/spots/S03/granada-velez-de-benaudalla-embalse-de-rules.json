@@ -1,0 +1,486 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "granada-velez-de-benaudalla-embalse-de-rules",
+        "name": "Vélez de Benaudalla – Embalse de Rules",
+        "region_slug": "granada-andalucia",
+        "location": [
+          -3.48258,
+          36.87125
+        ],
+        "sports": [
+          "windsurf",
+          "wing"
+        ],
+        "facing": 275,
+        "water_type": [
+          "lake"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Stellmöglichkeiten am Zufahrtsweg und im Bereich des Viadukts. Ufernahe Plätze hängen vom Pegel ab."
+          },
+          "school": {
+            "available": true,
+            "note": "Die Escuela Windsurf Granada bietet Windsurf- und Wingfoilkurse sowie saisonalen Verleih. Die reguläre Saison reicht von April bis September."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Embalse de Rules",
+            "Presa de Rules",
+            "Pantano de Rules",
+            "Rules, Granada"
+          ],
+          "wind_type": "thermal",
+          "description": "Der Rules-Stausee liegt am Río Guadalfeo zwischen Vélez de Benaudalla und Órgiva. Das Süßwasserrevier öffnet sich vom Einstieg an der Ostseite des Sees nach Westen. Der thermische Talwind baut sich an sonnigen Tagen meist ab Mittag auf, die Windsurf- und Wingfoilsaison der Schule reicht von April bis September. Die Wasserfläche ist häufig glatt, bei böigem Nordwind entsteht kurzer Kabbel. Ein Schotterweg von der A-346 führt zum Schulzugang am Viadukt. Die Länge des Wegs zum Wasser und die ufernahen Stellmöglichkeiten ändern sich mit dem Pegel.",
+          "description_en": "The Rules reservoir lies on the Río Guadalfeo between Vélez de Benaudalla and Órgiva. From the entry on the east side of the lake, the freshwater riding area opens to the west. The thermal valley wind usually builds from midday on sunny days, and the school’s windsurfing and wingfoil season runs from April to September. The water is often flat, with short chop in gusty northerly winds. A gravel track from the A-346 leads to the school access by the viaduct. The distance to the water and parking near the shore vary with the water level.",
+          "safety_notice": "Bei niedrigem Pegel führt der Einstieg über mehr freiliegenden Uferboden. Bei hohem Pegel kann die Fläche an der Schule knapp werden. An guten Tagen wird der Einstieg von Kursen und Freifahrern genutzt. Böiger Nordwind kann die Rückkehr erschweren. Vor dem Start Pegel, Wassertiefe und Ausstieg prüfen und die Hinweise zu Staumauer, Überlauf und örtlicher Beschilderung beachten.",
+          "safety_notice_en": "At low water, the access crosses more exposed shore. At high water, space by the school can be limited. On good days, lessons and independent riders share the entry. Gusty northerlies can make returning harder. Before launching, check the water level, depth and exit, and follow the local signs and instructions for the dam and spillway."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "entry": "Vom Abzweig der A-346 rund 700 m über den Zufahrtsweg bis zum ersten roten Tor. Von dort über den Uferstreifen zum Wasser.",
+            "hazards": "Pegelbedingte Veränderungen am Einstieg, böiger Nordwind und Kursbetrieb.",
+            "local_rules": "Die Junta führt Rules als Revier für Segeln, Rudern und Paddeln. Bei Änderungen des Pegels oder Sperrhinweisen die Beschilderung am Einstieg prüfen und den Bereich von Staumauer und Überlauf freihalten.",
+            "level": [
+              "beginner",
+              "advanced"
+            ],
+            "discipline": [
+              "freeride"
+            ]
+          },
+          "foil": {
+            "suitability": "eingeschraenkt",
+            "entry": "Gleicher Schulzugang wie beim Windsurfen. Tiefe am tatsächlich überspülten Uferstreifen nach Pegel prüfen.",
+            "hazards": "Wechselnde Ufertiefe sowie Böen. Numerische sichere Ufertiefe ist offen.",
+            "notes": "Windfoil ist im Stausee beobachtet. Wingfoil wird separat durch die Schule am selben Zugang belegt."
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.turgranada.es/es/pois/escuela-de-windsurf-granada",
+          "title": "Offizieller Standort der Windsurfschule",
+          "publisher": "Patronato Provincial de Turismo de Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Das Provinztourismusamt nennt Embalse de Rules und Vélez de Benaudalla.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.turgranada.es/es/pois/escuela-de-windsurf-granada",
+          "title": "Offizieller Standort der Windsurfschule",
+          "publisher": "Patronato Provincial de Turismo de Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Schulzugang in Vélez de Benaudalla, Provinz Granada.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.turgranada.es/es/pois/escuela-de-windsurf-granada",
+          "title": "Offizieller Standort der Windsurfschule",
+          "publisher": "Patronato Provincial de Turismo de Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Embalse de Rules und Presa de Rules bezeichnen denselben Stausee, Pantano ist die gebräuchliche spanische Bezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.turgranada.es/es/pois/escuela-de-windsurf-granada",
+          "title": "Offizieller Standort der Windsurfschule",
+          "publisher": "Patronato Provincial de Turismo de Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Provinztourismusamt führt die Windsurfschule am See.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.turgranada.es/es/pois/escuela-de-windsurf-granada",
+          "title": "Offizieller Standort der Windsurfschule",
+          "publisher": "Patronato Provincial de Turismo de Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der vom Tourismusamt kartierte Schulpunkt liegt bei 36.87120, −3.48225.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://escuela.windsurfgranada.es/comollegar/",
+          "title": "Anfahrt über A-346 und Schotterweg",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Anbieter verortet den Schulbereich bei 36.8711848, −3.4823311. Der Recherchemarker liegt an der Uferseite desselben Geländes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://escuela.windsurfgranada.es/comollegar/",
+          "title": "Anfahrt über A-346 und Schotterweg",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt die Zufahrt von der A-346 über den unbefestigten Weg und den Schulzugang am See.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://escuela.windsurfgranada.es/comollegar/",
+          "title": "Anfahrt über A-346 und Schotterweg",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt die Zufahrt von der A-346 über den unbefestigten Weg und den Schulzugang am See.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://escuela.windsurfgranada.es/comollegar/",
+          "title": "Anfahrt über A-346 und Schotterweg",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Betreiberanleitung belegt den rund 700 m langen Weg von der A-346 bis zum ersten roten Tor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.entry",
+          "url": "https://escuela.windsurfgranada.es/comollegar/",
+          "title": "Anfahrt über A-346 und Schotterweg",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Schulbetrieb für Windsurf und Wingfoil nutzt denselben Zugang am Viadukt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-3.490,36.867,-3.475,36.878&bboxSR=4326&imageSR=4326&size=1000,733&format=jpg&f=image",
+          "title": "Ufer und Schulzugang unter dem Viadukt",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Landseitiger Rand des Ein- und Ausstiegs vor dem Zusammentreffen der beiden offiziellen Schulmarker. Die theoretische Wasserlinie ändert sich mit dem Pegel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-3.490,36.867,-3.475,36.878&bboxSR=4326&imageSR=4326&size=1000,733&format=jpg&f=image",
+          "title": "Ufer und Schulzugang unter dem Viadukt",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Ostufer am Schulgelände mit Öffnung des Fahrwassers etwa nach Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://escuela.windsurfgranada.es/temporada-2025-finalizada-inscripciones-2026/",
+          "title": "Unterricht, Saison und Zugang am Stausee",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Anbieter belegt Windsurf und Wingfoil am selben Revier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://escuela.windsurfgranada.es/temporada-2025-finalizada-inscripciones-2026/",
+          "title": "Unterricht, Saison und Zugang am Stausee",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Anbieter öffnete die reguläre Anmeldung für Unterricht und Verleih im Jahr 2026.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://escuela.windsurfgranada.es/temporada-2025-finalizada-inscripciones-2026/",
+          "title": "Unterricht, Saison und Zugang am Stausee",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Betreiber beschreibt April bis September als Zeit für regelmäßigen Unterricht und Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://escuela.windsurfgranada.es/temporada-2025-finalizada-inscripciones-2026/",
+          "title": "Unterricht, Saison und Zugang am Stausee",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Betreiber beschreibt April bis September als Zeit für regelmäßigen Unterricht und Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://escuela.windsurfgranada.es/temporada-2025-finalizada-inscripciones-2026/",
+          "title": "Unterricht, Saison und Zugang am Stausee",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Betreiber belegt regelmäßiges Windsurfen und eine betreute Einstiegszone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://escuela.windsurfgranada.es/cursos/",
+          "title": "Kurse und Disziplinen am Stausee",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt Unterricht vom Einstieg bis zur fortgeschrittenen Technik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://escuela.windsurfgranada.es/cursos/",
+          "title": "Kurse und Disziplinen am Stausee",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Kursbeschreibung umfasst freies Fahren, Halse und Gleiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://escuela.windsurfgranada.es/cursos/",
+          "title": "Kurse und Disziplinen am Stausee",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Anfänger- und höhere Stufen sind dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://escuela.windsurfgranada.es/cursos/",
+          "title": "Kurse und Disziplinen am Stausee",
+          "publisher": "Escuela Windsurf Granada",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Betreiber nennt Gleiten, Halse und Fahrtechnik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.canalsur.es/noticias/andalucia/granada/windsurf-convierte-presa-rules-tarifa_1_1342207.html",
+          "title": "Windsurfen und thermischer Talwind an der Presa de Rules",
+          "publisher": "Canal Sur",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Süßwasserstausee des Guadalfeo nahe der Costa Tropical.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.canalsur.es/noticias/andalucia/granada/windsurf-convierte-presa-rules-tarifa_1_1342207.html",
+          "title": "Windsurfen und thermischer Talwind an der Presa de Rules",
+          "publisher": "Canal Sur",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Vor-Ort-Beitrag beschreibt überwiegend glattes Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.wind_type",
+          "url": "https://www.canalsur.es/noticias/andalucia/granada/windsurf-convierte-presa-rules-tarifa_1_1342207.html",
+          "title": "Windsurfen und thermischer Talwind an der Presa de Rules",
+          "publisher": "Canal Sur",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Beschreibt den thermischen Tageswind im Talprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.canalsur.es/noticias/andalucia/granada/windsurf-convierte-presa-rules-tarifa_1_1342207.html",
+          "title": "Windsurfen und thermischer Talwind an der Presa de Rules",
+          "publisher": "Canal Sur",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Sportlicher Reisegrund ist thermischer Wind auf glattem Süßwasser, während an der Küste andere Bedingungen herrschen können.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.canalsur.es/noticias/andalucia/granada/windsurf-convierte-presa-rules-tarifa_1_1342207.html",
+          "title": "Windsurfen und thermischer Talwind an der Presa de Rules",
+          "publisher": "Canal Sur",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt den thermischen Wind ab Mittag und das ruhige Süßwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.canalsur.es/noticias/andalucia/granada/windsurf-convierte-presa-rules-tarifa_1_1342207.html",
+          "title": "Windsurfen und thermischer Talwind an der Presa de Rules",
+          "publisher": "Canal Sur",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt den thermischen Wind ab Mittag und das ruhige Süßwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.granadahoy.com/costa_tropical/paraiso-practicar-windsurf-wind-foil_0_2006837189.html",
+          "title": "Reportage am Einstieg und Beobachtung von Windfoil",
+          "publisher": "Granada Hoy",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Bericht nennt Parkmöglichkeiten am Zufahrtsweg und unter dem Viadukt sowie Veränderungen bei hohem Pegel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.granadahoy.com/costa_tropical/paraiso-practicar-windsurf-wind-foil_0_2006837189.html",
+          "title": "Reportage am Einstieg und Beobachtung von Windfoil",
+          "publisher": "Granada Hoy",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Pegel bestimmt Länge des Zugangs und ufernahen Parkraum.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.granadahoy.com/costa_tropical/paraiso-practicar-windsurf-wind-foil_0_2006837189.html",
+          "title": "Reportage am Einstieg und Beobachtung von Windfoil",
+          "publisher": "Granada Hoy",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Pegel bestimmt Länge des Zugangs und ufernahen Parkraum.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.granadahoy.com/costa_tropical/paraiso-practicar-windsurf-wind-foil_0_2006837189.html",
+          "title": "Reportage am Einstieg und Beobachtung von Windfoil",
+          "publisher": "Granada Hoy",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Reportage sieht bei hohem Wasser wenig Platz zwischen Schule und See sowie parallele Kurs- und Privatnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.granadahoy.com/costa_tropical/paraiso-practicar-windsurf-wind-foil_0_2006837189.html",
+          "title": "Reportage am Einstieg und Beobachtung von Windfoil",
+          "publisher": "Granada Hoy",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Reportage sieht bei hohem Wasser wenig Platz zwischen Schule und See sowie parallele Kurs- und Privatnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.granadahoy.com/costa_tropical/paraiso-practicar-windsurf-wind-foil_0_2006837189.html",
+          "title": "Reportage am Einstieg und Beobachtung von Windfoil",
+          "publisher": "Granada Hoy",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Hoher Pegel reduziert die Fläche am Einstieg. Kurse und Freifahrer nutzen denselben Ort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.suitability",
+          "url": "https://www.granadahoy.com/costa_tropical/paraiso-practicar-windsurf-wind-foil_0_2006837189.html",
+          "title": "Reportage am Einstieg und Beobachtung von Windfoil",
+          "publisher": "Granada Hoy",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Windfoil wurde am Stausee beobachtet. Die Uferbedingungen ändern sich mit dem Pegel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.hazards",
+          "url": "https://www.granadahoy.com/costa_tropical/paraiso-practicar-windsurf-wind-foil_0_2006837189.html",
+          "title": "Reportage am Einstieg und Beobachtung von Windfoil",
+          "publisher": "Granada Hoy",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Wasserstand ändert Zugang und Ufertiefe. Konkrete Werte wurden nicht gemessen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.foil.notes",
+          "url": "https://www.granadahoy.com/costa_tropical/paraiso-practicar-windsurf-wind-foil_0_2006837189.html",
+          "title": "Reportage am Einstieg und Beobachtung von Windfoil",
+          "publisher": "Granada Hoy",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Reportage dokumentiert Windfoil vor Ort, von der Schule bezeugtes Wingfoil ist eine eigene Sportart.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://vadewind.com/app/preview/vadewind.php?i=en",
+          "title": "Lokale Revierbeschreibung für Rules",
+          "publisher": "VadeWind",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Glatte Bedingungen, bei böigem Nordwind kurzperiodischer Kabbel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://vadewind.com/app/preview/vadewind.php?i=en",
+          "title": "Lokale Revierbeschreibung für Rules",
+          "publisher": "VadeWind",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Beschreibt Nordwind mit Böen und Kabbel und den bei niedrigem Pegel längeren Uferweg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://vadewind.com/app/preview/vadewind.php?i=en",
+          "title": "Lokale Revierbeschreibung für Rules",
+          "publisher": "VadeWind",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Beschreibt Nordwind mit Böen und Kabbel und den bei niedrigem Pegel längeren Uferweg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://vadewind.com/app/preview/vadewind.php?i=en",
+          "title": "Lokale Revierbeschreibung für Rules",
+          "publisher": "VadeWind",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Böiger Nordwind und längerer Weg zum Wasser bei niedrigem Pegel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://vadewind.com/app/preview/vadewind.php?i=en",
+          "title": "Lokale Revierbeschreibung für Rules",
+          "publisher": "VadeWind",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Böiger Nordwind und längerer Weg zum Wasser bei niedrigem Pegel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://vadewind.com/app/preview/vadewind.php?i=en",
+          "title": "Lokale Revierbeschreibung für Rules",
+          "publisher": "VadeWind",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt Böen und Kabbel bei Nordwind sowie den veränderlichen Uferzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.juntadeandalucia.es/medioambiente/portal/documents/328607/0/Anexo_1_Actualizado_20_08_21.pdf/aa7432b4-fb29-dca5-04e7-b2293215d62b?t=1630582314244",
+          "title": "Offizieller Anhang der befahrbaren Gewässer",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "In der Liste ist Rules für Ruder-, Paddel- und Segelnutzung sowie Elektromotor freigegeben. Kitesurfen wird nicht ausdrücklich genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/2020-04/texto_completo_legislacion_materia_ordenacion.pdf#page=274",
+          "title": "Regelwerk zu Navigation und Gefahrenzonen an Stauseen",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Regelwerk nennt Sperr- bzw. Gefahrenbereiche um Talsperren, Entnahme und Ablässe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.juntadeandalucia.es/sites/default/files/2020-04/texto_completo_legislacion_materia_ordenacion.pdf#page=274",
+          "title": "Regelwerk zu Navigation und Gefahrenzonen an Stauseen",
+          "publisher": "Junta de Andalucía",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Regelwerk nennt Sperr- bzw. Gefahrenbereiche um Talsperren, Entnahme und Ablässe.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

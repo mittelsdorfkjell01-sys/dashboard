@@ -5,7 +5,6 @@ import { Trans, useTranslation } from "react-i18next";
 import LandingHeader from "../components/LandingHeader";
 import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
-import ScrollBackButton from "../components/ScrollBackButton";
 import { CONTACT_TOPICS_ANCHOR } from "../lib/infoSections";
 import type { PlainTranslationKey, TranslationKey } from "../lib/i18n";
 
@@ -46,7 +45,7 @@ const LINK_COMPONENTS = {
 const RichText = Trans as unknown as (props: {
   i18nKey: TranslationKey;
   components: typeof LINK_COMPONENTS;
-}) => ReactElement;
+}) => ReactElement<any>;
 
 const TOPICS: { term: PlainTranslationKey; body: PlainTranslationKey }[] = [
   { term: "help.contact.topics.spotErrorTerm", body: "help.contact.topics.spotErrorBody" },
@@ -75,7 +74,6 @@ export default function Kontakt() {
       <LandingHeader onLight />
       <main className="mx-auto max-w-content px-4 pb-24 pt-32 sm:px-8">
         <PageBackLink className="mb-2" />
-        <ScrollBackButton />
         <h1 className="text-title font-semibold text-ink">{t("help.section.contact")}</h1>
         <p className="mt-2 text-ui text-ink-soft">{t("help.contact.intro")}</p>
 

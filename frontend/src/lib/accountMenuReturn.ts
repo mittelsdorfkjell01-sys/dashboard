@@ -14,22 +14,26 @@
  */
 const KEY = "swd.account-menu-return";
 
-/** Ask the next account menu that mounts to open itself. */
-export function requestAccountMenu(): void {
+/** Ask the next account menu that mounts to open itself — on one of its
+ *  sub-pages (e.g. "settings" after the language changed there), or on its
+ *  list of rows. */
+export function requestAccountMenu(screen: string = ""): void {
   try {
-    sessionStorage.setItem(KEY, "1");
+    sessionStorage.setItem(KEY, screen ? `screen:${screen}` : "1");
   } catch {
     /* private browsing — the back step then simply lands on the page */
   }
 }
 
-/** Take the pending request, if any. Reading it clears it. */
-export function consumeAccountMenuRequest(): boolean {
+/** Take the pending request, if any: `null` for none, `""` for the menu's
+ *  rows, else the sub-page to open on. Reading it clears it. */
+export function consumeAccountMenuRequest(): string | null {
   try {
-    if (!sessionStorage.getItem(KEY)) return false;
+    const value = sessionStorage.getItem(KEY);
+    if (!value) return null;
     sessionStorage.removeItem(KEY);
-    return true;
+    return value.startsWith("screen:") ? value.slice("screen:".length) : "";
   } catch {
-    return false;
+    return null;
   }
 }

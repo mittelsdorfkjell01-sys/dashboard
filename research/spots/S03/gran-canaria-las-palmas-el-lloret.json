@@ -1,0 +1,344 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "gran-canaria-las-palmas-el-lloret",
+        "name": "Las Palmas – El Lloret",
+        "region_slug": "gran-canaria",
+        "location": [
+          -15.44956,
+          28.13096
+        ],
+        "sports": [
+          "surf"
+        ],
+        "facing": 315,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "best_wind_directions": [
+          "S",
+          "SE",
+          "SW"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplätze bei El Rincón sowie Bushaltestellen in der Umgebung des Auditoriums."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie am südlichen Ende von Las Canteras und rund um das benachbarte Einkaufszentrum."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "El Lloret",
+            "La Derecha del Lloret",
+            "Playa del Lloret"
+          ],
+          "description": "El Lloret liegt an der nordwestlich ausgerichteten Atlantikküste westlich des Auditorio Alfredo Kraus in Las Palmas. Über Vulkanfels und Geröll bricht eine Rechtswelle mit mehreren Abschnitten, bei passender Dünung bilden sich auch Linkswellen. Nord- bis Westdünung und niedriger Wasserstand begünstigen den Break, besonders von Oktober bis Mai. Süd- bis Südwestwind weht vom Land, auch Südostwind kann günstige Bedingungen bringen. Der Zugang führt über die Promenade und eine kleine Bucht zwischen den Steinmolen. Der Parkplatz El Rincón und die Gastronomie an Las Canteras liegen in Gehweite.",
+          "description_en": "El Lloret lies on the northwest-facing Atlantic shore west of the Auditorio Alfredo Kraus in Las Palmas. A right-hander with several sections breaks over volcanic rock and cobbles, and lefts also form with the right swell. Swell from north through west and a low tide favour the break, especially from October to May. Southerly to southwesterly winds blow from the land, and southeasterlies can also bring favourable conditions. The access is via the promenade and a small cove between the stone breakwaters. The El Rincón car park and places to eat at Las Canteras are within walking distance.",
+          "safety_notice": "Bei kräftiger Dünung kann die Strömung in der Einstiegskante gegen die Steinmolen drücken. Wellen der verschiedenen Peaks können zusammenlaufen. Im Einstiegs- und Ausstiegsbereich liegen Geröll, Felsen und Seeigel. Bei guten Bedingungen ist viel Betrieb im Line-up. Vor dem Einstieg Wellenserien, Strömung und Rückweg beobachten und auf Abstand und Vorfahrt achten.",
+          "safety_notice_en": "In strong swell, the current at the entry can push towards the stone breakwaters. Waves from the different peaks can run together. There are cobbles, rocks and sea urchins at the entry and exit. The line-up gets crowded in good conditions. Before entering, watch the sets, current and exit route, leave room for others and respect wave priority."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "El Lloret ist im Katalog getrennt von La Cícer, La Barra und Confital aufgeführt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der Surfspot gehört zu Las Palmas de Gran Canaria.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Städtischer Katalog führt El Lloret als Wellenreitspot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Die Quelle beschreibt Geröll unter den Peaks. Vulkanischer Untergrund ist im Tourismusprofil belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der städtische Katalog nennt die Verbindung der Peaks bei großem Seegang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der städtische Guide belegt die günstigen Windrichtungen Süd, Südwest und Südost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Belegt Links- und Rechtswellen, niedrige Tide und Wind vom Land aus Süd bis Südwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Belegt Links- und Rechtswellen, niedrige Tide und Wind vom Land aus Süd bis Südwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Bei größerem Seegang können die Peaks zusammenlaufen, bei guten Bedingungen ist viel Betrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://lpamar.laspalmasgc.es/turismo-nautico/deportes/surf/",
+          "title": "Städtischer Surfkatalog Las Palmas",
+          "publisher": "Ciudad de Mar",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Bei größerem Seegang können die Peaks zusammenlaufen, bei guten Bedingungen ist viel Betrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "La Derecha del Lloret ist die offizielle Bezeichnung des Inselreiseführers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der Reiseguide beschreibt den Wassereinstieg ausdrücklich als Bucht zwischen den Steinmolen. Der hinterlegte Guide-Marker liegt auf der Wasserseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der Spot liegt am offenen Atlantik direkt am El Rincón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Vulkanfels und Geröll unter der Rechtswelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Felsuntergrund, wechselnde Abschnitte und gegen den Wellenbrecher laufende Strömung begründen die Einstufung für Fortgeschrittene und Erfahrene.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Surfspot mit Wellenritt auf der Rechtswelle über mehrere Abschnitte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Belegt Vulkanfels, Geröll, die mehrteilige Rechtswelle, Nord- bis Westdünung, Niedrigwasser, Wellenzeit Oktober bis Mai und die kleine Einstiegsbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Belegt Vulkanfels, Geröll, die mehrteilige Rechtswelle, Nord- bis Westdünung, Niedrigwasser, Wellenzeit Oktober bis Mai und die kleine Einstiegsbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Bei hoher Dünung drückt die Strömung gegen die Blockmole.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Bei hoher Dünung drückt die Strömung gegen die Blockmole.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.holaislascanarias.com/surf/gran-canaria/la-derecha-del-lloret/",
+          "title": "Offizielles Revierprofil La Derecha del Lloret",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Gastronomie und Einkaufszentrum in der Nähe des Spots.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/CARTEL-400-X-1300-canteras-sector4-final.pdf#page=1",
+          "title": "Strandkarte La Cícer – El Lloret",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der Stadtplan zeigt die Bucht zwischen den beiden Steinmolen am Auditorio und kennzeichnet El Lloret weiter westlich als eigene Surfzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://lpamar.laspalmasgc.es/export/lpamar/.galleries/documents/CARTEL-400-X-1300-canteras-sector4-final.pdf#page=1",
+          "title": "Strandkarte La Cícer – El Lloret",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der Stadtplan markiert den Parkplatz bei El Rincón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.455,28.128,-15.446,28.134&bboxSR=4326&imageSR=4326&size=1000,667&format=jpg&f=image",
+          "title": "Luftbild Auditorio, Molen und El Rincón",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der Punkt liegt am landseitigen Rand der Bucht zwischen den beiden Steinmolen. Distanz zum Peak ist nicht als Einstieg interpretiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.455,28.128,-15.446,28.134&bboxSR=4326&imageSR=4326&size=1000,667&format=jpg&f=image",
+          "title": "Luftbild Auditorio, Molen und El Rincón",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Die Uferlinie im Bereich des westlich gelegenen El-Lloret-Surfsektors ist nach Nordwest zur Dünung geöffnet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.laspalmasgc.es/export/sites/laspalmasgc/es/online/sede-electronica/Planes-Gestion-ambiental-/Mod_PGO-SG-06.-DAE.pdf#page=9",
+          "title": "Städtischer Lagebericht zur Küste von El Rincón",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der Lagebericht belegt das Parkhaus El Rincón und den öffentlichen Küstenweg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.laspalmasgc.es/export/sites/laspalmasgc/es/online/sede-electronica/Planes-Gestion-ambiental-/Mod_PGO-SG-06.-DAE.pdf#page=9",
+          "title": "Städtischer Lagebericht zur Küste von El Rincón",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Belegt den Zugang von der Promenade zum Surfabschnitt und den Parkplatz El Rincón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.laspalmasgc.es/export/sites/laspalmasgc/es/online/sede-electronica/Planes-Gestion-ambiental-/Mod_PGO-SG-06.-DAE.pdf#page=9",
+          "title": "Städtischer Lagebericht zur Küste von El Rincón",
+          "publisher": "Ayuntamiento de Las Palmas de Gran Canaria",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Belegt den Zugang von der Promenade zum Surfabschnitt und den Parkplatz El Rincón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/gran-canaria/el-lloret",
+          "title": "El Lloret – Bedingungen und Zugang",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Eigenständige mehrteilige Rechtswelle über Vulkanfels mit belegten Manöverabschnitten für klassisches Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/gran-canaria/el-lloret",
+          "title": "El Lloret – Bedingungen und Zugang",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der Revierführer führt Seeigel am steinigen Einstieg, Gedränge im Line-up und die Molen am Zugang an.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfmarket.org/es/olas/europa/canarias/gran-canaria/el-lloret",
+          "title": "El Lloret – Bedingungen und Zugang",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-04T15:48:00+01:00",
+          "note": "Der Revierführer führt Seeigel am steinigen Einstieg, Gedränge im Line-up und die Molen am Zugang an.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

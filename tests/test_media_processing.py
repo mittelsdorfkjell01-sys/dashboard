@@ -45,6 +45,7 @@ def test_exif_orientation_is_applied_before_validation_and_encoding():
 
 def test_responsive_image_set_contains_only_real_smaller_widths():
     encoded = reencode_image_set(_img_bytes(2000, 1000), max_width=1600)
+    assert encoded.ext == "avif"
     assert (encoded.width, encoded.height) == (1600, 800)
     assert set(encoded.variants) <= {480, 768, 1280}
     next_larger_size = len(encoded.data)

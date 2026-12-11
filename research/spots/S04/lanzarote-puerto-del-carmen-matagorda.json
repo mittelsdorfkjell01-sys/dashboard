@@ -1,0 +1,336 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "lanzarote-puerto-del-carmen-matagorda",
+        "name": "Puerto del Carmen – Playa de Matagorda",
+        "region_slug": "lanzarote",
+        "location": [
+          -13.6234,
+          28.93024
+        ],
+        "facing": 150,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "best_wind_directions": [
+          "NE",
+          "E"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "food": {
+            "available": true,
+            "note": "Gastronomie an der Promenade der Urbanización Matagorda."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa de Matagorda",
+            "Matagorda (Tías)",
+            "Matagorda Windsurf"
+          ],
+          "description": "Matagorda liegt am nordöstlichen Ende von Puerto del Carmen an einem nach Südost geöffneten Küstenabschnitt. Der Strand hat sandige Abschnitte und flache Vulkanplatten am Wasser. Bei Ostwind ist Freeride und Slalom möglich. Der Insel-Revierführer beschreibt Matagorda außerdem als Ausweichrevier bei kräftigem Nordostwind und größerer Dünung. Der Zugang zur Playa führt von der Promenade der Urbanización Matagorda über den Sand.",
+          "description_en": "Matagorda lies at the northeastern end of Puerto del Carmen on a southeast-facing stretch of coast. The beach has sandy sections and shallow volcanic shelves along the water. In easterly wind, freeriding and slalom are possible. The island guide also describes Matagorda as an alternative venue in strong northeasterly wind and larger swell. Access to the beach runs from the promenade in the Matagorda resort across the sand.",
+          "safety_notice": "Vulkanfels kann am Wasserrand und in den flachen Uferzonen unter Wasser liegen. Bei größerer Dünung kann am Strand Brandung über die Platten laufen. Matagorda ist ein genutzter Badestrand. Vor dem Einstieg die Lage der Felsplatten, die Strandflaggen und den markierten Wassersportzugang prüfen. Ausgewiesene Badezonen für Schwimmende freihalten.",
+          "safety_notice_en": "Volcanic rock can be submerged at the waterline and in the shallows. In larger swell, shorebreak can run over the rock shelves. Matagorda is a beach used for swimming. Before entering, check where the rock shelves are, the beach flags and the marked watersports access. Keep designated swimming areas clear for swimmers."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Vom Uferweg der Urbanización Matagorda über den Sand. Wind- und Wassersportzugang anhand der lokalen Beschilderung wählen.",
+            "hazards": "Flache Vulkanplatten in Ufernähe, Brandung bei Dünung und Badebetrieb.",
+            "local_rules": "Art. 15 der Strandordnung schließt Sportnavigation in markierten Badezonen aus. Start und Rückkehr über passend markierte Zugänge nach örtlicher Beschilderung."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/90/Praia_de_Matagorda_-_Puerto_del_Carmen_-_T%C3%ADas_-_Lanzarote_-_Espa%C3%B1a.PC20.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_de_Matagorda_-_Puerto_del_Carmen_-_T%C3%ADas_-_Lanzarote_-_Espa%C3%B1a.PC20.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Luis Miguel Bugallo Sánchez (Lmbuga)",
+          "delivery": "hotlinked",
+          "width": 3903,
+          "height": 2602,
+          "focal": {
+            "x": 52,
+            "y": 44
+          },
+          "focal_mobile": {
+            "x": 48,
+            "y": 49
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:11:44+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Eigenes Revier Matagorda, getrennt von Guacimeta und El Tiburón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Strandname im Insel-Revierführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurfen, Freeride und Slalom im Insel-Guide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Atlantik vor Tías.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Der Führer markiert Sand- und Felsgrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Freeride und Slalom bei normalen Bedingungen, mehr Welle bei größerer Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Nordost im Reviertext und Ost in der Windrose; genannte Eignung hängt vom Zustand ab.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Freeride und Slalom ausdrücklich genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierführer nennt Freeride und Racing; Einstufung berücksichtigt Nutzung unter den hier belegten Windbedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sprint-Zuordnung Worth a Trip; sportlicher Grund ist das Freeride- und Slalomrevier als Option bei starkem Nordost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierführer nennt Nordost mit größerer Dünung, Ost in der Windrose, und Slalom/Freeride.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Island guide describes freeride and slalom, the easterly wind sector, and the alternative venue in strong NE winds with larger swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Windsurf-Spot im Insel-Revierführer; Einschränkung durch Felszonen und Badebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Freeride und Slalom im Revierführer genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/WindsurfKitesurf_ENDE.pdf#page=8",
+          "title": "Windsurf & Kitesurf Lanzarote – Playa de Matagorda",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Mischgrund und viel Strandbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.spain.info/es/playa/matagorda/",
+          "title": "Playa de Matagorda",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtlich benannter Strand vor der Urbanización Matagorda mit gutem Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.spain.info/es/playa/matagorda/",
+          "title": "Playa de Matagorda",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Official listing locates the sand beach directly off the Matagorda resort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.spain.info/es/playa/matagorda/",
+          "title": "Playa de Matagorda",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Gastronomie im touristisch erschlossenen Strandbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.lineaverdetias.es/documentacion/ordenanzas/Ordenanza%20Municipal%20Reguladora%20del%20Uso%20P%C3%BAblico%20de%20las%20Playas%20y%20Zonas%20Lugares%20de%20Ba%C3%B1o%20del%20Litoral%20del%20T%C3%A9rmino%20Municipal%20de%20T%C3%ADas.pdf#page=6",
+          "title": "Ordenanza municipal de playas, artículo 15",
+          "publisher": "Ayuntamiento de Tías",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Art. 15 verlangt markierte Zugänge und hält Sportnavigation aus markierten Badezonen heraus. Art. 20 beschreibt die Sicherheitsflaggen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.lineaverdetias.es/documentacion/ordenanzas/Ordenanza%20Municipal%20Reguladora%20del%20Uso%20P%C3%BAblico%20de%20las%20Playas%20y%20Zonas%20Lugares%20de%20Ba%C3%B1o%20del%20Litoral%20del%20T%C3%A9rmino%20Municipal%20de%20T%C3%ADas.pdf#page=6",
+          "title": "Ordenanza municipal de playas, artículo 15",
+          "publisher": "Ayuntamiento de Tías",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Municipality requires marked access routes and no recreational navigation in designated bathing zones; Article 20 describes safety flags.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.lineaverdetias.es/documentacion/ordenanzas/Ordenanza%20Municipal%20Reguladora%20del%20Uso%20P%C3%BAblico%20de%20las%20Playas%20y%20Zonas%20Lugares%20de%20Ba%C3%B1o%20del%20Litoral%20del%20T%C3%A9rmino%20Municipal%20de%20T%C3%ADas.pdf#page=6",
+          "title": "Ordenanza municipal de playas, artículo 15",
+          "publisher": "Ayuntamiento de Tías",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Art. 15 der Strandordnung in Tías.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.630,28.926,-13.615,28.937&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Playa de Matagorda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Punkt am Sandstrand bei der Promenade in der amtlich kartierten Matagorda-Bucht. Kein bestätigter Korridorstandort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.630,28.926,-13.615,28.937&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Playa de Matagorda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lokale Küstenausrichtung im Orthofoto ungefähr SSE bis SE.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.630,28.926,-13.615,28.937&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Playa de Matagorda",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Luftbild belegt den Sandzugang über die Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Praia_de_Matagorda_-_Puerto_del_Carmen_-_T%C3%ADas_-_Lanzarote_-_Espa%C3%B1a.PC20.jpg",
+          "title": "Praia de Matagorda – Puerto del Carmen",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Originaldatei zeigt Strand und Vulkanfels, Luis Miguel Bugallo Sánchez (Lmbuga), CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://commons.wikimedia.org/wiki/File:Praia_de_Matagorda_-_Puerto_del_Carmen_-_T%C3%ADas_-_Lanzarote_-_Espa%C3%B1a.PC20.jpg",
+          "title": "Praia de Matagorda – Puerto del Carmen",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Foto belegt breite, teils überflutete Vulkanplatte am Wasserrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://commons.wikimedia.org/wiki/File:Praia_de_Matagorda_-_Puerto_del_Carmen_-_T%C3%ADas_-_Lanzarote_-_Espa%C3%B1a.PC20.jpg",
+          "title": "Praia de Matagorda – Puerto del Carmen",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Licensed spot photo shows the rock shelf at the waterline.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

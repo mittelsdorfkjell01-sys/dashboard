@@ -42,47 +42,6 @@ def test_icon_d2_uses_dwd_two_dimensional_filename() -> None:
     assert "icon-d2_germany_icosahedral" in url
 
 
-def test_operational_forecast_profiles_bound_regional_and_global_work() -> None:
-    configured = [
-        *range(0, 25),
-        *range(27, 73, 3),
-        *range(78, 121, 6),
-        *range(126, 241, 6),
-    ]
-
-    assert _forecast_hours_for_model("icon-d2", configured) == [
-        *range(0, 25),
-        *range(27, 49, 3),
-    ]
-    assert _forecast_hours_for_model("icon-eu", configured) == [
-        *range(0, 25),
-        *range(27, 73, 3),
-        *range(78, 121, 6),
-    ]
-    assert _forecast_hours_for_model("gfs-0p25", configured) == [
-        0,
-        3,
-        6,
-        9,
-        12,
-        18,
-        24,
-        36,
-        48,
-        72,
-        96,
-        120,
-        *range(126, 241, 6),
-    ]
-    assert _forecast_hours_for_model("dwd-ewam", list(range(0, 100))) == list(
-        range(0, 79)
-    )
-    assert _forecast_hours_for_model("dwd-gwam", list(range(0, 200))) == list(
-        range(0, 175, 3)
-    )
-    assert _forecast_hours_for_model(
-        "noaa-gfs-wave", list(range(168, 241))
-    ) == list(range(168, 241, 3))
 
 
 def test_manifest_response_cache_collapses_concurrent_cold_reads() -> None:

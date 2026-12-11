@@ -1,0 +1,291 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "saint-malo-plage-du-sillon",
+        "name": "Saint-Malo – Plage du Sillon",
+        "region_slug": "bretagne",
+        "location": [
+          -1.9981803,
+          48.6589849
+        ],
+        "sports": [
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "chop",
+          "welle_klein"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "school": {
+            "available": true,
+            "note": "Segel- und Wassersportschule Surf School an der Hoguette."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Grande Plage du Sillon",
+            "Plage du Sillon",
+            "Sillon Saint-Malo"
+          ],
+          "description": "Der Sillon ist der lange Sandstrand zwischen der Altstadt von Saint-Malo und Rochebonne. Je nach Tide und Wind gibt es vor dem Strand Kabbelwasser. Richtung Rochebonne bilden sich häufiger Wellen. Der Zugang an der Avenue de la Hoguette liegt bei den Thermes Marins und der Wassersportschule.",
+          "description_en": "The Sillon is the long sandy beach between Saint-Malo’s old town and Rochebonne. Depending on the tide and wind, choppy water forms off the beach. Waves are more frequent towards Rochebonne. The access on Avenue de la Hoguette is by the Thermes Marins and the watersports school.",
+          "safety_notice": "Bei auflaufender Tide bleibt stellenweise kaum Strand. Felsen und die Holzpfähle der Wellenbrecher können unter Wasser liegen. Bereiche mit Badenden und Strandseglern vor dem Start prüfen und ausreichend Abstand zur Mauer halten. Die Stadt Saint-Malo verlangt, dass die Beflaggung und die Anweisungen der Strandwache beachtet werden.",
+          "safety_notice_en": "In places, little beach remains on the incoming tide. Rocks and the wooden breakwater posts can be submerged. Check where swimmers and land yachts are before launching and keep well clear of the sea wall. The City of Saint-Malo requires beach users to follow the flags and lifeguards’ instructions."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/af/Plage_du_Sillon_%28Saint-Malo%29.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plage_du_Sillon_(Saint-Malo).jpg",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Dudva",
+          "delivery": "hotlinked",
+          "width": 3835,
+          "height": 2842,
+          "focal": {
+            "x": 52,
+            "y": 53
+          },
+          "focal_mobile": {
+            "x": 46,
+            "y": 54
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T14:18:14+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.saint-malo.fr/accueil/sortir/tourisme/les-plages/",
+          "title": "Les plages",
+          "publisher": "Ville de Saint-Malo",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Amtliche Bezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.saint-malo.fr/accueil/sortir/tourisme/les-plages/",
+          "title": "Les plages",
+          "publisher": "Ville de Saint-Malo",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Küstenstrand von Saint-Malo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.saint-malo.fr/accueil/sortir/tourisme/les-plages/",
+          "title": "Les plages",
+          "publisher": "Ville de Saint-Malo",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "La Grande Plage du Sillon und Plage du Sillon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.saint-malo.fr/accueil/sortir/tourisme/les-plages/",
+          "title": "Les plages",
+          "publisher": "Ville de Saint-Malo",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Strandabschnitte des Sillon bis Rochebonne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.saint-malo.fr/accueil/sortir/tourisme/les-plages/",
+          "title": "Les plages",
+          "publisher": "Ville de Saint-Malo",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Strandabschnitte des Sillon bis Rochebonne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.emeraudekite.com/spots-kitesurf/spot-saint-malo/",
+          "title": "Spot – Saint-Malo",
+          "publisher": "Émeraude Kite",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Verein beschreibt Kitebetrieb am Sillon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.emeraudekite.com/spots-kitesurf/spot-saint-malo/",
+          "title": "Spot – Saint-Malo",
+          "publisher": "Émeraude Kite",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Sand und Felsbereiche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.emeraudekite.com/spots-kitesurf/spot-saint-malo/",
+          "title": "Spot – Saint-Malo",
+          "publisher": "Émeraude Kite",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Kabbelwasser und Wellen um Rochebonne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.emeraudekite.com/spots-kitesurf/spot-saint-malo/",
+          "title": "Spot – Saint-Malo",
+          "publisher": "Émeraude Kite",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Freeride oder Wellen je nach Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.emeraudekite.com/spots-kitesurf/spot-saint-malo/",
+          "title": "Spot – Saint-Malo",
+          "publisher": "Émeraude Kite",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Städtisches Kiterevier mit getrennten Wellen- und Kabbelwasserabschnitten entlang des Sillon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.emeraudekite.com/spots-kitesurf/spot-saint-malo/",
+          "title": "Spot – Saint-Malo",
+          "publisher": "Émeraude Kite",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Tidenabhängiges Wasser und bevorzugter Wellenabschnitt ab Rochebonne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.emeraudekite.com/spots-kitesurf/spot-saint-malo/",
+          "title": "Spot – Saint-Malo",
+          "publisher": "Émeraude Kite",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Tidenabhängiges Wasser und bevorzugter Wellenabschnitt ab Rochebonne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.emeraudekite.com/spots-kitesurf/spot-saint-malo/",
+          "title": "Spot – Saint-Malo",
+          "publisher": "Émeraude Kite",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Felsbereiche, Holzpfähle, Gezeiten, Mauer und gemeinsam genutzter Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.emeraudekite.com/spots-kitesurf/spot-saint-malo/",
+          "title": "Spot – Saint-Malo",
+          "publisher": "Émeraude Kite",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Felsbereiche, Holzpfähle, Gezeiten, Mauer und gemeinsam genutzter Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.saint-malo-tourisme.com/offres/surf-school-saint-malo-fr-3708179/",
+          "title": "Surf School",
+          "publisher": "Saint-Malo Tourisme",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Routenplaner zur Strandbasis Hoguette: 48.6589849, −1.9981803. Orientierungspunkt, kein zugewiesener Kite-Start.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.saint-malo-tourisme.com/offres/surf-school-saint-malo-fr-3708179/",
+          "title": "Surf School",
+          "publisher": "Saint-Malo Tourisme",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Avenue de la Hoguette; Wassersport am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.saint-malo-tourisme.com/offres/surf-school-saint-malo-fr-3708179/",
+          "title": "Surf School",
+          "publisher": "Saint-Malo Tourisme",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Avenue de la Hoguette; Wassersport am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saint-malo-tourisme.com/offres/surf-school-saint-malo-fr-3708179/",
+          "title": "Surf School",
+          "publisher": "Saint-Malo Tourisme",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Strandsegler nutzen den Strand ebenfalls.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saint-malo-tourisme.com/offres/surf-school-saint-malo-fr-3708179/",
+          "title": "Surf School",
+          "publisher": "Saint-Malo Tourisme",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Strandsegler nutzen den Strand ebenfalls.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.surfschool.org/",
+          "title": "Surfschool Saint-Malo",
+          "publisher": "Surf School",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Wassersport- und Segelschule am Sillon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saint-malo.fr/wp-content/uploads/2023/08/Arrete-reglementation-des-plages-tampon.pdf#page=2",
+          "title": "Arrêté municipal 2023-DSP/MB/001",
+          "publisher": "Ville de Saint-Malo",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Art. 2 verlangt Beachtung der Flaggen und Anweisungen. Der allgemeine Bescheid benennt keinen Kite-Korridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saint-malo.fr/wp-content/uploads/2023/08/Arrete-reglementation-des-plages-tampon.pdf#page=2",
+          "title": "Arrêté municipal 2023-DSP/MB/001",
+          "publisher": "Ville de Saint-Malo",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Art. 2 verlangt Beachtung der Flaggen und Anweisungen. Der allgemeine Bescheid benennt keinen Kite-Korridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_du_Sillon_(Saint-Malo).jpg",
+          "title": "Plage du Sillon",
+          "publisher": "Wikimedia Commons / Dudva",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Bestätigte Aufnahme von Strand, Promenade und Pfählen bei Ebbe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_du_Sillon_(Saint-Malo).jpg",
+          "title": "Plage du Sillon",
+          "publisher": "Wikimedia Commons / Dudva",
+          "checked_at": "2026-12-05T14:19:01+01:00",
+          "note": "Freigabe unter CC0 1.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

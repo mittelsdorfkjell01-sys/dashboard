@@ -1,0 +1,355 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "anglet-les-cavaliers",
+        "name": "Anglet – Les Cavaliers",
+        "region_slug": "basque-country",
+        "location": [
+          -1.526019,
+          43.521889
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz am Strand. Die Gemeinde erhebt in der Saison tagsüber Gebühren für Ortsfremde."
+          },
+          "food": {
+            "available": true,
+            "note": "Strandlokal La Chaloupe."
+          },
+          "school": {
+            "available": true,
+            "note": "ES64 bietet Surfunterricht am Strand an."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Les Cavaliers",
+            "Plage des Cavaliers",
+            "Spot des Cavaliers",
+            "Zaldunen hondartza"
+          ],
+          "description": "Les Cavaliers ist ein Sandstrand am nördlichen Ende von Anglet, südlich des Damms von La Barre. Über den Sandbänken laufen kräftige, teils hohle Wellen, deren Peaks sich mit Dünung und Tide verlagern. Vor dem Strand liegt eine tiefe Rinne, und die Wellen können hier größer ausfallen als an benachbarten Abschnitten. Les Cavaliers war regelmäßig Austragungsort internationaler Surfwettbewerbe. Der Strand ist vom Parkplatz an der Avenue des Cavaliers erreichbar. Am Zugang gibt es eine Surfschule und ein Strandlokal.",
+          "description_en": "Les Cavaliers is a sandy beach at the northern end of Anglet, south of the La Barre breakwater. Powerful and sometimes hollow waves break over the sandbanks, with peaks that shift with the swell and tide. A deep channel lies offshore, and waves can be bigger here than on neighbouring stretches. Les Cavaliers regularly hosted international surf competitions. The car park on Avenue des Cavaliers provides beach access. There is a surf school and a beach restaurant by the access.",
+          "safety_notice": "Über dem Sandboden können kräftige Uferbrandung und Strömung entstehen. An der Steinmole im Norden verstärkt sich die Strömung. Abstand halten und vor dem Einstieg mehrere Sets sowie einen freien Rückweg beobachten. Bei gutem Swell kann es an den Peaks eng werden. Die markierte Badezone freihalten und Sperren bei hoher See beachten. Nach Starkregen oder Hochwasser des Adour die aktuellen Hinweise zur Wasserqualität prüfen.",
+          "safety_notice_en": "Strong shorebreak and currents can develop over the sandy bottom. The current is stronger beside the rock breakwater to the north. Keep your distance and watch several sets before paddling out, making sure you have a clear way back. The peaks can get crowded in good swell. Keep clear of the marked swimming area and obey closures in heavy seas. After heavy rain or flooding on the Adour, check current water-quality notices."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/16/Anglet-cavaliers-beach-2014.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Anglet-cavaliers-beach-2014.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Manu6401",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 3000,
+          "focal": {
+            "x": 52,
+            "y": 53
+          },
+          "focal_mobile": {
+            "x": 55,
+            "y": 54
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T01:32:58+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://carte.anglet.fr/poi/17580/details",
+          "title": "Plages – Plage des Cavaliers",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Amtlicher Name.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://carte.anglet.fr/poi/17580/details",
+          "title": "Plages – Plage des Cavaliers",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Kartierter öffentlicher Strandpunkt der Stadt. Sandbänke und Peaks sind variabel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://carte.anglet.fr/poi/17580/details",
+          "title": "Plages – Plage des Cavaliers",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Langer Sandstrand am Damm von La Barre.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://carte.anglet.fr/poi/17580/details",
+          "title": "Plages – Plage des Cavaliers",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Atlantikstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://carte.anglet.fr/poi/17580/details",
+          "title": "Plages – Plage des Cavaliers",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Sandstrand, Damm und sportliches Profil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://carte.anglet.fr/poi/17580/details",
+          "title": "Plages – Plage des Cavaliers",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Sandy beach, breakwater and sporting profile.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.anglet-tourisme.com/destination-surf/",
+          "title": "Anglet, la destination surf",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Bestätigt den Surfspot und Wettkämpfe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.anglet-tourisme.com/destination-surf/",
+          "title": "Anglet, la destination surf",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.anglet-tourisme.com/destination-surf/",
+          "title": "Anglet, la destination surf",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Stärkere Wellen als an den benachbarten Spots.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.anglet-tourisme.com/destination-surf/",
+          "title": "Anglet, la destination surf",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Insbesondere für erfahrene Surfer geeignet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.anglet-tourisme.com/destination-surf/",
+          "title": "Anglet, la destination surf",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Starke Wellen über Sandbänken und langjährige internationale Wettkämpfe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.anglet-tourisme.com/destination-surf/",
+          "title": "Anglet, la destination surf",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Offshore-Rinne und kräftige Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.anglet-tourisme.com/destination-surf/",
+          "title": "Anglet, la destination surf",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Offshore channel and powerful waves.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://fraamed.com/anglet/les-cavaliers/",
+          "title": "Photos et spot de surf des Cavaliers",
+          "publisher": "Fraamed",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Variable Peaks bei Dünung und Tide, Fußweg zum Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://fraamed.com/anglet/les-cavaliers/",
+          "title": "Photos et spot de surf des Cavaliers",
+          "publisher": "Fraamed",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Variable peaks with swell and tide, pedestrian beach access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://fraamed.com/anglet/les-cavaliers/",
+          "title": "Photos et spot de surf des Cavaliers",
+          "publisher": "Fraamed",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Strömung an der Mole.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://fraamed.com/anglet/les-cavaliers/",
+          "title": "Photos et spot de surf des Cavaliers",
+          "publisher": "Fraamed",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Current alongside the breakwater.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://oupartirsurfer.com/spot/anglet-les-cavaliers/",
+          "title": "Les Cavaliers, spot de surf",
+          "publisher": "Où partir surfer",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Hohle und kräftige Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://oupartirsurfer.com/spot/anglet-les-cavaliers/",
+          "title": "Les Cavaliers, spot de surf",
+          "publisher": "Où partir surfer",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Hollow and powerful peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/anglet/les-cavaliers",
+          "title": "Surf report Les Cavaliers",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Publikumsandrang am bekannten Peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/anglet/les-cavaliers",
+          "title": "Surf report Les Cavaliers",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Crowding at the well-known peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.anglet.fr/ma-ville/environnement/fiche-pratique/actualites/la-prevention-des-risques-naturels-et-technologiques/",
+          "title": "La prévention des risques naturels et technologiques",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Zugangsbeschränkungen an Molen und Promenade nach Warnstufe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.anglet.fr/ma-ville/environnement/fiche-pratique/actualites/la-prevention-des-risques-naturels-et-technologiques/",
+          "title": "La prévention des risques naturels et technologiques",
+          "publisher": "Ville d’Anglet",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Access restrictions for breakwaters and promenade by hazard level.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://cdt64.media.tourinsoft.eu/upload/Profil-Cavaliers.pdf#page=1",
+          "title": "Profil de la zone de baignade – Les Cavaliers",
+          "publisher": "Communauté Pays Basque",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Starkregen und Hochwasser der Adour sind belegte Ursachen für vorübergehende Einschränkungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://cdt64.media.tourinsoft.eu/upload/Profil-Cavaliers.pdf#page=1",
+          "title": "Profil de la zone de baignade – Les Cavaliers",
+          "publisher": "Communauté Pays Basque",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Heavy rain and Adour floods are documented causes of temporary restrictions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000C5-plage-des-cavaliers/",
+          "title": "Plage des Cavaliers",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Strandparkplatz und saisonale Bewirtschaftung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/LOIAQU064FS000C5-plage-des-cavaliers/",
+          "title": "Plage des Cavaliers",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Strandbezeichnung und Kurzform.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.anglet-tourisme.com/ca-bouge-a-anglet/activites/anglet/ASCAQU064FS000ON-es64-anglet/",
+          "title": "ES64 Anglet",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Surfunterricht am konkreten Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.anglet-tourisme.com/gourmand/restaurants/anglet/RESAQU064FS0013E-la-chaloupe/",
+          "title": "La Chaloupe",
+          "publisher": "Anglet Tourisme",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Gastronomie am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Anglet-cavaliers-beach-2014.jpg",
+          "title": "Anglet-cavaliers-beach-2014.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T01:33:54+01:00",
+          "note": "Historische Aufnahme durch Manu6401 mit Brandung und Sandstrand, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

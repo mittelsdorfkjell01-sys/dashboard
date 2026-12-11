@@ -1,0 +1,303 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "basque-country",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "basque-donostia-zurriola",
+        "name": "Donostia – Playa de la Zurriola",
+        "location": [
+          -1.97162,
+          43.32736
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "facilities": {
+          "shower": {
+            "available": true,
+            "note": "Duschen an der Promenade laut Stadtplan."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche Toiletten, unter anderem an Sagüés."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Zurriola",
+            "La Zurriola",
+            "Playa de Gros",
+            "Zurriolako hondartza"
+          ],
+          "description": "Zurriola liegt im Stadtteil Gros zwischen der Urumea-Mole und dem Monte Ulía. Die Mitte bietet je nach Sandbank und Tide linke und rechte Wellen. Im Osten kann die kräftigere Rechte von Monpas hohl brechen. Die Kombination aus mehreren Peaks am selben Sandstrand und der Welle von Monpas macht Zurriola zum Reiseziel.",
+          "description_en": "Zurriola lies in the Gros district between the Urumea breakwater and Monte Ulía. The middle of the beach offers lefts and rights depending on the sandbanks and the tide. To the east, the more powerful right at Monpas can turn hollow. The range of peaks along one sandy beach makes Zurriola a surf destination.",
+          "safety_notice": "Die offene Sandbucht ist starkem Seegang ausgesetzt. Die baskische Wasseragentur nennt eine wiederholt beobachtete Rückströmung in der Strandmitte und den Abschnitt am östlichen Mauerende als Gefahrenbereiche. Bei viel Betrieb auf Abstand und markierte Bade- und Surfbereiche achten. Wasserlinie und Ausstieg verlagern sich mit der Tide.",
+          "safety_notice_en": "The open sandy bay is exposed to heavy surf. The Basque Water Agency has repeatedly observed a rip current at the centre of the beach and identifies the end of the eastern wall as another hazard area. Give others room when it is busy and follow the marked bathing and surfing zones. The tide shifts the waterline and the exit."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Zurriola_beach_in_San_Sebastian_(Spain).jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Lino Uruñuela",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Zurriola_beach_in_San_Sebastian_(Spain).jpg",
+          "retrieved_at": "2026-12-03T18:13:43+01:00",
+          "delivery": "hotlinked",
+          "width": 4032,
+          "height": 3024,
+          "focal": {
+            "x": 52,
+            "y": 48
+          },
+          "focal_mobile": {
+            "x": 52,
+            "y": 48
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/es_def/adjuntos/2023_36_La-Zurriola.pdf#page=3",
+          "title": "Badeprofil La Zurriola",
+          "publisher": "URA / AZTI",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtliche Lage, Sand, hohe Brandungsexposition sowie wiederholt beobachtete Rückströmung in der Mitte und am östlichen Mauerende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/es_def/adjuntos/2023_36_La-Zurriola.pdf#page=3",
+          "title": "Badeprofil La Zurriola",
+          "publisher": "URA / AZTI",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtliche Lage, Sand, hohe Brandungsexposition sowie wiederholt beobachtete Rückströmung in der Mitte und am östlichen Mauerende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/es_def/adjuntos/2023_36_La-Zurriola.pdf#page=3",
+          "title": "Badeprofil La Zurriola",
+          "publisher": "URA / AZTI",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtliche Lage, Sand, hohe Brandungsexposition sowie wiederholt beobachtete Rückströmung in der Mitte und am östlichen Mauerende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/es_def/adjuntos/2023_36_La-Zurriola.pdf#page=3",
+          "title": "Badeprofil La Zurriola",
+          "publisher": "URA / AZTI",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtliche Lage, Sand, hohe Brandungsexposition sowie wiederholt beobachtete Rückströmung in der Mitte und am östlichen Mauerende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/es_def/adjuntos/2023_36_La-Zurriola.pdf#page=3",
+          "title": "Badeprofil La Zurriola",
+          "publisher": "URA / AZTI",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtliche Lage, Sand, hohe Brandungsexposition sowie wiederholt beobachtete Rückströmung in der Mitte und am östlichen Mauerende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/es_def/adjuntos/2023_36_La-Zurriola.pdf#page=3",
+          "title": "Badeprofil La Zurriola",
+          "publisher": "URA / AZTI",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtliche Lage, Sand, hohe Brandungsexposition sowie wiederholt beobachtete Rückströmung in der Mitte und am östlichen Mauerende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-1.9770,43.3253,-1.9695,43.3289&bboxSR=4326&imageSR=4326&size=1000,480&format=jpg&f=image",
+          "title": "Ostzugang Sagüés im Luftbild",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Strandseitiges Ende des Abgangs an Sagüés bei etwa 43.32736, −1.97162. Landzugang liegt unmittelbar an der Promenade. Der Wasserrand verschiebt sich mit der Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.donostia.eus/es/como-es-ciudad/playas/playa-zurriola",
+          "title": "Playa de la Zurriola – Stadtplan und Dienste",
+          "publisher": "Ayuntamiento de Donostia",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Belegt Strandzugänge, Dienste und getrennte Nutzungsflächen im Stadtplan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.donostia.eus/es/como-es-ciudad/playas/playa-zurriola",
+          "title": "Playa de la Zurriola – Stadtplan und Dienste",
+          "publisher": "Ayuntamiento de Donostia",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Belegt Strandzugänge, Dienste und getrennte Nutzungsflächen im Stadtplan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.donostia.eus/es/como-es-ciudad/playas/playa-zurriola",
+          "title": "Playa de la Zurriola – Stadtplan und Dienste",
+          "publisher": "Ayuntamiento de Donostia",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Belegt Strandzugänge, Dienste und getrennte Nutzungsflächen im Stadtplan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.donostia.eus/es/como-es-ciudad/playas/playa-zurriola",
+          "title": "Playa de la Zurriola – Stadtplan und Dienste",
+          "publisher": "Ayuntamiento de Donostia",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Belegt Strandzugänge, Dienste und getrennte Nutzungsflächen im Stadtplan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-la-zurriola/web01-ejeduki/es/",
+          "title": "Playa de la Zurriola – Surfprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Strandmitte mit linken und rechten Peaks sowie die kräftigere Rechte Monpas. Einsteigerunterricht bezieht sich auf passende Strandbedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-la-zurriola/web01-ejeduki/es/",
+          "title": "Playa de la Zurriola – Surfprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Strandmitte mit linken und rechten Peaks sowie die kräftigere Rechte Monpas. Einsteigerunterricht bezieht sich auf passende Strandbedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-la-zurriola/web01-ejeduki/es/",
+          "title": "Playa de la Zurriola – Surfprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Strandmitte mit linken und rechten Peaks sowie die kräftigere Rechte Monpas. Einsteigerunterricht bezieht sich auf passende Strandbedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-la-zurriola/web01-ejeduki/es/",
+          "title": "Playa de la Zurriola – Surfprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Strandmitte mit linken und rechten Peaks sowie die kräftigere Rechte Monpas. Einsteigerunterricht bezieht sich auf passende Strandbedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-la-zurriola/web01-ejeduki/es/",
+          "title": "Playa de la Zurriola – Surfprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Strandmitte mit linken und rechten Peaks sowie die kräftigere Rechte Monpas. Einsteigerunterricht bezieht sich auf passende Strandbedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/equipamiento/playa-zurriola/57743901/",
+          "title": "Playa Zurriola – Sportflächenregister",
+          "publisher": "Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Belegt die örtliche Markierung von Bade- und Surfzonen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Zurriola_beach_in_San_Sebastian_(Spain).jpg",
+          "title": "Zurriola beach in San Sebastian (Spain)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Lino Uruñuela, CC BY-SA 4.0. Aufnahme 43.326580, −1.975370, weniger als 400 m vom Einstieg. Sand, westlicher Wellenbrecher und Urgull sind sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Zurriola_beach_in_San_Sebastian_(Spain).jpg",
+          "title": "Zurriola beach in San Sebastian (Spain)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Lino Uruñuela, CC BY-SA 4.0. Aufnahme 43.326580, −1.975370, weniger als 400 m vom Einstieg. Sand, westlicher Wellenbrecher und Urgull sind sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Zurriola_beach_in_San_Sebastian_(Spain).jpg",
+          "title": "Zurriola beach in San Sebastian (Spain)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Lino Uruñuela, CC BY-SA 4.0. Aufnahme 43.326580, −1.975370, weniger als 400 m vom Einstieg. Sand, westlicher Wellenbrecher und Urgull sind sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/es_def/adjuntos/2023_36_La-Zurriola.pdf#page=3",
+          "title": "Zurriola – Lagekarte im Badeprofil",
+          "publisher": "URA / AZTI",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Unabhängiger Bildabgleich über Verlauf der westlichen Mole und Lage von Urgull relativ zur Sandbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/es_def/adjuntos/2023_36_La-Zurriola.pdf#page=3",
+          "title": "Badeprofil La Zurriola",
+          "publisher": "URA / AZTI",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Amtliche Lage, Sand, hohe Brandungsexposition sowie wiederholt beobachtete Rückströmung in der Mitte und am östlichen Mauerende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.donostia.eus/es/como-es-ciudad/playas/playa-zurriola",
+          "title": "Playa de la Zurriola – Stadtplan und Dienste",
+          "publisher": "Ayuntamiento de Donostia",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Belegt Strandzugänge, Dienste und getrennte Nutzungsflächen im Stadtplan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-la-zurriola/web01-ejeduki/es/",
+          "title": "Playa de la Zurriola – Surfprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Strandmitte mit linken und rechten Peaks sowie die kräftigere Rechte Monpas. Einsteigerunterricht bezieht sich auf passende Strandbedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/equipamiento/playa-zurriola/57743901/",
+          "title": "Playa Zurriola – Sportflächenregister",
+          "publisher": "Gobierno Vasco",
+          "checked_at": "2026-12-03T18:13:43+01:00",
+          "note": "Belegt die örtliche Markierung von Bade- und Surfzonen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

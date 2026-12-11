@@ -1,0 +1,290 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "plouzane-le-petit-minou",
+        "name": "Plouzané – Le Petit Minou",
+        "region_slug": "bretagne",
+        "location": [
+          -4.61756,
+          48.33793
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Während der Bauphase 2026 oberer Parkplatz an der Route du Phare."
+          },
+          "school": {
+            "available": true,
+            "note": "Minou Surf School führt den Strand als Kursrevier."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Le Petit Minou",
+            "Plage du Minou",
+            "Plage du Petit Minou",
+            "Minou Plouzané"
+          ],
+          "description": "Le Petit Minou ist eine Sandbucht zwischen felsigen Landspitzen am Eingang der Reede von Brest. Atlantikdünung aus westlichen Richtungen läuft in die Bucht und bricht über Sandbänken. An der felsigen Spitze entsteht auch eine Linkswelle. Die Gemeinde beschreibt den Zugang über den Küstenweg GR 34 unterhalb des Forts. Die Minou Surf School nutzt den Strand als Kursrevier.",
+          "description_en": "Le Petit Minou is a sandy cove between rocky headlands at the entrance to the Brest roadstead. Atlantic swell from westerly directions runs into the cove and breaks over sandbanks. A left also breaks along the rocky point. The municipality describes access via the GR 34 coastal path below the fort. Minou Surf School uses the beach for lessons.",
+          "safety_notice": "An den Felsen und in Richtung des Goulet de Brest können starke Gezeitenströmungen auftreten. Vor dem Einstieg Seegang, Strömung und Rückweg prüfen. Während der Bauphase am Leuchtturm beschreibt die Stadt Plouzané eine Straßensperre ab Porsquene und einen offenen Küstenweg zum Strand. Aktuelle Absperrungen vor Ort beachten.",
+          "safety_notice_en": "Strong tidal currents can occur near the rocks and towards the Goulet de Brest. Check the surf, currents and your exit before entering. During the lighthouse works, Plouzané reports a road closure from Porsquene and an open coastal path to the beach. Follow current barriers on site."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Plage_du_Minou.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plage_du_Minou.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Anaïs Gente",
+          "delivery": "hotlinked",
+          "width": 2592,
+          "height": 1456,
+          "focal": {
+            "x": 43,
+            "y": 54
+          },
+          "focal_mobile": {
+            "x": 49,
+            "y": 56
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:10:18+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://plouzane.bzh/decouvrir-plouzane/sites-emblematiques/la-pointe-du-minou/",
+          "title": "La pointe du Minou",
+          "publisher": "Ville de Plouzané",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://plouzane.bzh/decouvrir-plouzane/sites-emblematiques/la-pointe-du-minou/",
+          "title": "La pointe du Minou",
+          "publisher": "Ville de Plouzané",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Stadt nennt Surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://plouzane.bzh/decouvrir-plouzane/sites-emblematiques/la-pointe-du-minou/",
+          "title": "La pointe du Minou",
+          "publisher": "Ville de Plouzané",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Atlantik am Eingang zur Reede.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://plouzane.bzh/decouvrir-plouzane/sites-emblematiques/la-pointe-du-minou/",
+          "title": "La pointe du Minou",
+          "publisher": "Ville de Plouzané",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "La plage du Petit Minou und Kurzform.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://plouzane.bzh/decouvrir-plouzane/sites-emblematiques/la-pointe-du-minou/",
+          "title": "La pointe du Minou",
+          "publisher": "Ville de Plouzané",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Zugang über GR 34 am Fort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://plouzane.bzh/decouvrir-plouzane/sites-emblematiques/la-pointe-du-minou/",
+          "title": "La pointe du Minou",
+          "publisher": "Ville de Plouzané",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Access via GR 34 below the fort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-minou-plouzane-fr-1994151/",
+          "title": "Plage du Minou",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Sandbucht mit felsigen Rändern.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-minou-plouzane-fr-1994151/",
+          "title": "Plage du Minou",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Surfstrand an der Einfahrt nach Brest mit sandigen und felsnahen Wellenabschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://shaperseurope.org/fr/spots/bretana/petit-minou/",
+          "title": "Le Petit Minou",
+          "publisher": "Shapers Europe",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Beachbreak und Linkswelle an der Spitze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://shaperseurope.org/fr/spots/bretana/petit-minou/",
+          "title": "Le Petit Minou",
+          "publisher": "Shapers Europe",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Beachbreak und Punktwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://shaperseurope.org/fr/spots/bretana/petit-minou/",
+          "title": "Le Petit Minou",
+          "publisher": "Shapers Europe",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Sandpeaks und Linkswelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://shaperseurope.org/fr/spots/bretana/petit-minou/",
+          "title": "Le Petit Minou",
+          "publisher": "Shapers Europe",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Sandbank peaks and left along the point.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.spotrib.com/spots/spot-surf-plage-du-petit-minou-1072",
+          "title": "Plage du Petit Minou",
+          "publisher": "Spotrib",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Westdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.spotrib.com/spots/spot-surf-plage-du-petit-minou-1072",
+          "title": "Plage du Petit Minou",
+          "publisher": "Spotrib",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Westerly swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://brest-evasion.fr/plages-autour-de-brest/minou/",
+          "title": "Plage du Minou",
+          "publisher": "Brest Évasion",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Punkt an der Strandbucht nach verzeichnetem Probenahmepunkt, kein Zugangspin.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://brest-evasion.fr/plages-autour-de-brest/minou/",
+          "title": "Plage du Minou",
+          "publisher": "Brest Évasion",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Unterschiedliche Wellenabschnitte im kommunalen Tourismusprofil beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.minousurfschool.com/ecole-surf-brest/",
+          "title": "Les vagues de la côte brestoise",
+          "publisher": "Minou Surf School",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Schule nennt den Minou als Kursrevier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-blancssablons.com/spots",
+          "title": "Découvrez les plages de Brest",
+          "publisher": "Surf BS",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Revierbezogene Warnung vor Strömung und Felsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-blancssablons.com/spots",
+          "title": "Découvrez les plages de Brest",
+          "publisher": "Surf BS",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Spot-specific warning on currents and rocks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://plouzane.bzh/chantiers/",
+          "title": "Phare du Minou, travaux phase 1",
+          "publisher": "Ville de Plouzané",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Oberer Parkplatz während Bauphase.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://plouzane.bzh/chantiers/",
+          "title": "Phare du Minou, travaux phase 1",
+          "publisher": "Ville de Plouzané",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Straßensperre ab Porsquene und offener Küstenweg laut Stadt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://plouzane.bzh/chantiers/",
+          "title": "Phare du Minou, travaux phase 1",
+          "publisher": "Ville de Plouzané",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Road closure from Porsquene and open coastal path per city.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_du_Minou.jpg",
+          "title": "Plage du Minou",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T03:10:55+01:00",
+          "note": "Historisches Bild von Anaïs Gente mit Wellen in der Sandbucht. CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

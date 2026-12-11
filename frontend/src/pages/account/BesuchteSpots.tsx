@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { ListRowsSkeleton } from "../../components/AsyncStates";
 import {
   getVisitsState, markVisited, refreshVisits, unmarkVisited, VISITS_EVENT,
   type CollectionState, type VisitedSpot,
@@ -45,7 +46,7 @@ export default function BesuchteSpots() {
     finally { setBusyId(null); }
   };
 
-  if (state.status === "loading" && state.items.length === 0) return <AccountPage title={t("visits.title")}><p role="status" className="py-12 text-center text-ui text-muted">{t("common.loading")}</p></AccountPage>;
+  if (state.status === "loading" && state.items.length === 0) return <AccountPage title={t("visits.title")}><ListRowsSkeleton /></AccountPage>;
   if (state.status === "error") return <AccountPage title={t("visits.title")}><div role="alert" className="rounded-card border border-line p-6 text-ui"><p>{state.error || t("visits.loadFailed")}</p><button type="button" onClick={() => void refreshVisits()} className="mt-3 min-h-11 font-semibold underline">{t("common.retry")}</button></div></AccountPage>;
 
   return (

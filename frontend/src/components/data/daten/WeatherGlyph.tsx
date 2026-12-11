@@ -1,6 +1,8 @@
 import type { WeatherCondition } from "../../../lib/api";
 import { t } from "i18next";
 
+import type { JSX } from "react";
+
 /**
  * Weather-condition → colored glyph for the Daten page (Figma Frame 67:
  * WETTER row + the 8-day forecast grid). Outline clouds in the light "ink"

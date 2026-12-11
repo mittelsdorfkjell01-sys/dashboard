@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { CloseIcon } from "../../lib/icons";
 import Footer from "../../components/Footer";
+import { useInMenuPanel } from "../../lib/menuPanel";
 
 /**
  * Full-screen shell for the signed-in account area. Every sub-page is its own
@@ -81,15 +82,28 @@ export function AccountPage({
   action?: ReactNode;
   children: ReactNode;
 }) {
+  const inPanel = useInMenuPanel();
+  // Small headings and plenty of room (2026-12-10): the title is no larger
+  // than a lede, the copy stays at UI size.
+  const header = (
+    <header className="mb-8 flex items-start justify-between gap-4">
+      <div className="min-w-0">
+        <h1 className="text-lead font-medium text-ink">{title}</h1>
+        {intro && <p className="mt-1 text-caption text-muted">{intro}</p>}
+      </div>
+      {action}
+    </header>
+  );
+  if (inPanel)
+    return (
+      <div>
+        {header}
+        {children}
+      </div>
+    );
   return (
     <div className="mx-auto max-w-content px-5 pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-16">
-      <header className="mb-8 flex items-start justify-between gap-4">
-        <div className="min-w-0">
-          <h1 className="text-heading font-semibold text-ink">{title}</h1>
-          {intro && <p className="mt-1 text-ui text-muted">{intro}</p>}
-        </div>
-        {action}
-      </header>
+      {header}
       {children}
     </div>
   );

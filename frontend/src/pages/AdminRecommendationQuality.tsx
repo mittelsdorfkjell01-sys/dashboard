@@ -226,7 +226,7 @@ export default function AdminRecommendationQuality() {
             <section className="rounded-lg border border-admin-border bg-admin-surface p-4">
               <h3 className="text-label font-semibold text-admin-fg">Sozialsignal</h3>
               <p className="mt-1 text-caption text-admin-muted">Startgewicht {percent(calibration.social.weight ?? 0)} · Mindestgruppe {calibration.social.min_group_size ?? "—"}</p>
-              <p className="mt-4 text-caption text-admin-muted">Eine Aktivierung wird nur aus einem dokumentierten Backtest- oder Online-Vergleich angelegt.</p>
+              <p className="mt-4 text-caption text-admin-muted">Eine Aktivierung setzt einen dokumentierten Online-Vergleich voraus.</p>
             </section>
           </div>
 

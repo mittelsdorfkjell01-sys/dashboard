@@ -1,0 +1,331 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cantabria-valdearenas-liencres",
+        "name": "Liencres – Playa de Valdearenas",
+        "region_slug": "cantabria",
+        "location": [
+          -3.96651,
+          43.45015
+        ],
+        "facing": 335,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SE",
+          "S"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandparkplatz an der CA-305. Saisonale Zufahrtsregelung prüfen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Valdearenas",
+            "Playa de Valdearenas",
+            "Liencres – Valdearenas"
+          ],
+          "description": "Valdearenas liegt im Dünenpark von Liencres und öffnet sich nach Nordnordwest. Dünung aus Nord bis Nordwest formt über den Sandbänken mehrere linke und rechte Peaks. Am östlichen Rand Richtung Canallave liegen Felsplatten. Wind aus Südost bis Süd kommt vom Land. Revierführer nennen niedrigen bis mittleren Wasserstand, besonders bei auflaufender Tide. Von Herbst bis Frühjahr setzt öfter kräftige Dünung ein. Der Zugang führt vom Parkplatz an der CA-305 über den ausgewiesenen Dünenweg zum Strand.",
+          "description_en": "Valdearenas lies in the Liencres dune park and faces north-northwest. North to northwest swell shapes several lefts and rights over the sandbanks. There are rock shelves at the eastern end towards Canallave. Southeasterly to southerly winds blow from the land. Spot guides recommend low to mid tide, especially while it is rising. Stronger swell is more frequent from autumn to spring. The marked dune path leads from the car park on the CA-305 to the beach.",
+          "safety_notice": "An der Pas-Mündung im Westen können starke und wechselnde Strömungen entstehen. Bei kräftiger Brandung gibt es auch weiter östlich Rückströmungen, die in Richtung Felsplatten ziehen können. Der Hauptpeak kann bei guten Wellen voll werden. Vor dem Einstieg Strömung, Ausstieg, Schulzonen und Flaggen prüfen und auf den ausgewiesenen Dünenwegen bleiben.",
+          "safety_notice_en": "Strong and shifting currents can develop at the Pas estuary at the western end. In heavy surf, rip currents farther east can also pull towards the rock shelves. The main peak can get crowded in good waves. Before entering, check the current, exit route, lesson zones and flags, and stay on the designated dune paths."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Valdearenas_y_Dunas_de_Liencres.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Valdearenas_y_Dunas_de_Liencres.JPG",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Malenaban",
+          "delivery": "hotlinked",
+          "width": 3872,
+          "height": 2592,
+          "focal": {
+            "x": 50,
+            "y": 60
+          },
+          "focal_mobile": {
+            "x": 42,
+            "y": 60
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T17:50:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.pielagos.es/playas/playa/valdearenas",
+          "title": "Kommunales Profil Playa de Valdearenas",
+          "publisher": "Ayuntamiento de Piélagos",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Amtlicher Name Valdearenas in Liencres.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.pielagos.es/playas/playa/valdearenas",
+          "title": "Kommunales Profil Playa de Valdearenas",
+          "publisher": "Ayuntamiento de Piélagos",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Valdearenas und Playa de Valdearenas sind eindeutige Namen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.pielagos.es/playas/playa/valdearenas",
+          "title": "Kommunales Profil Playa de Valdearenas",
+          "publisher": "Ayuntamiento de Piélagos",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Offene Küste des Kantabrischen Meers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.pielagos.es/playas/playa/valdearenas",
+          "title": "Kommunales Profil Playa de Valdearenas",
+          "publisher": "Ayuntamiento de Piélagos",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Feiner Sand eines Dünenstrands.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.pielagos.es/playas/playa/valdearenas",
+          "title": "Kommunales Profil Playa de Valdearenas",
+          "publisher": "Ayuntamiento de Piélagos",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Naturpark, Sandstrand und Pas-Mündung am westlichen Ende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.pielagos.es/playas/playa/valdearenas",
+          "title": "Kommunales Profil Playa de Valdearenas",
+          "publisher": "Ayuntamiento de Piélagos",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "The beach is in the dune park, with the Pas estuary at its western end.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.pielagos.es/playas/playa/valdearenas",
+          "title": "Kommunales Profil Playa de Valdearenas",
+          "publisher": "Ayuntamiento de Piélagos",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Starke Strömungen und Verwirbelungen am offenen Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.pielagos.es/playas/playa/valdearenas",
+          "title": "Kommunales Profil Playa de Valdearenas",
+          "publisher": "Ayuntamiento de Piélagos",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "The municipality warns of strong currents and eddies.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.982,43.441,-3.960,43.457&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Valdearenas",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Punkt am Übergang vom westlichen Ende des Strandparkplatzes zu den Dünen und zum Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.982,43.441,-3.960,43.457&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Valdearenas",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Zentraler Strandabschnitt rund 335°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.982,43.441,-3.960,43.457&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Valdearenas",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sand und Felsplatten zum Übergang nach Canallave.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.982,43.441,-3.960,43.457&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Valdearenas",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Blickrichtung nach Westen, Dünen im Süden und Felsplatten im Vordergrund entsprechen dem östlichen Ende von Valdearenas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260213-aut01-26-39-0013/aut01-26-39-0013-documentacion.pdf#page=9",
+          "title": "Strandzugang und Wassersport in Planunterlagen 2026",
+          "publisher": "Ayuntamiento de Piélagos / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Plan zeigt Strandzugang und den Weg vom oberen Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260213-aut01-26-39-0013/aut01-26-39-0013-documentacion.pdf#page=9",
+          "title": "Strandzugang und Wassersport in Planunterlagen 2026",
+          "publisher": "Ayuntamiento de Piélagos / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Surf-Wettkampf und Surfunterricht im Strandplan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260213-aut01-26-39-0013/aut01-26-39-0013-documentacion.pdf#page=9",
+          "title": "Strandzugang und Wassersport in Planunterlagen 2026",
+          "publisher": "Ayuntamiento de Piélagos / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Ausgewiesene Bereiche für Schulbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260213-aut01-26-39-0013/aut01-26-39-0013-documentacion.pdf#page=9",
+          "title": "Strandzugang und Wassersport in Planunterlagen 2026",
+          "publisher": "Ayuntamiento de Piélagos / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Designated areas for surf lessons.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://surf-cams.com/spot/liencres",
+          "title": "Revierprofil Valdearenas",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Wechselnde Strandpeaks und kräftige Brandung bei größeren Dünungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://surf-cams.com/spot/liencres",
+          "title": "Revierprofil Valdearenas",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "SE bis SSW, niedrige bis mittlere auflaufende Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://surf-cams.com/spot/liencres",
+          "title": "Revierprofil Valdearenas",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Surf mit rechten und linken Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://surf-cams.com/spot/liencres",
+          "title": "Revierprofil Valdearenas",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Eigenständiger, offener Beachbreak mit mehreren Peaks vor dem Dünenpark.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/liencres",
+          "title": "Revierprofil Valdearenas",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "N- bis NW-Dünung, Sandbänke, bessere Phase Herbst bis Frühjahr und auflaufende Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/liencres",
+          "title": "Revierprofil Valdearenas",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sandbank breaks on a north to northwest swell, with a rising tide and more consistent conditions from autumn to spring.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/liencres",
+          "title": "Revierprofil Valdearenas",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Rückströmung an der Mündung und an Felsen, große Belegung am Hauptpeak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/liencres",
+          "title": "Revierprofil Valdearenas",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Rips by the estuary and around the rocks, and crowds at the main peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/39-cantabria/2024/20241217-aut01-22-39-0016-aut03-03/Documentacion.pdf#page=6",
+          "title": "Parkplatz und geschützte Dünen",
+          "publisher": "Ayuntamiento de Piélagos / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Strandparkplatz zwischen den Strandabschnitten mit zonenweisen Einschränkungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://rednatura2000cantabria.ihcantabria.com/ESPACIOS/5_LITORALES/PLANES%20DE%20CADA%20LIC/Anejo%20VII_PLAN%20GESTION%20LIC%20LIENCRES.pdf#page=27",
+          "title": "Gebietsmanagement Liencres und Estuario del Pas",
+          "publisher": "Natura 2000 Cantabria",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Zugang auf dafür vorgesehene Wege durch das Dünensystem beschränkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://rednatura2000cantabria.ihcantabria.com/ESPACIOS/5_LITORALES/PLANES%20DE%20CADA%20LIC/Anejo%20VII_PLAN%20GESTION%20LIC%20LIENCRES.pdf#page=27",
+          "title": "Gebietsmanagement Liencres und Estuario del Pas",
+          "publisher": "Natura 2000 Cantabria",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Use the designated dune access routes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Valdearenas_y_Dunas_de_Liencres.JPG",
+          "title": "Lizenziertes Foto mit Blick auf Valdearenas",
+          "publisher": "Wikimedia Commons / Malenaban",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Metadaten nennen Playa de Valdearenas und Dunas de Liencres. Verifiziertes Motiv, CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

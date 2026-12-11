@@ -1,0 +1,329 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "tenerife-arona-la-izquierda-las-palmeras",
+        "name": "Las Américas – La Izquierda de Las Palmeras",
+        "region_slug": "tenerife",
+        "location": [
+          -16.73415,
+          28.06213
+        ],
+        "facing": 290,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "reef",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NE",
+          "E",
+          "SE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie an der Promenade von Playa de las Américas."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Las Palmeras",
+            "La Izquierda",
+            "Spanish Left",
+            "La Izquierda de Las Palmeras"
+          ],
+          "description": "La Izquierda de Las Palmeras liegt vor der Promenade von Playa de las Américas an Teneriffas Südwestküste. West- bis Nordwestdünung trifft auf ein flach liegendes vulkanisches Riff. Die Welle läuft überwiegend lange nach links und hat steile, teils hohle Abschnitte. Der Insel-Surfführer nennt mittleren bis hohen Wasserstand und die Monate vom Herbst bis zum Frühjahr. Wind aus Nord bis Südost kann die Wellenform begünstigen. Der Zugang führt über die Promenade beim Hotel Las Palmeras zum Riffufer. An der Promenade gibt es Gastronomie.",
+          "description_en": "La Izquierda de Las Palmeras lies off the Playa de las Américas promenade on Tenerife’s southwest coast. Westerly to northwesterly swell reaches a shallow volcanic reef. The wave mainly runs a long way to the left, with steep and sometimes hollow sections. The island surf guide lists mid to high tide and a season from autumn through spring. Winds from north through east to southeast can favour the wave shape. The promenade by Hotel Las Palmeras leads to the rocky shore. There are places to eat along the promenade.",
+          "safety_notice": "Der Ein- und Ausstieg führt über vulkanischen Fels. Mit wenig Wasser über dem Riff und steilem Take-off rechnen. Bei kräftiger Dünung schlagen Wellen bis ans felsige Ufer. Vor dem Einstieg mehrere Sets beobachten und den Rückweg festlegen. Bei guten Bedingungen kann der Peak dicht besetzt sein. Abstand halten und den Surfregeln auf den Tafeln an der Promenade folgen.",
+          "safety_notice_en": "Entry and exit cross volcanic rock. Expect limited clearance over the reef and a steep take-off. In a strong swell, waves reach the rocky shore. Watch several sets and plan an exit before entering. The peak can get crowded in good conditions. Give others space and follow the surf rules posted on the promenade.",
+          "usable_swell_directions": [
+            {
+              "min": 270,
+              "max": 315
+            }
+          ],
+          "tide": "Mittlere bis hohe Tide laut Insel-Surfführer."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.holaislascanarias.com/surf/tenerife/izquierda-de-las-palmeras/",
+          "title": "Izquierda de Las Palmeras",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Amtlicher Name Izquierda de Las Palmeras.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.holaislascanarias.com/surf/tenerife/izquierda-de-las-palmeras/",
+          "title": "Izquierda de Las Palmeras",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "La Izquierda, Las Palmeras oder Spanish Left.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.holaislascanarias.com/surf/tenerife/izquierda-de-las-palmeras/",
+          "title": "Izquierda de Las Palmeras",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Surfen am vulkanischen Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.holaislascanarias.com/surf/tenerife/izquierda-de-las-palmeras/",
+          "title": "Izquierda de Las Palmeras",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Lange Linkswelle mit mehreren Abschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.holaislascanarias.com/surf/tenerife/izquierda-de-las-palmeras/",
+          "title": "Izquierda de Las Palmeras",
+          "publisher": "Turismo de Islas Canarias",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Long left with several sections.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Vulkanisches Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Hohle und steile Riffwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Surf mit Wellenwand und hohlen Abschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Nord, Nordost, Ost und Südost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Intermediates bis Experten laut Insel-Surfführer. Im Modell Advanced und Expert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Lange Linkswelle über Riff bei West- und Nordwestdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Duschen im Insel-Surfführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Toiletten im Insel-Surfführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Gastronomie am Riffabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Wind, Dünung, Tide und Hauptsaison.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Wind, swell, tide and main season.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.usable_swell_directions",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "W, WNW und NW im Insel-Surfführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://www.webtenerife.com/que-hacer/deportes/agua/surf-bodyboard/",
+          "title": "Surf en Tenerife – Las Palmeras",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Pleamar y media marea.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tenerifesurf.es/en/article149_surfspots-in-las-americasng-in-urban-environment-2/",
+          "title": "Surfspots in Las Americas",
+          "publisher": "Tenerife Surf Point",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Peak gegenüber dem Hotel Las Palmeras. Strandseitiger Marker aus dem Orthofoto abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.tenerifesurf.es/en/article149_surfspots-in-las-americasng-in-urban-environment-2/",
+          "title": "Surfspots in Las Americas",
+          "publisher": "Tenerife Surf Point",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Steiler Take-off und wenig Wasser über dem Vulkanriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.tenerifesurf.es/en/article149_surfspots-in-las-americasng-in-urban-environment-2/",
+          "title": "Surfspots in Las Americas",
+          "publisher": "Tenerife Surf Point",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Steep take-off and shallow volcanic reef.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.742,28.054,-16.727,28.068&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild von La Izquierda und Umgebung",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Uferseitiger Orientierungspunkt an der Promenade auf Höhe Las Palmeras.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.742,28.054,-16.727,28.068&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild von La Izquierda und Umgebung",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Riff davor öffnet sich grob WNW.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://cadenaser.com/canarias/2024/11/22/arona-pone-en-marcha-un-proyecto-pionero-en-las-zonas-de-surf-de-playa-de-las-americas-radio-club-tenerife/",
+          "title": "Arona señaliza las zonas de surf",
+          "publisher": "Radio Club Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Gemeinde nennt beschilderten Surf-Code für La Izquierda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://cadenaser.com/canarias/2024/11/22/arona-pone-en-marcha-un-proyecto-pionero-en-las-zonas-de-surf-de-playa-de-las-americas-radio-club-tenerife/",
+          "title": "Arona señaliza las zonas de surf",
+          "publisher": "Radio Club Tenerife",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Municipality reports surf code signs for La Izquierda.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/la-izquierda-spanish-left",
+          "title": "La Izquierda (Spanish Left)",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Vulkanfels und besetzter Peak bei gutem Swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/la-izquierda-spanish-left",
+          "title": "La Izquierda (Spanish Left)",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T01:24:41+01:00",
+          "note": "Volcanic rocks and busy peak in good surf.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

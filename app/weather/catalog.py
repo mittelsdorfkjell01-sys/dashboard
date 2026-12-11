@@ -40,16 +40,15 @@ DMI_EU = ModelSpec("dmi_harmonie_arome_europe", ModelFamily.REGIONAL, True)
 ICON_EU = ModelSpec("icon_eu", ModelFamily.REGIONAL, True)  # DWD ~7 km, all Europe
 ARPEGE_EU = ModelSpec("meteofrance_arpege_europe", ModelFamily.REGIONAL, True)  # Météo-France ~11 km, Europe + Atlantic/Med
 
-# Global / AI members.
+# Global model members.
 IFS = ModelSpec("ecmwf_ifs", ModelFamily.IFS)
 GFS = ModelSpec("ncep_gfs_global", ModelFamily.GFS)
-AIFS = ModelSpec("ecmwf_aifs025_single", ModelFamily.AIFS)
 ICON_GLOBAL = ModelSpec("icon_global", ModelFamily.ICON_GLOBAL)
 
 _ALL_SPECS = (
     ICON_D2, AROME_FR, ICON_CH1, ICON_CH2, AROME_AT, ICON_2I, UKMO_2KM,
     KNMI_NL, KNMI_EU, DMI_EU, ICON_EU, ARPEGE_EU,
-    IFS, GFS, AIFS, ICON_GLOBAL,
+    IFS, GFS, ICON_GLOBAL,
 )
 BY_ID = {spec.id: spec for spec in _ALL_SPECS}
 _DIRECT_SOURCE_FAMILIES = {
@@ -90,7 +89,7 @@ def regional_models(latitude: float, longitude: float) -> tuple[ModelSpec, ...]:
 def forecast_models(latitude: float, longitude: float) -> tuple[ModelSpec, ...]:
     """Stable, de-duplicated model set; seamless blends are excluded."""
     regional = regional_models(latitude, longitude)
-    return tuple(dict.fromkeys((*regional, IFS, GFS, AIFS, ICON_GLOBAL)))
+    return tuple(dict.fromkeys((*regional, IFS, GFS, ICON_GLOBAL)))
 
 
 def family_for(model_id: str) -> ModelFamily:

@@ -251,7 +251,7 @@ async function mockApi(page: Page, photos: CommunityImage[] = [], withWeatherFie
   }
 }
 
-test("Galeriebilder werden vor dem Öffnen geladen und liegen im ersten Overlay-Frame bereit", async ({ page }) => {
+test("Galerie lädt nur das sichtbare Foto und wärmt das nächste erst beim Griff zu den Pfeilen", async ({ page }) => {
   const photos: CommunityImage[] = [1, 2].map((id) => ({
     id: `gallery-${id}`,
     url: `/media/gallery-${id}.svg`,
@@ -274,12 +274,31 @@ test("Galeriebilder werden vor dem Öffnen geladen und liegen im ersten Overlay-
   await mockApi(page, photos);
   await page.goto("/spot/test/info");
   await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
+  const tileImage = page.locator(".spot-media-frame img");
+  await tileImage.scrollIntoViewIfNeeded();
+  await expect(tileImage).toHaveJSProperty("complete", true);
+  // Review F2 (2026-12-05): every photo used to be preloaded on mount, which
+  // cost several MB of off-screen originals on the first visit.
+  expect([...requested].some((url) => url.includes("gallery-2"))).toBe(false);
+
+  // Reaching for the arrows warms the photo that comes next.
+  await page.getByRole("button", { name: "Nächstes Bild" }).focus();
   await expect.poll(() => requested.size).toBe(2);
-  await expect(page.locator(".spot-media-frame img")).toHaveJSProperty("complete", true);
 
   await page.getByRole("button", { name: "Fotogalerie öffnen" }).click();
   await expect(page.getByRole("heading", { name: "Fotogalerie" })).toBeVisible();
   await expect(page.locator('[role="dialog"] button.group img')).toHaveCount(2);
+
+  // Locking the gallery must not add scrollbar compensation on top of the
+  // globally reserved scrollbar gutter on desktop.
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("heading", { name: "Fotogalerie" })).toBeHidden();
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  const rootWidth = await page.locator("#root").evaluate((root) => root.getBoundingClientRect().width);
+  await page.getByRole("button", { name: "Fotogalerie öffnen" }).click();
+  await expect(page.getByRole("heading", { name: "Fotogalerie" })).toBeVisible();
+  await expect.poll(() => page.locator("#root").evaluate((root) => root.getBoundingClientRect().width)).toBe(rootWidth);
+  await expect(page.locator("body")).not.toHaveCSS("padding-right", "15px");
 });
 
 // The spot map draws OpenFreeMap vector tiles. An empty protobuf is a valid,
@@ -368,9 +387,9 @@ test("Spot-Karte zeigt die Standardkarte mit bloßen Glyphen als Bedienelementen
   expect(tiles.tiles).toBeGreaterThan(0);
   // The spot page no longer shrinks its desktop body with CSS zoom.
   expect(await root.evaluate((element) => Number.parseFloat(getComputedStyle(element).zoom))).toBeCloseTo(1, 5);
-  // The map keeps the mid tone of /map in both themes (2026-11-28).
+  // Light mode draws the Papier ground, as /map (2026-12-07).
   await expect(root).not.toHaveClass(/sw-theme-light/);
-  await expect(root).toHaveCSS("background-color", "rgb(189, 182, 168)");
+  await expect(root).toHaveCSS("background-color", "rgb(241, 238, 232)");
   // The page's own spot is the chosen-spot pin shared with /map (2026-11-28):
   // a 26px slate disc with the glyph of its sport.
   await expect(map.locator(".swd-locator-spot .swd-mark-selected")).toHaveCSS("width", "26px");
@@ -403,6 +422,77 @@ test("Spot-Karte zeigt die Standardkarte mit bloßen Glyphen als Bedienelementen
   await map.getByRole("button", { name: "Kartenquellen anzeigen" }).click();
   await expect(map.getByRole("complementary", { name: "Kartenquellen" })).toContainText("OpenFreeMap");
   await expect(map.getByRole("complementary", { name: "Kartenquellen" })).toContainText("OpenStreetMap");
+});
+
+test("Spot-Karte zoomt gesperrt per Zwei-Finger-Pinch, ohne den Vollbildmodus zu öffnen", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Touch-Pinch nur im Handy-Profil");
+  await mockMapTiles(page);
+  const map = await openLocator(page);
+  const root = map.locator(".swd-locator-map");
+  await expect(root).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
+  await expect(root).toHaveCSS("touch-action", "pan-x pan-y");
+  const box = (await root.boundingBox())!;
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  const before = Number(await root.getAttribute("data-current-zoom"));
+
+  // Real touch input (synthetic TouchEvents miss the browser's own handling).
+  const cdp = await page.context().newCDPSession(page);
+  const fingers = (gap: number) => [
+    { x: cx - gap, y: cy, id: 0 },
+    { x: cx + gap, y: cy, id: 1 },
+  ];
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(20) });
+  for (const gap of [30, 45, 60, 80]) {
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(gap) });
+  }
+  await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+
+  // Spread 4× → two zoom levels in; the page is not zoomed and no fullscreen opens.
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeGreaterThan(before + 1.5);
+  await expect(root).toHaveAttribute("data-fullscreen", "false");
+  expect(await page.evaluate(() => window.visualViewport?.scale ?? 1)).toBeCloseTo(1, 2);
+});
+
+test("Spot-Karte zoomt gesperrt per Trackpad-Pinch, das Mausrad scrollt weiter die Seite", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Trackpad und Mausrad nur auf dem Desktop");
+  await mockMapTiles(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const map = await openLocator(page);
+  const root = map.locator(".swd-locator-map");
+  await expect(root).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
+  await expect(root).toHaveAttribute("data-map-active", "false");
+  // Locked, the browser keeps one-finger scrolling but leaves the pinch to the map.
+  await expect(root).toHaveCSS("touch-action", "pan-x pan-y");
+
+  const box = await root.boundingBox();
+  await page.mouse.move(box!.x + box!.width / 2, box!.y + box!.height / 2);
+  const before = Number(await root.getAttribute("data-current-zoom"));
+
+  // A trackpad pinch arrives as wheel + ctrlKey. It zooms the map, and the
+  // page itself is not zoomed (the event is taken).
+  const taken = await root.evaluate((element) => {
+    const event = new WheelEvent("wheel", { deltaY: -120, ctrlKey: true, bubbles: true, cancelable: true, clientX: element.getBoundingClientRect().left + 100, clientY: element.getBoundingClientRect().top + 100 });
+    element.querySelector("button[aria-label]")!.dispatchEvent(event);
+    return event.defaultPrevented;
+  });
+  expect(taken).toBe(true);
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeGreaterThan(before + 0.3);
+  await expect(root).toHaveAttribute("data-map-active", "false");
+
+  // Pinching out zooms back.
+  const zoomed = Number(await root.getAttribute("data-current-zoom"));
+  await page.keyboard.down("Control");
+  await page.mouse.wheel(0, 120);
+  await page.keyboard.up("Control");
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeLessThan(zoomed - 0.3);
+
+  // A plain wheel stays the page's: it scrolls, the map keeps its zoom.
+  const settled = Number(await root.getAttribute("data-current-zoom"));
+  const scrollBefore = await page.evaluate(() => window.scrollY);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(scrollBefore + 50);
+  expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(settled, 3);
 });
 
 test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Details", async ({ page }) => {
@@ -544,15 +634,15 @@ test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced
   expect((await openLink.boundingBox())?.height).toBeGreaterThanOrEqual(44);
   const sheetBox = await spotSheet.boundingBox();
   expect((sheetBox?.x ?? 0) + (sheetBox?.width ?? 0)).toBeLessThanOrEqual(390);
-  // Since 2026-11-28 the card follows the site theme, the map does not: it
-  // keeps the mid tone of /map ("Schiefer und Sand"), its glyphs and spot dot.
+  // Card and ground follow the site theme (ground since 2026-12-07: Papier in
+  // light, Schiefer und Sand in dark, as /map); glyphs and spot dot stay.
   const mapRoot = map.locator(".swd-locator-map");
   const zoomIn = map.getByRole("button", { name: "Vergrößern" });
   const dot = map.locator(".swd-locator-spot .swd-mark-selected");
   const glyph = await zoomIn.evaluate((element) => getComputedStyle(element).color);
   const ring = await dot.evaluate((element) => getComputedStyle(element).backgroundColor);
   await expect(spotSheet).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(mapRoot).toHaveCSS("background-color", "rgb(189, 182, 168)");
+  await expect(mapRoot).toHaveCSS("background-color", "rgb(241, 238, 232)");
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await expect(spotSheet).toHaveCSS("background-color", "rgb(26, 31, 36)");
   await expect(mapRoot).toHaveCSS("background-color", "rgb(189, 182, 168)");
@@ -572,7 +662,9 @@ test("Spot-Karte meldet fehlende Kartenkacheln und lädt sie erneut", async ({ p
   await page.setViewportSize({ width: 1280, height: 900 });
   const map = await openLocator(page);
 
-  await expect(map.getByRole("alert")).toContainText("Karte unvollständig");
+  // Each failed tile restarts the 600 ms quiet window, so a loaded runner
+  // (several zoom levels failing in turn) needs longer than 5 s (2026-12-11).
+  await expect(map.getByRole("alert")).toContainText("Karte unvollständig", { timeout: 20_000 });
   failing = false;
   await map.getByRole("button", { name: "Erneut laden" }).click();
   await expect(map.getByRole("alert")).toHaveCount(0);
@@ -640,6 +732,22 @@ test("Daten-Seite zeigt Meteogramm und Ausblick", async ({ page }) => {
   await expect(page.locator(".swd-today-low").first()).toHaveCSS("opacity", "1");
   // The complete 10-day outlook renders through the last hourly day.
   await expect(page.locator("#spot-meteogram-scroll [data-forecast-day]")).toHaveCount(10);
+});
+
+test("Offene Daten-Seite kennzeichnet den Forecast nach Ablauf", async ({ page }) => {
+  const start = Date.parse("2026-09-05T08:30:00Z");
+  await page.clock.install({ time: start });
+  await mockApi(page);
+  await page.route("**/spots/test/forecast?*", (route) =>
+    route.fulfill({ json: { ...forecast, valid_until: new Date(start + 60_000).toISOString() } }),
+  );
+  await page.goto("/spot/test/daten");
+  await expect(page.getByRole("group", { name: "Meteogramm — Zeitpunkt wählen" })).toBeVisible();
+  await expect(page.getByText("Ältere Vorhersage", { exact: false })).toHaveCount(0);
+  await page.clock.fastForward(60_000);
+  const notice = page.getByText("Ältere Vorhersage", { exact: false });
+  await expect(notice).toBeVisible();
+  await expect(notice).toContainText("Europe/Berlin");
 });
 
 test("Daten-Seite kennzeichnet den kostenlosen Meeresspiegel-Fallback eindeutig", async ({ page }) => {
@@ -725,6 +833,24 @@ test("Info-Locator bleibt statisch und nutzt genau einen schlanken Forecast-Abru
   await locatorRegion.evaluate((element) => element.scrollIntoView({ block: "center" }));
   await expect(page.locator(".swd-locator-map")).toBeVisible();
   await expect(page.locator(".swd-locator-map [data-observation-type]")).toHaveCount(0);
+  // The spot carries the wind/wave rose of the forecast's current hour: the
+  // wind window (dir 247 → WSW) on the upwind side; the button names it for
+  // screen readers.
+  const spotMark = page.locator(".swd-locator-spot");
+  await expect(spotMark.locator(".swd-locator-wind")).toHaveCount(1);
+  await expect(spotMark.locator('.swd-locator-wind path[data-rose="wind"]')).toHaveCount(1);
+  await expect(spotMark).toHaveAttribute("aria-label", /Wind jetzt laut Vorhersage: aus WSW/);
+  // The current hour as one line over the map (2026-12-10, Variante A):
+  // 14:00 Berlin, 9 kn from WSW, gusts 14, total sea 2,5 m at 8 s, water 18°.
+  const live = locatorRegion.getByRole("group", { name: "Live-Werte" });
+  await expect(live).toBeVisible();
+  await expect(live).toContainText("Jetzt · 14:00");
+  await expect(live).toContainText("9 kn WSW");
+  await expect(live).toContainText("Böen 14 kn");
+  await expect(live).toContainText("Welle 2,5 m · 8 s");
+  await expect(live).toContainText("Wasser 18°");
+  const [liveBox, mapBox] = await Promise.all([live.boundingBox(), page.locator(".swd-locator-map").boundingBox()]);
+  expect(liveBox!.y + liveBox!.height).toBeLessThanOrEqual(mapBox!.y);
   await expect(page.getByRole("region", { name: "Sicherheit", exact: true })).toBeVisible();
   await expect(page.getByText("Eine Reise wert")).toBeVisible();
   await expect(page.getByText(/Community · Lena K\./)).toBeVisible();
@@ -771,7 +897,7 @@ test("Info-Hinweise bleiben auf kleinen Displays ohne Seitenüberlauf lesbar", a
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("Beschreibung und Hinweise bleiben links, während die Galerie beim Ausklappen stabil bleibt", async ({ page }) => {
+test("Sicherheitskachel unter der Beschreibung, Aktionen in der Profilspalte", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockApi(page);
   // From `lg` the collapsed description takes whatever height the column has
@@ -790,82 +916,76 @@ test("Beschreibung und Hinweise bleiben links, während die Galerie beim Ausklap
     }));
   await page.goto("/spot/test/info");
 
-  // The tile only: the gallery container also carries the action row below it.
   const gallery = page.locator(".spot-gallery-compact > div:first-child");
-  const details = page.getByRole("region", { name: "Spotbeschreibung und Hinweise" });
+  const details = page.getByRole("region", { name: "Spotbeschreibung" });
   const profile = page.getByRole("complementary", { name: "Spotprofil und Ausstattung" });
   const more = details.getByRole("button", { name: "Mehr anzeigen" });
   await expect(gallery).toBeVisible();
   await expect(details).toBeVisible();
   await expect(profile).toBeVisible();
   await expect(more).toBeVisible();
-  // No visible heading: a red glyph and the sentence are the whole block.
-  await expect(details.getByRole("heading", { name: "Sicherheit", exact: true })).toHaveCount(0);
-  const hintsCard = details.getByRole("region", { name: "Sicherheit", exact: true });
-  // Flat on the page, no panel of its own (DESIGN.md, The No Tile Background
-  // Rule). This used to assert the opposite — a tinted band.
-  await expect(hintsCard).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(profile.getByRole("region", { name: "Sicherheit", exact: true })).toHaveCount(0);
-  await expect(profile.getByRole("heading", { name: "Spotprofil" })).toHaveCount(0);
-  await expect(profile.getByText(/Ein vielseitiger Küstenspot/)).toHaveCount(0);
-  // On desktop the actions hang under the gallery, not in either column.
-  await expect(profile.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
-  await expect(details.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
   await expect(profile).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+
+  // The safety notices are one tile under the description (2026-12-08):
+  // one tone step, no visible heading, and one red glyph for the whole group.
+  const hintsCard = details.getByRole("region", { name: "Sicherheit", exact: true });
+  await expect(hintsCard).toBeVisible();
+  await expect(hintsCard).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(hintsCard).toHaveCSS("border-top-width", "0px");
+  await expect(details.getByRole("heading", { name: "Sicherheit", exact: true })).toHaveCount(0);
+  await expect(profile.getByRole("region", { name: "Sicherheit", exact: true })).toHaveCount(0);
+  expect(await hintsCard.locator("svg.text-danger").count()).toBeLessThanOrEqual(1);
+
+  // The actions: one copy, in the profile column, not under the description
+  // and not under the gallery.
+  const favorite = page.locator(".spot-detail-content-grid").getByRole("button", { name: "Zu Favoriten hinzufügen" });
+  await expect(favorite).toHaveCount(1);
+  await expect(profile.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toBeVisible();
+  await expect(details.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
+  await expect(page.locator(".spot-gallery-compact").getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
 
   const [collapsedGallery, collapsedProfile] = await Promise.all([gallery.boundingBox(), profile.boundingBox()]);
   expect(collapsedGallery).not.toBeNull();
   expect(collapsedProfile).not.toBeNull();
   expect(collapsedGallery!.width / collapsedGallery!.height).toBeCloseTo(2 / 3, 2);
   expect(Math.abs(collapsedProfile!.height - collapsedGallery!.height)).toBeLessThanOrEqual(1);
+
   const facilityTable = profile.getByRole("table", { name: "Ausstattung am Spot" });
   await expect(facilityTable.getByRole("row")).toHaveCount(7);
-  // Present and absent are glyphs; "nobody has checked" is a word. The mock
-  // leaves toilet and changing room unset, so exactly two rows say so.
   await expect(facilityTable.getByText("Unbekannt", { exact: true })).toHaveCount(2);
   await expect(facilityTable.getByText("Camping")).toHaveCount(0);
   await expect(facilityTable.getByText("Direkt am Deich")).toHaveCount(0);
-  const profileContent = await profile.locator(":scope > *").evaluateAll((elements) => {
-    const first = elements[0].getBoundingClientRect();
-    const last = elements[elements.length - 1].getBoundingClientRect();
-    return { top: first.top, bottom: last.bottom };
-  });
-  const freeAbove = profileContent.top - collapsedProfile!.y;
-  const freeBelow = collapsedProfile!.y + collapsedProfile!.height - profileContent.bottom;
-  expect(Math.abs(freeAbove - freeBelow)).toBeLessThanOrEqual(6);
-  // The action row: one copy, under the gallery, centred on it.
-  const actions = page.locator(".spot-detail-content-grid").getByRole("button", { name: "Zu Favoriten hinzufügen" });
-  await expect(actions).toHaveCount(1);
-  const actionsBox = await actions.boundingBox();
-  expect(actionsBox).not.toBeNull();
-  expect(actionsBox!.y).toBeGreaterThanOrEqual(collapsedGallery!.y + collapsedGallery!.height);
-  const actionsRow = await page.locator(".spot-gallery-compact > div:last-child").boundingBox();
-  const galleryCentre = collapsedGallery!.x + collapsedGallery!.width / 2;
-  expect(Math.abs(actionsRow!.x + actionsRow!.width / 2 - galleryCentre)).toBeLessThanOrEqual(1);
+
+  // Top to bottom in the profile column: actions, the facts, the facilities,
+  // all inside the gallery's height.
+  const level = profile.getByText("Level", { exact: true });
+  const [tableBox, levelBox, actionsBox, hintsBox] = await Promise.all([
+    facilityTable.boundingBox(), level.boundingBox(), favorite.boundingBox(), hintsCard.boundingBox(),
+  ]);
+  const galleryBottom = collapsedGallery!.y + collapsedGallery!.height;
+  expect(actionsBox!.y).toBeGreaterThanOrEqual(collapsedGallery!.y - 1);
+  expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(levelBox!.y);
+  expect(levelBox!.y).toBeLessThan(tableBox!.y);
+  expect(tableBox!.y + tableBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
+  // Collapsed, the long description clips so the safety tile still closes
+  // the text column inside the gallery's height.
+  expect(hintsBox!.y + hintsBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
+
   await more.click();
   const less = details.getByRole("button", { name: "Weniger anzeigen" });
   await expect(less).toBeVisible();
   const expandedGallery = await gallery.boundingBox();
-  expect(expandedGallery).not.toBeNull();
   expect(Math.abs(expandedGallery!.height - collapsedGallery!.height)).toBeLessThanOrEqual(1);
-  // Expanded, the text needs the column's height, so the safety card gives it
-  // up — and is hidden from assistive technology while it is invisible.
-  await expect(details.getByRole("region", { name: "Sicherheit", exact: true })).toHaveCount(0);
-
+  // Expanded, the safety tile follows the text and stays reachable.
+  await expect(hintsCard).toBeVisible();
+  await expect(favorite).toBeVisible();
   await less.click();
   await expect(more).toBeVisible();
-  const description = details.getByText(/Ein vielseitiger Küstenspot/);
-  const hints = details.getByRole("region", { name: "Sicherheit", exact: true });
-  const [descriptionBox, hintsBox] = await Promise.all([description.boundingBox(), hints.boundingBox()]);
-  expect(descriptionBox).not.toBeNull();
-  expect(hintsBox).not.toBeNull();
-  expect(hintsBox!.y).toBeGreaterThanOrEqual(descriptionBox!.y + descriptionBox!.height);
 });
 
-test("Aktionen stehen auf dem Handy oben bei den Spotdaten, nicht unten bei der Galerie", async ({ page }) => {
-  // On a phone the gallery is the fourth block, below the locator map. The
-  // action row must not travel down there with it, and it must exist exactly
-  // once — the desktop position is a move, not a CSS-hidden second copy.
+test("Aktionen stehen auf dem Handy in der Profilspalte, vor Karte und Galerie", async ({ page }) => {
+  // On a phone the profile column follows the description, and the gallery
+  // is the fourth block, below the locator map. The action row exists once.
   await page.setViewportSize({ width: 390, height: 900 });
   await mockApi(page);
   await page.goto("/spot/test/info");
@@ -875,12 +995,14 @@ test("Aktionen stehen auf dem Handy oben bei den Spotdaten, nicht unten bei der 
   await expect(favorite).toHaveCount(1);
   await expect(profile.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toBeVisible();
 
-  const [actions, galleryColumn, locator] = await Promise.all([
+  const [actions, hints, galleryColumn, locator] = await Promise.all([
     favorite.boundingBox(),
+    page.getByRole("region", { name: "Sicherheit", exact: true }).boundingBox(),
     page.locator(".spot-gallery-compact").boundingBox(),
     page.getByRole("region", { name: "Lage", exact: true }).boundingBox(),
   ]);
   expect(actions).not.toBeNull();
+  expect(hints!.y).toBeLessThan(actions!.y);
   expect(actions!.y).toBeLessThan(locator!.y);
   expect(actions!.y).toBeLessThan(galleryColumn!.y);
 });
@@ -1057,6 +1179,27 @@ test("Beim Runterscrollen bleibt oben links ein Zurück-Pfeil, auf Info und Date
   await expect(page).toHaveURL(/\/$/);
 });
 
+test("Zurück-Pfeil führt zur Suche mit Query zurück, auch nach einem Tab-Wechsel", async ({ page }) => {
+  await mockApi(page);
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/search/, (route) => route.fulfill({ json: {
+    resolved: "entities",
+    regionen: [],
+    spots: [{ id: "test", slug: "test", name: "Alcyons", location: { lat: 54.4, lon: 10.2 }, sports: ["kitesurf"], score: 0.8 }],
+    treffer: 1,
+  } }));
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/search?q=Alcyons&sport=kitesurf");
+  await page.getByRole("link", { name: /Alcyons/ }).first().click();
+  await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
+  await page.getByRole("tab", { name: "Daten" }).click();
+  // The canonical slug replaces "test" with "laboe", and the Windmonate
+  // module writes its selection into the query: both are replaces.
+  await expect(page).toHaveURL(/\/spot\/[^/]+\/daten/);
+  await page.locator("[data-page-back]").click();
+  // Back to the result list with its query, not to "/" (review F3, 2026-12-05).
+  await expect(page).toHaveURL(/\/search\?q=Alcyons&sport=kitesurf$/);
+});
+
 test("Änderung vorschlagen: beschriftete Felder, Senden bleibt bei kleiner Höhe erreichbar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await mockApi(page);
@@ -1129,6 +1272,45 @@ test("Antworten sind nur eingerückt, ohne Thread-Linie, und die Aktionszeile bl
       expect(row, `meta row at ${width}px`).toBeLessThanOrEqual(56);
     }
   }
+});
+
+test("Eigener Kommentar: Löschen klappt sofort zu und kommt bei einer Ablehnung zurück", async ({ page }) => {
+  await mockApi(page);
+  let refuse = true;
+  let deleted = false;
+  // Like the real server, the list no longer carries the comment once the
+  // delete went through (the page reloads the list after a change).
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/spots\/test\/tips$/, (route) => route.fulfill({ json: { items: deleted ? [] : [
+    { id: "own1", body: "Parkplatz am Nordende ist morgens frei.", title: null, author_name: "Ich", created_at: new Date().toISOString(), parent_id: null, upvotes: 0, viewer_is_author: true },
+  ] } }));
+  await page.route(/\/community\/comments\/tip\/own1(\?.*)?$/, async (route) => {
+    if (route.request().method() !== "DELETE") return route.fallback();
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    return refuse
+      ? route.fulfill({ status: 409, json: { detail: "Kommentar hat Antworten." } })
+      : (deleted = true, route.fulfill({ status: 204, body: "" }));
+  });
+  await page.goto("/spot/test/info");
+  const text = page.getByText("Parkplatz am Nordende ist morgens frei.");
+  await expect(text).toBeVisible();
+
+  const remove = async () => {
+    await page.getByRole("button", { name: "Weitere Aktionen" }).click();
+    await page.getByRole("menuitem", { name: "Löschen" }).click();
+    await page.getByRole("button", { name: "Ja, löschen" }).click();
+  };
+
+  // Refused: the row folds away at once, then unfolds with the reason.
+  await remove();
+  await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(1);
+  await expect(page.getByRole("alert").filter({ hasText: "Antworten" })).toBeVisible();
+  await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(0);
+  await expect(text).toBeVisible();
+
+  // Accepted: the row stays gone.
+  refuse = false;
+  await remove();
+  await expect(text).toHaveCount(0);
 });
 
 test("Der Daten-Tab lässt sich für die Welle auslegen", async ({ page }) => {

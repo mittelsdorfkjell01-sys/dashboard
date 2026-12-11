@@ -1,0 +1,349 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "costa-brava-estartit-la-pletera",
+        "name": "L’Estartit – La Pletera",
+        "region_slug": "costa-brava",
+        "location": [
+          3.19487,
+          42.03526
+        ],
+        "facing": 108,
+        "sports": [
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "SE"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Die Gemeinde führt einen Parkplatz für den Strandabschnitt La Pletera."
+          },
+          "school": {
+            "available": true,
+            "note": "Eolis Kite am Strand bei Carrer Romaní."
+          },
+          "food": {
+            "available": true,
+            "note": "Saisonale Strandgastronomie laut Gemeindeverzeichnis."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "L’Estartit",
+            "L'Estartit – La Pletera",
+            "Platja de la Pletera",
+            "Estartit Kitebeach"
+          ],
+          "description": "La Pletera ist der südliche Strandabschnitt von L’Estartit im Naturpark Montgrí. Der feinsandige Strand öffnet sich nach Ostsüdost. Im Frühjahr und Sommer baut sich die Marinada aus Südost oft ab Mittag auf und weht schräg auflandig. Der Garbí aus Südsüdwest ist häufig stärker und böiger und weht schräg ablandig. Je nach Wind entsteht kurzer Kabbel. Die Kitezone verfügt über eine separate Schulfläche und einen markierten Ein- und Ausfahrtskorridor. Der Zugang führt über Carrer Romaní. Parkplatz, Schule und saisonale Gastronomie liegen am Strandabschnitt.",
+          "description_en": "La Pletera is the southern stretch of L’Estartit Beach in Montgrí Natural Park. The fine-sand beach faces east-southeast. In spring and summer, the southeasterly Marinada often builds from midday and blows side-onshore. The south-southwesterly Garbí is often stronger and gustier and blows side-offshore. Short chop develops depending on the wind. The kite zone has a separate lesson area and a marked entry and exit corridor. Access is via Carrer Romaní. The beach section has parking, a school and seasonal food service.",
+          "safety_notice": "Garbí und Tramuntana können ablandig wehen, in Böen zunehmen und die Rückkehr erschweren. Bei passender Thermik teilen sich Kurse und Freifahrende den Startbereich. Den markierten Korridor nur zur Ein- und Ausfahrt benutzen und Abstand zu Bade- und Schulzonen halten. Vor dem Aufbau die aktuelle Markierung und die Regeln beim Betreiber prüfen und in den Dünen auf den freigegebenen Wegen bleiben.",
+          "safety_notice_en": "Garbí and Tramuntana can blow offshore, gust and make the return harder. Lessons and independent riders share the launch area when the thermal wind is working. Use the marked corridor only for entry and exit, and keep clear of bathing and lesson zones. Before setting up, check the current markings and rules with the operator and stay on the designated paths through the dunes."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "geeignet",
+            "entry": "Über Carrer Romaní zur Strandkonzession Eolis Kite und zum auf dem Sand markierten Sektor.",
+            "launch_area": "Markierter Auf- und Abbauplatz mit eigenem Korridor, außerhalb der separaten Schulfläche.",
+            "local_rules": "Aktuelle Betreiberregeln prüfen. Den Korridor ausschließlich zur Ein- und Ausfahrt nutzen und darin keine Sprünge machen. Schul- und Badezonen freihalten.",
+            "hazards": "Böiger, ablandiger Wind aus dem nördlichen oder südsüdwestlichen Sektor sowie dichter Betrieb im Korridor."
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Amtliche Bezeichnung La Pletera in L’Estartit.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Ausgewiesene Zone für Kitesurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Mittelmeer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Feiner Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Ausgewiesener Kitesurfbereich mit dokumentierter saisonaler Thermik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "La Pletera ist einer der drei amtlich benannten Abschnitte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Parken am Strandabschnitt ausgewiesen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Kitesurfschule am Strand verzeichnet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Gastronomie am Strandabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Naturpark, Sandstrand, Parken, Schule und Strandbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://visitestartit.com/en/platges_cales/estartit-beach/",
+          "title": "Amtliches Strandprofil mit Nutzungszonen",
+          "publisher": "Turisme Torroella i Estartit",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Natural park, sandy beach, car parking, kite school and beach bar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://eoliskite.com/es/spot/",
+          "title": "Vor-Ort-Profil mit saisonalen Windrichtungen",
+          "publisher": "Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "SE-Marinada im Frühjahr und Sommer aus schräg auflandigem Sektor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://eoliskite.com/es/spot/",
+          "title": "Vor-Ort-Profil mit saisonalen Windrichtungen",
+          "publisher": "Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Marinada ab Mittag und stärkerer, böiger Garbí.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://eoliskite.com/es/spot/",
+          "title": "Vor-Ort-Profil mit saisonalen Windrichtungen",
+          "publisher": "Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Afternoon south-easterly Marinada and gustier Garbí.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://eoliskite.com/es/spot/",
+          "title": "Vor-Ort-Profil mit saisonalen Windrichtungen",
+          "publisher": "Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Garbí weht seitlich ablandig, mit stärkeren Böen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://eoliskite.com/es/spot/",
+          "title": "Vor-Ort-Profil mit saisonalen Windrichtungen",
+          "publisher": "Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Garbí is gusty and blows side-offshore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://eoliskite.com/es/spot/",
+          "title": "Vor-Ort-Profil mit saisonalen Windrichtungen",
+          "publisher": "Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Ablandiger und böiger Garbí.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://eoliskite.com/wp-content/uploads/2019/03/NORMAS-DE-USO-DE-LA-ZONA-DE-KITESURF.pdf#page=1",
+          "title": "Regeln für die Kitezone La Pletera",
+          "publisher": "Club Deportivo Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Markierter Startbereich und separater Korridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://eoliskite.com/wp-content/uploads/2019/03/NORMAS-DE-USO-DE-LA-ZONA-DE-KITESURF.pdf#page=1",
+          "title": "Regeln für die Kitezone La Pletera",
+          "publisher": "Club Deportivo Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Korridor nur zur Ein- und Ausfahrt, Sprünge verboten, Schule freihalten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://eoliskite.com/wp-content/uploads/2019/03/NORMAS-DE-USO-DE-LA-ZONA-DE-KITESURF.pdf#page=1",
+          "title": "Regeln für die Kitezone La Pletera",
+          "publisher": "Club Deportivo Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Betreiber führt dedizierte Startfläche und Korridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://eoliskite.com/wp-content/uploads/2019/03/NORMAS-DE-USO-DE-LA-ZONA-DE-KITESURF.pdf#page=1",
+          "title": "Regeln für die Kitezone La Pletera",
+          "publisher": "Club Deportivo Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Regelt Korridorbetrieb, Rücksicht und räumliche Trennung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://eoliskite.com/wp-content/uploads/2019/03/NORMAS-DE-USO-DE-LA-ZONA-DE-KITESURF.pdf#page=1",
+          "title": "Regeln für die Kitezone La Pletera",
+          "publisher": "Club Deportivo Eolis Kite",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Corridor use and separation from lesson areas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301068017/71E64D663C7B99D5A5E5C3C0E7F0A014#page=41",
+          "title": "Kommunaler Plan La Pletera Nord 2022–2026",
+          "publisher": "Ajuntament de Torroella de Montgrí",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Plan zeigt den Korridor nördlich des letzten Gebäudeblocks und den Strandzugang am östlichen Ende der Urbanisation.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://contractaciopublica.cat/portal-api/descarrega-document/301068017/71E64D663C7B99D5A5E5C3C0E7F0A014#page=41",
+          "title": "Kommunaler Plan La Pletera Nord 2022–2026",
+          "publisher": "Ajuntament de Torroella de Montgrí",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Gesonderte Korridorgrenzen im Strandplan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.190,42.029,3.198,42.039&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Pletera Nord",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Punkt am Sand beim Konzessionsabschnitt, anhand des letzten Gebäudeblocks und der Zugangsstruktur verortet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.190,42.029,3.198,42.039&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto La Pletera Nord",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Ostsüdost aus vermessener Strandachse.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.agendatorroella.com/ca/equipaments/l/1213-eolis-kite.html",
+          "title": "Gemeindeverzeichnis Nautikzentrum La Pletera",
+          "publisher": "Ajuntament de Torroella de Montgrí",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Strandkonzession am Carrer Romaní.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.agendatorroella.com/ca/equipaments/l/1213-eolis-kite.html",
+          "title": "Gemeindeverzeichnis Nautikzentrum La Pletera",
+          "publisher": "Ajuntament de Torroella de Montgrí",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Kurs- und Verleihangebot, direkt auf Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://kiteinsider.com/es/spots/l-estartit-spain",
+          "title": "Revierprofil und Gefahren",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Kabbel und kleinere Wellen unter Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteinsider.com/es/spots/l-estartit-spain",
+          "title": "Revierprofil und Gefahren",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Ablandige Tramuntana, Schutzgebiete und Kursbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://kiteinsider.com/es/spots/l-estartit-spain",
+          "title": "Revierprofil und Gefahren",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T18:02:00+01:00",
+          "note": "Offshore Tramuntana and protected dune areas.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

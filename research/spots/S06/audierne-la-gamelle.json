@@ -1,0 +1,233 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "audierne-la-gamelle",
+        "name": "Audierne – La Gamelle",
+        "region_slug": "bretagne",
+        "location": [
+          -4.5476,
+          48.0093
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "NNW"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "La Gamelle",
+            "Audierne La Gamelle",
+            "La Gamelle Audierne"
+          ],
+          "description": "La Gamelle ist ein Riffbreak vor dem Strandbereich Trescadec in Audierne. Der Revierführer beschreibt den Spot als Ausweichrevier bei kräftiger Atlantikdünung, mit einer kurzen, hohlen Rechtswelle und einer längeren, schnellen Linkswelle. Er nennt Westsüdwestdünung und Wind aus Nordnordwest. Der Marker zeigt den ungefähren Surfbereich vor dem Strand.",
+          "description_en": "La Gamelle is a reef break off the Trescadec beach area in Audierne. The surf guide describes it as a fallback in powerful Atlantic swell, with a short, hollow right and a longer, fast left. It lists west-southwesterly swell and north-northwesterly wind. The marker shows the approximate surfing area off the beach.",
+          "safety_notice": "Bei Niedrigwasser liegt besonders an der Linkswelle wenig Wasser über dem Riff. In der Nähe der Goyen-Mündung fahren Boote durch die Hafenzufahrt. Vor dem Einstieg die Sets und den Rückweg beobachten und die Lage des Fahrwassers prüfen.",
+          "safety_notice_en": "At low tide there is little water over the reef, especially at the left. Boats use the harbour approach near the mouth of the Goyen. Before entering, watch the sets, check your exit and establish where the navigation channel lies."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Name des Wellenreitspots in Audierne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Felsriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Hohle kurze Rechte und schnelle längere Linke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Nordnordwest laut Revierführer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Surf im Reefbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Redaktionelle Einstufung wegen Felsriff und starker Atlantikdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Ausweichriff bei kräftiger Dünung mit markanter Rechts- und Linkswelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "La Gamelle in Audierne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Rechte, Linke, Wind und Wellenrichtung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Right, left, wind and swell directions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Geringe Tiefe über dem Riff bei Niedrigwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-report.com/surf-info/la-gamelle-audierne-s1154.html",
+          "title": "Surf Infos – La Gamelle",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Limited clearance over the reef at low tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://surf-cams.com/spot/audierne",
+          "title": "Audierne – La Gamelle",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Ungefährer Surfpunkt vor Trescadec. Die Position bezeichnet weder einen Einstieg noch das amtliche Fahrwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://surf-cams.com/spot/audierne",
+          "title": "Audierne – La Gamelle",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/audierne",
+          "title": "Audierne – La Gamelle",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Riff vor dem Strandbereich Trescadec.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/audierne",
+          "title": "Audierne – La Gamelle",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Reef off the Trescadec beach area.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://openswells.com/surf-spots/audierne-la-gamelle",
+          "title": "Audierne – La Gamelle",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Zweite ungefähre Position des Surfpeaks vor der Küste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://ports.bretagne.bzh/ports/audierne/",
+          "title": "Audierne",
+          "publisher": "Ports de Bretagne",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Hafenzufahrt an der Mündung und Fährverkehr von Esquibien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://ports.bretagne.bzh/ports/audierne/",
+          "title": "Audierne",
+          "publisher": "Ports de Bretagne",
+          "checked_at": "2026-12-05T03:07:29+01:00",
+          "note": "Harbour approach at the estuary and ferry traffic from Esquibien.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

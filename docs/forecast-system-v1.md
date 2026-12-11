@@ -26,7 +26,7 @@ niemals den zuletzt gültigen Snapshot.
 | DWD ICON Global | global | DWD Open Data, variablenweise GRIB2/BZip2 | direkter Adapter, Shadow |
 | DWD ICON-EU | Europa | DWD Open Data | direkter Adapter, Shadow |
 | DWD ICON-D2 | Mitteleuropa/Kurzfrist | DWD Open Data | direkter Adapter, Shadow |
-| ECMWF IFS/AIFS Open | global | ECMWF Open Data | Registry; Downloader nach Lastmessung |
+| ECMWF IFS Open | global | ECMWF Open Data | Registry; Downloader nach Lastmessung |
 | Open-Meteo | Übergang | Forecast/Marine API | aktiver Migrationsfallback |
 
 Shadow bedeutet: Abruf und Normalisierung dürfen diagnostisch laufen, aber nur

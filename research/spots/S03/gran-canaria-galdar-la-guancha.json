@@ -1,0 +1,369 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "gran-canaria-galdar-la-guancha",
+        "name": "Gáldar – La Guancha",
+        "region_slug": "gran-canaria",
+        "location": [
+          -15.65996,
+          28.16229
+        ],
+        "sports": [
+          "surf"
+        ],
+        "facing": 330,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "level": [
+          "expert"
+        ],
+        "best_wind_directions": [
+          "S",
+          "SW"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Stellplätze im Ort, unter anderem an der Calle Churruca. Von dort weiter zu Fuß über den Paseo."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "La Guancha",
+            "Pico de La Guancha",
+            "Punta de La Guancha"
+          ],
+          "description": "La Guancha ist ein nach Nordnordwest geöffnetes Vulkanriff bei El Agujero an der Küste von Gáldar. Bei Nord- bis Nordwestdünung kann der Peak schnelle, hohle Links- und Rechtswellen bilden. Die Revierführer nennen mittleren oder niedrigeren Wasserstand und Wind aus Süd bis Südwest, der vom Land kommt. Die stärkere Atlantikdünung fällt vor allem in Herbst und Winter. Die Promenade führt zur Treppe am nordöstlichen Ende von El Agujero und von dort zu den Felsplatten vor der Punta de La Guancha. Stellplätze liegen im Ort.",
+          "description_en": "La Guancha is a north-northwest-facing volcanic reef by El Agujero on the coast of Gáldar. North to northwest swell can produce fast, hollow lefts and rights at the peak. Spot guides list mid to lower water and southerly to southwesterly winds, which blow from the land. Stronger Atlantic swell occurs mainly in autumn and winter. The promenade leads to the steps at the northeastern end of El Agujero and from there to the rock shelves off Punta de La Guancha. Parking is available in the village.",
+          "safety_notice": "Die Wellen brechen über flachem Lavafels und können bis auf die Felsplatten durchlaufen. Der Zustieg führt über Fels und liegt bei stärkerer Brandung im Bereich der Wellen. Im angrenzenden Küstenabschnitt nennt der Rettungsplan auch kräftige Strömung und zeitweise gemeinsam genutztes Wasser. Bei guter Dünung und am Wochenende kann der kleine Peak voll sein. Vor dem Einstieg Wellenserien, Wassertiefe und Ausstieg prüfen und Abstand zu Badenden und anderen Surfenden halten.",
+          "safety_notice_en": "Waves break over shallow lava rock and can run onto the rock shelves. The access crosses rock and is exposed to breaking waves in stronger surf. The rescue plan also identifies strong currents and periods of shared use along the neighbouring coast. The small peak can get crowded in good swell and at weekends. Before entering, watch the sets, check depth and an exit route, and keep clear of swimmers and other surfers."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/El_Agujero_de_G%C3%A1ldar_-_panoramio.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:El_Agujero_de_G%C3%A1ldar_-_panoramio.jpg",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "Javier Branas",
+          "delivery": "hotlinked",
+          "width": 3072,
+          "height": 2048,
+          "focal": {
+            "x": 37,
+            "y": 46
+          },
+          "focal_mobile": {
+            "x": 32,
+            "y": 47
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T16:03:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://visitgaldar.es/turismoactivo/bodyboarding",
+          "title": "Kartierung der Wellen am Küstenabschnitt von Gáldar",
+          "publisher": "Turismo de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Die Stadt nennt La Guancha getrennt von El Frontón und El Agujero.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://visitgaldar.es/turismoactivo/bodyboarding",
+          "title": "Kartierung der Wellen am Küstenabschnitt von Gáldar",
+          "publisher": "Turismo de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Der Peak liegt in Gáldar auf Gran Canaria.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://visitgaldar.es/turismoactivo/bodyboarding",
+          "title": "Kartierung der Wellen am Küstenabschnitt von Gáldar",
+          "publisher": "Turismo de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Die Nordküste ist zum offenen Atlantik hin ausgerichtet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://visitgaldar.es/turismoactivo/bodyboarding",
+          "title": "Kartierung der Wellen am Küstenabschnitt von Gáldar",
+          "publisher": "Turismo de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Gemeinde beschreibt eine eigenständige Welle zwischen den Nachbarpeaks El Agujero und El Frontón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "La Guancha, Pico de La Guancha und Punta de La Guancha bezeichnen die Welle und die Landzunge im unmittelbaren Umfeld.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Vor-Ort-Bericht dokumentiert Wellenreiten und unterscheidbare Links- und Rechtswellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Bericht zeigt die brechende Welle über felsigem Untergrund und den Felszugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Belegt schnelle, hohle Links- und Rechtswellen und Fels am Ende der Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Kompakter und technisch schwieriger Break mit flachem Felszugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Dokumentiert hohle links- und rechtslaufende Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Die beiden schnellen Tubes über dem Felsplateau sind der sportliche Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Belegt Wellenform und Felszugang an der Punta, getrennt vom benachbarten El Frontón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Belegt Wellenform und Felszugang an der Punta, getrennt vom benachbarten El Frontón.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Schnelle Wellen laufen bis auf die Felsen. Einstieg über Fels ist bei stärkerer Brandung exponiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surferrule.com/la-ola-de-la-guancha/",
+          "title": "Vor-Ort-Reportage zu Pico de La Guancha",
+          "publisher": "Surfer Rule",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Schnelle Wellen laufen bis auf die Felsen. Einstieg über Fels ist bei stärkerer Brandung exponiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://nstsaavedra.wixsite.com/surfing-the-canarys/gran-canaria",
+          "title": "Lokale Revierübersicht La Guancha",
+          "publisher": "Surfing the Canary Islands",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Südwest und Süd sind für La Guancha als passende Richtungen angegeben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://nstsaavedra.wixsite.com/surfing-the-canarys/gran-canaria",
+          "title": "Lokale Revierübersicht La Guancha",
+          "publisher": "Surfing the Canary Islands",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Beschreibt Nord- bis Nordwestdünung, Wind vom Land aus Süd bis Südwest, mittleres bis niedriges Wasser und Vulkanfels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://nstsaavedra.wixsite.com/surfing-the-canarys/gran-canaria",
+          "title": "Lokale Revierübersicht La Guancha",
+          "publisher": "Surfing the Canary Islands",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Beschreibt Nord- bis Nordwestdünung, Wind vom Land aus Süd bis Südwest, mittleres bis niedriges Wasser und Vulkanfels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.guiasurfskate.com/spots-surf/la-guancha",
+          "title": "Surfguide La Guancha",
+          "publisher": "Guía Surf Skate",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Saison Herbst und Winter, Nord- und Nordwestdünung und Südwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.guiasurfskate.com/spots-surf/la-guancha",
+          "title": "Surfguide La Guancha",
+          "publisher": "Guía Surf Skate",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Saison Herbst und Winter, Nord- und Nordwestdünung und Südwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.guiasurfskate.com/spots-surf/la-guancha",
+          "title": "Surfguide La Guancha",
+          "publisher": "Guía Surf Skate",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Der Guide dokumentiert enges Line-up bei guten Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.guiasurfskate.com/spots-surf/la-guancha",
+          "title": "Surfguide La Guancha",
+          "publisher": "Guía Surf Skate",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Der Guide dokumentiert enges Line-up bei guten Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.galdar.es/wp-content/uploads/2022/01/04.39.05.01.-PLAN-SEG-SALV-EL-AGUJERO.pdf#page=24",
+          "title": "Amtlicher Rettungsplan – Zugänge und Risiken El Agujero",
+          "publisher": "Ayuntamiento de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Der Sicherheitsplan nennt Zugang 1 neben Hausnummer 28 unmittelbar am Übergang nach La Guancha. Die Karte 03 auf Seite 89 und das Foto verorten die Treppe an der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.galdar.es/wp-content/uploads/2022/01/04.39.05.01.-PLAN-SEG-SALV-EL-AGUJERO.pdf#page=24",
+          "title": "Amtlicher Rettungsplan – Zugänge und Risiken El Agujero",
+          "publisher": "Ayuntamiento de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Der Lageplan verortet einen Parkplatz an der Calle Churruca.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.galdar.es/wp-content/uploads/2022/01/04.39.05.01.-PLAN-SEG-SALV-EL-AGUJERO.pdf#page=24",
+          "title": "Amtlicher Rettungsplan – Zugänge und Risiken El Agujero",
+          "publisher": "Ayuntamiento de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Belegt den Fußzugang über die Treppe und die Straßenzufahrt zum Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.galdar.es/wp-content/uploads/2022/01/04.39.05.01.-PLAN-SEG-SALV-EL-AGUJERO.pdf#page=24",
+          "title": "Amtlicher Rettungsplan – Zugänge und Risiken El Agujero",
+          "publisher": "Ayuntamiento de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Belegt den Fußzugang über die Treppe und die Straßenzufahrt zum Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.galdar.es/wp-content/uploads/2022/01/04.39.05.01.-PLAN-SEG-SALV-EL-AGUJERO.pdf#page=24",
+          "title": "Amtlicher Rettungsplan – Zugänge und Risiken El Agujero",
+          "publisher": "Ayuntamiento de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Rettungsplan dokumentiert kräftiges Meer sowie gemeinsame Nutzung durch Wassersportler und Badende im angrenzenden Küstenabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.galdar.es/wp-content/uploads/2022/01/04.39.05.01.-PLAN-SEG-SALV-EL-AGUJERO.pdf#page=24",
+          "title": "Amtlicher Rettungsplan – Zugänge und Risiken El Agujero",
+          "publisher": "Ayuntamiento de Gáldar",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Rettungsplan dokumentiert kräftiges Meer sowie gemeinsame Nutzung durch Wassersportler und Badende im angrenzenden Küstenabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.662,28.1597,-15.657,28.1642&bboxSR=4326&imageSR=4326&size=1000,900&format=jpg&f=image",
+          "title": "Luftbild Treppe und Felsvorsprung vor der Nekropole",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Abgleich mit Rettungsplan. Der Marker liegt beim Übergang der nordöstlichen Treppe auf das Felsufer; der unmittelbar vorgelagerte Peak bleibt getrennt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.662,28.1597,-15.657,28.1642&bboxSR=4326&imageSR=4326&size=1000,900&format=jpg&f=image",
+          "title": "Luftbild Treppe und Felsvorsprung vor der Nekropole",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Felsufer und vorgelagerter Peak öffnen sich nach Nordnordwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.662,28.1597,-15.657,28.1642&bboxSR=4326&imageSR=4326&size=1000,900&format=jpg&f=image",
+          "title": "Luftbild Treppe und Felsvorsprung vor der Nekropole",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Blickrichtung des geokodierten Fotos folgt vom Südwesten über El Agujero bis zum sichtbaren Felsvorsprung vor der Nekropole La Guancha.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:El_Agujero_de_G%C3%A1ldar_-_panoramio.jpg",
+          "title": "El Agujero de Gáldar – Foto mit der Punta de La Guancha",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T16:03:00+01:00",
+          "note": "Aufnahme von 28.160750, −15.661783 nach Nordosten, mit Felskante und Nekropole im Hintergrund. Javier Branas, CC BY 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

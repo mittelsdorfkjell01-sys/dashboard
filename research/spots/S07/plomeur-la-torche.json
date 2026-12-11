@@ -1,0 +1,300 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "plomeur-la-torche",
+        "name": "Plomeur – La Torche",
+        "region_slug": "bretagne",
+        "location": [
+          -4.3470024,
+          47.8384232
+        ],
+        "sports": [
+          "surf",
+          "kitesurf",
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Großer Parkplatz am Strandzugang."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche Toiletten am Standort."
+          },
+          "school": {
+            "available": true,
+            "note": "Die Gemeinde führt Surfschulen an der Pointe de La Torche."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "La Torche",
+            "Pointe de La Torche",
+            "Beg Ann Dorchenn"
+          ],
+          "description": "La Torche liegt an einer felsigen Landspitze am Südende der Bucht von Audierne. Nördlich der Spitze läuft Atlantikdünung auf den langen Sandstrand in Richtung Tronoën. Bei mehr Dünung bilden sich kräftige Wellen. Vom großen Parkplatz führt ein Weg zum Strand. An der Landspitze gibt es Surfschulen.",
+          "description_en": "La Torche sits beside a rocky headland at the southern end of Audierne Bay. North of the point, Atlantic swell reaches the long sandy beach towards Tronoën. Larger swells produce powerful waves. A path leads from the main car park to the beach. There are surf schools by the headland.",
+          "safety_notice": "Direkt an der Landspitze zieht eine kräftige Strömung seewärts, die vor Ort « Ascenseur » heißt. Bei Betrieb treffen hier viele Wassersportler aufeinander. Vor dem Einstieg Strömung, Abstand zu den Felsen und die markierten Bade- und Wassersportzonen prüfen. Für Kite und Windsurf gelten je nach Strandabschnitt unterschiedliche Vorgaben.",
+          "safety_notice_en": "A strong current known locally as the ‘ascenseur’ runs out to sea beside the headland. The water can get crowded with people doing different board sports. Before entering, check the current, clearance from the rocks and the marked bathing and watersports zones. Kite and windsurf rules vary by beach section."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Vue_depuis_la_Pointe_de_la_Torche.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Vue_depuis_la_Pointe_de_la_Torche.JPG",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Founzy",
+          "delivery": "hotlinked",
+          "width": 5184,
+          "height": 3456,
+          "focal": {
+            "x": 45,
+            "y": 53
+          },
+          "focal_mobile": {
+            "x": 42,
+            "y": 53
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:13:17+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Amtliche Bezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Surf, Kite und Windsurf an der Pointe belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Atlantik in der Bucht von Audierne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Sandstrand und felsige Landspitze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "La Torche, Pointe de La Torche, Beg Ann Dorchenn.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Wellensport am Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Exponierter Wellenstandort in der Bretagne mit mehreren Disziplinen und belegter sportlicher Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Zugang über den großen Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Bucht, Landspitze, Strand und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Bucht, Landspitze, Strand und Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Felsige Landspitze und starker Sommerbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://plomeur.com/la-torche-spot-de-surf-et-de-glisse/",
+          "title": "La Torche : spot de surf et de glisse",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Felsige Landspitze und starker Sommerbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-la-torche-plomeur-fr-1981394/",
+          "title": "Plage de La Torche",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Punkt 47.8384232, −4.3470024 aus dem verlinkten offiziellen Routenplaner. Strandpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-la-torche-plomeur-fr-1981394/",
+          "title": "Plage de La Torche",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Toiletten ausgewiesen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-la-torche-plomeur-fr-1981394/",
+          "title": "Plage de La Torche",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Offener Sandstrand mit häufig großen Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.riseupsurfco.fr/les-spots/la-pointe-de-la-torche/",
+          "title": "La pointe de la Torche",
+          "publisher": "Rise Up Surf School",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Seewärtiger Strom an der Landspitze hat den Namen Ascenseur.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.riseupsurfco.fr/les-spots/la-pointe-de-la-torche/",
+          "title": "La pointe de la Torche",
+          "publisher": "Rise Up Surf School",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Seewärtiger Strom an der Landspitze hat den Namen Ascenseur.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://plomeur.com/wp-content/uploads/2019/01/Ecoles-de-surf-SUP-char-a%CC%80-voile-Plomeur.pdf#page=1",
+          "title": "Écoles de surf, SUP et char à voile",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Surfschulen an der Landspitze gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://plomeur.com/wp-content/uploads/2019/01/Ecoles-de-surf-SUP-char-a%CC%80-voile-Plomeur.pdf#page=1",
+          "title": "Écoles de surf, SUP et char à voile",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Surfschulen an der Pointe de La Torche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://plomeur.com/wp-content/uploads/2019/01/Ecoles-de-surf-SUP-char-a%CC%80-voile-Plomeur.pdf#page=1",
+          "title": "Écoles de surf, SUP et char à voile",
+          "publisher": "Mairie de Plomeur",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Surfschulen an der Pointe de La Torche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.begoodnride.bzh/spots",
+          "title": "Spots",
+          "publisher": "BeGoodnRide",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Lokale Kiteschule unterscheidet den Einstieg nördlich von La Torche und die getrennten Strandbereiche. Aktueller kommunaler Bescheid für Plomeur bleibt zu prüfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.begoodnride.bzh/spots",
+          "title": "Spots",
+          "publisher": "BeGoodnRide",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Lokale Kiteschule unterscheidet den Einstieg nördlich von La Torche und die getrennten Strandbereiche. Aktueller kommunaler Bescheid für Plomeur bleibt zu prüfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Vue_depuis_la_Pointe_de_la_Torche.JPG",
+          "title": "Vue depuis la Pointe de la Torche",
+          "publisher": "Wikimedia Commons / Founzy",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Blick von der Landspitze auf den Sandstrand Richtung Tronoën. CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Vue_depuis_la_Pointe_de_la_Torche.JPG",
+          "title": "Vue depuis la Pointe de la Torche",
+          "publisher": "Wikimedia Commons / Founzy",
+          "checked_at": "2026-12-05T03:14:10+01:00",
+          "note": "Freigabe durch Founzy unter CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "saint-jean-de-luz-erromardie",
+        "name": "Saint-Jean-de-Luz – Erromardie",
+        "region_slug": "basque-country",
+        "location": [
+          -1.64143,
+          43.4072
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz am Strandzugang bei den Arènes."
+          },
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Erromardie",
+            "Erromardi",
+            "Plage d’Erromardie",
+            "Spot d’Erromardie"
+          ],
+          "description": "Erromardie liegt am Küstenweg nördlich von Saint-Jean-de-Luz. Der Strand besteht aus Sand und Kies, davor liegt ein Felsriff, das schon kleine Atlantikdünung aufnimmt. Im Süden der Bucht läuft eine Linkswelle, die an manchen Tagen bis zur Strandmitte reicht. Vor der Klippe im Norden bricht eine kräftigere Rechtswelle über Fels. Von der Uferpromenade führen zwei 2026 fertiggestellte Treppen hinunter zum Strand. Am Strand gibt es Duschen, Toiletten und Gastronomie.",
+          "description_en": "Erromardie lies on the coastal path north of Saint-Jean-de-Luz. The beach is sand and pebbles, with a rock reef offshore that picks up even small Atlantic swell. A left breaks in the south of the bay and can run as far as the middle of the beach on some days. A more powerful right breaks over rock below the cliff to the north. Two sets of steps completed in 2026 lead down from the promenade to the beach. There are showers, toilets and places to eat at the beach.",
+          "safety_notice": "Bei Niedrigwasser liegen Felsplatten frei. Bei höherem Wasser können sie verdeckt sein. Die kräftigere Rechtswelle im Norden bricht direkt über Fels vor der Klippe. Bei größerer Dünung den Rückweg zu den Treppen und die Wellen am Damm vor dem Einstieg prüfen. Im Sommer kann es am Strand und im Wasser voll sein. Abstand halten und die markierten Badebereiche beachten.",
+          "safety_notice_en": "Rock slabs are exposed at low tide and can be covered in deeper water. The stronger right in the north breaks directly over rock below the cliff. In larger swell, check the route back to the steps and watch the waves by the seawall before going in. The beach and water can get busy in summer. Give others room and respect marked swimming areas."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Erromardie_Saint-Jean-de-Luz_-_panoramio.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Erromardie_Saint-Jean-de-Luz_-_panoramio.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Carlos Cunha",
+          "delivery": "hotlinked",
+          "width": 3648,
+          "height": 2048,
+          "focal": {
+            "x": 65,
+            "y": 57
+          },
+          "focal_mobile": {
+            "x": 72,
+            "y": 57
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T01:40:16+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Amtliches Spotprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Surfspot mit Riffwellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Sand und Kies am Strand, Fels am Take-off.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Nimmt kleine Dünung auf und Nordwelle bricht kräftiger.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Surf mit zwei charakteristischen Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Nördliche Riffwelle nur für erfahrene Surfer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Fängt kleine Dünung und bietet unterschiedliche Links- und Rechtswellen in einer Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Küstenweg, linke Welle im Süden, rechte Welle im Norden und Infrastruktur.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Coastal path, left in the south, right in the north and facilities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Fels vor der Klippe und sommerlicher Andrang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Rock below the cliff and summer crowds.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.saint-jean-de-luz.com/en/sit/spot-derromardie/",
+          "title": "Spot d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Parken am Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00092-plage-derromardie/",
+          "title": "Plage d’Erromardie",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Amtlich publizierter Strandpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00092-plage-derromardie/",
+          "title": "Plage d’Erromardie",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00092-plage-derromardie/",
+          "title": "Plage d’Erromardie",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Französische Strandbezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00092-plage-derromardie/",
+          "title": "Plage d’Erromardie",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Duschen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00092-plage-derromardie/",
+          "title": "Plage d’Erromardie",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Sanitäre Anlagen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.tourisme64.com/activites/saint-jean-de-luz/LOIAQU064FS00092-plage-derromardie/",
+          "title": "Plage d’Erromardie",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.saintjeandeluz.fr/fr/travaux-point-sur-les-chantiers-en-cours-et-a-venir-27/",
+          "title": "Aménagement durable de la plage d’Erromardi",
+          "publisher": "Ville de Saint-Jean-de-Luz",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Kommunale Schreibweise Erromardi.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.saintjeandeluz.fr/fr/travaux-point-sur-les-chantiers-en-cours-et-a-venir-27/",
+          "title": "Aménagement durable de la plage d’Erromardi",
+          "publisher": "Ville de Saint-Jean-de-Luz",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Fertigstellung der zwei Strandtreppen im Oktober 2026.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.saintjeandeluz.fr/fr/travaux-point-sur-les-chantiers-en-cours-et-a-venir-27/",
+          "title": "Aménagement durable de la plage d’Erromardi",
+          "publisher": "Ville de Saint-Jean-de-Luz",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Completion of the two beach stairways in October 2026.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saintjeandeluz.fr/fr/travaux-point-sur-les-chantiers-en-cours-et-a-venir-27/",
+          "title": "Aménagement durable de la plage d’Erromardi",
+          "publisher": "Ville de Saint-Jean-de-Luz",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Damm und erneuerte Ausstiegsstellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saintjeandeluz.fr/fr/travaux-point-sur-les-chantiers-en-cours-et-a-venir-27/",
+          "title": "Aménagement durable de la plage d’Erromardi",
+          "publisher": "Ville de Saint-Jean-de-Luz",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Seawall and renewed access points.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saint-jean-de-luz.com/sit/plage-derromardie/",
+          "title": "Plage d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Freiliegende Felsen bei Niedrigwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saint-jean-de-luz.com/sit/plage-derromardie/",
+          "title": "Plage d’Erromardie",
+          "publisher": "Office de Tourisme Pays Basque",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Exposed rock at low tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Erromardie_Saint-Jean-de-Luz_-_panoramio.jpg",
+          "title": "Erromardie Saint-Jean-de-Luz",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T01:40:47+01:00",
+          "note": "Historische Aufnahme von 2011 aus südwestlicher Richtung auf die Bucht, Carlos Cunha, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

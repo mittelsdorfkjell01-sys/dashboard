@@ -1,0 +1,261 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "saint-briac-sur-mer-dame-jouanne",
+        "name": "Saint-Briac-sur-Mer – Dame Jouanne",
+        "region_slug": "bretagne",
+        "location": [
+          -2.141497,
+          48.636709
+        ],
+        "facing": 342,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "SSE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": null,
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Öffentliche Parkmöglichkeiten an der Rue du Port Hue."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Dame Jouanne",
+            "Dame-Jouanne",
+            "Île Dame Jouanne",
+            "Dame Jouanne Saint-Briac"
+          ],
+          "description": "Dame Jouanne ist ein Reefbreak vor dem gleichnamigen Felsinselchen an der Côte d’Émeraude bei Saint-Briac-sur-Mer. Der Surfguide nennt Nordwestdünung und ablandigen Wind aus Südsüdost als passende Kombination. Im Sommer bleibt der Peak laut Surfguide oft flach. Die Küste ist über die Rue du Port Hue und den Küstenweg erreichbar. An der Rue du Port Hue gibt es Parkmöglichkeiten.",
+          "description_en": "Dame Jouanne is a reef break off the rocky islet of the same name on the Côte d’Émeraude at Saint-Briac-sur-Mer. The surf guide lists northwesterly swell and an offshore south-southeasterly wind as a favourable combination. The guide says the peak is often flat in summer. The coast can be reached from Rue du Port Hue and the coastal path. There is parking on Rue du Port Hue.",
+          "safety_notice": "Die Welle bricht zwischen Felsen. Das Tourismusbüro weist darauf hin, dass das Inselchen zu Fuß nur bei Niedrigwasser erreichbar ist. Vor der Session den Ein- und Ausstieg bei wechselnder Tide und die Lage freiliegender oder überspülter Felsen prüfen.",
+          "safety_notice_en": "The wave breaks among rocks. The tourist office notes that the islet is accessible on foot only at low tide. Before your session, check your entry and exit on a changing tide and look for exposed or submerged rocks."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Saint-Briac-sur-Mer35Plages_de_la_Garde_et_du_Port_Hue%2C_Presqu%27%C3%AEle_de_la_Dame_Jouanne%2C_Pointe_de_la_Haye_et_%C3%8Ele_Agot_04.jpg/960px-Saint-Briac-sur-Mer35Plages_de_la_Garde_et_du_Port_Hue%2C_Presqu%27%C3%AEle_de_la_Dame_Jouanne%2C_Pointe_de_la_Haye_et_%C3%8Ele_Agot_04.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Saint-Briac-sur-Mer35Plages_de_la_Garde_et_du_Port_Hue%2C_Presqu%27%C3%AEle_de_la_Dame_Jouanne%2C_Pointe_de_la_Haye_et_%C3%8Ele_Agot_04.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Vains50",
+          "delivery": "hotlinked",
+          "width": 960,
+          "height": 640,
+          "focal": {
+            "x": 53,
+            "y": 49
+          },
+          "focal_mobile": {
+            "x": 53,
+            "y": 49
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:06:36+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "sports",
+          "url": "https://www.surfsession.com/actu/les-fiches-destinations/bretagne-nord-946129421/",
+          "title": "Bretagne Nord",
+          "publisher": "Surf Session",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Eigenständiger Surfpeak zwischen Felsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfsession.com/actu/les-fiches-destinations/bretagne-nord-946129421/",
+          "title": "Bretagne Nord",
+          "publisher": "Surf Session",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Surf im Reefbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surfsession.com/actu/les-fiches-destinations/bretagne-nord-946129421/",
+          "title": "Bretagne Nord",
+          "publisher": "Surf Session",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Redaktionelle Einstufung wegen Felsen am Peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfsession.com/actu/les-fiches-destinations/bretagne-nord-946129421/",
+          "title": "Bretagne Nord",
+          "publisher": "Surf Session",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Felsen unmittelbar am Peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfsession.com/actu/les-fiches-destinations/bretagne-nord-946129421/",
+          "title": "Bretagne Nord",
+          "publisher": "Surf Session",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Rocks around the peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://fr.surf-forecast.com/breaks/Dame-Jouanne",
+          "title": "Dame Jouanne Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Fels und Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://fr.surf-forecast.com/breaks/Dame-Jouanne",
+          "title": "Dame Jouanne Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Unregelmäßiger Surf und häufig wenig Welle im Sommer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://fr.surf-forecast.com/breaks/Dame-Jouanne",
+          "title": "Dame Jouanne Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "SSE für Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://fr.surf-forecast.com/breaks/Dame-Jouanne",
+          "title": "Dame Jouanne Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "NW-Dünung, SSE-Wind und im Sommer oft flach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://fr.surf-forecast.com/breaks/Dame-Jouanne",
+          "title": "Dame Jouanne Surf Guide",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "NW swell, SSE wind and often flat in summer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openswells.com/surf-spots/dame-jouanne",
+          "title": "Dame Jouanne Surf Forecast",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Publizierte Position des Offshore-Peaks. Abgleich mit der geologischen Karte am Inselchen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.openswells.com/surf-spots/dame-jouanne",
+          "title": "Dame Jouanne Surf Forecast",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "NNW 342° laut Revierprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://www.bretagne.developpement-durable.gouv.fr/IMG/pdf/bre_0143_vallee_de_la_rance_optimized1.pdf#page=17",
+          "title": "Site d’intérêt géologique Dame-Jouanne",
+          "publisher": "DREAL Bretagne",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Amtlicher Name des Inselchens.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.bretagne.developpement-durable.gouv.fr/IMG/pdf/bre_0143_vallee_de_la_rance_optimized1.pdf#page=17",
+          "title": "Site d’intérêt géologique Dame-Jouanne",
+          "publisher": "DREAL Bretagne",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Küste am Ärmelkanal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.bretagne.developpement-durable.gouv.fr/IMG/pdf/bre_0143_vallee_de_la_rance_optimized1.pdf#page=17",
+          "title": "Site d’intérêt géologique Dame-Jouanne",
+          "publisher": "DREAL Bretagne",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Verortung und Schreibweise Dame-Jouanne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.bretagne.developpement-durable.gouv.fr/IMG/pdf/bre_0143_vallee_de_la_rance_optimized1.pdf#page=17",
+          "title": "Site d’intérêt géologique Dame-Jouanne",
+          "publisher": "DREAL Bretagne",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Geologische Karte zeigt das Inselchen gegenüber Port Hue.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.dinardemeraudetourisme.com/app/uploads/2024/04/randos-balades-integral-1.pdf#page=21",
+          "title": "Balades – Saint-Briac-sur-Mer",
+          "publisher": "Dinard Côte d’Émeraude Tourisme",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Zu Fuß bei Niedrigwasser erreichbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.dinardemeraudetourisme.com/app/uploads/2024/04/randos-balades-integral-1.pdf#page=21",
+          "title": "Balades – Saint-Briac-sur-Mer",
+          "publisher": "Dinard Côte d’Émeraude Tourisme",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Foot access at low tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-hue-saint-briac-sur-mer-fr-2012854/",
+          "title": "Plage de Port Hue",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Parken an der Rue du Port Hue.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Saint-Briac-sur-Mer35Plages_de_la_Garde_et_du_Port_Hue%2C_Presqu%27%C3%AEle_de_la_Dame_Jouanne%2C_Pointe_de_la_Haye_et_%C3%8Ele_Agot_04.jpg",
+          "title": "Port Hue und Dame Jouanne",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T03:07:04+01:00",
+          "note": "Historische Aufnahme von 2022 von Vains50, CC BY-SA 4.0. Küstenausschnitt mit der Halbinsel Dame Jouanne.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

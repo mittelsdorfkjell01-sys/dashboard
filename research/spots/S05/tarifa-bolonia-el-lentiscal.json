@@ -1,0 +1,361 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "tarifa-bolonia-el-lentiscal",
+        "name": "Tarifa – Bolonia, El Lentiscal",
+        "region_slug": "tarifa",
+        "location": [
+          -5.76308,
+          36.08223
+        ],
+        "facing": 215,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "chop",
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "W",
+          "SW"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen an den Strandzugängen in El Lentiscal."
+          },
+          "food": {
+            "available": true,
+            "note": "Strandlokale in El Lentiscal, Öffnungszeiten außerhalb der Saison prüfen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Bucht von Bolonia",
+            "Playa de Bolonia",
+            "Ensenada de Bolonia",
+            "Bolonia – El Lentiscal"
+          ],
+          "description": "Die Bucht von Bolonia öffnet sich südwestlich zum Atlantik. Der Windsurfbereich liegt vor El Lentiscal am östlichen Teil des Sandstrandes. Westlicher Poniente bringt Kabbel und bei Atlantikdünung Wellen. Östlicher Levante kann seitlich ablandig einfallen. Im Winter läuft mehr Dünung in die Bucht, im Sommer überwiegt windgetriebener Kabbel. Vom Ort führen Strandzugänge zum Sand, mehrere Strandlokale liegen oberhalb der Wasserlinie. Westlich schließen sich Baelo Claudia und die Düne von Bolonia an.",
+          "description_en": "The Bay of Bolonia opens southwest towards the Atlantic. The windsurfing area is off El Lentiscal, at the eastern end of the sandy beach. A westerly Poniente brings chop and, when there is Atlantic swell, waves. An easterly Levante can blow cross-offshore. More swell reaches the bay in winter, while wind-driven chop predominates in summer. Paths from the village lead onto the sand, with several beach bars above the waterline. Baelo Claudia and the Bolonia dune lie to the west.",
+          "safety_notice": "Bei kräftigem Poniente können Wellen bis in den Einstiegsbereich durchlaufen. An den Buchträndern liegen Felsplatten, die bei niedrigem Wasserstand weniger überdeckt sind. Den Rückweg über den Sand vor dem Start prüfen. Bei ablandigem Levante auf Böen und Abdrift achten. Bei Badebetrieb die markierten Badezonen freilassen und den Wassersportzugang vor Ort abgleichen.",
+          "safety_notice_en": "In a strong Poniente, waves can reach the entry area. Rock slabs at the edges of the bay have less water over them at low tide. Check your return route onto the sand before launching. In an offshore Levante, watch for gusts and drift. When swimmers are present, keep out of designated swimming areas and check the local watersports access."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride",
+              "wave_riding"
+            ],
+            "entry": "Sandzugang in El Lentiscal nahe der Wachturmzone. Wasserzugang und Badebetonnung vor Ort prüfen.",
+            "hazards": "Felsplatten an den Buchträndern, Uferbrandung und möglicher ablandiger Levante."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/33/Playa_de_Bolonia_en_C%C3%A1diz_01.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Bolonia_en_C%C3%A1diz_01.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Axel Cotón Gutiérrez",
+          "delivery": "hotlinked",
+          "width": 4032,
+          "height": 3016,
+          "focal": {
+            "x": 50,
+            "y": 45
+          },
+          "focal_mobile": {
+            "x": 39,
+            "y": 44
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T01:18:17+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.spain.info/es/playa/bolonia/",
+          "title": "Playa: Bolonia",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Amtliches Strandprofil Bolonia.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.spain.info/es/playa/bolonia/",
+          "title": "Playa: Bolonia",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Playa de Bolonia, Gemeinde Tarifa.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/es/playa/bolonia/",
+          "title": "Playa: Bolonia",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Atlantikbucht an der Costa de la Luz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/es/playa/bolonia/",
+          "title": "Playa: Bolonia",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Weißer Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.spain.info/es/playa/bolonia/",
+          "title": "Playa: Bolonia",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Windsurfnutzung belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=8",
+          "title": "Plan de Playas – Bolonia / El Lentiscal",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Der Plan verortet einen Zugang und die Wachturmzone in El Lentiscal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=8",
+          "title": "Plan de Playas – Bolonia / El Lentiscal",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Parken an der Strandzufahrt via El Lentiscal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=8",
+          "title": "Plan de Playas – Bolonia / El Lentiscal",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Kommunaler Strandplan weist Zugänge und bewachte Bereiche aus.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.aytotarifa.com/wp-content/uploads/2025/05/Plan-de-Playas-2024-2027.pdf#page=8",
+          "title": "Plan de Playas – Bolonia / El Lentiscal",
+          "publisher": "Ayuntamiento de Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Municipal plan documents access points and supervised sectors.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-5.784,36.078,-5.759,36.095&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild der Bucht und des Einstiegs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Strandseitiger Orientierungspunkt des Zugangs südlich der Wachturmzone, in Sichtprüfung mit Plan abgeglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-5.784,36.078,-5.759,36.095&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild der Bucht und des Einstiegs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Ostteil der Bucht öffnet sich ungefähr 215°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://hstarifa.eu/spots",
+          "title": "Bolonia – Spots de Tarifa",
+          "publisher": "HS Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Freeride und Wellen bei Poniente.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://hstarifa.eu/spots",
+          "title": "Bolonia – Spots de Tarifa",
+          "publisher": "HS Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Poniente erzeugt Wellen, auf ablandigen Levante gesondert hingewiesen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://hstarifa.eu/spots",
+          "title": "Bolonia – Spots de Tarifa",
+          "publisher": "HS Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Atlantikwellen an einer offenen Bucht, Poniente-Revier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://hstarifa.eu/spots",
+          "title": "Bolonia – Spots de Tarifa",
+          "publisher": "HS Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Nutzung bei den Strandlokalen von El Lentiscal beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://hstarifa.eu/spots",
+          "title": "Bolonia – Spots de Tarifa",
+          "publisher": "HS Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Zufahrt, Strandlokal und Windsurfrevier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://hstarifa.eu/spots",
+          "title": "Bolonia – Spots de Tarifa",
+          "publisher": "HS Tarifa",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Access, beach bar and windsurfing area.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sociedaddelviento.com/en/spots/bolonia/",
+          "title": "Bolonia",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Kabbel im Sommer, Wellen bei Winterdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://sociedaddelviento.com/en/spots/bolonia/",
+          "title": "Bolonia",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Konservative Einordnung für selbstständig Fahrende bei wechselndem Wind und Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://sociedaddelviento.com/en/spots/bolonia/",
+          "title": "Bolonia",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Saison und Levante-Windwinkel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://sociedaddelviento.com/en/spots/bolonia/",
+          "title": "Bolonia",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Season and the Levante wind angle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://sociedaddelviento.com/en/spots/bolonia/",
+          "title": "Bolonia",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Levante mit ablandigem Anteil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://sociedaddelviento.com/en/spots/bolonia/",
+          "title": "Bolonia",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Levante can blow offshore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ventosurf.com/spot/tarifa-bolonia",
+          "title": "Tarifa – Bolonia",
+          "publisher": "Ventosurf",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Felsplatten in Teilen der Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ventosurf.com/spot/tarifa-bolonia",
+          "title": "Tarifa – Bolonia",
+          "publisher": "Ventosurf",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Felsplatten bei niedriger Tide beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ventosurf.com/spot/tarifa-bolonia",
+          "title": "Tarifa – Bolonia",
+          "publisher": "Ventosurf",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Rock slabs at low tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.ventosurf.com/spot/tarifa-bolonia",
+          "title": "Tarifa – Bolonia",
+          "publisher": "Ventosurf",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Felsplatten bei niedriger Tide und Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://boloniaserenade.com/",
+          "title": "Serenade Bolonia",
+          "publisher": "Serenade",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Strandgastronomie in El Lentiscal belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_de_Bolonia_en_C%C3%A1diz_01.jpg",
+          "title": "Playa de Bolonia en Cádiz 01",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T01:19:15+01:00",
+          "note": "Historische Strandansicht mit Blick Richtung El Lentiscal, CC BY-SA 4.0, Axel Cotón Gutiérrez.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -55,9 +55,9 @@ function drafts(items: GearItem[]): QuiverDraft[] {
 
 function Section({ title, intro, children }: { title: string; intro?: string; children: ReactNode }) {
   return (
-    <section className="border-t border-line pt-8 first:border-t-0 first:pt-0">
-      <h2 className="text-lead font-semibold text-ink">{title}</h2>
-      {intro && <p className="mt-1 max-w-measure text-ui text-muted">{intro}</p>}
+    <section>
+      <h2 className="text-caption font-medium uppercase tracking-caps text-muted">{title}</h2>
+      {intro && <p className="mt-1 max-w-measure text-caption text-muted">{intro}</p>}
       <div className="mt-5">{children}</div>
     </section>
   );
@@ -311,7 +311,7 @@ export default function MeinSetup() {
             {message.key ? t(message.key) : message.text}
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-4 border-t border-line pt-6">
+        <div className="flex flex-wrap items-center gap-4 pt-2">
           <Button type="submit" disabled={saving}>{saving ? t("setup.submitting") : t("setup.submit")}</Button>
           {!complete && <p className="text-caption text-muted">{t("setup.incomplete")}</p>}
         </div>

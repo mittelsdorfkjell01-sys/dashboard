@@ -5,14 +5,13 @@ import { t } from "i18next";
 const LABELS = {
   world_class: () => "World Class",
   worth_trip: () => t("spot.classification.worth_trip"),
-  worth_checking_out: () => t("spot.classification.worth_checking_out"),
 } as const;
 
-export default function SpotEditorialClassification({ spot }: { spot: Spot }) {
+export default function SpotEditorialClassification({ spot, className = "mt-3" }: { spot: Spot; className?: string }) {
   const label = spot.editorialClassification ? LABELS[spot.editorialClassification]() : null;
   if (!label && spot.origin !== "community") return null;
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-caption text-muted">
+    <div className={`flex flex-wrap items-center gap-x-4 gap-y-2 text-caption text-muted ${className}`}>
       {label && (
         <span className="inline-flex items-center gap-1.5">
           <MapIcon aria-hidden width={15} height={15} className="shrink-0 text-ink-soft" />

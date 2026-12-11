@@ -1,0 +1,277 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "basque-country",
+        "sports": [
+          "surf"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "basque-ispaster-ogeia",
+        "name": "Ispaster – Playa de Ogeia / Ogella",
+        "location": [
+          -2.5459924,
+          43.3729691
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "mixed"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz oberhalb der Bucht."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche Toiletten laut amtlichem Strandprofil."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut amtlichem Strandprofil."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Ogeia",
+            "Ogella",
+            "Ogeia hondartza",
+            "Playa de Ogella"
+          ],
+          "description": "In der kleinen Bucht von Ispaster brechen bei ausreichend kräftiger Dünung Wellen nach links und rechts über dem Fels. Ihre steile Rechte hat eine schnelle, hohle Sektion, die nahe an den Felsplatten endet. Der Strand aus Sand und Geröll unter den Flyschklippen verändert sich mit Wasserstand und Seegang.",
+          "safety_notice": "Felsrippen liegen quer zum Ein- und Ausstieg und können bei höherem Wasserstand verdeckt sein. Das amtliche Badeprofil weist auf gefährliche Strömungen an beiden Seiten der Bucht hin. Die rechte Welle endet nahe den Felsen. Ausstieg vor dem Einstieg prüfen, lokale Flaggen beachten und zu Tauchern und anderen Strandnutzern Abstand halten."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Ispaster_Ogella.JPG",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Euskalduna",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Ispaster_Ogella.JPG",
+          "retrieved_at": "2026-12-03T16:53:46+01:00",
+          "delivery": "hotlinked",
+          "width": 3072,
+          "height": 2304,
+          "focal": {
+            "x": 56,
+            "y": 48
+          },
+          "focal_mobile": {
+            "x": 59,
+            "y": 48
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-ogella/",
+          "title": "Playa de Ogeia – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliches Profil belegt den gemischten Strand, linke und rechte Wellen über Fels, die schnelle rechte Sektion und Riffe beim Zugang. Es listet die Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/1535065204",
+          "title": "Strandtreppe am Westzugang Ogeia",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Strandseitiges Ende der kartierten Treppe bei 43.3729691, −2.5459924.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.euskadi.eus/contenidos/informacion/perfiles_bano/eu_def/adjuntos/2023_19_Ogeia.pdf#page=1",
+          "title": "Badeprofil Ogeia",
+          "publisher": "Agencia Vasca del Agua / AZTI",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Ortsbeschreibung und Lagekarte. Gefährliche Strömungen beidseits; breite Felsplattform und Geröll. Aufnahme über bewaldete Bucht und gerippte Plattform gegengeprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.euskadi.eus/contenidos/informacion/perfiles_bano/eu_def/adjuntos/2023_19_Ogeia.pdf#page=1",
+          "title": "Badeprofil Ogeia",
+          "publisher": "Agencia Vasca del Agua / AZTI",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Ortsbeschreibung und Lagekarte. Gefährliche Strömungen beidseits; breite Felsplattform und Geröll. Aufnahme über bewaldete Bucht und gerippte Plattform gegengeprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.euskadi.eus/contenidos/informacion/perfiles_bano/eu_def/adjuntos/2023_19_Ogeia.pdf#page=1",
+          "title": "Badeprofil Ogeia",
+          "publisher": "Agencia Vasca del Agua / AZTI",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Amtliche Ortsbeschreibung und Lagekarte. Gefährliche Strömungen beidseits; breite Felsplattform und Geröll. Aufnahme über bewaldete Bucht und gerippte Plattform gegengeprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://surf-cams.com/spot/ogella",
+          "title": "Ispaster–Ogella – Surfguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Fortgeschrittenenrevier über Fels mit einer schnellen, hohlen Rechten; Guides unterscheiden sich bei der Länge der beiden Richtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/ogella",
+          "title": "Ispaster–Ogella – Surfguide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Fortgeschrittenenrevier über Fels mit einer schnellen, hohlen Rechten; Guides unterscheiden sich bei der Länge der beiden Richtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Ispaster_Ogella.JPG",
+          "title": "Ispaster Ogella.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Euskalduna, CC BY-SA 3.0. Vorschau mit Geröll, Felsrippen und bewaldetem Osthang geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Ispaster_Ogella.JPG",
+          "title": "Ispaster Ogella.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Euskalduna, CC BY-SA 3.0. Vorschau mit Geröll, Felsrippen und bewaldetem Osthang geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Ispaster_Ogella.JPG",
+          "title": "Ispaster Ogella.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:53:46+01:00",
+          "note": "Euskalduna, CC BY-SA 3.0. Vorschau mit Geröll, Felsrippen und bewaldetem Osthang geprüft.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

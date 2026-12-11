@@ -1,0 +1,257 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "saint-pierre-quiberon-penthievre",
+        "name": "Saint-Pierre-Quiberon – Penthièvre",
+        "region_slug": "bretagne",
+        "location": [
+          -3.13162,
+          47.5479
+        ],
+        "sports": [
+          "kitesurf",
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "school": {
+            "available": true,
+            "note": "Kite Spirit nutzt Penthièvre als Kursrevier."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Isthme de Penthièvre",
+            "Penthièvre Baie",
+            "Penthièvre Océan",
+            "Plage de Penthièvre"
+          ],
+          "description": "Penthièvre liegt an der schmalen Landverbindung zur Halbinsel Quiberon. Bei Ostwind bietet die Buchtseite seichtes Flachwasser über Sand. Westlich der Landenge erreicht die Atlantikdünung den Strand und bildet Wellen. Beide Seiten haben eigene Strandzugänge. Die Kiteschule Kite Spirit nutzt Penthièvre als Kursrevier.",
+          "description_en": "Penthièvre lies on the narrow isthmus linking the Quiberon peninsula to the mainland. In an easterly wind, the bay side offers shallow, flat water over sand. On the west side, Atlantic swell reaches the beach and produces waves. Each side has its own beach accesses. Kite Spirit uses Penthièvre for kitesurfing lessons.",
+          "safety_notice": "Auf der Atlantikseite kann die Brandung kräftig werden. Auf der Buchtseite liegen Austernparzellen. Der Gemeindebescheid 187/2026 beschränkt Kite und Windsurf auf drei Stunden beiderseits des Niedrigwassers und sperrt den Campingstrand vom 15. Juni bis 15. September für Wassersport. Auf der Atlantikseite die markierten Zugänge und Fahrbereiche prüfen.",
+          "safety_notice_en": "Surf can build on the Atlantic side. There are oyster beds on the bay side. Municipal order 187/2026 restricts kite and windsurf to three hours either side of low tide and closes the campsite beach to watersports from 15 June to 15 September. On the Atlantic side, check the marked accesses and riding areas."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/17/092_Isthme_de_Quiberon_depuis_le_Fort_de_Penthi%C3%A8vre.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:092_Isthme_de_Quiberon_depuis_le_Fort_de_Penthi%C3%A8vre.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Moreau.henri",
+          "delivery": "hotlinked",
+          "width": 3033,
+          "height": 1246,
+          "focal": {
+            "x": 50,
+            "y": 39
+          },
+          "focal_mobile": {
+            "x": 49,
+            "y": 35
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T14:20:37+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.saintpierrequiberon.fr/medias/2026/06/ARRETE-ACTIVITES-NAUTIQUES-187-2026.pdf#page=6",
+          "title": "Arrêté 187/2026, art. 6",
+          "publisher": "Mairie de Saint-Pierre-Quiberon",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Amtliche Bezeichnung Penthièvre.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.saintpierrequiberon.fr/medias/2026/06/ARRETE-ACTIVITES-NAUTIQUES-187-2026.pdf#page=6",
+          "title": "Arrêté 187/2026, art. 6",
+          "publisher": "Mairie de Saint-Pierre-Quiberon",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Penthièvre côté Océan und Penthièvre côté Baie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.saintpierrequiberon.fr/medias/2026/06/ARRETE-ACTIVITES-NAUTIQUES-187-2026.pdf#page=6",
+          "title": "Arrêté 187/2026, art. 6",
+          "publisher": "Mairie de Saint-Pierre-Quiberon",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Getrennte Zugänge auf beiden Seiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.saintpierrequiberon.fr/medias/2026/06/ARRETE-ACTIVITES-NAUTIQUES-187-2026.pdf#page=6",
+          "title": "Arrêté 187/2026, art. 6",
+          "publisher": "Mairie de Saint-Pierre-Quiberon",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Getrennte Zugänge auf beiden Seiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.saintpierrequiberon.fr/medias/2026/06/ARRETE-ACTIVITES-NAUTIQUES-187-2026.pdf#page=6",
+          "title": "Arrêté 187/2026, art. 6",
+          "publisher": "Mairie de Saint-Pierre-Quiberon",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "S. 6–7: Zeitraum um Niedrigwasser, markierte Atlantikzonen, saisonales Verbot am Campingstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.saintpierrequiberon.fr/medias/2026/06/ARRETE-ACTIVITES-NAUTIQUES-187-2026.pdf#page=6",
+          "title": "Arrêté 187/2026, art. 6",
+          "publisher": "Mairie de Saint-Pierre-Quiberon",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "S. 6–7: Zeitraum um Niedrigwasser, markierte Atlantikzonen, saisonales Verbot am Campingstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.saintpierrequiberon.fr/nautisme/",
+          "title": "Nautisme",
+          "publisher": "Mairie de Saint-Pierre-Quiberon",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Gemeinde beschreibt Kite und Windsurf auf beiden Seiten der Halbinsel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.saintpierrequiberon.fr/nautisme/",
+          "title": "Nautisme",
+          "publisher": "Mairie de Saint-Pierre-Quiberon",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Atlantik und Baie de Quiberon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.ecole.kite-spirit.com/ecole-kitesurf-quiberon-2/",
+          "title": "École de kitesurf à Quiberon",
+          "publisher": "Kite Spirit",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Kitesurf-Kurse am Isthmus",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.ecole.kite-spirit.com/ecole-kitesurf-quiberon-2/",
+          "title": "École de kitesurf à Quiberon",
+          "publisher": "Kite Spirit",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Ostwind auf der Buchtseite und Kursbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.ecole.kite-spirit.com/ecole-kitesurf-quiberon-2/",
+          "title": "École de kitesurf à Quiberon",
+          "publisher": "Kite Spirit",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Ostwind auf der Buchtseite und Kursbetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.pikc.fr/spots-presentation-generale/",
+          "title": "Spots – présentation générale",
+          "publisher": "Presqu’île Kite Club",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Flachwasser in der Bucht, Wellen auf der Atlantikseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.pikc.fr/spots-presentation-generale/",
+          "title": "Spots – présentation générale",
+          "publisher": "Presqu’île Kite Club",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Freeride und Wellenfahren je nach Seite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.pikc.fr/spots-presentation-generale/",
+          "title": "Spots – présentation générale",
+          "publisher": "Presqu’île Kite Club",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Zwei verschieden exponierte Wasserflächen mit Flachwasser und Atlantikwellen auf kurzer Distanz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://spots.universkite.fr/item/spot-de-kitesurf-isthme-penthievre/",
+          "title": "L’isthme – Saint Pierre Quiberon",
+          "publisher": "Univers Kite",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Sand und örtliche Muschelbereiche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://spots.universkite.fr/item/spot-de-kitesurf-isthme-penthievre/",
+          "title": "L’isthme – Saint Pierre Quiberon",
+          "publisher": "Univers Kite",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Austernparzellen auf der Buchtseite; Brandung am Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://spots.universkite.fr/item/spot-de-kitesurf-isthme-penthievre/",
+          "title": "L’isthme – Saint Pierre Quiberon",
+          "publisher": "Univers Kite",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Austernparzellen auf der Buchtseite; Brandung am Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://lets-kite.com/fr/spots/1139/kitesurf/saint-pierre-quiberon-penthievre-baie",
+          "title": "Penthièvre baie",
+          "publisher": "Let's Kite",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Verlinkter Spotpunkt 47.5479, −3.13162 auf der Buchtseite. Bezugspunkt am Isthmus; genaue Ein- und Ausstiege regelt der Plan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:092_Isthme_de_Quiberon_depuis_le_Fort_de_Penthi%C3%A8vre.jpg",
+          "title": "Isthme de Quiberon depuis le Fort de Penthièvre",
+          "publisher": "Wikimedia Commons / Moreau.henri",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Atlantikseite und Buchtseite im selben Foto von der Landenge.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:092_Isthme_de_Quiberon_depuis_le_Fort_de_Penthi%C3%A8vre.jpg",
+          "title": "Isthme de Quiberon depuis le Fort de Penthièvre",
+          "publisher": "Wikimedia Commons / Moreau.henri",
+          "checked_at": "2026-12-05T14:21:06+01:00",
+          "note": "Freigabe unter CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

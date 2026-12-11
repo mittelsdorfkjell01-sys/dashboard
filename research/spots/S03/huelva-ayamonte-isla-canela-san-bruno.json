@@ -1,0 +1,497 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "huelva-ayamonte-isla-canela-san-bruno",
+        "name": "Ayamonte – Isla Canela / San Bruno",
+        "region_slug": "huelva-andalucia",
+        "location": [
+          -7.386659,
+          37.175085
+        ],
+        "sports": [
+          "kitesurf"
+        ],
+        "facing": 195,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "welle_klein"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "best_wind_directions": [
+          "SW"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplätze bei De los Mirlos und an der Urbanización San Bruno II."
+          },
+          "shower": {
+            "available": true,
+            "note": "Duschen sind an mehreren Strandzugängen eingezeichnet."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche Toiletten im Zugangsplan, saisonale Öffnung vor Ort prüfen."
+          },
+          "school": {
+            "available": true,
+            "note": "Isla Canela Kite Water Sports und Poniente Kite sind für San Bruno gelistet."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Ayamonte – Isla Canela",
+            "Playa de San Bruno",
+            "Isla Canela – San Bruno",
+            "San Bruno, Ayamonte"
+          ],
+          "description": "San Bruno liegt am westlichen Ende der Küste von Isla Canela in Ayamonte, östlich der Guadiana-Mündung. Der Strand ist dem Atlantik zugewandt und hat einen flach abfallenden Sandboden. Bei Niedrigwasser bilden sich zwischen den Sandbänken flache Wasserflächen, während Wintertiefs häufiger Wellen bringen. Von März bis September setzt der auflandige Poniente aus Südwest häufig am Nachmittag ein. Nordwind weht ablandig. Holzstege führen über den Dünenstreifen zum Sand. Bei den Zugängen liegen Parkplätze und Duschen, und am Strand bieten zwei Schulen Kitekurse an.",
+          "description_en": "San Bruno lies at the western end of Isla Canela’s coast in Ayamonte, east of the Guadiana estuary. The beach faces the Atlantic and has a gently sloping sandy bottom. At low tide, shallow pools form between the sandbanks, while winter low-pressure systems bring waves more often. From March to September, the onshore southwesterly Poniente often sets in during the afternoon. Northerly winds blow offshore. Wooden boardwalks cross the dunes to the sand. There are car parks and showers near the access points, and two schools offer kite lessons on the beach.",
+          "safety_notice": "An der Guadiana-Mündung kann der Gezeitenstrom bei großem Tidenhub kräftig werden. Ein Wellenbrecher nahe der Mündung liegt bei Hochwasser unter der Oberfläche. Ablandiger Nordwind kann böig sein und vom Strand wegtreiben. Bei gutem Wind ist in der Kitezone viel Betrieb. Vor dem Start Wasserstand, Strömung und aktuelle Bojen prüfen, Abstand zu Badenden halten und den gekennzeichneten Bootskanal meiden.",
+          "safety_notice_en": "Tidal currents at the Guadiana estuary can be strong when the tidal range is large. A breakwater near the river mouth is submerged at high tide. Offshore northerlies can be gusty and carry riders away from the beach. The kite zone gets busy when the wind is good. Before launching, check the water level, current and buoy positions, keep clear of swimmers and stay out of the marked boat channel."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "geeignet",
+            "entry": "Über die befestigten Strandzugänge zum Sand bei der markierten Kitezone.",
+            "launch_area": "Markierter Kitesektor von Playa de San Bruno im Bereich der Schulen. Tagesaktuelle Bojen und Beschilderung beachten.",
+            "hazards": "Kräftiger Tidenstrom und überfluteter Wellenbrecher an der Mündung, böiger ablandiger Nordwind, Bade- und Bootsbetrieb außerhalb des Kitesektors.",
+            "local_rules": "Die markierte Kitezone und die mit gelben Bojen abgegrenzte Badezone beachten. Im markierten Bootskanal mit ein- und ausfahrenden Booten rechnen und diesen meiden.",
+            "level": [
+              "beginner",
+              "advanced"
+            ],
+            "discipline": [
+              "freeride"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Playa_San_Bruno_ES.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_San_Bruno_ES.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Kmtextor",
+          "delivery": "hotlinked",
+          "width": 5472,
+          "height": 3648,
+          "focal": {
+            "x": 52,
+            "y": 37
+          },
+          "focal_mobile": {
+            "x": 57,
+            "y": 37
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T15:45:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://ayamonteturismo.com/playas/",
+          "title": "Strandprofil Playa de San Bruno",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Amtlicher Name des westlichen Strandes in Ayamonte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://ayamonteturismo.com/playas/",
+          "title": "Strandprofil Playa de San Bruno",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "San Bruno liegt am Westende von Isla Canela in Ayamonte, Provinz Huelva.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://ayamonteturismo.com/playas/",
+          "title": "Strandprofil Playa de San Bruno",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "San Bruno ist der bei der Planangabe Isla Canela gemeinte Hauptkiteabschnitt der Westseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://ayamonteturismo.com/playas/",
+          "title": "Strandprofil Playa de San Bruno",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Städtische Seite belegt Kitesurfen mit eigener Ausrüstung und Schulen am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://ayamonteturismo.com/playas/",
+          "title": "Strandprofil Playa de San Bruno",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Atlantikstrand unmittelbar östlich der Guadiana-Mündung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://ayamonteturismo.com/playas/",
+          "title": "Strandprofil Playa de San Bruno",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Sandstrand mit flacher Topografie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://ayamonteturismo.com/playas/",
+          "title": "Strandprofil Playa de San Bruno",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Belegt Lage und flachen Sandstrand östlich der Guadiana-Mündung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://ayamonteturismo.com/playas/",
+          "title": "Strandprofil Playa de San Bruno",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Belegt Lage und flachen Sandstrand östlich der Guadiana-Mündung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.islacanelakite.com/en/contact/",
+          "title": "Standort der Kiteschule in der Kitezone",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Der eingebettete Schulmarker liegt bei 37.175085, −7.386659 auf dem Sand in der von der Schule bezeichneten Kitezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.islacanelakite.com/en/contact/",
+          "title": "Standort der Kiteschule in der Kitezone",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Lokale Schule verortet den Kiteabschnitt am Sandstrand San Bruno.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://www.islacanelakite.com/en/contact/",
+          "title": "Standort der Kiteschule in der Kitezone",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Die Betreiberkarte zeigt die Kitezone auf dem Sand in San Bruno.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.393,37.169,-7.378,37.18&bboxSR=4326&imageSR=4326&size=1000,733&format=jpg&f=image",
+          "title": "Orthofoto Playa de San Bruno",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Der Betreiberpunkt liegt auf dem Strand vor den Dünen. Das Luftbild bestätigt die Lage an Land und die Richtung zur offenen Küste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.393,37.169,-7.378,37.18&bboxSR=4326&imageSR=4326&size=1000,733&format=jpg&f=image",
+          "title": "Orthofoto Playa de San Bruno",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Aus der Uferlinie am Kitesektor abgeleitete Ausrichtung rund Südsüdwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.393,37.169,-7.378,37.18&bboxSR=4326&imageSR=4326&size=1000,733&format=jpg&f=image",
+          "title": "Orthofoto Playa de San Bruno",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Flache Gezeitenbänke, offener Atlantik und Ausrichtung des geokodierten Commons-Motivs stimmen mit der Westseite des Strandabschnitts überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://ayamonteturismo.com/wp-content/uploads/2024/11/Playas-de-San-Bruno-DEF_compressed.pdf#page=11",
+          "title": "Städtische Tafel der Strandzugänge",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Parkplatzsymbole an De los Mirlos und bei der Urbanización San Bruno II.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://ayamonteturismo.com/wp-content/uploads/2024/11/Playas-de-San-Bruno-DEF_compressed.pdf#page=11",
+          "title": "Städtische Tafel der Strandzugänge",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Duschen sind in der Zugangslegende und an Strandzugängen ausgewiesen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://ayamonteturismo.com/wp-content/uploads/2024/11/Playas-de-San-Bruno-DEF_compressed.pdf#page=11",
+          "title": "Städtische Tafel der Strandzugänge",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "WC-Symbole an mehreren Zugängen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://ayamonteturismo.com/wp-content/uploads/2024/11/Playas-de-San-Bruno-DEF_compressed.pdf#page=11",
+          "title": "Städtische Tafel der Strandzugänge",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Die Tafel kartiert Holzstege, Duschen, Parkplätze und den separaten Bootskanal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://ayamonteturismo.com/wp-content/uploads/2024/11/Playas-de-San-Bruno-DEF_compressed.pdf#page=11",
+          "title": "Städtische Tafel der Strandzugänge",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Die Tafel kartiert Holzstege, Duschen, Parkplätze und den separaten Bootskanal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://ayamonteturismo.com/wp-content/uploads/2024/11/Playas-de-San-Bruno-DEF_compressed.pdf#page=11",
+          "title": "Städtische Tafel der Strandzugänge",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Karte des markierten Bootskanals und der benachbarten Zugänge.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://ayamonteturismo.com/wp-content/uploads/2024/11/Playas-de-San-Bruno-DEF_compressed.pdf#page=11",
+          "title": "Städtische Tafel der Strandzugänge",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Karte des markierten Bootskanals und der benachbarten Zugänge.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://ayamonteturismo.com/wp-content/uploads/2024/11/Playas-de-San-Bruno-DEF_compressed.pdf#page=11",
+          "title": "Städtische Tafel der Strandzugänge",
+          "publisher": "Ayamonte Turismo",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Städtischer Strandplan zeigt den markierten Canal Náutico, getrennt von den Strandzugängen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://rumbokiteislacanela.com/kitesurf-en-isla-canela/",
+          "title": "Kitesurfbedingungen und Gefahren in Isla Canela",
+          "publisher": "Rumbo Kite Isla Canela",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Lokaler Betreiber beobachtet Nachmittagswind aus Südwest von März bis September.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://rumbokiteislacanela.com/kitesurf-en-isla-canela/",
+          "title": "Kitesurfbedingungen und Gefahren in Isla Canela",
+          "publisher": "Rumbo Kite Isla Canela",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Belegt Richtung, Tageszeit und Saison für Poniente, ablandige Nordwinde sowie Winterwellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://rumbokiteislacanela.com/kitesurf-en-isla-canela/",
+          "title": "Kitesurfbedingungen und Gefahren in Isla Canela",
+          "publisher": "Rumbo Kite Isla Canela",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Belegt Richtung, Tageszeit und Saison für Poniente, ablandige Nordwinde sowie Winterwellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://rumbokiteislacanela.com/kitesurf-en-isla-canela/",
+          "title": "Kitesurfbedingungen und Gefahren in Isla Canela",
+          "publisher": "Rumbo Kite Isla Canela",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Dokumentiert starke Strömung bei großem Tidenhub an der Mündung, den bei Flut verdeckten Wellenbrecher, böigen ablandigen Nordwind und starke Nutzung der Kitezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://rumbokiteislacanela.com/kitesurf-en-isla-canela/",
+          "title": "Kitesurfbedingungen und Gefahren in Isla Canela",
+          "publisher": "Rumbo Kite Isla Canela",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Dokumentiert starke Strömung bei großem Tidenhub an der Mündung, den bei Flut verdeckten Wellenbrecher, böigen ablandigen Nordwind und starke Nutzung der Kitezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://rumbokiteislacanela.com/kitesurf-en-isla-canela/",
+          "title": "Kitesurfbedingungen und Gefahren in Isla Canela",
+          "publisher": "Rumbo Kite Isla Canela",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Belegt die örtlichen Hindernisse und Gefahren am Guadiana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://rumbokiteislacanela.com/kitesurf-en-isla-canela/",
+          "title": "Kitesurfbedingungen und Gefahren in Isla Canela",
+          "publisher": "Rumbo Kite Isla Canela",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Betreiber unterscheidet den gekennzeichneten Kitebereich und gelbe Badebojen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.islacanelakite.com/hacer-kitesurf-en-huelva/",
+          "title": "Kiterevier San Bruno und Sportveranstaltungen",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Die Schule beschreibt ruhiges Wasser am Spot. Der ergänzende Revierführer belegt kleine Gezeitenlagunen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.islacanelakite.com/hacer-kitesurf-en-huelva/",
+          "title": "Kiterevier San Bruno und Sportveranstaltungen",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Tideabhängige Flachwasserbereiche in Verbindung mit dem saisonalen Südwestwind und dokumentierten Kitewettkämpfen sind sportliche Reisegründe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.islacanelakite.com/hacer-kitesurf-en-huelva/",
+          "title": "Kiterevier San Bruno und Sportveranstaltungen",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Anfängerunterricht und sportliche Wettkämpfe sind dokumentiert, abhängig von Tide und Sektor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.islacanelakite.com/hacer-kitesurf-en-huelva/",
+          "title": "Kiterevier San Bruno und Sportveranstaltungen",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Dokumentierte offene Nutzung auf Flachwasser und Wettbewerbe im Kitesektor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://www.islacanelakite.com/hacer-kitesurf-en-huelva/",
+          "title": "Kiterevier San Bruno und Sportveranstaltungen",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Regelmäßige Kitepraxis, Unterricht und ausgewiesener Kitebereich belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://www.islacanelakite.com/hacer-kitesurf-en-huelva/",
+          "title": "Kiterevier San Bruno und Sportveranstaltungen",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Die Schule belegt Unterricht und Veranstaltungen für unterschiedliche Erfahrungsstufen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://www.islacanelakite.com/hacer-kitesurf-en-huelva/",
+          "title": "Kiterevier San Bruno und Sportveranstaltungen",
+          "publisher": "Isla Canela Kite",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Flachwasser und Nutzung durch freifahrende Kiter sind dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://ayamonte.es/wp-content/uploads/2026/11/12-DICIEMBRE-BOLETIN-2026.pdf#page=20",
+          "title": "Anbieterverzeichnis Dezember 2026",
+          "publisher": "Ayuntamiento de Ayamonte",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Isla Canela Kite Water Sports und Poniente Kite sind für Playa de San Bruno gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://ayamonte.es/wp-content/uploads/2026/11/12-DICIEMBRE-BOLETIN-2026.pdf#page=20",
+          "title": "Anbieterverzeichnis Dezember 2026",
+          "publisher": "Ayuntamiento de Ayamonte",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Zwei Kiteanbieter haben ihren Standort am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://ayamonte.es/wp-content/uploads/2026/11/12-DICIEMBRE-BOLETIN-2026.pdf#page=20",
+          "title": "Anbieterverzeichnis Dezember 2026",
+          "publisher": "Ayuntamiento de Ayamonte",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Zwei Kiteanbieter haben ihren Standort am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.ventosurf.com/spot/isla-canela-playa-de-san-bruno",
+          "title": "Revierprofil Playa de San Bruno",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Die Quelle beschreibt kleine stehbare Wasserflächen bei Niedrigwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.ventosurf.com/spot/isla-canela-playa-de-san-bruno",
+          "title": "Revierprofil Playa de San Bruno",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Belegt Flachwasser und kleine Becken bei ablaufendem Wasser am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.ventosurf.com/spot/isla-canela-playa-de-san-bruno",
+          "title": "Revierprofil Playa de San Bruno",
+          "publisher": "VentoSurf",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Belegt Flachwasser und kleine Becken bei ablaufendem Wasser am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playa_San_Bruno_ES.jpg",
+          "title": "Playa San Bruno ES.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T15:45:00+01:00",
+          "note": "Eigenes Foto von Kmtextor unter CC BY-SA 4.0, geokodiert bei 37.175956, −7.390990. Das Foto zeigt die flachen Gezeitenbänke am selben Strand.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

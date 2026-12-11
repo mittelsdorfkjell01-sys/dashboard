@@ -35,7 +35,7 @@ def content_consistency_warnings(spot: Any) -> list[str]:
     if BEGINNER_TERMS.search(description) and "beginner" not in levels:
         warnings.append("content.level.beginner_mentioned_but_not_structured")
     # German is the source text; every German text needs its English version
-    # (AGENTS.md, "Spot texts"). Advisory only: the public page falls back to
+    # in both languages. Advisory only: the public page falls back to
     # German, so a gap never hides content, but it leaves an English reader
     # with a mixed-language page.
     for key in ("description", "safety_notice"):

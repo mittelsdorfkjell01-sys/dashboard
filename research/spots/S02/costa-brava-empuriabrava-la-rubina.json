@@ -1,0 +1,329 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "costa-brava-empuriabrava-la-rubina",
+        "name": "Empuriabrava – Platja de la Rubina",
+        "region_slug": "costa-brava",
+        "location": [
+          3.1385708,
+          42.2512183
+        ],
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen am strandparallelen Weg, Zufahrt über Carrer Port Primer. Beschilderung beachten."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Strandtoiletten laut amtlichem Strandprofil."
+          },
+          "shower": {
+            "available": true,
+            "note": "Duschen laut amtlichem Strandprofil."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Ampuriabrava – La Rubina",
+            "Playa de la Rubina",
+            "Platja de la Rovina",
+            "La Robina"
+          ],
+          "description": "La Rubina ist ein Dünenstrand zwischen der Hafeneinfahrt von Empuriabrava und der Mündung des Grau. Bei Tramuntana kann das Wasser trotz kräftiger Böen sehr glatt bleiben. Das macht den mittleren Strandabschnitt für erfahrene Freerider interessant. Der Zugang führt über den Sandstrand abseits der Hafenmole.",
+          "description_en": "La Rubina is a dune-backed beach between the entrance to Empuriabrava harbour and the Grau estuary. The Tramontana can leave the water almost flat despite strong gusts, making the central section appealing to experienced freeriders. The launch is from the sandy beach away from the harbour breakwater.",
+          "safety_notice": "Tramuntana weht ablandig und kann am Ufer stark böen. Bei Materialbruch oder Windverlust in Böenpausen kann man vom Ufer abtreiben. Der sandige Einstieg liegt abseits der steinernen Hafenmole im Südwesten. Abstand zur Hafeneinfahrt und zur markierten Badezone halten. Im Sommer nur die ausgeschilderten Sportkorridore nutzen und zum Strand auf den freigegebenen Wegen durch die Dünen bleiben.",
+          "safety_notice_en": "The Tramontana blows offshore and can be especially gusty at the beach. Equipment failure or a lull can leave you drifting away from shore. The sandy launch lies away from the rocky harbour breakwater to the southwest. Keep clear of the harbour entrance and marked swimming area. In summer, use the signed sports corridors and stay on designated paths through the dunes."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Über Carrer Jonclos und Carrer Port Primer zum strandparallelen Weg. Von dort über den markierten Dünenzugang zum mittleren Sandstrand. Die Karte zeigt den Einstiegsbereich des Fahrberichts.",
+            "hazards": "Böige ablandige Tramuntana, Hafenmole und Einfahrt im Südwesten, Badebereiche im Sommer.",
+            "local_rules": "In der Sommersaison durch die markierten Korridore der freigegebenen Zone ein- und ausfahren. Badezone freihalten.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "freeride"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/6/66/Platja_de_la_Rubina%2C_Castell%C3%B3_d%27Emp%C3%BAries.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Platja_de_la_Rubina,_Castell%C3%B3_d%27Emp%C3%BAries.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Joandrés",
+          "delivery": "hotlinked",
+          "width": 4028,
+          "height": 3021,
+          "focal": {
+            "x": 51,
+            "y": 55
+          },
+          "focal_mobile": {
+            "x": 51,
+            "y": 57
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:15:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://castelloempuriabrava.com/es/activitats/canales-y-playas/platja-la-rubina/",
+          "title": "La Rubina – Strandprofil",
+          "publisher": "Castelló d’Empúries",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Die Gemeinde bezeichnet den Strand als La Rubina in Castelló d’Empúries.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://castelloempuriabrava.com/es/activitats/canales-y-playas/platja-la-rubina/",
+          "title": "La Rubina – Strandprofil",
+          "publisher": "Castelló d’Empúries",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Amtliche Zuordnung zu Castelló d’Empúries an der Costa Brava.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://castelloempuriabrava.com/es/activitats/canales-y-playas/platja-la-rubina/",
+          "title": "La Rubina – Strandprofil",
+          "publisher": "Castelló d’Empúries",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Die Gemeinde führt eine Windsurfzone separat von der Kitezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://castelloempuriabrava.com/es/activitats/canales-y-playas/platja-la-rubina/",
+          "title": "La Rubina – Strandprofil",
+          "publisher": "Castelló d’Empúries",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Küstenstrand zwischen Grau und Empuriabrava im Golf von Roses.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.spain.info/es/playa/robina/",
+          "title": "La Robina – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "La Robina im spanischen Tourismusportal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/es/playa/robina/",
+          "title": "La Robina – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Sandiger Strand laut amtlichem Profil und Fahrbericht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/es/playa/robina/",
+          "title": "La Robina – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Toiletten in der Ausstattung aufgeführt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/es/playa/robina/",
+          "title": "La Robina – amtliches Strandprofil",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Duschen in der Ausstattung aufgeführt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Eigene Windsurf-Session mit glatter Wasseroberfläche bei ablandiger Tramuntana und Freeride-Fahrern.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Beobachtete Böigkeit, ablandige Tramuntana und Pier südwestlich des Einstiegs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Bericht dokumentiert Freeride bei Tramuntana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Redaktionelle Einstufung für die beschriebenen ablandigen und böigen Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Fahrbericht nennt die Zufahrt, den strandparallelen Weg und den mittleren Bereich mit Abstand zur Hafenmole.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Eingeschränkte Eignung wegen ablandiger, böiger Windlage und saisonaler Korridorpflicht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Ablandige Böen und Hafenmole, die bei der Session bewusst gemieden wurde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Fahrbericht und eigene Videoaufnahmen zeigen Freeride.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Bei der beschriebenen Tramuntana mit Böen und Abdriftrisiko für erfahrene Fahrer eingestuft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Der Fahrbericht beschreibt Parkflächen abseits des Strandes hinter der Düne.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.google.com/maps/d/kml?mid=1ouMR0s79Vl_OLaB0FUKAroh7V1w&forcekml=1",
+          "title": "Fahrbericht – KML mit Spotmarker",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Der eingebettete KML-Marker wurde direkt mit 3.1385708, 42.2512183 ausgelesen und liegt im sandigen Uferbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=3.134,42.248,3.148,42.2578&bboxSR=4326&imageSR=4326&size=900,630&format=jpg&f=image",
+          "title": "Luftbild – La Rubina",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Luftbildabgleich mit Sandstrand, getrenntem Landweg und Hafenmole südwestlich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.castello.cat/wp-content/uploads/2024/06/60.-Publicacio-BOPG-aprov.-definitiva.pdf#page=7",
+          "title": "Strandordnung, Art. 12–14",
+          "publisher": "Castelló d’Empúries",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Art. 12–14 regeln Sommerbetrieb, Badebereiche und markierte Korridore.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.castello.cat/wp-content/uploads/2024/06/60.-Publicacio-BOPG-aprov.-definitiva.pdf#page=7",
+          "title": "Strandordnung, Art. 12–14",
+          "publisher": "Castelló d’Empúries",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "In der Sommersaison nur in freigegebenen Korridoren und außerhalb der Badezone. Maßgeblich ist der genehmigte Saisonplan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Platja_de_la_Rubina,_Castell%C3%B3_d%27Emp%C3%BAries.jpg",
+          "title": "Platja de la Rubina – georeferenziertes Original und Lizenz",
+          "publisher": "Joandrés / Wikimedia Commons",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Standpunkt auf der südwestlichen Mole (42.247603, 3.134922), Blick längs über den Sandstrand Richtung Roses. Die Aufnahme zeigt das Revier. CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Eigene Windsurf-Session mit glatter Wasseroberfläche bei ablandiger Tramuntana und Freeride-Fahrern.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.waterwind.it/new/en/windsurfing/spots/spots-reviews/263-spain/371-empuriabrava-playa-de-la-rubina-costa-brava-spain.html",
+          "title": "Windsurfen in La Rubina – Fahrbericht",
+          "publisher": "Fabio Muriano / Waterwind",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Beobachtete Böigkeit, ablandige Tramuntana und Pier südwestlich des Einstiegs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.castello.cat/wp-content/uploads/2024/06/60.-Publicacio-BOPG-aprov.-definitiva.pdf#page=7",
+          "title": "Strandordnung, Art. 12–14",
+          "publisher": "Castelló d’Empúries",
+          "checked_at": "2026-12-03T22:15:00+01:00",
+          "note": "Art. 12–14 regeln Sommerbetrieb, Badebereiche und markierte Korridore.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

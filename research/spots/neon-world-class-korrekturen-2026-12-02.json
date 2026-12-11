@@ -1,0 +1,875 @@
+{
+  "scope": "46 veröffentlichte World-Class-Spots in Neon",
+  "date": "2026-12-02",
+  "state": "Redaktioneller Arbeitsstand. Patch-Entwürfe einzeln auf Widersprüche, Quellenbelege, Sicherheitsangaben und aktuelle Datensatzversion prüfen. Keine Datei für den Create-only-Importer. Medien über den Admin-Medienworkflow nach Sichtprüfung übernehmen. Nicht in Produktion geschrieben.",
+  "spots": [
+    {
+      "id": "80bced3b-3046-4e82-9bcb-972916e9498f",
+      "slug": "peniche-baleal",
+      "sources": [
+        "https://www.surfline.com/surf-report/baleal/5842041f4e65fad6a7708bc6/spot-guide"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Baleal umfasst unterschiedlich ausgerichtete Strandabschnitte. Lagide ist ein eigener Riffbreak mit anderem Wind- und Swellfenster. Entscheidend ist die gewählte Seite der Halbinsel."
+        }
+      },
+      "open": "Windrichtung je Strandseite verifizieren und gegebenenfalls getrennte Slots statt S/SW pflegen.",
+      "media": {
+        "action": "replace_with_located_image",
+        "source_page": "https://www.pexels.com/photo/waves-and-town-16180973/",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_do_Baleal%2C_Peniche.jpg",
+          "author": "CristianaBPGomes",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "Praia do Baleal, Peniche"
+        }
+      }
+    },
+    {
+      "id": "60b0c3b6-182c-47ce-9bbb-35853860e60d",
+      "slug": "tarifa-balneario",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Bei Levante kann der Wind böig und ablandig stehen; Felsen und harte Strukturen an den Strandrändern schaffen zusätzliche Gefahren. Bei starkem Levante ist Balneario ein anspruchsvoller Big-Air-Spot. Vor dem Start die freigegebene Kitezone, mögliche Sperrungen und die Rettungsmöglichkeiten vor Ort prüfen."
+        }
+      },
+      "open": "Konkrete Sperrtermine und Rettungsbetrieb lokal belegen.",
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://unsplash.com/photos/a-group-of-people-flying-kites-on-top-of-a-sandy-beach-nkk2-VEyrrc?utm_source=surfwinddata&utm_medium=referral"
+      }
+    },
+    {
+      "id": "ac782223-0fc3-46ca-af19-4faecf4cebc9",
+      "slug": "zeeland-brouwersdam",
+      "sources": [
+        "https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2023-35207/1/bijlage/exb-2023-35207.pdf#page=19"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Am Brouwersdam gibt es zwei Reviere. Das geschützte Grevelingenmeer ist ein Salzwassersee und bietet bei passenden Bedingungen Einsteigerbereiche. Auf der offenen Nordseeseite sind Brandung und Strömung stärker."
+        },
+        "level": [
+          "beginner",
+          "advanced",
+          "expert"
+        ],
+        "water_type": [
+          "sea",
+          "lake"
+        ]
+      },
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://www.pexels.com/photo/dynamic-kite-surfing-adventure-on-a-sunny-beach-28860322/"
+      }
+    },
+    {
+      "id": "38a9ab3e-1233-47b3-96ca-4eaf45b7176d",
+      "slug": "sardinia-capo-mannu",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Nordwestlicher Maestrale kann den Swell aufbauen. Östlicher Offshore-Wind kann die Surfbedingungen am Break ordnen. Swellrichtung und lokaler Wind sind getrennt zu beurteilen."
+        }
+      },
+      "media": {
+        "action": "replace",
+        "source_page": "https://www.pexels.com/photo/scenic-coastline-of-calvi-corse-france-36713722/",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Capo_Mannu_-_coast.jpg",
+          "author": "Hans Hillewaert",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "alt": "Capo Mannu, Sardinien"
+        }
+      }
+    },
+    {
+      "id": "75977a93-e90e-4a41-b15d-e12fd09b41d8",
+      "slug": "cascais-carcavelos",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Der Hauptstrand ist ein sandiger Beachbreak mit mehreren Peaks. Bei kleinem Swell gibt es Einsteigerbedingungen. Bei größerem Swell können die Peaks steil und kräftig werden."
+        }
+      },
+      "media": {
+        "action": "replace_with_located_image",
+        "source_page": "https://unsplash.com/photos/a-man-sitting-on-a-beach-next-to-a-surfboard-77sfoYp_40U?utm_source=surfwinddata&utm_medium=referral",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_de_Carcavelos.jpg",
+          "author": "ceiling",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "alt": "Praia de Carcavelos"
+        }
+      }
+    },
+    {
+      "id": "9100c3b9-1c6f-4181-902b-400314db0e5d",
+      "slug": "ericeira-coxos",
+      "sources": [
+        "https://ericeirawsr10.com/en/coxos-2/"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Der kräftige, hohle Reefbreak bricht über Fels und ist wegen flacher Stellen, lokaler Konkurrenz und dichtem Line-up vor allem für erfahrene Surfer anspruchsvoll. Flaches Riff und felsiger Einstieg. Ein- und Ausstieg vor der Session anhand von Tide und Swell prüfen. Der Break setzt Rifferfahrung voraus."
+        }
+      },
+      "media": {
+        "action": "replace",
+        "source_page": "https://www.pexels.com/photo/powerful-wave-surfing-in-scenic-basque-coastline-32520814/",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_dos_Coxos_-_Portugal_(7637122296).jpg",
+          "author": "Vitor Oliveira",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "alt": "Praia dos Coxos"
+        }
+      }
+    },
+    {
+      "id": "d6861d43-e1c2-474d-9479-a21771a5be82",
+      "slug": "fuerteventura-el-cotillo",
+      "sources": [
+        "https://www.fuerteventuraplayas.com/en/spot/cotillo-lagos/"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Der Wave-Spot liegt an der offenen Küste südlich des Orts. Die geschützten Cotillo Lagoons nördlich des Orts sind ein eigenes Revier mit anderen Bedingungen."
+        }
+      }
+    },
+    {
+      "id": "07f77153-2c79-45f2-95fd-13c02f7bb0f3",
+      "slug": "tenerife-el-medano",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Einer der windsichersten Spots Europas mit nahezu ganzjährigem, thermisch verstärktem Nordost-Passat. Mehrere Reviere: eine geschütztere Bucht für Fortgeschrittene und eine anspruchsvolle Wellenzone für Experten. Sitz mehrerer Schulen, nur wenige Minuten vom Flughafen. Bei starkem Wind schnell fordernd. Die geschützte Bucht, der Break an der Hafenmauer und El Cabezo sind unterschiedliche Einstiege. Angaben zu Niveau, Untergrund und Welle gelten jeweils für den gewählten Abschnitt."
+        }
+      },
+      "open": "Je Abschnitt Niveau und Untergrund vor struktureller Aufteilung belegen."
+    },
+    {
+      "id": "a38c88da-1830-4417-8e1e-e0a4cddcd239",
+      "slug": "fehmarn-wulfener-hals",
+      "sources": [
+        "https://surfen-sh.de/spots/wulfener-hals-10"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Das Wasser ist großteils sehr flach und der Spot beliebt; bei viel Betrieb teilen sich Anfänger, Kiter und Windsurfer den Raum. Im Burger Binnensee ist Kiten laut RIDE von April bis Oktober zwischen 10 und 18 Uhr gesperrt. In der Bucht auf markierte Felsen und Untiefen achten."
+        },
+        "level": [
+          "beginner",
+          "advanced"
+        ]
+      }
+    },
+    {
+      "id": "0b4f0150-ebbe-4d5f-aa6c-5d0bfffc9e07",
+      "slug": "cornwall-fistral",
+      "sources": [
+        "https://barrelmonkey.surf/beaches/fistral"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Der bekannteste Surfstrand Großbritanniens und Zentrum der englischen Surfkultur mit lebendiger Szene und vielen Schulen. Weiche Beachbreak-Wellen für Einsteiger und punchige Peaks für erfahrenere Surfer. Austragungsort der Boardmasters. Gut erschlossen mit voller Strandinfrastruktur. Bei kleinen Wellen und in geschützten Abschnitten eignet sich Fistral auch für Einsteiger. Kräftige, steile Peaks bei größerem Swell erfordern Erfahrung."
+        },
+        "level": [
+          "beginner",
+          "advanced"
+        ]
+      },
+      "media": {
+        "action": "replace",
+        "source_page": "https://www.pexels.com/photo/surfing-watergate-bay-cornwall-20870311/",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Fistral_Beach%2C_Newquay_-_geograph.org.uk_-_7412294.jpg",
+          "author": "Bryn Holmes",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "alt": "Fistral Beach, Newquay"
+        }
+      }
+    },
+    {
+      "id": "fa38b6b8-2562-4ad7-b885-c2b0795e635e",
+      "slug": "fuerteventura-flag-beach",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-14 20:57:04.495743+00:00",
+        "editorial": {
+          "safety_notice": "Bei Niedrigwasser können Felsen im Einstiegsbereich freiliegen; weiter draußen liegt ein Riff, und mehrere Wassersportgruppen teilen sich den Spot. Bei Niedrigwasser auf flache vulkanische Fels- und Riffplatten achten. Einstieg, Startzone und mögliche Unterstützung durch die Station vor Ort prüfen."
+        }
+      },
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://www.pexels.com/photo/people-launching-kites-on-a-sand-beach-18100025/"
+      }
+    },
+    {
+      "id": "52d94a36-1875-4fd4-8c8d-d05e10db838f",
+      "slug": "ericeira-foz-do-lizandro",
+      "sources": [
+        "https://ericeiratravel.com/en/surf/foz-do-lizandro/"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Der Beachbreak liegt an einer Flussmündung; bei mehr Swell können Strömungen und wechselnde Sandbänke problematisch werden. An der Flussmündung auf Strömung achten. Einsteiger wählen kleine Bedingungen abseits der Mündung und der kräftigeren Peaks."
+        }
+      }
+    },
+    {
+      "id": "5ffee534-7c7a-4b2f-ad57-bd2fd3d6f1b5",
+      "slug": "gold-fehmarn",
+      "patch_draft": {
+        "expected_updated_at": "2026-10-30 00:21:59.697227+00:00",
+        "editorial": {
+          "description": "Das weitläufige Stehrevier bietet ideale Bedingungen für entspannte Freeride-Sessions, erste Manöver und sportliches Flachwasserfahren. Durch die geringe Wassertiefe und den großen stehtiefen Bereich eignet sich der Spot besonders gut für Einsteiger und Aufsteiger, bietet aber auch erfahrenen Windsurfern viel Raum für Freestyle und schnelle Runs. Am besten funktioniert das Revier bei Windrichtungen mit westlichem Anteil, wobei Südwest bis Nordwest besonders gute Bedingungen bieten. Bei West- und Nordwestwind bleibt das Wasser durch die geschützte Lage meist angenehm flach, während bei kräftigem Südwestwind etwas mehr Chop entstehen kann. Gerade zum Üben von Wasserstarts, Halsen und anderen Manövern sind die Bedingungen hervorragend. Aufgrund der geringen Wassertiefe und möglicher Seegrasfelder kann eine Seegrasfinne je nach Jahreszeit sinnvoll sein. In der Hauptsaison kann es auf dem Wasser etwas voller werden, dafür sind Parkplatz und Strandzugang unkompliziert erreichbar. Insgesamt ist das Revier eine vielseitige Wahl für alle, die viel Platz, flaches Wasser und entspannte Surfbedingungen suchen. Stehtiefe Bereiche sind abhängig vom Wasserstand. Einstieg, Seegras und örtliche Zugangsregeln vor Ort prüfen."
+        }
+      },
+      "wind_draft": [
+        "SW",
+        "W",
+        "NW"
+      ],
+      "open": "SW–NW ist im aktuellen Text genannt. Unabhängige Quelle und lokale Zugangsregeln prüfen.",
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": null
+      }
+    },
+    {
+      "id": "b4af0556-8c64-476d-bb71-28e70e311706",
+      "slug": "kegnaes",
+      "patch_draft": {
+        "expected_updated_at": "2026-10-30 00:21:59.697227+00:00",
+        "editorial": {
+          "description": "Kegnæs ist eine kleine Halbinsel in Süd-Dänemark (nahe Sønderborg) mit mehreren Spots unterschiedlichen Charakters: Drejby/Hørup Hav bietet ein riesiges Flachwasser-Freestyle-Revier mit Stehtiefe bis weit hinaus, während Bredsten bei Ostwind einen Wellenspot mit bis zu 2m hohen, sauber brechenden Wellen liefert. Osterby ist eine wellenkleinere Alternative bei Südost-Wind, und am Drejet/Lillehav findet man ein sehr flaches, geschütztes Anfängerrevier ohne Strömung. Kegnæs bezeichnet mehrere Reviere. Drejet, Drejby, Bredsten und Østerby haben unterschiedliche Einstiege und Expositionen. Vor der Anfahrt den konkreten Abschnitt wählen."
+        }
+      },
+      "open": "Genauen Pin prüfen. Bestehende ID behalten und separate Wind-/Style-Angaben erst nach Zuordnung zu den einzelnen Einstiegen pflegen.",
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Kegn%C3%A6s_-_Drejet.jpg"
+      }
+    },
+    {
+      "id": "1895746e-b1ea-4e31-ae2b-53d5fd1fd84f",
+      "slug": "lemnos-keros",
+      "sources": [
+        "https://www.dpc-limnos.com/spot"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Ein weitläufiger Sandstrand mit türkisfarbenem, überwiegend flachem Wasser und sehr konstanten Windbedingungen. Der Meltemi sorgt besonders im Sommer häufig für zuverlässigen Wind und macht den Spot ideal zum Kitesurfen, Windsurfen und Wingfoilen. Je nach Strandabschnitt findet man spiegelglattes Flachwasser, Chop oder kleine Wellen. Große Stehbereiche und der sandige Untergrund bieten besonders gute Bedingungen für Einsteiger, während Fortgeschrittene viel Platz für Freestyle und schnelle Sessions haben. Insgesamt ein vielseitiger Spot für nahezu jedes Fahrlevel. Die geschützteren Bereiche eignen sich zur Schulung. Weiter draußen nehmen Wind und Kabbelwasser beziehungsweise Wellen zu."
+        },
+        "level": [
+          "beginner",
+          "advanced"
+        ]
+      },
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://www.pexels.com/photo/windsurfers-enjoying-sunny-day-on-blue-sea-33674560/"
+      }
+    },
+    {
+      "id": "aee835d5-1a70-47d5-ae4c-3cdce509841f",
+      "slug": "landes-la-graviere",
+      "sources": [
+        "https://guide-hossegor.fr/surf/spots/la-graviere/"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Ein kraftvoller Beachbreak mit schnellen, hohlen Wellen, der besonders für erfahrene Surfer interessant ist. Bei passendem Swell entstehen hier steile Take-offs und ausgeprägte Barrels, die den Spot technisch anspruchsvoll machen. Durch die ständig wechselnden Sandbänke können sich die Peaks und Bedingungen schnell verändern. Starke Strömungen und viel Druck in den Wellen erfordern gute Erfahrung und sichere Boardkontrolle. Bei guten Bedingungen zählt der Spot zu den spektakulärsten Surfbreaks der Atlantikküste. Sandbänke und aktueller Swell bestimmen das Tidefenster. Bei kräftiger Brandung ist dieser Beachbreak ein Revier für erfahrene Surfer."
+        },
+        "level": [
+          "advanced",
+          "expert"
+        ]
+      },
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://www.pexels.com/photo/a-person-with-a-surfboard-walking-on-the-beach-16061576/"
+      }
+    },
+    {
+      "id": "3bc0f5c0-db46-4bb1-b068-125ed14a4f83",
+      "slug": "laboe",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Vor dem Strand gibt es eine tiefe Rinne und Muschelbänke; draußen beginnt die stark befahrene Förde, während Südostwind ablandig sein kann. Wind relativ zum gewählten Einstieg prüfen. Bei ablandigem Wind besteht Abdriftgefahr. Schifffahrtsbereiche freihalten."
+        }
+      },
+      "open": "NE/SW und den gespeicherten S–W-Sektor anhand des konkreten Einstiegs auflösen. Bis dahin keine definitive Windrichtung aus dem Konflikt ableiten."
+    },
+    {
+      "id": "f1347d4b-dcd8-4608-933f-8c577236c990",
+      "slug": "clare-lahinch",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Es gibt dauerhafte und tideabhängige Rips sowie weitere Strömungen am Flussauslauf; bei hoher Tide kann Wasser Surfer auf die Felsen drücken. Bei Hochwasser kann der Zugang am Strand schmal werden. An der Ufermauer auf reflektierte Wellen und bei größerem Swell auf kräftige Strömung achten."
+        }
+      },
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": null
+      }
+    },
+    {
+      "id": "cb98c5bb-9595-43a2-b6e1-de570bbd7886",
+      "slug": "languedoc-leucate",
+      "sources": [
+        "https://www.tourisme-leucate.com/app/uploads/leucate/2026/05/Carte-des-spots-leucate-2026-27.pdf#page=1"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Leucate ist ein Revier mit mehreren Einstiegen. Der Étang und die offene Mittelmeerküste bieten unterschiedliche Bedingungen. Die Tramontane kann auf der Meerseite ablandig wehen. Den Einstieg anhand der offiziellen Spotkarte wählen."
+        }
+      },
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://www.pexels.com/photo/rocky-coastline-and-sea-with-islands-13180994/"
+      }
+    },
+    {
+      "id": "bc2331bb-1f66-4c18-ad7f-5d85b23deafb",
+      "slug": "sicily-lo-stagnone",
+      "sources": [
+        "https://www.dpc-sicily.com/it/spot"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Die Lagune ist stellenweise extrem flach, sodass Finnen oder Boards aufsetzen können; Fähren, Bojen und volle Schulbereiche erhöhen das Kollisionsrisiko. Die Lagune ist vielerorts sehr flach. Vor dem Foilen ausreichende Wassertiefe und den Verlauf der Flachwasserbereiche prüfen."
+        }
+      },
+      "wind_draft": [
+        "NW",
+        "NE",
+        "SE"
+      ],
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://commons.wikimedia.org/wiki/File:San_Pantaleo_(island)_01.jpg"
+      }
+    },
+    {
+      "id": "531b6453-819f-440e-821c-d8df162b876d",
+      "slug": "fuerteventura-majanicho",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Die geschützte Bucht an der Nordküste Fuerteventuras bietet einen abwechslungsreichen Reef- und Pointbreak mit langen, überwiegend nach rechts laufenden Wellen. Besonders bei Nord- bis Nordwest-Swell entstehen saubere Wellenlinien, die entlang des vulkanischen Riffs weit in die Bucht hineinlaufen können. Bei kleineren Bedingungen brechen die Wellen vergleichsweise weich und eignen sich auch für Aufsteiger, Longboards und größere Boards, während kräftiger Swell deutlich anspruchsvollere und schnellere Sections entstehen lässt. Südliche bis südöstliche Winde sorgen für die saubersten Offshore-Bedingungen und eine geordnete Wasseroberfläche. Der Take-off liegt teilweise weit draußen, sodass mit einem längeren Paddle-out gerechnet werden muss. Unter Wasser besteht der Untergrund überwiegend aus scharfkantigem Lavagestein, weshalb besonders bei niedrigem Wasserstand und an den flachen Riffbereichen Vorsicht geboten ist. An guten Tagen kann das Line-up recht voll werden, da der Spot durch seine langen und kontrollierbaren Wellen bei unterschiedlichen Fahrlevels beliebt ist. Insgesamt verbindet das Revier lange Rides, zuverlässigen Atlantikswell und die raue Vulkanlandschaft der Nordküste Fuerteventuras zu einem charakteristischen Kanaren-Spot. Innenbucht und außen liegender Break reagieren unterschiedlich auf Wind und Swell. Einstieg und die für den gewählten Break passende Windrichtung vor Ort prüfen."
+        }
+      },
+      "open": "Für Inside und Outside widersprechen sich Windquellen. E als alleinigen Bestwert neu bewerten, sobald der genaue Break und die Richtungen belegt sind."
+    },
+    {
+      "id": "b2929828-877f-4017-b000-aef89b65329d",
+      "slug": "fuerteventura-matas-bay",
+      "sources": [
+        "https://www.thekitemag.com/videos/top-4-kitesurf-spots-south-of-fuerteventura-matas-blancas/"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Die Bucht ist flach und meist ruhig; zu beachten sind die wechselnde Wassertiefe und teils kräftiger Wind. Der Wind kann schräg ablandig bis ablandig wehen. Ohne bestätigten, aktiven Rettungsdienst hier bei ablandigem Wind nicht kiten. Windstärke und Wassertiefe vor dem Start prüfen."
+        }
+      },
+      "media": {
+        "action": "hide_wrong_image_pending_replacement",
+        "source_page": "https://www.pexels.com/photo/kitesurfer-on-a-tranquil-beach-in-peru-37930621/"
+      }
+    },
+    {
+      "id": "60572156-921c-44d8-b6db-3a9b1d48ab4f",
+      "slug": "naxos-mikri-vigla",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Die weitläufige Bucht an der Westküste von Naxos gehört zu den bekanntesten Windsurf- und Kitesurfspots der Insel und profitiert besonders vom kräftigen Meltemi. Der nördliche Wind wird lokal zusätzlich verstärkt und sorgt vor allem in den Sommermonaten für sehr zuverlässige und sportliche Bedingungen. Am Einstieg weht der Wind meist sideshore bis side-onshore, wodurch das Revier trotz der teilweise kräftigen Bedingungen vergleichsweise unkompliziert zu fahren ist. In Ufernähe bleibt das Wasser häufig etwas ruhiger, während weiter draußen kleiner Chop und bei stärkerem Wind auch laufende Wellen entstehen können. Dadurch eignet sich der Spot sowohl für Freerider und Aufsteiger als auch für erfahrene Fahrer, die kräftigen Wind und etwas bewegteres Wasser suchen. Der lange Sandstrand bietet grundsätzlich viel Platz zum Auf- und Abbauen, kann in der Hochsaison jedoch durch Windsurfer, Kiter und Badegäste deutlich voller werden. Felsige Bereiche an den Rändern der Bucht sollten besonders bei stärkerem Wind und in Lee im Blick behalten werden. Surfcenter, Verleih, Restaurants und Unterkünfte in unmittelbarer Umgebung sorgen für eine sehr gute Infrastruktur. Insgesamt verbindet das Revier zuverlässigen Starkwind, vielseitige Wasserbedingungen und die typische Atmosphäre eines griechischen Meltemi-Spots. Schulung und Starkwindsessions stellen unterschiedliche Anforderungen. Einsteiger sollten geeignete Bedingungen und die ausgewiesenen Bereiche mit einer örtlichen Schule abstimmen."
+        }
+      }
+    },
+    {
+      "id": "163ec991-b1b9-4cc7-bfeb-379b1903714a",
+      "slug": "basque-mundaka",
+      "sources": [
+        "https://tourism.euskadi.eus/webtur00-content/en/contenidos/informacion/playas_euskadi/en_playas/mundaka-ficha2.html"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Die lange Linkswelle bricht über der Sandbank an der Mündung des Oka. Niedriger Wasserstand, Nordwest-Swell und Wind aus Süd bis Südwest können die Welle begünstigen. Die Form der Sandbank verändert sich.",
+          "tide": "low"
+        }
+      },
+      "media": {
+        "action": "replace",
+        "source_page": "https://www.pexels.com/photo/scenic-aerial-view-of-suances-beach-spain-31069539/",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Mundaka_surf_txapelketa.jpg",
+          "author": "Telle",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "alt": "Surfwettbewerb in Mundaka"
+        }
+      }
+    },
+    {
+      "id": "16d28aec-074f-4ba4-b96e-d9ad2aa4ed8c",
+      "slug": "neretva-delta",
+      "patch_draft": {
+        "expected_updated_at": "2026-10-30 00:21:59.697227+00:00",
+        "editorial": {
+          "safety_notice": "An der Flussmündung gibt es Strömung und nahen Schiffsverkehr; das Wasser ist stellenweise so flach, dass Finnen aufsetzen können. Lagunenbereich und Flussmündung unterscheiden sich. An der Mündung auf Strömung und Schiffsverkehr achten. Lokale Einstiege und erlaubte Bereiche vorab klären."
+        }
+      },
+      "open": "Keine Windrichtungen ergänzen, bevor Mündung und Laguna Parila eindeutig zugeordnet und lokal belegt sind."
+    },
+    {
+      "id": "bf423851-525d-4bc5-aeb4-a8e731426895",
+      "slug": "sardinia-poetto",
+      "sources": [
+        "https://kiteinsider.com/spots/poetto-cagliari-italy"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Der lange Stadtstrand ist besonders im Sommer und an Wochenenden stark besucht; bei kräftigem Swell werden die Wellen deutlich anspruchsvoller. Starker Ost- bis Südostwind und Brandung erhöhen die Anforderungen. In der Badesaison vor dem Start die aktuelle Kite-Zonierung und örtliche Beschilderung prüfen."
+        },
+        "level": [
+          "beginner",
+          "advanced"
+        ]
+      },
+      "open": "Aktuelle behördliche Badezeitregel und Zone prüfen. Keine allgemeine 30-kn-Schwelle publizieren."
+    },
+    {
+      "id": "edf75fb7-d762-403f-97fc-615393fbc604",
+      "slug": "sardinia-porto-pollo",
+      "sources": [
+        "https://procenter.it/en/meteo/"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Die beiden Buchten im Norden Sardiniens bieten auf engem Raum sehr unterschiedliche Bedingungen und machen das Revier besonders vielseitig. Vor allem der Mistral aus Nordwest sorgt für kräftigen und zuverlässigen Wind, der durch die umliegende Landschaft und die Lage an der Meerenge zusätzlich beschleunigt werden kann. Auf der geschützten Seite bleibt das Wasser meist angenehm flach und bietet hervorragende Voraussetzungen für Einsteiger, Freerider und Freestyler. Auf der gegenüberliegenden Seite entsteht dagegen mehr Chop, sodass erfahrene Windsurfer gute Bedingungen für schnelle Runs und Bump-and-Jump-Sessions finden. Morgens ist der Wind häufig etwas schwächer, während er im Tagesverlauf deutlich zulegen kann. Der überwiegend sandige Einstieg ist unkompliziert, an den Rändern des Reviers sollte jedoch auf flache Stellen und einzelne Felsen geachtet werden. Mehrere Surfcenter und Verleihstationen sorgen direkt am Wasser für eine sehr gute Infrastruktur, wobei es während der Hochsaison entsprechend belebt werden kann. Insgesamt verbindet das Revier starken Wind, abwechslungsreiche Wasserbedingungen und die beeindruckende Küstenlandschaft Nordsardiniens zu einem der bekanntesten Windsurfspots der Insel. Die beiden Buchten reagieren unterschiedlich auf den Wind. Bei schwächerem Morgenwind sind Schulungsbedingungen möglich. Mit stärkerem Nachmittagswind steigen die Anforderungen."
+        }
+      }
+    },
+    {
+      "id": "4a36ac75-cf68-4101-835f-36c17cddf8f2",
+      "slug": "paros-pounda",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Der Meltemi wird im Kanal oft sehr stark; dazu kommen mögliche Strömungen, Fährverkehr und volle Startzonen im Sommer. Die Kitezone bei Pounta auf Paros liegt nahe der Fährverbindung nach Antiparos. Das Fährfahrwasser freihalten und den vorgesehenen Einstieg vor Ort prüfen."
+        }
+      },
+      "open": "Exakte Kitezone und gebräuchliche lokale Namensform prüfen; öffentliche Slug beibehalten.",
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://commons.wikimedia.org/wiki/File:Paros_-_panoramio_-_brunobarbato_(17).jpg"
+      }
+    },
+    {
+      "id": "1271f927-1d64-4ea8-8214-6e32ed06a91c",
+      "slug": "gran-canaria-pozo-izquierdo",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Das offene Revier an der Südostküste Gran Canarias zählt zu den bekanntesten Wave-Spots der Windsurfwelt und ist für kräftigen Wind und anspruchsvolle Bedingungen bekannt. Besonders in den Sommermonaten sorgt der Nordostpassat nahezu täglich für starken Wind, der entlang der Küste zusätzlich beschleunigt wird. Der Wind kommt meist von links side- bis side-onshore und bietet hervorragende Voraussetzungen für hohe Sprünge, schnelle Turns und sportliche Wave-Sessions. Je nach Swell entstehen kurze, kraftvolle Wellen und ausgeprägter Chop, wodurch das Revier vor allem erfahrene Windsurfer anspricht. Der Einstieg erfolgt über einen steinigen Strand und kann bei höherem Wasserstand und stärkerem Shorebreak deutlich anspruchsvoller werden. Strömung, böiger Starkwind und teilweise scharfkantiger Felsuntergrund verlangen eine sichere Fahrtechnik und gute Materialkontrolle. Direkt am Spot befinden sich Windsurfcenter, Verleihmöglichkeiten und weitere Infrastruktur, sodass auch längere Trainingsaufenthalte unkompliziert möglich sind. Insgesamt verbindet das Revier außergewöhnlich zuverlässigen Starkwind mit technisch anspruchsvollen Wave-Bedingungen und einer einzigartigen Atmosphäre, die seit Jahren einige der besten Windsurfer der Welt anzieht. Der Einstieg ist steinig und teilweise kiesig. Dieser Uferabschnitt und der felsige Untergrund am Wavebreak stellen unterschiedliche Anforderungen."
+        }
+      },
+      "open": "Untergrund am Break getrennt vom Einstieg prüfen, bevor das strukturierte Feld geändert wird."
+    },
+    {
+      "id": "9f588c34-1726-4076-91e0-ef9b2d63f43e",
+      "slug": "sintra-praia-grande",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Der breite, offene Sandstrand an der Küste von Sintra zählt zu den konstantesten Surfspots der Region und nimmt durch seine exponierte Lage zuverlässig Atlantikswell auf. Entlang des Strandes entstehen je nach Sandbank mehrere Peaks mit links- und rechtslaufenden Wellen, die sich in Charakter und Größe deutlich unterscheiden können. Bei kleineren Bedingungen finden auch Einsteiger und Aufsteiger geeignete Bereiche, während größere West- und Nordwest-Swells kräftige, schnelle und teilweise hohle Wellen für erfahrene Surfer erzeugen. Besonders gut funktioniert das Revier bei östlichen Offshore-Winden, die für saubere Wellenflächen und geordnete Lines sorgen. Niedrige bis mittlere Tide bietet häufig die besten Bedingungen, während bei Hochwasser stellenweise ein kräftiger Shorebreak entstehen kann. Bei größerem Swell bilden sich zudem starke Strömungen, die den Paddle-out deutlich anspruchsvoller machen. Parkplätze, Surfschulen, Restaurants und weitere Infrastruktur befinden sich direkt am Strand und sorgen für einen unkomplizierten Zugang zum Spot. Insgesamt verbindet das Revier hohe Wellensicherheit, abwechslungsreiche Beachbreak-Peaks und die markante Küstenlandschaft von Sintra zu einem vielseitigen Surfspot für unterschiedliche Fahrlevel. Einsteigerbedingungen gibt es nur bei kleinem, überschaubarem Swell und passendem Abschnitt. Kräftigere Peaks sind erfahrenen Surfern vorbehalten."
+        },
+        "level": [
+          "beginner",
+          "advanced"
+        ]
+      },
+      "media": {
+        "action": "replace",
+        "source_page": "https://www.pexels.com/photo/cliff-at-sandy-ursa-beach-20230669/",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_Grande_Sintra.jpg",
+          "author": "Morganaca",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "Praia Grande do Rodízio, Sintra"
+        }
+      }
+    },
+    {
+      "id": "8f8c7877-d105-4be8-91b5-9818d5721579",
+      "slug": "cascais-guincho",
+      "sources": [
+        "https://www.cascais.pt/node/160",
+        "https://www.kitesurfing.pt/spot-guincho.html"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Guincho ist ein exponierter Wavespot für Wind- und Kitesurfer. West- bis Nordwestwind kann fahrbare Side-onshore-Bedingungen bringen. Mit kräftiger Brandung und böigem Wind steigt der Anspruch deutlich."
+        }
+      },
+      "wind_draft": [
+        "W",
+        "NW"
+      ],
+      "open": "Bestwind und nutzbaren Windsektor für die eingetragenen Windsportarten gemeinsam prüfen. E/SE ist Offshore für Surf und darf nicht als Kite-/Windsurfempfehlung stehen."
+    },
+    {
+      "id": "d817c292-b22e-4472-86c7-93aa5d54230a",
+      "slug": "nazare-praia-do-norte",
+      "sources": [
+        "https://www.visitportugal.com/en/content/praia-do-norte-nazare"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Die verstärkten Riesenwellen und die raue Küste machen den Spot selbst für erfahrene Big-Wave-Surfer extrem anspruchsvoll. Bei Big-Wave-Swell gehören Sessions ausschließlich in die Hände sehr erfahrener Teams mit Rettungsplanung. Auch am Ufer Abstand zur Brandung halten und amtliche Absperrungen beachten."
+        }
+      },
+      "media": {
+        "action": "replace_with_located_image",
+        "source_page": "https://www.pexels.com/photo/crashing-sea-wave-4766654/",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_Do_Norte_Nazar%C3%A9_High_Waves_(205617995).jpeg",
+          "author": "Luis Ascenso",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "alt": "Hohe Wellen an der Praia do Norte in Nazaré"
+        }
+      }
+    },
+    {
+      "id": "acb9ea3d-0c15-4380-b7c2-641d0e77082e",
+      "slug": "rhodes-prasonisi",
+      "sources": [
+        "https://www.ventosurf.com/en/spot/rhodos-prasonisi"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Die besondere Lage an der Südspitze von Rhodos macht das Revier zu einem der vielseitigsten Windsurfspots Griechenlands. Durch die schmale Landzunge entstehen auf beiden Seiten deutlich unterschiedliche Bedingungen, sodass Flachwasser und Welle nur wenige Meter voneinander entfernt liegen. Auf der geschützteren Seite bleibt das Wasser meist relativ glatt und bietet sehr gute Voraussetzungen für Freeride, Freestyle und Manövertraining. Auf der offenen Seite sorgen stärkerer Chop und je nach Swell auch kräftigere Wellen für sportlichere Bedingungen und abwechslungsreiche Wave-Sessions. Besonders in den Sommermonaten bringt der Meltemi regelmäßig starken und zuverlässigen Wind, der durch die lokale Topografie zusätzlich beschleunigt werden kann. Der breite Sandstrand ermöglicht einen unkomplizierten Einstieg und bietet viel Platz zum Aufriggen, kann in der Hauptsaison jedoch entsprechend belebt sein. Anfänger finden bei moderatem Wind geeignete Bereiche, während die offene Seite vor allem erfahrene Windsurfer anspricht. Insgesamt verbindet das Revier zuverlässigen Wind, sehr unterschiedliche Wasserbedingungen und eine außergewöhnliche Landschaft zu einem der markantesten Windsurfspots der Ägäis. Bei Nord- bis Nordwestwind bietet die Landzunge auf der geschützteren Seite Flachwasser und auf der exponierten Seite Wellen. Schulung findet unter passenden Bedingungen auf der geschützten Seite statt."
+        },
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein",
+          "welle_gross"
+        ]
+      },
+      "wind_draft": [
+        "N",
+        "NW"
+      ]
+    },
+    {
+      "id": "a9b99380-a16a-4469-ad93-0758fb0973d1",
+      "slug": "kos-psalidi",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Die offene Lage an der Nordostküste von Kos sorgt für besonders zuverlässige Windbedingungen und macht das Revier zu einem der bekanntesten Windsurfspots der Insel. Vor allem in den Sommermonaten bringt der Meltemi regelmäßig kräftigen Wind, der durch die Lage zwischen Kos und dem türkischen Festland zusätzlich verstärkt werden kann. Am Vormittag sind Wind und Wasser häufig noch etwas ruhiger, während die Bedingungen im Laufe des Tages zunehmend sportlicher werden. Der Wind kommt meist von links sideshore bis leicht ablandig und sorgt weiter draußen für moderaten Chop und kleinere Windwellen. Dadurch bietet das Revier sehr gute Bedingungen für Freerider und Aufsteiger, während erfahrene Windsurfer bei stärkerem Wind auch gute Möglichkeiten für Bump-and-Jump-Sessions finden. Der Einstieg über den Kiesstrand ist grundsätzlich unkompliziert, allerdings wird das Wasser relativ schnell tief und bietet nur einen kleinen Stehbereich. Direkt am Strand befinden sich Surfcenter mit Verleih und Kursangeboten, sodass die Infrastruktur für einen Windsurfurlaub sehr gut geeignet ist. Insgesamt verbindet das Revier zuverlässigen Meltemi, viel Platz auf dem Wasser und abwechslungsreiche Bedingungen für unterschiedliche Fahrlevel. Der Einstieg ist kiesig und steinig. Bei zunehmendem Meltemi und Kabbelwasser steigen die Anforderungen."
+        },
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "bottom_type": [
+          "rock"
+        ]
+      }
+    },
+    {
+      "id": "77b414a2-d224-4fdf-aba7-075eb8cc0b99",
+      "slug": "punta-trettu",
+      "sources": [
+        "https://www.kitevillagesardegna.com/punta-trettu"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-10-30 00:21:59.697227+00:00",
+        "editorial": {
+          "safety_notice": "Boote queren den Hafenkanal; außerdem gibt es Fischernetze und Pfähle im Wasser, und Teile der Uferzone sind für Kites gesperrt. Schulungszone und Zone für selbstständige Fahrer beachten. Fahrwasser und ausgelegte Fischernetze freihalten. Vor dem Start die aktuelle Zonierung bei der Station prüfen."
+        },
+        "best_wind_directions": [
+          "NW",
+          "SE"
+        ]
+      },
+      "open": "Aktuelle Zeitgrenzen und Netzpositionen vor einer datierten Regel lokal verifizieren.",
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": null
+      }
+    },
+    {
+      "id": "e8cb8e14-c8a1-455f-b46b-f3d568e5db08",
+      "slug": "ericeira-ribeira-dilhas",
+      "sources": [
+        "https://www.cm-mafra.pt/cmmafra/uploads/writer_file/document/3509/booklet_ing.pdf#page=23"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Die geschützte Bucht nördlich von Ericeira beherbergt einen der bekanntesten und konstantesten Right-Hand-Reefbreaks Portugals. Besonders bei Nordwest-Swell entstehen lange, sauber laufende Wellen, die über das mit Sand bedeckte Riff teilweise mehr als 200 Meter weit brechen können. Die Welle bietet mehrere Sections und wechselt zwischen offenen, gut surfbaren Wänden und schnelleren Passagen, wodurch sie besonders für Aufsteiger und erfahrene Surfer interessant ist. Bei kleinerem Swell sind die Bedingungen vergleichsweise zugänglich, während größere Swells deutlich kraftvollere und anspruchsvollere Wellen entstehen lassen. Östliche bis südöstliche Winde sorgen für die saubersten Offshore-Bedingungen, wobei der Spot über einen breiten Tidenbereich funktionieren kann. Der Einstieg erfolgt über den südlichen Teil der Bucht und ermöglicht meist einen relativ unkomplizierten Paddle-out um das Line-up herum. Durch die hohe Wellenqualität und die Nähe zu Ericeira kann es an guten Tagen allerdings sehr voll werden. Insgesamt verbindet das Revier lange Rides, hohe Wellensicherheit und eine beeindruckende Felsküste zu einem der charakteristischsten Surfspots der Ericeira World Surfing Reserve. Tide und Swell wirken je nach Peak unterschiedlich. Mittlerer Wasserstand ist ein Richtwert für die Spotwahl."
+        }
+      },
+      "open": "Tidefeld nur nach Nachweis für den exakten Peak ändern.",
+      "media": {
+        "action": "replace_with_located_image",
+        "source_page": "https://unsplash.com/photos/a-person-riding-a-surfboard-on-a-wave-in-the-ocean-wjegITGZtH0?utm_source=surfwinddata&utm_medium=referral",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Ribeira_d'Ilhas.jpg",
+          "author": "Henriquehsantos",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "Praia de Ribeira d’Ilhas"
+        }
+      }
+    },
+    {
+      "id": "a8436f25-9567-48d8-b183-f010e70eaec7",
+      "slug": "asturias-rodiles",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Bei guten Bedingungen drängen sich viele Surfer auf engem Raum; an der Flussmündung können starke Strömungen auftreten. Am Mündungsbreak können kräftige Strömungen entstehen. Sandbank, Tide und Swell vor dem Einstieg prüfen. Der enge Take-off erfordert Erfahrung."
+        }
+      },
+      "media": {
+        "action": "replace",
+        "source_page": "https://unsplash.com/photos/people-in-sea-during-daytime-ibeKWxHvems?utm_source=surfwinddata&utm_medium=referral",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playa_de_Rodiles_y_R%C3%ADa_de_Villaviciosa_desde_el_Monte_Rodiles_en_Asturias.jpg",
+          "author": "Bermiego",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "alt": "Playa de Rodiles und Mündung der Ría de Villaviciosa"
+        }
+      }
+    },
+    {
+      "id": "639c1e58-4c70-4c1f-8679-e409ca5ade72",
+      "slug": "r-m-bilstrand",
+      "sources": [
+        "https://naturstyrelsen.dk/find-et-naturomraade/naturguider/sydvestjylland/roemoe/praktisk"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-10-30 00:21:59.697227+00:00",
+        "editorial": {
+          "safety_notice": "Strömung und Gezeiten sind zu beachten, besonders bei ablaufendem Wasser; bei Materialproblemen kann die offene See zum Risiko werden. Kiten und Windsurfen sind auf den ausgewiesenen Abschnitt bei Lakolk beschränkt. Tide, Strandzufahrt und Fahrzeugverkehr beachten."
+        }
+      },
+      "wind_draft": [
+        "S",
+        "SW",
+        "NW"
+      ],
+      "open": "S/SW/NW aus dem vorhandenen Text sind keine unabhängig belegte Empfehlung. Genaue Zonengrenze/Kilometerangabe amtlich prüfen.",
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://www.pexels.com/photo/beach-on-sea-shore-26771997/"
+      }
+    },
+    {
+      "id": "e0ac4e9b-ee0e-4714-8cef-f82b50474634",
+      "slug": "cantabria-somo",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Der weitläufige Sandstrand östlich von Santander gehört zu den bekanntesten Surfspots Nordspaniens und bietet durch seine offene Lage sehr zuverlässige Atlantikwellen. Entlang des mehrere Kilometer langen Strandes entstehen zahlreiche Beachbreak-Peaks, deren Qualität sich je nach Sandbank, Swell und Tide immer wieder verändert. Bei kleinerem Swell finden auch Einsteiger und Aufsteiger gut zugängliche Bedingungen, während größere Nord- und Nordwest-Swells kraftvolle Wellen für erfahrene Surfer bringen. Besonders bei südlichen Winden entstehen saubere Offshore-Bedingungen und gut geordnete Wellenlinien. Durch die vielen Peaks verteilt sich das Line-up meist besser als an klassischen Reefbreaks, auch wenn es an guten Tagen in den zentralen Bereichen deutlich voller werden kann. Je nach Tide können die Wellen von eher weich und kontrolliert bis schnell, steil und teilweise hohl brechen. Zahlreiche Surfschulen, Verleihe, Unterkünfte und Restaurants sorgen direkt im Ort für eine hervorragend ausgebaute Surf-Infrastruktur. Insgesamt verbindet das Revier konstante Wellen, viel Platz und abwechslungsreiche Bedingungen mit der entspannten Surfkultur der kantabrischen Atlantikküste. Die Beschreibung bezieht sich auf Wellenreiten. Kleine Wellen eignen sich für den Einstieg, bei größerem Swell werden einzelne Peaks deutlich anspruchsvoller."
+        },
+        "level": [
+          "beginner",
+          "advanced"
+        ]
+      },
+      "open": "Kite/Windsurf für den konkreten Strand und Bereich überprüfen; bei fehlender Bestätigung aus sportartspezifischen Empfehlungen ausnehmen.",
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": null
+      }
+    },
+    {
+      "id": "c24cca3c-3cf1-4bf9-af59-9453b7264265",
+      "slug": "peniche-supertubos",
+      "sources": [
+        "https://apambiente.pt/sites/default/files/_SNIAMB_A_APA/Comunicacao/Epoca_balnear/PerfisAB/ARH_TejoOeste/PerfisAguasBalneares/PENICHE/MedaoSupertubos_PTCF2K.pdf#page=2"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Supertubos, auch Praia do Medão, liegt bei Peniche. Der Strand ist für ausgeprägte Tubewellen bekannt, bei Surfern aus aller Welt beliebt und Austragungsort einer Veranstaltung der World Surf League. Welche Bedingungen vor Ort tatsächlich herrschen, hängt vom aktuellen Swell, Wind und Wasserstand ab. Die World-Class-Einstufung bezieht sich auf den kraftvollen Beachbreak zum Wellenreiten. Bei kräftigem Swell erfordern die steilen, hohlen Wellen Expertenniveau."
+        },
+        "level": [
+          "advanced",
+          "expert"
+        ]
+      },
+      "open": "Kitesurf separat für den exakten Strand belegen, bevor die Sportliste geändert wird.",
+      "media": {
+        "action": "replace_with_located_image",
+        "source_page": "https://unsplash.com/photos/grayscale-photo-of-woman-sitting-on-beach-vsa7iXLQ83A?utm_source=surfwinddata&utm_medium=referral",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_do_Med%C3%A3o_Supertubos_-_Portugal_(300072777).jpg",
+          "author": "Vitor Oliveira",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "alt": "Praia do Medão / Supertubos"
+        }
+      }
+    },
+    {
+      "id": "5db4574a-3829-494c-b317-bffc2e9665e7",
+      "slug": "ericeira-sao-lourenco",
+      "sources": [
+        "https://ericeirawsr10.com/en/sao-lourenco-2/"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Die weitläufige Bucht nördlich von Ericeira beherbergt einen kraftvollen Reefbreak, der besonders bei größeren Atlantikswells sein volles Potenzial zeigt. Die Hauptwelle bricht weit draußen über einem felsigen Plateau und läuft überwiegend als lange, schnelle Rechte mit mehreren unterschiedlichen Sections. Besonders gut funktioniert das Revier bei Nord- bis Nordwest-Swell in Kombination mit östlichem Offshore-Wind und mittlerem Wasserstand. Schon bei moderater Größe besitzt die Welle viel Druck und verlangt einen sicheren Take-off sowie eine gute Positionierung im Line-up. Bei größeren Swells entstehen kraftvolle, teilweise hohle Abschnitte und deutlich anspruchsvollere Bedingungen, die vor allem erfahrene Surfer ansprechen. Der lange Paddle-out, mögliche Strömungen und der felsige Untergrund machen den Spot weniger geeignet für Einsteiger. In der geschützten Bucht finden sich je nach Sandbank und Swell gelegentlich auch kleinere und etwas zugänglichere Wellen. Insgesamt verbindet das Revier kraftvolle Atlantikwellen, lange Rides und eine beeindruckende Küstenkulisse zu einem der markantesten Surfspots der Region Ericeira. Das Weltsurfreservat empfiehlt mittleren Wasserstand. Brandung und flache Felsbereiche erfordern je nach Swell Erfahrung.",
+          "tide": "mid"
+        }
+      },
+      "media": {
+        "action": "replace_with_located_image",
+        "source_page": "https://www.pexels.com/photo/sunset-in-ericeira-portugal-27401294/",
+        "replacement": {
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_de_S%C3%A3o_Louren%C3%A7o_-_Portugal_(53512772862).jpg",
+          "author": "Vitor Oliveira",
+          "license": "CC BY-SA 2.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+          "alt": "Praia de São Lourenço"
+        }
+      }
+    },
+    {
+      "id": "e480c40a-42b8-4486-a810-4a4c50ffa624",
+      "slug": "donegal-bundoran-peak",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "safety_notice": "Scharfe Riffkanten, Rinnen und Felsen im Inneren sowie längere Hold-downs treffen auf ein sehr volles Line-up. Das flache Riff und kräftige Wellen lassen bei Stürzen wenig Raum. Der Peak verlangt Rifferfahrung und ist bei größerem Swell ein Expertenrevier."
+        },
+        "level": [
+          "advanced",
+          "expert"
+        ]
+      },
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": null
+      }
+    },
+    {
+      "id": "736f4f1a-0f54-4cd4-a29e-878cd513c058",
+      "slug": "caithness-thurso-east",
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Das felsige Revier an der Nordküste Schottlands zählt zu den bekanntesten und hochwertigsten Reefbreaks Europas. Die Welle läuft als kraftvolle Rechte über ein flaches, mit Kelp bewachsenes Steinriff und kann bei passenden Bedingungen lange, schnelle und sehr hohle Sections bilden. Besonders gut funktioniert der Spot bei West- bis Nordwest-Swell in Verbindung mit südöstlichem Offshore-Wind. Je nach Swellrichtung verändert sich der Charakter deutlich: Mehr Westanteil sorgt häufig für hohlere Barrels, während nördlicher Swell längere, offenere Wände entstehen lässt. Die Welle funktioniert über einen relativ breiten Tidenbereich, zeigt ihre beste Form jedoch meist rund um mittlere Tide. Durch das flache Riff, starke Strömungen und den konzentrierten Take-off richtet sich das Revier ausschließlich an erfahrene Surfer. In Herbst und Winter treffen besonders regelmäßig kräftige Swells auf die Küste, gleichzeitig sind Wassertemperaturen und Wetterbedingungen entsprechend anspruchsvoll. Insgesamt verbindet das Revier lange, kraftvolle Rechte, technisch anspruchsvolles Surfen und die raue Landschaft der schottischen Nordküste zu einem außergewöhnlichen Cold-Water-Spot. Die World-Class-Einstufung bezieht sich auf den rechten Riffbreak zum Wellenreiten. Die kraftvolle Welle über flachem Riff verlangt Erfahrung und bei kräftigem Swell Expertenniveau."
+        },
+        "level": [
+          "advanced",
+          "expert"
+        ]
+      },
+      "open": "S/SW im Datenfeld und SE im Text abgleichen. Kite-, Windsurf-, Wing- und zugehörige Style-Zuordnungen erst nach Prüfung der konkreten Riffwelle freigeben oder entfernen.",
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": null
+      }
+    },
+    {
+      "id": "fdf6693b-227c-49d1-9027-9a21fde879b0",
+      "slug": "tarifa-valdevaqueros",
+      "sources": [
+        "https://www.cadizturismo.com/storage/app/media/PUBLICACIONES/PDF-para-Descargar/catalogoplayas-espanol.pdf#page=112"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-14 20:57:38.615610+00:00",
+        "editorial": {
+          "safety_notice": "Bei Levante besteht je nach Abschnitt Abdriftgefahr; im Sommer kommen volle Wasserflächen und einzelne Felsen am südlichen Ende hinzu. Levante kann böig sein. Vor dem Start die Windlage, die aktuelle saisonale Zonierung und den Platz zum Starten und Landen prüfen."
+        }
+      }
+    },
+    {
+      "id": "2222be19-e00e-450b-9b89-e705c4c0b30c",
+      "slug": "wijk-aan-zee-noordpier",
+      "sources": [
+        "https://kitesurfvereniging.nl/kitespot/wijk-aan-zee-hangout/"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-10-30 00:21:59.697227+00:00",
+        "editorial": {
+          "description": "Der breite Nordseestrand nördlich der Noordpier bietet mehrere sandige Surfpeaks. Sandbänke, Tide und Swell bestimmen ihre Form. Beim Wellenreiten kann östlicher Offshore-Wind die Wellen ordnen. Für Kitesurfen nennt die niederländische Kitesurfvereinigung Nord, Nordwest, West und Südwest als geeignete Richtungen für Zone 2.",
+          "safety_notice": "Kiten im ausgewiesenen Bereich Zone 2. Bei zunehmender Brandung auf Rippströmungen achten. Mit zunehmender Entfernung zur Noordpier kann die Strömung stärker werden. Hafenbauwerke, andere Wassersportler und die aktuelle Beschilderung beachten."
+        },
+        "best_wind_directions": [
+          "N",
+          "NW",
+          "W",
+          "SW"
+        ]
+      },
+      "media": {
+        "action": "verify_exact_location_before_replacement",
+        "source_page": "https://www.pexels.com/photo/wooden-houses-on-the-shore-of-a-beach-5674210/"
+      }
+    },
+    {
+      "id": "030c7c21-1f93-4072-9ddf-dd33f461731a",
+      "slug": "basque-zarautz",
+      "sources": [
+        "https://tourism.euskadi.eus/webtur00-pagcont/en/contenidos/informacion/playas_euskadi/en_playas/playas-olas-zona-zarautz.html"
+      ],
+      "patch_draft": {
+        "expected_updated_at": "2026-11-13 15:23:54.859355+00:00",
+        "editorial": {
+          "description": "Der lange Sandstrand an der baskischen Atlantikküste bietet einen vielseitigen Beachbreak mit zahlreichen Peaks, die sich je nach Sandbank, Swell und Tide immer wieder verändern. Durch seine offene Lage nimmt das Revier zuverlässig Atlantikswell auf und bietet über weite Teile des Jahres surfbare Bedingungen. Bei kleinerem Swell finden auch Einsteiger und Aufsteiger passende Wellen, während größere Swells deutlich kraftvollere und anspruchsvollere Bedingungen für erfahrene Surfer bringen. Besonders gut funktionieren nördliche bis nordwestliche Swells in Kombination mit südlichem Offshore-Wind, der für saubere und geordnete Wellen sorgt. Entlang des breiten Strandes brechen sowohl Links- als auch Rechtswellen, sodass sich meist verschiedene Peaks zur Auswahl finden. An guten Tagen kann das Line-up allerdings sehr voll werden, da der Spot zu den bekanntesten Surfzielen im Baskenland gehört. Die direkte Lage am Ort sorgt mit Surfschulen, Shops und Gastronomie für eine sehr gute Infrastruktur rund um die Session. Insgesamt verbindet das Revier konstante Wellen, viel Abwechslung und eine ausgeprägte Surfkultur mit dem besonderen Charakter der baskischen Atlantikküste. Die World-Class-Beschreibung bezieht sich auf Wellenreiten. Bei kleinen Wellen gibt es Einsteigerbereiche. Bei kräftiger Brandung werden einzelne Peaks anspruchsvoller."
+        },
+        "level": [
+          "beginner",
+          "advanced"
+        ]
+      },
+      "open": "Kitesurf-Zonen und Bedingungen für den konkreten Abschnitt separat verifizieren."
+    }
+  ]
+}

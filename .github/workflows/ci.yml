@@ -125,6 +125,17 @@ jobs:
       # and WebKit. This keeps cross-browser coverage meaningful instead of
       # retrying tests whose preconditions only exist in Chromium.
       - run: npm run test:e2e:ci
+      # On a failure keep what Playwright recorded (error context with the page
+      # snapshot, traces, screenshots), so a CI-only failure can be read
+      # instead of guessed (2026-12-07).
+      - name: Upload e2e results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-results
+          path: frontend/test-results
+          retention-days: 7
+          if-no-files-found: ignore
 
   secrets:
     runs-on: ubuntu-latest

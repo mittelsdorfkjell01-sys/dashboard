@@ -1,0 +1,235 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "camargue",
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "saintes-maries-de-la-mer-plage-est",
+        "name": "Saintes-Maries-de-la-Mer – Plage Est",
+        "location": [
+          4.477299,
+          43.457515
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "chop"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "editorial": {
+          "aliases": [
+            "Plage Est",
+            "Spot de voile des Saintes-Maries-de-la-Mer"
+          ],
+          "description": "Die Plage Est ist ein breiter Sandstrand östlich von Saintes-Maries-de-la-Mer. Die Küste öffnet sich zum Golfe de Beauduc. Südöstliche Winde können Wellen an den Strand bringen. Von der Ortschaft führt der Zugang über den Pertuis de la Fourcade in den östlichen Strandabschnitt.",
+          "description_en": "Plage Est is a broad sandy beach east of Saintes-Maries-de-la-Mer. The coast opens onto the Golfe de Beauduc. South-easterly winds can bring waves to the beach. From the town, access to the eastern beach section passes the Pertuis de la Fourcade.",
+          "safety_notice": "Nordwestwind weht ablandig. Laut Gemeinde ist die Zufahrt für Fahrzeuge bei starkem Süd- oder Südostwind ab dem Pertuis de la Fourcade gesperrt. Vor dem Einstieg die Markierung der Wassersportzone, den Seegang und den Rückweg prüfen.",
+          "safety_notice_en": "A north-westerly wind blows offshore. The municipality closes vehicle access from the Pertuis de la Fourcade in strong southerly or south-easterly winds. Check the watersports zone markers, sea state and your route back before entering."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Amtlicher Tourismusname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Verlinkter Punkt für den Wassersportstandort: 43.457515, 4.477299.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Kite und Windsurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Breiter Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Mittelmeerküste am Golfe de Beauduc.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Plage Est und Spot de voile des Saintes-Maries-de-la-Mer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Offener Sandstrand mit Windwellen und belegtem Kite- und Windsurf-Revier in der Camargue.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Lage, Sandstrand und separater östlicher Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Lage, Sandstrand und separater östlicher Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Zugang und Sportzonen sind geregelt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://destination-camargue.fr/a-voir-a-faire/activites-nautiques/spot-de-voile-des-saintes-maries-de-la-mer-plage-est/",
+          "title": "Spot de voile des Saintes-Maries-de-la-Mer (plage Est)",
+          "publisher": "Destination Camargue",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Zugang und Sportzonen sind geregelt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.lessaintesmaries.fr/_objects/tao_medias/file/arrete-plage-27-01-24-plage-est-1143.pdf#page=1",
+          "title": "Arrêté Plage Est du 27 janvier 2024",
+          "publisher": "Commune des Saintes-Maries-de-la-Mer",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Der Abschnitt beginnt am Pertuis de la Fourcade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.lessaintesmaries.fr/_objects/tao_medias/file/arrete-plage-27-01-24-plage-est-1143.pdf#page=1",
+          "title": "Arrêté Plage Est du 27 janvier 2024",
+          "publisher": "Commune des Saintes-Maries-de-la-Mer",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Der Abschnitt beginnt am Pertuis de la Fourcade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.lessaintesmaries.fr/_objects/tao_medias/file/arrete-plage-27-01-24-plage-est-1143.pdf#page=1",
+          "title": "Arrêté Plage Est du 27 janvier 2024",
+          "publisher": "Commune des Saintes-Maries-de-la-Mer",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Bei starken Winden aus Süden oder Südosten ist der Fahrzeugzugang ab Fourcade gesperrt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.lessaintesmaries.fr/_objects/tao_medias/file/arrete-plage-27-01-24-plage-est-1143.pdf#page=1",
+          "title": "Arrêté Plage Est du 27 janvier 2024",
+          "publisher": "Commune des Saintes-Maries-de-la-Mer",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Bei starken Winden aus Süden oder Südosten ist der Fahrzeugzugang ab Fourcade gesperrt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://zoomkite.com/spots/plage-des-saintes-maries-de-la-mer/",
+          "title": "Plage Est",
+          "publisher": "Zoomkite",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Chop und Wellen bei auflandigem Südost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://zoomkite.com/spots/plage-des-saintes-maries-de-la-mer/",
+          "title": "Plage Est",
+          "publisher": "Zoomkite",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Freeride und Wellenfahren je nach Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://zoomkite.com/spots/plage-des-saintes-maries-de-la-mer/",
+          "title": "Plage Est",
+          "publisher": "Zoomkite",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Wellen bei Wind aus Südost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://zoomkite.com/spots/plage-des-saintes-maries-de-la-mer/",
+          "title": "Plage Est",
+          "publisher": "Zoomkite",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Wellen bei Wind aus Südost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://tideit.app/spots/france/plage-est-des-saintes-maries",
+          "title": "Plage Est des Saintes-Maries",
+          "publisher": "Tide It",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Südexponierter Strand: Nordwest weht vom Land aufs Meer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://tideit.app/spots/france/plage-est-des-saintes-maries",
+          "title": "Plage Est des Saintes-Maries",
+          "publisher": "Tide It",
+          "checked_at": "2026-12-05T16:11:05+01:00",
+          "note": "Südexponierter Strand: Nordwest weht vom Land aufs Meer.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

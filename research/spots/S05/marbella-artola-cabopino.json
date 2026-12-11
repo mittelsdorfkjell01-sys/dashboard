@@ -1,0 +1,352 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "marbella-artola-cabopino",
+        "name": "Marbella – Artola-Cabopino",
+        "location": [
+          -4.74438,
+          36.48474
+        ],
+        "facing": 170,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "W",
+          "E"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen am Zugang zum Strand Artola und zum Hafen."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Toiletten in der amtlichen Strandausstattung aufgeführt."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Cabopino",
+            "Playa de Cabopino",
+            "Playa de Artola"
+          ],
+          "description": "Der Sandstrand von Artola liegt vor den Dünen am östlichen Rand von Marbella. Der Hafen von Cabopino teilt das Revier in zwei Abschnitte. Bei Poniente fahren Windsurfer westlich des Hafens. Dort kann die Mole einen Bereich mit glatterem Wasser abschirmen, während vor dem offenen Strand Wellen laufen. Bei Levante brechen Wellen an der Mole auf der Ostseite. Der westliche Einstieg liegt am Sand vor den Dünen und wird vom Parkplatz in Hafennähe erreicht. Revierberichte nennen die Zeit außerhalb der Badesaison als Hauptzeit.",
+          "description_en": "Artola’s sandy beach sits in front of the dunes on the eastern edge of Marbella. Cabopino marina divides the sailing area in two. In a westerly Poniente, windsurfers ride west of the marina. The breakwater can shelter a patch of smoother water while waves run along the open beach. In an easterly Levante, waves break by the breakwater on the eastern side. The western entry is on the sand in front of the dunes, reached from the car park near the marina. Local guides report that most sailing takes place outside the bathing season.",
+          "safety_notice": "An den Molen aus Blocksteinen Abstand halten und die Hafeneinfahrt für den Bootsverkehr freilassen. Im östlichen Abschnitt liegen Felsen im Uferbereich. Auch am westlichen Strand gibt es einzelne Felsplatten. Vor dem Start einen freien Ein- und Ausstieg am Sand suchen. Bei starkem Poniente auf Brandung achten und markierte Badezonen freihalten.",
+          "safety_notice_en": "Keep clear of the rock breakwaters and leave the marina entrance open to boat traffic. Rocks lie near shore in the eastern section. There are also isolated rock slabs on the western beach. Find a clear sandy entry and exit before launching. In a strong Poniente, watch for breaking waves and keep out of designated swimming areas."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride",
+              "wave_riding"
+            ],
+            "entry": "Bei Poniente westlicher Sandzugang an Artola. Bei Levante erfolgt die Nutzung auf der Ostseite, wo die Wasserlinie vorab wegen der Felsen geprüft werden muss.",
+            "hazards": "Steinmolen, Hafeneinfahrt, Felsen im Einstiegsbereich und stärkere Brandung bei Poniente.",
+            "local_rules": "Badezonen freihalten und die Beschilderung für Wassersport am jeweiligen Strandabschnitt beachten."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Artola-Cabopino_02.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Artola-Cabopino_02.jpg",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "Olaf Tausch",
+          "delivery": "hotlinked",
+          "width": 3622,
+          "height": 2716,
+          "focal": {
+            "x": 51,
+            "y": 46
+          },
+          "focal_mobile": {
+            "x": 53,
+            "y": 46
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:33:08+01:00"
+        },
+        "region_slug": "malaga-andalucia"
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.spain.info/en/beach/artola/",
+          "title": "Beach: Artola-Cabopino",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Amtliches Strandprofil Artola-Cabopino.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.spain.info/en/beach/artola/",
+          "title": "Beach: Artola-Cabopino",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Artola-Cabopino und Ortsbezug.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/en/beach/artola/",
+          "title": "Beach: Artola-Cabopino",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Mittelmeer bei Marbella.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/en/beach/artola/",
+          "title": "Beach: Artola-Cabopino",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/en/beach/artola/",
+          "title": "Beach: Artola-Cabopino",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Toiletten in der amtlichen Strandausstattung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.spain.info/en/beach/artola/",
+          "title": "Beach: Artola-Cabopino",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Sandstrand bis zur Marina, Zugang zu Fuß und mit dem Auto.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.spain.info/en/beach/artola/",
+          "title": "Beach: Artola-Cabopino",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Sandy beach to the marina, access by road and on foot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.752,36.479,-4.737,36.490&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild der Dünen, Mole und Strandeinstiege",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Sandzugang am Artola-Strand westlich der inneren Quermole.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.752,36.479,-4.737,36.490&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild der Dünen, Mole und Strandeinstiege",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Parkflächen nördlich des Strandes an der Zufahrt zur Marina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.752,36.479,-4.737,36.490&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild der Dünen, Mole und Strandeinstiege",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Molen und Hafeneinfahrt im Orthofoto eindeutig lokalisiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.752,36.479,-4.737,36.490&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild der Dünen, Mole und Strandeinstiege",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Breakwaters and marina entrance identifiable on the orthophoto.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Strandrichtung 170°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Windsurfen am Revier dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Poniente und Levante.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Kabbel, Wellen und Windschatten hinter der Mole.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Felsen auf der Ostseite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Fortgeschrittenes Niveau bei Poniente.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Bei Westwind westlich, bei Ostwind östlich der Marina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Wellen an der Mole, Felsen am östlichen Ufer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Badebetrieb im Sommer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Östliche Felsen und Steinmolen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://sociedaddelviento.com/en/spots/cabopino/",
+          "title": "Cabopino",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Eastern rocks and rock breakwaters.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/cabopino-costa-del-sol-malaga-spain.html",
+          "title": "Cabopino",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Wellenreiten und Freeride hinter der Mole.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/cabopino-costa-del-sol-malaga-spain.html",
+          "title": "Cabopino",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Wellen und geschützteres Freeride-Wasser je nach Wind, redaktionell als Worth a Trip eingestuft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/cabopino-costa-del-sol-malaga-spain.html",
+          "title": "Cabopino",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Nutzung beider Seiten bei West- und Ostwind in der Nebensaison.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/cabopino-costa-del-sol-malaga-spain.html",
+          "title": "Cabopino",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Separate wind-dependent areas outside summer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Artola-Cabopino_02.jpg",
+          "title": "Artola-Cabopino 02",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Historisches Foto von Artola mit Dünen, Sand, Felsplatten und Molen. Olaf Tausch, CC BY 3.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://commons.wikimedia.org/wiki/File:Artola-Cabopino_02.jpg",
+          "title": "Artola-Cabopino 02",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:34:49+01:00",
+          "note": "Sand und einzelne Felsplatten unmittelbar westlich der Mole sichtbar.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

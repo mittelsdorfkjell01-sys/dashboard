@@ -1,0 +1,387 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "fuerteventura-corralejo-glass-beach",
+        "name": "Corralejo – Glass Beach (El Burro)",
+        "region_slug": "fuerteventura",
+        "location": [
+          -13.832,
+          28.6895
+        ],
+        "sports": [
+          "windsurf",
+          "kitesurf",
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "reef"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "facing": 72,
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeit nahe dem Strand an der FV-1a. Nur ausgewiesene Flächen nutzen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Glass Beach",
+            "El Burro",
+            "Playa del Burro",
+            "Playa del Dormidero"
+          ],
+          "description": "Glass Beach liegt an der Ostküste von Fuerteventura in den Dünen von Corralejo. Über dem flachen Lavariff laufen bei passender Dünung kurze Wellen. Für erfahrene Windsurfer ist die saubere Linke bei seitlichem bis leicht ablandigem Wind der Reisegrund. Vom Sand in der Bucht geht es hinaus zum Riff. Beim Wellenreiten und Kitesurfen wird derselbe Strand genutzt.",
+          "description_en": "Glass Beach lies on Fuerteventura’s east coast beside the Corralejo dunes. Short waves break over a shallow lava reef when the swell lines up. Experienced windsurfers come for a clean left in side to slightly offshore wind. The sandy bay is the way out to the reef and is shared by windsurfers, kitesurfers and surfers.",
+          "safety_notice": "Der Einstieg ist sandig, die Welle bricht über flachem Vulkanriff. Bei wenig Wasser und einem Sturz besteht Kontaktgefahr mit scharfem Gestein. Wind aus Nordwest kann seitlich ablandig einfallen. Bei guten Wellen teilen sich Windsurfer, Kiter und Wellenreiter den Bereich. Abstand zur Brandungszone und zum Riff halten, solange der Aus- und Rückweg ungeklärt ist.",
+          "safety_notice_en": "The entry is sandy, and the wave breaks over shallow volcanic reef. At lower water levels, a fall can bring you into contact with sharp rock. A northwesterly can blow side-offshore. Windsurfers, kiters and surfers share the break on good days. Check the route out and back before approaching the reef and breaking waves."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Über den sandigen Uferabschnitt in der Bucht südlich des Riffpeaks.",
+            "hazards": "Flaches Lavariff am Peak. Seitlich ablandiger Wind und gemeinsam genutzter Wellenbereich.",
+            "level": [
+              "advanced"
+            ],
+            "discipline": [
+              "wave_riding"
+            ],
+            "notes": "Bei nördlicher bis nordwestlicher Anströmung ist Wave Riding auf der kurzen Linken dokumentiert."
+          },
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "entry": "Über den Sandstrand hinausfahren. Startfläche gemäß aktueller Beschilderung wählen.",
+            "hazards": "Vulkanriff und andere Wassersportler im Wellenbereich. Auf genügend Raum für Start und Landung achten.",
+            "level": [
+              "advanced"
+            ],
+            "notes": "Das Insel-Tourismusamt beschreibt den Passat aus Nord bis Nordost und eine kurze Linke."
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Amtliches Sportprofil nennt El Burro Beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Amtliche Zuordnung zu Corralejo auf Fuerteventura.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Insel-Tourismusamt beschreibt Kitesurfen an El Burro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Sandiger Einstieg und Vulkanriff in der Wellenzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Kite-Revierprofil warnt vor Materialverlust am Vulkanriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Einstieg über den Strand hinaus zum Spot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Vulkangestein am Wellenpeak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Kurze Welle bei Passat und Riff verlangen Erfahrung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Das amtliche Sportprofil nennt erforderliche Vorerfahrung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.notes",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Amtliches Profil nennt Sommerpassat aus N bis NE und eine kurze linke Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Parken nahe dem Strand laut Insel-Tourismusamt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Primärer Fahrbericht dokumentiert Windsurfen samt Fotos und Wellenreitabschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Kurze, saubere Welle am flachen Lavariff bei seitlichem bis seitlich ablandigem Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Flaches Riff, seitlich bis seitlich ablandig. Der Fahrbericht beschreibt eine tatsächliche Kollision mit dem Wasserfotografen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Dokumentiertes Wave Riding entlang der brechenden Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Redaktionelle Einstufung wegen des flachen Riffs und des seitlich ablandigen Windes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Der Fahrbericht beschreibt eine kurze, saubere Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Kleine Sandbucht südlich des Peaks ist der beschriebene Wassereinstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Flaches Vulkanriff und seitlich ablandiger Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Windsurf-Wave-Spot mit flachem Riff, Inselzentrum separat.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Redaktionelle Einstufung für das Riffrevier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Wave Riding am Riff ist im Fahrbericht dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.fuerteventuraplayas.com/en/spot/glass-beach-surf-spot/",
+          "title": "Glass Beach – Surf- und Windsurf-Revierführer",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Revierführer nennt Glass Beach und El Burro für dieselbe Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.fuerteventuraplayas.com/en/spot/glass-beach-surf-spot/",
+          "title": "Glass Beach – Surf- und Windsurf-Revierführer",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Revierführer dokumentiert Surf am Riff und Windsurf-Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.notes",
+          "url": "https://www.fuerteventuraplayas.com/en/spot/glass-beach-surf-spot/",
+          "title": "Glass Beach – Surf- und Windsurf-Revierführer",
+          "publisher": "FuerteventuraPlayas",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Der Guide nennt nördliche und nordwestliche Richtungen für Windsurfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.visitcorralejo.com/playas",
+          "title": "Strandkarte Grandes Playas",
+          "publisher": "Visit Corralejo / La Oliva",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Kommunale Strandkarte nennt Playa del Dormidero (El Burro) und führt Bajo Negro getrennt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.visitcorralejo.com/playas",
+          "title": "Strandkarte Grandes Playas",
+          "publisher": "Visit Corralejo / La Oliva",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Atlantischer Strandabschnitt von Grandes Playas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.visitcorralejo.com/playas",
+          "title": "Strandkarte Grandes Playas",
+          "publisher": "Visit Corralejo / La Oliva",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Die kommunale Karte unterscheidet den Strand von den benachbarten Abschnitten El Moro und Bajo Negro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.8355,28.685,-13.825,28.695&bboxSR=4326&imageSR=4326&size=1000,1000&format=jpg&f=image",
+          "title": "Luftbild – El Burro / El Dormidero",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Sandiges Ufer im südlichen Teil der Bucht bei etwa 28.68950, −13.83200 im Luftbild lokalisiert. Fahrbericht bestätigt Einsteigen südlich des Peaks. Die Zufahrt liegt an der FV-1a.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-13.8355,28.685,-13.825,28.695&bboxSR=4326&imageSR=4326&size=1000,1000&format=jpg&f=image",
+          "title": "Luftbild – El Burro / El Dormidero",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Aus etwa 150 m langem Uferabschnitt im Luftbild bestimmt. Die zum Meer gerichtete Normale der Küstenlinie liegt ungefähr bei 72 Grad, mit lokaler Abweichung durch die Bucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.youtube.com/watch?v=anrQEW73FSo",
+          "title": "Playa del Dormidero – Begehung",
+          "publisher": "Exploring Europe",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Video verortet den direkt benachbarten landseitigen Bereich; die erwähnte Position wird nicht als Wassereinstieg verwendet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://mapas.fuerteventuraturismo.es/en/fuerteventura-tourism/resource/playa-el-burro",
+          "title": "El Burro Beach – amtliches Sportprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Kite-Revierprofil warnt vor Materialverlust am Vulkanriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Kurze, saubere Welle am flachen Lavariff bei seitlichem bis seitlich ablandigem Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.windsurf.co.uk/fuerteventura-photoventura/",
+          "title": "El Burro – Windsurf-Fahrbericht und Revierführer",
+          "publisher": "Flo Jung / Windsurf Magazine",
+          "checked_at": "2026-12-03T22:16:37+01:00",
+          "note": "Flaches Riff, seitlich bis seitlich ablandig. Der Fahrbericht beschreibt eine tatsächliche Kollision mit dem Wasserfotografen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

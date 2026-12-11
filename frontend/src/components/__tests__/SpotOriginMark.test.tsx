@@ -6,7 +6,7 @@ import type { Spot } from "../../lib/types";
 
 function mark(origin: Spot["origin"], mixed: boolean) {
   return renderToStaticMarkup(
-    <SpotOriginContext.Provider value={mixed}>
+    <SpotOriginContext.Provider value={{ originsMixed: mixed, setLandingOriginsMixed: () => undefined }}>
       <SpotOriginMark origin={origin} />
     </SpotOriginContext.Provider>,
   );

@@ -209,6 +209,7 @@ export default {
         sheet: "1300", // search panels, filter sheets, upload sheets
         fullscreen: "1400", // full-screen map / media layers
         menu: "2000", // account menu and anything that must win
+        "menu-dialog": "2100", // a dialog opened from inside the account menu
       },
 
       // --- Motion -----------------------------------------------------------

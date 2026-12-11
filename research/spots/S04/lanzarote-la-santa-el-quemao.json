@@ -1,0 +1,279 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "lanzarote",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "lanzarote-la-santa-el-quemao",
+        "name": "La Santa – El Quemao",
+        "location": [
+          -13.66553,
+          29.1096
+        ],
+        "facing": 320,
+        "best_wind_directions": [
+          "E",
+          "SE",
+          "S"
+        ],
+        "editorial": {
+          "aliases": [
+            "El Quemao",
+            "El Quemao La Santa",
+            "Canarian Pipeline"
+          ],
+          "description": "El Quemao bricht am alten Hafen von La Santa an der Nordwestküste Lanzarotes. West- bis Nordwestdünung läuft auf eine flache Vulkanplatte und bildet eine steile, hohle Linke. Wind aus Südost weht ablandig, auch Ost- und Südwind können funktionieren. Rund um Hochwasser liegt mehr Wasser über der Platte. Die Zeit mit stärkeren Westdünungen liegt vor allem im Herbst und Winter. Die Welle liegt direkt vor der Uferpromenade, von der es über das Felsufer ins Wasser geht.",
+          "description_en": "El Quemao breaks by the old harbour of La Santa on Lanzarote’s northwest coast. West to northwest swell hits a shallow volcanic shelf and forms a steep, hollow left. Southeasterly wind blows offshore, and easterly and southerly winds can also work. Around high tide there is more water over the shelf. Stronger westerly swells mainly occur in autumn and winter. The break is right off the seafront promenade, from which access to the water crosses the rocky shore.",
+          "safety_notice": "Über dem flachen Lavariff können Stürze zu Felskontakt führen. Brandung am steinigen Ein- und Ausstieg und Rückströmungen können den Rückweg erschweren. Bei guten Bedingungen kann der Peak dicht besetzt sein. Vom Ufer aus den Ausstieg, die Strömung und die Abstände im Line-up prüfen.",
+          "safety_notice_en": "Falls over the shallow lava reef can lead to contact with rock. Breaking waves at the rocky entry and exit and rip currents can make the return harder. In good conditions the peak can be busy. From shore, check the exit, the currents and the spacing in the line-up."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "El Quemao als benannter Surfbreak in La Santa, Tinajo.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Örtlicher Name und englischer Beiname aus der Bezeichnung für die markante Tubewelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Dünung W/NW, Wind E/SE/S, Felsboden und Zugang von der Promenade belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Island guide maps W/NW swell, E/SE/S wind, rock bottom and promenade access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Als eigenständige Surf- und Bodyboardwelle kartiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Atlantikküste bei La Santa.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Felsboden an einem Riffbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Der Insel-Revierführer zeigt die Sektoren E, SE und S.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Kraftvolle Tubewelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Sprint-Kategorie Worth a Trip; sportliches Merkmal ist die hohle Welle über der Vulkanplatte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Wellenreiten am Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=11",
+          "title": "Surf & SUP Lanzarote – El Quemao, La Santa",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Revierführer zeigt hohe Leistungsanforderungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/la-santa-el-quemao",
+          "title": "El Quemao surf forecast & spot guide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Flache Lava-Platte am alten Hafen, linke Welle und Hochwasserfenster.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/la-santa-el-quemao",
+          "title": "El Quemao surf forecast & spot guide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Documents a shallow lava shelf, a left and better conditions at high tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/la-santa-el-quemao",
+          "title": "El Quemao surf forecast & spot guide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Flaches Riff, Rückströmungen und dichter Peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/la-santa-el-quemao",
+          "title": "El Quemao surf forecast & spot guide",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Reports hard, shallow reef, rip channels and an active line-up.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://travel-surf.com/spot/lanzarote-el-quemao/",
+          "title": "El Quemao Lanzarote surf spot",
+          "publisher": "Travel Surf",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Saison Oktober bis März und Hochwasserfenster.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://travel-surf.com/spot/lanzarote-el-quemao/",
+          "title": "El Quemao Lanzarote surf spot",
+          "publisher": "Travel Surf",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Places the main swell season in autumn and winter and identifies high tide as the usual window.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://travel-surf.com/spot/lanzarote-el-quemao/",
+          "title": "El Quemao Lanzarote surf spot",
+          "publisher": "Travel Surf",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Schnell brechende Welle und dichter Peak, sobald die Welle läuft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://travel-surf.com/spot/lanzarote-el-quemao/",
+          "title": "El Quemao Lanzarote surf spot",
+          "publisher": "Travel Surf",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Reports heavy surf and a busy line-up when conditions work.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://travel-surf.com/spot/lanzarote-el-quemao/",
+          "title": "El Quemao Lanzarote surf spot",
+          "publisher": "Travel Surf",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Einordnung als Revier für erfahrene Surfende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.669,29.106,-13.661,29.113&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – La Santa",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Ufermarker am Ende des Promenadenabgangs beim alten Hafen; Riffkante seewärts sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.669,29.106,-13.661,29.113&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – La Santa",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lokale Küstenlinie weist ungefähr nach NW.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.669,29.106,-13.661,29.113&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – La Santa",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Felsplattform an der Uferlinie im Orthofoto sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.669,29.106,-13.661,29.113&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – La Santa",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Aerial imagery shows the rock platform along the access shore.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

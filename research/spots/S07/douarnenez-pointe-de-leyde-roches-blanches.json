@@ -1,0 +1,274 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "douarnenez-pointe-de-leyde-roches-blanches",
+        "name": "Douarnenez – Pointe de Leydé / Les Roches Blanches",
+        "region_slug": "bretagne",
+        "location": [
+          -4.36183,
+          48.108979
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "Les Roches Blanches - le Leyde",
+            "Pointe de Leydé",
+            "Pointe de Leidé",
+            "Beg Leide"
+          ],
+          "description": "Die Pointe de Leydé liegt westlich von Tréboul an der Südküste der Bucht von Douarnenez. Bei kräftiger Winterdünung kann die Welle um die Landspitze laufen und als lange Linke über felsigem Grund brechen. Der Küstenpfad zu den Roches Blanches ist von Tréboul aus erreichbar.",
+          "description_en": "The Pointe de Leydé lies west of Tréboul on the south shore of Douarnenez Bay. In a strong winter swell, a wave can wrap around the headland and break as a long left over a rocky bottom. The coastal path to Les Roches Blanches is accessible from Tréboul.",
+          "safety_notice": "Die Welle läuft nahe an den Felsblöcken vorbei. Bei größerer Dünung vor dem Einstieg Abstand zum Fels und einen nutzbaren Ausstieg bei der erwarteten Tide prüfen. Die Gefahrenkarte der DDTM du Finistère weist am Ufer der Roches Blanches Bereiche mit Küstenerosion und Felssturzgefahr aus.",
+          "safety_notice_en": "The wave runs close to the boulders. In a larger swell, check clearance from the rocks and identify a usable exit for the expected tide before entering. The DDTM du Finistère hazard map identifies areas exposed to coastal erosion and rockfall along the shore at Les Roches Blanches."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3a/085_Douarnenez_Pointe_de_Leyd%C3%A9.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:085_Douarnenez_Pointe_de_Leyd%C3%A9.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Moreau.henri",
+          "delivery": "hotlinked",
+          "width": 3648,
+          "height": 2736,
+          "focal": {
+            "x": 69,
+            "y": 52
+          },
+          "focal_mobile": {
+            "x": 72,
+            "y": 51
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T14:17:13+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-report.com/surf-info/douarnenez-kerlaz-s1020.html",
+          "title": "Douarnenez, Kerlaz",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Konkreter Surfbreak an der Pointe de Leydé.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-report.com/surf-info/douarnenez-kerlaz-s1020.html",
+          "title": "Douarnenez, Kerlaz",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Surf mit langer linker Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-report.com/surf-info/douarnenez-kerlaz-s1020.html",
+          "title": "Douarnenez, Kerlaz",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Lange Linkswelle an felsiger Landspitze bei genügend Winterdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-report.com/surf-info/douarnenez-kerlaz-s1020.html",
+          "title": "Douarnenez, Kerlaz",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Winterdünung wickelt um die Landspitze; Zugang zum Küstenpfad über Tréboul.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-report.com/surf-info/douarnenez-kerlaz-s1020.html",
+          "title": "Douarnenez, Kerlaz",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Winterdünung wickelt um die Landspitze; Zugang zum Küstenpfad über Tréboul.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-report.com/surf-info/douarnenez-kerlaz-s1020.html",
+          "title": "Douarnenez, Kerlaz",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Wellen brechen unmittelbar neben den Felsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-report.com/surf-info/douarnenez-kerlaz-s1020.html",
+          "title": "Douarnenez, Kerlaz",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Wellen brechen unmittelbar neben den Felsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://www.surfspots.co/spot/les-roches-blanches-le-leyde",
+          "title": "Les Roches Blanches - le Leyde",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Spotbezeichnung des Surf-Guides.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surfspots.co/spot/les-roches-blanches-le-leyde",
+          "title": "Les Roches Blanches - le Leyde",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Felsblöcke am Pointbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surfspots.co/spot/les-roches-blanches-le-leyde",
+          "title": "Les Roches Blanches - le Leyde",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Guide kennzeichnet das Niveau als experienced.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfspots.co/spot/les-roches-blanches-le-leyde",
+          "title": "Les Roches Blanches - le Leyde",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Felsblöcke im Bereich des Breaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surfspots.co/spot/les-roches-blanches-le-leyde",
+          "title": "Les Roches Blanches - le Leyde",
+          "publisher": "SurfSpots.co",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Felsblöcke im Bereich des Breaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openswells.com/surf-spots/les-roches-blanches-le-leyde",
+          "title": "Les Roches Blanches - le Leyde",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Punkt 48.108979, −4.361830 nahe der kartierten Pointe. Repräsentativer Marker, keine Einstiegskoordinate.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://mapcarta.com/N6311558435",
+          "title": "Pointe de Leydé",
+          "publisher": "Mapcarta / OpenStreetMap",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Landspitze am Atlantik in der Bucht von Douarnenez.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://mapcarta.com/N6311558435",
+          "title": "Pointe de Leydé",
+          "publisher": "Mapcarta / OpenStreetMap",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Kartierte Namen Pointe de Leydé und Beg Leide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://mapcarta.com/N6311558435",
+          "title": "Pointe de Leydé",
+          "publisher": "Mapcarta / OpenStreetMap",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Lage westlich von Tréboul am Südufer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://mapcarta.com/N6311558435",
+          "title": "Pointe de Leydé",
+          "publisher": "Mapcarta / OpenStreetMap",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Lage westlich von Tréboul am Südufer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://data.geopf.fr/annexes/gpu/documents/DU_29046/af73be82b99d202b2cb4a59a5f82859f/29046_info_surf_19_01_2_20251103.pdf#page=16",
+          "title": "Plan local d’urbanisme",
+          "publisher": "Commune de Douarnenez / Géoportail de l’urbanisme",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Der Risikobericht führt den Küstenabschnitt Les Roches Blanches in den Risikoabschnitten auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://data.geopf.fr/annexes/gpu/documents/DU_29046/af73be82b99d202b2cb4a59a5f82859f/29046_info_surf_19_01_2_20251103.pdf#page=16",
+          "title": "Plan local d’urbanisme",
+          "publisher": "Commune de Douarnenez / Géoportail de l’urbanisme",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Der Risikobericht führt den Küstenabschnitt Les Roches Blanches in den Risikoabschnitten auf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://data.geopf.fr/annexes/gpu/documents/DU_29046/0ca36e902a97d722db3d2065fbfd2c46/29046_prescription_surf_02_1_20260219.pdf#page=78",
+          "title": "Zones de danger – Les Roches Blanches",
+          "publisher": "DDTM du Finistère",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Kartiert Gefahrenbereiche am Ufer der Roches Blanches.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://data.geopf.fr/annexes/gpu/documents/DU_29046/0ca36e902a97d722db3d2065fbfd2c46/29046_prescription_surf_02_1_20260219.pdf#page=78",
+          "title": "Zones de danger – Les Roches Blanches",
+          "publisher": "DDTM du Finistère",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Kartiert Gefahrenbereiche am Ufer der Roches Blanches.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:085_Douarnenez_Pointe_de_Leyd%C3%A9.jpg",
+          "title": "085 Douarnenez Pointe de Leydé",
+          "publisher": "Wikimedia Commons / Moreau.henri",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Bestätigte Felsküste der Pointe de Leydé. Das Foto zeigt den Küstenabschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:085_Douarnenez_Pointe_de_Leyd%C3%A9.jpg",
+          "title": "085 Douarnenez Pointe de Leydé",
+          "publisher": "Wikimedia Commons / Moreau.henri",
+          "checked_at": "2026-12-05T14:17:40+01:00",
+          "note": "Freigabe unter CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

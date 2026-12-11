@@ -1,0 +1,255 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "charente-maritime",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "editorial_classification": "worth_trip",
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "slug": "saint-denis-d-oleron-chassiron",
+        "name": "Saint-Denis-d’Oléron – Chassiron",
+        "location": [
+          -1.421742,
+          46.048425
+        ],
+        "bottom_type": [
+          "reef"
+        ],
+        "best_wind_directions": [
+          "ESE"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Der Parkplatz der Pointe liegt am Leuchtturm."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Chassiron",
+            "Pointe de Chassiron",
+            "Oléron – Chassiron"
+          ],
+          "description": "Chassiron ist ein Reefbreak an der Nordspitze der Île d’Oléron unterhalb des Leuchtturms. Nordwestliche Dünung erreicht das Kalksteinriff. Bei Niedrigwasser laufen dort längere Linkswellen und kürzere Rechtswellen. Der Parkplatz am Leuchtturm ist über die D734 erreichbar.",
+          "description_en": "Chassiron is a reef break at the northern tip of Île d’Oléron below the lighthouse. North-westerly swell reaches the limestone reef. At low tide, longer lefts and shorter rights break there. The lighthouse car park is reached via the D734.",
+          "safety_notice": "Über dem flachen Riff können Strömung und einzelne Felsblöcke den Einstieg erschweren. Bei auflaufendem Wasser werden Felsplatten und niedrige Mauern der Fischwehre überflutet. Laut dem örtlichen Tourismusbüro ist das Betreten der Wehrmauern untersagt. Vor dem Einstieg einen Rückweg prüfen, der ohne die Mauern auskommt.",
+          "safety_notice_en": "Currents and isolated boulders over the shallow reef can make entry difficult. On the incoming tide, rock shelves and low fish-trap walls are submerged. The local tourist office states that walking on the fish-trap walls is prohibited. Before entering, identify a route back that avoids the walls."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/2_10_les_sports_et_les_loisirs_nautiques.pdf#page=1",
+          "title": "Atlas de la mer et du littoral",
+          "publisher": "DIRM Sud-Atlantique",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Chassiron im amtlichen Surfspot-Verzeichnis.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/2_10_les_sports_et_les_loisirs_nautiques.pdf#page=1",
+          "title": "Atlas de la mer et du littoral",
+          "publisher": "DIRM Sud-Atlantique",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Chassiron ist als Surfspot kartiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.dirm.sud-atlantique.developpement-durable.gouv.fr/IMG/pdf/2_10_les_sports_et_les_loisirs_nautiques.pdf#page=1",
+          "title": "Atlas de la mer et du littoral",
+          "publisher": "DIRM Sud-Atlantique",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Chassiron als Name der lokalen Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.ile-oleron-marennes.com/preparer-mes-vacances/quoi-faire/balades-et-randonnees/pointe-de-chassiron",
+          "title": "Pointe de Chassiron",
+          "publisher": "Office de Tourisme de l’Île d’Oléron",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Pointe an der Atlantikküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.ile-oleron-marennes.com/preparer-mes-vacances/quoi-faire/balades-et-randonnees/pointe-de-chassiron",
+          "title": "Pointe de Chassiron",
+          "publisher": "Office de Tourisme de l’Île d’Oléron",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Nordspitze, Leuchtturm und D734.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.ile-oleron-marennes.com/preparer-mes-vacances/quoi-faire/balades-et-randonnees/pointe-de-chassiron",
+          "title": "Pointe de Chassiron",
+          "publisher": "Office de Tourisme de l’Île d’Oléron",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Nordspitze, Leuchtturm und D734.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-report.com/surf-info/chassiron-s1014.html",
+          "title": "Chassiron",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Längere Linke und kürzere Rechte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-report.com/surf-info/chassiron-s1014.html",
+          "title": "Chassiron",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Ostsüdost für Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-report.com/surf-info/chassiron-s1014.html",
+          "title": "Chassiron",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Reef-Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-report.com/surf-info/chassiron-s1014.html",
+          "title": "Chassiron",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Niedrigwasser-Reef an der Nordspitze mit unterschiedlichen Links- und Rechtswellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-report.com/surf-info/chassiron-s1014.html",
+          "title": "Chassiron",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Nordwestdünung und Tidefenster der Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-report.com/surf-info/chassiron-s1014.html",
+          "title": "Chassiron",
+          "publisher": "Surf Report",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Nordwestdünung und Tidefenster der Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openswells.com/surf-spots/oleron-chassiron",
+          "title": "Oléron – Chassiron",
+          "publisher": "OpenSwells",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Ungefährer Breakpunkt 46.048425, −1.421742; zweiter Surfguide markiert denselben Riffabschnitt, kein Einstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.charente-maritime.gouv.fr/content/download/8778/47344/file/Richesses_naturelles_bd.pdf#page=26",
+          "title": "Richesses naturelles de la Charente-Maritime",
+          "publisher": "Préfecture de la Charente-Maritime",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Dokumentiert kalkiges Riff an der Spitze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.charente-maritime.gouv.fr/content/download/8778/47344/file/Richesses_naturelles_bd.pdf#page=26",
+          "title": "Richesses naturelles de la Charente-Maritime",
+          "publisher": "Préfecture de la Charente-Maritime",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Kalksteinriff an der Nordspitze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.charente-maritime.gouv.fr/content/download/8778/47344/file/Richesses_naturelles_bd.pdf#page=26",
+          "title": "Richesses naturelles de la Charente-Maritime",
+          "publisher": "Préfecture de la Charente-Maritime",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Kalksteinriff an der Nordspitze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.allosurf.net/infos/surf/plage-chassiron-spot-1298.html",
+          "title": "Chassiron",
+          "publisher": "Allosurf",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Surfguide nennt Strömung und anspruchsvolles Riff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.allosurf.net/infos/surf/plage-chassiron-spot-1298.html",
+          "title": "Chassiron",
+          "publisher": "Allosurf",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Strömung und einzelne Felsblöcke machen Ein- und Ausstieg schwierig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.allosurf.net/infos/surf/plage-chassiron-spot-1298.html",
+          "title": "Chassiron",
+          "publisher": "Allosurf",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Strömung und einzelne Felsblöcke machen Ein- und Ausstieg schwierig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ile-oleron-marennes.com/sites/default/files/filestodownload/chemin_oleron_stdenis_domino.pdf#page=2",
+          "title": "Chemin d’Oléron, Saint-Denis – Domino",
+          "publisher": "Office de Tourisme de l’Île d’Oléron",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Verbot des Betretens der Fischwehrmauern. Auflaufendes Wasser überdeckt das Felswatt und die niedrigen Mauern.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ile-oleron-marennes.com/sites/default/files/filestodownload/chemin_oleron_stdenis_domino.pdf#page=2",
+          "title": "Chemin d’Oléron, Saint-Denis – Domino",
+          "publisher": "Office de Tourisme de l’Île d’Oléron",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Verbot des Betretens der Fischwehrmauern. Auflaufendes Wasser überdeckt das Felswatt und die niedrigen Mauern.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.ile-oleron-marennes.com/sites/default/files/filestodownload/circuits-poussette-2025.pdf#page=2",
+          "title": "Boucle du phare de Chassiron",
+          "publisher": "Office de Tourisme de l’Île d’Oléron",
+          "checked_at": "2026-12-05T16:14:47+01:00",
+          "note": "Parkplatz am Leuchtturm.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

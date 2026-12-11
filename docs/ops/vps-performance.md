@@ -6,6 +6,24 @@ keep geodata on a persistent volume, and move provider, retention and cache
 warmup work out of the request-serving process. An Nginx sidecar provides the
 shared anonymous API cache; Caddy remains the public TLS/static entry point.
 
+## Application-path profiling
+
+Profile changes in staging with representative data before changing cache,
+database, or runtime architecture. For recommendation work, compare a cold
+season-ranking cache miss with a warm hit. For catalogue work, include the
+public map request and the largest supported weather-admin batch. Use datasets
+that represent both the current catalogue and the planned catalogue scale.
+
+Record the request p50/p95 duration, candidate or row count, database query
+count and duration, pool wait, Redis hit/miss, and provider fallback. Keep query
+parameters and user data out of profiling logs. Compare response contents and
+ranking against the same input before and after a change; speed alone is not a
+valid result if the selected Spots or forecast semantics change.
+
+Do not introduce a hard latency target from a local run. Establish the baseline
+on the deployment-shaped environment and agree on a target for the affected
+user path before treating an optimization as complete.
+
 ## Storage sizing
 
 Measured workspace data at the September 2026 baseline:

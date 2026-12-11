@@ -1,0 +1,289 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "galicia-bergondo-pedrido-ondalonga",
+        "name": "Bergondo – Ponte do Pedrido / Ondalonga",
+        "region_slug": "galicia",
+        "location": [
+          -8.203516,
+          43.33808
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "S",
+          "SW"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": [
+            "Onda Longa",
+            "Ondalonga",
+            "Ponte Pedrido"
+          ],
+          "description": "Ondalonga ist eine weit draußen über einer Sandbank brechende Welle in der Ría de Betanzos. Kräftige West- bis Nordwestdünung kann dort eine lange, sanfte Welle für Longboards aufbauen. Der Kartenpunkt zeigt einen belegten Zugang über Praia da Alameda bei Ponte do Porco. Von dort liegt der Peak erst nach einer längeren Paddelstrecke in der Ría.",
+          "description_en": "Ondalonga is a wave that breaks well offshore over a sandbank in the Ría de Betanzos. Strong west to northwest swell can produce a long, gentle wave for longboards. The pin marks a documented access point at Praia da Alameda near Ponte do Porco. The peak is a significant paddle across the estuary from here.",
+          "safety_notice": "Der Zugang bei Praia da Alameda führt auf Sand. In der Ría und am Río Lambre laufen Tidenströmungen. Bei ablaufendem Wasser kann die Hauptrinne auswärts ziehen. Bei Hochwasser verändert sich der Rückweg. Der Weg zum Peak ist lang, und in der Nähe des Einstiegs liegen Boote vor Anker. Der Zugang an A Xurela wurde im August 2026 wegen Einsturzgefahr gesperrt. Vor Ort die Beschilderung beachten.",
+          "safety_notice_en": "The Praia da Alameda access leads onto sand. Tidal currents run through the estuary and the Río Lambre. The main channel can pull seawards on an ebbing tide, and higher water changes the route back. The paddle to the peak is long, with boats at anchor near the launch. The A Xurela access was closed in August 2026 because of a risk of collapse. Follow local signs."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Praia_da_Alameda%2C_Mi%C3%B1o.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Praia_da_Alameda,_Mi%C3%B1o.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "credit": "José Antonio Alonso",
+          "delivery": "hotlinked",
+          "width": 2896,
+          "height": 1944,
+          "focal": {
+            "x": 50,
+            "y": 52
+          },
+          "focal_mobile": {
+            "x": 48,
+            "y": 54
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:33:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.turismo.gal/osdam/filestore/1/5/7/8/7_d728703dc44bbea/15787_c31f8ddc70a1cdc.pdf#page=1",
+          "title": "Surf-Reiserouten in Galicien – Ondalonga",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Regionaler Surf-Reiseführer nennt Ponte Pedrido und Ondalonga für dieselbe Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.turismo.gal/osdam/filestore/1/5/7/8/7_d728703dc44bbea/15787_c31f8ddc70a1cdc.pdf#page=1",
+          "title": "Surf-Reiserouten in Galicien – Ondalonga",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Der Surfspot wird Bergondo, Galicien zugeordnet. Der dokumentierte Einstieg liegt in Miño.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.turismo.gal/osdam/filestore/1/5/7/8/7_d728703dc44bbea/15787_c31f8ddc70a1cdc.pdf#page=1",
+          "title": "Surf-Reiserouten in Galicien – Ondalonga",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Ondalonga im regionalen Surf-Reiseführer, auch Onda Longa beim Longboard-Festival.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.turismo.gal/osdam/filestore/1/5/7/8/7_d728703dc44bbea/15787_c31f8ddc70a1cdc.pdf#page=1",
+          "title": "Surf-Reiserouten in Galicien – Ondalonga",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Surf-Führer und Longboard-Festival belegen die Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.turismo.gal/osdam/filestore/1/5/7/8/7_d728703dc44bbea/15787_c31f8ddc70a1cdc.pdf#page=1",
+          "title": "Surf-Reiserouten in Galicien – Ondalonga",
+          "publisher": "Turismo de Galicia",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Ungewöhnlich lange Longboard-Welle auf einer Sandbank, mit namhaftem Festival bei passendem Seegang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Ondalonga",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Lokaler Guide nennt Distanz zum Peak, Wellenrichtung und den alternativen Strandzugang an Alameda ausdrücklich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Ondalonga",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Local surf report describes access from Alameda, a long paddle and the peak farther into the estuary.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Ondalonga",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Lokales Revierprofil belegt Gezeitenströmung in der Rinne, unterschiedliche Rückwege und den langen Paddle-out.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Ondalonga",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Local guide identifies strong tidal current in the main channel and a long paddle to the peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Ondalonga",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Lokaler Revierbericht nennt Süd und schwachen Südwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Ondalonga",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Redaktionelle Einstufung für die Paddelstrecke und Gezeitenströmung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://namarea.com/marcoruna",
+          "title": "Surf en A Coruña – Ondalonga",
+          "publisher": "Namarea",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Revierführer nennt Praia da Alameda ausdrücklich als Einstieg für die weiter draußen liegende Welle. Die Treppe an A Xurela wird separat beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surfmarket.org/en/spots/europe/galicia/pedrido",
+          "title": "Ponte Pedrido – Wellencharakter",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Die Longboard-Welle bricht über Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surfmarket.org/en/spots/europe/galicia/pedrido",
+          "title": "Ponte Pedrido – Wellencharakter",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Der Guide beschreibt eine eher sanfte Welle trotz großem Swell außerhalb der Ría.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfmarket.org/en/spots/europe/galicia/pedrido",
+          "title": "Ponte Pedrido – Wellencharakter",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Dokumentiert sehr lange, für Longboards geeignete Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.concellodemino.gal/es/espacios-naturales",
+          "title": "Praia da Alameda – Strandprofil",
+          "publisher": "Concello de Miño",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Der Einstieg liegt im atlantischen Ästuar am Río Lambre und der Ría de Betanzos.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.concellodemino.gal/es/espacios-naturales",
+          "title": "Praia da Alameda – Strandprofil",
+          "publisher": "Concello de Miño",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Die Gemeinde bestätigt öffentlich zugänglichen Strand mit Promenade an Ponte do Porco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.concellodemino.gal/es/espacios-naturales",
+          "title": "Praia da Alameda – Strandprofil",
+          "publisher": "Concello de Miño",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Die Gemeinde nennt Strömungen an der Lambre-Mündung und Ankerbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.concellodemino.gal/es/espacios-naturales",
+          "title": "Praia da Alameda – Strandprofil",
+          "publisher": "Concello de Miño",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Municipality identifies tidal currents and a mooring area at the launch beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://concellodepaderne.com/pages/index-actualidade?year=2026",
+          "title": "Sperrung der Treppe zur Praia da Xurela",
+          "publisher": "Concello de Paderne",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Kommunale Bekanntmachung vom 3. August 2026 betrifft Steg und Treppe der alternativen A Xurela. Bei der Recherche keine amtliche Wiedereröffnung gefunden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://concellodepaderne.com/pages/index-actualidade?year=2026",
+          "title": "Sperrung der Treppe zur Praia da Xurela",
+          "publisher": "Concello de Paderne",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "The municipality reported closing the A Xurela walkway and stairs on 3 August 2026. Reopening was not verified.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.2078,43.336,-8.2006,43.3425&bboxSR=4326&imageSR=4326&size=1000,1000&format=jpg&f=image",
+          "title": "Luftbild – Landzugang Praia da Alameda",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Landseitiges Ende des Fußwegs am Sand auf der Miño-Seite. Vom dortigen Sandeinstieg führt der beschriebene Paddle-out zur Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-8.2078,43.336,-8.2006,43.3425&bboxSR=4326&imageSR=4326&size=1000,1000&format=jpg&f=image",
+          "title": "Luftbild – Landzugang Praia da Alameda",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Mündungsrinne, Sandspitze und gegenüberliegende bewaldete Halbinsel decken sich mit dem Blick im Commons-Motiv.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Praia_da_Alameda,_Mi%C3%B1o.jpg",
+          "title": "Praia da Alameda – Original und Lizenz",
+          "publisher": "José Antonio Alonso / Wikimedia Commons",
+          "checked_at": "2026-12-03T22:33:00+01:00",
+          "note": "Metadaten nennen Praia da Alameda in Miño. Die Fotoansicht zeigt die Sandbank am Einstieg und die Ría Richtung Peak, abgeglichen mit dem Luftbild. CC BY 2.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

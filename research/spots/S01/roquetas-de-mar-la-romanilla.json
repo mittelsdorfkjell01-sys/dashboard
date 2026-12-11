@@ -1,0 +1,116 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "roquetas-de-mar-la-romanilla",
+        "name": "Roquetas de Mar – La Romanilla",
+        "region_slug": "almeria-andalucia",
+        "location": [-2.6032, 36.77],
+        "sports": ["kitesurf", "windsurf", "wing"],
+        "water_type": ["sea"],
+        "bottom_type": ["sand"],
+        "level": ["beginner", "advanced"],
+        "best_wind_directions": ["W"],
+        "water_character": [],
+        "style": ["freeride"],
+        "facing": 110,
+        "facilities": {
+          "parking": {"available": true, "note": "Kostenfreies Parken in kurzer Gehentfernung."},
+          "shower": {"available": true, "note": "Barrierefreie Duschen und Fußduschen am Strand."},
+          "toilet": {"available": true, "note": "Toiletten in Strandnähe."},
+          "changing": {"available": true, "note": "Barrierefreie Umkleidemöglichkeit laut Strandführer."},
+          "food": {"available": true, "note": "Bars und Restaurants in Strandnähe."},
+          "school": {"available": true, "note": "Blue Surf Center direkt an La Romanilla."}
+        },
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": ["Roquetas de Mar – Blue Surf Center", "Blue Surf Center La Romanilla", "Playa de la Romanilla", "La Romanilla"],
+          "description": "La Romanilla ist ein breiter Stadtstrand mit grobem Sand, Promenade und dem Sporthafen am südlichen Strandende. Das Blue Surf Center hat hier einen Standort für Wassersport, unter anderem für Wind- und Kitesurfen. Westlicher Poniente ist die klassische Windlage des Reviers.",
+          "safety_notice": "La Romanilla ist ein stark besuchter Sandstrand mit markierten Badebereichen. Abstand zu Badenden halten und die markierten Ein- und Ausfahrtskanäle nutzen. Am südlichen Strandende liegt der Sporthafen: Hafenmanöver und Bootsverkehr im Blick behalten und die Einfahrt freihalten. Tiefe, Hindernisse und Strömung am konkreten Einstieg sind nicht verlässlich dokumentiert.",
+          "description_en": "La Romanilla is a broad urban beach with coarse sand, a promenade and a marina at its southern end. Blue Surf Center has a water sports base here for activities including windsurfing and kitesurfing. Westerly Poniente is the characteristic wind at this spot.",
+          "safety_notice_en": "La Romanilla is a busy sandy beach with marked swimming areas. Give swimmers room and use the marked access channels. The marina is at the southern end. Watch for manoeuvring boats and keep the harbour entrance clear. Water depth, obstacles and currents at the specific access still need checking.",
+          "usable_wind_directions": {"min": 247.5, "max": 292.5}
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "wind_directions": [[247.5, 292.5]],
+            "entry": "Urbaner Sandstrand mit markierten nautischen Zugängen.",
+            "launch_area": "Nur ausgewiesene beziehungsweise markierte Kanäle nutzen.",
+            "local_rules": "In markierten Badezonen ist Sportnavigation untersagt; Start und Anlandung über gekennzeichnete Kanäle.",
+            "level": ["beginner", "advanced"],
+            "discipline": ["freeride"]
+          },
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "wind_directions": [[247.5, 292.5]],
+            "entry": "Sandstrand; Zugang über den zulässigen nautischen Korridor.",
+            "launch_area": "Strandbetrieb und saisonale Badezonen begrenzen die nutzbare Fläche.",
+            "local_rules": "In markierten Badezonen ist Sportnavigation untersagt; aktuelle Balizamiento-Zonen vor Ort prüfen.",
+            "level": ["beginner", "advanced"],
+            "discipline": ["freeride"]
+          },
+          "foil": {
+            "suitability": "eingeschraenkt",
+            "wind_directions": [[247.5, 292.5]],
+            "entry": "Nutzbare Tiefe und Foil-tauglicher Korridor sind noch vor Ort zu messen.",
+            "local_rules": "Badezonen und markierte nautische Kanäle beachten.",
+            "level": ["advanced"],
+            "discipline": ["freeride"]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3f/RoquetasDeMarSunrise2.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "credit": "Roquex",
+          "provider": "wikimedia",
+          "external_id": "141026224",
+          "source_page": "https://commons.wikimedia.org/wiki/File:RoquetasDeMarSunrise2.jpg",
+          "retrieved_at": "2026-12-02T12:00:00+01:00",
+          "delivery": "hotlinked",
+          "width": 8000,
+          "height": 6000,
+          "focal": {"x": 50, "y": 50},
+          "focal_mobile": {"x": 50, "y": 50},
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {"field_path":"editorial.description_en","url":"https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/","title":"Roquetas de Mar – La Romanilla live wind","publisher":"Sociedad del Viento","checked_at":"2026-12-02T12:00:00+01:00","verification_status":"unreviewed","note":"Faktenbasis für die selbst formulierte Beschreibung."},
+        {"field_path":"editorial.description_en","url":"https://www.roquetasdemar.es/sites/default/files/2025-04/SOSTENIBILIDAD-PLAYAS.pdf#page=12","title":"Memoria sostenibilidad turística: Playa Romanilla","publisher":"Ayuntamiento de Roquetas de Mar","checked_at":"2026-12-03T15:24:29+01:00","verification_status":"unreviewed","note":"Kommunales Strandprofil belegt groben Sand, Promenade und angrenzenden Sporthafen."},
+        {"field_path":"editorial.description_en","url":"https://bluesurfcenter.es/","title":"Blue Surf Center · Roquetas de Mar","publisher":"Blue Surf Center","checked_at":"2026-12-03T15:24:29+01:00","verification_status":"unreviewed","note":"Anbieterseite nennt La Romanilla als eigenen Standort und Wind- und Kitesurf im Angebot."},
+        {"field_path":"editorial.safety_notice_en","url":"https://www.roquetasdemar.es/sites/default/files/2025-04/SOSTENIBILIDAD-PLAYAS.pdf#page=12","title":"Memoria sostenibilidad turística: Playa Romanilla","publisher":"Ayuntamiento de Roquetas de Mar","checked_at":"2026-12-03T15:24:29+01:00","verification_status":"unreviewed","note":"Kommunales Strandprofil nennt groben Sand, hohe Besucherbelegung, Bojenmarkierung und den angrenzenden Sporthafen. Es kartiert den Unterwassergrund am Einstieg nicht."},
+        {"field_path":"editorial.safety_notice_en","url":"https://roquetasdemar.es/sites/default/files/2025-04/ORDENANZA_PLAYAS.pdf#page=4","title":"Ordenanza Municipal de Playas, Artikel 12","publisher":"Ayuntamiento de Roquetas de Mar","checked_at":"2026-12-03T15:24:29+01:00","verification_status":"unreviewed","note":"Artikel 12 untersagt Sport- und Freizeitnavigation im markierten Badebereich und sieht markierte Kanäle für Ein- und Auswasserung vor."},
+        {"field_path": "name", "url": "https://bluesurfcenter.es/", "title": "Blue Surf Center · Roquetas de Mar", "publisher": "Blue Surf Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Sprintname ist ein Unternehmen mit zwei Standorten. Wegen der gelieferten Ortslage und des OSM-Eintrags wurde La Romanilla als kanonischer Spotname gewählt; Blue Surf Center bleibt Alias."},
+        {"field_path": "editorial.aliases", "url": "https://roquetasdemar.es/index.php/tu-ayuntamiento/areas-municipales/turismo-y-playas/playas/la-romanilla", "title": "La Romanilla", "publisher": "Ayuntamiento de Roquetas de Mar", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "La Romanilla und Playa de la Romanilla als amtliche Strandbezeichnungen; Blue Surf Center als Anbieter-Alias separat geführt."},
+        {"field_path": "location", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Spotkoordinate 36.7700, -2.6032; stimmt mit Blue-Surf-Center-Eintrag in OpenStreetMap überein."},
+        {"field_path": "sports", "url": "https://bluesurfcenter.es/", "title": "Blue Surf Center · Roquetas de Mar", "publisher": "Blue Surf Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Kitesurf und Windsurf werden am Standort angeboten; Wing-Nutzung wird ergänzend durch den Spotguide geführt."},
+        {"field_path": "sports", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Listet Kitesurf, Windsurf, Wingfoil und Windfoil."},
+        {"field_path": "water_type", "url": "https://roquetasdemar.es/index.php/tu-ayuntamiento/areas-municipales/turismo-y-playas/playas/la-romanilla", "title": "La Romanilla", "publisher": "Ayuntamiento de Roquetas de Mar", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Mittelmeerstrand; Modellwert sea."},
+        {"field_path": "bottom_type", "url": "https://roquetasdemar.es/wp-content/uploads/2025/06/MEMORIA-SOSTENIBILIDAD-PLAYAS-2025.pdf", "title": "Memoria de sostenibilidad turística de playas 2025", "publisher": "Ayuntamiento de Roquetas de Mar", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Breiter Sandstrand; exakten Unterwassergrund am Startkorridor manuell prüfen."},
+        {"field_path": "level", "url": "https://bluesurfcenter.es/", "title": "Blue Surf Center · Roquetas de Mar", "publisher": "Blue Surf Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Schule beschreibt den Standort als Einstieg in nautische Sportarten."},
+        {"field_path": "best_wind_directions", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "W/Poniente als gute beziehungsweise klassische Richtung."},
+        {"field_path": "facing", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "ESE 110°, als geschätzte Ausrichtung gekennzeichnet; manuell zu prüfen."},
+        {"field_path": "water_character", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Östliche Richtungen bringen Welle; die Quelle belegt keine belastbare Modellkategorie. Feld bleibt bis zur manuellen Prüfung leer."},
+        {"field_path": "style", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Mehrere Wind- und Foildisziplinen am urbanen Strand; Freeride ist die konservative Modellzuordnung."},
+        {"field_path": "facilities", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Parken, Gastronomie, Toiletten und Blue Surf Center in kurzer Entfernung."},
+        {"field_path": "facilities", "url": "https://www.juntadeandalucia.es/export/drupaljda/guia-de-playas-accesibles-almeria_2022.pdf", "title": "Guía de playas accesibles · Almería", "publisher": "Junta de Andalucía", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "La Romanilla mit barrierefreien WCs, Umkleiden, Duschen und Fußduschen."},
+        {"field_path": "research.facilities.camping", "url": "https://www.juntadeandalucia.es/sites/default/files/2025-01/PLAN%20TUR%C3%8DSTICO%20GRANDES%20CIUDADES%20ROQUETAS%20DE%20MAR.pdf", "title": "Plan Turístico de Grandes Ciudades de Roquetas de Mar", "publisher": "Junta de Andalucía", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Camping Roquetas de Mar ist im Stadtgebiet kartiert, aber nicht als Einrichtung von La Romanilla belegt. Bleibt Recherchematerial ohne Modellwert."},
+        {"field_path": "editorial.description", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Faktenbasis für die selbst formulierte Beschreibung."},
+        {"field_path": "editorial.description", "url": "https://www.roquetasdemar.es/sites/default/files/2025-04/SOSTENIBILIDAD-PLAYAS.pdf#page=12", "title": "Memoria sostenibilidad turística: Playa Romanilla", "publisher": "Ayuntamiento de Roquetas de Mar", "checked_at": "2026-12-03T15:24:29+01:00", "verification_status": "unreviewed", "note": "Kommunales Strandprofil belegt groben Sand, Promenade und angrenzenden Sporthafen."},
+        {"field_path": "editorial.description", "url": "https://bluesurfcenter.es/", "title": "Blue Surf Center · Roquetas de Mar", "publisher": "Blue Surf Center", "checked_at": "2026-12-03T15:24:29+01:00", "verification_status": "unreviewed", "note": "Anbieterseite nennt La Romanilla als eigenen Standort und Wind- und Kitesurf im Angebot."},
+        {"field_path": "editorial.safety_notice", "url": "https://www.roquetasdemar.es/sites/default/files/2025-04/SOSTENIBILIDAD-PLAYAS.pdf#page=12", "title": "Memoria sostenibilidad turística: Playa Romanilla", "publisher": "Ayuntamiento de Roquetas de Mar", "checked_at": "2026-12-03T15:24:29+01:00", "verification_status": "unreviewed", "note": "Kommunales Strandprofil nennt groben Sand, hohe Besucherbelegung, Bojenmarkierung und den angrenzenden Sporthafen. Es kartiert den Unterwassergrund am Einstieg nicht."},
+        {"field_path": "editorial.safety_notice", "url": "https://roquetasdemar.es/sites/default/files/2025-04/ORDENANZA_PLAYAS.pdf#page=4", "title": "Ordenanza Municipal de Playas, Artikel 12", "publisher": "Ayuntamiento de Roquetas de Mar", "checked_at": "2026-12-03T15:24:29+01:00", "verification_status": "unreviewed", "note": "Artikel 12 untersagt Sport- und Freizeitnavigation im markierten Badebereich und sieht markierte Kanäle für Ein- und Auswasserung vor."},
+        {"field_path": "editorial.usable_wind_directions", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "W-Sektor aus der als gut bezeichneten Poniente-Richtung abgeleitet."},
+        {"field_path": "editorial.wind_type", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Die Quelle beschreibt Poniente und Ostlagen, aber keine eindeutige thermal/synoptic-Klassifikation. Feld bleibt leer."},
+        {"field_path": "variant.kitesurf:classic.local_rules", "url": "https://roquetasdemar.es/sites/default/files/2025-04/ORDENANZA_PLAYAS.pdf", "title": "Ordenanza Municipal Reguladora del Uso y Aprovechamiento de las Playas", "publisher": "Ayuntamiento de Roquetas de Mar", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Badezonen, markierte Kanäle und 200-m-Regel für nicht balisierte Abschnitte."},
+        {"field_path": "variant.windsurf:fin", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Windsurf, W/Poniente und nautische Basis belegt."},
+        {"field_path": "variant.foil", "url": "https://sociedaddelviento.com/en/spots/roquetas-la-romanilla/", "title": "Roquetas de Mar – La Romanilla live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Wingfoil/Windfoil gelistet; nutzbare Tiefe ist nicht belegt."},
+        {"field_path": "editorial_classification", "url": "https://matosurf.com/es/destinos/almeria/", "title": "Almería: kitesurf y windsurf en el Mediterráneo", "publisher": "Matosurf", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Roquetas wird als Basis mit hoher Schuldichte und mehreren Windsportarten beschrieben; manuelle Worth-a-Trip-Entscheidung bleibt erforderlich."},
+        {"field_path": "image", "url": "https://commons.wikimedia.org/wiki/File:RoquetasDeMarSunrise2.jpg", "title": "Sunrise from La Romanilla beach", "publisher": "Wikimedia Commons", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Roquex, CC0 1.0; Beschreibung, Geotag und Lizenzseite geprüft."}
+      ]
+    }
+  ]
+}

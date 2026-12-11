@@ -21,7 +21,7 @@
 ## Data flow
 
 1. The model catalogue selects regional configurations for the coordinate plus
-   independent IFS, GFS, AIFS and ICON-global families. Seamless blends are not
+   independent IFS, GFS and ICON-global families. Seamless blends are not
    counted as independent models.
 2. Open-Meteo is requested server-side in UTC and m/s. Requests use bounded
    timeout, retry/backoff and an in-process quota guard.
@@ -30,7 +30,7 @@
 4. Provider values are validated and local corrections are applied to each
    model before consensus.
 5. Mean wind is combined in `u/v` vector space using lead-time family weights.
-   AIFS is capped at 10% after missing-model renormalization.
+   Weights are renormalized across the available model families.
 6. Public responses contain end values, bands and quality labels. Authenticated
    `/admin/weather/spots/{id}/diagnostics` exposes volatile calculation details.
 7. A configured DWD station supplies 10-minute observations. After at least 30

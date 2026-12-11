@@ -59,7 +59,7 @@ SOURCES = {
     "ecmwf-open": SourceDefinition(
         "ecmwf-open",
         "ECMWF",
-        "IFS/AIFS Open Data",
+        "IFS Open Data",
         "CC BY 4.0",
         "This service is based on data and products of ECMWF",
         "https://data.ecmwf.int/forecasts/",
@@ -109,17 +109,6 @@ MODELS = (
         3,
         False,
         "Registry-ready; operational downloader deferred until GRIB delivery limits are measured.",
-    ),
-    ModelDefinition(
-        "aifs-open",
-        "ecmwf-open",
-        "aifs",
-        "global",
-        28,
-        360,
-        6,
-        False,
-        "Registry-ready; not needed for the first no-budget cutover.",
     ),
 )
 

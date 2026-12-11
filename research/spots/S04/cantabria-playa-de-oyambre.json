@@ -1,0 +1,348 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cantabria-playa-de-oyambre",
+        "name": "Playa de Oyambre",
+        "region_slug": "cantabria",
+        "location": [
+          -4.32974,
+          43.38962
+        ],
+        "facing": 32,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SW"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandparkplätze an der CA-236. Saisonale Beschilderung beachten."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie am mittleren Strandabschnitt."
+          },
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Oyambre",
+            "Playa de Oyambre",
+            "Oyambre bei Valdáliga"
+          ],
+          "description": "Oyambre ist ein gebogener Sandstrand im gleichnamigen Naturpark. Der mittlere Abschnitt öffnet sich nach Nordost. Nordwestdünung kann über den Sandbänken linke und rechte Wellen bilden. Südwestwind kommt vom Land. Der Revierführer nennt Wellen besonders um Niedrigwasser. Im Winter tritt häufiger brauchbare Dünung auf, während der Sommer oft kleine Wellen bringt. Von der CA-236 führen Strandzugänge zum Sand. Am mittleren Zugang gibt es Parkmöglichkeiten und Gastronomie.",
+          "description_en": "Oyambre is a curved sandy beach in the nature park of the same name. The central stretch faces northeast. Northwest swell can produce lefts and rights over the sandbanks. Southwesterly winds blow from the land. The spot guide highlights waves around low tide. Surfable swell is more frequent in winter, while summer often brings small waves. Access routes from the CA-236 lead to the sand. There is parking and food at the central access.",
+          "safety_notice": "An den Sandbänken können kräftige Rückströmungen entstehen. Am östlichen Strandende vor der Ría de la Rabia wechseln Strömung und Sandbänke mit der Tide. Bei größeren Wellen vor dem Einstieg Strömung, Flaggen und Ausstieg prüfen. Am Dünenrand nur ausgewiesene Zugänge benutzen und wegen möglicher Erosionsschäden auf Sperrungen achten.",
+          "safety_notice_en": "Strong rip currents can form around the sandbanks. At the eastern end by the Ría de la Rabia, currents and sandbanks shift with the tide. In larger waves, check the current, flags and exit route before entering. Use marked access routes through the dunes and watch for closures due to possible erosion damage."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Playadeoyambre.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playadeoyambre.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Dirkvde",
+          "delivery": "hotlinked",
+          "width": 600,
+          "height": 450,
+          "focal": {
+            "x": 50,
+            "y": 52
+          },
+          "focal_mobile": {
+            "x": 43,
+            "y": 52
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T17:50:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.spain.info/es/playa/oyambre/",
+          "title": "Strandinventar Oyambre",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Amtlicher Name Playa de Oyambre.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.spain.info/es/playa/oyambre/",
+          "title": "Strandinventar Oyambre",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Erfasst den Strand unter Oyambre in Valdáliga.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/es/playa/oyambre/",
+          "title": "Strandinventar Oyambre",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kantabrische Küste, Bucht vor der Ría.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/es/playa/oyambre/",
+          "title": "Strandinventar Oyambre",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.spain.info/es/playa/oyambre/",
+          "title": "Strandinventar Oyambre",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Mäßige Wellen am Küstenstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/es/playa/oyambre/",
+          "title": "Strandinventar Oyambre",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Duschen gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/es/playa/oyambre/",
+          "title": "Strandinventar Oyambre",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Toiletten gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.spain.info/es/playa/oyambre/",
+          "title": "Strandinventar Oyambre",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Gastronomie am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.342,43.386,-4.317,43.399&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Playa de Oyambre",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sandseitiger Ausgang des mittleren Zugangs an der CA-236 auf Höhe der Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.342,43.386,-4.317,43.399&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Playa de Oyambre",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Strandnormale beim mittleren Sandabschnitt in Richtung Nordost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.342,43.386,-4.317,43.399&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Playa de Oyambre",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Blickrichtung nach Osten, breite Sandfläche und felsige Landzunge gegenüber der geokodierten Kameraposition stimmen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CA130",
+          "title": "Küstengeologie und Zugänge Oyambre",
+          "publisher": "Instituto Geológico y Minero de España",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Beschreibt Zugang zur Playa de Oyambre über CA-236.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CA130",
+          "title": "Küstengeologie und Zugänge Oyambre",
+          "publisher": "Instituto Geológico y Minero de España",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Naturpark, bogenförmiger Sandstrand, Ría und Zufahrt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://info.igme.es/ielig/LIGInfo.aspx?codigo=CA130",
+          "title": "Küstengeologie und Zugänge Oyambre",
+          "publisher": "Instituto Geológico y Minero de España",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Coastal setting and beach access from the CA-236.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-forecast.com/breaks/Playade-Oyambre",
+          "title": "Lokales Surfprofil Oyambre",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Eigenständiger Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-forecast.com/breaks/Playade-Oyambre",
+          "title": "Lokales Surfprofil Oyambre",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Surf mit rechten und linken Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-forecast.com/breaks/Playade-Oyambre",
+          "title": "Lokales Surfprofil Oyambre",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "SW Offshore bei Nordwestdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-forecast.com/breaks/Playade-Oyambre",
+          "title": "Lokales Surfprofil Oyambre",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Im Sommer häufig kleine bis keine Wellen, mehr brauchbare Dünung im Winter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-forecast.com/breaks/Playade-Oyambre",
+          "title": "Lokales Surfprofil Oyambre",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Schützende Bucht mit eigenen Sandbank-Peaks und belegtem Winterfenster.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-forecast.com/breaks/Playade-Oyambre",
+          "title": "Lokales Surfprofil Oyambre",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "NW-Dünung, SW-Offshore, linke und rechte Wellen um Niedrigwasser, Winter zuverlässiger.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-forecast.com/breaks/Playade-Oyambre",
+          "title": "Lokales Surfprofil Oyambre",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Northwest swell, southwest offshore wind, lefts and rights around low tide, more consistent in winter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-forecast.com/breaks/Playade-Oyambre",
+          "title": "Lokales Surfprofil Oyambre",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kräftige Rückströmungen am Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-forecast.com/breaks/Playade-Oyambre",
+          "title": "Lokales Surfprofil Oyambre",
+          "publisher": "Surf-Forecast",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Dangerous rip currents can form along the beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/39-cantabria/2024/20240129-cnc02-23-39-0012/Adenda.pdf#page=31",
+          "title": "Küstenstudie zur Ría de Oyambre",
+          "publisher": "MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Küstendynamik und Sedimenttransport an der Mündung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/39-cantabria/2024/20240129-cnc02-23-39-0012/Adenda.pdf#page=31",
+          "title": "Küstenstudie zur Ría de Oyambre",
+          "publisher": "MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Tidal and sediment dynamics at the estuary.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.elfaradio.com/2026/06/16/salvar-oyambre-exige-revertir-la-concesion-del-campo-de-golf-y-frenar-las-autocaravanas-en-el-parque-natural/",
+          "title": "Dokumentation der Erosionsgefahr am Klippenzugang",
+          "publisher": "El Faradio",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Erosion unter einem anderen Treppenzugang, dessen Zustand separat geprüft werden muss.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.elfaradio.com/2026/06/16/salvar-oyambre-exige-revertir-la-concesion-del-campo-de-golf-y-frenar-las-autocaravanas-en-el-parque-natural/",
+          "title": "Dokumentation der Erosionsgefahr am Klippenzugang",
+          "publisher": "El Faradio",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Erosion has been reported at another beach access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://web.unican.es/campuscultural/huellas/Paginas/OYAMBRE/oyambre_ficha_tecnica.aspx",
+          "title": "Lage und Parkplätze an der CA-236",
+          "publisher": "Universidad de Cantabria",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Parkmöglichkeiten am Strand und bei den Zufahrten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playadeoyambre.jpg",
+          "title": "Verortetes Foto der Playa de Oyambre",
+          "publisher": "Wikimedia Commons / Dirkvde",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Metadaten nennen Aufnahmeort und Koordinaten. Das Bild belegt Strand und östliche Landzunge. CC BY-SA 3.0; Original nur 600 × 450 px.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "el-ejido-almerimar",
+        "name": "El Ejido – Almerimar",
+        "region_slug": "almeria-andalucia",
+        "location": [-2.7964, 36.7003],
+        "sports": ["kitesurf", "windsurf"],
+        "water_type": ["sea"],
+        "bottom_type": ["sand"],
+        "level": ["beginner", "advanced", "expert"],
+        "best_wind_directions": ["E", "SW", "W"],
+        "water_character": ["flach", "welle_gross"],
+        "style": ["freeride", "freestyle", "wave_riding"],
+        "facing": 225,
+        "facilities": {
+          "parking": {"available": true, "note": "Öffentliche Parkplätze an der Playa de Poniente."},
+          "shower": {"available": true, "note": "Duschen beziehungsweise Fußduschen am Strand."},
+          "toilet": {"available": true, "note": "Öffentliche und barrierefreie Toiletten."},
+          "changing": {"available": true, "note": "Barrierefreie Umkleiden am Strand."},
+          "food": {"available": true, "note": "Strandbars und Gastronomie an der Promenade."},
+          "school": {"available": true, "note": "Windsurf- und Kitesurfangebote im Bereich Almerimar."}
+        },
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": ["Almerimar", "Club de Playa Almerimar", "Playa de Poniente Almerimar"],
+          "description": "Der Club de Playa an der Playa de Poniente liegt in einer kleinen Bucht zwischen zwei Wellenbrechern am Sporthafen von Almerimar. Kontrastreiche Bedingungen machen das Windsurfrevier aus: Bei Levante bleibt das Wasser in der Bucht oft flach, bei Poniente ordnen die Wellenbrecher die Wellen. Neben der Windsurfzone gibt es einen eigenen Kitebereich zur Hafenmauer hin.",
+          "safety_notice": "Der Club de Playa hat Sandgrund, liegt aber direkt zwischen zwei Wellenbrechern an der Hafeneinfahrt. Abstand zu den Bauwerken und zu ein- und auslaufenden Booten halten, den Einfahrtskanal freihalten und die getrennten Zonen für Kite, Windsurf und Wellenreiten beachten. Bei kräftigem Poniente kann die Welle an der Hafeneinfahrt deutlich stärker brechen als weiter innen.",
+          "description_en": "The Club de Playa on Playa de Poniente sits in a small bay between two breakwaters beside Almerimar marina. The easterly Levante often leaves the bay flat, while the breakwaters shape the waves in westerly Poniente. The kite area near the harbour wall is separate from the windsurf area.",
+          "safety_notice_en": "The Club de Playa has a sandy bottom and sits between two breakwaters at the marina entrance. Keep clear of the structures and of boats entering or leaving, keep the navigation channel clear, and follow the separate kite, windsurf and surf zones. In strong Poniente, waves can break much harder at the entrance than further inside.",
+          "usable_wind_directions": [
+            {"min": 45, "max": 90},
+            {"min": 225, "max": 270}
+          ]
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "wind_directions": [[45, 90], [225, 270]],
+            "entry": "Sandiger Einstieg in der Bucht am Club de Playa.",
+            "launch_area": "Ausgewiesener Windsurfbereich im mittleren bis rechten Teil der Bucht.",
+            "local_rules": "Sportzonen und den markierten Zufahrtskanal an der Hafenmole freihalten.",
+            "level": ["beginner", "advanced", "expert"],
+            "discipline": ["freeride", "freestyle", "wave_riding"]
+          },
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "wind_directions": [[225, 270]],
+            "entry": "Sandstrand im gekennzeichneten Kitebereich.",
+            "launch_area": "Kitezone zur Hafenmauer; aktuelle saisonale Strandregelung vor Ort prüfen.",
+            "local_rules": "Getrennte Sportzonen und nautischen Zufahrtskanal beachten.",
+            "level": ["beginner", "advanced", "expert"],
+            "discipline": ["freeride", "freestyle", "wave_riding"]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Windsurfing_at_Almerimar_%2813869497024%29.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "credit": "Steve Slater",
+          "provider": "wikimedia",
+          "external_id": "37605520",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Windsurfing_at_Almerimar_(13869497024).jpg",
+          "retrieved_at": "2026-12-02T12:00:00+01:00",
+          "delivery": "hotlinked",
+          "width": 3534,
+          "height": 2352,
+          "focal": {"x": 50, "y": 50},
+          "focal_mobile": {"x": 50, "y": 50},
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {"field_path":"editorial.description_en","url":"https://victorfernandezcenter.com/almerimar.php","title":"Spot de Almerimar: Club de Playa, Mar Azul y Culoperro","publisher":"Victor Fernandez Center","checked_at":"2026-12-02T12:00:00+01:00","verification_status":"unreviewed","note":"Faktenbasis für die selbst formulierte Beschreibung."},
+        {"field_path":"editorial.safety_notice_en","url":"https://victorfernandezcenter.com/almerimar.php","title":"Club de Playa: Untergrund, Wellen und Sportzonen","publisher":"Victor Fernandez Center","checked_at":"2026-12-03T15:24:29+01:00","verification_status":"unreviewed","note":"Sandgrund, zwei Wellenbrecher, Einfahrtskanal, getrennte Sportsektoren und stärkere Welle an der Hafeneinfahrt. Abstand zu Booten ist eine Vorsichtsmaßnahme aus der Hafenlage. Die vom Center genannten Steine und Seeigel betreffen Culoperro, nicht den Club de Playa."},
+        {"field_path": "name", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Almerimar und Club de Playa als lokale Reviernamen."},
+        {"field_path": "editorial.aliases", "url": "https://turismo.elejido.es/index.php/en/poniente-beach/", "title": "Poniente Beach Almerimar", "publisher": "Turismo El Ejido", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Playa de Poniente Almerimar als amtliche Strandbezeichnung."},
+        {"field_path": "location", "url": "https://sociedaddelviento.com/en/spots/almerimar/", "title": "Almerimar wind forecast · kite, wing, windsurf", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Spotkoordinate 36.7003, -2.7964; manuell gegen Kartenmaterial zu prüfen."},
+        {"field_path": "sports", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Getrennte Bereiche für Windsurf und Kitesurf am Club de Playa."},
+        {"field_path": "water_type", "url": "https://turismo.elejido.es/index.php/en/poniente-beach/", "title": "Poniente Beach Almerimar", "publisher": "Turismo El Ejido", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Mittelmeerstrand; Modellwert sea."},
+        {"field_path": "bottom_type", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Sandgrund am Club de Playa."},
+        {"field_path": "level", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Quelle beschreibt Nutzung von Einsteiger- bis Fortgeschrittenenniveau."},
+        {"field_path": "best_wind_directions", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Levante E sowie Poniente W bis SW werden mit unterschiedlichen Wasserzuständen beschrieben."},
+        {"field_path": "facing", "url": "https://www.ventosurf.com/spot/el-ejido-almerimar", "title": "El Ejido – Almerimar · Kitesurf spot Spain", "publisher": "VentoSurf", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Offenes Wasser wird als südwestlich beschrieben; 225° ist daraus abgeleitet und manuell zu prüfen."},
+        {"field_path": "water_character", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Flach bei Levante, Wellen bei Poniente."},
+        {"field_path": "style", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Freeride/Freestyle in der Bucht und Wellenfahren bei Poniente werden beschrieben."},
+        {"field_path": "facilities", "url": "https://turismo.elejido.es/index.php/en/poniente-beach/", "title": "Poniente Beach Almerimar", "publisher": "Turismo El Ejido", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Parken, Duschen, Toiletten, Umkleiden, Gastronomie und Sportangebote."},
+        {"field_path": "research.facilities.camping", "url": "https://turismo.elejido.es/index.php/profesional/material-para-touroperadores-y-agencias-de-viajes/oferta-de-alojamientos/", "title": "Oferta de alojamientos", "publisher": "Turismo El Ejido", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Camping Mar Azul ist amtlich in Balerma gelistet, aber nicht als Einrichtung dieses Spots belegt. Bleibt reines Recherchematerial, da das Modell keinen Camping-Key besitzt."},
+        {"field_path": "editorial.description", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Faktenbasis für die selbst formulierte Beschreibung."},
+        {"field_path": "editorial.safety_notice", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Club de Playa: Untergrund, Wellen und Sportzonen", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-03T15:24:29+01:00", "verification_status": "unreviewed", "note": "Sandgrund, zwei Wellenbrecher, Einfahrtskanal, getrennte Sportsektoren und stärkere Welle an der Hafeneinfahrt. Abstand zu Booten ist eine Vorsichtsmaßnahme aus der Hafenlage. Die vom Center genannten Steine und Seeigel betreffen Culoperro, nicht den Club de Playa."},
+        {"field_path": "editorial.usable_wind_directions", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "E sowie W–SW; Gradfenster redaktionell abgeleitet."},
+        {"field_path": "editorial.wind_type", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Levante und Poniente sind beschrieben, aber die Quelle klassifiziert den Spot nicht eindeutig als ausschließlich thermal oder synoptic. Feld bleibt leer."},
+        {"field_path": "variant.windsurf:fin", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Zonen, Einstieg, Windrichtungen und Disziplinen."},
+        {"field_path": "variant.kitesurf:classic", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Ausgewiesener Kitebereich zur Hafenmauer; Saisonregel bleibt offen."},
+        {"field_path": "editorial_classification", "url": "https://victorfernandezcenter.com/almerimar.php", "title": "Spot de Almerimar: Club de Playa, Mar Azul y Culoperro", "publisher": "Victor Fernandez Center", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Als bedeutendes Windsurfziel mit klar unterscheidbaren Levante-/Poniente-Bedingungen belegt; manuelle Worth-a-Trip-Entscheidung bleibt erforderlich."},
+        {"field_path": "image", "url": "https://commons.wikimedia.org/wiki/File:Windsurfing_at_Almerimar_(13869497024).jpg", "title": "Windsurfing at Almerimar", "publisher": "Wikimedia Commons", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Steve Slater, CC BY 2.0; Motiv und Lizenzseite geprüft."}
+      ]
+    }
+  ]
+}

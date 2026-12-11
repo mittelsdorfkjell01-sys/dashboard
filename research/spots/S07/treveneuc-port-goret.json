@@ -1,0 +1,252 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "bretagne",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "slug": "treveneuc-port-goret",
+        "name": "Tréveneuc – Port Goret",
+        "location": [
+          -2.8642746,
+          48.6719552
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz oberhalb des Strandes."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Strandtoiletten laut Tourisme Bretagne."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Plage de Port Goret",
+            "Port-Goret",
+            "Port Goret Treveneuc"
+          ],
+          "description": "Port Goret liegt zwischen zwei felsigen Vorsprüngen der Goëlo-Küste in der Bucht von Saint-Brieuc. Bei Ebbe liegt eine breite Sandfläche frei. Wenn Dünung aus nördlichen bis östlichen Richtungen in die Bucht läuft, brechen dort Wellen über sandigem Grund. Zum Strand führt eine kleine Treppe von der Rue du Port Goret.",
+          "description_en": "Port Goret lies between two rocky headlands on the Goëlo coast in Saint-Brieuc Bay. A broad stretch of sand is exposed at low tide. When swell reaches the cove from the north or east, waves break over the sandy bottom. A short set of steps leads to the beach from Rue du Port Goret.",
+          "safety_notice": "Am Rand der Bucht liegen Felsen, und mit auflaufender Tide wird der freie Uferstreifen schmaler. Der Strand ist laut Gemeinde unbewacht. Vor dem Einstieg Wasserstand, Brandung und den Rückweg zur Treppe prüfen.",
+          "safety_notice_en": "There are rocks along the edges of the cove, and the clear strip of shore narrows on the incoming tide. The municipality says the beach has no lifeguard cover. Check the tide, surf and your route back to the steps before entering."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Verlinkter Routenplaner: 48.6719552, −2.8642746. Strandpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Spot für Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Bucht von Saint-Brieuc.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Tourismusbüro nennt einen Spot für erfahrene Surfer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Toiletten gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Felsige Landspitzen, Küste und Zugang über Treppe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Felsige Landspitzen, Küste und Zugang über Treppe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Felsen an den Seiten und kleiner Treppenzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-de-port-goret-treveneuc-fr-1961654/",
+          "title": "Plage de Port Goret",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Felsen an den Seiten und kleiner Treppenzugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://treveneuc.fr/en/rb/588694/plages-de-treveneuc",
+          "title": "Plages de Tréveneuc",
+          "publisher": "Commune de Tréveneuc",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Plage de Port-Goret und Schreibweise ohne Bindestrich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://treveneuc.fr/en/rb/588694/plages-de-treveneuc",
+          "title": "Plages de Tréveneuc",
+          "publisher": "Commune de Tréveneuc",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Sandfläche bei Ebbe zwischen Felsvorsprüngen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://treveneuc.fr/en/rb/588694/plages-de-treveneuc",
+          "title": "Plages de Tréveneuc",
+          "publisher": "Commune de Tréveneuc",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Gemeinde beschreibt vorhandenen Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://treveneuc.fr/en/rb/588694/plages-de-treveneuc",
+          "title": "Plages de Tréveneuc",
+          "publisher": "Commune de Tréveneuc",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Sandfläche liegt bei Ebbe frei.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://treveneuc.fr/en/rb/588694/plages-de-treveneuc",
+          "title": "Plages de Tréveneuc",
+          "publisher": "Commune de Tréveneuc",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Sandfläche liegt bei Ebbe frei.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://treveneuc.fr/en/rb/588694/plages-de-treveneuc",
+          "title": "Plages de Tréveneuc",
+          "publisher": "Commune de Tréveneuc",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Keine Badeaufsicht und deutliche Tidenänderung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://treveneuc.fr/en/rb/588694/plages-de-treveneuc",
+          "title": "Plages de Tréveneuc",
+          "publisher": "Commune de Tréveneuc",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Keine Badeaufsicht und deutliche Tidenänderung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surfindays.com/en/france/bretagne/port-goret",
+          "title": "Port Goret",
+          "publisher": "Surfin’Days",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Der Surfguide beschreibt Öffnung nach Nordost und Dünung aus Nord bis Ost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surfindays.com/en/france/bretagne/port-goret",
+          "title": "Port Goret",
+          "publisher": "Surfin’Days",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Der Surfguide beschreibt Öffnung nach Nordost und Dünung aus Nord bis Ost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfmeteo.com/fr/france-cote-d-armor-brittany-port-goret-treveneuc",
+          "title": "Port Goret Treveneuc",
+          "publisher": "Surfmeteo",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Beachbreak mit unregelmäßiger Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfmeteo.com/fr/france-cote-d-armor-brittany-port-goret-treveneuc",
+          "title": "Port Goret Treveneuc",
+          "publisher": "Surfmeteo",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Beachbreak am Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfmeteo.com/fr/france-cote-d-armor-brittany-port-goret-treveneuc",
+          "title": "Port Goret Treveneuc",
+          "publisher": "Surfmeteo",
+          "checked_at": "2026-12-05T03:19:36+01:00",
+          "note": "Beachbreak am Sandstrand.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

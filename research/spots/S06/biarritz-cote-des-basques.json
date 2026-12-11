@@ -1,0 +1,339 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "biarritz-cote-des-basques",
+        "name": "Biarritz – Côte des Basques",
+        "region_slug": "basque-country",
+        "location": [
+          -1.56644,
+          43.4795
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Begrenzte Plätze an der Küste und Parkplatz oberhalb der Klippe."
+          },
+          "food": {
+            "available": true,
+            "note": "Gastronomie an der Promenade."
+          },
+          "school": {
+            "available": true,
+            "note": "Jo Moraiz und weitere Surfschulen direkt am Strand."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Côte des Basques",
+            "Plage de la Côte des Basques",
+            "La Côte des Basques",
+            "Cote des Basques Biarritz"
+          ],
+          "description": "Die Côte des Basques ist ein Atlantikstrand unterhalb der Klippen von Biarritz. Um Niedrigwasser laufen Wellen über den freiliegenden Sandstrand. Bei kleiner Dünung nutzen Surfschulen und Longboarder den Beachbreak. Biarritz zählt den Strand zu den Ursprungsorten des Surfens in Europa. Seit 1966 bietet die Schule Jo Moraiz hier Unterricht an. Der nördliche Zugang führt über den Boulevard du Prince de Galles. Von der Oberstadt geht es über Treppen hinunter. An der Promenade gibt es Gastronomie.",
+          "description_en": "Côte des Basques is an Atlantic beach below the cliffs of Biarritz. Around low tide, waves break over the exposed sandy beach. Surf schools and longboarders use the beach break in small swell. Biarritz identifies the beach as one of the birthplaces of surfing in Europe. The Jo Moraiz school has taught here since 1966. The northern access follows Boulevard du Prince de Galles. Stairs lead down from the upper town. There are places to eat along the seafront.",
+          "safety_notice": "Bei auflaufender Tide vor den ersten Wellen an der Steinbefestigung aus dem Wasser gehen. Bei Hochwasser kann der Sandstrand vollständig überflutet sein. Versenkte Felsen und starke Strömung sind vor Ort ausgeschildert. Bei Betrieb von Surfschulen und vielen Surfern Abstand halten. Vor dem Start Tide, Warnflaggen und einen erreichbaren Rückweg prüfen.",
+          "safety_notice_en": "On a rising tide, get out before the first waves reach the rock armour. The sandy beach can be fully submerged at high tide. Signs warn of submerged rocks and strong currents. Give surf students and other surfers room when the break is busy. Before paddling out, check the tide, warning flags and whether you can reach your exit.",
+          "tide": "Zeitfenster um Niedrigwasser. Bei Hochwasser kann der Strand ganz verschwinden."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/5/57/Surfeurs_%C3%A0_Biarritz.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Surfeurs_%C3%A0_Biarritz.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Vorlod",
+          "delivery": "hotlinked",
+          "width": 5184,
+          "height": 3456,
+          "focal": {
+            "x": 58,
+            "y": 49
+          },
+          "focal_mobile": {
+            "x": 61,
+            "y": 50
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T01:36:17+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.biarritz.fr/cadre-de-vie-bizi-ingurunea/plages/cote-des-basques",
+          "title": "Plage de la Côte des Basques",
+          "publisher": "Ville de Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Amtlicher Name.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.biarritz.fr/cadre-de-vie-bizi-ingurunea/plages/cote-des-basques",
+          "title": "Plage de la Côte des Basques",
+          "publisher": "Ville de Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Städtische Liste der Surfschulen und Sicherheitshinweise.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.biarritz.fr/cadre-de-vie-bizi-ingurunea/plages/cote-des-basques",
+          "title": "Plage de la Côte des Basques",
+          "publisher": "Ville de Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Sandstrand und Uferbefestigung aus Steinen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.biarritz.fr/cadre-de-vie-bizi-ingurunea/plages/cote-des-basques",
+          "title": "Plage de la Côte des Basques",
+          "publisher": "Ville de Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Strandname mit und ohne Gattungsbezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.tide",
+          "url": "https://www.biarritz.fr/cadre-de-vie-bizi-ingurunea/plages/cote-des-basques",
+          "title": "Plage de la Côte des Basques",
+          "publisher": "Ville de Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Hochwasser überspült den Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.biarritz.fr/cadre-de-vie-bizi-ingurunea/plages/cote-des-basques",
+          "title": "Plage de la Côte des Basques",
+          "publisher": "Ville de Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Empfehlung zum rechtzeitigen Ausstieg bei auflaufender Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.biarritz.fr/cadre-de-vie-bizi-ingurunea/plages/cote-des-basques",
+          "title": "Plage de la Côte des Basques",
+          "publisher": "Ville de Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Recommended early exit on the rising tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.destination-biarritz.fr/decouvrir/plages/la-cote-des-basques/",
+          "title": "La Côte des Basques",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.destination-biarritz.fr/decouvrir/plages/la-cote-des-basques/",
+          "title": "La Côte des Basques",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Sand und ausgeschilderte versenkte Felsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.destination-biarritz.fr/decouvrir/plages/la-cote-des-basques/",
+          "title": "La Côte des Basques",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Klippen, Zugang, Treppen und Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.destination-biarritz.fr/decouvrir/plages/la-cote-des-basques/",
+          "title": "La Côte des Basques",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Cliffs, access, stairs and dining.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.destination-biarritz.fr/decouvrir/plages/la-cote-des-basques/",
+          "title": "La Côte des Basques",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Ausgeschilderte Felsen, starke Strömung und Zugang bei steigender Tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.destination-biarritz.fr/decouvrir/plages/la-cote-des-basques/",
+          "title": "La Côte des Basques",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Signs warn of rocks, strong currents and access issues on rising tide.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.destination-biarritz.fr/decouvrir/plages/la-cote-des-basques/",
+          "title": "La Côte des Basques",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Begrenztes Parken am Wasser und Parkplatz oberhalb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.destination-biarritz.fr/decouvrir/plages/la-cote-des-basques/",
+          "title": "La Côte des Basques",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Gastronomie an der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.tourisme64.com/activites/biarritz/LOIAQU064FS000BR-spot-de-la-cote-des-basques/",
+          "title": "Spot de la Côte des Basques",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Beachbreak mit Wellenreiten und Longboard-Wettkämpfen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.tourisme64.com/activites/biarritz/LOIAQU064FS000BR-spot-de-la-cote-des-basques/",
+          "title": "Spot de la Côte des Basques",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Bekannter historischer Beachbreak und internationaler Longboard-Wettkampfstandort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.tourisme64.com/activites/biarritz/LOIAQU064FS000BR-spot-de-la-cote-des-basques/",
+          "title": "Spot de la Côte des Basques",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Surfgeschichte und Longboard am Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.tourisme64.com/activites/biarritz/LOIAQU064FS000BR-spot-de-la-cote-des-basques/",
+          "title": "Spot de la Côte des Basques",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Surf history and longboarding at the beach break.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.destination-biarritz.fr/a-faire-a-biarritz/activites-sportives/",
+          "title": "Activités sportives à Biarritz",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Kleinere Wellen für den Einstieg bei geeigneten Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.destination-biarritz.fr/a-faire-a-biarritz/activites-sportives/",
+          "title": "Activités sportives à Biarritz",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Schulrevier für Einsteiger, auch für geübte Surfer und Longboard geeignet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourisme64.com/sur-place/activites/biarritz/ASCAQU064V526MK6-surf-in-biarritz/",
+          "title": "Surf in Biarritz",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Veröffentlichter Strandzugang einer Surfschule an der Nordseite, kein fixer Peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.destination-biarritz.fr/activite/ecole-de-surf-jo-moraiz/",
+          "title": "École de Surf Jo Moraiz",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Surfschule seit 1966 an der Côte des Basques.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.destination-biarritz.fr/activite/ecole-de-surf-jo-moraiz/",
+          "title": "École de Surf Jo Moraiz",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Gründungsjahr der örtlichen Surfschule.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.destination-biarritz.fr/activite/ecole-de-surf-jo-moraiz/",
+          "title": "École de Surf Jo Moraiz",
+          "publisher": "Destination Biarritz",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Founding date of the local surf school.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.lemonde.fr/m-actu/article/2015/07/24/le-surf-cet-univers-impitoyable_4497186_4497186.html",
+          "title": "Le surf, cet univers impitoyable",
+          "publisher": "Le Monde",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Starker Andrang bei brauchbaren Wellen und örtliche Rückströmung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.lemonde.fr/m-actu/article/2015/07/24/le-surf-cet-univers-impitoyable_4497186_4497186.html",
+          "title": "Le surf, cet univers impitoyable",
+          "publisher": "Le Monde",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Crowding in usable surf and local rip current.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Surfeurs_%C3%A0_Biarritz.jpg",
+          "title": "Surfeurs à Biarritz.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T01:36:55+01:00",
+          "note": "Historisches Foto von Vorlod mit Surfern an der Côte des Basques, CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

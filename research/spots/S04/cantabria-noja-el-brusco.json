@@ -1,0 +1,334 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "cantabria-noja-el-brusco",
+        "name": "Noja – El Brusco",
+        "region_slug": "cantabria",
+        "location": [
+          -3.48241,
+          43.46842
+        ],
+        "facing": 13,
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "S",
+          "SE"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten entlang der Zufahrt in Helgueras. Zu Fuß Richtung östliches Strandende."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "El Brusco",
+            "El Brusco de Noja",
+            "Helgueras – El Brusco"
+          ],
+          "description": "El Brusco liegt am östlichen Ende der Playa de Helgueras in Noja, westlich der gleichnamigen Landspitze. Der nach Nordnordost offene Sandbank-Break kann bei kräftiger Nordwestdünung schnelle, hohle Linke und Rechte bilden. Süd- bis Südostwind kommt vom Land. Der Revierführer nennt die Phase um Hochwasser. Die größeren Dünungen fallen vor allem in Herbst und Winter. Die Zugänge vom Paseo del Brusco führen auf den Sand. Die Gemeinde kartiert am östlichen Strandende eine Surfzone und eine Rettungsturmposition.",
+          "description_en": "El Brusco lies at the eastern end of Playa de Helgueras in Noja, west of the headland of the same name. The north-northeast-facing sandbank break can produce fast, hollow lefts and rights in strong northwest swell. Southerly to southeasterly winds blow from the land. The spot guide highlights the period around high tide. Larger swells are more frequent in autumn and winter. Paths from Paseo del Brusco lead onto the sand. The municipality maps a surf zone and a lifeguard tower position at the eastern end of the beach.",
+          "safety_notice": "Bei kräftiger Dünung können starke Rückströmungen und steile Wellen bis nahe ans Ufer entstehen. Direkt an der Landspitze liegen Felsen. Unter guten Bedingungen ist der kleine Peak oft voll. Vor dem Einstieg Wellenserien, Abstand zur Landspitze, die markierte Surfzone und den Ausstieg über den Sand prüfen.",
+          "safety_notice_en": "Strong swell can create powerful rips and steep waves close to shore. There are rocks at the headland. The small peak is often crowded in good conditions. Before entering, watch the sets, check your distance from the headland, and identify the marked surf zone and an exit across the sand."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://ayuntamientodenoja.es/portal/project/playa-de-helgueras/",
+          "title": "Helgueras und östlicher Strandabschnitt",
+          "publisher": "Ayuntamiento de Noja",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "El Brusco liegt am östlichen Ende der Playa de Helgueras in Noja.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://ayuntamientodenoja.es/portal/project/playa-de-helgueras/",
+          "title": "Helgueras und östlicher Strandabschnitt",
+          "publisher": "Ayuntamiento de Noja",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Die Gemeinde nennt die Lage und den Strandabschnitt El Brusco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://ayuntamientodenoja.es/portal/project/playa-de-helgueras/",
+          "title": "Helgueras und östlicher Strandabschnitt",
+          "publisher": "Ayuntamiento de Noja",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kantabrische Küste im Naturpark.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://ayuntamientodenoja.es/portal/project/playa-de-helgueras/",
+          "title": "Helgueras und östlicher Strandabschnitt",
+          "publisher": "Ayuntamiento de Noja",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sandstrand mit felsiger Landspitze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://ayuntamientodenoja.es/portal/project/playa-de-helgueras/",
+          "title": "Helgueras und östlicher Strandabschnitt",
+          "publisher": "Ayuntamiento de Noja",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Parkmöglichkeiten am Strand in Helgueras.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://ayuntamientodenoja.es/portal/project/playa-de-helgueras/",
+          "title": "Helgueras und östlicher Strandabschnitt",
+          "publisher": "Ayuntamiento de Noja",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Strandabschnitt bis El Brusco, Zugänge und Rettungstürme.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://ayuntamientodenoja.es/portal/project/playa-de-helgueras/",
+          "title": "Helgueras und östlicher Strandabschnitt",
+          "publisher": "Ayuntamiento de Noja",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "The beach runs to El Brusco and has access paths and lifeguard towers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260204-aut01-26-39-0011/aut01-26-39-0011-documentacion.pdf#page=6",
+          "title": "Gemeindeunterlagen zur Surfzone 2026",
+          "publisher": "Ayuntamiento de Noja / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Paseo del Brusco mit sekundären Strandzugängen, am Ende eigene Surfzone und Rettungsturmposition.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260204-aut01-26-39-0011/aut01-26-39-0011-documentacion.pdf#page=6",
+          "title": "Gemeindeunterlagen zur Surfzone 2026",
+          "publisher": "Ayuntamiento de Noja / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Ausgewiesene Surfzone am östlichen Ende von Helgueras.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260204-aut01-26-39-0011/aut01-26-39-0011-documentacion.pdf#page=6",
+          "title": "Gemeindeunterlagen zur Surfzone 2026",
+          "publisher": "Ayuntamiento de Noja / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Amtlich separat geführte Surfzone am Monte El Brusco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260204-aut01-26-39-0011/aut01-26-39-0011-documentacion.pdf#page=6",
+          "title": "Gemeindeunterlagen zur Surfzone 2026",
+          "publisher": "Ayuntamiento de Noja / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Zugänge vom Paseo sowie abgegrenzte Surfzone und Rettungsturmposition.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260204-aut01-26-39-0011/aut01-26-39-0011-documentacion.pdf#page=6",
+          "title": "Gemeindeunterlagen zur Surfzone 2026",
+          "publisher": "Ayuntamiento de Noja / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "The beach plan shows access routes, a surf zone and a lifeguard tower position.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260204-aut01-26-39-0011/aut01-26-39-0011-documentacion.pdf#page=6",
+          "title": "Gemeindeunterlagen zur Surfzone 2026",
+          "publisher": "Ayuntamiento de Noja / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Markierte gesonderte Surfzone am östlichen Ende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.miteco.gob.es/content/dam/miteco/es/costas/participacion-publica/anexos/39-cantabria/2026/20260204-aut01-26-39-0011/aut01-26-39-0011-documentacion.pdf#page=6",
+          "title": "Gemeindeunterlagen zur Surfzone 2026",
+          "publisher": "Ayuntamiento de Noja / MITECO",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Separate marked surf zone at the eastern end.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.508,43.462,-3.471,43.477&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Helgueras und Monte El Brusco",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sandseitiger Pfad am Ende des Paseo del Brusco westlich der Landspitze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.508,43.462,-3.471,43.477&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Helgueras und Monte El Brusco",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Zentraler Peakabschnitt annähernd nach Nordnordost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.508,43.462,-3.471,43.477&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Helgueras und Monte El Brusco",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Sand vor dem Peak, Fels direkt an der Landspitze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.508,43.462,-3.471,43.477&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Helgueras und Monte El Brusco",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Das Orthofoto zeigt den felsigen Fuß des Monte El Brusco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-3.508,43.462,-3.471,43.477&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto Helgueras und Monte El Brusco",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "The orthophoto shows the rocky foot of the headland.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://surf-cams.com/spot/el-brusco",
+          "title": "Revierprofil Noja – El Brusco",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Kräftige, schnelle Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://surf-cams.com/spot/el-brusco",
+          "title": "Revierprofil Noja – El Brusco",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Süd oder Südost bei Nordwestdünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://surf-cams.com/spot/el-brusco",
+          "title": "Revierprofil Noja – El Brusco",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Surf mit rechten und linken Wellen über Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://surf-cams.com/spot/el-brusco",
+          "title": "Revierprofil Noja – El Brusco",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Eigenständige hohle Sandbankwelle auf der Westseite der Landspitze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surf-cams.com/spot/el-brusco",
+          "title": "Revierprofil Noja – El Brusco",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Nordwestdünung, hohe Tide, kräftige rechte und linke Wellen. Hauptsaison Herbst bis Frühjahr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surf-cams.com/spot/el-brusco",
+          "title": "Revierprofil Noja – El Brusco",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Northwest swell, high tide, powerful lefts and rights, with the main season running from autumn to spring.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://surf-cams.com/spot/el-brusco",
+          "title": "Revierprofil Noja – El Brusco",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Rückströmung, steile Brandung und hohe Auslastung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://surf-cams.com/spot/el-brusco",
+          "title": "Revierprofil Noja – El Brusco",
+          "publisher": "SurfCams",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Rips, shorebreak and crowds.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "name",
+          "url": "https://www.redbull.com/es-es/spot-check-el-brusco-noja-cantabria",
+          "title": "Lokaler Fahrbericht aus Noja",
+          "publisher": "Red Bull / Jeremías San Martín",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Verortet El Brusco an der Seite von Noja und unterscheidet Berria.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.redbull.com/es-es/spot-check-el-brusco-noja-cantabria",
+          "title": "Lokaler Fahrbericht aus Noja",
+          "publisher": "Red Bull / Jeremías San Martín",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Surf-Name El Brusco und Lage bei Helgueras bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.redbull.com/es-es/spot-check-el-brusco-noja-cantabria",
+          "title": "Lokaler Fahrbericht aus Noja",
+          "publisher": "Red Bull / Jeremías San Martín",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Eigener Beachbreak westlich des Monte El Brusco.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.redbull.com/es-es/spot-check-el-brusco-noja-cantabria",
+          "title": "Lokaler Fahrbericht aus Noja",
+          "publisher": "Red Bull / Jeremías San Martín",
+          "checked_at": "2026-12-04T17:50:00+01:00",
+          "note": "Separate beach break on the Noja side of Monte El Brusco.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

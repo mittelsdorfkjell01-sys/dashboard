@@ -90,21 +90,45 @@ export default function ScrollBackButton({
 }
 
 /**
- * The spot page's back arrow (2026-11-25, "der soll einfach mitscrollen"):
- * ONE arrow. It stands exactly where the header places it over the photo and
- * stays there while the page scrolls — no second arrow sliding in from the
- * edge. Over the photo it sits on the translucent dark disc, once content runs
- * underneath on the themed disc (`.back-glyph`, 2026-11-29), so it reads on
- * text in both themes.
+ * The page's back arrow, pinned where it first stands (2026-11-25 on the spot
+ * page, "der soll einfach mitscrollen"; every page with a back control since
+ * 2026-12-06, "soll an der Stelle bleiben … und nicht nach links springen").
+ * ONE arrow: it stands exactly where the page places it — under the header's
+ * tagline on a region, help or legal page, in the header slot on a spot page —
+ * and stays at that height and that column while the page scrolls. Before, the
+ * in-flow arrow scrolled away and a second copy appeared in the top-left
+ * corner, so the control jumped sideways.
  *
- * The header keeps a 44px placeholder in its slot; the arrow is placed on that
- * placeholder's spot (measured at the top of the page) and fixed there.
+ * Over a photo (`photoSelector`) it sits on the translucent dark disc, once
+ * content runs underneath on the themed disc (`.back-glyph`, 2026-11-29), so
+ * it reads on text in both themes.
+ *
+ * A 44px placeholder keeps the arrow's place in the layout; the arrow is
+ * placed on that placeholder's spot (measured at the top of the page) and
+ * fixed there.
  */
-export function PinnedPageBack({ onBack, photoSelector }: { onBack: () => void; photoSelector: string }) {
+export function PinnedPageBack({
+  onBack,
+  photoSelector,
+  label,
+  className = "",
+}: {
+  /** Defaults to the page back behaviour (history, or the landing page). */
+  onBack?: () => void;
+  /** The page's photo; the arrow uses the photo disc while it lies on it. */
+  photoSelector?: string;
+  /** Accessible name; defaults to "Zurück". */
+  label?: string;
+  /** Classes for the placeholder (margins), e.g. `-ml-1 mb-2`; -ml-1 puts
+   *  the disc's left edge on the text column (the disc is inset 4px). */
+  className?: string;
+}) {
   const { t } = useTranslation();
+  const pageBack = usePageBack();
+  const goBack = onBack ?? pageBack;
   const [slot, setSlot] = useState<HTMLSpanElement | null>(null);
   const [place, setPlace] = useState<{ left: number; top: number } | null>(null);
-  const [onPhoto, setOnPhoto] = useState(true);
+  const [onPhoto, setOnPhoto] = useState(Boolean(photoSelector));
 
   useEffect(() => {
     if (!slot) return;
@@ -115,6 +139,7 @@ export function PinnedPageBack({ onBack, photoSelector }: { onBack: () => void; 
     let frame = 0;
     const update = () => {
       frame = 0;
+      if (!photoSelector) return;
       const photo = document.querySelector<HTMLElement>(photoSelector);
       const box = slot.getBoundingClientRect();
       // Fixed at its top-of-page spot, the arrow's middle stays at this
@@ -136,16 +161,16 @@ export function PinnedPageBack({ onBack, photoSelector }: { onBack: () => void; 
 
   return (
     <>
-      <span ref={setSlot} className="inline-block h-11 w-11" aria-hidden="true" />
+      <span ref={setSlot} className={`inline-block h-11 w-11 shrink-0 align-top ${className}`} aria-hidden="true" />
       {/* Portalled: a transformed header ancestor would turn `fixed` into
           "fixed to the header" and the arrow would scroll away with it. */}
       {createPortal(<button
         type="button"
-        onClick={onBack}
-        aria-label={t("common.back")}
+        onClick={goBack}
+        aria-label={label ?? t("common.back")}
         data-page-back
         data-scroll-back
-        className={`back-glyph ${onPhoto ? "back-glyph-on-photo" : ""} fixed z-header ${place ? "" : "invisible"}`}
+        className={`back-glyph ${onPhoto ? "back-glyph-on-photo" : ""} pointer-events-auto fixed z-header ${place ? "" : "invisible"}`}
         style={place ? { left: place.left, top: place.top } : undefined}
       >
         <ChevronDownIcon width={24} height={24} className="rotate-90" />

@@ -1,0 +1,540 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "fuerteventura-sotavento-la-barca",
+        "name": "Sotavento – Playa de la Barca",
+        "region_slug": "fuerteventura",
+        "location": [
+          -14.2436,
+          28.1365
+        ],
+        "sports": [
+          "windsurf",
+          "kitesurf",
+          "wing"
+        ],
+        "water_type": [
+          "ocean",
+          "lagoon"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "best_wind_directions": [
+          "NE"
+        ],
+        "level": [
+          "beginner",
+          "advanced",
+          "competition"
+        ],
+        "style": [
+          "freeride",
+          "freestyle"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen am nördlichen Zugang laut Tourismusamt. Zufahrt und Markierungen bei Veranstaltungen beachten."
+          },
+          "school": {
+            "available": true,
+            "note": "René Egli am Nordteil von Sotavento bietet Windsurf-, Kite- und Wingfoilunterricht sowie Materialverleih."
+          },
+          "food": {
+            "available": true,
+            "note": "Strandbar am Windsurf-Center."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa de la Barca",
+            "Playa Barca",
+            "Sotavento Nord",
+            "Sotavento – René Egli"
+          ],
+          "description": "An der Playa de la Barca trifft der im Gelände verstärkte Nordostpassat auf eine breite Sandbank. Bei passender Tide hält die Sandbank Wasser in der flachen Lagune. Draußen auf dem Atlantik sorgen stärkerer Wind und kurze Wellen für andere Bedingungen. Das Revier zieht Freerider und Freestyler an und ist Austragungsort internationaler Windsurf- und Wingfoil-Wettkämpfe. Der Kartenpunkt liegt am nördlichen Zugang beim Windsurf-Center. Risco del Paso liegt weiter südlich.",
+          "description_en": "At Playa de la Barca, the terrain accelerates the northeast trades across a broad sandbar. At suitable tides the sandbar holds water in a shallow lagoon, while the open Atlantic has stronger wind and short waves. The spot draws freeriders and freestylers and hosts international windsurfing and wingfoil events. The pin marks the northern access by the windsurf centre. Risco del Paso is farther south.",
+          "safety_notice": "Der Passat kann im offenen Revier stark und seitlich ablandig wehen. Bei Materialbruch besteht Abdriftrisiko. Über der Sandbank und in der Lagune wechselt die Wassertiefe mit der Tide. Bei sinkendem Wasser können Untiefen und beim Auslaufen der Lagune Strömungen entstehen. In den markierten Ein- und Ausfahrten auf andere Wassersportler achten und Abstand zu Badebereichen halten. Der Betreiber unterhält für das Revier einen Rettungsdienst mit eigenen Einsatzbedingungen.",
+          "safety_notice_en": "The trade wind can be strong and side-offshore on the open water. Equipment failure can leave you drifting offshore. Depth over the sandbar and in the lagoon changes with the tide. As water levels fall, shoals can emerge and the draining lagoon can develop outward currents. Watch for other riders in the marked corridors and keep clear of swimming areas. The centre operates a rescue service subject to its own terms."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "entry": "Strandseitiger Zugang bei der Windsurfstation am Nordende der Lagune. Für die Lagune die aktuelle Tiefe prüfen und im offenen Wasser den markierten Korridor nutzen.",
+            "tide": "Die Lagune füllt sich nur bei geeigneter Tide. Der Betreiber nennt vor dem Hotel für Windsurfen etwa 1 m erforderliche Tiefe.",
+            "hazards": "Verstärkter, seitlich ablandiger Passat im freien Wasser und flache Sandbank bei ablaufendem Wasser.",
+            "local_rules": "In den geregelten Abschnitten die markierten Ein- und Ausfahrten nutzen.",
+            "level": [
+              "beginner",
+              "advanced",
+              "competition"
+            ],
+            "discipline": [
+              "freeride",
+              "freestyle"
+            ]
+          },
+          "kitesurf:classic": {
+            "suitability": "geeignet",
+            "entry": "Der Betreiber weist einen separaten Kitebereich am Sandstrand an der Nordseite von La Barca aus. Aktuelle Markierung für den Wassereinstieg prüfen.",
+            "launch_area": "Breiter Sandstrand an der Kitestation. Die Aufteilung von Sport- und Badebereichen richtet sich nach der Beschilderung.",
+            "hazards": "Seitlich ablandiger Wind im offenen Wasser, wechselnde Tiefe und andere Nutzer in den markierten Korridoren.",
+            "local_rules": "Schulbetrieb in der Lagune mit exklusiver Lizenz des Betreibers. Für selbstständige Fahrer gelten die vor Ort markierten Ein- und Ausfahrten.",
+            "level": [
+              "beginner",
+              "advanced"
+            ],
+            "discipline": [
+              "freeride"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Luftbild_Playa_de_Sotavento%2C_Lagune_-_51512665394.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Luftbild_Playa_de_Sotavento,_Lagune_-_51512665394.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "credit": "Dirk Vorderstraße (dirkvorderstrasse)",
+          "delivery": "hotlinked",
+          "width": 5464,
+          "height": 3640,
+          "focal": {
+            "x": 59,
+            "y": 55
+          },
+          "focal_mobile": {
+            "x": 58,
+            "y": 54
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:18:46+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.visitfuerteventura.com/playas/fuerteventura/sotavento/",
+          "title": "Sotavento – amtliches Strandprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Die Tourismusbehörde führt La Barca als eigenen Teil von Sotavento.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.visitfuerteventura.com/playas/fuerteventura/sotavento/",
+          "title": "Sotavento – amtliches Strandprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Amtliche Zuordnung zu Pájara auf Fuerteventura.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.visitfuerteventura.com/playas/fuerteventura/sotavento/",
+          "title": "Sotavento – amtliches Strandprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "La Barca ist der nördliche Strandabschnitt von Sotavento.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.visitfuerteventura.com/playas/fuerteventura/sotavento/",
+          "title": "Sotavento – amtliches Strandprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Atlantikstrand mit Gezeitenlagune hinter einer Sandbank.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.visitfuerteventura.com/playas/fuerteventura/sotavento/",
+          "title": "Sotavento – amtliches Strandprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Amtliches Strandprofil nennt Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.visitfuerteventura.com/playas/fuerteventura/sotavento/",
+          "title": "Sotavento – amtliches Strandprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Sandbank und Flachwasser der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.visitfuerteventura.com/playas/fuerteventura/sotavento/",
+          "title": "Sotavento – amtliches Strandprofil",
+          "publisher": "Turismo de Fuerteventura",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Parken als Strandangebot gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.rene-egli.com/windsurfing/location-weather/location",
+          "title": "Standort und Wind an der Playa de la Barca",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Örtlicher Betrieb beschreibt den im Gelände verstärkten Nordostpassat und die räumliche Trennung innerhalb des Reviers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.rene-egli.com/windsurfing/location-weather/location",
+          "title": "Standort und Wind an der Playa de la Barca",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Standort bietet Wind-, Kite- und Wingfoilsport.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.rene-egli.com/windsurfing/location-weather/location",
+          "title": "Standort und Wind an der Playa de la Barca",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Betreiber nennt Nordostpassat als vorherrschende Windrichtung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://www.rene-egli.com/windsurfing/location-weather/location",
+          "title": "Standort und Wind an der Playa de la Barca",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Betreiber beschreibt den Sandstrand als Start- und Landebereich für Kites.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.rene-egli.com/windsurfing/location-weather/location",
+          "title": "Standort und Wind an der Playa de la Barca",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Lageplan und Standortbeschreibung ordnen den Kitebereich im Nordabschnitt ein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.tide",
+          "url": "https://www.rene-egli.com/windsurfing/windsurfing/lagoon/",
+          "title": "Gezeitenlagune vor dem René Egli Center",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Betreiber nennt etwa 100 cm erforderliche Tiefe vor dem Hotel. Das ist keine garantierte Tiefe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://www.rene-egli.com/windsurfing/windsurfing/lagoon/",
+          "title": "Gezeitenlagune vor dem René Egli Center",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Schulung in der Lagune bei geeignetem Wasserstand, sportliche Nutzung für Fortgeschrittene und Wettkampf belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.rene-egli.com/windsurfing/windsurfing/lagoon/",
+          "title": "Gezeitenlagune vor dem René Egli Center",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Betreiber nennt exklusive Berechtigung für Unterricht und einen separaten Lagunentransfer für Kitekurse.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://www.rene-egli.com/windsurfing/windsurfing/lagoon/",
+          "title": "Gezeitenlagune vor dem René Egli Center",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Anfänger im betreuten Bereich bei geeigneter Tide, eigenständige Nutzung im offenen Revier für Erfahrene.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.rene-egli.com/windsurfing/windsurfing/lagoon/",
+          "title": "Gezeitenlagune vor dem René Egli Center",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Wasserstand variiert mit der Tide, flacher Boden der Lagune und Sandbank.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.pwaworldtour.com/events/detail/2026-fuerteventura-grand-slam/",
+          "title": "Fuerteventura Grand Slam 2026",
+          "publisher": "PWA Windsurfing World Tour",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Sportlicher Reisegrund mit World-Cup-Niveau. Entwurf gemäß Recherchevorgabe als worth_trip belassen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.pwaworldtour.com/events/detail/2026-fuerteventura-grand-slam/",
+          "title": "Fuerteventura Grand Slam 2026",
+          "publisher": "PWA Windsurfing World Tour",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Anfänger im betreuten Flachwasser laut Lagunenbetreiber, Wettkampfniveau im offenen Revier laut PWA.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.pwaworldtour.com/events/detail/2026-fuerteventura-grand-slam/",
+          "title": "Fuerteventura Grand Slam 2026",
+          "publisher": "PWA Windsurfing World Tour",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Freestyle und Slalom X sind als Wettkampfdisziplinen belegt. Freeride wird vom Betreiber angeboten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.pwaworldtour.com/events/detail/2026-fuerteventura-grand-slam/",
+          "title": "Fuerteventura Grand Slam 2026",
+          "publisher": "PWA Windsurfing World Tour",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Windsurf-Freestyle im PWA-Programm.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.wingfoilworldtour.com/events/gwa-wingfoil-world-cup-fuerteventura-2026/",
+          "title": "GWA Wingfoil World Cup Fuerteventura 2026",
+          "publisher": "GWA Wingfoil World Tour",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Bestätigt den internationalen Wingfoil-Wettkampf in Sotavento.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.wingfoilworldtour.com/events/gwa-wingfoil-world-cup-fuerteventura-2026/",
+          "title": "GWA Wingfoil World Cup Fuerteventura 2026",
+          "publisher": "GWA Wingfoil World Tour",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Wingfoil-Nutzung am Küstenabschnitt belegt. Geeignete Tiefe und Bedingungen sind vor Ort zu beurteilen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.rene-egli.com/wing-foil/wing-foil/equipment-prices/wing-foil-courses",
+          "title": "Wingfoil-Unterricht und Ausrüstung",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Angebot für Wingfoil, zusätzlich zum Windsurf- und Kitebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.rene-egli.com/wing-foil/wing-foil/equipment-prices/wing-foil-courses",
+          "title": "Wingfoil-Unterricht und Ausrüstung",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Wing-Ausrüstung und Kurse am Standort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.rene-egli.com/wing-foil/wing-foil/equipment-prices/wing-foil-courses",
+          "title": "Wingfoil-Unterricht und Ausrüstung",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Wing und Foil werden gemeinsam unterrichtet. Die frühen Einheiten können auf einem Windsurf-Einsteigerboard ohne Foil beginnen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.rene-egli.com/windsurfing/windsurfing/windsurf-center",
+          "title": "Windsurf-Center am Wettkampfstrand",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Strandbar beim Windsurf-Center.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.rene-egli.com/windsurfing/windsurfing/windsurf-center",
+          "title": "Windsurf-Center am Wettkampfstrand",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Betreiber verortet die Windsurfstation direkt an der Lagune und am Wettkampfstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.rene-egli.com/windsurfing/windsurfing/windsurf-center",
+          "title": "Windsurf-Center am Wettkampfstrand",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Windsurfen in der Lagune sowie am offenen Wettkampfstrand belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.rene-egli.com/es/windsurfing/service/rescue-1",
+          "title": "Rettungsdienst von René Egli",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Betreiber bestätigt Rettung mit eigenen Konditionen. Materialbergung kann kostenpflichtig sein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://matosurf.com/en/destinations/sotavento/",
+          "title": "Sotavento – Wind, Wasser und Sicherheit",
+          "publisher": "Matosurf",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Guide beschreibt seitlich ablandigen Passat und mögliche Auslaufströmungen beim Leeren der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://matosurf.com/en/destinations/sotavento/",
+          "title": "Sotavento – Wind, Wasser und Sicherheit",
+          "publisher": "Matosurf",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Verstärkter Passat im Freiwasser und tideabhängige Wassertiefe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://matosurf.com/en/destinations/sotavento/",
+          "title": "Sotavento – Wind, Wasser und Sicherheit",
+          "publisher": "Matosurf",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Ablandiger Wind außerhalb der Sandbank und Wasserstandsschwankungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.pajara.es/wp-content/uploads/2013/09/40.pdf",
+          "title": "Strandordnung, Art. 45 und 52",
+          "publisher": "Ayuntamiento de Pájara",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Art. 52 sieht bei kommunal geregelten Bereichen die markierten Ein- und Ausgänge vor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.pajara.es/wp-content/uploads/2013/09/40.pdf",
+          "title": "Strandordnung, Art. 45 und 52",
+          "publisher": "Ayuntamiento de Pájara",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Art. 45 und 52 trennen markierte Badebereiche von den genehmigten Korridoren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.pajara.es/wp-content/uploads/2013/09/40.pdf",
+          "title": "Strandordnung, Art. 45 und 52",
+          "publisher": "Ayuntamiento de Pájara",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Für geregelte Sportbereiche gelten die markierten Ein- und Ausgänge.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14.255,28.127,-14.229,28.148&bboxSR=4326&imageSR=4326&size=1000,900&format=jpg&f=image",
+          "title": "Luftbild – La Barca und nördliche Gezeitenlagune",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Landseitiger Uferpunkt am Windsurfzugang des René Egli Center etwa 28.1365, −14.2436, durch Gebäudegrundriss, Strandbogen und Lagunenverlauf im Luftbild lokalisiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-14.255,28.127,-14.229,28.148&bboxSR=4326&imageSR=4326&size=1000,900&format=jpg&f=image",
+          "title": "Luftbild – La Barca und nördliche Gezeitenlagune",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Blickrichtung nach Südwesten. Die Hotelanlage, die Krümmung der Bucht und die Sandbank sind in Foto und unabhängigem Luftbild identifizierbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Luftbild_Playa_de_Sotavento,_Lagune_-_51512665394.jpg",
+          "title": "Playa de Sotavento – Luftbild und Bildlizenz",
+          "publisher": "Dirk Vorderstraße / Wikimedia Commons",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Originaldatei zeigt Hotelanlage, nördlichen Laguneneinstieg und Sandbank von La Barca im selben Bild, abgeglichen mit Esri und Standort des Betreibers. CC BY 2.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.rene-egli.com/windsurfing/location-weather/location",
+          "title": "Standort und Wind an der Playa de la Barca",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Örtlicher Betrieb beschreibt den im Gelände verstärkten Nordostpassat und die räumliche Trennung innerhalb des Reviers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.rene-egli.com/windsurfing/windsurfing/lagoon/",
+          "title": "Gezeitenlagune vor dem René Egli Center",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Wasserstand variiert mit der Tide, flacher Boden der Lagune und Sandbank.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.wingfoilworldtour.com/events/gwa-wingfoil-world-cup-fuerteventura-2026/",
+          "title": "GWA Wingfoil World Cup Fuerteventura 2026",
+          "publisher": "GWA Wingfoil World Tour",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Bestätigt den internationalen Wingfoil-Wettkampf in Sotavento.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.rene-egli.com/wing-foil/wing-foil/equipment-prices/wing-foil-courses",
+          "title": "Wingfoil-Unterricht und Ausrüstung",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Wing und Foil werden gemeinsam unterrichtet. Die frühen Einheiten können auf einem Windsurf-Einsteigerboard ohne Foil beginnen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.rene-egli.com/es/windsurfing/service/rescue-1",
+          "title": "Rettungsdienst von René Egli",
+          "publisher": "René Egli Center",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Betreiber bestätigt Rettung mit eigenen Konditionen. Materialbergung kann kostenpflichtig sein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://matosurf.com/en/destinations/sotavento/",
+          "title": "Sotavento – Wind, Wasser und Sicherheit",
+          "publisher": "Matosurf",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Guide beschreibt seitlich ablandigen Passat und mögliche Auslaufströmungen beim Leeren der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.pajara.es/wp-content/uploads/2013/09/40.pdf",
+          "title": "Strandordnung, Art. 45 und 52",
+          "publisher": "Ayuntamiento de Pájara",
+          "checked_at": "2026-12-03T22:18:46+01:00",
+          "note": "Für geregelte Sportbereiche gelten die markierten Ein- und Ausgänge.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

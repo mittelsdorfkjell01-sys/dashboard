@@ -1,0 +1,269 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "basque-country",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "basque-getxo-azkorri",
+        "name": "Getxo – Gorrondatxe / Azkorri",
+        "location": [
+          -3.0141483,
+          43.3802899
+        ],
+        "bottom_type": [
+          "mixed"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am Revier. Gebühren und Saisonbetrieb offen."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche Strandtoiletten."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut amtlichem Strandprofil."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Azkorri",
+            "Aizkorri",
+            "Gorrondatxe",
+            "Playa de Azkorri",
+            "Askorri"
+          ],
+          "description": "Gorrondatxe liegt unter den Klippen von Getxo. Der westliche Akanti-Peak baut sich bei mittlerer Dünung als technische Linke mit mehreren Sektionen auf, darunter eine steile, hohle Passage. Über Fels brechen in der Strandmitte und im Osten weitere Peaks. Der Revierzugang führt über den befestigten Abstieg zwischen den Klippen.",
+          "safety_notice": "Felsplatten, Kies und Steine liegen auch unter Wasser. Bei stärkerem Seegang kann die Brandung am steinigen Ufer Ein- und Ausstieg erschweren. Die westliche Welle Akanti bricht vor der Klippenspitze. Den Weg vom Parkplatz nutzen und vor dem Einstieg eine sandige Rückkehrstelle sowie Flaggen und Badezonen prüfen."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Azkorri.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Janfri",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Azkorri.jpg",
+          "retrieved_at": "2026-12-03T16:50:48+01:00",
+          "delivery": "hotlinked",
+          "width": 3072,
+          "height": 2304,
+          "focal": {
+            "x": 43,
+            "y": 60
+          },
+          "focal_mobile": {
+            "x": 44,
+            "y": 58
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/playas-embalses-rios/playa-de-gorrondatxe/",
+          "title": "Gorrondatxe / Azkorri – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Offizielles Profil mit Dünen, Felsuntergrund, Surfpeaks und Einrichtungen. Beschreibt die technische Akanti-Linke im Westen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/42085325",
+          "title": "Befestigter Strandzugang Gorrondatxe",
+          "publisher": "OpenStreetMap",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Strandseitiges Ende des befestigten Abgangs bei 43.3802899, −3.0141483. Landseitige Kehren und Strandende im Esri-Luftbild bestätigt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.getxo.eus/es/turismo/que-ver/playa-azkorri",
+          "title": "Playa de Gorrondatxe – Azkorri",
+          "publisher": "Ayuntamiento de Getxo",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Kommunales Profil beschreibt Klippen, schwierigen Zugang und starken Seegang. Äußere Klippe und der zentrale Abstieg stimmen mit Header und Luftbild überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.getxo.eus/es/turismo/que-ver/playa-azkorri",
+          "title": "Playa de Gorrondatxe – Azkorri",
+          "publisher": "Ayuntamiento de Getxo",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Kommunales Profil beschreibt Klippen, schwierigen Zugang und starken Seegang. Äußere Klippe und der zentrale Abstieg stimmen mit Header und Luftbild überein.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.surfmarket.org/es/olas/europa/euskadi/azkorri?cat_id=8",
+          "title": "Surfguide Azkorri",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Belegt gemischten Untergrund, Fels in Ufernähe und anspruchsvolle Linkswelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.surfmarket.org/es/olas/europa/euskadi/azkorri?cat_id=8",
+          "title": "Surfguide Azkorri",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Belegt gemischten Untergrund, Fels in Ufernähe und anspruchsvolle Linkswelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surfmarket.org/es/olas/europa/euskadi/azkorri?cat_id=8",
+          "title": "Surfguide Azkorri",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Belegt gemischten Untergrund, Fels in Ufernähe und anspruchsvolle Linkswelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surfmarket.org/es/olas/europa/euskadi/azkorri?cat_id=8",
+          "title": "Surfguide Azkorri",
+          "publisher": "Surfmarket",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Belegt gemischten Untergrund, Fels in Ufernähe und anspruchsvolle Linkswelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Azkorri.jpg",
+          "title": "Azkorri.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Janfri, CC BY-SA 3.0. Vorschau zeigt strandseitigen Abstieg zwischen steilen Klippen und die flachen Felsplatten. Lage anhand des Luftbilds und Getxo-Profils geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Azkorri.jpg",
+          "title": "Azkorri.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Janfri, CC BY-SA 3.0. Vorschau zeigt strandseitigen Abstieg zwischen steilen Klippen und die flachen Felsplatten. Lage anhand des Luftbilds und Getxo-Profils geprüft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Azkorri.jpg",
+          "title": "Azkorri.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Janfri, CC BY-SA 3.0. Vorschau zeigt strandseitigen Abstieg zwischen steilen Klippen und die flachen Felsplatten. Lage anhand des Luftbilds und Getxo-Profils geprüft.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

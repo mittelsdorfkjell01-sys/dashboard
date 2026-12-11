@@ -10,8 +10,9 @@ import type { DatenFocus } from "./datenFocus";
 import { scrollMeteogramToDay } from "./scrollMeteogramToDay";
 import { t } from "i18next";
 import { intlLocale, pick } from "../../../lib/i18n/locale";
+import { dateTimeFormat } from "../../../lib/intlFormat";
 
-const weekdayFormat = () => new Intl.DateTimeFormat(intlLocale(), { weekday: "short", timeZone: "UTC" });
+const weekdayFormat = () => dateTimeFormat(intlLocale(), { weekday: "short", timeZone: "UTC" });
 
 // One bar per local hour of the spot window, 06 to 20 — fifteen per day.
 const BAR_HOURS = Array.from({ length: 15 }, (_, i) => 6 + i);

@@ -21,7 +21,7 @@ BEST_MATCH = "best_match"             # Open-Meteo global blend
 # band. ``best_match`` is deliberately excluded from the set: it is itself a
 # blend, not an independent member.
 CONSENSUS_GLOBAL_MODELS = [
-    "ecmwf_ifs", "ncep_gfs_global", "ecmwf_aifs025_single", "icon_global"
+    "ecmwf_ifs", "ncep_gfs_global", "icon_global"
 ]
 
 # Legacy / invalid ``model_pref`` values → the valid Open-Meteo id. Open-Meteo

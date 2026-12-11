@@ -1,0 +1,422 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "gran-canaria-bahia-de-formas",
+        "name": "Bahía de Formas – Playa de Balos",
+        "region_slug": "gran-canaria",
+        "location": [
+          -15.41246,
+          27.84794
+        ],
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock"
+        ],
+        "water_character": [
+          "flach"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NNE",
+          "NE"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "style": [
+          "freeride",
+          "freestyle"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandnahe Parkmöglichkeiten an der Zufahrt durch die Gewächshäuser."
+          },
+          "school": {
+            "available": true,
+            "note": "Pozowinds nutzt die Bucht für Windsurfunterricht und bietet dort Material an."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Bahía de Formas",
+            "Playa de Balos",
+            "Bahía de Formas (Arinaga)"
+          ],
+          "description": "Die Bahía de Formas liegt südlich des Hafens von Arinaga auf Gran Canaria. Die Hafenmole hält einen Teil der Dünung ab. Das flachere Wasser ist ein Revier für Windsurfeinstieg, Slalom und Speed, während der Passat schräg vom Land kommt. Kiten kommt laut lokalem Anbieter vor allem bei Südwind infrage. Der Kartenpunkt liegt am Windsurfzugang in der Mitte der Bucht.",
+          "description_en": "Bahía de Formas lies south of Arinaga harbour on Gran Canaria. The breakwater shelters the bay from some of the swell. The flatter water suits windsurf lessons, slalom and speed sailing, while the trade wind blows cross-offshore. A local school identifies southerly winds as the main window for kiting. The pin marks the windsurf access in the middle of the bay.",
+          "safety_notice": "Der Einstieg besteht aus Kies, Rollsteinen und Sand. An beiden Enden der Bucht liegen Felsen. Der übliche Passat weht schräg ablandig, kann böig sein und nach draußen treiben. Für Kitesurfen ist diese Windlage ungünstig. Abstand zur markierten Badezone halten. Windsurf-Anfänger haben Vorrang. Kursbereiche großzügig umfahren.",
+          "safety_notice_en": "The access is a mix of gravel, rounded stones and sand. There are rocks at both ends of the bay. The usual cross-offshore trade wind can be gusty and carry riders out to sea, making it unsuitable for kiting. Keep clear of the marked swimming area. Beginner windsurfers have priority. Leave plenty of room around lesson areas."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Strandmitte an der Zufahrt hinter den Gewächshäusern. Gemischter Untergrund aus Kies, Rollsteinen und Sand.",
+            "hazards": "Schräg ablandiger Passat, Felsen an beiden Buchträndern und flacher Kies- beziehungsweise Steinbereich am Einstieg.",
+            "local_rules": "Anfänger haben Vorrang. Kursbereiche und markierte Badezone freihalten.",
+            "level": [
+              "beginner",
+              "advanced"
+            ],
+            "discipline": [
+              "freeride",
+              "freestyle"
+            ]
+          },
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "hazards": "Der übliche Nord- bis Nordostpassat ist schräg ablandig und böig. Der örtliche Anbieter nennt Südwind für Kite.",
+            "local_rules": "Kiten ist nur mit ausreichendem Abstand zu anderen Sportlern und der markierten Badezone zulässig. Keine Kurslinien kreuzen.",
+            "level": [
+              "advanced"
+            ]
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Lokaler Betreiber nennt Bahía de Formas bei Arinaga.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Zusatzname Bahía de Formas bei Arinaga.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "An der Ostküste von Gran Canaria.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Windsurf und Nutzung durch Schulgruppen sind dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Die Bucht liegt am Atlantik südlich von Arinaga.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Felsen sind als Grund und an beiden Buchträndern belegt. Einstieg gemischt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Betreiber dokumentiert Flachwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Nord bis Nordost funktioniert fürs Windsurfen, weht dabei schräg ablandig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Windsurfunterricht und Fahrten für erfahrene Fahrer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Dokumentiert Freestyle und Slalomtraining.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Der Anbieter dokumentiert Windsurfunterricht in Bahía de Formas.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Betreiber beschreibt Zufahrt durch Gewächshausbereich und Einstieg über Sand und Rollsteine.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Flachwasser bei teilweise ablandiger Windlage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Felsen an beiden Strandenden und schräg ablandige Windkomponente.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Betreiber nennt Freeride und Freestyle am Spot.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Lernrevier mit Freestyle- und Wettkampftraining.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Rollsteine, Sand und Felsen an beiden Enden sind dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.pozowinds.com/spots-windsurf-gran-canaria",
+          "title": "Bahía de Formas – lokale Spotbeschreibung",
+          "publisher": "Pozowinds",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Örtlicher Betreiber belegt Untergrund und Felsen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.425,27.846,-15.405,27.862&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild Bahía de Formas – zentraler Zugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Marker am landseitigen Rand der gemischten Uferfläche bei der Zufahrt aus Richtung der Gewächshäuser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-15.425,27.846,-15.405,27.862&bboxSR=4326&imageSR=4326&size=1000,800&format=jpg&f=image",
+          "title": "Luftbild Bahía de Formas – zentraler Zugang",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Fahrzeuge und strandnahe Parkflächen bei der Zufahrt im Luftbild sichtbar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Bahía de Formas – Windsurf Guide",
+          "publisher": "SURF, mit Björn Dunkerbeck",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Abgeschirmtes Flachwasser mit diagonal ablandigem Passat, Speed- und Slalomtraining sind von einem lokal fahrenden Profi beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Bahía de Formas – Windsurf Guide",
+          "publisher": "SURF, mit Björn Dunkerbeck",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Bei Arinaga abgeschirmtes Wasser, schräg ablandiger Passat, Speed und Slalom.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/pozo-vargas-and-co-the-best-windsurfing-spots-on-gran-canaria/",
+          "title": "Bahía de Formas – Windsurf Guide",
+          "publisher": "SURF, mit Björn Dunkerbeck",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Fahrbericht belegt Wellenschutz und sportliche Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.santaluciagc.com/download/74/ordenanzas-no-fiscales/17076/ordenanza-municipal-reguladora-de-los-usos-y-aprovechamientos-de-las-playas-del-municipio-de-santa-lucia.pdf#page=5",
+          "title": "Ordenanza de playas – Bahía de Formas",
+          "publisher": "Ayuntamiento de Santa Lucía de Tirajana",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Verordnung erlaubt Kitesurfen unter Bedingungen und gibt Windsurf-Anfängern Vorrang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.santaluciagc.com/download/74/ordenanzas-no-fiscales/17076/ordenanza-municipal-reguladora-de-los-usos-y-aprovechamientos-de-las-playas-del-municipio-de-santa-lucia.pdf#page=5",
+          "title": "Ordenanza de playas – Bahía de Formas",
+          "publisher": "Ayuntamiento de Santa Lucía de Tirajana",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Vorrang für Windsurf-Anfänger und Freihalten der Bade- und Kursbereiche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.santaluciagc.com/download/74/ordenanzas-no-fiscales/17076/ordenanza-municipal-reguladora-de-los-usos-y-aprovechamientos-de-las-playas-del-municipio-de-santa-lucia.pdf#page=5",
+          "title": "Ordenanza de playas – Bahía de Formas",
+          "publisher": "Ayuntamiento de Santa Lucía de Tirajana",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Kitesurf zulässig, sofern die Fahrwege keine anderen Nutzer gefährden. Badezone in Lee freihalten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.santaluciagc.com/download/74/ordenanzas-no-fiscales/17076/ordenanza-municipal-reguladora-de-los-usos-y-aprovechamientos-de-las-playas-del-municipio-de-santa-lucia.pdf#page=5",
+          "title": "Ordenanza de playas – Bahía de Formas",
+          "publisher": "Ayuntamiento de Santa Lucía de Tirajana",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Amtlicher Beleg für Vorrang, markierte Badezone und Abstand bei Kontrollverlust.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.santaluciagc.com/download/74/ordenanzas-no-fiscales/17076/ordenanza-municipal-reguladora-de-los-usos-y-aprovechamientos-de-las-playas-del-municipio-de-santa-lucia.pdf#page=5",
+          "title": "Ordenanza de playas – Bahía de Formas",
+          "publisher": "Ayuntamiento de Santa Lucía de Tirajana",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Verordnung belegt markierte Badezone und Vorrang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Bahía de Formas – Kiteguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Örtlicher Anbieter dokumentiert Kite-Nutzung bei Südwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Bahía de Formas – Kiteguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Bei vorherrschendem NE schräg ablandig und böig. Südwind als Ausnahme.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Bahía de Formas – Kiteguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Typischer ablandiger und böiger Wind fürs Kiten ungünstig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Bahía de Formas – Kiteguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Start und Navigation sind wegen der örtlichen Windlage erfahrenen Kitern zuzuordnen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Bahía de Formas – Kiteguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Kite bei geeigneter südlicher Windlage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Bahía de Formas – Kiteguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Kiteschule belegt die Einschränkung auf Südwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Bahía de Formas – Kiteguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Die Schule warnt vor böigem, ablandigem Normalwind für Kiter.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://paberwind.es/kitespots.html",
+          "title": "Bahía de Formas – Kiteguide",
+          "publisher": "Paberwind",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Kiteschule belegt die ungünstige Standardwindlage.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.igrancanaria.net/playa-de-balos/",
+          "title": "Playa de Balos / Bahía de Formas",
+          "publisher": "iGranCanaria",
+          "checked_at": "2026-12-03T23:58:00+01:00",
+          "note": "Lokal verwendeter Name Playa de Balos bezeichnet dieselbe Bucht.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

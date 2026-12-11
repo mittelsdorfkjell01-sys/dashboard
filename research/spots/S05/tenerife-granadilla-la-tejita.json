@@ -1,0 +1,347 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "tenerife-granadilla-la-tejita",
+        "name": "Granadilla de Abona – Playa de La Tejita",
+        "region_slug": "tenerife",
+        "location": [
+          -16.56083,
+          28.03112
+        ],
+        "facing": 200,
+        "sports": [
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "SE",
+          "S",
+          "SW"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen an der TF-643. Die letzten Meter zum Strand zu Fuß."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "La Tejita",
+            "Playa de la Tejita",
+            "Playa de La Tejita (Granadilla)"
+          ],
+          "description": "La Tejita liegt an Teneriffas Südküste westlich der Montaña Roja. Der lange dunkle Sandstrand öffnet sich nach Südsüdwesten. Wind aus Süd bis Südwest schafft zeitweise Flachwasser und Kabbel. Südost kann seitlich einfallen. Bei Süddünung bricht Brandung direkt am Strand. Geeigneter Südwestwind tritt laut der örtlichen Kiteschule vor allem an einzelnen Wintertagen auf. Vom Parkplatz an der TF-643 führen Wege durch das Schutzgebiet zum Sand. Der westliche Strandzugang dient als Orientierung für die ausgeschilderten Bereiche.",
+          "description_en": "La Tejita lies on Tenerife’s south coast west of Montaña Roja. The long, dark sandy beach faces south-southwest. Winds from south to southwest can bring flat water and chop. A southeasterly can blow along the shore. In a southerly swell, waves break right on the beach. The local kite school reports that suitable southwesterlies occur mainly on occasional winter days. Paths lead from the TF-643 car park through the protected area onto the sand. The western beach access is a landmark for finding the marked areas.",
+          "safety_notice": "Nordostpassat bläst im Osten der Bucht ablandig. Auf Süddünung mit kräftiger Uferbrandung und Rückströmung achten. Am felsigen Ende zur Montaña Roja Abstand vom Gestein halten. Für Ein- und Ausstieg nur ausgeschilderte Bereiche nutzen, Badebetrieb hat Vorrang. Bei fehlender eindeutiger Markierung oder ablandigem Wind an Land bleiben. Im Schutzgebiet auf den zugelassenen Wegen bleiben.",
+          "safety_notice_en": "The northeasterly trade wind blows offshore at the eastern end of the bay. Watch for heavy shorebreak and undertow in a southerly swell. Keep clear of the rocks at the Montaña Roja end. Use only signed entry and exit areas, and give swimmers priority. Stay ashore if the markers are unclear or the wind is offshore. Stay on authorised paths in the protected area."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Westlicher Sandzugang als Orientierung. Wasserzugang nur im vor Ort markierten Kite-Bereich.",
+            "hazards": "Ablandiger Nordostpassat, Felsen zur Montaña Roja, Uferbrandung und Rückströmung bei Süddünung, Badebetrieb.",
+            "local_rules": "Die Strandordnung gibt Badenden Vorrang. Ein- und Ausstieg nur in ausgewiesenen Zonen. Markierung und aktuelle lokale Freigabe prüfen."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/db/Tenerife83.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Tenerife83.jpg",
+          "license": "CC BY 2.0",
+          "license_url": "https://creativecommons.org/licenses/by/2.0/",
+          "credit": "Jose Mesa",
+          "delivery": "hotlinked",
+          "width": 1600,
+          "height": 1200,
+          "focal": {
+            "x": 50,
+            "y": 57
+          },
+          "focal_mobile": {
+            "x": 54,
+            "y": 59
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:43:24+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.webtenerife.com/que-visitar/playas/la-tejita/",
+          "title": "Playa de La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Amtliches Strandprofil Playa de La Tejita.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.webtenerife.com/que-visitar/playas/la-tejita/",
+          "title": "Playa de La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "La Tejita, Granadilla de Abona.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.webtenerife.com/que-visitar/playas/la-tejita/",
+          "title": "Playa de La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Atlantik, Teneriffas Südküste.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.webtenerife.com/que-visitar/playas/la-tejita/",
+          "title": "Playa de La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Dunkler Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.webtenerife.com/que-visitar/playas/la-tejita/",
+          "title": "Playa de La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Parken an der TF-643 und Fußwege zum Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.webtenerife.com/que-visitar/playas/la-tejita/",
+          "title": "Playa de La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Strandlage, Sand, Schutzgebiet und Fußwege.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.webtenerife.com/que-visitar/playas/la-tejita/",
+          "title": "Playa de La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Beach location, sand, protected area and walking access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.562,28.023,-16.539,28.039&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild von Strand und Montaña Roja",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Westlicher Sandzugang. Marker ist kein behördlich vermessener Kite-Korridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.562,28.023,-16.539,28.039&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild von Strand und Montaña Roja",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Felsküste am östlichen Strandende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.562,28.023,-16.539,28.039&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild von Strand und Montaña Roja",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Felsufer östlich des Sandstrandes im Orthofoto.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-16.562,28.023,-16.539,28.039&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild von Strand und Montaña Roja",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Rocky shoreline east of the sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.webtenerife.co.uk/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=64",
+          "title": "Tenerife No Limits – La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Amtlicher Revierführer belegt Kitesurf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.webtenerife.co.uk/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=64",
+          "title": "Tenerife No Limits – La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Südost, Süd und Südwest. Nordost wird wegen ablandiger Komponente nicht in die Auswahl übernommen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://www.webtenerife.co.uk/-/media/project/webtenerife/home/tenerifenolimits/tenerife-limits-en.pdf#page=64",
+          "title": "Tenerife No Limits – La Tejita",
+          "publisher": "Turismo de Tenerife",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Revierführer nennt rechtsseitigen Zugang. Orthofoto und Strandordnung ergänzen die Lage und Nutzungsbedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://tenerifekitesurf.com/en/blog/spots-kitesurf-tenerife",
+          "title": "Best Kitesurfing Spots Tenerife",
+          "publisher": "Tenerife Kitesurf",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Nur mit Unterricht für Lernende, Empfehlung des Drafts für selbstständig Fahrende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://tenerifekitesurf.com/en/blog/spots-kitesurf-tenerife",
+          "title": "Best Kitesurfing Spots Tenerife",
+          "publisher": "Tenerife Kitesurf",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Südwest-Option an Teneriffas Südküste, wenn die häufigeren Ostwindreviere ablandig liegen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://tenerifekitesurf.com/en/blog/spots-kitesurf-tenerife",
+          "title": "Best Kitesurfing Spots Tenerife",
+          "publisher": "Tenerife Kitesurf",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Gelegentlicher Südwest im Winter, wechselnde Bedingungen am Einstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://tenerifekitesurf.com/en/blog/spots-kitesurf-tenerife",
+          "title": "Best Kitesurfing Spots Tenerife",
+          "publisher": "Tenerife Kitesurf",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Occasional winter southwesterlies and variable entry conditions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://tenerifekitesurf.com/en/blog/spots-kitesurf-tenerife",
+          "title": "Best Kitesurfing Spots Tenerife",
+          "publisher": "Tenerife Kitesurf",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Nordostpassat ablandig, mit Brandung anspruchsvoller.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://tenerifekitesurf.com/en/blog/spots-kitesurf-tenerife",
+          "title": "Best Kitesurfing Spots Tenerife",
+          "publisher": "Tenerife Kitesurf",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Offshore northeast trade winds and more demanding conditions in surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://kiteinsider.com/spots/la-tejita-tenerife-spain",
+          "title": "La Tejita – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Flach, Kabbel und zeitweise Strandwellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://kiteinsider.com/spots/la-tejita-tenerife-spain",
+          "title": "La Tejita – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Freeride bei passenden Südwinkeln.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteinsider.com/spots/la-tejita-tenerife-spain",
+          "title": "La Tejita – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Uferbrandung, Rückströmung, Strandbetrieb und keine belegte aktuelle Lage eines ausgewiesenen Kite-Korridors.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://kiteinsider.com/spots/la-tejita-tenerife-spain",
+          "title": "La Tejita – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Shorebreak, undertow, mixed beach use and no verified current location of a designated kite access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://kiteinsider.com/spots/la-tejita-tenerife-spain",
+          "title": "La Tejita – spot guide",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Ablandiger Nordost und Rückströmung bei schlechtem Seegang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://tideit.app/en/spots/spain/tenerife-la-tejita",
+          "title": "Tenerife – La Tejita",
+          "publisher": "Tide It",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "200° am Strand, konsistent mit ungefährem Küstenverlauf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://sede.granadilladeabona.es/portal/sede/RecursosWeb/DOCUMENTOS/1/1_75_1.pdf#page=2",
+          "title": "Ordenanza Municipal de uso y disfrute de las Playas",
+          "publisher": "Ayuntamiento de Granadilla de Abona",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Art. 5.1 verlangt ausgewiesenen Ein- und Ausstieg und gibt Badenden und Gehenden Vorrang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Tenerife83.jpg",
+          "title": "Tenerife83 – La Tejita von Montaña Roja",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:44:18+01:00",
+          "note": "Historische Gesamtansicht vom Berg auf den Strand. Jose Mesa, CC BY 2.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

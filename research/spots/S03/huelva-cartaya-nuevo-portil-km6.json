@@ -1,0 +1,436 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "huelva-cartaya-nuevo-portil-km6",
+        "name": "El Portil – Nuevo Portil / KM6",
+        "region_slug": "huelva-andalucia",
+        "location": [
+          -7.06199,
+          37.21124
+        ],
+        "sports": [
+          "kitesurf"
+        ],
+        "facing": 195,
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "best_wind_directions": [
+          "W",
+          "SW"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Öffentliche Stellplätze bei Nuevo Portil an der Küstenstraße."
+          },
+          "food": {
+            "available": true,
+            "note": "Chiringuito KM6 am Zugang, saisonale Öffnung vor Ort prüfen."
+          },
+          "school": {
+            "available": true,
+            "note": "Flecha Extreme am Strand beim Chiringuito KM6."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "El Portil",
+            "Nuevo Portil",
+            "Playa de Nuevo Portil",
+            "Cartaya – Nuevo Portil / KM6"
+          ],
+          "description": "Der Kiteabschnitt von Nuevo Portil liegt am sandigen Ufer der Río-Piedras-Mündung in Cartaya und öffnet sich nach Südsüdwesten. Die Landzunge Flecha del Rompido schirmt die Ría vom direkten Atlantikschwell ab. Bei Niedrigwasser fallen Sandbänke trocken, zwischen denen stellenweise flache Wasserflächen zurückbleiben. West- und Südwestwind werden zum Kiten genutzt, Wind aus Nordwest oder Nordost kommt vom Land. Der Zugang führt von der Küstenstraße zum Sand beim Chiringuito KM6. Dort liegt auch die Wassersportschule Flecha Extreme.",
+          "description_en": "The Nuevo Portil kite area lies on the sandy shore of the Río Piedras estuary in Cartaya and faces south-southwest. The Flecha del Rompido spit shelters the estuary from direct Atlantic swell. At low tide, sandbanks emerge and leave shallow pools in places. Westerlies and southwesterlies are used for kiting, while northwesterlies and northeasterlies blow from the land. The access leads from the coastal road to the sand by the KM6 beach bar. The Flecha Extreme watersports school is also there.",
+          "safety_notice": "Die Strömung in der Ría verändert sich mit der Tide. Bei Niedrigwasser liegen flache Sandbänke im Fahrbereich. In Nuevo Portil weist der Gemeindeplan eine markierte Felszone und verschiedene Bootskorridore aus. Im Sommer fährt eine Fähre zur Flecha del Rompido. Vor dem Start Tide, Steine, Bojen und Schiffsverkehr prüfen und Abstand zu Badebereichen, Fahrkorridoren und Schutzgebieten halten.",
+          "safety_notice_en": "Currents in the estuary change with the tide. At low water there are shallow sandbanks in the riding area. The municipal plan identifies a marked rocky area and several boat channels in Nuevo Portil. In summer a ferry runs to the Flecha del Rompido. Before launching, check the tide, rocks, buoys and boat traffic, and keep clear of swimming areas, navigation channels and protected areas."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "geeignet",
+            "entry": "Von der Küstenstraße über den zugelassenen Strandzugang beim Chiringuito KM6 zum Sand.",
+            "launch_area": "Kitebereich vor der Urbanización Miguel Ángel Sol laut städtischem Bojenplan. Kartenpunkt am sandigen Zugang bei der Schule.",
+            "hazards": "Tidenströmung, freiliegende oder sehr flache Sandbänke, benachbarte Bojenkorridore mit Booten und Fähren sowie eine markierte Felszone in Nuevo Portil.",
+            "local_rules": "Die für den Kitesektor vor Ort gesetzten Bojen, Badebereiche und Bootspassagen prüfen. Das Schutzgebiet der Flecha grenzt an.",
+            "level": [
+              "beginner",
+              "advanced"
+            ],
+            "discipline": [
+              "freeride"
+            ]
+          }
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://flechaextreme.com/contacto.html",
+          "title": "Schulstandort neben Chiringuito KM6",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Betreiber nennt für den Kiteabschnitt Nuevo Portil in Cartaya und den Strandzugang am KM6.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://flechaextreme.com/contacto.html",
+          "title": "Schulstandort neben Chiringuito KM6",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Schule und Zugang liegen im Gemeindegebiet Cartaya in der Provinz Huelva.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://flechaextreme.com/contacto.html",
+          "title": "Schulstandort neben Chiringuito KM6",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Die Schule verwendet sowohl El Portil als auch Nuevo Portil für ihr Revier am Chiringuito KM6.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://flechaextreme.com/contacto.html",
+          "title": "Schulstandort neben Chiringuito KM6",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Eingebettete Anfahrt bei 37.211361, −7.061933. Der Kartenpunkt wurde vor der Anlage auf den Sand gelegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://flechaextreme.com/contacto.html",
+          "title": "Schulstandort neben Chiringuito KM6",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Betreiber nennt den unmittelbar benachbarten Chiringuito KM6.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://flechaextreme.com/contacto.html",
+          "title": "Schulstandort neben Chiringuito KM6",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Anschrift der Wassersportschule direkt am Chiringuito KM6.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://flechaextreme.com/contacto.html",
+          "title": "Schulstandort neben Chiringuito KM6",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Die Schule nennt den Strandzugang in Nuevo Portil neben Chiringuito KM6.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://flechaextreme.com/contacto.html",
+          "title": "Schulstandort neben Chiringuito KM6",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt Lage und Zugang an der Küstenstraße sowie Schule und Chiringuito.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://flechaextreme.com/contacto.html",
+          "title": "Schulstandort neben Chiringuito KM6",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt Lage und Zugang an der Küstenstraße sowie Schule und Chiringuito.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://flechaextreme.com/",
+          "title": "Kiteunterricht und Saisonprogramm 2026",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Das aktuelle Anbieterprogramm nennt Kitesurfen als Hauptangebot am Standort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://flechaextreme.com/",
+          "title": "Kiteunterricht und Saisonprogramm 2026",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Kitekurse vom Einstieg bis zur Verbesserung der Fahrtechnik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.level",
+          "url": "https://flechaextreme.com/",
+          "title": "Kiteunterricht und Saisonprogramm 2026",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Anbieter nennt Einstiegs- und Fortgeschrittenenkurse.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://flechaextreme.com/",
+          "title": "Kiteunterricht und Saisonprogramm 2026",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Kitesurfkurse und lokale Nutzung sind laufend belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://flechaextreme.com/",
+          "title": "Kiteunterricht und Saisonprogramm 2026",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Kitesurf-Schulung und Freifahrt im Küstenabschnitt belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://flechaextreme.com/",
+          "title": "Kiteunterricht und Saisonprogramm 2026",
+          "publisher": "Flecha Extreme",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Betreiber bietet allgemeine Fahrtechnik und Grundkurse im flachen Revier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.065,37.209,-7.058,37.215&bboxSR=4326&imageSR=4326&size=1000,857&format=jpg&f=image",
+          "title": "Luftbild des KM6-Zugangs in Nuevo Portil",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Marker liegt auf dem Sand vor der Betreiberanlage, außerhalb von Bauten und der Fahrtiefenzone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.065,37.209,-7.058,37.215&bboxSR=4326&imageSR=4326&size=1000,857&format=jpg&f=image",
+          "title": "Luftbild des KM6-Zugangs in Nuevo Portil",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Die Uferlinie am Kitesektor weist ungefähr nach Südsüdwesten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.065,37.209,-7.058,37.215&bboxSR=4326&imageSR=4326&size=1000,857&format=jpg&f=image",
+          "title": "Luftbild des KM6-Zugangs in Nuevo Portil",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Luftbild zeigt durchgehenden Sand vor dem Standort und subtidale Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-7.065,37.209,-7.058,37.215&bboxSR=4326&imageSR=4326&size=1000,857&format=jpg&f=image",
+          "title": "Luftbild des KM6-Zugangs in Nuevo Portil",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Stellplätze liegen an der Küstenstraße und westlich des Strandzugangs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://cartaya.es/es/turismo/lugares/nuevo-portil",
+          "title": "Kommunales Ortsprofil Nuevo Portil",
+          "publisher": "Ayuntamiento de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Strand liegt an der gezeitenbeeinflussten Atlantikmündung des Río Piedras.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://cartaya.es/es/turismo/lugares/nuevo-portil",
+          "title": "Kommunales Ortsprofil Nuevo Portil",
+          "publisher": "Ayuntamiento de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt die Lage gegenüber der Flecha del Rompido und die Zuordnung zu Cartaya.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://cartaya.es/es/turismo/lugares/nuevo-portil",
+          "title": "Kommunales Ortsprofil Nuevo Portil",
+          "publisher": "Ayuntamiento de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt die Lage gegenüber der Flecha del Rompido und die Zuordnung zu Cartaya.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=swEz%2FcE6eaGIiAcweheOfj2dX7A06tzVopl5J4ciWkSOuwy96W%2B0ImZ6Tyu0xs2YQ6ForKSbIX%2FXnWWVBVhLF37x3AzgBNxddaKjnQDAJGL3GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3",
+          "title": "Technische Anforderungen zur Bojensetzung in Cartaya",
+          "publisher": "Ayuntamiento de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Kommunale Vorgaben benennen Bootspassagen, einen Kitekorridor und eine markierte Felszone in Nuevo Portil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=swEz%2FcE6eaGIiAcweheOfj2dX7A06tzVopl5J4ciWkSOuwy96W%2B0ImZ6Tyu0xs2YQ6ForKSbIX%2FXnWWVBVhLF37x3AzgBNxddaKjnQDAJGL3GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3",
+          "title": "Technische Anforderungen zur Bojensetzung in Cartaya",
+          "publisher": "Ayuntamiento de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Kommunale Vorgaben benennen Bootspassagen, einen Kitekorridor und eine markierte Felszone in Nuevo Portil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.launch_area",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=swEz%2FcE6eaGIiAcweheOfj2dX7A06tzVopl5J4ciWkSOuwy96W%2B0ImZ6Tyu0xs2YQ6ForKSbIX%2FXnWWVBVhLF37x3AzgBNxddaKjnQDAJGL3GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3",
+          "title": "Technische Anforderungen zur Bojensetzung in Cartaya",
+          "publisher": "Ayuntamiento de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Die kommunale Anforderung nennt die Urbanización Miguel Ángel Sol ausdrücklich als Kite-Surf-Zone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=swEz%2FcE6eaGIiAcweheOfj2dX7A06tzVopl5J4ciWkSOuwy96W%2B0ImZ6Tyu0xs2YQ6ForKSbIX%2FXnWWVBVhLF37x3AzgBNxddaKjnQDAJGL3GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3",
+          "title": "Technische Anforderungen zur Bojensetzung in Cartaya",
+          "publisher": "Ayuntamiento de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Wasserwege und markierte Felszone werden örtlich getrennt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://contrataciondelestado.es/FileSystem/servlet/GetDocumentByIdServlet?DocumentIdParam=swEz%2FcE6eaGIiAcweheOfj2dX7A06tzVopl5J4ciWkSOuwy96W%2B0ImZ6Tyu0xs2YQ6ForKSbIX%2FXnWWVBVhLF37x3AzgBNxddaKjnQDAJGL3GVhXrFFqN7yFncy7YfRK&cifrado=QUC1GjXXSiLkydRHJBmbpw%3D%3D#page=3",
+          "title": "Technische Anforderungen zur Bojensetzung in Cartaya",
+          "publisher": "Ayuntamiento de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Städtische Vorgaben unterscheiden Kitezugang, Badebereiche und Zugänge für den Schiffsverkehr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.transbordadoresplayasdecartaya.com/ferry-el-rompido/",
+          "title": "Fährbetrieb ab Playa Nuevo Portil",
+          "publisher": "Transbordadores Playas de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Fährbetreiber nennt tägliche Sommerabfahrten ab Playa Nuevo Portil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.transbordadoresplayasdecartaya.com/ferry-el-rompido/",
+          "title": "Fährbetrieb ab Playa Nuevo Portil",
+          "publisher": "Transbordadores Playas de Cartaya",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Fährbetreiber nennt tägliche Sommerabfahrten ab Playa Nuevo Portil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.youtube.com/watch?v=StdQA1mNBEU",
+          "title": "Kitesurf-Revier El Portil und Nuevo Portil",
+          "publisher": "Canal Andalucia Turismo",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Tourismusbeitrag zeigt flache Wasserflächen zwischen Sandbänken bei Niedrigwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.youtube.com/watch?v=StdQA1mNBEU",
+          "title": "Kitesurf-Revier El Portil und Nuevo Portil",
+          "publisher": "Canal Andalucia Turismo",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Die gezeitenabhängigen Flachwasserbereiche im Lee der Landzunge sind der sportliche Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.youtube.com/watch?v=StdQA1mNBEU",
+          "title": "Kitesurf-Revier El Portil und Nuevo Portil",
+          "publisher": "Canal Andalucia Turismo",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Dokumentiert niedrigwasserabhängige Flachwasserflächen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.youtube.com/watch?v=StdQA1mNBEU",
+          "title": "Kitesurf-Revier El Portil und Nuevo Portil",
+          "publisher": "Canal Andalucia Turismo",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Dokumentiert niedrigwasserabhängige Flachwasserflächen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://kiteinsider.com/es/schools/flecha-extreme-spain",
+          "title": "Spotbedingungen rund um den Kitesektor von El Portil",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der lokale Revierführer nennt Poniente (West) und Südwest als gängige Fahrwinde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://kiteinsider.com/es/schools/flecha-extreme-spain",
+          "title": "Spotbedingungen rund um den Kitesektor von El Portil",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Der Revierführer unterscheidet Flachwasser hinter den Bänken und die offenere, bewegtere Zone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://kiteinsider.com/es/schools/flecha-extreme-spain",
+          "title": "Spotbedingungen rund um den Kitesektor von El Portil",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt West-/Südwestwind und ablandige Richtungen aus Nordwest und Nordost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://kiteinsider.com/es/schools/flecha-extreme-spain",
+          "title": "Spotbedingungen rund um den Kitesektor von El Portil",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Belegt West-/Südwestwind und ablandige Richtungen aus Nordwest und Nordost.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteinsider.com/es/schools/flecha-extreme-spain",
+          "title": "Spotbedingungen rund um den Kitesektor von El Portil",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Tidenströmung und Schiffsverkehr in den Korridoren werden als Gefahren genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://kiteinsider.com/es/schools/flecha-extreme-spain",
+          "title": "Spotbedingungen rund um den Kitesektor von El Portil",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T15:52:00+01:00",
+          "note": "Tidenströmung und Schiffsverkehr in den Korridoren werden als Gefahren genannt.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

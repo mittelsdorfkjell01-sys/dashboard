@@ -1,0 +1,361 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "mallorca-son-serra-de-marina",
+        "name": "Son Serra de Marina",
+        "region_slug": "mallorca",
+        "location": [
+          3.23645,
+          39.73208
+        ],
+        "facing": 32,
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "chop",
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "N",
+          "NE"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz neben dem östlichen Strandzugang."
+          },
+          "food": {
+            "available": true,
+            "note": "Bars und Restaurants im Ort hinter dem Strand."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Platja de Son Serra de Marina",
+            "Son Serra"
+          ],
+          "description": "Der Sandstrand am Ostrand von Son Serra de Marina öffnet sich nach Nordnordost in die Bucht von Alcúdia. Bei thermischem Nordost lässt sich vor dem Strand Freeride fahren. Kräftiger Wind von Nordwest bis Nordost baut Wellen auf. Der Zugang führt vom Parkplatz am östlichen Ortsrand zu Fuß auf den Sand westlich des Torrent de na Borges. Der Revierführer beschreibt die Kitesaison von Oktober bis Mai. Im Ort hinter dem Strand gibt es Bars und Restaurants.",
+          "description_en": "The sandy beach at the eastern edge of Son Serra de Marina opens north-northeast into the Bay of Alcúdia. A thermal northeasterly brings freeride conditions off the beach. Strong winds from northwest through northeast build waves. From the car park on the eastern edge of the village, walk onto the sand west of the Torrent de na Borges. The local guide describes a kite season from October to May. There are bars and restaurants in the village behind the beach.",
+          "safety_notice": "Zwischen den Sandabschnitten treten Felsen zutage. Bei Nordwind und kräftiger Brandung den Ausstieg am Sand vor dem Start festlegen und auf die Markierungen für Strömungsstellen achten. West- und Ostwind können seitlich ablandig und böig sein. Bei Badebetrieb die gekennzeichnete Badezone freihalten und vor dem Kiten prüfen, ob der Einstieg vor Ort freigegeben ist.",
+          "safety_notice_en": "Rock outcrops interrupt the stretches of sand. In northerly winds and heavy surf, choose a sandy exit before launching and look for markers warning of currents. Westerly and easterly winds can be cross-offshore and gusty. Keep clear of the designated swimming area and check whether kite access is permitted locally before launching."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride",
+              "wave_riding"
+            ],
+            "entry": "Kleiner Sandabschnitt westlich des Kite-Einstiegs laut Revierführer. Freien Rückweg am Sand prüfen.",
+            "hazards": "Felsansätze, stärkere Brandung bei Nordwind, seitlich ablandiger und böiger Wind aus West oder Ost."
+          },
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride",
+              "wave_riding"
+            ],
+            "entry": "Sand vor dem Strandlokal westlich des Torrent de na Borges laut Revierführer. Aktuelle Freigabe und Markierungen vor Ort abgleichen.",
+            "hazards": "Felsansätze und Brandung, bei West- und Ostwind seitlich ablandige Böen. Badezone freihalten.",
+            "local_rules": "Revierführer nennt Oktober bis Mai als Kitesaison. Aktuelle Freigabe und Beschilderung prüfen."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Platja_de_Son_Serra_de_Marina_03.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Platja_de_Son_Serra_de_Marina_03.jpg",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "Olaf Tausch",
+          "delivery": "hotlinked",
+          "width": 4624,
+          "height": 3463,
+          "focal": {
+            "x": 50,
+            "y": 55
+          },
+          "focal_mobile": {
+            "x": 35,
+            "y": 54
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:28:58+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.illesbalears.travel/es/mallorca/playa-son-serra-de-marina",
+          "title": "Playa Son Serra de Marina",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Amtliches Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.illesbalears.travel/es/mallorca/playa-son-serra-de-marina",
+          "title": "Playa Son Serra de Marina",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Bucht von Alcúdia, Mittelmeer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.illesbalears.travel/es/mallorca/playa-son-serra-de-marina",
+          "title": "Playa Son Serra de Marina",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Sand und Felsaufschlüsse.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.illesbalears.travel/es/mallorca/playa-son-serra-de-marina",
+          "title": "Playa Son Serra de Marina",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Strandname Son Serra de Marina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.illesbalears.travel/es/mallorca/playa-son-serra-de-marina",
+          "title": "Playa Son Serra de Marina",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Strandprofil und Revierführer belegen Buchtausrichtung, Windnutzung, Zugang und Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.illesbalears.travel/es/mallorca/playa-son-serra-de-marina",
+          "title": "Playa Son Serra de Marina",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Strandprofil und Revierführer belegen Buchtausrichtung, Windnutzung, Zugang und Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.illesbalears.travel/es/mallorca/playa-son-serra-de-marina",
+          "title": "Playa Son Serra de Marina",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Parken direkt am Strand und im Ort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.illesbalears.travel/es/mallorca/playa-son-serra-de-marina",
+          "title": "Playa Son Serra de Marina",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Gastronomie hinter dem Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.illesbalears.travel/es/mallorca/playa-son-serra-de-marina",
+          "title": "Playa Son Serra de Marina",
+          "publisher": "Agència d’Estratègia Turística de les Illes Balears",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Windsurfnutzung belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.231,39.728,3.244,39.737&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Orthofoto des Strandeinstiegs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Sandzugang vom Ortsrand westlich des Torrent de na Borges.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Revierführer nennt Nordnordost (32°).",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Windsurf und Kitesurf mit beschriebenen Einstiegen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Thermik-Freeride und Brandung bei starkem Nordwind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Nord für Windwelle, Nordost für Thermik und Welle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Freeride bei Thermik und Wellen bei kräftigem nördlichen Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Revierführer nennt Mindestniveau Intermediate; im Modell Advanced.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Thermik-Freeride und Wellenrevier an einem Sandzugang, redaktionell als Worth a Trip eingestuft.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Strandprofil und Revierführer belegen Buchtausrichtung, Windnutzung, Zugang und Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Strandprofil und Revierführer belegen Buchtausrichtung, Windnutzung, Zugang und Gastronomie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Ablandige Böen bei Ost und West, Kite-Saison und Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Cross-offshore gusts with east or west winds, kite season and surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Kleiner Strand westlich des Kite-Einstiegs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Wellen bei nördlichem Starkwind und ablandige Böen bei seitlichen Richtungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Strand vor dem Strandlokal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://sociedaddelviento.com/en/spots/son-serra-de-marina/",
+          "title": "Son Serra de Marina",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Berichtet Kite-Betrieb Oktober bis Mai, Badebetrieb im Sommer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://ajsantamargalida.net/sites/cilma_santa_margalida/files/files_cilma/115276.pdf#page=11",
+          "title": "Strandrettungsplan mit Betonnung",
+          "publisher": "Ajuntament de Santa Margalida",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Planunterlage mit Kennzeichnung von Strömungsstellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://ajsantamargalida.net/sites/cilma_santa_margalida/files/files_cilma/115276.pdf#page=11",
+          "title": "Strandrettungsplan mit Betonnung",
+          "publisher": "Ajuntament de Santa Margalida",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Rescue plan shows current warning markers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Platja_de_Son_Serra_de_Marina_03.jpg",
+          "title": "Platja de Son Serra de Marina 03",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:29:48+01:00",
+          "note": "Strandansicht aus 39.731667, 3.236861. Credit Olaf Tausch, CC BY 3.0. Desktop- und Mobilfokus redaktionell gesetzt.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

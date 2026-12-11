@@ -1,0 +1,327 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "le-conquet-les-blancs-sablons",
+        "name": "Le Conquet – Les Blancs Sablons",
+        "region_slug": "bretagne",
+        "location": [
+          -4.7629379,
+          48.3706913
+        ],
+        "sports": [
+          "surf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "W",
+          "WSW"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz oberhalb des Strandes mit Treppenzugang."
+          },
+          "school": {
+            "available": true,
+            "note": "Surfing Iroise bietet Surfkurse und Materialverleih."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Les Blancs Sablons",
+            "Plage des Blancs Sablons",
+            "Anse des Blancs Sablons"
+          ],
+          "description": "Les Blancs Sablons ist ein rund zweieinhalb Kilometer langer, nach Nordwesten ausgerichteter Sandstrand am Eingang zur Iroise-See. Die Wellen brechen über dem Sandboden. Beim Kiten beschreibt der örtliche Club West bis Westsüdwest als gleichmäßiger als Südwest. Vom Parkplatz oberhalb führt eine Treppe zum Strand. Die Surfschule Surfing Iroise bietet Kurse und Materialverleih an.",
+          "description_en": "Les Blancs Sablons is a north-west-facing sandy beach about two and a half kilometres long at the entrance to the Iroise Sea. Waves break over the sandy bottom. For kiting, the local club describes west to west-south-west winds as steadier than south-westerlies. Steps lead down from the car park above. Surfing Iroise offers lessons and equipment hire.",
+          "safety_notice": "Bei hoher Tide bleibt laut Finistère Kite Attitude wenig bis kein Platz am Strand. Am nördlichen Ende liegen Felsen. Bei stärkerer Brandung Strömung und Rückweg vor dem Einstieg prüfen. Die Préfecture maritime de l’Atlantique untersagt Boardsport in der regulierten Uferzone, sobald deren Markierung eingerichtet ist. Beschilderung und Anweisungen der Strandwache beachten.",
+          "safety_notice_en": "Finistère Kite Attitude reports little or no beach space at high tide. There are rocks at the northern end. In heavier surf, check the current and your exit before entering. The Préfecture maritime de l’Atlantique prohibits board sports in the regulated nearshore zone while its markers are in place. Follow signs and lifeguards’ instructions."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Plage_des_Blancs_Sablons%2C_Le_Conquet_%28Bretagne%29_%28Ifremer_00704-81593_-_34309%29.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plage_des_Blancs_Sablons,_Le_Conquet_(Bretagne)_(Ifremer_00704-81593_-_34309).jpg",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Stephane Lesbats / Ifremer",
+          "delivery": "hotlinked",
+          "width": 5472,
+          "height": 3078,
+          "focal": {
+            "x": 39,
+            "y": 49
+          },
+          "focal_mobile": {
+            "x": 38,
+            "y": 53
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:12:59+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-des-blancs-sablons-le-conquet-fr-1994205/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Amtliche Tourismusbezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-des-blancs-sablons-le-conquet-fr-1994205/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Verlinkter Routenplaner: 48.3706913, −4.7629379. Strandbereich, kein genehmigter Startpunkt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-des-blancs-sablons-le-conquet-fr-1994205/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Offene Iroise-See.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-des-blancs-sablons-le-conquet-fr-1994205/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Langer nordwestlich ausgerichteter Surfstrand mit belegter Kite-Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-des-blancs-sablons-le-conquet-fr-1994205/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Strandname und Buchtnamen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-des-blancs-sablons-le-conquet-fr-1994205/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Nordwestorientierung und Länge, Sandstrand, Materialverleih.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-des-blancs-sablons-le-conquet-fr-1994205/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Nordwestorientierung und Länge, Sandstrand, Materialverleih.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-des-blancs-sablons-le-conquet-fr-1994205/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Parkplatz gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Verein dokumentiert Kite. Tourisme Bretagne belegt Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Der Club bevorzugt W und WSW für Kite gegenüber dem unregelmäßigeren SW.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Freeride und Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Brandung kann groß werden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "W bis WSW und Treppe vom Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "W bis WSW und Treppe vom Parkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Stark verringerter Strand bei Hochwasser. Im Sommer markierte Zonen beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.fka.fr/spots/",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Finistère Kite Attitude",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Stark verringerter Strand bei Hochwasser. Im Sommer markierte Zonen beachten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/arretes/1530284049-index-2018-081.pdf#page=2",
+          "title": "Arrêté 2018/081",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Art. 2 untersagt Glissesport in der regulierten Uferzone. Die Regel greift laut Art. 4 bei eingerichteter Markierung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.premar-atlantique.gouv.fr/uploads/atlantique/arretes/1530284049-index-2018-081.pdf#page=2",
+          "title": "Arrêté 2018/081",
+          "publisher": "Préfecture maritime de l’Atlantique",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Art. 2 untersagt Glissesport in der regulierten Uferzone. Die Regel greift laut Art. 4 bei eingerichteter Markierung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://hoanalu.ai/blancs-sablons.html",
+          "title": "Blancs Sablons",
+          "publisher": "Hoanalu",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Sandstrand mit Felsen am Nordende.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://hoanalu.ai/blancs-sablons.html",
+          "title": "Blancs Sablons",
+          "publisher": "Hoanalu",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Felsen am nördlichen Strandende, Strömung und Shorebreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://hoanalu.ai/blancs-sablons.html",
+          "title": "Blancs Sablons",
+          "publisher": "Hoanalu",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Felsen am nördlichen Strandende, Strömung und Shorebreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.surfing-iroise.com/",
+          "title": "Surfing Iroise",
+          "publisher": "Surfing Iroise",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Surfkurse und Ausrüstungsverleih.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surfing-iroise.com/",
+          "title": "Surfing Iroise",
+          "publisher": "Surfing Iroise",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Surfkurse vor Ort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surfing-iroise.com/",
+          "title": "Surfing Iroise",
+          "publisher": "Surfing Iroise",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Kurse und Materialverleih.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surfing-iroise.com/",
+          "title": "Surfing Iroise",
+          "publisher": "Surfing Iroise",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Kurse und Materialverleih.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_des_Blancs_Sablons,_Le_Conquet_(Bretagne)_(Ifremer_00704-81593_-_34309).jpg",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Wikimedia Commons / Ifremer",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Ifremer-Drohnenbild des gemeinten Strandes. CC BY 4.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_des_Blancs_Sablons,_Le_Conquet_(Bretagne)_(Ifremer_00704-81593_-_34309).jpg",
+          "title": "Plage des Blancs Sablons",
+          "publisher": "Wikimedia Commons / Ifremer",
+          "checked_at": "2026-12-05T03:14:11+01:00",
+          "note": "Freigabe unter CC BY 4.0. Urheber Stephane Lesbats.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

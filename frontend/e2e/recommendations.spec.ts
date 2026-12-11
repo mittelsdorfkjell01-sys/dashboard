@@ -134,6 +134,60 @@ test("landing hides recommendation categories that cannot be loaded", async ({ p
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
 });
 
+test("landing filter grows out of its icon into the centre, without Land", async ({ page }, testInfo) => {
+  await mockPublicApi(page);
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Filter" });
+  await trigger.scrollIntoViewIfNeeded();
+  await page.mouse.wheel(0, 200);
+  await trigger.click();
+
+  const dialog = page.getByRole("dialog", { name: "Filter" });
+  await expect(dialog).toBeVisible();
+  // Grows out of the icon (2026-12-06, before a plain fade): the resting
+  // card carries the offset back to the icon's centre for its start and end.
+  await expect(page.locator(".swd-modal")).toHaveAttribute("data-motion", "origin");
+  await expect(dialog).toHaveCSS("transform", "none");
+  const from = (await trigger.boundingBox())!;
+  const offset = await dialog.evaluate((node) => {
+    const card = node as HTMLElement;
+    return {
+      x: parseFloat(card.style.getPropertyValue("--swd-origin-x")),
+      y: parseFloat(card.style.getPropertyValue("--swd-origin-y")),
+      s: parseFloat(card.style.getPropertyValue("--swd-origin-s")),
+    };
+  });
+  // Order: Reihenfolge → Sportart → Level; Land is gone.
+  await expect(dialog.locator("legend")).toHaveText(["Reihenfolge", "Sportart", "Level"]);
+  await expect(dialog.getByText("Land", { exact: true })).toHaveCount(0);
+
+  // Centred in the visible screen, whatever the scroll position: the fixed
+  // overlay is the visible area (it already excludes the scrollbar gutter).
+  const area = (await page.locator(".swd-modal").boundingBox())!;
+  const viewportHeight = page.viewportSize()!.height;
+  const box = (await dialog.boundingBox())!;
+  expect(area.height).toBe(viewportHeight);
+  expect(Math.abs(box.x + box.width / 2 - (area.x + area.width / 2))).toBeLessThan(2);
+  expect(Math.abs(box.y + box.height / 2 - viewportHeight / 2)).toBeLessThan(2);
+  expect(Math.abs(box.x + box.width / 2 + offset.x - (from.x + from.width / 2))).toBeLessThan(2);
+  expect(Math.abs(box.y + box.height / 2 + offset.y - (from.y + from.height / 2))).toBeLessThan(2);
+  expect(offset.s).toBeGreaterThan(0);
+  expect(offset.s).toBeLessThan(0.3);
+
+  await dialog.getByRole("button", { name: "A – Z" }).click();
+  await expect(dialog.getByRole("button", { name: "A – Z" })).toHaveAttribute("aria-pressed", "true");
+  await expect(dialog.getByRole("button", { name: /Spots? zeigen|Fertig/ })).toBeVisible();
+
+  const shots = path.join("test-results", "landing-filter");
+  mkdirSync(shots, { recursive: true });
+  await page.screenshot({ path: path.join(shots, `${testInfo.project.name}.png`) });
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
+  await expect(trigger.locator("span")).toHaveText("1");
+});
+
 test("a rider profile switch changes the server search order", async ({ page }) => {
   await mockPublicApi(page);
   await page.context().addCookies([{ name: "e2e-profile", value: "freeride", domain: "127.0.0.1", path: "/" }]);
@@ -148,7 +202,7 @@ test("a rider profile switch changes the server search order", async ({ page }) 
 test("captures anonymous and two rider orders for the same region", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes("mobile"), "One desktop evidence set is sufficient");
   await mockPublicApi(page);
-  const output = path.resolve(process.cwd(), "../.impeccable/review");
+  const output = path.resolve(process.cwd(), "../.local-only/review");
   mkdirSync(output, { recursive: true });
   for (const profile of ["anonymous", "freeride", "bigair"] as const) {
     if (profile === "anonymous") await page.context().clearCookies();
@@ -161,4 +215,24 @@ test("captures anonymous and two rider orders for the same region", async ({ pag
     await page.waitForTimeout(450);
     await surface.screenshot({ path: path.join(output, `phase-d-region-${profile}.png`) });
   }
+});
+
+test("region page: spot map beside the lede on desktop, a map pill on phones", async ({ page }) => {
+  await mockPublicApi(page);
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/region/sardinien");
+  // Desktop (2026-12-07): the region's spot map stands beside the lede,
+  // Spots only — no Spots|Wind|Wellen switch — and there is no pill.
+  const map = page.locator(".swd-pm.is-embedded");
+  await expect(map).toBeVisible();
+  await expect(map.locator(".swd-pm-modeswitch")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /Karte öffnen/ })).toHaveCount(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Sardinien", exact: true })).toBeVisible();
+  await expect(page.locator(".swd-pm.is-embedded")).toHaveCount(0);
+  const pill = page.locator("a.swd-pill-rise");
+  await expect(pill).toBeVisible();
+  await expect(pill).toHaveAttribute("href", /\/map\?.*only=spots/);
 });

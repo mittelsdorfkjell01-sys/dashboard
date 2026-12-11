@@ -10,7 +10,7 @@ import { t } from "i18next";
  * more; this list holds one button per mark the map shows — spots and
  * groups, in reading order — and does what a tap does. It is invisible until
  * one of its buttons has focus, then it floats as a small panel.
- * It only changes once the names map has stopped rendering, never per frame.
+ * It only changes once the map has stopped rendering, never per frame.
  */
 export default function SpotKeyList({
   map,
@@ -20,7 +20,7 @@ export default function SpotKeyList({
   onSpot,
   onCluster,
 }: {
-  /** The names map, which draws the spot layers. */
+  /** The map, which draws the spot layers. */
   map: MapLibreMap;
   spots: Spot[];
   selectedId?: string;
@@ -33,23 +33,45 @@ export default function SpotKeyList({
 
   useEffect(() => {
     let signature = "";
+    // Something the list shows may have changed (camera, tiles, style).
+    let dirty = true;
+    let timer = 0;
+    let pendingSince = 0;
     const read = () => {
+      pendingSince = 0;
       const next = visibleSpotMarks(map).slice(0, 80);
       const key = next.map((mark) => (mark.kind === "cluster" ? `c${mark.clusterId}` : mark.spotId)).join(",");
-      if (key === signature) return;
+      // Settled once two reads agree; a changed list is read once more, as
+      // freshly added symbols can still be placing.
+      if (key === signature) { dirty = false; return; }
       signature = key;
       setMarks(next);
     };
     // Read once rendering has been quiet for a moment — not on "idle", which
     // can pass before freshly added symbols are placed, and never per frame.
-    let timer = 0;
+    // Since stage 2 (2026-12-05) the wind particles repaint the map on every
+    // frame, so it is never quiet there: then read at the latest 600 ms after
+    // a change.
     const settle = () => {
+      if (!dirty) return;
+      const now = performance.now();
+      if (!pendingSince) pendingSince = now;
       window.clearTimeout(timer);
-      timer = window.setTimeout(read, 250);
+      timer = window.setTimeout(read, Math.max(0, Math.min(250, pendingSince + 600 - now)));
     };
+    const changed = () => { dirty = true; };
     read();
     map.on("render", settle);
-    return () => { window.clearTimeout(timer); map.off("render", settle); };
+    map.on("move", changed);
+    map.on("data", changed);
+    map.on("styledata", changed);
+    return () => {
+      window.clearTimeout(timer);
+      map.off("render", settle);
+      map.off("move", changed);
+      map.off("data", changed);
+      map.off("styledata", changed);
+    };
   }, [map]);
 
   return (

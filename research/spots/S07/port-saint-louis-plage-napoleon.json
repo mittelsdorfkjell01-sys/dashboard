@@ -1,0 +1,241 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "camargue",
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "port-saint-louis-plage-napoleon",
+        "name": "Port-Saint-Louis-du-Rhône – Plage Napoléon",
+        "location": [
+          4.8797,
+          43.3524
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Strandparkplatz. Das Tourismusbüro nennt eine saisonale Gebühr."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Plage Napoléon",
+            "Napoléon Port-Saint-Louis"
+          ],
+          "description": "Die Plage Napoléon liegt östlich der Rhône-Mündung am offenen Mittelmeer. Vor dem langen Sandstrand wird das Wasser bei Mistral glatt, während westliche Winde Wellen an den Strand bringen können. Die Route de Napoléon führt zum Strandparkplatz.",
+          "description_en": "Plage Napoléon lies east of the Rhône estuary on the open Mediterranean. The water off the long sandy beach flattens in a mistral, while westerly winds can bring waves to the shore. Route de Napoléon leads to the beach car park.",
+          "safety_notice": "Der Nordwest-Mistral weht ablandig, und bei Wellen kann die Strömung deutlich zunehmen. Laut dem beim Tourismusbüro veröffentlichten Kite-Plan gilt bei ausgebrachter Badezonenmarkierung die Fahrt außerhalb der 300-Meter-Zone, mit direkter Querung zum Ein- und Ausstieg. Vor dem Start Markierungen, Treibrichtung und Rückweg prüfen.",
+          "safety_notice_en": "The north-westerly mistral blows offshore, and the current can strengthen in waves. The kite plan published by the tourist office places riding beyond the 300-metre zone when bathing markers are in place, with a direct crossing for launching and returning. Check the markers, drift direction and your route back before launching."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Offenes Mittelmeer am Rhône-Delta.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Feinsandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Plage Napoléon und Kurzform.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Parken ausgewiesen, saisonal kostenpflichtig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Langer Sandstrand, Lage an der Mündung und Strandparkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.portsaintlouis-tourisme.fr/fr/se-ressourcer-port-saint-louis/la-mer/les-plages",
+          "title": "Les plages",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Langer Sandstrand, Lage an der Mündung und Strandparkplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Windsurf nach dem lokalen Revierbericht, Kite separat belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Glattes Wasser bei Nordwest, Wellen bei West.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Speed bei Mistral und Wellenfahren bei anderen Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Eigenständiges Windsurf-Revier mit glattem Wasser bei Mistral und Wellen bei westlichem Wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "West bringt Wellen; Mistral glättet die Wasseroberfläche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "West bringt Wellen; Mistral glättet die Wasseroberfläche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Nordwest ablandig, Strömung besonders bei Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/france/spot-guide-south-of-france-the-best-windsurfing-spots-around-marseille/",
+          "title": "Spot guide South of France",
+          "publisher": "Jean Souville / SURF",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Nordwest ablandig, Strömung besonders bei Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.parc-camargue.fr/parc-camargue/202300101/0001/CS_2023_111_Rapport.d-activite.Ecogardes.2022.2023.pdf#page=77",
+          "title": "Rapport d’activité Écogardes",
+          "publisher": "Parc naturel régional de Camargue",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Dokumentiert Kite-Nutzung und getrennte Bereiche.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://lets-kite.com/fr/spots/11023/kitesurf/plage-napoleon",
+          "title": "Plage Napoléon",
+          "publisher": "Let's Kite",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Der verlinkte Wassersportmarker liegt bei 43.3524, 4.8797. Kein ausgewiesener Kite-Einstieg.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lets-kite.com/fr/spots/11023/kitesurf/plage-napoleon",
+          "title": "Plage Napoléon",
+          "publisher": "Let's Kite",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Zugang über die Route de Napoléon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lets-kite.com/fr/spots/11023/kitesurf/plage-napoleon",
+          "title": "Plage Napoléon",
+          "publisher": "Let's Kite",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Zugang über die Route de Napoléon.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.portsaintlouis-tourisme.fr/images/pdf/reglementation-pratique-du-kite-plage-napoleon.pdf",
+          "title": "Kite-Plan Plage Napoléon",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Bei Badezonenmarkierung jenseits der 300-m-Zone fahren. Fahrbereiche direkt durchqueren.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.portsaintlouis-tourisme.fr/images/pdf/reglementation-pratique-du-kite-plage-napoleon.pdf",
+          "title": "Kite-Plan Plage Napoléon",
+          "publisher": "Office de Tourisme de Port-Saint-Louis-du-Rhône",
+          "checked_at": "2026-12-05T16:11:03+01:00",
+          "note": "Bei Badezonenmarkierung jenseits der 300-m-Zone fahren. Fahrbereiche direkt durchqueren.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

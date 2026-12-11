@@ -4,7 +4,6 @@ import { Trans, useTranslation } from "react-i18next";
 import LandingHeader from "../components/LandingHeader";
 import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
-import ScrollBackButton from "../components/ScrollBackButton";
 import LegalLanguageNote from "../components/LegalLanguageNote";
 import { TERMS_ACCESSIBILITY_ANCHOR, TERMS_SECTIONS, legalTitle, type TermsSectionId } from "../lib/infoSections";
 
@@ -31,7 +30,6 @@ export default function Nutzungsbedingungen() {
       <LandingHeader onLight />
       <main className="mx-auto max-w-content px-4 pb-24 pt-32 sm:px-8">
         <PageBackLink className="mb-2" />
-        <ScrollBackButton />
         <h1 className="break-words text-title font-semibold leading-tight text-ink [hyphens:auto]">
           {english ? "Terms of use" : "Nutzungsbedingungen"}
         </h1>

@@ -1,0 +1,300 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "torremolinos-playamar",
+        "name": "Torremolinos – Playamar",
+        "region_slug": "malaga-andalucia",
+        "location": [
+          -4.48925,
+          36.62946
+        ],
+        "facing": 126,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "editorial_classification": null,
+        "facilities": {
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true,
+            "note": "Restaurants und Strandlokale entlang der Promenade."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playamar",
+            "Playa de Playamar",
+            "Playamar Torremolinos"
+          ],
+          "description": "Playamar ist ein rund einen Kilometer langer Sandstrand östlich des Zentrums von Torremolinos. Er öffnet sich nach Südosten zum Mittelmeer. Das städtische Strandprofil nennt Windsurfen als Nutzung. Eine lokale Schule bietet Windsurfkurse in Torremolinos an und wählt den Treffpunkt je nach Bedingungen. Über die Avenida Benyamina gelangt man zu Fuß zur Promenade. Am Strand gibt es Duschen, Toiletten und Gastronomie.",
+          "description_en": "Playamar is a sandy beach about one kilometre long, east of central Torremolinos. It opens southeast onto the Mediterranean. The town’s beach profile lists windsurfing. A local school offers windsurf lessons in Torremolinos and chooses the meeting point according to conditions. Avenida Benyamina leads to the seafront on foot. There are showers, toilets and places to eat at the beach.",
+          "safety_notice": "Der Einstieg liegt an einem stark besuchten Sandstrand. Bei Seegang kann sich Brandung am Ufer aufbauen. Auf Badegäste und andere Wasserfahrzeuge achten und ausgewiesene Badebereiche freihalten. Vor dem Start den aktuell markierten und für Windsurf freigegebenen Kanal sowie den Rückweg prüfen. Wenn der Wind vom Land her weht, kann er dich vom Strand wegtreiben.",
+          "safety_notice_en": "The access point is on a busy sandy beach. Surf can build on the shore when there are waves. Watch for swimmers and other craft and keep clear of designated swimming areas. Before launching, check the currently marked channel where windsurfing is allowed and plan your way back. Wind from the land can carry you away from the beach."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Öffentlicher Sandzugang von der Avenida Benyamina. Aktuell ausgewiesenen Wassersportkanal gesondert suchen.",
+            "hazards": "Betrieb im Wasser und am Strand, auflandige Brandung und mögliche Abdrift bei Wind vom Land.",
+            "local_rules": "Badebetonnung beachten und nur einen für Windsurf freigegebenen Kanal nutzen."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Playamar%2C_Torremolinos.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Playamar,_Torremolinos.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Hans Olav Lien",
+          "delivery": "hotlinked",
+          "width": 1280,
+          "height": 960,
+          "focal": {
+            "x": 51,
+            "y": 57
+          },
+          "focal_mobile": {
+            "x": 56,
+            "y": 58
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T01:28:46+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://turismotorremolinos.es/es/descubre/playas/playamar/",
+          "title": "Playamar",
+          "publisher": "Turismo de Torremolinos",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://turismotorremolinos.es/es/descubre/playas/playamar/",
+          "title": "Playamar",
+          "publisher": "Turismo de Torremolinos",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Städtisches Profil nennt Windsurf ausdrücklich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://turismotorremolinos.es/es/descubre/playas/playamar/",
+          "title": "Playamar",
+          "publisher": "Turismo de Torremolinos",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Strandname nach Gemeinde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://turismotorremolinos.es/es/descubre/playas/playamar/",
+          "title": "Playamar",
+          "publisher": "Turismo de Torremolinos",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Sportnutzung, Größe, Gastronomie und Zugang über Avenida Benyamina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://turismotorremolinos.es/es/descubre/playas/playamar/",
+          "title": "Playamar",
+          "publisher": "Turismo de Torremolinos",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Windsurfing, beach size, dining and access via Avenida Benyamina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://turismotorremolinos.es/es/descubre/playas/playamar/",
+          "title": "Playamar",
+          "publisher": "Turismo de Torremolinos",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Windsurf-Nutzung belegt, ohne konkret zugelassenen Kanal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.spain.info/en/beach/playamar/",
+          "title": "Beach: Playamar",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Mittelmeerstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.spain.info/en/beach/playamar/",
+          "title": "Beach: Playamar",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.spain.info/en/beach/playamar/",
+          "title": "Beach: Playamar",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Strandprofil nennt mäßigen Wellengang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.spain.info/en/beach/playamar/",
+          "title": "Beach: Playamar",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Hoher Besucherdruck, Wassersportgeräte und mäßiger Wellengang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.spain.info/en/beach/playamar/",
+          "title": "Beach: Playamar",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Busy beach, on-water craft and moderate waves.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/en/beach/playamar/",
+          "title": "Beach: Playamar",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Duschen vorhanden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/en/beach/playamar/",
+          "title": "Beach: Playamar",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Toiletten vorhanden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.spain.info/en/beach/playamar/",
+          "title": "Beach: Playamar",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Gastronomie am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.505,36.619,-4.478,36.636&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Playamar",
+          "publisher": "IGN España",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Sandzugang in Höhe der Avenida Benyamina, über Luftbild verortet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.505,36.619,-4.478,36.636&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Playamar",
+          "publisher": "IGN España",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Aus Luftbild abgeleitete Ufernormale.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-4.505,36.619,-4.478,36.636&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Playamar",
+          "publisher": "IGN España",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Sandzugang am östlich geöffneten Strand, keine Position der Betonnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.isobaras.com/windsurf-torremolinos",
+          "title": "Escuela de windsurf en Torremolinos",
+          "publisher": "Isobaras",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Betreiber passt den Treffpunkt bei Wind und Seegang an.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.isobaras.com/windsurf-torremolinos",
+          "title": "Escuela de windsurf en Torremolinos",
+          "publisher": "Isobaras",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "School chooses a meeting point based on conditions.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.malaga.eu/export/sites/malagaeu/la-ciudad/playas/.galleries/Ordenanzas-y-Normativas/EDICTO-NORMAS-2024-CAPITANIA-MARITIMA.pdf#page=7",
+          "title": "Normas de seguridad marítima 2024",
+          "publisher": "Capitanía Marítima de Málaga",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Nautische Aktivität in Badebereichen nur im dafür markierten Bereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.malaga.eu/export/sites/malagaeu/la-ciudad/playas/.galleries/Ordenanzas-y-Normativas/EDICTO-NORMAS-2024-CAPITANIA-MARITIMA.pdf#page=7",
+          "title": "Normas de seguridad marítima 2024",
+          "publisher": "Capitanía Marítima de Málaga",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Trennung von Badebetrieb und Wassersport.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.malaga.eu/export/sites/malagaeu/la-ciudad/playas/.galleries/Ordenanzas-y-Normativas/EDICTO-NORMAS-2024-CAPITANIA-MARITIMA.pdf#page=7",
+          "title": "Normas de seguridad marítima 2024",
+          "publisher": "Capitanía Marítima de Málaga",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Separation of swimming and watersports.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://mancomunidad.org/en/continua-la-instalacion-del-balizamiento-de-playas-en-la-costa-del-sol-occidental/",
+          "title": "Continúa la instalación del balizamiento",
+          "publisher": "Mancomunidad de Municipios de la Costa del Sol Occidental",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Aktueller Bericht bestätigt Betonnung und Kanäle in Torremolinos ohne genaue Sportzuordnung für Playamar.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Playamar,_Torremolinos.JPG",
+          "title": "Playamar, Torremolinos.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T01:38:52+01:00",
+          "note": "Historisches Strandmotiv von 2010. Urheber Hans Olav Lien, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "tarragona-hospitalet-platja-de-larenal",
+        "name": "L’Hospitalet de l’Infant – Platja de l’Arenal",
+        "region_slug": "tarragona-catalunya",
+        "location": [
+          0.91413,
+          40.98689
+        ],
+        "facing": 146,
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "SE",
+          "S",
+          "SW"
+        ],
+        "style": [
+          "freeride",
+          "wave_riding"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "shower": {
+            "available": true
+          },
+          "toilet": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Platja de l’Arenal",
+            "Playa del Arenal (L’Hospitalet de l’Infant)",
+            "L’Hospitalet – L’Arenal"
+          ],
+          "description": "Platja de l’Arenal liegt südwestlich des Sporthafens von L’Hospitalet de l’Infant an der Costa Daurada. Der zentrale Sandabschnitt öffnet sich nach Südost und fällt stellenweise flach ab. Ab dem Frühjahr kann sich Thermik aus Südost bis Südwest aufbauen und auf dem Wasser kurzen Kabbel erzeugen. Östlicher Llevant bringt mehr Wellen. Vom Passeig de l’Arenal führt der Zugang neben dem Sportplatz auf den Sand bei der Wassersportbasis. Am Strand gibt es Duschen und Toiletten.",
+          "description_en": "Platja de l’Arenal lies southwest of L’Hospitalet de l’Infant’s marina on the Costa Daurada. The central sandy section opens southeast and shelves gently in places. From spring onwards, thermal winds from southeast to southwest can build and bring short chop. An easterly Llevant brings larger waves. From Passeig de l’Arenal, the access beside the sports ground leads onto the sand by the watersports base. There are showers and toilets at the beach.",
+          "safety_notice": "Bei kräftigem Llevant kann sich starke Uferbrandung bilden. Den Ein- und Ausstieg am Sand vor dem Start über mehrere Wellenserien beobachten. Weiter nördlich liegen Steinmolen und die Einfahrt zum Sporthafen. Dort Abstand zur Mole und zum Bootsverkehr halten. Bei Badebetrieb die abgetrennten Badezonen freihalten und für den Ein- und Ausstieg die aktuelle Beschilderung beachten.",
+          "safety_notice_en": "In a strong Llevant, heavy shorebreak can form. Watch several wave sets at the sandy entry and exit before launching. Rock breakwaters and the marina entrance lie farther north. Keep your distance from the breakwalls and boat traffic. When swimmers are present, keep out of designated swimming areas and follow the current signs for water access."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride",
+              "wave_riding"
+            ],
+            "entry": "Sandzugang vom Passeig de l’Arenal neben dem Sportplatz. Markierung des Wassersportzugangs vor Ort beachten.",
+            "hazards": "Starke Uferbrandung bei Llevant, Steinschüttungen und Bootsverkehr im Hafenbereich."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/4/43/Platja_de_l%27Arenal.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Platja_de_l%27Arenal.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Seryam",
+          "delivery": "hotlinked",
+          "width": 1200,
+          "height": 901,
+          "focal": {
+            "x": 52,
+            "y": 55
+          },
+          "focal_mobile": {
+            "x": 51,
+            "y": 57
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T01:20:34+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.hospitalet-valldellors.cat/ca/el-mar/platges/%40%40beach_view/platja-de-larenal",
+          "title": "Platja de l’Arenal",
+          "publisher": "Turisme de l’Hospitalet i la Vall de Llors",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Amtliches Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.hospitalet-valldellors.cat/ca/el-mar/platges/%40%40beach_view/platja-de-larenal",
+          "title": "Platja de l’Arenal",
+          "publisher": "Turisme de l’Hospitalet i la Vall de Llors",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Mittelmeer an der Costa Daurada.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.hospitalet-valldellors.cat/ca/el-mar/platges/%40%40beach_view/platja-de-larenal",
+          "title": "Platja de l’Arenal",
+          "publisher": "Turisme de l’Hospitalet i la Vall de Llors",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Feiner Sand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.hospitalet-valldellors.cat/ca/el-mar/platges/%40%40beach_view/platja-de-larenal",
+          "title": "Platja de l’Arenal",
+          "publisher": "Turisme de l’Hospitalet i la Vall de Llors",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Platja de l’Arenal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.hospitalet-valldellors.cat/ca/el-mar/platges/%40%40beach_view/platja-de-larenal",
+          "title": "Platja de l’Arenal",
+          "publisher": "Turisme de l’Hospitalet i la Vall de Llors",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Sand, flach abfallender Abschnitt und Zugang über den Passeig.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.hospitalet-valldellors.cat/ca/el-mar/platges/%40%40beach_view/platja-de-larenal",
+          "title": "Platja de l’Arenal",
+          "publisher": "Turisme de l’Hospitalet i la Vall de Llors",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Sand, gently shelving area and waterfront access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://info.aca.gencat.cat/ca/aca/informacio/platgescat/perfils-platges/43162B.pdf#page=1",
+          "title": "Perfil de la zona de bany de l’Arenal",
+          "publisher": "Agència Catalana de l’Aigua",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Lage der Küstenmolen und des Sporthafens in der Karte.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://info.aca.gencat.cat/ca/aca/informacio/platgescat/perfils-platges/43162B.pdf#page=1",
+          "title": "Perfil de la zona de bany de l’Arenal",
+          "publisher": "Agència Catalana de l’Aigua",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Map shows the breakwaters and marina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.hospitalet-valldellors.cat/ca/informacio-dinteres/descarregues/mapa_puntsinteres_2022_.pdf#page=1",
+          "title": "Mapa de punts d’interès",
+          "publisher": "Turisme de l’Hospitalet",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Wassersportbasis neben dem Sportplatz am Passeig de l’Arenal.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.hospitalet-valldellors.cat/ca/informacio-dinteres/descarregues/mapa_puntsinteres_2022_.pdf#page=1",
+          "title": "Mapa de punts d’interès",
+          "publisher": "Turisme de l’Hospitalet",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Sandzugang bei der Wassersportbasis neben dem Sportplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=0.903,40.978,0.931,40.996&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Strandzugangs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Sandseitiger Orientierungspunkt vor dem Sportplatz.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=0.903,40.978,0.931,40.996&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Strandzugangs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Zentraler Startabschnitt öffnet sich ungefähr 146°.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.spain.info/fr/plage/arenal-vandellos-hospitalet-infant/",
+          "title": "Plage L’Arenal",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Duschen als Strandausstattung dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.spain.info/fr/plage/arenal-vandellos-hospitalet-infant/",
+          "title": "Plage L’Arenal",
+          "publisher": "Turespaña",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Toiletten in der Strandausstattung dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Windsurf-Freeride an der Platja de l’Arenal dokumentiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Garbí und Xaloc ab Frühjahr aus Südost bis Südwest.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Flacheres Wasser für Freeride und Wellen bei Llevant.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Freeride und Wellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Redaktionell Advanced bei eigenständiger Nutzung und Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Freeride bei Thermik und Wellen bei Llevant am Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Thermik ab Frühjahr und Wellen bei Llevant.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Spring thermal winds and Llevant waves.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Kräftige Uferbrandung bei stärkerem Llevant.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Heavy shorebreak in a strong Llevant.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://web.kite-and-windsurfing-guide.com/spots/kiteboarding-windsurfing-sup/l-hospitalet-l-arenal-costa-dorada-delta-del-ebre-spain.html",
+          "title": "L’Hospitalet – L’Arenal",
+          "publisher": "The Kite and Windsurfing Guide",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Starke Uferbrandung bei Llevant.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Platja_de_l%27Arenal.jpg",
+          "title": "Platja de l’Arenal",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T01:21:19+01:00",
+          "note": "Historische Ansicht vom Südteil Richtung zentralem Strand. Seryam, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

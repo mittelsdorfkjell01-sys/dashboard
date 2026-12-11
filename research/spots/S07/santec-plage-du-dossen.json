@@ -1,0 +1,298 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "santec-plage-du-dossen",
+        "name": "Santec – Plage du Dossen",
+        "region_slug": "bretagne",
+        "location": [
+          -4.0552853,
+          48.7013419
+        ],
+        "sports": [
+          "surf",
+          "kitesurf",
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "best_wind_directions": [
+          "SSW",
+          "SW",
+          "WSW",
+          "W"
+        ],
+        "style": [
+          "wave_riding",
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplätze am Strand."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche Strandtoiletten."
+          },
+          "school": {
+            "available": true,
+            "note": "Die Dossen Surf School bietet Kurse am Strand."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Plage du Dossen",
+            "Le Dossen",
+            "Dossen Santec"
+          ],
+          "description": "Le Dossen ist ein langer Sandstrand an der Nordküste des Finistère. Die Île de Sieck begrenzt die Bucht im Norden. Westliche Dünung erreicht den Strand und bildet Wellen zum Surfen und für die Winddisziplinen. Der Strand ist über die Rue de Sieck erreichbar. Am Strand gibt es Parkplätze und eine Surfschule.",
+          "description_en": "Le Dossen is a long sandy beach on the north coast of Finistère. The Île de Sieck borders the bay to the north. Westerly swell reaches the beach, producing waves for surfing and wind sports. The beach is reached via Rue de Sieck. There are car parks and a surf school by the beach.",
+          "safety_notice": "Bei Ebbe fallen Felsbänke trocken. Bei Nordwest kann die Île de Sieck den Wind am nördlichen Abschnitt stören. AvelWest beschreibt eine Badezone und einen getrennten Kite-Start im Sommer. Vor dem Einstieg die aktuelle Beschilderung prüfen und zu Strandseglern und anderen Wassersportlern Abstand halten.",
+          "safety_notice_en": "Rock shelves are exposed at low tide. A north-westerly wind can be disrupted by the Île de Sieck along the northern section. AvelWest describes a bathing zone and a separate kite launch in summer. Check the current signs before entering and keep clear of land yachts and other watersports users."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/d/df/Santec_-_plage_du_Dossen_-_002.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Santec_-_plage_du_Dossen_-_002.jpg",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Thesupermat",
+          "delivery": "hotlinked",
+          "width": 3840,
+          "height": 2160,
+          "focal": {
+            "x": 43,
+            "y": 40
+          },
+          "focal_mobile": {
+            "x": 44,
+            "y": 40
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:15:15+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Amtlicher Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Strandziel des verlinkten Routenplaners: 48.7013419, −4.0552853.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Surf, Funboard und Kite am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Offene Nordküste des Finistère.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Der Strand ist westlicher Dünung ausgesetzt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Exponierter Wellenstrand mit belegter Nutzung für Surf und Windsport.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Plage du Dossen und örtliche Kurzform.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Parkplätze gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Toiletten gelistet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Strand, westliche Dünung, Sieck, Zugang und Parkplätze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Strand, westliche Dünung, Sieck, Zugang und Parkplätze.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Mehrere saisonal getrennte Nutzungsbereiche einschließlich Strandsegeln.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.tourismebretagne.com/preparer-mon-sejour/bouger-visiter/toutes-les-activites/plage-du-dossen-santec-fr-1981543/",
+          "title": "Plage du Dossen",
+          "publisher": "Tourisme Bretagne",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Mehrere saisonal getrennte Nutzungsbereiche einschließlich Strandsegeln.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://avel-west.com/spots/",
+          "title": "Santec – Le Dossen",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Sandstrand mit bei Ebbe sichtbaren Riffbänken.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://avel-west.com/spots/",
+          "title": "Santec – Le Dossen",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Günstiger Bereich SSW bis W für Kite.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://avel-west.com/spots/",
+          "title": "Santec – Le Dossen",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Wellen und Freeride.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://avel-west.com/spots/",
+          "title": "Santec – Le Dossen",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Trockene Riffe, Windstörung durch Sieck, Strandsegler und Kite-Start getrennt von der Badezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://avel-west.com/spots/",
+          "title": "Santec – Le Dossen",
+          "publisher": "AvelWest",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Trockene Riffe, Windstörung durch Sieck, Strandsegler und Kite-Start getrennt von der Badezone.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://ville-santec.fr/dossen-surf-school/",
+          "title": "Dossen Surf School",
+          "publisher": "Ville de Santec",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Surfkurse am Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://ville-santec.fr/dossen-surf-school/",
+          "title": "Dossen Surf School",
+          "publisher": "Ville de Santec",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Surfschule am Dossen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://ville-santec.fr/dossen-surf-school/",
+          "title": "Dossen Surf School",
+          "publisher": "Ville de Santec",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Surfschule am Dossen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Santec_-_plage_du_Dossen_-_002.jpg",
+          "title": "Plage du Dossen à marée descendante",
+          "publisher": "Wikimedia Commons / Thesupermat",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Georeferenziertes Strandfoto bei fallender Tide. CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Santec_-_plage_du_Dossen_-_002.jpg",
+          "title": "Plage du Dossen à marée descendante",
+          "publisher": "Wikimedia Commons / Thesupermat",
+          "checked_at": "2026-12-05T03:16:29+01:00",
+          "note": "Freigabe unter CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

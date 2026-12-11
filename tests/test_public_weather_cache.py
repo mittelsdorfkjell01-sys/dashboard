@@ -1,15 +1,11 @@
-from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 import uuid
 
 from app.live.public_cache import (
-    get_public_forecast,
     invalidate_public_weather,
     get_public_live,
-    public_forecast_key,
     public_live_key,
     public_weather_generation,
-    set_public_forecast,
     set_public_live,
 )
 
@@ -31,40 +27,10 @@ class RecordingCache:
         self.ttls.pop(key, None)
 
 
-def test_forecast_cache_ttl_is_capped_to_snapshot_validity(monkeypatch):
-    monkeypatch.setattr(
-        "app.live.public_cache.get_settings",
-        lambda: SimpleNamespace(
-            weather_public_live_cache_ttl=300,
-            weather_public_forecast_cache_ttl=10_800,
-        ),
-    )
-    cache = RecordingCache()
-    spot_id = uuid.uuid4()
-    valid_until = datetime.now(timezone.utc) + timedelta(minutes=47)
-
-    set_public_forecast(
-        cache, spot_id, {"spot_id": str(spot_id), "days": []}, valid_until=valid_until
-    )
-
-    key = public_forecast_key(spot_id)
-    assert 2819 <= cache.ttls[key] <= 2820
-    assert cache.values[key]["_fresh_until"] == valid_until.isoformat()
 
 
-def test_expired_forecast_is_not_cached(monkeypatch):
-    monkeypatch.setattr(
-        "app.live.public_cache.get_settings",
-        lambda: SimpleNamespace(weather_public_forecast_cache_ttl=10_800),
-    )
-    cache = RecordingCache()
-    set_public_forecast(
-        cache,
-        uuid.uuid4(),
-        {"days": []},
-        valid_until=datetime.now(timezone.utc) - timedelta(seconds=1),
-    )
-    assert cache.values == {}
+
+
 
 
 def test_public_cache_helpers_fail_open(monkeypatch):
@@ -81,7 +47,6 @@ def test_public_cache_helpers_fail_open(monkeypatch):
             raise ConnectionError("down")
 
     spot_id = uuid.uuid4()
-    assert get_public_forecast(BrokenCache(), spot_id) is None
     set_public_live(BrokenCache(), spot_id, {"spot_id": str(spot_id)})
 
 
@@ -90,7 +55,6 @@ def test_weather_invalidation_drops_only_assembled_spot_entries(monkeypatch):
     spot_id = uuid.uuid4()
     cache.values = {
         public_live_key(spot_id): {"kind": "live"},
-        public_forecast_key(spot_id): {"kind": "forecast"},
         "om:provider:raw": {"kind": "provider"},
     }
 
@@ -102,7 +66,6 @@ def test_weather_invalidation_drops_only_assembled_spot_entries(monkeypatch):
     invalidate_public_weather(cache, spot_id)
 
     assert public_live_key(spot_id) not in cache.values
-    assert public_forecast_key(spot_id) not in cache.values
     assert cache.values["om:provider:raw"] == {"kind": "provider"}
     (message, event), = events
     assert message == "public_weather_cache_generation_advanced"

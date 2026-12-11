@@ -1,10 +1,12 @@
 # Weather and waves backend contract
 
+Status: current public point-forecast and spatial-field contract (`weather-v6`).
+
 ## Active public path
 
 The public point forecast currently uses the Open-Meteo transition path. The direct-provider and shadow pipelines are not public forecast sources. Modelled current conditions are `nowcast`; only station or buoy records are `measurement`.
 
-The canonical point contract is `weather-v4`. UTC instants with an explicit offset are identity. `spot_timezone` is presentation metadata and local hour numbers are never identifiers.
+The canonical point contract is `weather-v6`. UTC instants with an explicit offset are identity. `spot_timezone` is presentation metadata and local hour numbers are never identifiers.
 
 ## Direction and wave semantics
 

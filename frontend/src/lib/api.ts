@@ -41,8 +41,13 @@ export function mediaThumbnailUrl(item: Pick<MediaItem, "provider" | "thumb_url"
   ) ?? item.thumb_url;
 }
 
-/** Seed rows carry an unreachable `*.local` sentinel host. */
-const SENTINEL_HOST = /^https?:\/\/[^/]+\.local\b/i;
+/** Seed rows carry an unreachable `*.local` sentinel host. Older seeds wrote
+ * `example.com` URLs instead, and some of those rows are still live
+ * (2026-12-05: the Tarifa, Sardinia and Kieler Bucht regions), so the
+ * reserved example and test domains of RFC 2606 / RFC 6761 count too: they
+ * can never serve a real photo. */
+const SENTINEL_HOST =
+  /^https?:\/\/(?:[^/]+\.local|(?:[^/]+\.)?example\.(?:com|net|org)|[^/]+\.(?:example|invalid|test))(?=[/:?#]|$)/i;
 
 /**
  * Resolve a media URL, but report unreachable seed sentinels as absent so
@@ -108,8 +113,7 @@ export type FacilityMap = Partial<
 export type SpotOrigin = "editorial" | "community";
 export type EditorialClassification =
   | "world_class"
-  | "worth_trip"
-  | "worth_checking_out";
+  | "worth_trip";
 export interface SpotSummary {
   id: string;
   slug: string;
@@ -461,6 +465,7 @@ export interface ForecastSeries {
   spot_id: string;
   model: string;
   generated_at: string;
+  valid_until?: string | null;
   days: ForecastDay[];
   product?: string;
   updated_at?: string | null;
@@ -478,6 +483,7 @@ export interface ForecastSummaryRead {
   spot_id: string;
   model: string;
   generated_at: string;
+  valid_until?: string | null;
   timezone: string;
   hour: ForecastHour | null;
 }
@@ -553,10 +559,26 @@ export interface LandingSpotsResponse {
   spots: SpotSummary[];
   total: number;
   version: string;
+  page_size: number;
+  origins_mixed: boolean;
 }
 
-export const getLandingSpots = () =>
-  request<LandingSpotsResponse>("/spots/landing");
+export interface LandingSpotPageQuery {
+  page: number;
+  version?: string;
+  sport?: string;
+  level?: string;
+  sort?: "recommended" | "az";
+}
+
+export const getLandingSpots = (version?: string) =>
+  request<LandingSpotsResponse>(`/spots/landing${qs({ version })}`, { auth: "omit" });
+
+export const getLandingSpotPage = (query: LandingSpotPageQuery) =>
+  request<LandingSpotsResponse>(
+    `/spots/landing${qs(query as unknown as Record<string, unknown>)}`,
+    { auth: "omit" },
+  );
 
 export interface SpotCatalogVersion {
   version: string;
@@ -566,7 +588,7 @@ export interface SpotCatalogVersion {
 }
 
 export const getSpotCatalogVersion = () =>
-  request<SpotCatalogVersion>("/spots/version");
+  request<SpotCatalogVersion>("/spots/version", { auth: "omit" });
 
 /** "aktuelle Top Spots": published spots ranked by this week's wind forecast,
  *  today's conditions and popularity. Stable per day, rotates daily. */
@@ -593,7 +615,26 @@ export const getRecommendations = (params: RecommendationQuery) =>
     `/recommendations${qs(params as unknown as Record<string, unknown>)}`,
   );
 
-export const getSpot = (id: string) => request<SpotRead>(`/spots/${id}`);
+type InitialSpotBootstrap = {
+  slug: string;
+  promise: Promise<SpotRead | undefined>;
+};
+
+declare global {
+  interface Window {
+    __SWD_INITIAL_SPOT__?: InitialSpotBootstrap;
+  }
+}
+
+export const getSpot = (id: string): Promise<SpotRead> => {
+  const initial = typeof window !== "undefined" ? window.__SWD_INITIAL_SPOT__ : undefined;
+  if (initial?.slug === id) {
+    return initial.promise.then((spot) =>
+      spot ?? request<SpotRead>(`/spots/${id}`, { auth: "omit" }),
+    );
+  }
+  return request<SpotRead>(`/spots/${id}`, { auth: "omit" });
+};
 
 export type MapPoiCategory = "parking" | "cafe" | "bar" | "surf_school" | "campsite";
 
@@ -762,7 +803,7 @@ export const getSpotsLive = (ids: string[]) =>
   );
 
 /** Public region listing — published only. */
-export const getRegions = () => request<Region[]>(`/regions`);
+export const getRegions = () => request<Region[]>(`/regions`, { auth: "omit" });
 
 /** Flat protected region list (Region[], includes editorial states). */
 export async function getAdminRegionsFlat(): Promise<Region[]> {

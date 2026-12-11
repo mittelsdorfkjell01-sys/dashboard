@@ -12,20 +12,16 @@ import {
   AccountError,
 } from "../../lib/account";
 import {
-  formatWind,
-  formatWave,
-  formatTemp,
-  formatDistance,
   WIND_UNIT_LABELS,
   WAVE_UNIT_LABELS,
   TEMP_UNIT_LABELS,
   DISTANCE_UNIT_LABELS,
   type WindUnit,
-  type WaveUnit,
-  type TempUnit,
-  type DistanceUnit,
 } from "../../lib/units";
-import { Button, Field, Input, Select } from "../../components/ui";
+import { Button, Field, Input } from "../../components/ui";
+import Segmented from "../../components/ui/Segmented";
+import { ChevronRightIcon } from "../../lib/icons";
+import { useInMenuPanel } from "../../lib/menuPanel";
 import Modal from "../../components/ui/Modal";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import SportConditionsSection from "./SportConditionsSection";
@@ -36,15 +32,15 @@ import {
   useUnsavedChangesGuard,
 } from "../../lib/useUnsavedChangesGuard";
 import Switch from "../../components/ui/Switch";
+import ThemeToggle from "../../components/ThemeToggle";
+import LanguageSwitcher from "../../components/LanguageSwitcher";
 import { useTranslation } from "react-i18next";
 
 /**
- * Account settings, grouped into short mobile-first sections separated by
- * hairlines (the editorial rhythm of the spot Info page — no boxed cards). Each
- * section's primary action is obvious without hunting. Only genuinely stored
- * options render as working controls; areas without a backend yet are shown as
- * clearly-labelled "Geplant" notes so the information architecture is visible
- * without faking a switch.
+ * Account settings (redesign 2026-12-10): short groups with a small caps
+ * label, no hairlines and no boxes, a lot of room. Order: units, my
+ * conditions, display, account, data, notifications (only where mail is set
+ * up), sign out. Nothing "planned" is shown — only what works.
  */
 export default function Einstellungen() {
   const { t } = useTranslation();
@@ -69,14 +65,13 @@ export default function Einstellungen() {
   if (!user) return <GuestSettings />;
   return (
     <AccountPage title={t("settings.pageTitle")}>
-      <div className="space-y-10">
-        {/* Units first: the burger menu's "Einstellungen" row leads here for
-            them (2026-11-27). */}
+      <div className="space-y-12">
         <UnitsSection />
         <SportConditionsSection onDirtyChange={setConditionsDirty} />
+        <DisplaySection />
         <AccountSection onProfileDirty={setProfileDirty} onEmailDirty={setEmailDirty} onPasswordDirty={setPasswordDirty} />
         <PrivacySection onDirtyChange={(dirty) => setDirty("delete-account", dirty)} />
-        <NotificationsSection />
+        {user.mailAvailable && <NotificationsSection />}
         <SignOutSection />
       </div>
       <UnsavedChangesDialog blocker={blocker} />
@@ -84,18 +79,19 @@ export default function Einstellungen() {
   );
 }
 
-/** Signed out: the units (stored in this browser) and a way to sign in for
- *  the rest — sports, account, privacy, notifications. */
+/** Signed out: the units (stored in this browser), the display, and a way to
+ *  sign in for the rest. */
 function GuestSettings() {
   const { t } = useTranslation();
   const location = useLocation();
   const signIn = `/anmelden?redirect=${encodeURIComponent(location.pathname)}`;
   return (
     <AccountPage title={t("settings.pageTitle")}>
-      <div className="space-y-10">
+      <div className="space-y-12">
         <UnitsSection />
+        <DisplaySection />
         <Section title={t("settings.guest.title")} description={t("settings.guest.description")}>
-          <Link to={signIn} className="inline-flex min-h-11 items-center rounded-card bg-ink px-5 text-ui font-semibold text-surface">
+          <Link to={signIn} className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-ui font-medium text-surface">
             {t("menu.signIn")}
           </Link>
         </Section>
@@ -106,6 +102,7 @@ function GuestSettings() {
 
 // --- section chassis -------------------------------------------------------
 
+/** A group: a small caps label, an optional short note, then its rows. */
 function Section({
   title,
   description,
@@ -116,22 +113,42 @@ function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="border-t border-line pt-8 first:border-t-0 first:pt-0">
-      <h2 className="text-lead font-semibold text-ink">{title}</h2>
-      {description && <p className="mt-1 max-w-measure text-ui text-muted">{description}</p>}
-      <div className="mt-5">{children}</div>
+    <section>
+      <h2 className="text-caption font-medium uppercase tracking-caps text-muted">{title}</h2>
+      {description && <p className="mt-1 max-w-measure text-caption text-muted">{description}</p>}
+      <div className="mt-3">{children}</div>
     </section>
   );
 }
 
-function PlannedNote({ children }: { children: ReactNode }) {
-  const { t } = useTranslation();
+/** One line: a label on the left, its control or value on the right. */
+function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   return (
-    <div className="rounded-card border border-dashed border-line px-4 py-4">
-      <span className="inline-flex items-center rounded-card bg-band px-2.5 py-0.5 text-caption font-semibold uppercase tracking-wide text-muted">
-        {t("settings.planned")}
-      </span>
-      <p className="mt-2 max-w-measure text-ui text-muted">{children}</p>
+    <div className="flex min-h-11 items-center justify-between gap-4 text-ui text-ink">
+      <span className="min-w-0">{label}</span>
+      {children}
+    </div>
+  );
+}
+
+/** A row that opens its form below it (name, e-mail, password). */
+function DisclosureRow({ label, value, children }: { label: string; value: string; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        className="flex min-h-11 w-full items-center justify-between gap-4 text-left text-ui text-ink transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+      >
+        <span>{label}</span>
+        <span className="flex min-w-0 items-center gap-1 text-muted">
+          <span className="truncate">{value}</span>
+          <ChevronRightIcon className={`shrink-0 text-body transition-transform duration-base ${open ? "rotate-90" : ""}`} />
+        </span>
+      </button>
+      {open && <div className="pb-6 pt-2">{children}</div>}
     </div>
   );
 }
@@ -147,61 +164,70 @@ function Note({ kind, children }: { kind: "ok" | "err"; children: ReactNode }) {
   );
 }
 
-// --- 2) Units & display (functional) ---------------------------------------
+// --- Units: wind on its own, the rest metric or imperial (2026-12-10) -------
 
-function UnitSelect<T extends string>({
-  label,
-  value,
-  onChange,
-  options,
-}: {
-  label: string;
-  value: T;
-  onChange: (v: T) => void;
-  options: Record<T, string>;
-}) {
-  return (
-    <Field label={label}>
-      <Select value={value} onChange={(e) => onChange(e.target.value as T)}>
-        {(Object.entries(options) as [T, string][]).map(([v, l]) => (
-          <option key={v} value={v}>
-            {l}
-          </option>
-        ))}
-      </Select>
-    </Field>
-  );
-}
+const WIND_SHORT: Record<WindUnit, string> = { kn: "kn", bft: "Bft", ms: "m/s" };
+const METRIC = { wave: "m", temp: "c", distance: "km" } as const;
+const IMPERIAL = { wave: "ft", temp: "f", distance: "mi" } as const;
+type Measure = "metric" | "imperial" | "mixed";
 
 function UnitsSection() {
   const { t } = useTranslation();
-  const { units, setUnit, retrySave, saving, error } = usePrefs();
+  const { units, setUnit, updateUnits, retrySave, saving, error } = usePrefs();
+  const measure: Measure =
+    units.wave === METRIC.wave && units.temp === METRIC.temp && units.distance === METRIC.distance
+      ? "metric"
+      : units.wave === IMPERIAL.wave && units.temp === IMPERIAL.temp && units.distance === IMPERIAL.distance
+        ? "imperial"
+        : "mixed";
   return (
-    <Section
-      title={t("settings.units.title")}
-      description={t("settings.units.description")}
-    >
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <UnitSelect label={t("settings.units.wind")} value={units.wind} onChange={(v: WindUnit) => setUnit("wind", v)} options={WIND_UNIT_LABELS} />
-        <UnitSelect label={t("settings.units.wave")} value={units.wave} onChange={(v: WaveUnit) => setUnit("wave", v)} options={WAVE_UNIT_LABELS} />
-        <UnitSelect label={t("settings.units.temp")} value={units.temp} onChange={(v: TempUnit) => setUnit("temp", v)} options={TEMP_UNIT_LABELS} />
-        <UnitSelect label={t("settings.units.distance")} value={units.distance} onChange={(v: DistanceUnit) => setUnit("distance", v)} options={DISTANCE_UNIT_LABELS} />
-      </div>
-      <div className="mt-4 rounded-card bg-band px-4 py-3 text-ui text-ink">
-        {t("settings.units.preview", {
-          wind: formatWind(18, units.wind),
-          wave: formatWave(1.2, units.wave),
-          water: formatTemp(17, units.temp),
-          station: formatDistance(3.4, units.distance),
-        })}
-      </div>
+    <Section title={t("settings.units.title")}>
+      <Row label={t("settings.units.wind")}>
+        <Segmented<WindUnit>
+          size="sm"
+          label={t("settings.units.wind")}
+          value={units.wind}
+          onChange={(v) => setUnit("wind", v)}
+          options={(Object.keys(WIND_SHORT) as WindUnit[]).map((id) => ({ id, label: WIND_SHORT[id], title: WIND_UNIT_LABELS[id] }))}
+        />
+      </Row>
+      <Row label={t("settings.units.measures")}>
+        <Segmented<Measure>
+          size="sm"
+          label={t("settings.units.measures")}
+          value={measure}
+          onChange={(v) => updateUnits(v === "imperial" ? IMPERIAL : METRIC)}
+          options={[
+            { id: "metric", label: t("settings.units.metric"), title: `${WAVE_UNIT_LABELS.m} · ${TEMP_UNIT_LABELS.c} · ${DISTANCE_UNIT_LABELS.km}` },
+            { id: "imperial", label: t("settings.units.imperial"), title: `${WAVE_UNIT_LABELS.ft} · ${TEMP_UNIT_LABELS.f} · ${DISTANCE_UNIT_LABELS.mi}` },
+          ]}
+        />
+      </Row>
       {saving && <p role="status" className="mt-2 text-caption text-muted">{t("settings.units.saving")}</p>}
       {error && <div role="alert" className="mt-2 text-caption text-danger">{error} <button type="button" onClick={retrySave} disabled={saving} className="min-h-11 font-semibold underline">{t("common.retry")}</button></div>}
     </Section>
   );
 }
 
-// --- 3) Account (functional): profile + password ---------------------------
+// --- Display: dark mode and language (moved here from the burger menu,
+// 2026-12-10) ------------------------------------------------------------------
+
+function DisplaySection() {
+  const { t } = useTranslation();
+  // In the menu's panel the page remounts with a new language; the panel
+  // then opens here again.
+  const inPanel = useInMenuPanel();
+  return (
+    <Section title={t("settings.display.title")}>
+      <div className="-mx-3">
+        <ThemeToggle variant="menu" />
+        <LanguageSwitcher variant="sheet" reopenMenuAt={inPanel ? "settings" : undefined} />
+      </div>
+    </Section>
+  );
+}
+
+// --- Account: name, e-mail and password as rows that open their form -------
 
 function AccountSection({
   onProfileDirty,
@@ -213,15 +239,18 @@ function AccountSection({
   onPasswordDirty: (dirty: boolean) => void;
 }) {
   const { t } = useTranslation();
+  const { user } = useAuth();
   return (
-    <Section title={t("settings.account.title")} description={t("settings.account.description")}>
-      <div className="space-y-8">
+    <Section title={t("settings.account.title")}>
+      <DisclosureRow label={t("settings.profile.name")} value={user?.displayName ?? ""}>
         <ProfileForm onDirtyChange={onProfileDirty} />
-        <div className="border-t border-line pt-8"><EmailForm onDirtyChange={onEmailDirty} /></div>
-        <div className="border-t border-line pt-8">
-          <PasswordForm onDirtyChange={onPasswordDirty} />
-        </div>
-      </div>
+      </DisclosureRow>
+      <DisclosureRow label={t("settings.rows.email")} value={user?.email ?? ""}>
+        <EmailForm onDirtyChange={onEmailDirty} />
+      </DisclosureRow>
+      <DisclosureRow label={t("settings.rows.password")} value={t("settings.rows.change")}>
+        <PasswordForm onDirtyChange={onPasswordDirty} />
+      </DisclosureRow>
     </Section>
   );
 }
@@ -286,8 +315,7 @@ function EmailForm({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => void 
     } finally { setBusy(false); }
   };
   return <form onSubmit={submit} className="space-y-4">
-    <p className="text-ui font-semibold uppercase tracking-wide text-muted">{t("settings.email.heading")}</p>
-    <p className="text-ui text-muted">
+    <p className="text-caption text-muted">
       {t("settings.email.current", { email: user?.email ?? "" })}
       {user?.pendingEmail ? t("settings.email.pending", { email: user.pendingEmail }) : ""}
     </p>
@@ -326,7 +354,6 @@ function PasswordForm({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => vo
 
   return (
     <form onSubmit={onSubmit} className="space-y-4">
-      <p className="text-ui font-semibold uppercase tracking-wide text-muted">{t("settings.password.heading")}</p>
       <Field label={t("settings.password.current")}>
         <Input type="password" value={oldPw} onChange={(e) => setOldPw(e.target.value)} autoComplete="current-password" />
       </Field>
@@ -388,27 +415,16 @@ function PrivacySection({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => 
   };
 
   return (
-    <Section
-      title={t("settings.privacy.title")}
-      description={t("settings.privacy.description")}
-    >
-      <div className="space-y-6">
-        <PlannedNote>{t("settings.privacy.plannedNote")}</PlannedNote>
-
-        <div>
-          <p className="text-ui font-semibold uppercase tracking-wide text-muted">{t("settings.privacy.dataHeading")}</p>
-          <p className="mt-1 max-w-measure text-ui text-muted">{t("settings.privacy.dataBody")}</p>
-          <div className="mt-3 flex flex-wrap gap-3">
-            <Button type="button" variant="secondary" disabled={exportBusy} onClick={() => void exportData()}>
-              {exportBusy ? t("settings.privacy.exporting") : t("settings.privacy.exportSubmit")}
-            </Button>
-            <Button type="button" variant="danger" onClick={() => setOpen(true)}>
-              {t("settings.privacy.deleteSubmit")}
-            </Button>
-          </div>
-          {exportError && <p role="alert" className="mt-2 text-ui text-danger">{exportError}</p>}
-        </div>
-      </div>
+    <Section title={t("settings.privacy.dataHeading")}>
+      <button type="button" disabled={exportBusy} onClick={() => void exportData()} className={ROW_BUTTON}>
+        <span>{exportBusy ? t("settings.privacy.exporting") : t("settings.privacy.exportSubmit")}</span>
+        <DownloadGlyph />
+      </button>
+      <button type="button" onClick={() => setOpen(true)} className={ROW_BUTTON}>
+        <span>{t("settings.privacy.deleteSubmit")}</span>
+        <ChevronRightIcon className="text-body text-muted" />
+      </button>
+      {exportError && <p role="alert" className="mt-2 text-ui text-danger">{exportError}</p>}
 
       <Modal open={open} onClose={close} labelledBy="delete-account-title" describedBy="delete-account-description">
         <form onSubmit={remove} className="space-y-4">
@@ -466,12 +482,9 @@ function NotificationsSection() {
     finally { setBusy(false); }
   };
   return (
-    <Section title={t("settings.notifications.title")} description={t("settings.notifications.description")}>
-      {!user?.mailAvailable ? <PlannedNote>{t("settings.notifications.plannedNote")}</PlannedNote> : <>
+    <Section title={t("settings.notifications.title")}>
       <Switch checked={enabled} disabled={busy} onChange={() => void toggle()}>{t("settings.notifications.submissionEmails")}</Switch>
       {error && <p role="alert" className="mt-2 text-ui text-danger">{error}</p>}
-      </>}
-      <p className="mt-2 text-caption text-muted">{t("settings.notifications.alertsNote")}</p>
     </Section>
   );
 }
@@ -485,14 +498,23 @@ function SignOutSection() {
   const { logout } = useAuth();
   const navigate = useNavigate();
   return (
-    <div className="border-t border-line pt-6">
-      <button
-        type="button"
-        onClick={async () => { await logout(); navigate("/"); }}
-        className="min-h-11 rounded-card border border-line px-5 text-ui font-medium text-ink transition-colors hover:bg-band focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-      >
-        {t("menu.signOut")}
-      </button>
-    </div>
+    <button
+      type="button"
+      onClick={async () => { await logout(); navigate("/"); }}
+      className="min-h-11 text-caption text-muted transition-colors hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+    >
+      {t("menu.signOut")}
+    </button>
+  );
+}
+
+const ROW_BUTTON =
+  "flex min-h-11 w-full items-center justify-between gap-4 text-left text-ui text-ink transition-opacity hover:opacity-70 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink";
+
+function DownloadGlyph() {
+  return (
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="text-body text-muted">
+      <path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14" />
+    </svg>
   );
 }

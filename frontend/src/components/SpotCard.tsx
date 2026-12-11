@@ -7,10 +7,13 @@ import { countryName } from "../lib/flags";
 import SpotImage from "./SpotImage";
 import SpotOriginMark from "./SpotOriginMark";
 import { spotPath } from "../lib/spotRoutes";
+import { prefetchSpotDetail } from "../lib/spotDetailPrefetch";
 import { currentWindPresentation } from "../lib/liveWindPresentation";
 import { useOptionalUnits } from "../context/PrefsContext";
 import { windValue as fmtWindValue, WIND_UNIT_SUFFIX, waveValue as fmtWaveValue, WAVE_UNIT_SUFFIX } from "../lib/units";
 import { trackEvent } from "../lib/events";
+import { intlLocale } from "../lib/i18n/locale";
+import { t } from "i18next";
 
 const recordedImpressions = new Set<string>();
 
@@ -26,8 +29,11 @@ const recordedImpressions = new Set<string>();
  * gets a live green-dot reading when the caller passes `live` (see
  * lib/hooks.ts's useSpotsLive, chunked to the `/spots/live` endpoint's
  * 20-id cap); otherwise it falls back to the typical/editorial figure.
- * Wave height has no backend source yet, so it renders as a "—" placeholder
- * until that data exists.
+ * Wave height shows only when the spot carries a typical value; a missing
+ * figure is left out instead of a permanent "— m" (review F7, 2026-12-05).
+ * Whether the wind figure is the current reading (with its time) or the
+ * typical value is spelled out for screen readers and as a tooltip; the green
+ * dot is only a visual echo of "current", never the sole carrier.
  *
  * `compact` is the map popup/strip treatment: image + name/figure row only —
  * no room there for region, sports or best-months.
@@ -86,11 +92,17 @@ export default function SpotCard({
   const windIsLive = windLive != null;
   const waveValue = spot.typicalWaveHeightM;
   const adjustedLiveWind = preferLiveWind && presentedWind.status === "station_adjusted";
+  const windStatus = windValue == null ? undefined : windIsLive ? liveWindStatus(live?.time) : t("ui.windTypical");
 
   return (
     <Link
       ref={linkRef}
       to={spotPath(spot)}
+      onPointerEnter={(event) => {
+        if (event.pointerType === "mouse") prefetchSpotDetail(spot.slug);
+      }}
+      onFocus={() => prefetchSpotDetail(spot.slug)}
+      onTouchStart={() => prefetchSpotDetail(spot.slug)}
       onClick={() => {
         if (surface) trackEvent("click", { spotId: spot.id, surface });
       }}
@@ -115,15 +127,20 @@ export default function SpotCard({
               name, inside the clamping flex so a long name still clips. Two
               lines, not one: in the two-up phone grid a single line cut most
               names to a stub ("Capo M…", "Fehmar…"), and the name is the one
-              thing on the tile a visitor must be able to read. */}
+              thing on the tile a visitor must be able to read. A word too
+              long for the half-width tile is hyphenated at a syllable
+              (`hyphens-auto`, from the page's lang) instead of being cut at
+              whatever letter hit the edge; `break-words` stays as the last
+              resort so nothing ever overflows. */}
           <p
             className={`flex min-w-0 items-baseline gap-1.5 font-semibold text-ink ${compact ? "text-ui" : "text-body"}`}
           >
-            <span className="line-clamp-2 min-w-0 break-words">{spot.name}</span>
+            <span className="line-clamp-2 min-w-0 break-words hyphens-auto">{spot.name}</span>
             <SpotOriginMark origin={spot.origin} />
           </p>
           {!mapRail && windValue != null && (
-            <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap">
+            <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap" title={windStatus}>
+              <span className="sr-only">{windStatus}: </span>
               {windIsLive && (!preferLiveWind || adjustedLiveWind) && <span aria-hidden className="inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-green" />}
               <span className="text-ui font-semibold text-ink">{fmtWindValue(windValue, units.wind)}</span>
               <span className="text-caption text-ink-soft">{WIND_UNIT_SUFFIX[units.wind]}</span>
@@ -138,10 +155,13 @@ export default function SpotCard({
         {!compact && !mapRail && (
           <div className="flex items-baseline justify-between gap-3">
             {regionLine && <p className="min-w-0 truncate text-caption text-muted sm:text-caption">{regionLine}</p>}
-            <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap">
-              <span className="text-ui font-semibold text-ink">{waveValue == null ? "—" : fmtWaveValue(waveValue, units.wave)}</span>
-              <span className="text-caption text-ink-soft">{WAVE_UNIT_SUFFIX[units.wave]}</span>
-            </div>
+            {waveValue != null && (
+              <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap" title={t("ui.waveTypical")}>
+                <span className="sr-only">{t("ui.waveTypical")}: </span>
+                <span className="text-ui font-semibold text-ink">{fmtWaveValue(waveValue, units.wave)}</span>
+                <span className="text-caption text-ink-soft">{WAVE_UNIT_SUFFIX[units.wave]}</span>
+              </div>
+            )}
           </div>
         )}
 
@@ -155,4 +175,13 @@ export default function SpotCard({
       </div>
     </Link>
   );
+}
+
+/** "Wind aktuell, Stand 14:00" — the reading's valid time in the visitor's
+ *  clock, or no time at all when the API did not send a usable one. */
+function liveWindStatus(time: string | null | undefined): string {
+  const at = time ? new Date(time) : null;
+  if (!at || Number.isNaN(at.getTime())) return t("ui.windNow");
+  const clock = new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(at);
+  return t("ui.windNowAt", { time: clock });
 }

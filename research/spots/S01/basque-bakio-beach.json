@@ -1,0 +1,291 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "basque-country",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "basque-bakio-beach",
+        "name": "Bakio – Playa de Bakio",
+        "location": [
+          -2.8072,
+          43.43012
+        ],
+        "bottom_type": [
+          "sand",
+          "rock"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkmöglichkeiten am Revier. Gebühren und Saisonbetrieb offen."
+          },
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche Strandtoiletten."
+          },
+          "shower": {
+            "available": true,
+            "note": "Strandduschen laut amtlichem Strandprofil."
+          },
+          "school": {
+            "available": true,
+            "note": "Bakio Rip Curl Surf Eskola an der Promenade, auch Brett- und Neoprenverleih."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Bakio Beach",
+            "Playa de Bakio",
+            "Bakioko Hondartza"
+          ],
+          "description": "Bakios offene Bucht bietet das ganze Jahr wiederkehrende Wellen. Neben den Sandbank-Peaks liegen die benannten Abschnitte El Callejón und Peñas Rojas. Bei größerer Dünung bricht im Westen eine kräftige Rechte. Bei kleinem Seegang wird am Sandstrand auch unterrichtet. Der Einstieg liegt an der Treppe von der mittleren Strandpromenade.",
+          "safety_notice": "Die offene Bucht hat oft kräftige Brandung und kann gefährliche Rückströmungen entwickeln. Der mittlere Einstieg liegt am Sandstrand, an Peñas Rojas liegen Felsen. Im Westen davon getrennt liegen die Estepona-Mündung und eine Rampe für kleine Fischerboote. Strandflaggen und die markierten Badezonen beachten. Bei größerer Dünung Ein- und Ausstieg vor dem Paddeln prüfen."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/3/34/Bakioko_Hondartza.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Djtxentxo",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Bakioko_Hondartza.jpg",
+          "retrieved_at": "2026-12-03T16:50:48+01:00",
+          "delivery": "hotlinked",
+          "width": 1600,
+          "height": 1200,
+          "focal": {
+            "x": 53,
+            "y": 61
+          },
+          "focal_mobile": {
+            "x": 46,
+            "y": 61
+          },
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.shower",
+          "url": "https://www.euskadi.eus/es/playas-embalses-rios/playa-de-bakio/web01-ejeduki/es/",
+          "title": "Playa de Bakio – Strandprofil",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliches Profil nennt unterschiedliche Peaks, Fels und Sand an ausgewiesenen Abschnitten sowie Strandservices.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://turismo.euskadi.eus/es/surf-euskadi/",
+          "title": "Surfing Euskadi – Bakio",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Regelmäßige Wellen und Wettkämpfe begründen den Reiseanlass. Unterricht bei kleinen Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://turismo.euskadi.eus/es/surf-euskadi/",
+          "title": "Surfing Euskadi – Bakio",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Regelmäßige Wellen und Wettkämpfe begründen den Reiseanlass. Unterricht bei kleinen Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://turismo.euskadi.eus/es/surf-euskadi/",
+          "title": "Surfing Euskadi – Bakio",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Regelmäßige Wellen und Wettkämpfe begründen den Reiseanlass. Unterricht bei kleinen Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://turismo.euskadi.eus/es/surf-euskadi/",
+          "title": "Surfing Euskadi – Bakio",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Regelmäßige Wellen und Wettkämpfe begründen den Reiseanlass. Unterricht bei kleinen Bedingungen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-2.8090,43.4287,-2.8011,43.4326&bboxSR=4326&imageSR=4326&size=1000,494&format=jpg&f=image",
+          "title": "Luftbild der Strandpromenade Bakio",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Strandseite der halbrunden Treppe im mittleren Promenadenabschnitt, manuell aus dem Luftbild auf etwa 43.43012, −2.80720 bestimmt. Bildabgleich über Verlauf der Promenade und Gebäudefolge.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export?bbox=-2.8090,43.4287,-2.8011,43.4326&bboxSR=4326&imageSR=4326&size=1000,494&format=jpg&f=image",
+          "title": "Luftbild der Strandpromenade Bakio",
+          "publisher": "Esri World Imagery",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Strandseite der halbrunden Treppe im mittleren Promenadenabschnitt, manuell aus dem Luftbild auf etwa 43.43012, −2.80720 bestimmt. Bildabgleich über Verlauf der Promenade und Gebäudefolge.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.euskadi.eus/contenidos/informacion/salud_estado_playas/es_def/adjuntos/Perfiles-ambientales-Litoral-2025.pdf#page=124",
+          "title": "Badeprofil – Strandkarte Bakio",
+          "publisher": "Agencia Vasca del Agua / AZTI",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Amtliche Karte dokumentiert Strandzugänge und Bereiche der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.uragentzia.euskadi.eus/contenidos/informacion/perfiles_bano/eu_def/adjuntos/2023_12_Bakio.pdf#page=3",
+          "title": "Badeprofil – Hydrodynamik und Nutzungen",
+          "publisher": "Agencia Vasca del Agua / AZTI",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Starker Seegang, Überwachung gefährlicher Strömung und Rampe für kleine Fischerboote im Westen. Das Profil enthält keine ortsfesten Rückströmungskoordinaten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.euskadi.eus/gobierno-vasco/-/es/turismo-activo/bakio-rip-curl-surf-eskola/",
+          "title": "Bakio Rip Curl Surf Eskola",
+          "publisher": "Turismo Euskadi",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Surfschule und Materialverleih an der Promenade.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Bakioko_Hondartza.jpg",
+          "title": "Bakioko Hondartza.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Djtxentxo, CC BY-SA 4.0. Aufnahme von Birgilanda; Sandbucht, Gebäude entlang der Promenade und östlicher Felsrand im Bild mit amtlicher Karte verglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.credit",
+          "url": "https://commons.wikimedia.org/wiki/File:Bakioko_Hondartza.jpg",
+          "title": "Bakioko Hondartza.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Djtxentxo, CC BY-SA 4.0. Aufnahme von Birgilanda; Sandbucht, Gebäude entlang der Promenade und östlicher Felsrand im Bild mit amtlicher Karte verglichen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image.license",
+          "url": "https://commons.wikimedia.org/wiki/File:Bakioko_Hondartza.jpg",
+          "title": "Bakioko Hondartza.jpg",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T16:50:48+01:00",
+          "note": "Djtxentxo, CC BY-SA 4.0. Aufnahme von Birgilanda; Sandbucht, Gebäude entlang der Promenade und östlicher Felsrand im Bild mit amtlicher Karte verglichen.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

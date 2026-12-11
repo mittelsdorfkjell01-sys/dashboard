@@ -3,10 +3,11 @@
  * the map flew only to the zoom where the group first split, capped where
  * single dots began, so the dots often still lay on top of each other.
  *
- * Now: far enough in that every spot of the group that CAN stand apart on
- * this map does, with room for a name line on top, yet never so far that a
- * spot of the group leaves the view. Spots that never part (the same place
- * twice) stay a group even at the deepest zoom.
+ * Now: as close as a tap on one spot (`closeZoom`, 2026-12-06),
+ * and in any case far enough in that every spot of the group that CAN stand
+ * apart on this map does, with room for a name line on top — yet never so
+ * far that a spot of the group leaves the view. Spots that never part (the
+ * same place twice) stay a group even at the deepest zoom.
  *
  * Pure: points are screen pixels at the current zoom.
  */
@@ -20,12 +21,15 @@ export interface ClusterFocusInput {
   points: ReadonlyArray<{ x: number; y: number }>;
   zoom: number;
   maxZoom: number;
+  /** The zoom a tap on a single spot lands at: the group flies as close,
+   *  as long as all of it stays in view. */
+  closeZoom?: number;
   view: { width: number; height: number };
   /** Kept clear on every side, in px. */
   padding: number;
 }
 
-export function clusterFocus({ points, zoom, maxZoom, view, padding }: ClusterFocusInput): { zoom: number; center: { x: number; y: number } } {
+export function clusterFocus({ points, zoom, maxZoom, closeZoom = -Infinity, view, padding }: ClusterFocusInput): { zoom: number; center: { x: number; y: number } } {
   if (!points.length) return { zoom: Math.min(maxZoom, zoom + 2), center: { x: view.width / 2, y: view.height / 2 } };
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const p of points) { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); }
@@ -42,7 +46,7 @@ export function clusterFocus({ points, zoom, maxZoom, view, padding }: ClusterFo
     }
   }
   const apart = closest === Infinity ? maxZoom : zoom + Math.log2(SEPARATION_PX / closest) + NAME_ROOM;
-  const target = Math.max(zoom, Math.min(maxZoom, fit, Math.max(apart, zoom + 1)));
+  const target = Math.max(zoom, Math.min(maxZoom, fit, Math.max(apart, zoom + 1, closeZoom)));
   return { zoom: target, center: { x: (x0 + x1) / 2, y: (y0 + y1) / 2 } };
 }
 

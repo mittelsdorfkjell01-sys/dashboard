@@ -9,10 +9,6 @@ from app.config import get_settings
 
 settings = get_settings()
 
-# On serverless don't keep a client-side pool: each checkout
-# opens and closes its own connection, and a server-side pooler (e.g. Neon's
-# pooled endpoint) owns the real pooling. Otherwise use SQLAlchemy's normal pool.
-#
 # Neon's pooled endpoint uses transaction pooling (PgBouncer), which cannot reuse
 # psycopg's server-side prepared statements across checkouts — that surfaces as
 # `prepared statement "..." already exists`. Disable auto-preparation in serverless
@@ -27,11 +23,20 @@ _engine_kwargs: dict = {
 }
 _running_on_vercel = os.environ.get("VERCEL") == "1"
 if settings.db_serverless or _running_on_vercel:
-    _engine_kwargs = {
-        "poolclass": NullPool,
-        "future": True,
-        "connect_args": {"prepare_threshold": None},
-    }
+    _engine_kwargs = {"future": True, "connect_args": {"prepare_threshold": None}}
+    if settings.db_serverless_pool_size == 0:
+        _engine_kwargs["poolclass"] = NullPool
+    else:
+        # Bound open database clients per warm serverless instance. Deployment
+        # scale remains the outer bound; the pooled DB endpoint owns backend
+        # connection pooling across instances.
+        _engine_kwargs.update(
+            pool_pre_ping=True,
+            pool_size=settings.db_serverless_pool_size,
+            max_overflow=0,
+            pool_timeout=settings.db_pool_timeout_seconds,
+            pool_recycle=min(settings.db_pool_recycle_seconds, 300),
+        )
 
 engine = create_engine(settings.database_url, **_engine_kwargs)
 SessionLocal = sessionmaker(bind=engine, autoflush=False, expire_on_commit=False)

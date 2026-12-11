@@ -1,0 +1,453 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "denia-platja-de-les-deveses",
+        "name": "Dénia – Platja de les Deveses",
+        "region_slug": "alicante-comunitat-valenciana",
+        "location": [
+          -0.03446,
+          38.88421
+        ],
+        "facing": 38,
+        "sports": [
+          "kitesurf",
+          "windsurf",
+          "wing"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "E",
+          "ESE"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "toilet": {
+            "available": true,
+            "note": "Öffentliche Strandtoiletten. Saisonzeiten prüfen."
+          },
+          "food": {
+            "available": true,
+            "note": "Saisonale Strandbars am Küstenabschnitt."
+          },
+          "school": {
+            "available": true,
+            "note": "Kite45 an der Carrer Riu Vinalopó bietet Kite- und Wingfoilkurse an."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Platja de les Deveses",
+            "Playa de Les Deveses",
+            "Les Deveses Dénia",
+            "Canal Kite Les Deveses"
+          ],
+          "description": "Les Deveses ist ein Sandstrand nördlich von Dénia, nahe der Mündung des Riu Molinell. Der sommerliche Garbí aus Ost bis Ostsüdost setzt häufig am Nachmittag ein und bringt Kabbel vor den nach Nordosten ausgerichteten Strand. Zwischen der Carrer Riu Vinalopó und der Carrer Riu de les Mançanes liegt der saisonal markierte Kite-Korridor. Die örtliche Schule bietet Kite- und Wingfoilkurse an. Am Strand gibt es öffentliche Toiletten und in der Saison Strandbars.",
+          "description_en": "Les Deveses is a sandy beach north of Dénia, near the mouth of the Riu Molinell. The summer Garbí from the east to east-southeast often picks up in the afternoon and creates chop off the northeast-facing beach. The seasonally marked kite channel lies between Carrer Riu Vinalopó and Carrer Riu de les Mançanes. The local school offers kite and wingfoil lessons. The beach has public toilets and seasonal beach bars.",
+          "safety_notice": "Der Einstieg liegt an einem Sandstrand. Weiter entlang der Küste liegen Steinmolen und die Flussmündung. Bei starkem Wind und Wellengang Abstand zu diesen Bereichen halten. An windigen Tagen treffen hier viele Wassersportler aufeinander. Start- und Landebereich, Badezonen und Bootskorridore freihalten. Beim Kiten die aktuelle Markierung des eigenen Kite-Korridors beachten. Für Windsurf und Wingfoil den erlaubten Zugang getrennt prüfen und mit dem Foil erst bei ausreichender Tiefe aufsteigen.",
+          "safety_notice_en": "The access point is on a sandy beach. There are rock groynes and a river mouth further along the coast. Keep clear of these areas in strong wind and waves. Many riders share this stretch on windy days. Keep launch and landing areas, swimming zones and boat channels clear. When kiting, follow the current markings of the dedicated kite channel. Check the permitted windsurf and wingfoil access separately, and mount the foil only where the water is deep enough."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Sandzugang in Höhe der Carrer Riu Vinalopó. Zum Start die aktuelle Markierung des Kite-Korridors zwischen Riu Vinalopó und Riu de les Mançanes suchen.",
+            "hazards": "Betrieb an windigen Tagen. Badebereiche, Bootskorridore, Mündung und Steinmolen meiden.",
+            "local_rules": "Die Gemeinde nennt für die sommerliche Betonnung den Zeitraum vom 1. Juni bis 15. September. Aktuelle Beschilderung und Abgrenzung vor Ort prüfen."
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Sandstrand mit getrennten Korridoren. Aktuell zugelassenen Windsurf-Einstieg vor Ort prüfen.",
+            "hazards": "Kabbel, Betrieb am Einstieg, Steinmolen und Flussmündung."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Platja_de_les_Deveses_de_D%C3%A9nia%2C_kitesurfing.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Platja_de_les_Deveses_de_D%C3%A9nia,_kitesurfing.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Joanbanjo",
+          "delivery": "hotlinked",
+          "width": 4608,
+          "height": 3072,
+          "focal": {
+            "x": 50,
+            "y": 68
+          },
+          "focal_mobile": {
+            "x": 52,
+            "y": 66
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T01:31:12+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Amtliches Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Sandstrand am Mittelmeer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Sand am Strand. Steinmolen an einzelnen Uferstellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Amtlich beschriebene Nutzung für Kite, Windsurf und Wingfoil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Valencianischer Strandname.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Strand, Mündung, Sport und Infrastruktur.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Beach, estuary, sports and facilities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Öffentliche Strandtoiletten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Gemeinde nennt Windsurf, der genaue Korridor bleibt offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://denia.net/playa/les-deveses/",
+          "title": "Les Deveses",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Gemeinde nennt Wingfoil, ohne Tiefe oder Zugang für diese Disziplin zu nennen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://denia.net/en/servicio-temporal/boat-access-channels/",
+          "title": "Buoy marking and access channels",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Kite-Korridor zwischen den beiden amtlich genannten Straßen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://denia.net/en/servicio-temporal/boat-access-channels/",
+          "title": "Buoy marking and access channels",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Lage des saisonalen Kite-Korridors.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://denia.net/en/servicio-temporal/boat-access-channels/",
+          "title": "Buoy marking and access channels",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Location of the seasonal kite channel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://denia.net/en/servicio-temporal/boat-access-channels/",
+          "title": "Buoy marking and access channels",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Betonnung, Trennung von Bade-, Boots- und Kiteverkehr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://denia.net/en/servicio-temporal/boat-access-channels/",
+          "title": "Buoy marking and access channels",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Buoy marking and separation of swimmers, boats and kiters.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://denia.net/en/servicio-temporal/boat-access-channels/",
+          "title": "Buoy marking and access channels",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Eigener Kanal am markierten Abschnitt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://denia.net/en/servicio-temporal/boat-access-channels/",
+          "title": "Buoy marking and access channels",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Sommerliche Betonnung und räumliche Abgrenzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.suitability",
+          "url": "https://denia.net/en/servicio-temporal/boat-access-channels/",
+          "title": "Buoy marking and access channels",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Eigener Kite-Korridor.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://denia.net/en/servicio-temporal/boat-access-channels/",
+          "title": "Buoy marking and access channels",
+          "publisher": "Ayuntamiento de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Veröffentlichtes Kanalverzeichnis weist keinen spezifischen Windsurf-Einstieg aus.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.040,38.8815,-0.030,38.887&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Les Deveses",
+          "publisher": "IGN España",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Luftbild zeigt Sand direkt vor Zugang und Schule. Pin markiert Uferabschnitt, nicht Position der Bojen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.040,38.8815,-0.030,38.887&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Les Deveses",
+          "publisher": "IGN España",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Nordöstliche Ufernormale am Zugang aus Luftbild abgeleitet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.040,38.8815,-0.030,38.887&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Les Deveses",
+          "publisher": "IGN España",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Sandufer und Steinmolen entlang des Küstenabschnitts. Genaue Foiltiefe offen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.kiteadvice.com/spots-seasons-europe/kitesurfing-denia/",
+          "title": "A practical guide to Kitesurfing in Denia",
+          "publisher": "Kite Advice",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Garbí aus E bis ESE.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.kiteadvice.com/spots-seasons-europe/kitesurfing-denia/",
+          "title": "A practical guide to Kitesurfing in Denia",
+          "publisher": "Kite Advice",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Kite auf offener See bei Garbí.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.discipline",
+          "url": "https://www.kiteadvice.com/spots-seasons-europe/kitesurfing-denia/",
+          "title": "A practical guide to Kitesurfing in Denia",
+          "publisher": "Kite Advice",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Revierprofil für freies Fahren bei Garbí.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.kiteadvice.com/spots-seasons-europe/kitesurfing-denia/",
+          "title": "A practical guide to Kitesurfing in Denia",
+          "publisher": "Kite Advice",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Garbí und eigener Kite-Korridor zusammen begründen die Kategorie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://sociedaddelviento.com/spots/denia-les-deveses/",
+          "title": "Viento hoy en Les Deveses",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Kabbel bei Garbí.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://sociedaddelviento.com/spots/denia-les-deveses/",
+          "title": "Viento hoy en Les Deveses",
+          "publisher": "Sociedad del Viento",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "E–ESE als typisches Garbí-Fenster.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://policia.denia.es/adjuntos/emergencias/psplatges2021.pdf#page=48",
+          "title": "Pla de Seguretat i Salvament marítim",
+          "publisher": "Ajuntament de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Konfliktrisiko durch schnellen Wassersport bei Badebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://policia.denia.es/adjuntos/emergencias/psplatges2021.pdf#page=48",
+          "title": "Pla de Seguretat i Salvament marítim",
+          "publisher": "Ajuntament de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Conflict risk from fast-moving boards near bathers.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://policia.denia.es/adjuntos/emergencias/psplatges2021.pdf#page=48",
+          "title": "Pla de Seguretat i Salvament marítim",
+          "publisher": "Ajuntament de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Kite- und Windsurfverkehr bei guten Windbedingungen und Badebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://policia.denia.es/adjuntos/emergencias/psplatges2021.pdf#page=48",
+          "title": "Pla de Seguretat i Salvament marítim",
+          "publisher": "Ajuntament de Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Redaktionelle Einstufung für selbstständiges Fahren im offenen Revier.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.kite45.com/pages/contacto",
+          "title": "Contacto Kite45",
+          "publisher": "Kite45",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Angebot und Lage in der Carrer Riu Vinalopó.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.kite45.com/pages/contacto",
+          "title": "Contacto Kite45",
+          "publisher": "Kite45",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Anschrift zur Zuordnung des Uferzugangs.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.comunitatvalenciana.com/es/alacant-alicante/denia/playas/playa-de-les-deveses-2",
+          "title": "Playa de Les Deveses",
+          "publisher": "Turisme Comunitat Valenciana",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Saisonale Strandbars.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://tlcdenia.com/wp-content/uploads/2022/11/guia-denia-2023.pdf#page=6",
+          "title": "Guía de Dénia",
+          "publisher": "TLC Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Häufiger Sommerwind nachmittags.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://tlcdenia.com/wp-content/uploads/2022/11/guia-denia-2023.pdf#page=6",
+          "title": "Guía de Dénia",
+          "publisher": "TLC Dénia",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Frequent summer afternoon wind.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Platja_de_les_Deveses_de_D%C3%A9nia,_kitesurfing.jpg",
+          "title": "Platja de les Deveses de Dénia, kitesurfing",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T01:32:06+01:00",
+          "note": "Historische Aufnahme von 2021 mit Kites über dem Strand. Urheber Joanbanjo, CC BY-SA 4.0; Foto belegt keine heutige Bojenlage.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

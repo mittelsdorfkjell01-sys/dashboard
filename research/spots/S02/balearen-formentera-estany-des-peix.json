@@ -1,0 +1,361 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "balearen-formentera-estany-des-peix",
+        "name": "Formentera – S’Estany des Peix",
+        "region_slug": "formentera",
+        "location": [
+          1.414549,
+          38.732179
+        ],
+        "sports": [
+          "windsurf"
+        ],
+        "water_type": [
+          "lagoon"
+        ],
+        "water_character": [
+          "flach"
+        ],
+        "best_wind_directions": [
+          "E",
+          "W"
+        ],
+        "level": [
+          "beginner"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "school": {
+            "available": true,
+            "note": "Escola Municipal de Vela am Centre d’Esports Nàutics de Formentera. Der kommunale Katalog führt Windsurf-Einstieg für Schulen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Estany des Peix",
+            "Estany d’Es Peix",
+            "S’Estany des Peix (La Savina)"
+          ],
+          "description": "S’Estany des Peix liegt westlich des Fährhafens von La Savina. Die schmale Meeresöffnung schirmt die flache Lagune vor der offenen Dünung ab. Das macht sie zum Trainingsrevier für Windsurfer, auch bei Ost- oder Westwind. Der Kartenpunkt markiert den Einstieg am Steg der kommunalen Segelschule für deren berechtigte Nutzer.",
+          "description_en": "S’Estany des Peix lies west of the La Savina ferry port. The narrow sea entrance shelters the shallow lagoon from open-water swell, making it a windsurf training area in easterly and westerly winds. The pin marks the water access at the municipal sailing school’s dock for authorised users.",
+          "safety_notice": "Flache Uferbereiche können für Finnen zu wenig Wasser haben. In der Lagune liegen Boote an Moorings. Abstand zu Bojenleinen, Booten, Badebuchten und zum engen, befahrenen Durchlass Sa Boca halten. Der Schulsteg hat eine eigene Nutzungsregelung. Zugang bei der Schule klären und im Naturpark die Beschilderung beachten.",
+          "safety_notice_en": "Shallow margins may leave too little clearance for fins. Boats use moorings in the lagoon. Keep clear of mooring lines, boats, bathing coves and Sa Boca, the narrow channel used by boat traffic. The school dock is subject to its own access rules. Check with the school and follow signs in the nature park."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "entry": "Städtische Segelschule CENF, Carrer de s’Almadrava 10. Der Punkt liegt am wasserseitigen Ende des Schulstegs.",
+            "launch_area": "Steg der Segelschule für berechtigte Nutzer. Individuelle Startmöglichkeit mit der Schule abklären.",
+            "hazards": "Sehr flache Uferbereiche, Mooringleinen, Boote, Badende sowie die enge Bootspassage Sa Boca.",
+            "local_rules": "Die Lagune liegt im Parc Natural de Ses Salines. Der Schulsteg ist für die Segelschule und ihre Nutzer vorgesehen. Örtliche Nutzungsregeln, Badezonen und Markierungen beachten.",
+            "level": [
+              "beginner"
+            ],
+            "discipline": [
+              "freeride"
+            ]
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/e/e9/Estany_des_Peix.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Estany_des_Peix.JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Vriullop",
+          "delivery": "hotlinked",
+          "width": 2816,
+          "height": 2112,
+          "focal": {
+            "x": 50,
+            "y": 52
+          },
+          "focal_mobile": {
+            "x": 60,
+            "y": 56
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-03T22:40:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Das örtliche Tourismusamt nennt die Lagune S’Estany des Peix westlich von La Savina.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "region_id",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Amtliche Zuordnung zu Formentera, Balearen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Die lokale Seite verwendet beide Schreibweisen Estany des Peix und S’Estany des Peix.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Salzwasserlagune mit schmaler Öffnung zum Meer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Flaches, vom Seegang weitgehend abgeschirmtes Wasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Windsurfen und Windsurfeinstieg in der Lagune ausdrücklich genannt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Das Tourismusamt nennt die Lagune als Lernrevier für Windsurfen mit geringer Materialtiefe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.level",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Lernrevier für Windsurfen ausdrücklich beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Schmale Meeresöffnung, wenig Welle und Windsurf-Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Offizielle Ortsbeschreibung als Beleg für die englische Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Tiefe in Lagune maximal 3 m, besonders flache Badebuchten und Bootsverkehr durch die Öffnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Amtlicher Beleg zu Flachstellen, Badebuchten und Bootsverkehr in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.hazards",
+          "url": "https://www.formentera.es/explorar/lugares-de-interes/estany-des-peix/",
+          "title": "Estany des Peix",
+          "publisher": "Turismo de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Flache Uferbuchten, ankernde kleine Boote und enger Durchlass.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/",
+          "title": "Windsurfing in the Balearic Islands – S’Estany des Peix",
+          "publisher": "SURF",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Der Fachführer nennt Ost und West als funktionierende Richtungen in der Lagune.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/",
+          "title": "Windsurfing in the Balearic Islands – S’Estany des Peix",
+          "publisher": "SURF",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Geschützte Flachwasser-Trainingsbucht lokaler Windsurf-Racer. Die Kombination aus Abschirmung von Dünung und Ost-/West-Windfenster liefert einen sportlichen Reisegrund.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/",
+          "title": "Windsurfing in the Balearic Islands – S’Estany des Peix",
+          "publisher": "SURF",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Das geschützte Flachwasser und das breite Ost-/West-Windfenster stützen Freeride.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.discipline",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/",
+          "title": "Windsurfing in the Balearic Islands – S’Estany des Peix",
+          "publisher": "SURF",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Flachwasser und zwei verschiedene fahrbare Windrichtungen stützen Freeride.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/",
+          "title": "Windsurfing in the Balearic Islands – S’Estany des Peix",
+          "publisher": "SURF",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Fahrbericht nennt Ost und West und Trainingsnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.surf-magazin.de/en/spots-and-areas/international/spain/mallorca-menorca-formentera-and-ibiza-windsurfing-in-the-balearic-islands-more-than-just-mallorca/",
+          "title": "Windsurfing in the Balearic Islands – S’Estany des Peix",
+          "publisher": "SURF",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Beleg für Windrichtungen und Training in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.openstreetmap.org/way/1323515516",
+          "title": "La Savina – wasserseitiger Steg CENF",
+          "publisher": "OpenStreetMap-Mitwirkende",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Der Marker ist die Mitte der wasserseitigen Kante des vermessenen Stegs. Benachbarter Gebäudeumriss Nr. 1323515515 trägt die Hausnummer 10.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://m-ar.net/formentera-water-sports-center/",
+          "title": "CENF – Formentera Water Sports Center",
+          "publisher": "Marià Castelló",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Plan und Fotos des Architekturbüros ordnen den Steg dem CENF in Carrer de s’Almadrava 10 zu.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://m-ar.net/formentera-water-sports-center/",
+          "title": "CENF – Formentera Water Sports Center",
+          "publisher": "Marià Castelló",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Der Architekt dokumentiert den Schulsteg direkt im Lagunenwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://catalegdeserveis.cat/wp/es/vela-de-iniciacion/",
+          "title": "Vela de iniciación",
+          "publisher": "Consell Insular de Formentera",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Kommunale Segelschule an der Adresse Carrer de s’Almadrava 10 mit Unterricht für Schulgruppen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.suitability",
+          "url": "https://formenteraavui.com/2026/08/19/consell-formentera-recuerda-pantalan-del-cenf-esta-destinado-la-escuela-municipal-vela-no-punto-embarque-comercial/",
+          "title": "Nutzungsregeln für den Schulsteg, 19.08.2026",
+          "publisher": "Formentera Avui mit Angaben des Consell",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Zugang am Schulsteg nur im Rahmen der geregelten Nutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.launch_area",
+          "url": "https://formenteraavui.com/2026/08/19/consell-formentera-recuerda-pantalan-del-cenf-esta-destinado-la-escuela-municipal-vela-no-punto-embarque-comercial/",
+          "title": "Nutzungsregeln für den Schulsteg, 19.08.2026",
+          "publisher": "Formentera Avui mit Angaben des Consell",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Steg ist der kommunalen Schule und ihren Nutzern zugeordnet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://formenteraavui.com/2026/08/19/consell-formentera-recuerda-pantalan-del-cenf-esta-destinado-la-escuela-municipal-vela-no-punto-embarque-comercial/",
+          "title": "Nutzungsregeln für den Schulsteg, 19.08.2026",
+          "publisher": "Formentera Avui mit Angaben des Consell",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Nutzungsregel am CENF ist unabhängig von der Fondeo-Regelung. Die Zuordnung zum Naturpark ist auf der Tourismusseite belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://formenteraavui.com/2026/08/19/consell-formentera-recuerda-pantalan-del-cenf-esta-destinado-la-escuela-municipal-vela-no-punto-embarque-comercial/",
+          "title": "Nutzungsregeln für den Schulsteg, 19.08.2026",
+          "publisher": "Formentera Avui mit Angaben des Consell",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Zugang am Schulsteg ist geregelt. Der Steg war 2026 ausdrücklich als Schulsteg ausgewiesen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://formenteraavui.com/2026/08/19/consell-formentera-recuerda-pantalan-del-cenf-esta-destinado-la-escuela-municipal-vela-no-punto-embarque-comercial/",
+          "title": "Nutzungsregeln für den Schulsteg, 19.08.2026",
+          "publisher": "Formentera Avui mit Angaben des Consell",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Beleg für die Zugangsbeschränkung in der englischen Fassung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Estany_des_Peix.JPG",
+          "title": "Estany des Peix.JPG",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Eigenes Foto von Vriullop, CC BY-SA 3.0. Aufnahme aus der südlichen Lagune in Richtung La Savina. Kameraort 38.72150, 1.41500.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://www.portsdebalears.com/sites/default/files/Media%20Root/Les_Portes_del_Mar_Web_2_last.pdf#page=28",
+          "title": "El port de la Savina – Übersichtsplan",
+          "publisher": "Autoritat Portuària de Balears",
+          "checked_at": "2026-12-03T22:40:00+01:00",
+          "note": "Übersichtsplan bestätigt Lage der Lagune und Gebäudekulisse von La Savina im Norden. Das Foto zeigt das Revier aus südlicher Richtung.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

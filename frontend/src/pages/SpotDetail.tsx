@@ -1,4 +1,4 @@
-import { Component, lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type ErrorInfo, type ReactNode } from "react";
+import { Component, lazy, Suspense, useEffect, useMemo, useRef, useState, type CSSProperties, type ErrorInfo, type ReactNode } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import i18next from "i18next";
@@ -18,6 +18,7 @@ import SpotProfileCard from "../components/SpotProfileCard";
 import SpotActions from "../components/SpotActions";
 import SpotDescription from "../components/SpotDescription";
 import SpotConditionHints from "../components/SpotConditionHints";
+import SpotLiveReadings from "../components/SpotLiveReadings";
 import SpotEditorialClassification from "../components/SpotEditorialClassification";
 import { EditorialHero, SectionBand } from "../components/editorial";
 import { ErrorBanner } from "../components/AsyncStates";
@@ -28,12 +29,18 @@ import { useSpot, useSpotLive, useSpotForecast, useSpotForecastSummary, useSpotB
 import { useCommunityFeed } from "../lib/communityHooks";
 import { facilitiesFromMap } from "../lib/spotView";
 import { mapLinkProps } from "../lib/mapLinks";
+import { primarySwell } from "../lib/waveReading";
 import { spotPath } from "../lib/spotRoutes";
-import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { prefetchSpotMaps } from "../lib/mapPrefetch";
 
 const SPOT_INFO_GRID = "lg:grid-cols-[minmax(320px,1fr)_minmax(420px,560px)_minmax(320px,1fr)]";
 const LocatorMap = lazy(() => import("../components/LocatorMap"));
+
+/** React Router's position in this tab's history (0 = first in-app entry). */
+function historyIndex(): number | null {
+  const idx = (window.history.state as { idx?: unknown } | null)?.idx;
+  return typeof idx === "number" ? idx : null;
+}
 
 export default function SpotDetail() {
   const { spotName } = useParams();
@@ -41,6 +48,12 @@ export default function SpotDetail() {
   const navigate = useNavigate();
   const location = useLocation();
   const activeTab = location.pathname.endsWith("/daten") ? "daten" : "info";
+  // Back-glyph bookkeeping (see goBack): the history position this spot was
+  // entered at. React Router keeps an `idx` in history.state: a push (a tab
+  // switch) raises it, a replace (canonical slug, the Windmonate selection in
+  // the query) keeps it — router state would not survive those replaces.
+  // Re-read when another spot is opened from this one.
+  const entryIndex = useMemo(() => (spotName ? historyIndex() : null), [spotName]);
   const reduceMotion = useReducedMotion();
 
   // Info ↔ Daten (chosen 2026-11-24, "Untergrund blendet mit"): the light
@@ -106,10 +119,6 @@ export default function SpotDetail() {
   const [galleryRightInset, setGalleryRightInset] = useState(0);
   const [descriptionExpanded, setDescriptionExpanded] = useState(false);
   const mapSlotRef = useRef<HTMLDivElement>(null);
-  // `lg` — the breakpoint at which the Info tab becomes three columns and the
-  // gallery stops being the fourth block down the page. The action row follows
-  // this switch (see the grid below), so the JS and the CSS cannot drift.
-  const desktopLayout = useDesktopViewport("(min-width: 1024px)");
   const [mapReady, setMapReady] = useState(false);
 
   useEffect(() => {
@@ -158,9 +167,20 @@ export default function SpotDetail() {
     return () => window.clearTimeout(timer);
   }, [loading, spotLng, spotLat]);
 
-  // From a spot page the back arrow always returns to the landing page,
-  // regardless of the active tab (Info/Daten) or how the visitor arrived.
-  const goBack = () => navigate("/");
+  // The back glyph returns to where the visitor came from — search results
+  // with their query and filters, the map, a region — and skips the Info/Daten
+  // tab switches made on this page. Until 2026-12-05 it always went to "/",
+  // which dropped the result list mid-comparison. A direct visit (shared
+  // link, new tab) has no in-app origin and still lands on the start page.
+  // Only history steps are used, never a URL taken from router state.
+  const goBack = () => {
+    const current = historyIndex();
+    if (entryIndex == null || current == null || entryIndex <= 0) {
+      navigate("/");
+      return;
+    }
+    navigate(-(Math.max(current - entryIndex, 0) + 1));
+  };
 
   if (loading) {
     return (
@@ -271,11 +291,10 @@ export default function SpotDetail() {
                 } as CSSProperties}
               >
                 {/* Collapsed, this column is exactly as tall as the gallery
-                    tile — the same measured height the spec column uses — so
-                    all three end on the gallery's bottom edge and the safety
-                    card closes the column there. Expanded, the height is
-                    released: the description has taken the safety card's space
-                    and must be allowed to run past the tile. */}
+                    tile — the same measured height the profile column uses —
+                    so the description clips before the safety tile under it
+                    would cross the gallery's bottom edge. Expanded, the height
+                    is released and the text may run past the tile. */}
                 <section
                   aria-label={t("spot.descriptionSection")}
                   className={`order-1 flex min-w-0 flex-col ${
@@ -285,8 +304,10 @@ export default function SpotDetail() {
                   }`}
                 >
                   {/* Spot identity — shared with the Daten tab. */}
+                  {/* Classification and credit as the eyebrow over the name
+                      (2026-12-10), not as a line under it. */}
+                  <SpotEditorialClassification spot={spot} className="mb-2" />
                   <SpotTitle spot={spot} />
-                  <SpotEditorialClassification spot={spot} />
 
                   {/* Sports are plain label + white check, not
                       filled pills — datengetrieben aus spot.sports. */}
@@ -308,23 +329,21 @@ export default function SpotDetail() {
                     text={spot.description || t("spot.noDescription")}
                     onExpandedChange={setDescriptionExpanded}
                   />
-                  {/* The column has one pool of height to share. Collapsed,
-                      the description takes what is left above this card and
-                      the card closes the column flush with the gallery.
-                      Expanded, the text needs that space, so the card fades
-                      out and gives it up — it comes back on "Weniger
-                      anzeigen", and `aria-hidden` keeps it from being read
-                      while it is invisible. */}
-                  <div
-                    aria-hidden={descriptionExpanded}
-                    className={`transition-opacity duration-base motion-reduce:transition-none ${
-                      descriptionExpanded
-                        ? "pointer-events-none h-0 overflow-hidden opacity-0"
-                        : "opacity-100"
-                    }`}
-                  >
-                    <SpotConditionHints spot={spot} forecast={forecastSummary} />
-                  </div>
+                  {/* Safety notices as one tile under the text they qualify
+                      (2026-12-08; before, at the head of the profile column).
+                      It never shrinks: collapsed on desktop the description
+                      above clips (with its fade) so the tile always closes
+                      the column inside the gallery's height. */}
+                  {/* Collapsed on desktop the spacer takes the free height, so
+                      the tile sits at the column's foot, level with the
+                      gallery's bottom edge (2026-12-10); it never drops under
+                      24px, because the description above shrinks first. */}
+                  <div aria-hidden className="h-6 shrink-0 lg:h-auto lg:min-h-6 lg:flex-1" />
+                  <SpotConditionHints
+                    spot={spot}
+                    forecast={forecastSummary}
+                    className="shrink-0"
+                  />
                 </section>
 
                 <div
@@ -338,46 +357,42 @@ export default function SpotDetail() {
                     onOpenGallery={() => setGalleryOpen(true)}
                     galleryTriggerRef={galleryTriggerRef}
                   />
-                  {/* The spot's actions belong to the spot, not to the spec
-                      column they used to head. Centred under the gallery they
-                      sit on the page's middle axis and stop competing with the
-                      column's own heading.
-
-                      Desktop only: the gallery is the fourth block on a phone,
-                      below the map, and the actions must not travel that far
-                      down with it. Below `lg` they render at the head of the
-                      profile column instead — the same single row, moved, not
-                      a second copy hidden with CSS. */}
-                  {desktopLayout && <SpotActions spot={spot} spotId={spotId} className="mt-4" />}
                 </div>
 
-                {/* Profile column: the spec cards, running the gallery's full
-                    height on desktop. On a phone it is the second block on the
-                    page, so it also carries the action row — see the gallery
-                    above for why the row lives in only one of the two. */}
+                {/* Profile column, running the gallery's full height on
+                    desktop (2026-12-08): best-season tile, the spot's actions,
+                    the two-by-two facts and the facilities, with the free
+                    space shared between them. The action row lives here now —
+                    one copy, never a CSS-hidden second one (see SpotActions). */}
                 <aside
                   aria-label={t("spot.profileSection")}
                   className="order-2 flex min-w-0 flex-col lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
                 >
-                  {!desktopLayout && <SpotActions spot={spot} spotId={spotId} className="mb-5" />}
                   <SpotProfileCard
                     spot={spot}
                     bestSeason={bestSeason}
                     facilities={facilities}
-                    className="lg:h-full"
+                    actions={<SpotActions spot={spot} spotId={spotId} className="mt-3 lg:mt-6" />}
+                    className="lg:flex-1 lg:justify-between"
                   />
                 </aside>
                   {spot.coords ? (
-                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-3 min-w-0 lg:order-4 lg:col-span-2">
+                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-3 flex min-w-0 flex-col lg:order-4 lg:col-span-2">
+                      {/* The current hour over the map, one quiet line (2026-12-10,
+                          Variante A). On desktop the map takes the rest of the
+                          row, so the row still matches the gallery's height. */}
+                      <SpotLiveReadings forecast={forecastSummary} className="mb-3" />
+                      <div className="min-h-0 min-w-0 lg:flex-1">
                       {mapReady ? (
                         <LocatorMapBoundary coords={spot.coords}>
                           <Suspense fallback={<MapPlaceholder />}>
-                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} />
+                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} rose={forecastSummary?.hour ? { windDir: forecastSummary.hour.dir, wind: forecastSummary.hour.wind, gust: forecastSummary.hour.gust, swellDir: primarySwell(forecastSummary.hour)?.fromDeg ?? null } : null} />
                           </Suspense>
                         </LocatorMapBoundary>
                       ) : (
                         <MapPlaceholder />
                       )}
+                      </div>
                     </section>
                   ) : (
                     <div aria-hidden className="order-3 lg:order-4 lg:col-span-2" />

@@ -28,8 +28,24 @@ const tooLargeSpotDetail = sizes.filter(
 );
 const isAdminBuild = process.env.VITE_INCLUDE_ADMIN === "true";
 const hasAdminChunk = files.some((name) => /admin/i.test(name));
-const indexHtml = await readFile(fileURLToPath(new URL("../dist/index.html", import.meta.url)), "utf8");
-const hasNoIndex = indexHtml.includes('name="robots"') && indexHtml.includes("noindex");
+// dist/index.html is the landing boot document served at "/", dist/app.html
+// the SPA shell every other route falls back to (vite.config.ts,
+// "landing-at-root"). Both must exist and agree on indexability.
+const readDist = (name) => readFile(fileURLToPath(new URL(`../dist/${name}`, import.meta.url)), "utf8");
+const [indexHtml, appHtml] = await Promise.all([readDist("index.html"), readDist("app.html")]);
+const noIndex = (html) => html.includes('name="robots"') && html.includes("noindex");
+const hasNoIndex = noIndex(indexHtml) && noIndex(appHtml);
+if (noIndex(indexHtml) !== noIndex(appHtml)) {
+  console.error("index.html and app.html disagree on search-engine indexing.");
+  process.exit(1);
+}
+// The landing document is recognised by its own preload of the landing spot
+// list; the SPA shell never carries it. (Until 2026-12-08 the marker was the
+// static boot hero, removed when the hero became a randomised curated pick.)
+if (!isAdminBuild && !indexHtml.includes('href="/api/spots/landing"')) {
+  console.error("Public build: dist/index.html must be the landing boot document.");
+  process.exit(1);
+}
 if (!isAdminBuild && hasAdminChunk) {
   console.error("Public build contains an admin chunk.");
   process.exit(1);

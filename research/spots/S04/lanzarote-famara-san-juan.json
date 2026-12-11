@@ -1,0 +1,283 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "region_slug": "lanzarote",
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "slug": "lanzarote-famara-san-juan",
+        "name": "Caleta de Famara – San Juan",
+        "location": [
+          -13.5752,
+          29.12545
+        ],
+        "facing": 20,
+        "best_wind_directions": [
+          "S"
+        ],
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Stellflächen am Ende der Piste westlich von Caleta de Famara, wenige Gehminuten vom Einstieg."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Playa de San Juan",
+            "Izquierda de San Juan",
+            "Famara San Juan"
+          ],
+          "description": "San Juan liegt westlich von Caleta de Famara an der nordwestlichen Küste Lanzarotes. Über einem Lavariff formt Nord- bis Nordwestdünung eine lange Linke mit steilem Take-off und mehreren hohlen Abschnitten. Bei Niedrigwasser läuft die Linke flacher über dem Riff und wird schneller. Bei höherem Wasser kann auch eine kurze Rechte brechen. Südwind weht ablandig, die Hauptsaison reicht von September bis Mai. Eine Piste führt vom Ort zu den Stellflächen hinter der kleinen Sand- und Felsbucht. Vom Strand ist es ein längerer Paddle-out bis zum Peak.",
+          "description_en": "San Juan lies west of Caleta de Famara on Lanzarote’s northwest coast. North to northwest swell forms a long left over a lava reef, with a steep take-off and several hollow sections. At low tide the left runs in shallower water over the reef and becomes faster. At higher tide a short right can also break. Southerly wind blows offshore, and the main season runs from September to May. A dirt track from the village leads to parking behind the small sand-and-rock bay. From the beach it is a long paddle out to the peak.",
+          "safety_notice": "Bei Niedrigwasser bleibt über dem scharfkantigen Lavariff wenig Wasser. Auf den Steinen können Seeigel sitzen. Starke Rückströmungen und ein dicht besetzter Peak bei guten Bedingungen erschweren das Anpaddeln und den Rückweg. Vom Strand aus Strömung, Wellenserien und die Linien der anderen Surfenden beobachten.",
+          "safety_notice_en": "At low tide there is little water over the sharp lava reef. Sea urchins may be present on the rocks. Strong rip currents and a crowded peak in good conditions make paddling out and getting back harder. From the beach, observe the currents, wave sets and the lines taken by other surfers."
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=17",
+          "title": "Surf & SUP Lanzarote – San Juan",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Eigenständiges Riff westlich von Caleta de Famara.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=17",
+          "title": "Surf & SUP Lanzarote – San Juan",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "San Juan ist als Surfbreak im Revierführer benannt; El Perejil hat einen eigenen Eintrag.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=17",
+          "title": "Surf & SUP Lanzarote – San Juan",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lange tubulare Linke; Nord bis Nordwest ist der gemeinsame Swell-Kern der lokalen Quellen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=17",
+          "title": "Surf & SUP Lanzarote – San Juan",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Cabildo guide documents long, hollow lefts and northerly swell.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=17",
+          "title": "Surf & SUP Lanzarote – San Juan",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Als Surfbreak kartiert.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=17",
+          "title": "Surf & SUP Lanzarote – San Juan",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Atlantik vor der Nordwestküste Lanzarotes.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=17",
+          "title": "Surf & SUP Lanzarote – San Juan",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Steile Riffwelle mit hohlen Abschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=17",
+          "title": "Surf & SUP Lanzarote – San Juan",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Surf and bodyboard peak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://lanzarotesportsdestination.com/wp-content/uploads/2017/01/SurfSUP_ESFR.pdf#page=17",
+          "title": "Surf & SUP Lanzarote – San Juan",
+          "publisher": "Lanzarote Sports Destination",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Redaktionell aus der Sprintliste übernommen; sportliches Merkmal ist die lange hohle Linke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.hellocanaryislands.com/surfing/lanzarote/surfing-the-left-hand-wave-in-san-juan/",
+          "title": "Surfing the left hand wave in San Juan",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Amtlicher Name der Linken bei San Juan in Teguise.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.hellocanaryislands.com/surfing/lanzarote/surfing-the-left-hand-wave-in-san-juan/",
+          "title": "Surfing the left hand wave in San Juan",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Vulkanriff; der Strand besteht aus Sand und Fels.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.hellocanaryislands.com/surfing/lanzarote/surfing-the-left-hand-wave-in-san-juan/",
+          "title": "Surfing the left hand wave in San Juan",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Stellfläche weniger als 100 m vom Strand beschrieben.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.hellocanaryislands.com/surfing/lanzarote/surfing-the-left-hand-wave-in-san-juan/",
+          "title": "Surfing the left hand wave in San Juan",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Reisezeit September bis Mai, Zugang über die Piste und der weitere Paddle-out belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.hellocanaryislands.com/surfing/lanzarote/surfing-the-left-hand-wave-in-san-juan/",
+          "title": "Surfing the left hand wave in San Juan",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Documents season, dirt-track approach, parking and a long paddle out.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.hellocanaryislands.com/surfing/lanzarote/surfing-the-left-hand-wave-in-san-juan/",
+          "title": "Surfing the left hand wave in San Juan",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Südwind steht in allen drei Quellen; die Nebenrichtungen unterscheiden sich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.hellocanaryislands.com/surfing/lanzarote/surfing-the-left-hand-wave-in-san-juan/",
+          "title": "Surfing the left hand wave in San Juan",
+          "publisher": "Turismo de Canarias",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Tourismus beschreibt steilen Take-off und flaches Vulkanriff.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.redstarsurf.com/san-juan-surfing-lanzarote-surf-spot-guide/",
+          "title": "San Juan surf spot guide",
+          "publisher": "Red Star Surf Caleta de Famara",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Beschreibt kurze Rechte bei höherem Pegel und flachere, hohlere Linke bei Niedrigwasser.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.redstarsurf.com/san-juan-surfing-lanzarote-surf-spot-guide/",
+          "title": "San Juan surf spot guide",
+          "publisher": "Red Star Surf Caleta de Famara",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Local surf school distinguishes the low-tide left from the short higher-tide right.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.redstarsurf.com/san-juan-surfing-lanzarote-surf-spot-guide/",
+          "title": "San Juan surf spot guide",
+          "publisher": "Red Star Surf Caleta de Famara",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lokale Schule nennt scharfes Riff, Seeigel, Rückströmung und hohe Auslastung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.redstarsurf.com/san-juan-surfing-lanzarote-surf-spot-guide/",
+          "title": "San Juan surf spot guide",
+          "publisher": "Red Star Surf Caleta de Famara",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Local school documents sharp rocks, urchins, strong rips and crowding.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.redstarsurf.com/san-juan-surfing-lanzarote-surf-spot-guide/",
+          "title": "San Juan surf spot guide",
+          "publisher": "Red Star Surf Caleta de Famara",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Lokaler Revierführer nennt Advanced bis Pro.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.redstarsurf.com/san-juan-surfing-lanzarote-surf-spot-guide/",
+          "title": "San Juan surf spot guide",
+          "publisher": "Red Star Surf Caleta de Famara",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Süd als gemeinsame Richtung; lokale Schule nennt zusätzlich SW.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.578,29.122,-13.572,29.128&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – Playa de San Juan",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Marker am Strand vor der Piste zur Sand-Fels-Bucht, getrennt vom seewärtigen Peak und dem Hauptstrand Famara.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.578,29.122,-13.572,29.128&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – Playa de San Juan",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Aus Luftbild abgeleitete lokale Uferausrichtung etwa NNE.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-13.578,29.122,-13.572,29.128&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA-Orthofoto – Playa de San Juan",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:24:00+01:00",
+          "note": "Stellflächen und Weg zum Strand im Orthofoto sichtbar.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,360 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "costa-brava-sant-pere-cortal-de-la-vila",
+        "name": "Sant Pere Pescador – Cortal de la Vila",
+        "region_slug": "costa-brava",
+        "location": [
+          3.11104,
+          42.17004
+        ],
+        "facing": 82,
+        "sports": [
+          "windsurf",
+          "kitesurf"
+        ],
+        "water_type": [
+          "sea"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "flach",
+          "chop",
+          "welle_klein"
+        ],
+        "best_wind_directions": [
+          "NE",
+          "E",
+          "SE",
+          "S"
+        ],
+        "style": [
+          "freeride"
+        ],
+        "level": [
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkflächen am Ende des Camí del Cortal de la Vila."
+          },
+          "school": {
+            "available": true,
+            "note": "Die Gemeinde weist am Abschnitt einen Schulbereich für Wassersport aus."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Platja del Cortal de la Vila",
+            "Cortal de la Vila",
+            "Platja de la Cagarra"
+          ],
+          "description": "Cortal de la Vila liegt südlich der Fluvià-Mündung im Golf von Roses. Der lange, flach abfallende Sandstrand öffnet sich nach Osten. Die Marinada aus Südost baut im Sommer meist kurzen Kabbel auf. Bei kräftiger Tramuntana sind Windwinkel und Böen am Einstieg entscheidend. Ostwind kann Brandung in die Bucht bringen. Vom Parkplatz am Camí del Cortal de la Vila führt ein kurzer Weg über den Sand zum ausgewiesenen Wassersportabschnitt. Die Gemeinde führt dort eine Zone für Kiteschulen und freies Kiten.",
+          "description_en": "Cortal de la Vila lies south of the mouth of the Fluvià in the Gulf of Roses. The long, gently shelving sandy beach opens east. The summer Marinada from the southeast usually builds short chop. In a strong Tramuntana, check the wind angle and gusts at the entry. Easterly winds can bring surf into the bay. From the car park on Camí del Cortal de la Vila, a short walk across the sand leads to the designated watersports section. The municipality lists an area for kite schools and recreational kiting here.",
+          "safety_notice": "Bei Tramuntana auf Böen und seitlich ablandige Winkel achten. An der weiter nördlich gelegenen Fluvià-Mündung kommen Strömung und wandernde Sandbänke hinzu. Den Abstand zur Mündung einhalten. Bei Bade- und Schulbetrieb sind der Ein- und Ausstieg und der Platz zum Aufbauen begrenzt. Betonnte Badezonen freihalten und den markierten Wassersportkorridor nutzen.",
+          "safety_notice_en": "In a Tramuntana, watch for gusts and cross-offshore wind angles. The Fluvià river mouth farther north adds currents and shifting sandbanks. Keep clear of the mouth. When swimmers and schools are using the beach, space for entry, exit and rigging is limited. Keep out of buoyed swimming areas and use the marked watersports channel."
+        },
+        "variant_conditions": {
+          "windsurf:fin": {
+            "suitability": "geeignet",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Sandzugang am Camí del Cortal de la Vila. Wassersportkanal vor Ort beachten.",
+            "hazards": "Böige Tramuntana, Bade- und Schulbetrieb sowie Strömung an der Fluvià-Mündung weiter nördlich."
+          },
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "discipline": [
+              "freeride"
+            ],
+            "entry": "Ausgewiesener Abschnitt Cortal de la Vila. Die Betonnung für Ein- und Ausfahrt am Strand prüfen.",
+            "hazards": "Seitlich ablandige Böen bei Tramuntana, Bade- und Schulbetrieb. Flussmündung meiden.",
+            "local_rules": "Die Gemeinde nennt für Cortal de la Vila einen ausgewiesenen Abschnitt für Schulen und freies Kiten. Abgrenzung und saisonale Freigabe am Strand prüfen."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Platja_del_Cortal_de_la_Vila,_Sant_Pere_Pescador.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Platja_del_Cortal_de_la_Vila,_Sant_Pere_Pescador.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Joandrés",
+          "delivery": "hotlinked",
+          "width": 3058,
+          "height": 2294,
+          "focal": {
+            "x": 50,
+            "y": 64
+          },
+          "focal_mobile": {
+            "x": 44,
+            "y": 65
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-04T20:47:00+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.visitsantpere.com/es/descubre/las-playas/playa-cortal-de-la-vila/",
+          "title": "Playa Cortal de la Vila",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Amtliches Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.visitsantpere.com/es/descubre/las-playas/playa-cortal-de-la-vila/",
+          "title": "Playa Cortal de la Vila",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Cortal de la Vila.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.visitsantpere.com/es/descubre/las-playas/playa-cortal-de-la-vila/",
+          "title": "Playa Cortal de la Vila",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Golf von Roses im Mittelmeer.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.visitsantpere.com/es/descubre/las-playas/playa-cortal-de-la-vila/",
+          "title": "Playa Cortal de la Vila",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.visitsantpere.com/es/descubre/las-playas/playa-cortal-de-la-vila/",
+          "title": "Playa Cortal de la Vila",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Windsurf und Kite-Zone im Strandprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.visitsantpere.com/es/descubre/las-playas/playa-cortal-de-la-vila/",
+          "title": "Playa Cortal de la Vila",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Strandabschnitt, Zugang und ausgewiesener Wassersport.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.visitsantpere.com/es/descubre/las-playas/playa-cortal-de-la-vila/",
+          "title": "Playa Cortal de la Vila",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Beach section, access and designated watersports.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.visitsantpere.com/en/discover/the-beaches/",
+          "title": "The Beaches",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Kiteschulen und freies Kiten im ausgewiesenen Abschnitt Cortal de la Vila.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.visitsantpere.com/en/discover/the-beaches/",
+          "title": "The Beaches",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Ausgewiesener Schulbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.entry",
+          "url": "https://www.visitsantpere.com/en/discover/the-beaches/",
+          "title": "The Beaches",
+          "publisher": "Ajuntament de Sant Pere Pescador",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Cortal de la Vila ist als Windsurfabschnitt belegt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.104,42.165,3.117,42.176&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Sandzugangs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Sandzugang am Ende des Camí del Cortal de la Vila. Sprintwert lag im Ort.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facing",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.104,42.165,3.117,42.176&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Sandzugangs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Ost, etwa 82° am Sandzugang aus Uferlinie.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=3.104,42.165,3.117,42.176&WIDTH=1200&HEIGHT=650&FORMAT=image/jpeg",
+          "title": "PNOA – Luftbild des Sandzugangs",
+          "publisher": "Instituto Geográfico Nacional",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Parkflächen unmittelbar vor dem Zugang im Orthofoto.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "best_wind_directions",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Seewind und südliche Thermik für Freeride. Nordwind nur bei geeignetem Winkel und passendem Niveau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Leichte Brandung bei Swell, sonst überwiegend Flachwasser und Kabbel.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Freeride bei Thermik und Tramuntana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Wegen Böen bei Tramuntana und je nach Nutzung als Advanced eingeordnet.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Marinada-Freeride in der offenen Bucht und ausgewiesener Schul-/Kitebereich. Redaktionell Worth a Trip.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Marinada, Tramuntana und Brandung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Marinada, Tramuntana and surf.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Mündungsströmung und Sandbänke, böige Tramuntana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "River-mouth currents and sandbanks, gusty Tramuntana.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.hazards",
+          "url": "https://www.glissevolution.com/en/meteo-guide-des-spots/sant-pere-pescador",
+          "title": "Sant Pere Pescador – spot guide",
+          "publisher": "Glissevolution",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Ablandige Windwinkel, Mündungsströmung und Sandbänke.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://kiteinsider.com/spots/sant-pere-pescador-spain",
+          "title": "Sant Pere Pescador",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Kanalmarkierung und Abstand zu Badebetrieb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://kiteinsider.com/spots/sant-pere-pescador-spain",
+          "title": "Sant Pere Pescador",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Channel markers and swimming-zone separation.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.entry",
+          "url": "https://kiteinsider.com/spots/sant-pere-pescador-spain",
+          "title": "Sant Pere Pescador",
+          "publisher": "Kite Insider",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Cortal de la Vila als eigener Startbereich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Platja_del_Cortal_de_la_Vila,_Sant_Pere_Pescador.jpg",
+          "title": "Platja del Cortal de la Vila, Sant Pere Pescador",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Geokodierte Strandansicht. Joandrés, CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://commons.wikimedia.org/wiki/File:Platja_del_Cortal_de_la_Vila,_Sant_Pere_Pescador.jpg",
+          "title": "Platja del Cortal de la Vila, Sant Pere Pescador",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-04T20:47:51+01:00",
+          "note": "Strandkategorie nennt auch Platja de la Cagarra.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

@@ -44,14 +44,26 @@ def test_search_laboe_returns_nearby_incl_stein(db):
         "Laboe",
         db=db,
         geocoder=FakeGeocoder(),
-        scorer=FakeScorer({"stein": 0.9, "laboe": 0.1}),
+        scorer=FakeScorer({"stein": 0.9, "schilksee": 0.5, "laboe": 0.1}),
     )
     assert result["resolved"] == "entities"
     slugs = [s["slug"] for s in result["spots"]]
-    assert "laboe" in slugs
     assert "stein" in slugs        # the neighbouring spot is pulled in
-    assert slugs.index("stein") < slugs.index("laboe")
+    # The named spot comes first even when a neighbour scores higher; the
+    # neighbourhood behind it stays score-ranked.
+    assert slugs[0] == "laboe"
+    assert slugs.index("stein") < slugs.index("schilksee")
     assert all("score" not in spot and "rank_score" not in spot for spot in result["spots"])
+
+
+def test_search_direct_hit_is_case_and_prefix_tolerant(db):
+    result = service.search(
+        "labo",
+        db=db,
+        geocoder=FakeGeocoder(),
+        scorer=FakeScorer({"stein": 0.9, "laboe": 0.1}),
+    )
+    assert result["spots"][0]["slug"] == "laboe"
 
 
 def test_search_nearby_adaptive_radius(db):

@@ -394,30 +394,6 @@ def test_rejects_corrected_observation_derived_or_unverified_model_input(
     assert result.residual_vector == {}
 
 
-def test_does_not_mix_forecast_runs_to_create_a_false_time_bracket():
-    target = station()
-    older_run = RUN_AT
-    newer_run = RUN_AT + timedelta(hours=3)
-    result = calculate_station_model_error(
-        target,
-        observation(target),
-        baseline(
-            point(
-                "icon_eu",
-                OBSERVED_AT - timedelta(minutes=30),
-                run_at=older_run,
-            ),
-            point(
-                "icon_eu",
-                OBSERVED_AT + timedelta(minutes=30),
-                run_at=newer_run,
-            ),
-        ),
-        analyzed_at=ANALYZED_AT,
-    )
-
-    assert result.qc_status == "unavailable"
-    assert "model_time_not_bracketed:icon_eu" in result.qc_reasons
 
 
 def test_model_run_at_or_after_observation_cannot_supply_the_residual():

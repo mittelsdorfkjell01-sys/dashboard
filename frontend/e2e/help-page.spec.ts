@@ -228,20 +228,25 @@ test("the page is fully translated into English", async ({ page }) => {
   await expect(page.getByText("Ein Spoteintrag ist keine Sicherheitsfreigabe")).toHaveCount(0);
 });
 
-test("a scrolled help page keeps a back arrow pinned top-left", async ({ page }) => {
+test("a scrolled help page keeps its back arrow where it first stood", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/impressum");
   await page.goto("/fragen");
   // The page is a lazily loaded chunk: wheel before it has rendered and there
   // is nothing to scroll yet (the loading shell is one viewport tall), so the
-  // turn is lost. Wait for the page's own back link, which the pin hands off from.
-  await expect(page.locator("[data-page-back]")).toBeVisible();
-  const pinned = page.locator("[data-scroll-back]");
-  await expect(pinned).toHaveAttribute("aria-hidden", "true");
+  // turn is lost. Wait for the page's own back arrow first.
+  const back = page.locator("[data-page-back]");
+  await expect(back).toHaveCount(1);
+  await expect(back).toBeVisible();
+  const top = (await back.boundingBox())!;
   await page.mouse.move(200, 400);
   await page.mouse.wheel(0, 1500);
-  await expect(pinned).not.toHaveAttribute("aria-hidden", "true");
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(500);
+  // One arrow (2026-12-06): same height, same column — no jump to the corner.
+  const scrolled = (await back.boundingBox())!;
+  expect(Math.round(scrolled.x)).toBe(Math.round(top.x));
+  expect(Math.round(scrolled.y)).toBe(Math.round(top.y));
   if (process.env.SCROLL_BACK_SHOTS) await page.screenshot({ path: `${process.env.SCROLL_BACK_SHOTS}/fragen.png` });
-  await pinned.click();
+  await back.click();
   await expect(page).toHaveURL(/\/impressum$/);
 });

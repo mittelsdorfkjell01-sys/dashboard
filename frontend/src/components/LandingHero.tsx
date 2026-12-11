@@ -8,9 +8,8 @@ import type { Spot } from "../lib/types";
 import { t } from "i18next";
 
 const ADVANCE_MS = 60000;
-const MAX_SLIDES = 12;
 
-// Persist the small curated reel so a returning visitor paints a real hero
+// Persist the curated reel so a returning visitor paints a real hero
 // immediately while the bounded `/spots/landing` response revalidates it.
 const REEL_CACHE_KEY = "swd.hero-reel.v1";
 
@@ -54,27 +53,26 @@ function shuffleWithSeed<T>(items: readonly T[], seed: number): T[] {
   return result;
 }
 
-/** Keep SPA-entry performance predictable: prefer a responsive hosted AVIF for
- * the first slide, then retain the shuffled curated reel behind it. */
+/** Pick the first responsive image from this visit's shuffled reel. */
 export function orderLandingHeroSlides(
   slides: readonly Spot[],
   seed: number,
 ): Spot[] {
   if (slides.length <= 1) return [...slides];
-  const fastFirst = slides.filter(
-    (spot) => spot.heroDelivery !== "hotlinked" && hasResponsiveHeroDelivery(spot),
+  const responsiveIds = new Set(
+    slides.filter(hasResponsiveHeroDelivery).map((spot) => spot.id),
   );
-  if (fastFirst.length === 0) return shuffleWithSeed(slides, seed);
-  const first = fastFirst[0];
-  return [first, ...shuffleWithSeed(slides.filter((spot) => spot.id !== first.id), seed)];
+  const shuffled = shuffleWithSeed(slides, seed);
+  const first = shuffled.find((spot) => responsiveIds.has(spot.id));
+  return first
+    ? [first, ...shuffled.filter((spot) => spot.id !== first.id)]
+    : shuffled;
 }
 
 /** The admin selection is authoritative: unselected hero images must never
  * leak into the landing reel, including when the selection is empty. */
 export function selectLandingHeroSlides(spots: Spot[]): Spot[] {
-  return spots
-    .filter((spot) => Boolean(spot.hero && spot.heroReel))
-    .slice(0, MAX_SLIDES);
+  return spots.filter((spot) => Boolean(spot.hero && spot.heroReel));
 }
 
 /** A full-screen reel image must have a width-aware delivery path. Old hosted
@@ -98,11 +96,13 @@ export function hasResponsiveHeroDelivery(spot: Spot): boolean {
  * swiped or clicked. The only control is a small text CTA at the bottom-right
  * that jumps to whichever spot is currently on screen.
  *
- * Falls back to the static brand hero when no selected spot carries a usable
- * image (e.g. a fresh seed database or an intentionally empty selection).
+ * Holds the brand field when no selected spot carries a usable image (e.g. a
+ * fresh seed database or an intentionally empty selection).
  */
-export default function LandingHero({ spots }: { spots: Spot[] }) {
-  const [hasBootHero] = useState(() => Boolean(document.getElementById("landing-boot-hero")));
+export default function LandingHero({ spots }: {
+  spots: Spot[];
+  ready?: boolean;
+}) {
   const [reduce, setReduce] = useState(false);
   useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -115,10 +115,10 @@ export default function LandingHero({ spots }: { spots: Spot[] }) {
   // reel never reshuffles under the auto-advance.
   const [seed] = useState(() => Math.floor(Math.random() * 0x100000000));
 
-  // Only real hero photos explicitly curated in the admin Hero tab may enter
-  // the reel. An empty selection deliberately uses the static brand hero.
+  // Every hero photo explicitly curated in the admin Hero tab enters the reel.
+  // An empty selection deliberately uses the static brand hero.
   const liveSlides = useMemo(
-    () => selectLandingHeroSlides(spots).filter(hasResponsiveHeroDelivery),
+    () => selectLandingHeroSlides(spots),
     [spots],
   );
 
@@ -126,21 +126,19 @@ export default function LandingHero({ spots }: { spots: Spot[] }) {
   // catalogue is still in flight.
   const cachedSlidesRef = useRef<Spot[] | null>(null);
   if (cachedSlidesRef.current === null) {
-    cachedSlidesRef.current = selectLandingHeroSlides(loadCachedReel()).filter(
-      hasResponsiveHeroDelivery,
-    );
+    cachedSlidesRef.current = selectLandingHeroSlides(loadCachedReel());
   }
 
-  // Persist the curated reel (in catalogue order, before shuffling) so the next
-  // load can paint it immediately.
+  // Persist even an empty selection so a cleared reel does not survive in the
+  // browser cache. Before the catalogue arrives, keep the previous reel for LCP.
   useEffect(() => {
-    if (liveSlides.length > 0) saveCachedReel(liveSlides);
-  }, [liveSlides]);
+    if (spots.length > 0) saveCachedReel(liveSlides);
+  }, [liveSlides, spots.length]);
 
   const slides = useMemo(() => {
-    const source = liveSlides.length > 0 ? liveSlides : cachedSlidesRef.current!;
+    const source = spots.length > 0 ? liveSlides : cachedSlidesRef.current!;
     return orderLandingHeroSlides(source, seed);
-  }, [liveSlides, seed]);
+  }, [liveSlides, seed, spots.length]);
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [preloadNeighbours, setPreloadNeighbours] = useState(false);
@@ -174,21 +172,9 @@ export default function LandingHero({ spots }: { spots: Spot[] }) {
     return () => window.clearInterval(timer);
   }, [reduce, count]);
 
-  if (hasBootHero) {
-    return (
-      <>
-        <HeaderWash />
-        <HeroSpotLink to="/spot/baleal" label={t("search.toSpot", { name: "Baleal" })} />
-      </>
-    );
-  }
-
   if (count === 0) {
-    // While the catalogue loads (and for a deliberately empty selection) show a
-    // calm brand-dark field — never the old /hero-surfwind stock photo, which is
-    // not part of the admin-curated rotation and used to flash in on reload.
-    // The header's wash belongs here too: this fallback field is the darkest
-    // backdrop the dark header ink ever sits on.
+    // Keep the hero on its brand field until the chosen reel image is known;
+    // this avoids flashing a fixed placeholder photo before the random slide.
     return (
       <>
         <div className="absolute inset-0 z-0 hero-reel-gradient" aria-hidden />
@@ -205,7 +191,12 @@ export default function LandingHero({ spots }: { spots: Spot[] }) {
           so there's nothing to swipe or click; the CTA carries the only link.
           A brand-dark base sits under it so nothing white shows through in the
           instant before the first selected hero decodes. */}
-      <div className="pointer-events-none absolute inset-0 z-0 select-none hero-reel-base" aria-hidden>
+      <div
+        className={`pointer-events-none absolute inset-0 z-0 select-none ${
+          "hero-reel-base"
+        }`}
+        aria-hidden
+      >
         {slides.map((s, i) => {
           const active = i === index;
           // Mount only the active slide and its two neighbours (wrap-aware), so
@@ -241,7 +232,7 @@ export default function LandingHero({ spots }: { spots: Spot[] }) {
             </div>
           );
         })}
-        <div className="absolute inset-0 bg-gradient-to-b from-white/10 via-transparent to-[rgba(36,28,23,0.35)]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[rgba(36,28,23,0.35)]" />
       </div>
 
       <HeaderWash />
@@ -271,15 +262,16 @@ function HeroSpotLink({ to, label }: { to: string; label: string }) {
 }
 
 /**
- * The light field the landing header reads against. The header's tagline,
- * wordmark and burger are brand-dark on every hero (`.on-hero-ink`), which the
- * curated reel cannot guarantee contrast for on its own: a night shot or a dark
- * water surface swallows dark text exactly as a bright beach swallowed the old
- * light text. This wash fades to nothing before the hero's search bar, so it
- * reads as haze over the top of the photo rather than a header bar.
+ * The white fade across the top of the hero, under the header bar. The
+ * header's tagline, wordmark and burger are brand-dark on every hero
+ * (`.on-hero-ink`); the curated reel cannot guarantee contrast for that on
+ * its own (a night shot or dark water swallows dark type). The fade runs out
+ * well before the hero's search, so it reads as haze over the top of the
+ * photo, not as a bar. Removed on 2026-12-05, restored on owner request
+ * 2026-12-06.
  *
- * It sits above the reel (z-0) and below the hero CTA (z-20) and the fixed
- * header, and is non-interactive.
+ * Above the reel (z-0), below the hero CTA (z-20) and the fixed header;
+ * non-interactive.
  */
 function HeaderWash() {
   return (

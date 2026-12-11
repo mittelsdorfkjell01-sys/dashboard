@@ -1,0 +1,71 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "barbate-la-hierbabuena",
+        "name": "Barbate – La Hierbabuena",
+        "region_slug": "cadiz-andalucia",
+        "location": [-5.9438664, 36.1866673],
+        "sports": ["surf"],
+        "water_type": ["ocean"],
+        "bottom_type": ["rock"],
+        "level": ["advanced", "expert"],
+        "water_character": ["welle_gross"],
+        "style": ["wave_riding"],
+        "best_wind_directions": ["N", "NE"],
+        "facing": 170,
+        "facilities": {
+          "parking": {"available": true, "note": "Parkmöglichkeiten am Hafen von Barbate, anschließend zu Fuß in Richtung La Breña. Gebühren und Betriebszeiten ungeprüft."}
+        },
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": ["La Yerbabuena", "Playa de la Hierbabuena", "Playa del Chorro"],
+          "description": "Unter den Klippen von La Breña läuft bei kräftigerem West- bis Südwestswell eine lange Rechtswelle über Fels. Ihre steile Sektion und die anschließende offene Wand sind der sportliche Grund für die Anfahrt, vor allem für erfahrene Surfer. Der Point westlich des Hafens ist Austragungsort des Open Surf Yerbabuena.",
+          "safety_notice": "Der sandige Strand geht am Surfpoint in Felsgrund über. Bei passendem Swell können viele Surfer denselben Startpunkt der Welle nutzen. Der Spotguide meldet Rückströmungen und eine bei hoher Tide heikle ufernahe Sektion. Ein- und Ausstieg sowie Strömung vor Ort beobachten und die Hafenzufahrt östlich des Strands freihalten.",
+          "usable_swell_directions": {"min": 225, "max": 270},
+          "tide": "Der Spotguide nennt niedrigen bis mittleren Wasserstand bei ablaufender Tide. Ein belastbares numerisches Tidefenster ist offen."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Hierbabuena_-_panoramio.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY 3.0",
+          "license_url": "https://creativecommons.org/licenses/by/3.0/",
+          "credit": "Cayetano Roso",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Hierbabuena_-_panoramio.jpg",
+          "retrieved_at": "2026-12-03T15:43:18+01:00",
+          "delivery": "hotlinked",
+          "width": 3888,
+          "height": 2592,
+          "focal": {"x": 49, "y": 53},
+          "focal_mobile": {"x": 39, "y": 50},
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {"field_path":"name","url":"https://www.turismobarbate.es/que-visitar/playas?catid=10&id=20&view=article","title":"Playa de la Hierbabuena","publisher":"Turismo de Barbate","checked_at":"2026-12-03T15:43:18+01:00","note":"Amtlicher Name des Strands zwischen La Breña und der westlichen Hafenmole von Barbate."},
+        {"field_path":"editorial.aliases","url":"https://www.turismobarbate.es/que-visitar/playas?catid=10&id=20&view=article","title":"Playa de la Hierbabuena","publisher":"Turismo de Barbate","checked_at":"2026-12-03T15:43:18+01:00","note":"El Chorro als lokaler Name. Yerbabuena ist die Schreibweise des Surf-Opens."},
+        {"field_path":"location","url":"https://www.openstreetmap.org/way/704204908","title":"Westlicher Strandzugang Playa de la Hierbabuena","publisher":"OpenStreetMap","checked_at":"2026-12-03T15:43:18+01:00","note":"Seeseitiges Ende des kartierten Fußwegs am westlichen Strandabschnitt, 36.1866673, −5.9438664. Der Zugangspunkt liegt am Strand und ist weder Strandmittelpunkt noch Koordinate der brechenden Welle."},
+        {"field_path":"location","url":"https://surf-cams.com/spot/hierbabuena","title":"Barbate – Yerbabuena: surf forecast & spot guide","publisher":"SurfCams","checked_at":"2026-12-03T15:43:18+01:00","note":"Beschreibt den Point unter den Klippen westlich von Barbate und den Fußzugang durch den Naturpark. Mit dem westlichen kartierten Strandzugang abgeglichen."},
+        {"field_path":"region_id","url":"https://www.spain.info/es/playa/hierbabuena/","title":"Playa: Hierbabuena en Barbate. Cádiz","publisher":"Turespaña","checked_at":"2026-12-03T15:43:18+01:00","note":"Gemeinde Barbate in der Provinz Cádiz, Andalusien."},
+        {"field_path":"sports","url":"https://www.youtube.com/watch?v=kgoOTw7V__w","title":"Open de Surf la Yerbabuena – Liga Iberdrola Fesurfing 2019","publisher":"Surfing ES","checked_at":"2026-12-03T15:43:18+01:00","note":"Verbandsvideo des am Spot ausgetragenen Surfwettbewerbs."},
+        {"field_path":"water_type","url":"https://www.spain.info/es/playa/hierbabuena/","title":"Playa: Hierbabuena en Barbate. Cádiz","publisher":"Turespaña","checked_at":"2026-12-03T15:43:18+01:00","note":"Offener Strand westlich des Hafens an der Atlantikküste von Cádiz."},
+        {"field_path":"bottom_type","url":"https://surf-cams.com/spot/hierbabuena","title":"Barbate – Yerbabuena: surf forecast & spot guide","publisher":"SurfCams","checked_at":"2026-12-03T15:43:18+01:00","note":"Felsgrund des eigentlichen Surfpoints. Die amtliche touristische Beschreibung des sandigen Strands bezieht sich auf den Uferbereich."},
+        {"field_path":"level","url":"https://surf-cams.com/spot/hierbabuena","title":"Barbate – Yerbabuena: surf forecast & spot guide","publisher":"SurfCams","checked_at":"2026-12-03T15:43:18+01:00","note":"Guide führt den Point als Advanced. Die anspruchsvollere Sektion bei größerem Swell ist für erfahrene Surfer relevant."},
+        {"field_path":"style","url":"https://www.youtube.com/watch?v=kgoOTw7V__w","title":"Open de Surf la Yerbabuena – Liga Iberdrola Fesurfing 2019","publisher":"Surfing ES","checked_at":"2026-12-03T15:43:18+01:00","note":"Belegt Wellenreiten auf der charakteristischen Rechtswelle."},
+        {"field_path":"water_character","url":"https://surf-cams.com/spot/hierbabuena","title":"Barbate – Yerbabuena: surf forecast & spot guide","publisher":"SurfCams","checked_at":"2026-12-03T15:43:18+01:00","note":"Der Surfpoint braucht ausgeprägteren Swell und hat eine steile Sektion. Kategorie beschreibt den Point bei passenden Bedingungen, keinen üblichen Badezustand."},
+        {"field_path":"best_wind_directions","url":"https://surf-cams.com/spot/hierbabuena","title":"Barbate – Yerbabuena: surf forecast & spot guide","publisher":"SurfCams","checked_at":"2026-12-03T15:43:18+01:00","note":"Nord bis Nordost als günstiger Landwind für die Wellenform beim Surfen."},
+        {"field_path":"facing","url":"https://www.openstreetmap.org/way/186218106","title":"Küstenbogen Playa de la Hierbabuena","publisher":"OpenStreetMap","checked_at":"2026-12-03T15:43:18+01:00","note":"Örtliche Karte zeigt die südexponierte Bucht. Die gerundete Orientierung um 170° stimmt mit dem SurfCams-Spotguide überein; genaue Point-Normale offen."},
+        {"field_path":"editorial.usable_swell_directions","url":"https://surf-cams.com/spot/hierbabuena","title":"Barbate – Yerbabuena: surf forecast & spot guide","publisher":"SurfCams","checked_at":"2026-12-03T15:43:18+01:00","note":"SW bis W als optimaler Sektor beschrieben und in meteorologische Kompassgrade umgerechnet. Grenzwerte sind redaktionelle Ableitung."},
+        {"field_path":"editorial.tide","url":"https://surf-cams.com/spot/hierbabuena","title":"Barbate – Yerbabuena: surf forecast & spot guide","publisher":"SurfCams","checked_at":"2026-12-03T15:43:18+01:00","note":"Niedriger bis mittlerer Wasserstand bei ablaufender Tide. Keine geeigneten numerischen Grenzwerte belegt."},
+        {"field_path":"facilities.parking","url":"https://www.diariodecadiz.es/cadizfornia/surf-nacional-e-internacional-dan_0_2003226453.html","title":"Open Surf Yerbabuena: Anfahrt zum Wettbewerb","publisher":"Diario de Cádiz","checked_at":"2026-12-03T15:43:18+01:00","note":"Beschreibt die Parkmöglichkeit am Sporthafen und den Weiterweg zu Fuß. Keine dauerhaften Kosten- oder Öffnungszeiten belegt."},
+        {"field_path":"editorial.description","url":"https://surf-cams.com/spot/hierbabuena","title":"Barbate – Yerbabuena: surf forecast & spot guide","publisher":"SurfCams","checked_at":"2026-12-03T15:43:18+01:00","note":"Rechtswelle über Fels mit steiler Sektion und langer Wand bei kräftigerem West- bis Südwestswell."},
+        {"field_path":"editorial.safety_notice","url":"https://surf-cams.com/spot/hierbabuena","title":"Barbate – Yerbabuena: Watch out for","publisher":"SurfCams","checked_at":"2026-12-03T15:43:18+01:00","note":"Spotguide nennt Fels, Rippströmungen, dichten Betrieb bei passenden Bedingungen und ufernahe Risiken bei Hochwasser. Keine aktuellen Strömungsmessungen."},
+        {"field_path":"editorial.safety_notice","url":"https://www.turismobarbate.es/que-visitar/playas?catid=10&id=20&view=article","title":"Playa de la Hierbabuena","publisher":"Turismo de Barbate","checked_at":"2026-12-03T15:43:18+01:00","note":"Amtlicher Bericht verortet Hafenmole östlich des Strands. Hafenzufahrt freizuhalten ist eine Vorsichtsmaßnahme, keine Aussage über Verkehrsfrequenz am Surfpoint."},
+        {"field_path":"editorial_classification","url":"https://www.youtube.com/watch?v=kgoOTw7V__w","title":"Open de Surf la Yerbabuena – Liga Iberdrola Fesurfing 2019","publisher":"Surfing ES","checked_at":"2026-12-03T15:43:18+01:00","note":"Objektivierbarer Reisegrund sind die lange, technisch anspruchsvolle Rechtswelle und deren Nutzung im nationalen Wettkampf. Worth-a-Trip bleibt ungeprüft."},
+        {"field_path":"image","url":"https://commons.wikimedia.org/wiki/File:Hierbabuena_-_panoramio.jpg","title":"Hierbabuena - panoramio.jpg","publisher":"Wikimedia Commons","checked_at":"2026-12-03T15:43:18+01:00","note":"Cayetano Roso, CC BY 3.0, Aufnahme 36.184788, −5.938110 rund 560 m vom kartierten Zugang. Visuell geprüfter Blick vom Strand auf Klippen und Wasserfläche."},
+        {"field_path":"image","url":"https://www.turismobarbate.es/que-visitar/playas?catid=10&id=20&view=article","title":"Playa de la Hierbabuena","publisher":"Turismo de Barbate","checked_at":"2026-12-03T15:43:18+01:00","note":"Unabhängiger Ortsabgleich: westliche Klippenkante von La Breña und Sandbogen stimmen mit der amtlichen Lagebeschreibung und dem kartierten Strand überein."}
+      ]
+    }
+  ]
+}

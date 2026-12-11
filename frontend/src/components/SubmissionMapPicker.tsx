@@ -4,6 +4,7 @@ import "../lib/maplibreWorker";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { groundStyle } from "../public-map/mapStyle";
 import { tapPinHtml } from "../lib/mapMarks";
+import { attachPinchZoom } from "../lib/mapPinchZoom";
 import { t } from "i18next";
 
 /**
@@ -40,8 +41,11 @@ export default function SubmissionMapPicker({
     map.touchZoomRotate.disableRotation();
     map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
     map.on("click", (event) => onPickRef.current(Number(event.lngLat.lat.toFixed(5)), Number(event.lngLat.lng.toFixed(5))));
+    // The plain wheel scrolls the form; a trackpad pinch or Ctrl + wheel
+    // zooms the map instead of the page (2026-12-06). Touch pinch is MapLibre's.
+    const detachPinch = attachPinchZoom(containerRef.current, map);
     mapRef.current = map;
-    return () => { markerRef.current = null; map.remove(); mapRef.current = null; };
+    return () => { detachPinch(); markerRef.current = null; map.remove(); mapRef.current = null; };
     // The map is created once; the centre is followed below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);

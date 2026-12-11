@@ -1,7 +1,7 @@
 import pytest
 from sqlalchemy import select
 
-from app.api._http_cache import PUBLIC_CACHE_CONTROL
+from app.api._http_cache import LANDING_CACHE_CONTROL, LANDING_CDN_CACHE_CONTROL, PUBLIC_CACHE_CONTROL
 from app.seed.seed import seed
 from app.admin.spots import _point
 from app.models import Region, Spot
@@ -48,17 +48,64 @@ def test_list_spots_structure_and_coords(client):
     assert "kitesurf" in los_lances["sports"]
 
 
-def test_landing_spots_is_bounded_and_reports_catalogue(client):
+def test_landing_spots_reports_catalogue(client):
     response = client.get("/spots/landing")
     assert response.status_code == 200
     body = response.json()
     assert body["total"] >= len(body["spots"])
-    assert len(body["spots"]) <= 36
     assert body["version"].startswith(f'{body["total"]}:')
-    # Editorial spot data can carry access restrictions and hazards, so it is
-    # held at the edge only briefly; the former six-hour window now belongs to
-    # the daily featured ranking alone. See app/api/_http_cache.py.
+    assert body["origins_mixed"] is False
+    assert response.headers["cache-control"] == LANDING_CACHE_CONTROL
+    assert response.headers["cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
+    assert response.headers["vercel-cdn-cache-control"] == LANDING_CDN_CACHE_CONTROL
+    timing = response.headers["server-timing"]
+    assert "catalogue-connect;dur=" in timing
+    assert "catalogue-query;dur=" in timing
+    assert "wind-db;dur=" not in timing
+    assert "summary-build;dur=" in timing
+    assert "landing-json;dur=" in timing
+
+
+def test_landing_spots_includes_every_selected_hero(client, db):
+    region = db.scalar(select(Region).where(Region.slug == "tarifa"))
+    selected = [
+        Spot(
+            slug=f"landing-hero-rotation-{index}",
+            name=f"ZZZ Landing Hero Rotation {index:02d}",
+            region_id=region.id,
+            location=_point(36.1, -5.7),
+            sports=["kitesurf"],
+            status="published",
+            image={
+                "url": f"https://example.com/landing-hero-{index}.jpg",
+                "hero_reel": True,
+            },
+        )
+        for index in range(14)
+    ]
+    db.add_all(selected)
+    db.commit()
+    try:
+        response = client.get("/spots/landing")
+        assert response.status_code == 200
+        returned_ids = {spot["id"] for spot in response.json()["spots"]}
+        assert {str(spot.id) for spot in selected} <= returned_ids
+    finally:
+        for spot in selected:
+            db.delete(spot)
+        db.commit()
+
+
+def test_legacy_catalogue_token_does_not_extend_cache_lifetime(client):
+    response = client.get("/spots", params={"limit": 1, "catalog_version": "old-token"})
+    assert response.status_code == 200
     assert response.headers["cache-control"] == PUBLIC_CACHE_CONTROL
+
+
+def test_account_error_is_explicitly_private(anon_client):
+    response = anon_client.get("/account/me")
+    assert response.status_code == 401
+    assert response.headers["cache-control"] == "private, no-store"
 
 
 def test_spot_catalog_version_changes_with_public_markers(client, db):
@@ -107,6 +154,7 @@ def test_catalog_version_reports_mixed_origins_only_once_both_exist(client, db):
     db.commit()
     try:
         assert client.get("/spots/version").json()["origins_mixed"] is True
+        assert client.get("/spots/landing").json()["origins_mixed"] is True
         summary = next(
             row for row in client.get("/spots").json() if row["slug"] == spot.slug
         )
@@ -122,18 +170,14 @@ def test_published_spots_are_editorial_by_default(client):
     assert rows and all(row["origin"] == "editorial" for row in rows)
 
 
-def test_live_map_catalogue_is_cached_by_immutable_version(client):
-    response = client.get("/spots", params={"limit": 500, "catalog_version": "test"})
-    assert response.status_code == 200
-    assert "s-maxage=86400" in response.headers["cache-control"]
-
-
 def test_get_spot_by_id(client):
     spots = client.get("/spots").json()
     spot_id = spots[0]["id"]
     resp = client.get(f"/spots/{spot_id}")
     assert resp.status_code == 200
     assert resp.json()["id"] == spot_id
+    assert resp.headers["cache-control"] == PUBLIC_CACHE_CONTROL
+    assert "spot-query;dur=" in resp.headers["server-timing"]
 
 
 def test_get_spot_by_display_name_and_legacy_slug(client):

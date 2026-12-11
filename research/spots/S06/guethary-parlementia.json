@@ -1,0 +1,301 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "guethary-parlementia",
+        "name": "Guéthary – Parlementia",
+        "region_slug": "basque-country",
+        "location": [
+          -1.60868,
+          43.4272
+        ],
+        "sports": [
+          "surf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "rock",
+          "reef"
+        ],
+        "water_character": [
+          "welle_klein",
+          "welle_gross"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "advanced",
+          "expert"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Kleiner Parkplatz an der Terrasse in Guéthary."
+          },
+          "toilet": {
+            "available": true
+          },
+          "food": {
+            "available": true
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Parlementia",
+            "Parlementia Guéthary",
+            "Spot de Parlementia",
+            "Plage de Parlementia"
+          ],
+          "description": "Parlementia liegt zwischen Guéthary und Bidart. Die Atlantikdünung bricht auf dem Riff in einer äußeren und einer schnelleren inneren Sektion. Bei auflaufendem Wasser können beide Sektionen zu einer langen Rechtswelle verbinden. Der Strand ist vom Ortszentrum über den Sentier des Baleines und von Bidart über den Chemin Barognenia erreichbar. Toiletten und Gastronomie liegen in Strandnähe.",
+          "description_en": "Parlementia lies between Guéthary and Bidart. Atlantic swell breaks on the reef in an outer section and a faster inner section. On a rising tide, the two can link into a long right. The beach can be reached from the village centre via the Sentier des Baleines and from Bidart via Chemin Barognenia. There are toilets and places to eat near the beach.",
+          "safety_notice": "Der äußere Peak liegt weit vor dem Ufer, und die Wellenhöhe lässt sich von Land schwer einschätzen. Über dem Fels und bei langen Paddelwegen ändern Tide und Wellengang den Rückweg. Guéthary sperrt bei Überflutungsgefahr zeitweise die Promenade. Vor dem Einstieg Zugang, Markierungen und die örtlichen Regeln für die gewählte Seite prüfen.",
+          "safety_notice_en": "The outer peak is well offshore and wave height is hard to judge from land. Tide and swell affect the way back across the rocky bottom and on the long paddle. Guéthary sometimes closes the seafront when flooding is forecast. Before entering, check access, markings and the local rules on the side you plan to use."
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Plage_de_Parlementia.jpg",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plage_de_Parlementia.jpg",
+          "license": "CC BY-SA 4.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "credit": "Txapisotegi",
+          "delivery": "hotlinked",
+          "width": 4000,
+          "height": 3000,
+          "focal": {
+            "x": 42,
+            "y": 51
+          },
+          "focal_mobile": {
+            "x": 43,
+            "y": 50
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T03:07:58+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Amtliches Spotprofil.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Publizierte Strandposition, keine Position des äußeren Peaks.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Wellenreiten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Atlantik.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Äußere Großwelle und schnellere innere Sektion.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Surf mit verknüpfbaren Abschnitten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Redaktionelle Einstufung wegen äußerem Peak und schwer einschätzbarer Wellenhöhe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Außen- und Innenwelle verbinden unter Umständen bei auflaufendem Wasser zur langen Rechten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Spot- und Strandbezeichnung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Zwei Abschnitte, Tide und Wege zum Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Two sections, tide and paths to the beach.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Langer Paddelweg und schwierige Größeneinschätzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Long paddle and difficult wave-height assessment.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Parken an der Terrasse und Zugang zu Fuß.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Öffentliche Toiletten.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.food",
+          "url": "https://www.tourisme64.com/activites/guethary/LOIAQU064V5089S3-spot-de-parlementia/",
+          "title": "Spot de Parlementia",
+          "publisher": "Tourisme 64",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Gastronomie nahe dem Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/guethary/le-parlementia",
+          "title": "Le Parlementia",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Riffwelle.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/guethary/le-parlementia",
+          "title": "Le Parlementia",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Riff und vom Swell abhängiger Zugang.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.swelly-surf.com/surf-report/pays-basque/guethary/le-parlementia",
+          "title": "Le Parlementia",
+          "publisher": "Swelly",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Reef and swell-dependent access.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.guethary.fr/les-plages-de-guethary",
+          "title": "Les plages de Guéthary",
+          "publisher": "Commune de Guéthary",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Strand erstreckt sich über zwei Gemeinden.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.guethary.fr/les-plages-de-guethary",
+          "title": "Les plages de Guéthary",
+          "publisher": "Commune de Guéthary",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Beach spans two municipalities.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.guethary.fr/risque-de-submersion-marine-interdiction-d-acces-aux-plages-18-02-2026",
+          "title": "Risque de submersion marine",
+          "publisher": "Commune de Guéthary",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Beleg einer zeitweisen Sperrung der Promenade bei Überflutungsgefahr.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.guethary.fr/risque-de-submersion-marine-interdiction-d-acces-aux-plages-18-02-2026",
+          "title": "Risque de submersion marine",
+          "publisher": "Commune de Guéthary",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Documented temporary promenade closure in a coastal flood warning.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_de_Parlementia.jpg",
+          "title": "Plage de Parlementia",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T03:08:28+01:00",
+          "note": "Geokodiertes Strandfoto von Txapisotegi, CC BY-SA 4.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

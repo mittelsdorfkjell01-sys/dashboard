@@ -1,0 +1,302 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "crozon-plage-de-goulien",
+        "name": "Crozon – Plage de Goulien",
+        "region_slug": "bretagne",
+        "location": [
+          -4.54487,
+          48.24275
+        ],
+        "sports": [
+          "surf",
+          "kitesurf",
+          "windsurf"
+        ],
+        "water_type": [
+          "ocean"
+        ],
+        "bottom_type": [
+          "sand"
+        ],
+        "water_character": [
+          "welle_klein"
+        ],
+        "style": [
+          "wave_riding"
+        ],
+        "level": [
+          "beginner",
+          "advanced"
+        ],
+        "editorial_classification": "worth_trip",
+        "facilities": {
+          "parking": {
+            "available": true,
+            "note": "Parkplatz am Strand. Die Gemeinde veröffentlichte für 2026 ein nächtliches Parkverbot von 23 bis 6 Uhr."
+          },
+          "toilet": {
+            "available": true
+          },
+          "school": {
+            "available": true,
+            "note": "Surf Oxygène am Strand und wechselnde Kurse anderer Schulen."
+          }
+        },
+        "editorial": {
+          "aliases": [
+            "Goulien",
+            "Plage de Goulien",
+            "Goulien Crozon"
+          ],
+          "description": "Goulien liegt am Sandstrand der Anse de Dinan auf der Halbinsel Crozon. Die Bucht dämpft Atlantikdünung, sodass hier häufig kleinere Wellen als an La Palue brechen. Die örtliche Surfschule beschreibt den Strand als geschützt vor Südwind. Am südlichen Abschnitt führt eine Rampe zum Sand. Dort gibt es eine Surfschule, Parkmöglichkeiten und Toiletten.",
+          "description_en": "Goulien lies on the sandy shore of the Anse de Dinan on the Crozon peninsula. The bay filters Atlantic swell, so waves here are often smaller than at La Palue. The local surf school describes the beach as sheltered from southerly winds. A ramp leads down to the sand at the southern end. There is a surf school, parking and toilets.",
+          "safety_notice": "Laut Strandordnung von Crozon bleiben Surf, Kite und Windsurf während der Aufsicht außerhalb der markierten Badezone. Deren Lage kann sich täglich ändern. Bei gleichzeitigem Bade- und Schulbetrieb auf andere Menschen im Wasser achten und vor dem Einstieg Flaggen und Seegang prüfen.",
+          "safety_notice_en": "Under Crozon’s beach regulations, surfing, kitesurfing and windsurfing must stay outside the marked swimming area during lifeguard hours. Its position can change from day to day. Watch for others when swimmers and surf schools share the water, and check the flags and sea state before entering."
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "local_rules": "Laut Artikel 9 des Erlasses 386-2026 kein Kite in der markierten Badezone während der Überwachung."
+          },
+          "windsurf:fin": {
+            "suitability": "eingeschraenkt",
+            "local_rules": "Laut Artikel 9 des Erlasses 386-2026 kein Windsurf in der markierten Badezone während der Überwachung."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Plage_de_Goulien_%28France%29.JPG",
+          "source": "Wikimedia Commons",
+          "provider": "wikimedia",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Plage_de_Goulien_(France).JPG",
+          "license": "CC BY-SA 3.0",
+          "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+          "credit": "Cyaenn",
+          "delivery": "hotlinked",
+          "width": 3456,
+          "height": 2304,
+          "focal": {
+            "x": 43,
+            "y": 47
+          },
+          "focal_mobile": {
+            "x": 45,
+            "y": 46
+          },
+          "role": "hero",
+          "retrieved_at": "2026-12-05T02:57:31+01:00"
+        }
+      },
+      "sources": [
+        {
+          "field_path": "name",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Amtlicher Strandname in der Anse de Dinan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Stadt nennt Kite- und Windsurfnutzung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_type",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Atlantikbucht.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.aliases",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Strandname und Gemeinde.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Bucht und Rampe.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://www.crozon.bzh/plage-et-greve/liste-des-plages/",
+          "title": "Liste des plages",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Bay and access ramp.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "sports",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Surfangebote an Goulien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "bottom_type",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Sandstrand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "water_character",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Goulien als Alternative bei stärkerer Brandung an La Palue.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "style",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Surf im Beachbreak.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "level",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Wellenangebot für Einsteiger und Aufbau.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial_classification",
+          "url": "https://www.cncm.fr/stages/surf-ado-et-adulte/",
+          "title": "Cours et stage de surf à Crozon",
+          "publisher": "Centre Nautique Crozon Morgat",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Geschützte Bucht als Ausweichrevier für Surf bei größerer Dünung.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description",
+          "url": "https://surfing-sardine.fr/ecole/",
+          "title": "Présentation de l’école",
+          "publisher": "Surfing Sardine",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Bucht filtert die Dünung und ist vor Südwind geschützt.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.description_en",
+          "url": "https://surfing-sardine.fr/ecole/",
+          "title": "Présentation de l’école",
+          "publisher": "Surfing Sardine",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Bay filters swell and is sheltered from southerlies.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice",
+          "url": "https://www.crozon.bzh/document-viewer/redirector.php?path=184/littoral-plages/17813/crozon-386-2026-reglementation-de-la-plage-de-goulien-2026.pdf#page=2",
+          "title": "Arrêté 386-2026, art. 2 et 9",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Veränderliche Badezone. Surf, Kite und Windsurf bleiben während der Überwachung außerhalb.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "editorial.safety_notice_en",
+          "url": "https://www.crozon.bzh/document-viewer/redirector.php?path=184/littoral-plages/17813/crozon-386-2026-reglementation-de-la-plage-de-goulien-2026.pdf#page=2",
+          "title": "Arrêté 386-2026, art. 2 et 9",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Daily adjustments to the swimming area. Surfing, kitesurfing and windsurfing excluded from it while supervised.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.kitesurf:classic.local_rules",
+          "url": "https://www.crozon.bzh/document-viewer/redirector.php?path=184/littoral-plages/17813/crozon-386-2026-reglementation-de-la-plage-de-goulien-2026.pdf#page=2",
+          "title": "Arrêté 386-2026, art. 2 et 9",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Art. 9 nennt Kite ausdrücklich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "variant.windsurf:fin.local_rules",
+          "url": "https://www.crozon.bzh/document-viewer/redirector.php?path=184/littoral-plages/17813/crozon-386-2026-reglementation-de-la-plage-de-goulien-2026.pdf#page=2",
+          "title": "Arrêté 386-2026, art. 2 et 9",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Art. 9 nennt Windsurf ausdrücklich.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "location",
+          "url": "https://brest-evasion.fr/plages-autour-de-brest/goulien/",
+          "title": "Goulien – point de suivi",
+          "publisher": "Brest Évasion",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Punkt am südlichen Strandeinstieg, nahe publiziertem Treffpunkt der Schulen.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.parking",
+          "url": "https://www.crozon.bzh/actualites-de-la-ville/preservons-notre-littoral-dispositif-ete/",
+          "title": "Dispositif été 2026",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Nachtregelung für Parkplätze in der Anse de Dinan.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.toilet",
+          "url": "https://www.crozon.bzh/actualites-de-la-ville/preservons-notre-littoral-dispositif-ete/",
+          "title": "Dispositif été 2026",
+          "publisher": "Ville de Crozon",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Toiletten in Goulien.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "facilities.school",
+          "url": "https://www.annuairedespros-comcom-crozon.bzh/annuaire/surf-oxygene/",
+          "title": "Surf Oxygène",
+          "publisher": "Communauté de communes",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Surfschule beim Strand.",
+          "verification_status": "unreviewed"
+        },
+        {
+          "field_path": "image",
+          "url": "https://commons.wikimedia.org/wiki/File:Plage_de_Goulien_(France).JPG",
+          "title": "Plage de Goulien (France)",
+          "publisher": "Wikimedia Commons",
+          "checked_at": "2026-12-05T02:59:57+01:00",
+          "note": "Historische geokodierte Aufnahme des Strandes, Cyaenn, CC BY-SA 3.0.",
+          "verification_status": "unreviewed"
+        }
+      ]
+    }
+  ]
+}

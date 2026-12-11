@@ -1,0 +1,90 @@
+{
+  "spots": [
+    {
+      "spot": {
+        "slug": "punta-entinas-sabinar",
+        "name": "Punta Entinas-Sabinar",
+        "region_slug": "almeria-andalucia",
+        "location": [-2.7688, 36.6821],
+        "sports": ["kitesurf"],
+        "water_type": ["sea"],
+        "bottom_type": ["sand"],
+        "level": ["beginner", "advanced"],
+        "best_wind_directions": ["W", "WSW"],
+        "water_character": ["welle_klein", "welle_gross"],
+        "style": ["freeride", "wave_riding"],
+        "facing": 199,
+        "editorial_classification": "worth_trip",
+        "editorial": {
+          "aliases": ["Punta Entinas", "Entinas", "Punta de las Entinas"],
+          "description": "Punta Entinas liegt zwischen Almerimar und Roquetas de Mar an einem weitgehend unbebauten Sandstrand mit Dünen und Feuchtgebieten im Hinterland. An der offenen Küste läuft der westliche Poniente überwiegend seitlich zum Strand und kann die Wellen am Beachbreak aufbauen.",
+          "safety_notice": "Levante kann an diesem abgelegenen Strand seitlich ablandig wehen und vom Ufer wegtreiben. Vor der Küste sind Felsplatten, Sandflächen und geschützte Seegraswiesen dokumentiert. Hindernisse, Tiefe und Strömung am konkreten Einstieg sind ungeklärt. Vor dem Start bei der Schutzgebietsverwaltung klären, ob Kiten am vorgesehenen Einstieg zulässig ist. Dünen und markierte Schutzbereiche meiden.",
+          "description_en": "Punta Entinas lies between Almerimar and Roquetas de Mar on a largely undeveloped sandy beach backed by dunes and wetlands. The westerly Poniente blows mainly cross-shore along this exposed coast and can build waves at the beach break.",
+          "safety_notice_en": "Levante can blow cross-offshore at this remote beach and carry riders away from shore. Rock slabs, sandy patches and protected seagrass beds have been recorded offshore. Obstacles, water depth and currents at the specific access still need checking. Ask the reserve authority whether kiting is permitted at the intended launch. Stay clear of dunes and marked protected areas.",
+          "usable_wind_directions": {"min": 247.5, "max": 292.5},
+          "confidence_override": "niedrig"
+        },
+        "variant_conditions": {
+          "kitesurf:classic": {
+            "suitability": "eingeschraenkt",
+            "wind_directions": [[247.5, 292.5]],
+            "entry": "Unbebauter Sandstrand im Schutzgebiet.",
+            "launch_area": "Exakter Startbereich und zulässige Flächen sind vor Ort zu bestätigen.",
+            "local_rules": "PORN und aktuelle Vorgaben der Junta de Andalucía prüfen; Brut- und Vegetationsbereiche freihalten.",
+            "level": ["beginner", "advanced"],
+            "discipline": ["freeride", "wave_riding"],
+            "notes": "Schulbetrieb mit Transfer ist belegt, eine ausdrückliche Kitesurf-Freigabe im Schutzgebiet jedoch nicht."
+          }
+        },
+        "image": {
+          "url": "https://upload.wikimedia.org/wikipedia/commons/2/28/Menuda_Fotaza_20201128_123046-PANO.jpg",
+          "source": "Wikimedia Commons",
+          "license": "CC BY 4.0",
+          "license_url": "https://creativecommons.org/licenses/by/4.0/",
+          "credit": "Ismael Olea",
+          "provider": "wikimedia",
+          "external_id": "103119568",
+          "source_page": "https://commons.wikimedia.org/wiki/File:Menuda_Fotaza_20201128_123046-PANO.jpg",
+          "retrieved_at": "2026-12-02T12:00:00+01:00",
+          "delivery": "hotlinked",
+          "width": 5940,
+          "height": 2694,
+          "focal": {"x": 50, "y": 50},
+          "focal_mobile": {"x": 50, "y": 50},
+          "role": "hero"
+        }
+      },
+      "sources": [
+        {"field_path":"editorial.description_en","url":"https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/legislacion-autonomica-nacional/reservas-naturales/reserva-natural-punta-entinas-sabinar","title":"Reserva Natural Punta Entinas-Sabinar","publisher":"Junta de Andalucía","checked_at":"2026-12-02T12:00:00+01:00","verification_status":"unreviewed","note":"Schutzstatus und Landschaftsfakten für die selbst formulierte Beschreibung."},
+        {"field_path":"editorial.description_en","url":"https://sociedaddelviento.com/en/spots/punta-entinas/","title":"Punta Entinas live wind","publisher":"Sociedad del Viento","checked_at":"2026-12-03T15:24:29+01:00","verification_status":"unreviewed","note":"Spotguide beschreibt seitlichen Poniente und einen Beachbreak, an dem die Wellen bei Poniente zulegen können."},
+        {"field_path":"editorial.safety_notice_en","url":"https://sociedaddelviento.com/en/spots/punta-entinas/","title":"Punta Entinas: Safety and rules","publisher":"Sociedad del Viento","checked_at":"2026-12-03T15:24:29+01:00","verification_status":"unreviewed","note":"Abgelegener Strand, Levante mit ablandigem Anteil und keine gefundene kitebezogene Freigabe. Untergrund am Einstieg und lokale Strömungen bleiben offen."},
+        {"field_path":"editorial.safety_notice_en","url":"https://www.juntadeandalucia.es/boja/2017/23/5","title":"Decreto 2/2017 und Schutzgebietsplan Punta Entinas-Sabinar","publisher":"Junta de Andalucía","checked_at":"2026-12-03T15:24:29+01:00","verification_status":"unreviewed","note":"Amtliche Grundlage für den Schutzgebietsstatus und den Ressourcenplan. Die Zulässigkeit des Einstiegs wurde nicht bei der Verwaltung bestätigt."},
+        {"field_path":"editorial.safety_notice_en","url":"https://www.juntadeandalucia.es/medioambiente/portal/documents/20151/504024/POSIMED-XV%2BAniversario-2a%2BMemoria-2009-2024.pdf/06d5a6e7-7764-439b-86a0-4d44e66b86f7?t=1778501849959#page=100","title":"POSIMED-Andalucía, Kapitel Punta Entinas","publisher":"Junta de Andalucía","checked_at":"2026-12-03T15:24:29+01:00","verification_status":"unreviewed","note":"Amtliches Monitoring belegt Felsplatten, Seegraswiesen und Sandflächen im untersuchten Küstengewässer, ohne flache Hindernisse am konkreten Einstieg zu lokalisieren."},
+        {"field_path": "name", "url": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/legislacion-autonomica-nacional/reservas-naturales/reserva-natural-punta-entinas-sabinar", "title": "Reserva Natural Punta Entinas-Sabinar", "publisher": "Junta de Andalucía", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Amtliche Gebietsbezeichnung Punta Entinas-Sabinar."},
+        {"field_path": "editorial.aliases", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Punta Entinas als gebräuchliche Kurzform."},
+        {"field_path": "location", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Spotkoordinate 36.6821, -2.7688."},
+        {"field_path": "sports", "url": "https://awa-watersports.com/almeria/kitesurf", "title": "Kitesurf en Almería · Punta Entinas", "publisher": "AWA Watersports", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Kitesurfunterricht mit Transfer nach Punta Entinas."},
+        {"field_path": "water_type", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Salzwasser-Strandspot."},
+        {"field_path": "bottom_type", "url": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/legislacion-autonomica-nacional/reservas-naturales/reserva-natural-punta-entinas-sabinar", "title": "Reserva Natural Punta Entinas-Sabinar", "publisher": "Junta de Andalucía", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Schutzgebiet mit Sandstränden und Dünen; Untergrund am exakten Startpunkt manuell prüfen."},
+        {"field_path": "level", "url": "https://awa-watersports.com/almeria/kitesurf", "title": "Kitesurf en Almería · Punta Entinas", "publisher": "AWA Watersports", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Anfängerkurse und Unterricht für weitere Niveaus werden am Spot angeboten."},
+        {"field_path": "best_wind_directions", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Poniente/W als dominanter, seitlicher Wind; WSW als nahe Richtung."},
+        {"field_path": "facing", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "SSW 199°; gegen Satellitenbild manuell zu prüfen."},
+        {"field_path": "water_character", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Beachbreak mit moderater Welle bei Levante und aufbauender Welle bei Poniente."},
+        {"field_path": "style", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Freeride bei seitlichem Poniente und Wellenreiten am Beachbreak."},
+        {"field_path": "facilities", "url": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/legislacion-autonomica-nacional/reservas-naturales/reserva-natural-punta-entinas-sabinar", "title": "Reserva Natural Punta Entinas-Sabinar", "publisher": "Junta de Andalucía", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Die ausgewertete amtliche Schutzgebietsseite belegt keine spotnahen Facilities. Feld bleibt unbekannt statt false."},
+        {"field_path": "research.facilities.camping", "url": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/legislacion-autonomica-nacional/parajes-naturales/paraje-natural-punta-entinas-sabinar", "title": "Paraje Natural Punta Entinas-Sabinar", "publisher": "Junta de Andalucía", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Das geschützte Gebiet und seine Nutzungseinschränkungen sind belegt; ein Campingangebot am Spot nicht. Bleibt Recherchematerial ohne Modellwert."},
+        {"field_path": "editorial.description", "url": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/espacios-protegidos/legislacion-autonomica-nacional/reservas-naturales/reserva-natural-punta-entinas-sabinar", "title": "Reserva Natural Punta Entinas-Sabinar", "publisher": "Junta de Andalucía", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Schutzstatus und Landschaftsfakten für die selbst formulierte Beschreibung."},
+        {"field_path": "editorial.description", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-03T15:24:29+01:00", "verification_status": "unreviewed", "note": "Spotguide beschreibt seitlichen Poniente und einen Beachbreak, an dem die Wellen bei Poniente zulegen können."},
+        {"field_path": "editorial.safety_notice", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas: Safety and rules", "publisher": "Sociedad del Viento", "checked_at": "2026-12-03T15:24:29+01:00", "verification_status": "unreviewed", "note": "Abgelegener Strand, Levante mit ablandigem Anteil und keine gefundene kitebezogene Freigabe. Untergrund am Einstieg und lokale Strömungen bleiben offen."},
+        {"field_path": "editorial.safety_notice", "url": "https://www.juntadeandalucia.es/boja/2017/23/5", "title": "Decreto 2/2017 und Schutzgebietsplan Punta Entinas-Sabinar", "publisher": "Junta de Andalucía", "checked_at": "2026-12-03T15:24:29+01:00", "verification_status": "unreviewed", "note": "Amtliche Grundlage für den Schutzgebietsstatus und den Ressourcenplan. Die Zulässigkeit des Einstiegs wurde nicht bei der Verwaltung bestätigt."},
+        {"field_path": "editorial.safety_notice", "url": "https://www.juntadeandalucia.es/medioambiente/portal/documents/20151/504024/POSIMED-XV%2BAniversario-2a%2BMemoria-2009-2024.pdf/06d5a6e7-7764-439b-86a0-4d44e66b86f7?t=1778501849959#page=100", "title": "POSIMED-Andalucía, Kapitel Punta Entinas", "publisher": "Junta de Andalucía", "checked_at": "2026-12-03T15:24:29+01:00", "verification_status": "unreviewed", "note": "Amtliches Monitoring belegt Felsplatten, Seegraswiesen und Sandflächen im untersuchten Küstengewässer, ohne flache Hindernisse am konkreten Einstieg zu lokalisieren."},
+        {"field_path": "editorial.usable_wind_directions", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Enger Poniente-Sektor redaktionell aus W/WSW abgeleitet; Levante wegen ablandigem Anteil nicht als nutzbar eingetragen."},
+        {"field_path": "editorial.wind_type", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Die Quelle beschreibt Poniente und Levante, ordnet das Revier aber nicht belastbar thermal oder synoptic zu. Feld bleibt leer."},
+        {"field_path": "variant.kitesurf:classic", "url": "https://awa-watersports.com/almeria/kitesurf", "title": "Kitesurf en Almería · Punta Entinas", "publisher": "AWA Watersports", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Schulbetrieb belegt; Schutzgebietsregelung bleibt ungeklärt."},
+        {"field_path": "variant.kitesurf:classic.local_rules", "url": "https://www.juntadeandalucia.es/boja/2017/23/5", "title": "Decreto 2/2017 · Punta Entinas-Sabinar", "publisher": "Junta de Andalucía", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "ZEC-, ZEPA- und PORN-Status; keine ausdrückliche kitebezogene Freigabe im ausgewerteten Text."},
+        {"field_path": "editorial_classification", "url": "https://sociedaddelviento.com/en/spots/punta-entinas/", "title": "Punta Entinas live wind", "publisher": "Sociedad del Viento", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Sportliche Nutzung und besondere Naturkulisse belegt; Worth-a-Trip-Einstufung wegen offener Regelung nur als Entwurf."},
+        {"field_path": "image", "url": "https://commons.wikimedia.org/wiki/File:Menuda_Fotaza_20201128_123046-PANO.jpg", "title": "Vista panorámica de Punta Entinas hacia Almerimar", "publisher": "Wikimedia Commons", "checked_at": "2026-12-02T12:00:00+01:00", "verification_status": "unreviewed", "note": "Ismael Olea, CC BY 4.0; Geotag und Lizenzmetadaten geprüft."}
+      ]
+    }
+  ]
+}
