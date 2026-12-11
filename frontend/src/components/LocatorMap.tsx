@@ -339,7 +339,12 @@ export default function LocatorMap({
         setTilesIncomplete(true);
       }, 600);
     });
-    map.on("movestart", () => { tileErrorRef.current = false; });
+    // A new view asks for new tiles, so an old gap no longer counts. A mere
+    // resize (layout settling around the map) keeps the view and its gap.
+    map.on("movestart", (event) => {
+      if ((event as { fromResize?: boolean }).fromResize) return;
+      tileErrorRef.current = false;
+    });
     map.on("idle", () => {
       window.clearTimeout(errorTimer);
       setTilesLoading(false);
@@ -379,7 +384,7 @@ export default function LocatorMap({
     new maplibregl.Marker({ element: spotElement, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
 
     const poiMarkers = poiMarkersRef.current;
-    const resizeObserver = new ResizeObserver(() => map.resize());
+    const resizeObserver = new ResizeObserver(() => map.resize({ fromResize: true }));
     resizeObserver.observe(container);
     map.once("load", () => setReady(true));
 
@@ -640,13 +645,13 @@ export default function LocatorMap({
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const frame = requestAnimationFrame(() => {
-      mapRef.current?.resize();
+      mapRef.current?.resize({ fromResize: true });
       closeButtonRef.current?.focus({ preventScroll: true });
     });
     return () => {
       document.body.style.overflow = previous;
       cancelAnimationFrame(frame);
-      requestAnimationFrame(() => mapRef.current?.resize());
+      requestAnimationFrame(() => mapRef.current?.resize({ fromResize: true }));
     };
   }, [fullscreen]);
 
