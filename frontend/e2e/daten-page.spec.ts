@@ -662,7 +662,9 @@ test("Spot-Karte meldet fehlende Kartenkacheln und lädt sie erneut", async ({ p
   await page.setViewportSize({ width: 1280, height: 900 });
   const map = await openLocator(page);
 
-  await expect(map.getByRole("alert")).toContainText("Karte unvollständig");
+  // Each failed tile restarts the 600 ms quiet window, so a loaded runner
+  // (several zoom levels failing in turn) needs longer than 5 s (2026-12-11).
+  await expect(map.getByRole("alert")).toContainText("Karte unvollständig", { timeout: 20_000 });
   failing = false;
   await map.getByRole("button", { name: "Erneut laden" }).click();
   await expect(map.getByRole("alert")).toHaveCount(0);
