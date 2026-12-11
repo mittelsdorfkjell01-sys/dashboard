@@ -18,7 +18,15 @@ import { requestAccountMenu } from "../lib/accountMenuReturn";
  * current language *and* what the press does. The code in the thumb is
  * decorative (the track is `aria-hidden`), so nothing depends on reading it.
  */
-export default function LanguageSwitcher({ variant = "sheet" }: { variant?: "sheet" | "menu" }) {
+export default function LanguageSwitcher({
+  variant = "sheet",
+  reopenMenuAt,
+}: {
+  variant?: "sheet" | "menu";
+  /** Sitting inside the burger menu's panel on this sub-page: the panel opens
+   *  there again once the page has remounted in the new language. */
+  reopenMenuAt?: string;
+}) {
   const { i18n, t } = useTranslation();
   const active: Locale = i18n.resolvedLanguage === "en" ? "en" : "de";
   const english = active === "en";
@@ -33,7 +41,8 @@ export default function LanguageSwitcher({ variant = "sheet" }: { variant?: "she
       onClick={() => {
         // The page remounts in the new language (main.tsx LocaleOutlet); the
         // account menu this row sits in opens again instead of vanishing.
-        if (!sheet) requestAccountMenu();
+        if (reopenMenuAt) requestAccountMenu(reopenMenuAt);
+        else if (!sheet) requestAccountMenu();
         void i18n.changeLanguage(target);
       }}
       aria-label={`${t("language.label")}: ${nameOf(active)}. ${t("language.switchTo", { language: nameOf(target) })}`}

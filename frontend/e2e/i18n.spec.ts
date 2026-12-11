@@ -28,7 +28,7 @@ test("migrated surfaces render German copy, not catalogue keys", async ({ page }
   await page.getByRole("button", { name: /Kontomenü|Konto/ }).first().click();
   const menu = page.getByRole("dialog");
   await expect(menu.getByRole("link", { name: "Anmelden" })).toBeVisible();
-  await expect(menu.getByRole("link", { name: "Einstellungen" })).toBeVisible();
+  await expect(menu.getByRole("button", { name: "Einstellungen" })).toBeVisible();
   await expect(menu.getByRole("link", { name: "Fehler melden" })).toBeVisible();
   await expect(menu.getByRole("link", { name: /Spot vorschlagen/ })).toContainText("Ein Spot fehlt?");
 

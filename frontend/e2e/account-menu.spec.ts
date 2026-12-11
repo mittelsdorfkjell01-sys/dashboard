@@ -71,7 +71,7 @@ test.describe("phone", () => {
     const sheet = await openMenu(page);
 
     const signIn = await box(sheet.getByRole("link", { name: "Anmelden" }));
-    const settings = await box(sheet.getByRole("link", { name: "Einstellungen" }));
+    const settings = await box(sheet.getByRole("button", { name: "Einstellungen" }));
     const contact = await box(sheet.getByRole("link", { name: "Kontakt" }));
     const suggest = await box(sheet.getByRole("link", { name: /Spot vorschlagen/ }));
     for (const [upper, lower] of [[signIn, settings], [settings, contact], [contact, suggest]]) {
@@ -81,7 +81,7 @@ test.describe("phone", () => {
     await expect(sheet.getByRole("link", { name: "Fehler melden" })).toBeVisible();
     // The account rows need an account.
     for (const name of ["Profil", "Mein Setup", "Gespeicherte Spots"]) {
-      await expect(sheet.getByRole("link", { name, exact: true })).toHaveCount(0);
+      await expect(sheet.getByRole("button", { name, exact: true })).toHaveCount(0);
     }
     // Dark mode and language moved to the settings.
     await expect(sheet.getByRole("switch")).toHaveCount(0);
@@ -91,13 +91,49 @@ test.describe("phone", () => {
     await account(page, LENA);
     await page.goto("/");
     const sheet = await openMenu(page);
-    const rows = sheet.getByRole("navigation").first().getByRole("link");
+    const rows = sheet.getByRole("navigation").first().getByRole("button");
     expect((await rows.allInnerTexts()).map((n) => n.trim())).toEqual(["Profil", "Mein Setup", "Gespeicherte Spots", "Einstellungen"]);
-    await expect(sheet.getByRole("link", { name: "Einstellungen" })).toHaveAttribute("href", "/konto/einstellungen");
-    await expect(sheet.getByRole("link", { name: "Gespeicherte Spots" })).toHaveAttribute("href", "/konto/favoriten");
     for (const name of ["Besuchte Spots", "Reiseplaner", "Anmelden"]) {
       await expect(sheet.getByRole("link", { name, exact: true })).toHaveCount(0);
     }
+  });
+
+  test("the pages open inside the panel, and \"Menü\" leads back to the rows", async ({ page }) => {
+    await account(page, LENA);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+
+    await sheet.getByRole("button", { name: "Profil" }).click();
+    await expect(sheet.getByRole("heading", { name: "Lena Kraus" })).toBeVisible();
+    // Visited spots live in the profile now.
+    await expect(sheet.getByRole("heading", { name: "Besuchte Spots" })).toBeVisible();
+    await expect(sheet.getByRole("link", { name: "Reiseplaner" })).toHaveAttribute("href", "/konto/reisen");
+    await expect(page).toHaveURL(/\/$/);
+
+    await sheet.getByRole("button", { name: "Menü" }).click();
+    await sheet.getByRole("button", { name: "Gespeicherte Spots" }).click();
+    await expect(sheet.getByRole("heading", { name: "Gespeicherte Spots" })).toBeVisible();
+
+    await sheet.getByRole("button", { name: "Menü" }).click();
+    await sheet.getByRole("button", { name: "Einstellungen" }).click();
+    await expect(sheet.getByRole("heading", { name: "Einstellungen" })).toBeVisible();
+    for (const name of ["Einheiten", "Darstellung", "Konto", "Deine Daten"]) {
+      await expect(sheet.getByRole("heading", { name, exact: true })).toBeVisible();
+    }
+    // Nothing "planned" any more, and no notifications without mail.
+    await expect(sheet.getByText("Geplant")).toHaveCount(0);
+    await expect(sheet.getByRole("heading", { name: "Benachrichtigungen" })).toHaveCount(0);
+    // The e-mail row opens its form.
+    const email = sheet.getByRole("button", { name: /E-Mail/ });
+    await expect(email).toHaveAttribute("aria-expanded", "false");
+    await email.click();
+    await expect(sheet.getByLabel("Neue E-Mail-Adresse")).toBeVisible();
+    // A link inside a page leaves the menu.
+    await sheet.getByRole("button", { name: "Menü" }).click();
+    await sheet.getByRole("button", { name: "Profil" }).click();
+    await sheet.getByRole("link", { name: "Reiseplaner" }).click();
+    await expect(page).toHaveURL(/\/konto\/reisen$/);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
   test("the sheet covers the screen; the tile runs nearly to its edges, rows aligned with it", async ({ page }) => {
@@ -115,7 +151,7 @@ test.describe("phone", () => {
     expect(390 - (tile.x + tile.width)).toBeLessThanOrEqual(14);
     expect(780 - (tile.y + tile.height)).toBeLessThanOrEqual(14);
     expect(tile.height).toBeGreaterThan(180);
-    const profile = await box(sheet.getByRole("link", { name: "Profil" }));
+    const profile = await box(sheet.getByRole("button", { name: "Profil" }));
     expect(Math.abs(profile.x - tile.x)).toBeLessThanOrEqual(1);
   });
 
@@ -141,18 +177,74 @@ test.describe("phone", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
-  test("signed out, the settings open with units, display and a way to sign in", async ({ page }) => {
+  test("unsaved changes in the panel: closing and stepping back ask first; dialogs sit above the menu", async ({ page }) => {
+    await account(page, LENA);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    await sheet.getByRole("button", { name: "Einstellungen" }).click();
+    await sheet.getByRole("button", { name: /Anzeigename/ }).click();
+    await sheet.getByLabel("Anzeigename").fill("Lena K.");
+
+    // The cross asks; "Abbrechen" keeps the menu and the typed name.
+    await page.getByRole("button", { name: "Menü schließen" }).click();
+    const ask = page.getByRole("dialog", { name: "Ungespeicherte Änderungen" });
+    await expect(ask).toBeVisible();
+    await ask.getByRole("button", { name: "Abbrechen" }).click();
+    await expect(ask).toHaveCount(0);
+    await expect(sheet.getByLabel("Anzeigename")).toHaveValue("Lena K.");
+
+    // Escape asks too.
+    await sheet.getByLabel("Anzeigename").press("Escape");
+    await expect(ask).toBeVisible();
+    await ask.getByRole("button", { name: "Abbrechen" }).click();
+
+    // "Menü" asks; discarding goes back to the rows.
+    await sheet.getByRole("button", { name: "Menü", exact: true }).click();
+    await ask.getByRole("button", { name: "Änderungen verwerfen" }).click();
+    await expect(sheet.getByRole("button", { name: "Profil" })).toBeVisible();
+
+    // Without changes nothing asks.
+    await page.getByRole("button", { name: "Menü schließen" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    // The delete dialog opens above the panel and takes input.
+    await openMenu(page);
+    await page.getByRole("dialog").getByRole("button", { name: "Einstellungen" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Konto löschen" }).click();
+    await page.getByLabel("Passwort zur Bestätigung").fill("secret");
+    await expect(page.getByLabel("Passwort zur Bestätigung")).toHaveValue("secret");
+  });
+
+  test("signed out, the settings open in the panel with units, display and a way to sign in", async ({ page }) => {
     await account(page, null);
     await page.goto("/");
     const sheet = await openMenu(page);
-    await sheet.getByRole("link", { name: "Einstellungen" }).click();
-    await expect(page).toHaveURL(/\/konto\/einstellungen$/);
-    await expect(page.getByRole("heading", { name: "Einstellungen" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Darstellung" })).toBeVisible();
-    await expect(page.getByRole("switch", { name: /aktivieren/ })).toBeVisible();
-    await expect(page.getByRole("button", { name: /Sprache/ })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Mehr mit Konto" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Anmelden", exact: true })).toHaveAttribute("href", "/anmelden?redirect=%2Fkonto%2Feinstellungen");
+    await sheet.getByRole("button", { name: "Einstellungen" }).click();
+    await expect(sheet.getByRole("heading", { name: "Einstellungen" })).toBeVisible();
+    await expect(sheet.getByRole("heading", { name: "Darstellung" })).toBeVisible();
+    await expect(sheet.getByRole("switch", { name: /aktivieren/ })).toBeVisible();
+    await expect(sheet.getByRole("group", { name: "Maße" }).getByRole("button", { name: "Metrisch" })).toHaveAttribute("aria-pressed", "true");
+    await expect(sheet.getByRole("heading", { name: "Mehr mit Konto" })).toBeVisible();
+    await expect(sheet.getByRole("link", { name: "Anmelden", exact: true })).toHaveAttribute("href", "/anmelden?redirect=%2F");
+  });
+
+  test("switching the language in the panel's settings opens them again in the new language", async ({ page }) => {
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    await sheet.getByRole("button", { name: "Einstellungen" }).click();
+    await sheet.getByRole("button", { name: /Sprache/ }).click();
+    await expect(page.getByRole("dialog").getByRole("heading", { name: "Settings" })).toBeVisible();
+  });
+
+  test("Imperial switches wave, temperature and distance at once", async ({ page }) => {
+    await page.goto("/konto/einstellungen");
+    const measures = page.getByRole("group", { name: "Maße" });
+    await measures.getByRole("button", { name: "Imperial" }).click();
+    await expect(measures.getByRole("button", { name: "Imperial" })).toHaveAttribute("aria-pressed", "true");
+    const stored = await page.evaluate(() => localStorage.getItem("swd.prefs") ?? "");
+    expect(stored).toContain("ft");
+    expect(stored).toContain("\"f\"");
+    expect(stored).toContain("mi");
   });
 
   test("signed out, suggesting a spot leads through sign-in", async ({ page }) => {
@@ -228,7 +320,7 @@ test.describe("desktop", () => {
     expect(s.height).toBe(800);
 
     const tile = await box(sheet.getByRole("link", { name: /Spot vorschlagen/ }));
-    const profile = await box(sheet.getByRole("link", { name: "Profil" }));
+    const profile = await box(sheet.getByRole("button", { name: "Profil" }));
     expect(tile.x - s.x).toBeLessThanOrEqual(14);
     // As much margin on the right as on the left, scrollbar gutter or not.
     const gutter = await page.evaluate(() => window.innerWidth - document.documentElement.clientWidth);
