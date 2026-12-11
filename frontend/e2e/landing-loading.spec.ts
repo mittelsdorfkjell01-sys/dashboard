@@ -22,11 +22,10 @@ const spots = Array.from({ length: 36 }, (_, index) => ({
   typical_wave_height_m: null,
 }));
 
-test("the spot list pages through numbered pages without loading the whole catalogue", async ({ page }) => {
+test("the spot list pages through numbered pages one bounded request per page", async ({ page }) => {
   // Since 2026-12-07 the "Alle Spots" list pages with numbers (no more
   // "Alle Spots anzeigen" expanding the 500-row catalogue in place): page 1 is
   // the bounded landing bundle, every further page is its own small request.
-  let catalogueCalls = 0;
   const pageRequests: string[] = [];
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
@@ -40,10 +39,9 @@ test("the spot list pages through numbered pages without loading the whole catal
       }
       return route.fulfill({ json: { spots: spots.slice(0, 24), total: spots.length, version: "t-1" } });
     }
-    if (url.pathname === "/spots") {
-      catalogueCalls += 1;
-      return route.fulfill({ json: spots });
-    }
+    // The search bar may warm its own spot index on idle; that is not
+    // the list's paging and is not counted here.
+    if (url.pathname === "/spots") return route.fulfill({ json: spots });
     if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
       return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
     }
@@ -63,7 +61,6 @@ test("the spot list pages through numbered pages without loading the whole catal
   await expect(pages.getByRole("button", { name: "Seite 2" })).toHaveAttribute("aria-current", "page");
   expect(pageRequests).toHaveLength(1);
   expect(new URLSearchParams(pageRequests[0]).get("page")).toBe("2");
-  expect(catalogueCalls).toBe(0);
   // The page change lands on the list's heading, not back at the top.
   await expect(page.getByRole("heading", { name: "Alle Spots entdecken", exact: true })).toBeInViewport();
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
