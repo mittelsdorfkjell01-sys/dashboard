@@ -1,35 +1,20 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /**
- * The burger menu (a panel at the burger since 2026-12-06):
- *  • it opens right under the burger, a little wider than the old dropdown,
- *    and the burger turns into a cross; the cross, Escape or a tap outside
- *    close it,
- *  • the lower edge of its photo head shows who you are — name and sports — or a
- *    welcome with sign-in,
- *  • its rows: Favoriten, Besuchte Spots, Reiseplaner, Mein Setup (signed
- *    in), Daten & Fragen, Kontakt, Einstellungen (everyone; signed out the
- *    units) — no search, no wind map; Spot
- *    vorschlagen is a larger tile above the switches,
- *  • dark mode and language stay at the foot and keep their place when the
- *    language changes,
- *  • its switches stretch over (leading edge first).
+ * The burger menu (redesign 2026-12-10):
+ *  • on phones a sheet that rises from the bottom over the whole screen; from
+ *    640px a panel over the right half that grows out of the burger,
+ *  • the burger turns into a cross in its own place; the cross, Escape or a
+ *    tap outside close it,
+ *  • large rows: Profil, Mein Setup, Gespeicherte Spots (signed in),
+ *    Einstellungen last (everyone); signed out a sign-in row instead,
+ *  • small links at the foot: Kontakt, Daten & Fragen, Fehler melden,
+ *  • a photo tile to suggest a spot, nearly to the panel's edges, with the
+ *    rows aligned to its left edge,
+ *  • dark mode and language live in the settings now, not in the menu.
  */
 
 const OPEN = /Kontomenü/;
-
-const rowTops = (sheet: Locator) =>
-  sheet.evaluate((el) => {
-    // Relative to the panel: it hangs from the header, which may settle
-    // anew when the language changes; the rows inside must not move.
-    const top = el.getBoundingClientRect().y;
-    const tops: Record<string, number> = {};
-    el.querySelectorAll("button, a, input").forEach((node) => {
-      const label = (node.textContent || "").trim().slice(0, 20) || node.tagName;
-      tops[label] = Math.round(node.getBoundingClientRect().y - top);
-    });
-    return tops;
-  });
 
 /** Answer the account API as a signed-in rider, or signed out with null.
  *  Match the API path only: a glob like `**\/account/**` also catches the dev
@@ -64,189 +49,301 @@ const LENA = {
   preferences: { sports: ["kitesurf", "wing"] },
 };
 
-test.beforeEach(async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 780 });
-});
+const box = async (l: Locator) => (await l.boundingBox())!;
 
-test("the menu rows keep their place when the language changes", async ({ page }) => {
-  await page.goto("/");
+async function openMenu(page: Page) {
   await page.getByRole("button", { name: OPEN }).first().click();
   const sheet = page.getByRole("dialog");
   await expect(sheet).toHaveAttribute("data-shown", "true");
-  // Measure once it has settled (it scales in from 97% over 150ms).
-  await page.waitForTimeout(250);
-
-  const german = await rowTops(sheet);
-  await sheet.getByRole("button", { name: /Sprache/ }).click();
-  await expect(sheet.getByRole("link", { name: "Sign in" })).toBeVisible();
-  // The language lives in the URL, so the menu opens anew on the English
-  // page; measure once that has settled too.
-  await expect(sheet).toHaveAttribute("data-shown", "true");
-  await page.waitForTimeout(250);
-  const english = await rowTops(sheet);
-
-  expect(english["Darkmode"]).toBe(german["Darkmode"]);
-  expect(english["LanguageEN"]).toBe(german["SpracheDE"]);
-  expect(english["Sign in"]).toBe(german["Anmelden"]);
-});
-
-test("signed out: welcome and sign-in on the photo, the open rows, the spot tile, switches at the foot", async ({ page }) => {
-  await account(page, null);
-  await page.goto("/");
-  await page.getByRole("button", { name: OPEN }).first().click();
-  const sheet = page.getByRole("dialog");
-  await expect(sheet.getByText("Willkommen")).toBeVisible();
-
-  const box = async (l: Locator) => (await l.boundingBox())!;
-  const signIn = await box(sheet.getByRole("link", { name: "Anmelden" }));
-  const help = await box(sheet.getByRole("link", { name: "Daten & Fragen" }));
-  const contact = await box(sheet.getByRole("link", { name: "Kontakt" }));
-  const suggest = await box(sheet.getByRole("link", { name: "Spot vorschlagen" }));
-  const darkmode = await box(sheet.getByRole("switch").first());
-  for (const [upper, lower] of [[signIn, help], [help, contact], [contact, suggest], [suggest, darkmode]]) {
-    expect(upper.y).toBeLessThan(lower.y);
-  }
-  // The spot tile is taller than a row.
-  expect(suggest.height).toBeGreaterThan(contact.height + 10);
-
-  // Gone since 2026-11-27: the search, the wind map, the account rows.
-  await expect(sheet.getByRole("searchbox")).toHaveCount(0);
-  for (const name of ["Windkarte", "Favoriten", "Besuchte Spots", "Reiseplaner", "Mein Setup"]) {
-    await expect(sheet.getByRole("link", { name, exact: true })).toHaveCount(0);
-  }
-  // Each row carries its line symbol.
-  await expect(sheet.locator("nav a svg")).toHaveCount(3);
-  await expect(sheet.getByRole("link", { name: "Einstellungen" })).toBeVisible();
-});
-
-test("signed in: name and sports in the photo head, the rider's own rows first", async ({ page }) => {
-  await account(page, LENA);
-  await page.goto("/");
-  await page.getByRole("button", { name: OPEN }).first().click();
-  const sheet = page.getByRole("dialog");
-  const head = sheet.getByRole("link", { name: /Lena Kraus/ });
-  await expect(head).toBeVisible();
-  await expect(head).toContainText("Kitesurfen");
-  await expect(head).toHaveAttribute("href", "/konto/profil");
-  // At the lower edge of the photo, below the panel's top.
-  expect((await head.boundingBox())!.y).toBeGreaterThan((await sheet.boundingBox())!.y + 30);
-
-  const names = (await sheet.locator("nav a").allInnerTexts()).map((name) => name.trim());
-  expect(names).toEqual(["Mein Setup", "Favoriten", "Besuchte Spots", "Einstellungen", "Reiseplaner", "Daten & Fragen", "Kontakt"]);
-  await expect(sheet.getByRole("link", { name: "Einstellungen" })).toHaveAttribute("href", "/konto/einstellungen");
-  // No sign-in and no sign-out row: signing out lives in the settings.
-  await expect(sheet.getByRole("link", { name: "Anmelden" })).toHaveCount(0);
-  await expect(sheet.getByRole("button", { name: "Abmelden" })).toHaveCount(0);
-});
-
-test("the menu opens at the burger, which turns into a cross; cross, Escape and a tap outside close it", async ({ page }) => {
-  await page.goto("/");
-  const burger = page.getByRole("button", { name: OPEN }).first();
-  const burgerBox = (await burger.boundingBox())!;
-  await burger.click();
-  const sheet = page.getByRole("dialog");
-  await expect(sheet).toBeVisible();
-  const box = (await sheet.boundingBox())!;
-  // Right under the burger, not the whole page: 12px clear of both screen
-  // edges, its right edge at or right of the burger's.
-  expect(box.y).toBeGreaterThan(burgerBox.y + burgerBox.height - 1);
-  expect(box.x).toBeGreaterThanOrEqual(11);
-  expect(box.x + box.width).toBeLessThanOrEqual(390 - 11);
-  expect(box.x + box.width).toBeGreaterThanOrEqual(burgerBox.x + burgerBox.width - 1);
-  expect(box.width).toBeGreaterThan(330);
-
-  // The burger is now the cross.
-  const cross = page.getByRole("button", { name: "Menü schließen" });
-  await expect(cross).toHaveAttribute("aria-expanded", "true");
-  await expect(cross.locator('[data-open="true"]')).toHaveCount(1);
-  await cross.click();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: OPEN }).first().locator('[data-open="false"]')).toHaveCount(1);
-
-  await page.getByRole("button", { name: OPEN }).first().click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-
-  await page.getByRole("button", { name: OPEN }).first().click();
-  await expect(page.getByRole("dialog")).toBeVisible();
-  await page.mouse.click(20, 700);
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-});
-
-test("signed out, the settings open with the units and a way to sign in", async ({ page }) => {
-  await account(page, null);
-  await page.goto("/");
-  await page.getByRole("button", { name: OPEN }).first().click();
-  await page.getByRole("dialog").getByRole("link", { name: "Einstellungen" }).click();
-  await expect(page).toHaveURL(/\/konto\/einstellungen$/);
-  await expect(page.getByRole("heading", { name: "Einstellungen" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Mehr mit Konto" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Anmelden", exact: true })).toHaveAttribute("href", "/anmelden?redirect=%2Fkonto%2Feinstellungen");
-});
-
-test("signed out, suggesting a spot leads through sign-in", async ({ page }) => {
-  await account(page, null);
-  await page.goto("/");
-  await page.getByRole("button", { name: OPEN }).first().click();
-  await page.getByRole("dialog").getByRole("link", { name: "Spot vorschlagen" }).click();
-  await expect(page).toHaveURL(/\/anmelden\?redirect=%2Fkonto%2Fspots/);
-});
-
-// Help and contact lead back into the menu.
-for (const [name, path] of [["Daten & Fragen", "/fragen"], ["Kontakt", "/kontakt"]] as const) {
-  test(`${name} opened from the menu comes back into the menu`, async ({ page }) => {
-    await page.goto("/");
-    await page.getByRole("button", { name: OPEN }).first().click();
-    await page.getByRole("dialog").getByRole("link", { name }).click();
-    await expect(page).toHaveURL(new RegExp(`${path}$`));
-
-    await page.getByRole("button", { name: "Zurück" }).first().click();
-    await expect(page).not.toHaveURL(new RegExp(path));
-    await expect(page.getByRole("dialog").getByRole("link", { name: "Kontakt" })).toBeVisible();
-  });
+  // Let it settle (the sheet rises over 520ms, the panel grows over 560ms).
+  await page.waitForTimeout(700);
+  return sheet;
 }
+
+test.describe("phone", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 780 });
+  });
+
+  test("signed out: sign-in and settings, the small links, the spot tile; no switches", async ({ page }) => {
+    await account(page, null);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+
+    const signIn = await box(sheet.getByRole("link", { name: "Anmelden" }));
+    const settings = await box(sheet.getByRole("button", { name: "Einstellungen" }));
+    const contact = await box(sheet.getByRole("link", { name: "Kontakt" }));
+    const suggest = await box(sheet.getByRole("link", { name: /Spot vorschlagen/ }));
+    for (const [upper, lower] of [[signIn, settings], [settings, contact], [contact, suggest]]) {
+      expect(upper.y).toBeLessThan(lower.y);
+    }
+    await expect(sheet.getByRole("link", { name: "Daten & Fragen" })).toBeVisible();
+    await expect(sheet.getByRole("link", { name: "Fehler melden" })).toBeVisible();
+    // The account rows need an account.
+    for (const name of ["Profil", "Mein Setup", "Gespeicherte Spots"]) {
+      await expect(sheet.getByRole("button", { name, exact: true })).toHaveCount(0);
+    }
+    // Dark mode and language moved to the settings.
+    await expect(sheet.getByRole("switch")).toHaveCount(0);
+  });
+
+  test("signed in: the rows in order, settings last; visited spots only in the profile", async ({ page }) => {
+    await account(page, LENA);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    const rows = sheet.getByRole("navigation").first().getByRole("button");
+    expect((await rows.allInnerTexts()).map((n) => n.trim())).toEqual(["Profil", "Mein Setup", "Gespeicherte Spots", "Einstellungen"]);
+    for (const name of ["Besuchte Spots", "Reiseplaner", "Anmelden"]) {
+      await expect(sheet.getByRole("link", { name, exact: true })).toHaveCount(0);
+    }
+  });
+
+  test("the pages open inside the panel, and \"Menü\" leads back to the rows", async ({ page }) => {
+    await account(page, LENA);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+
+    await sheet.getByRole("button", { name: "Profil" }).click();
+    await expect(sheet.getByRole("heading", { name: "Lena Kraus" })).toBeVisible();
+    // Visited spots live in the profile now.
+    await expect(sheet.getByRole("heading", { name: "Besuchte Spots" })).toBeVisible();
+    await expect(sheet.getByRole("link", { name: "Reiseplaner" })).toHaveAttribute("href", "/konto/reisen");
+    await expect(page).toHaveURL(/\/$/);
+
+    await sheet.getByRole("button", { name: "Menü" }).click();
+    await sheet.getByRole("button", { name: "Gespeicherte Spots" }).click();
+    await expect(sheet.getByRole("heading", { name: "Gespeicherte Spots" })).toBeVisible();
+
+    await sheet.getByRole("button", { name: "Menü" }).click();
+    await sheet.getByRole("button", { name: "Einstellungen" }).click();
+    await expect(sheet.getByRole("heading", { name: "Einstellungen" })).toBeVisible();
+    for (const name of ["Einheiten", "Darstellung", "Konto", "Deine Daten"]) {
+      await expect(sheet.getByRole("heading", { name, exact: true })).toBeVisible();
+    }
+    // Nothing "planned" any more, and no notifications without mail.
+    await expect(sheet.getByText("Geplant")).toHaveCount(0);
+    await expect(sheet.getByRole("heading", { name: "Benachrichtigungen" })).toHaveCount(0);
+    // The e-mail row opens its form.
+    const email = sheet.getByRole("button", { name: /E-Mail/ });
+    await expect(email).toHaveAttribute("aria-expanded", "false");
+    await email.click();
+    await expect(sheet.getByLabel("Neue E-Mail-Adresse")).toBeVisible();
+    // A link inside a page leaves the menu.
+    await sheet.getByRole("button", { name: "Menü" }).click();
+    await sheet.getByRole("button", { name: "Profil" }).click();
+    await sheet.getByRole("link", { name: "Reiseplaner" }).click();
+    await expect(page).toHaveURL(/\/konto\/reisen$/);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("the sheet covers the screen; the tile runs nearly to its edges, rows aligned with it", async ({ page }) => {
+    await account(page, LENA);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    const s = await box(sheet);
+    expect(s.x).toBe(0);
+    expect(s.y).toBe(0);
+    expect(s.width).toBe(390);
+    expect(s.height).toBe(780);
+
+    const tile = await box(sheet.getByRole("link", { name: /Spot vorschlagen/ }));
+    expect(tile.x).toBeLessThanOrEqual(14);
+    expect(390 - (tile.x + tile.width)).toBeLessThanOrEqual(14);
+    expect(780 - (tile.y + tile.height)).toBeLessThanOrEqual(14);
+    expect(tile.height).toBeGreaterThan(180);
+    const profile = await box(sheet.getByRole("button", { name: "Profil" }));
+    expect(Math.abs(profile.x - tile.x)).toBeLessThanOrEqual(1);
+  });
+
+  test("the burger turns into a cross in its place; cross, Escape and a tap outside close it", async ({ page }) => {
+    await page.goto("/");
+    const burger = page.getByRole("button", { name: OPEN }).first();
+    const burgerGlyph = await box(burger.locator("svg").first());
+    await openMenu(page);
+
+    const cross = page.getByRole("button", { name: "Menü schließen" });
+    await expect(cross).toHaveAttribute("aria-expanded", "true");
+    await expect(cross.locator('[data-open="true"]')).toHaveCount(1);
+    const crossGlyph = await box(cross.locator("svg"));
+    expect(Math.abs(crossGlyph.x - burgerGlyph.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(crossGlyph.y - burgerGlyph.y)).toBeLessThanOrEqual(1);
+
+    await cross.click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(burger.locator('[data-open="false"]')).toHaveCount(1);
+
+    await openMenu(page);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("unsaved changes in the panel: closing and stepping back ask first; dialogs sit above the menu", async ({ page }) => {
+    await account(page, LENA);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    await sheet.getByRole("button", { name: "Einstellungen" }).click();
+    await sheet.getByRole("button", { name: /Anzeigename/ }).click();
+    await sheet.getByLabel("Anzeigename").fill("Lena K.");
+
+    // The cross asks; "Abbrechen" keeps the menu and the typed name.
+    await page.getByRole("button", { name: "Menü schließen" }).click();
+    const ask = page.getByRole("dialog", { name: "Ungespeicherte Änderungen" });
+    await expect(ask).toBeVisible();
+    await ask.getByRole("button", { name: "Abbrechen" }).click();
+    await expect(ask).toHaveCount(0);
+    await expect(sheet.getByLabel("Anzeigename")).toHaveValue("Lena K.");
+
+    // Escape asks too.
+    await sheet.getByLabel("Anzeigename").press("Escape");
+    await expect(ask).toBeVisible();
+    await ask.getByRole("button", { name: "Abbrechen" }).click();
+
+    // "Menü" asks; discarding goes back to the rows.
+    await sheet.getByRole("button", { name: "Menü", exact: true }).click();
+    await ask.getByRole("button", { name: "Änderungen verwerfen" }).click();
+    await expect(sheet.getByRole("button", { name: "Profil" })).toBeVisible();
+
+    // Without changes nothing asks.
+    await page.getByRole("button", { name: "Menü schließen" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+
+    // The delete dialog opens above the panel and takes input.
+    await openMenu(page);
+    await page.getByRole("dialog").getByRole("button", { name: "Einstellungen" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Konto löschen" }).click();
+    await page.getByLabel("Passwort zur Bestätigung").fill("secret");
+    await expect(page.getByLabel("Passwort zur Bestätigung")).toHaveValue("secret");
+  });
+
+  test("signed out, the settings open in the panel with units, display and a way to sign in", async ({ page }) => {
+    await account(page, null);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    await sheet.getByRole("button", { name: "Einstellungen" }).click();
+    await expect(sheet.getByRole("heading", { name: "Einstellungen" })).toBeVisible();
+    await expect(sheet.getByRole("heading", { name: "Darstellung" })).toBeVisible();
+    await expect(sheet.getByRole("switch", { name: /aktivieren/ })).toBeVisible();
+    await expect(sheet.getByRole("group", { name: "Maße" }).getByRole("button", { name: "Metrisch" })).toHaveAttribute("aria-pressed", "true");
+    await expect(sheet.getByRole("heading", { name: "Mehr mit Konto" })).toBeVisible();
+    await expect(sheet.getByRole("link", { name: "Anmelden", exact: true })).toHaveAttribute("href", "/anmelden?redirect=%2F");
+  });
+
+  test("switching the language in the panel's settings opens them again in the new language", async ({ page }) => {
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    await sheet.getByRole("button", { name: "Einstellungen" }).click();
+    await sheet.getByRole("button", { name: /Sprache/ }).click();
+    await expect(page.getByRole("dialog").getByRole("heading", { name: "Settings" })).toBeVisible();
+  });
+
+  test("Imperial switches wave, temperature and distance at once", async ({ page }) => {
+    await page.goto("/konto/einstellungen");
+    const measures = page.getByRole("group", { name: "Maße" });
+    await measures.getByRole("button", { name: "Imperial" }).click();
+    await expect(measures.getByRole("button", { name: "Imperial" })).toHaveAttribute("aria-pressed", "true");
+    const stored = await page.evaluate(() => localStorage.getItem("swd.prefs") ?? "");
+    expect(stored).toContain("ft");
+    expect(stored).toContain("\"f\"");
+    expect(stored).toContain("mi");
+  });
+
+  test("signed out, suggesting a spot leads through sign-in", async ({ page }) => {
+    await account(page, null);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    await sheet.getByRole("link", { name: /Spot vorschlagen/ }).click();
+    await expect(page).toHaveURL(/\/anmelden\?redirect=%2Fkonto%2Fspots/);
+  });
+
+  // Help and contact lead back into the menu.
+  for (const [name, path] of [["Daten & Fragen", "/fragen"], ["Kontakt", "/kontakt"]] as const) {
+    test(`${name} opened from the menu comes back into the menu`, async ({ page }) => {
+      await page.goto("/");
+      const sheet = await openMenu(page);
+      await sheet.getByRole("link", { name }).click();
+      await expect(page).toHaveURL(new RegExp(`${path}$`));
+
+      await page.getByRole("button", { name: "Zurück" }).first().click();
+      await expect(page).not.toHaveURL(new RegExp(path));
+      await expect(page.getByRole("dialog").getByRole("link", { name: "Kontakt" })).toBeVisible();
+    });
+  }
+
+  test("the settings' switch thumb stretches over: leading edge first, trailing edge after", async ({ page }) => {
+    await page.goto("/konto/einstellungen");
+    const row = page.getByRole("switch", { name: /aktivieren/ });
+    await expect(row).toBeVisible();
+    const thumb = row.locator('[data-part="switch-thumb"]');
+    const fill = row.locator('[data-part="switch-fill"]');
+
+    // 2026-11-25 "Dehnen": both edges move on the house curve, one 70 ms late.
+    const transition = await thumb.evaluate((el) => getComputedStyle(el).transitionDelay);
+    expect(transition).toContain("0.07s");
+
+    const width = () => thumb.evaluate((el) => el.getBoundingClientRect().width);
+    const left = () => thumb.evaluate((el) => el.getBoundingClientRect().left);
+    const resting = await width();
+    const startLeft = await left();
+    const widest = thumb.evaluate((el) => new Promise<number>((resolve) => {
+      let max = 0;
+      const start = performance.now();
+      const step = () => {
+        max = Math.max(max, el.getBoundingClientRect().width);
+        if (performance.now() - start < 450) requestAnimationFrame(step); else resolve(max);
+      };
+      requestAnimationFrame(step);
+    }));
+    await row.click();
+    expect(await widest).toBeGreaterThan(resting + 2);
+    await page.waitForTimeout(200);
+    expect((await left()) - startLeft).toBeGreaterThan(20);
+    expect(await width()).toBeCloseTo(resting, 0);
+    const fillScale = await fill.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
+    expect(fillScale).toBeCloseTo(1, 2);
+  });
+});
+
+test.describe("desktop", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+  });
+
+  test("the panel covers the right half; nothing shows before it opens; a click outside closes it", async ({ page }) => {
+    await account(page, LENA);
+    await page.goto("/");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    const sheet = await openMenu(page);
+    const s = await box(sheet);
+    expect(s.x).toBeGreaterThanOrEqual(639);
+    expect(s.x).toBeLessThanOrEqual(641);
+    expect(s.x + s.width).toBe(1280);
+    expect(s.height).toBe(800);
+
+    const tile = await box(sheet.getByRole("link", { name: /Spot vorschlagen/ }));
+    const profile = await box(sheet.getByRole("button", { name: "Profil" }));
+    expect(tile.x - s.x).toBeLessThanOrEqual(14);
+    // As much margin on the right as on the left, scrollbar gutter or not.
+    const gutter = await page.evaluate(() => window.innerWidth - document.documentElement.clientWidth);
+    expect(Math.abs((s.x + s.width - gutter - (tile.x + tile.width)) - (tile.x - s.x))).toBeLessThanOrEqual(1);
+    expect(Math.abs(profile.x - tile.x)).toBeLessThanOrEqual(1);
+
+    await page.mouse.click(200, 700);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  });
+
+  test("the landing search keeps its place while the menu is open", async ({ page }) => {
+    await page.goto("/");
+    const search = page.getByText("Jetzt suchen").filter({ visible: true }).first();
+    await expect(search).toBeVisible();
+    const before = await box(search);
+    await openMenu(page);
+    const after = await box(search);
+    expect(after.x).toBeCloseTo(before.x, 0);
+    expect(after.y).toBeCloseTo(before.y, 0);
+  });
+});
 
 test("the sign-in page and the footer still link the Impressum", async ({ page }) => {
   await page.goto("/anmelden");
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "Impressum" })).toBeVisible();
-});
-
-test("the switch thumb stretches over: leading edge first, trailing edge after", async ({ page }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: OPEN }).first().click();
-  // The panel fades in (150ms); press once it is in place.
-  await expect(page.getByRole("dialog")).toHaveAttribute("data-shown", "true");
-  await page.waitForTimeout(200);
-  const row = page.getByRole("dialog").getByRole("switch").first();
-  const thumb = row.locator('[data-part="switch-thumb"]');
-  const fill = row.locator('[data-part="switch-fill"]');
-
-  // 2026-11-25 "Dehnen": both edges move on the house curve, one 70 ms late.
-  const transition = await thumb.evaluate((el) => getComputedStyle(el).transitionDelay);
-  expect(transition).toContain("0.07s");
-
-  const width = () => thumb.evaluate((el) => el.getBoundingClientRect().width);
-  const left = () => thumb.evaluate((el) => el.getBoundingClientRect().left);
-  const resting = await width();
-  const startLeft = await left();
-  // Sample the thumb every frame while it travels: somewhere mid-travel it
-  // is longer than at rest (the leading edge is ahead of the trailing one).
-  const widest = thumb.evaluate((el) => new Promise<number>((resolve) => {
-    let max = 0;
-    const start = performance.now();
-    const step = () => {
-      max = Math.max(max, el.getBoundingClientRect().width);
-      if (performance.now() - start < 450) requestAnimationFrame(step); else resolve(max);
-    };
-    requestAnimationFrame(step);
-  }));
-  await row.click();
-  expect(await widest).toBeGreaterThan(resting + 2);
-  // And it lands on the other side at its resting size.
-  await page.waitForTimeout(200);
-  expect((await left()) - startLeft).toBeGreaterThan(20);
-  expect(await width()).toBeCloseTo(resting, 0);
-  const fillScale = await fill.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
-  expect(fillScale).toBeCloseTo(1, 2);
 });
