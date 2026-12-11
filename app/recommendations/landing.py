@@ -259,9 +259,9 @@ def _compute_windows(
         good: dict[int, DayResult] = {}
         for index, day in enumerate(days):
             results = [
-                result
+                found
                 for sport in spot_sports
-                if (result := day_result(day, sport, editorial, params[sport])) is not None
+                if (found := day_result(day, sport, editorial, params[sport])) is not None
             ]
             if results:
                 good[index] = max(results, key=lambda item: (item.strength, item.hours))
