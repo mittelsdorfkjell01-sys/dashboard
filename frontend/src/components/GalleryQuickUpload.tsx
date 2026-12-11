@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from "re
 import { createPortal } from "react-dom";
 import { ApiError, getImageLicense, uploadSpotImage } from "../lib/api";
 import { compressImageForUpload } from "../lib/imageCompress";
+import { IMAGE_ACCEPT, normalizeImageFile } from "../lib/imageNormalize";
 import { CloseIcon } from "../lib/icons";
 import { Button } from "./ui";
 import Checkbox from "./ui/Checkbox";
@@ -33,6 +34,9 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
   const [terms, setTerms] = useState<{ version: string; terms: string } | null>(null);
   const [showTerms, setShowTerms] = useState(false);
   const [website, setWebsite] = useState(""); // honeypot
+  // The picked photo couldn't be decoded/converted (e.g. HEIC in a browser
+  // without a decoder) — keep the sheet open with the reason, block upload.
+  const [unreadable, setUnreadable] = useState(false);
 
   useImperativeHandle(ref, () => ({ openPicker: () => inputRef.current?.click() }), []);
   useEffect(() => {
@@ -48,6 +52,7 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
     setAccepted(false);
     setError(null);
     setNotice(null);
+    setUnreadable(false);
     // Let the same file be re-picked after a cancel (Chrome keeps the value).
     if (inputRef.current) inputRef.current.value = "";
   };
@@ -95,9 +100,20 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
       <input
         ref={inputRef}
         type="file"
-        accept="image/jpeg,image/png,image/webp"
+        accept={IMAGE_ACCEPT}
         className="hidden"
-        onChange={(e) => setPicked(e.target.files?.[0] ?? null)}
+        onChange={async (e) => {
+          const picked = e.target.files?.[0] ?? null;
+          if (!picked) return setPicked(null);
+          // iPhone HEIC / AVIF → JPEG so the preview renders and the server accepts it.
+          try {
+            setPicked(await normalizeImageFile(picked));
+          } catch {
+            setPicked(picked);
+            setUnreadable(true);
+            setError(t("quickUpload.unreadable"));
+          }
+        }}
       />
       {file && (
           <div
@@ -172,7 +188,7 @@ export const GalleryQuickUpload = forwardRef<GalleryQuickUploadHandle, {
                 >
                   {t("quickUpload.cancel")}
                 </button>
-                <Button type="button" onClick={submit} disabled={busy || !accepted}>
+                <Button type="button" onClick={submit} disabled={busy || !accepted || unreadable}>
                   {busy ? "Hochladen…" : "Hochladen"}
                 </Button>
               </div>

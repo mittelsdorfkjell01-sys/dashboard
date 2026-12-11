@@ -634,6 +634,7 @@ export const en = {
   quickUpload: {
     queued: "Thank you! Your image is awaiting approval.",
     failed: "Upload failed.",
+    unreadable: "This image can't be read. Please save it as JPG and choose it again.",
     add: "Add image",
     rightsPrefix: "I hold the rights to this image and confirm the",
     rightsLink: "rights and consent statement",
