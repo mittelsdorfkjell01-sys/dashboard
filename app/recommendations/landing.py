@@ -15,9 +15,9 @@ rule to the persisted forecast (product decision 2026-12-11):
   tide window, night) still apply, so a blocked direction never counts.
 
 * ``now`` lists spots with a good day today or tomorrow (days 0–1);
-  ``next_week`` spots with at least one good day in days 2–9, without the
-  spots already shown for ``now`` (backfilled from those only if fewer than
-  ``NEXT_WEEK_MIN`` remain).
+  ``next_week`` spots with at least one good day in days 2–9. A spot may stand
+  in both rows, but only when it is good now *and* next week: each row reads
+  only its own days.
 
 * Both rows run strongest first: the best ``MIN_WINDOW_HOURS`` window of a
   good day, measured against the rule's own threshold (wind kt / 13 kn, swell
@@ -69,7 +69,6 @@ MIN_WINDOW_HOURS = 3
 FORECAST_DAYS = 10
 NOW_DAYS = range(0, 2)
 NEXT_WEEK_DAYS = range(2, 10)
-NEXT_WEEK_MIN = 5
 
 # Gate reasons that block a qualifying hour. Strength reasons are left out on
 # purpose: the thresholds above replace the sport's scoring band here.
@@ -352,18 +351,14 @@ def select_ids(
     surface: RecommendationSurface,
     limit: int,
 ) -> list[uuid.UUID]:
-    """The ordered spot ids of one row (pure; the caching wrapper is below)."""
-    now_ids = rank_for(windows, NOW_DAYS)[:limit]
-    if surface == RecommendationSurface.NOW:
-        return now_ids
-    week = rank_for(windows, NEXT_WEEK_DAYS)
-    shown = set(now_ids)
-    ids = [spot_id for spot_id in week if spot_id not in shown]
-    if len(ids) < min(limit, NEXT_WEEK_MIN):
-        # Too few fresh spots: fill up with the strongest repeats rather than
-        # showing a near-empty row.
-        ids += [spot_id for spot_id in week if spot_id in shown]
-    return ids[:limit]
+    """The ordered spot ids of one row (pure; the caching wrapper is below).
+
+    Each row ranks only its own days, so a spot good now but calm next week
+    never reaches the next-week row, and one good in both appears in both
+    (product decision 2026-12-11).
+    """
+    days = NOW_DAYS if surface == RecommendationSurface.NOW else NEXT_WEEK_DAYS
+    return rank_for(windows, days)[:limit]
 
 
 def threshold_spots(

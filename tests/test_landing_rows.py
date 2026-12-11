@@ -1,5 +1,6 @@
 """Landing rows "Aktuelle Topspots" / "Für nächste Woche vormerken": the
-published threshold rule, strongest-first order and next-week de-duplication."""
+published threshold rule, strongest-first order, and repeats only when a spot
+is good in both periods."""
 
 from __future__ import annotations
 
@@ -168,12 +169,12 @@ def landing_catalog(db, monkeypatch):
         spots.append(spot)
     db.commit()
     ids = [str(spot.id) for spot in spots]
-    # Now: spot 1 blows harder than spot 0. Later: spots 2 (16 kn) and 3
-    # (28 kn) are fresh, spots 0+1 repeat; spot 4 never qualifies.
+    # Now: spot 1 blows harder than spot 0, spot 4 too (30 kn) but only now.
+    # Later: spot 3 (28 kn) > spots 0+1 (20 kn) > spot 2 (16 kn).
     monkeypatch.setattr(
         "app.live.service.get_forecast_series",
         _forecast_for(
-            now_wind={ids[0]: 16, ids[1]: 24},
+            now_wind={ids[0]: 16, ids[1]: 24, ids[4]: 30},
             later_wind={ids[0]: 20, ids[1]: 20, ids[2]: 16, ids[3]: 28},
         ),
     )
@@ -198,17 +199,17 @@ def test_now_lists_qualifying_spots_strongest_first(landing_catalog):
     response = TestClient(app).get(
         "/recommendations", params={"sport": "wing", "surface": "now", "limit": 15},
     )
-    assert _ids(response, spots) == [str(spots[1].id), str(spots[0].id)]
+    assert _ids(response, spots) == [str(spots[4].id), str(spots[1].id), str(spots[0].id)]
 
 
-def test_next_week_lists_fresh_spots_strongest_first(landing_catalog):
+def test_next_week_repeats_only_spots_good_in_both_periods(landing_catalog):
     _region, spots = landing_catalog
     response = TestClient(app).get(
         "/recommendations", params={"sport": "wing", "surface": "next_week", "limit": 15},
     )
     week = _ids(response, spots)
-    # Fresh spots first, strongest first; with fewer than five fresh spots the
-    # row fills up with the repeats from "now". Spot 4 never qualifies.
-    assert week[:2] == [str(spots[3].id), str(spots[2].id)]
-    assert set(week[2:]) == {str(spots[0].id), str(spots[1].id)}
-    assert str(spots[4].id) not in week
+    # Spots 0+1 are good now and next week, so they stand in both rows, ranked
+    # with the rest strongest first. Spot 4 is good only now: not here.
+    assert week[0] == str(spots[3].id)
+    assert set(week[1:3]) == {str(spots[0].id), str(spots[1].id)}
+    assert week[3:] == [str(spots[2].id)]
