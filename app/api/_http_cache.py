@@ -27,12 +27,17 @@ PUBLIC_CACHE_CONTROL = (
 )
 
 # The landing catalogue is the first useful data on the public start page and
-# is identical for every visitor. Keep editorial freshness bounded to the same
-# five-minute edge window as other public spot data, but retain a last-known-
-# good copy for background revalidation. This prevents a dormant Vercel
-# function/DB connection from becoming a visitor's four-second loading state.
+# is identical for every visitor. The edge treats it as fresh for five minutes
+# and may then serve the last copy for up to a day while it revalidates in the
+# background (or while the function fails). On a quiet site the old 60 s stale
+# window had almost always lapsed, so a new visitor waited for a cold Python
+# start (~3-4 s). Decided 2026-12-11: a landing list up to a day old is
+# acceptable; spot detail pages keep the six-minute PUBLIC_CACHE_CONTROL bound,
+# so hazards and access notes there stay current.
 LANDING_CACHE_CONTROL = "public, max-age=300"
-LANDING_CDN_CACHE_CONTROL = "public, s-maxage=300, stale-while-revalidate=60"
+LANDING_CDN_CACHE_CONTROL = (
+    "public, s-maxage=300, stale-while-revalidate=86400, stale-if-error=86400"
+)
 
 # The featured ranking is deliberately stable for a UTC day. Keep it at the
 # edge for six hours and allow yesterday's result while Vercel refreshes it in

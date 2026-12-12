@@ -11,9 +11,12 @@ import datetime as dt
 import uuid
 
 import bcrypt
-import jwt
 
 from app.config import get_settings
+
+# PyJWT (and the cryptography backend it loads) is imported inside the token
+# functions: it costs ~0.2-0.3 s and a cold serverless start for public pages
+# never handles a token.
 
 _ALG = "HS256"
 _BCRYPT_MAX_BYTES = 72
@@ -36,6 +39,8 @@ def verify_password(password: str, password_hash: str) -> bool:
 
 
 def create_session_token(user_id: uuid.UUID, role: str, session_version: int = 0) -> str:
+    import jwt
+
     settings = get_settings()
     now = dt.datetime.now(dt.timezone.utc)
     payload = {
@@ -51,6 +56,8 @@ def create_session_token(user_id: uuid.UUID, role: str, session_version: int = 0
 
 def decode_session_token(token: str) -> dict:
     """Decode + verify signature/expiry. Raises ``jwt.PyJWTError`` on failure."""
+    import jwt
+
     payload = jwt.decode(token, get_settings().jwt_secret, algorithms=[_ALG])
     if payload.get("typ") != "admin":
         raise jwt.InvalidTokenError("not an admin session token")

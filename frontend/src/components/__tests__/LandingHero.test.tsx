@@ -94,6 +94,29 @@ describe("orderLandingHeroSlides", () => {
   });
 });
 
+describe("orderLandingHeroSlides with a seeded lead", () => {
+  const responsive = (id: string) =>
+    spot(id, {
+      hero: `https://images.unsplash.com/photo-${id}`,
+      heroDelivery: "hotlinked",
+      heroCredit: { provider: "unsplash" },
+    });
+
+  it("keeps the photo already on screen first when the live reel arrives", () => {
+    const live = ["a", "b", "c", "d"].map(responsive);
+    for (let seed = 0; seed < 16; seed += 1) {
+      const ordered = orderLandingHeroSlides(live, seed, "c");
+      expect(ordered[0].id).toBe("c");
+      expect(ordered.map((item) => item.id).sort()).toEqual(["a", "b", "c", "d"]);
+    }
+  });
+
+  it("falls back to the random order when the lead left the reel", () => {
+    const live = ["a", "b"].map(responsive);
+    expect(orderLandingHeroSlides(live, 7, "gone")).toEqual(orderLandingHeroSlides(live, 7));
+  });
+});
+
 describe("LandingHero before the catalogue arrives", () => {
   const selected = spot("selected", {
     name: "Gewählt",

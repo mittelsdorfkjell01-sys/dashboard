@@ -18,11 +18,13 @@ export const CARD_CDN_WIDTHS = [320, 480, 640, 960] as const;
 export const HOSTED_IMAGE_WIDTHS = [480, 768, 1280, 1920] as const;
 const RESPONSIVE_MARKER = "-responsive";
 
-/** Unsplash CDN parameters: width, quality, format, and never upscale. */
+/** Unsplash CDN parameters: width, quality, never upscale, and the best format
+ * the browser accepts (`auto=format`: AVIF/WebP, JPEG otherwise; a 640 px
+ * card measured 35 kB AVIF against 53 kB JPEG on 2026-12-11). */
 export function unsplashSized(url: string, width: number): string {
   const [base, hash] = url.split("#");
   const separator = base.includes("?") ? "&" : "?";
-  const sized = `${base}${separator}w=${width}&q=80&fm=jpg&fit=max`;
+  const sized = `${base}${separator}w=${width}&q=80&auto=format&fit=max`;
   return hash ? `${sized}#${hash}` : sized;
 }
 
@@ -38,14 +40,50 @@ export function hotlinkSrcSet(url: string, provider?: string | null): string | u
   return CDN_WIDTHS.map((width) => `${unsplashSized(url, width)} ${width}w`).join(", ");
 }
 
-/** Responsive srcset for a spot/region card rather than a full-bleed hero. */
+/** Wikimedia only renders thumbnails at fixed steps; other widths are refused
+ * (HTTP 400/429). These are the steps that fit a browse card. */
+export const WIKIMEDIA_CARD_WIDTHS = [330, 500, 960] as const;
+
+const WIKIMEDIA_THUMB = /^(https:\/\/(?:upload|thumb)\.wikimedia\.org\/.+\/thumb\/.+\/)(\d+)px-([^/]+)$/;
+
+/** Card srcset for a Commons thumbnail URL. Only steps no wider than the
+ * stored thumbnail are offered: that width is known to exist, so the original
+ * is at least as wide and no step can be refused as an upscale. */
+function wikimediaCardSrcSet(url: string): string | undefined {
+  const match = url.match(WIKIMEDIA_THUMB);
+  if (!match) return undefined;
+  const stored = Number(match[2]);
+  const widths = WIKIMEDIA_CARD_WIDTHS.filter((width) => width < stored);
+  if (widths.length === 0) return undefined;
+  return [
+    ...widths.map((width) => `${match[1]}${width}px-${match[3]} ${width}w`),
+    `${url} ${stored}w`,
+  ].join(", ");
+}
+
+/** Responsive srcset for a spot/region card rather than a full-bleed hero:
+ * Unsplash through its resizing CDN, Commons through its thumbnail steps (a
+ * card used to load the stored 960 px thumbnail, up to 220 kB). */
 export function cardHotlinkSrcSet(url: string): string | undefined {
+  let hostname: string;
   try {
-    if (new URL(url).hostname !== "images.unsplash.com") return undefined;
+    hostname = new URL(url).hostname;
   } catch {
     return undefined;
   }
-  return CARD_CDN_WIDTHS.map((width) => `${unsplashSized(url, width)} ${width}w`).join(", ");
+  if (hostname === "images.unsplash.com") {
+    return CARD_CDN_WIDTHS.map((width) => `${unsplashSized(url, width)} ${width}w`).join(", ");
+  }
+  return wikimediaCardSrcSet(url);
+}
+
+/** Whether a URL is served by Unsplash's resizing CDN. */
+export function isUnsplashUrl(url: string): boolean {
+  try {
+    return new URL(url).hostname === "images.unsplash.com";
+  } catch {
+    return false;
+  }
 }
 
 function hostedVariantWidths(url: string): readonly number[] | undefined {
