@@ -378,7 +378,7 @@ async function zoomTo(map: ReturnType<Page["getByRole"]>, target: number) {
   }
 }
 
-test("Spot-Karte öffnet als Luftbild mit bloßen Glyphen als Bedienelementen", async ({ page }) => {
+test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({ page }) => {
   const tiles = await mockMapTiles(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   const map = await openLocator(page);
@@ -399,10 +399,13 @@ test("Spot-Karte öffnet als Luftbild mit bloßen Glyphen als Bedienelementen", 
   // a 26px slate disc with the glyph of its sport.
   await expect(map.locator(".swd-locator-spot .swd-mark-selected")).toHaveCSS("width", "26px");
   await expect(map.locator(".swd-locator-spot .swd-mark-selected")).toHaveCSS("background-color", "rgb(47, 71, 90)");
-  // Controls are bare dark glyphs, not buttons with a surface.
+  // Dark glyphs on a white tile per group, with the map's own corner
+  // radius (2026-12-12: bare glyphs were lost on Luftbild).
   const zoomIn = map.getByRole("button", { name: "Vergrößern" });
   await expect(zoomIn).toHaveCSS("color", "rgb(26, 31, 36)");
-  await expect(zoomIn).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  const tile = map.locator(".swd-locator-controls").first();
+  await expect(tile).toHaveCSS("border-radius", "14px");
+  await expect(tile).toHaveCSS("background-color", "rgba(255, 255, 255, 0.94)");
 
   for (const control of [
     map.getByRole("button", { name: "Vergrößern" }),
@@ -419,7 +422,9 @@ test("Spot-Karte öffnet als Luftbild mit bloßen Glyphen als Bedienelementen", 
     .toHaveAttribute("href", /destination=54\.4%2C10\.2|daddr=54\.4%2C10\.2/);
 
   // Locked until clicked: page scroll is never hijacked.
-  await map.getByRole("button", { name: "Karte aktivieren" }).click();
+  // Off any pin: a tap on a pin (the spot sits in the middle) opens it at
+  // once (2026-12-12), so unlock on empty ground near the left edge.
+  await map.getByRole("button", { name: "Karte aktivieren" }).click({ position: { x: 24, y: 200 } });
   await expect(root).toHaveAttribute("data-map-active", "true");
   await expect(root).toHaveAttribute("data-lenis-prevent", "");
   await expect(map.locator(".maplibregl-canvas")).toBeFocused();
@@ -655,7 +660,9 @@ test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await expect(spotSheet).toHaveCSS("background-color", "rgb(26, 31, 36)");
   await expect(mapRoot).toHaveCSS("background-color", "rgb(42, 58, 68)");
-  await expect(zoomIn).toHaveCSS("color", glyph);
+  // The control tiles turn dark with the site theme (2026-12-12).
+  await expect(zoomIn).toHaveCSS("color", "rgb(232, 236, 239)");
+  expect(glyph).toBe("rgb(26, 31, 36)");
   await expect(dot).toHaveCSS("background-color", ring);
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
 

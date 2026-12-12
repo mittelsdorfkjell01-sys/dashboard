@@ -18,7 +18,7 @@ import { POI_LOAD_ZOOM, POI_META, poiTitle } from "./locator/poiMeta";
 import { layoutPois, type Box } from "./locator/poiLayout";
 import { LocationSheet, PickSheet, PoiSheet, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
-import { standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
+import { GLOBE_SKY, setGround, standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
 import { t } from "i18next";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
 import { useSiteTheme } from "../lib/theme";
@@ -123,8 +123,9 @@ export default function LocatorMap({
   const containerRef = useRef<HTMLDivElement>(null);
   const activationButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const controlsRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
-  const poiMarkersRef = useRef(new Map<string, { marker: maplibregl.Marker; element: HTMLButtonElement; poi: MapPoi }>());
+  const poiMarkersRef = useRef(new Map<string, { marker: maplibregl.Marker; element: HTMLButtonElement; poi: MapPoi; shown: boolean }>());
   const userMarkerRef = useRef<maplibregl.Marker | null>(null);
   const poiAbortRef = useRef<AbortController | null>(null);
   const poiRequestedRef = useRef(false);
@@ -314,12 +315,22 @@ export default function LocatorMap({
       }
     });
     map.on("zoom", updateZoomDataset);
+    // Placement depends on the zoom only: a pure pan moves every pin by the
+    // same offset, so it is laid out once the pan ends instead of on every
+    // frame (2026-12-12 — re-laying out 100+ pins per frame made panning
+    // stutter and pins blink in and out).
     let layoutFrame = 0;
+    let laidOutZoom = Number.NaN;
     const scheduleLayout = () => {
-      cancelAnimationFrame(layoutFrame);
-      layoutFrame = requestAnimationFrame(() => relayoutRef.current());
+      if (layoutFrame) return;
+      layoutFrame = requestAnimationFrame(() => {
+        layoutFrame = 0;
+        laidOutZoom = map.getZoom();
+        relayoutRef.current();
+      });
     };
-    map.on("move", scheduleLayout);
+    map.on("zoom", () => { if (Math.abs(map.getZoom() - laidOutZoom) > 0.02) scheduleLayout(); });
+    map.on("moveend", scheduleLayout);
     map.on("resize", scheduleLayout);
     updateZoomDataset();
 
@@ -336,7 +347,7 @@ export default function LocatorMap({
       // A tap on the spot always zooms in to it, as a real zoom (2026-11-28).
       map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), SPOT_TAP_ZOOM), duration: reducedMotion() ? 0 : 1400, essential: false });
     });
-    new maplibregl.Marker({ element: spotElement, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
+    new maplibregl.Marker({ element: spotElement, anchor: "center", subpixelPositioning: true }).setLngLat([lng, lat]).addTo(map);
 
     const poiMarkers = poiMarkersRef.current;
     const resizeObserver = new ResizeObserver(() => map.resize({ fromResize: true }));
@@ -367,6 +378,15 @@ export default function LocatorMap({
       left: spot.x - SPOT_DOT_SIZE / 2, right: spot.x + SPOT_DOT_SIZE / 2,
       top: spot.y - SPOT_DOT_SIZE / 2, bottom: spot.y + SPOT_DOT_SIZE / 2,
     }];
+    // Pins never hide under the control column (2026-12-12).
+    const controls = controlsRef.current?.getBoundingClientRect();
+    const canvasBox = canvas.getBoundingClientRect();
+    if (controls && controls.width > 0) {
+      reserved.push({
+        left: controls.left - canvasBox.left - 4, right: controls.right - canvasBox.left + 4,
+        top: controls.top - canvasBox.top - 4, bottom: controls.bottom - canvasBox.top + 4,
+      });
+    }
     if (userCoords) {
       const me = map.project([userCoords[1], userCoords[0]]);
       reserved.push({ left: me.x - 12, right: me.x + 12, top: me.y - 12, bottom: me.y + 12 });
@@ -379,15 +399,26 @@ export default function LocatorMap({
       }),
       { zoom: map.getZoom(), width, height, selectedId: selectedIdRef.current, reserved },
     );
-    for (const { element, poi } of entries) {
+    // Only the placed pins are on the map: MapLibre repositions every
+    // attached marker on each frame, hidden or not.
+    for (const entry of entries) {
+      const { element, poi, marker } = entry;
       const placement = placements.get(poi.id);
       const visible = Boolean(placement?.visible);
-      if (element.hidden === visible) {
+      if (entry.shown !== visible) {
+        entry.shown = visible;
         element.hidden = !visible;
-        if (visible) element.classList.add("is-entering");
+        if (visible) {
+          marker.addTo(map);
+          element.classList.add("is-entering");
+        } else {
+          marker.remove();
+        }
       }
-      element.classList.toggle("has-label", Boolean(placement?.label));
-      element.dataset.selected = poi.id === selectedIdRef.current ? "true" : "false";
+      const label = Boolean(placement?.label);
+      if (element.classList.contains("has-label") !== label) element.classList.toggle("has-label", label);
+      const selected = poi.id === selectedIdRef.current ? "true" : "false";
+      if (element.dataset.selected !== selected) element.dataset.selected = selected;
     }
     if (rootRef.current) rootRef.current.dataset.visiblePois = String([...placements.values()].filter((p) => p.visible).length);
   }, [lat, lng, userCoords]);
@@ -410,8 +441,8 @@ export default function LocatorMap({
         setSheet({ kind: "poi", id: poi.id });
       });
       element.addEventListener("animationend", () => element.classList.remove("is-entering"));
-      const marker = new maplibregl.Marker({ element, anchor: "center" }).setLngLat([poi.lon, poi.lat]).addTo(map);
-      markers.set(poi.id, { marker, element, poi });
+      const marker = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true }).setLngLat([poi.lon, poi.lat]);
+      markers.set(poi.id, { marker, element, poi, shown: false });
     }
     relayoutRef.current();
   }, [poiItems, ready]);
@@ -433,7 +464,7 @@ export default function LocatorMap({
       element.append(document.createElement("span"));
       element.setAttribute("role", "img");
       element.setAttribute("aria-label", "Dein Standort");
-      userMarkerRef.current = new maplibregl.Marker({ element, anchor: "center" });
+      userMarkerRef.current = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true });
     }
     userMarkerRef.current.setLngLat([userCoords[1], userCoords[0]]).addTo(map);
     relayoutRef.current();
@@ -514,8 +545,12 @@ export default function LocatorMap({
     if (!map || (next.ground === previous.ground && next.globe === previous.globe)) return;
     viewRef.current = next;
     setView(next);
-    map.setStyle(standardStyle(next, themeRef.current), { diff: false });
+    // A flip of layer visibility and projection: no new style, no reloaded
+    // tiles, the camera stays where it is (2026-12-12).
+    if (next.ground !== previous.ground) setGround(map, next.ground);
     if (next.globe === previous.globe) return;
+    map.setProjection({ type: next.globe ? "globe" : "mercator" });
+    map.setSky(next.globe ? GLOBE_SKY : {});
     const duration = reducedMotion() ? 0 : 1600;
     if (next.globe) {
       map.setMinZoom(GLOBE_ZOOM - 0.6);
@@ -678,9 +713,17 @@ export default function LocatorMap({
             ref={activationButtonRef}
             type="button"
             aria-label={small ? t("locator.openFullscreen") : t("locator.activate")}
-            onClick={() => {
+            onClick={(event) => {
+              // A tap that lands on a pin opens that pin at once, instead of
+              // only unlocking the map and needing a second tap (2026-12-12).
+              const pin = event.detail > 0
+                ? document.elementsFromPoint(event.clientX, event.clientY)
+                  .map((element) => element.closest<HTMLElement>(".swd-poi, .swd-locator-spot"))
+                  .find((element): element is HTMLElement => Boolean(element && rootRef.current?.contains(element)))
+                : undefined;
               activate();
-              if (!small) requestAnimationFrame(() => mapRef.current?.getCanvas().focus({ preventScroll: true }));
+              pin?.click();
+              if (!small && !pin) requestAnimationFrame(() => mapRef.current?.getCanvas().focus({ preventScroll: true }));
             }}
             className="absolute inset-0 z-map-overlay bg-transparent"
           />
@@ -699,8 +742,8 @@ export default function LocatorMap({
           </button>
         )}
 
-        <div className="absolute right-3 top-3 z-map-control flex flex-col items-end gap-2" style={topOffset}>
-          <div className="flex flex-col">
+        <div ref={controlsRef} className="absolute right-3 top-3 z-map-control flex flex-col items-end gap-2" style={topOffset}>
+          <div className="swd-locator-controls">
             <button type="button" aria-label={t("locator.zoomIn")} onClick={() => requestZoom(ZOOM_STEP)} className="swd-locator-control">
               <PlusGlyph />
             </button>
@@ -708,7 +751,7 @@ export default function LocatorMap({
               <PlusGlyph minus />
             </button>
           </div>
-          <div className="flex flex-col">
+          <div className="swd-locator-controls">
             <button
               type="button"
               aria-label={t("locator.yourLocation")}
@@ -735,6 +778,7 @@ export default function LocatorMap({
             </a>
           </div>
           <div ref={layersRef} className="relative">
+            <div className="swd-locator-controls">
             <button
               type="button"
               aria-label={t("locator.chooseLayer")}
@@ -745,6 +789,7 @@ export default function LocatorMap({
             >
               <LayersGlyph />
             </button>
+            </div>
             {layersOpen && (
               <div
                 id="swd-locator-layers"

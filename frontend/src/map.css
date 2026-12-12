@@ -164,8 +164,8 @@
   outline-offset: -5px;
 }
 
-/* Controls are bare glyphs in the house ink — no button surface, no shadow,
-   no glow (2026-11-18). White vanished on light land, so they take the dark
+/* Controls are glyphs in the house ink, on a tile since 2026-12-12 (below;
+   2026-11-18 to 12-12 bare, no surface, no shadow, no glow). White vanished on light land, so they take the dark
    map ink. The 44px target stays invisible around each glyph. */
 .swd-locator-control {
   display: grid;
@@ -181,6 +181,23 @@
 .swd-locator-control:hover { opacity: .75; }
 .swd-locator-control[aria-pressed="true"] { color: var(--map-user); }
 .swd-locator-control:focus-visible { outline: 2px solid var(--map-spot); outline-offset: -4px; }
+/* Since 2026-12-12 the glyphs sit on a tile again: on Luftbild the dark ink
+   was lost in the imagery. One tile per group (zoom, location + route,
+   layers), with the map's own corner radius; the buttons inside stay bare. */
+.swd-locator-controls {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--sw-radius);
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 1px 3px rgb(15 25 25 / 22%);
+}
+[data-theme="dark"] .swd-locator-controls { background: rgb(26 31 36 / 94%); }
+[data-theme="dark"] .swd-locator-controls .swd-locator-control { color: #E8ECEF; }
+[data-theme="dark"] .swd-locator-controls .swd-locator-control[aria-pressed="true"] { color: var(--map-user); }
+.swd-locator-controls .swd-locator-control { border-radius: 0; }
+.swd-locator-controls .swd-locator-control:hover { opacity: 1; background: rgb(0 0 0 / 6%); }
+[data-theme="dark"] .swd-locator-controls .swd-locator-control:hover { background: rgb(255 255 255 / 8%); }
 /* The sources "i" matches the glyph controls. */
 .swd-locator-map .swd-map-sources-glyph { color: var(--map-spot); filter: none; }
 .swd-locator-map .swd-map-sources-glyph:hover { color: var(--map-spot); opacity: .75; }
@@ -214,7 +231,8 @@
   background: var(--poi-color);
   color: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 22%);
-  transition: transform var(--sw-dur-fast) var(--sw-ease);
+  transition: transform var(--sw-dur-fast) var(--sw-ease), box-shadow var(--sw-dur-fast) var(--sw-ease);
+  will-change: transform;
 }
 /* Apple draws parking as a rounded square, everything else as a circle. */
 .swd-poi-parking .swd-poi-disc { border-radius: 6px; }

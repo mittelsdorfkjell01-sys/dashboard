@@ -1,4 +1,4 @@
-import type { ExpressionSpecification, StyleSpecification } from "maplibre-gl";
+import type { ExpressionSpecification, LayerSpecification, SkySpecification, StyleSpecification } from "maplibre-gl";
 import type { Theme } from "../../lib/theme";
 import { DEM_URL, GLYPHS_URL, IMAGERY_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../../lib/mapTileSources";
 
@@ -107,16 +107,49 @@ export type MapGround = "map" | "satellite";
 export interface MapView { ground: MapGround; globe: boolean }
 
 
+/**
+ * Both grounds in ONE style (2026-12-12): Karte's layers carry the prefix
+ * "map:", Luftbild's "sat:", and only the chosen ground is visible. Switching
+ * is a visibility flip (setGround), not a new style — before, setStyle tore
+ * the map down and every tile came back coarse-first, which looked like a
+ * zoom out. Hidden layers ask for no tiles, so Luftbild never loads heights
+ * and Karte never loads imagery until chosen.
+ */
 export function standardStyle(view: MapView = { ground: "map", globe: false }, theme: Theme = "light"): StyleSpecification {
-  const style = view.ground === "satellite" ? satelliteStyle() : groundStyle(theme);
+  const map = groundStyle(theme);
+  const sat = satelliteStyle();
+  const tag = (prefix: "map" | "sat", layers: LayerSpecification[]): LayerSpecification[] =>
+    layers.map((layer) => ({
+      ...layer,
+      id: `${prefix}:${layer.id}`,
+      layout: { ...(layer.layout ?? {}), visibility: (prefix === "map") === (view.ground === "map") ? "visible" : "none" },
+    }) as LayerSpecification);
+  const style: StyleSpecification = {
+    version: 8,
+    glyphs: GLYPHS_URL,
+    sources: { ...map.sources, ...sat.sources },
+    layers: [...tag("map", map.layers), ...tag("sat", sat.layers)],
+  };
   if (!view.globe) return style;
   style.projection = { type: "globe" };
-  style.sky = { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] };
+  style.sky = GLOBE_SKY;
   return style;
 }
 
-/** "I · Luftbild klar": imagery a touch brighter and clearer, a fine light
- *  coast line, main roads and white names with a dark halo. */
+export const GLOBE_SKY: SkySpecification = { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] };
+
+/** Shows one ground and hides the other, without touching the camera. */
+export function setGround(target: { getStyle(): StyleSpecification | undefined; setLayoutProperty(id: string, name: string, value: unknown): unknown }, ground: MapGround) {
+  for (const layer of target.getStyle()?.layers ?? []) {
+    const prefix = layer.id.split(":")[0];
+    if (prefix !== "map" && prefix !== "sat") continue;
+    target.setLayoutProperty(layer.id, "visibility", (prefix === "map") === (ground === "map") ? "visible" : "none");
+  }
+}
+
+/** "I · Luftbild klar": imagery a touch brighter and clearer, main roads and
+ *  white names with a dark halo. The OSM coast line drawn over it is gone
+ *  (2026-12-12): it never quite matched the imagery's own shore. */
 function satelliteStyle(): StyleSpecification {
   const halo = "rgba(0,0,0,0.6)";
   return {
@@ -133,10 +166,6 @@ function satelliteStyle(): StyleSpecification {
         paint: {
           "raster-brightness-min": 0.06, "raster-contrast": 0.12, "raster-saturation": 0.22,
         },
-      },
-      {
-        id: "coast", type: "line", source: "base", "source-layer": "water",
-        paint: { "line-color": "rgba(255,255,255,0.7)", "line-width": 0.8 },
       },
       {
         id: "road-major", type: "line", source: "base", "source-layer": "transportation", minzoom: 8,
