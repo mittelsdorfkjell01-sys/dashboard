@@ -201,6 +201,7 @@
 .swd-poi[hidden] { display: none !important; }
 .swd-poi-parking { --poi-color: var(--map-poi-parking); --poi-ink: var(--map-poi-parking-ink); }
 .swd-poi-cafe { --poi-color: var(--map-poi-cafe); --poi-ink: var(--map-poi-cafe-ink); }
+.swd-poi-restaurant { --poi-color: var(--map-poi-restaurant); --poi-ink: var(--map-poi-restaurant-ink); }
 .swd-poi-bar { --poi-color: var(--map-poi-bar); --poi-ink: var(--map-poi-bar-ink); }
 .swd-poi-surf_school { --poi-color: var(--map-poi-surf); --poi-ink: var(--map-poi-surf-ink); }
 .swd-poi-campsite { --poi-color: var(--map-poi-camp); --poi-ink: var(--map-poi-camp-ink); }
@@ -282,24 +283,6 @@
 .swd-locator-dot.is-community { background: var(--map-dot-ring); box-shadow: var(--map-mark-halo), inset 0 0 0 3px var(--map-dot); }
 .swd-locator-spot:hover .swd-locator-dot { transform: scale(1.15); }
 .swd-locator-spot:focus-visible { outline: 2px solid var(--map-selection); outline-offset: -4px; }
-
-/* Wind and wave rose at the page's spot (locator/rose.ts, 2026-12-07;
-   before, a slate inflow fan): a white circle, the light-blue wind window
-   with its gust window reaching past it, and the dark-blue swell cone.
-   Behind the mark (z-index -1 stays inside the marker's own stacking
-   context, which MapLibre's transform creates) and never takes a tap;
-   centred with margins, not translate. */
-.swd-locator-wind {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: -1;
-  width: 320px;
-  height: 320px;
-  margin: -160px 0 0 -160px;
-  line-height: 0;
-  pointer-events: none;
-}
 
 /* The rider's own position, as Apple draws it: a blue dot in a white ring
    inside a soft blue halo. */
@@ -468,6 +451,8 @@
   --map-poi-parking-ink: #1F5FC4;
   --map-poi-cafe: #F29A2E;
   --map-poi-cafe-ink: #B5660F;
+  --map-poi-restaurant: #E06A2C;
+  --map-poi-restaurant-ink: #A84716;
   --map-poi-bar: #B05CD6;
   --map-poi-bar-ink: #8B3DB0;
   --map-poi-surf: #14A3C7;

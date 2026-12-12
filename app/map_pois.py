@@ -12,10 +12,11 @@ import httpx
 
 from app.config import get_settings
 
-POI_CATEGORIES = {"parking", "cafe", "bar", "surf_school", "campsite"}
+POI_CATEGORIES = {"parking", "cafe", "restaurant", "bar", "surf_school", "campsite"}
 CATEGORY_LIMITS = {
     "parking": 40,
     "cafe": 25,
+    "restaurant": 25,
     "bar": 20,
     "surf_school": 20,
     "campsite": 15,
@@ -86,27 +87,56 @@ def _overpass_query(latitude: float, longitude: float, radius_m: int) -> str:
         f"{latitude + latitude_delta:.6f},{longitude + longitude_delta:.6f}"
     )
     selectors = (
-        '["amenity"~"^(parking|cafe|bar|pub|surf_school)$"]',
+        '["amenity"~"^(parking|cafe|restaurant|bar|pub|surf_school)$"]',
         '["education"="surf_school"]',
         '["training"="surf"]',
+        # Kite, wind and wing schools are mostly mapped as a sports centre or
+        # a school with the sport, or only recognisable by their name.
+        f'["leisure"="sports_centre"]["sport"~"{_WATER_SPORTS}"]',
+        f'["amenity"="school"]["sport"~"{_WATER_SPORTS}"]',
+        f'["name"~"{_SCHOOL_NAME.pattern}",i]',
         '["tourism"~"^(camp_site|caravan_site)$"]',
     )
     body = "\n".join(f"  nwr({bbox}){selector};" for selector in selectors)
     return f"[out:json][timeout:8][maxsize:8388608];\n(\n{body}\n);\nout center tags qt;"
 
 
-def _category(tags: dict[str, Any]) -> str | None:
-    amenity = tags.get("amenity")
+_WATER_SPORTS = "(^|;)(surfing|kitesurfing|windsurfing|wingfoil|wing_foiling)(;|$)"
+# "Kiteschule", "Windsurfschule", "Wingfoil School", "Escuela de Surf",
+# "École de kite" — the sport and the school word right next to each other,
+# so a "Windmühlen-Grundschule" never counts.
+_SCHOOL_NAME = re.compile(
+    "(surf|kite|wind|wing)(surf|surfing|foil|board|boarding|sport)?[ -]?"
+    "(schule|school|escuela|école|ecole|scuola|skole|skola)"
+    "|(school|schule|escuela|école|ecole|scuola) (de |di |of |für )?(surf|kite|wind|wing)",
+    re.IGNORECASE,
+)
+
+
+def _is_surf_school(tags: dict[str, Any]) -> bool:
     if (
-        amenity == "surf_school"
+        tags.get("amenity") == "surf_school"
         or tags.get("education") == "surf_school"
         or tags.get("training") == "surf"
     ):
+        return True
+    if tags.get("leisure") == "sports_centre" or tags.get("amenity") == "school":
+        if re.search(_WATER_SPORTS, str(tags.get("sport", ""))):
+            return True
+    name = tags.get("name")
+    return isinstance(name, str) and bool(_SCHOOL_NAME.search(name))
+
+
+def _category(tags: dict[str, Any]) -> str | None:
+    amenity = tags.get("amenity")
+    if _is_surf_school(tags):
         return "surf_school"
     if amenity == "parking":
         return "parking"
     if amenity == "cafe":
         return "cafe"
+    if amenity == "restaurant":
+        return "restaurant"
     if amenity in {"bar", "pub"}:
         return "bar"
     if tags.get("tourism") in {"camp_site", "caravan_site"}:

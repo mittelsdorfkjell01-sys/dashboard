@@ -155,3 +155,23 @@ def test_parse_overpass_pois_reads_cafe_and_bar_details():
     assert cafe["instagram"] is None
     assert cafe["check_date"] is None
     assert cafe["dogs"] is None
+
+
+def test_parse_overpass_pois_reads_restaurants_and_kite_schools():
+    elements = [
+        {"type": "node", "id": 11, "lat": 54.401, "lon": 10.201, "tags": {"amenity": "restaurant", "name": "Strandhaus", "cuisine": "fish;regional"}},
+        {"type": "node", "id": 12, "lat": 54.402, "lon": 10.202, "tags": {"leisure": "sports_centre", "sport": "kitesurfing", "name": "Ostsee Kiteboarding"}},
+        {"type": "node", "id": 13, "lat": 54.403, "lon": 10.203, "tags": {"shop": "sports", "name": "Windsurfschule Laboe"}},
+        {"type": "node", "id": 14, "lat": 54.404, "lon": 10.204, "tags": {"amenity": "school", "name": "Windmühlen-Grundschule"}},
+        {"type": "node", "id": 15, "lat": 54.405, "lon": 10.205, "tags": {"leisure": "sports_centre", "sport": "tennis"}},
+    ]
+
+    result = {item["id"]: item for item in parse_overpass_pois(elements, 54.4, 10.2)}
+
+    assert result["node/11"]["category"] == "restaurant"
+    assert result["node/11"]["cuisine"] == ["fish", "regional"]
+    assert result["node/12"]["category"] == "surf_school"
+    assert result["node/13"]["category"] == "surf_school"
+    # A primary school with "Wind" in its name and a tennis club are not schools for riders.
+    assert "node/14" not in result
+    assert "node/15" not in result
