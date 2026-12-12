@@ -896,6 +896,7 @@ export const de = {
   quickUpload: {
     queued: "Danke! Dein Bild wartet auf Freigabe.",
     failed: "Upload fehlgeschlagen.",
+    unreadable: "Dieses Bild kann nicht gelesen werden. Bitte als JPG speichern und erneut wählen.",
     add: "Bild hinzufügen",
     rightsPrefix: "Ich habe die Rechte am Bild und bestätige die",
     rightsLink: "Rechte- & Einwilligungserklärung",
