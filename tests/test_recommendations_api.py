@@ -170,7 +170,8 @@ def test_all_surfaces_and_cache_headers(recommendation_catalog):
     signed = _client(freeride_user).get("/recommendations", params={"surface": "now"})
     assert signed.status_code == 200
     assert signed.headers["cache-control"].startswith("public")
-    assert signed.headers["x-surfwinddata-decision-mode"] == "catalog-manual"
+    # Score ranking stays gated; the landing rows use the published threshold.
+    assert signed.headers["x-surfwinddata-decision-mode"] == "forecast-threshold"
 
 
 def test_personalized_false_ranks_signed_in_visitor_as_anonymous(recommendation_catalog):
@@ -262,7 +263,7 @@ def windsurf_catalog(db, monkeypatch):
     app.dependency_overrides.pop(get_om_client, None)
 
 
-def test_non_kite_and_aggregate_fall_back_to_catalog_until_gated(windsurf_catalog):
+def test_non_kite_and_aggregate_use_threshold_rows_until_gated(windsurf_catalog):
     region, spot = windsurf_catalog
     client = _client()
 
@@ -271,7 +272,7 @@ def test_non_kite_and_aggregate_fall_back_to_catalog_until_gated(windsurf_catalo
     windsurf = client.get("/recommendations", params={"sport": "windsurf", "surface": "now"})
     assert windsurf.status_code == 200, windsurf.text
     assert windsurf.headers["cache-control"].startswith("public")
-    assert windsurf.headers["x-surfwinddata-decision-mode"] == "catalog-manual"
+    assert windsurf.headers["x-surfwinddata-decision-mode"] == "forecast-threshold"
     # Membership, not an exclusive list: the suite shares one database, so any
     # other published windsurf spot a neighbouring fixture left behind is
     # legitimately rated by the same mocked forecast and joins the surface.

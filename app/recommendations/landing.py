@@ -1,0 +1,384 @@
+"""Landing-page rows "Aktuelle Topspots" and "Für nächste Woche vormerken".
+
+The score-based recommendation ranking stays behind the ``forecast_sorting``
+decision gate. These two rows do not use it. They apply one fixed, published
+rule to the persisted forecast (product decision 2026-12-11):
+
+* A forecast day is *good* for a spot when one of its sports holds the rule
+  for ``MIN_WINDOW_HOURS`` consecutive daylight hours:
+
+  - wind sports (kite, windsurf, wing): mean wind ``WIND_MIN_KT``–``WIND_MAX_KT``;
+  - surf: swell of at least ``SURF_MIN_SWELL_M`` at a period of at least
+    ``SURF_MIN_PERIOD_S``, with wind of at most ``SURF_MAX_WIND_KT`` or offshore.
+
+  The spot's own hard gates (usable wind/swell directions, strong onshore,
+  tide window, night) still apply, so a blocked direction never counts.
+
+* ``now`` lists spots with a good day today or tomorrow (days 0–1);
+  ``next_week`` spots with at least one good day in days 2–9. A spot may stand
+  in both rows, but only when it is good now *and* next week: each row reads
+  only its own days.
+
+* Both rows run strongest first: the best ``MIN_WINDOW_HOURS`` window of a
+  good day, measured against the rule's own threshold (wind kt / 13 kn, swell
+  m / 0.8 m), then the number of good days, then the good hours. No score is
+  returned or shown; the order is the only thing the strength decides.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from typing import Sequence
+import uuid
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session, selectinload
+
+from app.live.cache import Cache
+from app.live.client import OpenMeteoClient
+from app.models import Spot
+from app.public_catalog import PUBLISHED
+from app.recommendations.forecast_data import (
+    persisted_forecast_days,
+    provider_fallback_allowed,
+)
+from app.recommendations.service import (
+    CACHE_VERSION,
+    RecommendationSurface,
+    _spot_coords,
+    _with_daylight,
+)
+from app.scoring.context import spot_editorial
+from app.scoring.gates import apply_gates
+from app.scoring.geometry import angular_diff
+from app.scoring.params import SCORING_PARAMS_VERSION, get_params
+
+RULE_VERSION = 1
+
+WIND_SPORTS = ("kitesurf", "windsurf", "wing")
+WIND_MIN_KT = 13.0
+WIND_MAX_KT = 35.0
+SURF_MIN_SWELL_M = 0.8
+SURF_MIN_PERIOD_S = 8.0
+SURF_MAX_WIND_KT = 12.0
+# A wind blowing at least this far away from the direction a spot faces is
+# offshore; offshore wind cleans up a surf break instead of spoiling it.
+OFFSHORE_MIN_ANGLE_DEG = 110.0
+MIN_WINDOW_HOURS = 3
+
+FORECAST_DAYS = 10
+NOW_DAYS = range(0, 2)
+NEXT_WEEK_DAYS = range(2, 10)
+
+# Gate reasons that block a qualifying hour. Strength reasons are left out on
+# purpose: the thresholds above replace the sport's scoring band here.
+_BLOCKING_GATES = frozenset({
+    "night",
+    "direction_unusable",
+    "swell_direction_unusable",
+    "strong_onshore",
+    "tide_out_of_window",
+})
+
+_TTL_SECONDS = {"now": 15 * 60, "next_week": 30 * 60}
+
+
+def _cache_key(kind: str, sports: Sequence[str], *parts: object) -> str:
+    return ":".join((
+        "landing",
+        f"v{CACHE_VERSION}.{RULE_VERSION}",
+        kind,
+        ",".join(sorted(sports)),
+        *(str(part) for part in parts),
+        f"params-{SCORING_PARAMS_VERSION}",
+    ))
+
+
+def _hour_values(hour: dict) -> dict:
+    return {
+        "wind_kt": hour.get("wind"),
+        "gust_kt": hour.get("gust"),
+        "wind_dir": hour.get("dir"),
+        "swell_m": hour.get("swell"),
+        "period_s": hour.get("period"),
+        "swell_dir": hour.get("swell_dir"),
+        "air": hour.get("air"),
+        "sst": hour.get("sst"),
+        "tide": None,
+        "daylight": hour.get("is_day") is not False,
+    }
+
+
+def _number(value: object) -> float | None:
+    if isinstance(value, bool) or not isinstance(value, (int, float)):
+        return None
+    return float(value)
+
+
+def hour_strength(hour: dict, sport: str, editorial: dict, params: dict) -> float | None:
+    """How far one hour clears the rule (1.0 = exactly at the threshold).
+
+    ``None`` when the hour does not meet the rule at all.
+    """
+    if hour.get("is_day") is False:
+        return None
+    wind = _number(hour.get("wind"))
+    if sport in WIND_SPORTS:
+        if wind is None or not (WIND_MIN_KT <= wind <= WIND_MAX_KT):
+            return None
+        strength = wind / WIND_MIN_KT
+    else:
+        swell = _number(hour.get("swell"))
+        period = _number(hour.get("period"))
+        if swell is None or swell < SURF_MIN_SWELL_M:
+            return None
+        if period is None or period < SURF_MIN_PERIOD_S:
+            return None
+        if wind is not None and wind > SURF_MAX_WIND_KT:
+            wind_dir = _number(hour.get("dir"))
+            facing = _number(editorial.get("facing"))
+            offshore = (
+                wind_dir is not None
+                and facing is not None
+                and angular_diff(wind_dir, facing) >= OFFSHORE_MIN_ANGLE_DEG
+            )
+            if not offshore:
+                return None
+        strength = swell / SURF_MIN_SWELL_M
+    _passed, reasons = apply_gates(_hour_values(hour), editorial, sport, params)
+    if any(reason in _BLOCKING_GATES for reason in reasons):
+        return None
+    return strength
+
+
+def hour_qualifies(hour: dict, sport: str, editorial: dict, params: dict) -> bool:
+    """Whether one forecast hour meets the published landing rule for a sport."""
+    return hour_strength(hour, sport, editorial, params) is not None
+
+
+@dataclass(frozen=True, slots=True)
+class DayResult:
+    """A good day: its strongest window and how many hours sit in good runs."""
+
+    strength: float
+    hours: int
+
+
+def day_result(day: dict, sport: str, editorial: dict, params: dict) -> DayResult | None:
+    """The day's strongest ``MIN_WINDOW_HOURS`` window, if it has one at all."""
+    best: float | None = None
+    good_hours = 0
+    run: list[float] = []
+
+    def close_run() -> None:
+        nonlocal best, good_hours
+        if len(run) >= MIN_WINDOW_HOURS:
+            good_hours += len(run)
+            for start in range(len(run) - MIN_WINDOW_HOURS + 1):
+                window = run[start:start + MIN_WINDOW_HOURS]
+                mean = sum(window) / MIN_WINDOW_HOURS
+                best = mean if best is None else max(best, mean)
+        run.clear()
+
+    for hour in day.get("hours") or []:
+        strength = (
+            hour_strength(hour, sport, editorial, params) if isinstance(hour, dict) else None
+        )
+        if strength is None:
+            close_run()
+        else:
+            run.append(strength)
+    close_run()
+    return None if best is None else DayResult(strength=best, hours=good_hours)
+
+
+def day_qualifies(day: dict, sport: str, editorial: dict, params: dict) -> bool:
+    """A day counts once it holds ``MIN_WINDOW_HOURS`` consecutive good hours."""
+    return day_result(day, sport, editorial, params) is not None
+
+
+@dataclass(frozen=True, slots=True)
+class SpotWindows:
+    """Per good forecast day of a spot: the best result over its sports."""
+
+    spot_id: uuid.UUID
+    name: str
+    days: dict[int, DayResult]
+
+
+def _candidates(db: Session, sports: Sequence[str]) -> list[Spot]:
+    return list(db.scalars(
+        select(Spot)
+        .where(Spot.status == PUBLISHED, Spot.sports.overlap(list(sports)))
+        .options(selectinload(Spot.region))
+    ))
+
+
+def _spot_days(
+    spot: Spot,
+    persisted: Sequence[dict] | None,
+    *,
+    db: Session,
+    client: OpenMeteoClient,
+    cache: Cache,
+) -> list[dict]:
+    days = list(persisted or [])
+    if not days and provider_fallback_allowed():
+        from app.live.service import get_forecast_series
+
+        try:
+            series = get_forecast_series(spot.id, FORECAST_DAYS, db=db, client=client, cache=cache)
+        except Exception:
+            # One unavailable local-dev provider response must not empty the
+            # complete landing row.
+            return []
+        days = list(series.get("days") or [])
+    return _with_daylight(days[:FORECAST_DAYS], _spot_coords(spot))
+
+
+def _compute_windows(
+    db: Session,
+    spots: Sequence[Spot],
+    sports: Sequence[str],
+    *,
+    client: OpenMeteoClient,
+    cache: Cache,
+) -> dict[uuid.UUID, SpotWindows]:
+    params = {sport: get_params(sport, db) for sport in sports}
+    stored = persisted_forecast_days(db, (spot.id for spot in spots))
+    result: dict[uuid.UUID, SpotWindows] = {}
+    for spot in spots:
+        spot_sports = [sport for sport in sports if sport in (spot.sports or [])]
+        if not spot_sports:
+            continue
+        days = _spot_days(spot, stored.get(spot.id), db=db, client=client, cache=cache)
+        if not days:
+            continue
+        editorial = spot_editorial(spot)
+        good: dict[int, DayResult] = {}
+        for index, day in enumerate(days):
+            results = [
+                found
+                for sport in spot_sports
+                if (found := day_result(day, sport, editorial, params[sport])) is not None
+            ]
+            if results:
+                good[index] = max(results, key=lambda item: (item.strength, item.hours))
+        result[spot.id] = SpotWindows(spot_id=spot.id, name=spot.name, days=good)
+    return result
+
+
+def forecast_windows(
+    db: Session,
+    *,
+    sports: Sequence[str],
+    client: OpenMeteoClient,
+    cache: Cache,
+) -> dict[uuid.UUID, SpotWindows]:
+    """Good forecast days for every published spot of ``sports``.
+
+    Both rows read this one evaluation, so it is cached on its own (as plain
+    JSON) for the shorter row lifetime.
+    """
+    key = _cache_key("windows", sports)
+    hit = cache.get(key)
+    if isinstance(hit, list):
+        try:
+            return {
+                uuid.UUID(row["spot_id"]): SpotWindows(
+                    spot_id=uuid.UUID(row["spot_id"]),
+                    name=row["name"],
+                    days={
+                        int(day): DayResult(strength=float(value[0]), hours=int(value[1]))
+                        for day, value in row["days"].items()
+                    },
+                )
+                for row in hit
+            }
+        except (AttributeError, IndexError, KeyError, TypeError, ValueError):
+            pass  # an older cache shape: recompute below
+    windows = _compute_windows(db, _candidates(db, sports), sports, client=client, cache=cache)
+    cache.set(
+        key,
+        [
+            {
+                "spot_id": str(item.spot_id),
+                "name": item.name,
+                "days": {
+                    str(day): [result.strength, result.hours]
+                    for day, result in item.days.items()
+                },
+            }
+            for item in windows.values()
+        ],
+        _TTL_SECONDS["now"],
+    )
+    return windows
+
+
+def rank_for(windows: dict[uuid.UUID, SpotWindows], days: range) -> list[uuid.UUID]:
+    """Spots with a good day in ``days``, strongest first.
+
+    Order: strongest window on any of those days, then the number of good
+    days, then the good hours, then the name (stable).
+    """
+    ranked: list[tuple[float, int, int, str, uuid.UUID]] = []
+    for item in windows.values():
+        hit = [result for day, result in item.days.items() if day in days]
+        if not hit:
+            continue
+        peak = max(result.strength for result in hit)
+        hours = sum(result.hours for result in hit)
+        ranked.append((-round(peak, 4), -len(hit), -hours, item.name.casefold(), item.spot_id))
+    ranked.sort()
+    return [entry[-1] for entry in ranked]
+
+
+def _load_spots(db: Session, ids: Sequence[uuid.UUID]) -> list[Spot]:
+    if not ids:
+        return []
+    by_id = {
+        spot.id: spot
+        for spot in db.scalars(
+            select(Spot).where(Spot.id.in_(list(ids))).options(selectinload(Spot.region))
+        )
+    }
+    return [by_id[spot_id] for spot_id in ids if spot_id in by_id]
+
+
+def select_ids(
+    windows: dict[uuid.UUID, SpotWindows],
+    surface: RecommendationSurface,
+    limit: int,
+) -> list[uuid.UUID]:
+    """The ordered spot ids of one row (pure; the caching wrapper is below).
+
+    Each row ranks only its own days, so a spot good now but calm next week
+    never reaches the next-week row, and one good in both appears in both
+    (product decision 2026-12-11).
+    """
+    days = NOW_DAYS if surface == RecommendationSurface.NOW else NEXT_WEEK_DAYS
+    return rank_for(windows, days)[:limit]
+
+
+def threshold_spots(
+    db: Session,
+    *,
+    surface: RecommendationSurface,
+    sports: Sequence[str],
+    client: OpenMeteoClient,
+    cache: Cache,
+    limit: int,
+) -> list[Spot]:
+    """``now`` / ``next_week`` landing rows under the published threshold rule."""
+    if surface not in (RecommendationSurface.NOW, RecommendationSurface.NEXT_WEEK):
+        raise ValueError(f"threshold rows serve now and next_week, not {surface.value}")
+    key = _cache_key(surface.value, sports, limit)
+    hit = cache.get(key)
+    if isinstance(hit, list):
+        return _load_spots(db, [uuid.UUID(value) for value in hit])
+
+    windows = forecast_windows(db, sports=sports, client=client, cache=cache)
+    ids = select_ids(windows, surface, limit)
+    cache.set(key, [str(spot_id) for spot_id in ids], _TTL_SECONDS[surface.value])
+    return _load_spots(db, ids)
