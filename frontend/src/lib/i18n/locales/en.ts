@@ -446,13 +446,6 @@ export const en = {
     showMore: "Show more",
     hideValidity: "Hide forecast validity",
     showValidity: "Show forecast validity",
-    live: {
-      label: "Live readings",
-      now: "Now · {{time}}",
-      gust: "Gusts",
-      wave: "Waves",
-      water: "Water",
-    },
     profile: {
       level: "Level",
       water: "Water",
@@ -715,8 +708,6 @@ export const en = {
     routeInApp: "The maps app shows the times.",
     routeNeedsStart: "Set your location to see travel times.",
     spotLabel: "Spot {{name}}",
-    windNow: "Wind now (forecast): from {{dir}}",
-    swellNow: "Swell now (forecast): from {{dir}}",
     spot: "Spot",
     crowFlies: "{{distance}} from you as the crow flies",
     denied: "Location access denied. Choose it on the map.",

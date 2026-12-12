@@ -26,12 +26,16 @@ export const POI_META: Record<MapPoiCategory, {
     get label() { return pick("Campingplatz", "Campsite"); }, priority: 2, minZoom: 14,
     path: "M10 2.8 18.2 17H1.8L10 2.8Zm0 7.4L7 17h6l-3-6.8Z",
   },
+  restaurant: {
+    get label() { return pick("Restaurant", "Restaurant"); }, priority: 3, minZoom: 14.5,
+    path: "M4 2.5h1.1v4.3H6V2.5h1.1v4.3H8V2.5h1.1v5.2a2.2 2.2 0 0 1-1.9 2.2v7.6H5.9V9.9A2.2 2.2 0 0 1 4 7.7V2.5Zm11.5 0v15h-1.4v-6h-1.8v-4c0-2.9 1.3-4.6 3.2-5Z",
+  },
   cafe: {
-    get label() { return pick("Café", "Café"); }, priority: 3, minZoom: 14.5,
+    get label() { return pick("Café", "Café"); }, priority: 4, minZoom: 14.5,
     path: "M3.8 5.5h9.4V10a4.7 4.7 0 0 1-9.4 0V5.5Zm9.4 1.3h1.1a2.5 2.5 0 0 1 0 5h-1.5c.2-.5.3-1 .4-1.6h1.1a.9.9 0 0 0 0-1.8h-1.1V6.8ZM2.8 16h12.4v1.8H2.8V16Z",
   },
   bar: {
-    get label() { return pick("Bar", "Bar"); }, priority: 4, minZoom: 15,
+    get label() { return pick("Bar", "Bar"); }, priority: 5, minZoom: 15,
     path: "M3.2 3.8h13.6L11.1 10.7V15h2.3v1.9H6.6V15h2.3v-4.3L3.2 3.8Z",
   },
 };

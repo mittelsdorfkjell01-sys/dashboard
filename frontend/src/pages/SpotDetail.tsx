@@ -18,7 +18,6 @@ import SpotProfileCard from "../components/SpotProfileCard";
 import SpotActions from "../components/SpotActions";
 import SpotDescription from "../components/SpotDescription";
 import SpotConditionHints from "../components/SpotConditionHints";
-import SpotLiveReadings from "../components/SpotLiveReadings";
 import SpotEditorialClassification from "../components/SpotEditorialClassification";
 import { EditorialHero, SectionBand } from "../components/editorial";
 import { ErrorBanner } from "../components/AsyncStates";
@@ -29,7 +28,6 @@ import { useSpot, useSpotLive, useSpotForecast, useSpotForecastSummary, useSpotB
 import { useCommunityFeed } from "../lib/communityHooks";
 import { facilitiesFromMap } from "../lib/spotView";
 import { mapLinkProps } from "../lib/mapLinks";
-import { primarySwell } from "../lib/waveReading";
 import { spotPath } from "../lib/spotRoutes";
 import { prefetchSpotMaps } from "../lib/mapPrefetch";
 
@@ -378,15 +376,14 @@ export default function SpotDetail() {
                 </aside>
                   {spot.coords ? (
                     <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-3 flex min-w-0 flex-col lg:order-4 lg:col-span-2">
-                      {/* The current hour over the map, one quiet line (2026-12-10,
-                          Variante A). On desktop the map takes the rest of the
-                          row, so the row still matches the gallery's height. */}
-                      <SpotLiveReadings forecast={forecastSummary} className="mb-3" />
+                      {/* No live line and no wind rose on this map since
+                          2026-12-12: Lage is about getting there; the
+                          conditions live in the Daten tab. */}
                       <div className="min-h-0 min-w-0 lg:flex-1">
                       {mapReady ? (
                         <LocatorMapBoundary coords={spot.coords}>
                           <Suspense fallback={<MapPlaceholder />}>
-                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} rose={forecastSummary?.hour ? { windDir: forecastSummary.hour.dir, wind: forecastSummary.hour.wind, gust: forecastSummary.hour.gust, swellDir: primarySwell(forecastSummary.hour)?.fromDeg ?? null } : null} />
+                            <LocatorMap coords={spot.coords} origin={spot.origin} sports={spot.sports} name={spot.name} timeZone={forecastSummary?.timezone} />
                           </Suspense>
                         </LocatorMapBoundary>
                       ) : (

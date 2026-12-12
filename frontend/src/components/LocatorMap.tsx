@@ -20,12 +20,12 @@ import { LocationSheet, PickSheet, PoiSheet, RouteRows, SpotSheet, type LocateSt
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
 import { standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
 import { t } from "i18next";
-import { windDirectionLabel } from "../lib/labels";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
 import { useSiteTheme } from "../lib/theme";
-import { finiteDeg, roseSvg, type LocatorRose } from "./locator/rose";
 
-const INITIAL_ZOOM = 12;
+/** Close enough that parking, cafés, restaurants, campsites and surf schools
+ *  show at once (2026-12-12; was 12, where the rider saw only the coast). */
+const INITIAL_ZOOM = 15;
 const MAX_ZOOM = 18.5;
 const ZOOM_STEP = 0.75;
 
@@ -80,35 +80,6 @@ function poiElement(poi: MapPoi): HTMLButtonElement {
   return button;
 }
 
-const COMPASS_KEYS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"] as const;
-
-function applyRose(button: HTMLElement, rose: LocatorRose, name: string) {
-  const spotLabel = t("locator.spotLabel", { name });
-  const windDir = finiteDeg(rose.windDir);
-  const swellDir = finiteDeg(rose.swellDir);
-  let ring = button.querySelector<HTMLElement>(".swd-locator-wind");
-  if (windDir == null && swellDir == null) {
-    ring?.remove();
-    button.setAttribute("aria-label", spotLabel);
-    button.removeAttribute("title");
-    return;
-  }
-  if (!ring) {
-    ring = document.createElement("span");
-    ring.className = "swd-locator-wind";
-    ring.setAttribute("aria-hidden", "true");
-    button.prepend(ring);
-  }
-  ring.innerHTML = roseSvg(rose);
-  const label = (deg: number) => windDirectionLabel(COMPASS_KEYS[Math.round(deg / 22.5) % 16]);
-  const parts = [
-    windDir != null ? t("locator.windNow", { dir: label(windDir) }) : null,
-    swellDir != null ? t("locator.swellNow", { dir: label(swellDir) }) : null,
-  ].filter(Boolean).join(". ");
-  button.setAttribute("aria-label", `${spotLabel}. ${parts}`);
-  button.setAttribute("title", parts);
-}
-
 /**
  * "Lage" — the spot's map, modelled on Apple Maps' standard map: a soft
  * vector ground, small round category icons that appear as you zoom in and
@@ -124,7 +95,6 @@ export default function LocatorMap({
   sports,
   name = "Spot",
   timeZone,
-  rose = null,
 }: {
   coords: [number, number];
   /** Herkunft des Spots — variiert nur die Füllung des Pins. */
@@ -134,13 +104,13 @@ export default function LocatorMap({
   name?: string;
   /** IANA-Zeitzone des Spots — für „Geöffnet/Geschlossen“ in der Ortskachel. */
   timeZone?: string | null;
-  /** Wind und Welle der aktuellen Vorhersagestunde; null = keine Rose. */
-  rose?: LocatorRose | null;
 }) {
   const [lat, lng] = coords;
   const originsMixed = useSpotOriginsMixed();
   const units = useOptionalUnits();
-  const [view, setView] = useState<MapView>({ ground: "map", globe: false });
+  // Luftbild first (2026-12-12): the rider sees the beach, the car park and
+  // the water as they are; Karte stays one tap away in the layer menu.
+  const [view, setView] = useState<MapView>({ ground: "satellite", globe: false });
   const viewRef = useRef<MapView>(view);
   // Light mode draws the Papier ground, dark mode Schiefer und Sand (2026-12-07).
   const theme = useSiteTheme();
@@ -156,12 +126,6 @@ export default function LocatorMap({
   const mapRef = useRef<MapLibreMap | null>(null);
   const poiMarkersRef = useRef(new Map<string, { marker: maplibregl.Marker; element: HTMLButtonElement; poi: MapPoi }>());
   const userMarkerRef = useRef<maplibregl.Marker | null>(null);
-  const spotElementRef = useRef<HTMLButtonElement | null>(null);
-  const roseWindDir = rose?.windDir ?? null;
-  const roseWind = rose?.wind ?? null;
-  const roseGust = rose?.gust ?? null;
-  const roseSwellDir = rose?.swellDir ?? null;
-  const roseRef = useRef<LocatorRose>({ windDir: roseWindDir, wind: roseWind, gust: roseGust, swellDir: roseSwellDir });
   const poiAbortRef = useRef<AbortController | null>(null);
   const poiRequestedRef = useRef(false);
   const selectedIdRef = useRef<string | null>(null);
@@ -268,13 +232,6 @@ export default function LocatorMap({
   }, [lat, lng]);
 
   // --- The map itself -------------------------------------------------------
-  // Declared before the map effect, so the ref holds the direction by the
-  // time that effect builds the spot marker; later changes restyle it here.
-  useEffect(() => {
-    roseRef.current = { windDir: roseWindDir, wind: roseWind, gust: roseGust, swellDir: roseSwellDir };
-    if (spotElementRef.current) applyRose(spotElementRef.current, roseRef.current, name);
-  }, [roseWindDir, roseWind, roseGust, roseSwellDir, name]);
-
   // A theme switch restyles the ground; markers are DOM and stay put.
   useEffect(() => {
     if (themeRef.current === theme) return;
@@ -373,8 +330,6 @@ export default function LocatorMap({
     // The page's own spot is the chosen spot: the slate disc with its sport
     // glyph, as on /map (2026-11-28).
     spotElement.innerHTML = selectedSpotHtml(sports);
-    applyRose(spotElement, roseRef.current, name);
-    spotElementRef.current = spotElement;
     spotElement.addEventListener("click", (event) => {
       event.stopPropagation();
       setSheet({ kind: "spot" });
@@ -394,7 +349,6 @@ export default function LocatorMap({
       resizeObserver.disconnect();
       poiMarkers.clear();
       userMarkerRef.current = null;
-      spotElementRef.current = null;
       map.remove();
       mapRef.current = null;
       setReady(false);

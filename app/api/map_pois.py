@@ -18,7 +18,7 @@ router = APIRouter(prefix="/map", tags=["map"])
 
 class MapPoi(BaseModel):
     id: str
-    category: Literal["parking", "cafe", "bar", "surf_school", "campsite"]
+    category: Literal["parking", "cafe", "restaurant", "bar", "surf_school", "campsite"]
     name: str | None = None
     lat: float = Field(ge=-90, le=90)
     lon: float = Field(ge=-180, le=180)
@@ -71,7 +71,7 @@ def map_pois(
 ) -> MapPoisResponse:
     enforce(limiter, request, "map-pois", limit=60, window=3_600)
     settings = get_settings()
-    cache_key = f"osm-poi:v3:{lat:.4f}:{lon:.4f}:{radius_m}"
+    cache_key = f"osm-poi:v4:{lat:.4f}:{lon:.4f}:{radius_m}"
     response.headers["Cache-Control"] = (
         "public, max-age=3600, s-maxage=86400, "
         "stale-while-revalidate=604800, stale-if-error=604800"
