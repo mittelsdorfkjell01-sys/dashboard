@@ -26,6 +26,7 @@ from app.recommendations.landing import (
     day_result,
     hour_qualifies,
     rank_for,
+    upcoming_hours,
 )
 from app.scoring.params import get_params
 
@@ -86,15 +87,31 @@ def test_day_strength_is_the_best_window_against_the_threshold():
     winds = [14, 14, 14, 26, 26, 26, 14]
     result = day_result({"hours": [_hour(wind=w) for w in winds]}, "kitesurf", OPEN, KITE)
     assert result is not None
-    assert result.strength == pytest.approx(26 / 13)
+    assert result.strength == pytest.approx(2.0)  # 26 kn saturates at 25 kn
     assert result.hours == len(winds)
 
     waves = [_hour(swell=1.6, period=10, wind=5)] * MIN_WINDOW_HOURS
     surf = day_result({"hours": waves}, "surf", {"facing": 180}, SURF)
-    assert surf is not None and surf.strength == pytest.approx(2.0)
+    assert surf is not None and surf.strength == pytest.approx(1 + 0.8 / 1.7)
 
 
-def test_rank_orders_strongest_first_then_days_then_hours():
+def test_a_giant_swell_counts_no_more_than_a_solid_one():
+    big = day_result({"hours": [_hour(swell=5.5, period=14, wind=5)] * 3}, "surf", {"facing": 180}, SURF)
+    solid = day_result({"hours": [_hour(swell=2.5, period=12, wind=5)] * 3}, "surf", {"facing": 180}, SURF)
+    windy = day_result({"hours": [_hour(wind=25)] * 3}, "kitesurf", OPEN, KITE)
+    assert big.strength == solid.strength == windy.strength == pytest.approx(2.0)
+
+
+def test_hours_already_past_never_count():
+    now = datetime(2026, 7, 1, 15, tzinfo=timezone.utc)
+    day = {"hours": [
+        _hour(wind=20, time=f"2026-07-01T{hour:02d}:00:00+00:00") for hour in range(9, 18)
+    ]}
+    left = upcoming_hours(day, now)["hours"]
+    assert [hour["time"][11:13] for hour in left] == ["15", "16", "17"]
+
+
+def test_rank_orders_by_summed_strength_then_peak_then_hours():
     a, b, c, d = (uuid.uuid4() for _ in range(4))
     windows = {
         a: SpotWindows(a, "A", {0: DayResult(1.2, 3)}),
@@ -102,7 +119,8 @@ def test_rank_orders_strongest_first_then_days_then_hours():
         c: SpotWindows(c, "C", {1: DayResult(2.0, 3)}),
         d: SpotWindows(d, "D", {0: DayResult(1.2, 8)}),
     }
-    assert rank_for(windows, NOW_DAYS) == [c, b, d, a]
+    # B: two good days (2.3) beats C's one strong day (2.0).
+    assert rank_for(windows, NOW_DAYS) == [b, c, d, a]
     assert rank_for(windows, NEXT_WEEK_DAYS) == []
 
 
@@ -116,7 +134,9 @@ def test_next_week_needs_only_one_good_day():
 
 
 def _forecast_for(now_wind: dict[str, float], later_wind: dict[str, float]):
-    start = datetime(2026, 7, 1, 9, tzinfo=timezone.utc)
+    # Tomorrow 09:00 UTC: every hour lies ahead, so none is dropped as past.
+    tomorrow = datetime.now(timezone.utc).date() + timedelta(days=1)
+    start = datetime(tomorrow.year, tomorrow.month, tomorrow.day, 9, tzinfo=timezone.utc)
 
     def series(spot_id, *_args, **_kwargs):
         days = []

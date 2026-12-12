@@ -19,15 +19,21 @@ rule to the persisted forecast (product decision 2026-12-11):
   in both rows, but only when it is good now *and* next week: each row reads
   only its own days.
 
-* Both rows run strongest first: the best ``MIN_WINDOW_HOURS`` window of a
-  good day, measured against the rule's own threshold (wind kt / 13 kn, swell
-  m / 0.8 m), then the number of good days, then the good hours. No score is
-  returned or shown; the order is the only thing the strength decides.
+* Hours already past never count, so "aktuell" means from now on.
+
+* Both rows run best first (left to right): the sum over the row's good days
+  of each day's strength, so more good days and stronger days both lift a
+  spot. A day's strength is its best ``MIN_WINDOW_HOURS`` window on a 1–2
+  scale: 1 at the threshold, 2 from ``WIND_FULL_KT`` / ``SURF_FULL_M`` up.
+  The cap keeps a giant swell from outranking every solid wind day
+  (2026-12-12). Ties fall to the stronger peak, then the good hours. No score
+  is returned or shown; the order is the only thing it decides.
 """
 
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from typing import Sequence
 import uuid
 
@@ -53,7 +59,7 @@ from app.scoring.gates import apply_gates
 from app.scoring.geometry import angular_diff
 from app.scoring.params import SCORING_PARAMS_VERSION, get_params
 
-RULE_VERSION = 1
+RULE_VERSION = 2
 
 WIND_SPORTS = ("kitesurf", "windsurf", "wing")
 WIND_MIN_KT = 13.0
@@ -61,6 +67,9 @@ WIND_MAX_KT = 35.0
 SURF_MIN_SWELL_M = 0.8
 SURF_MIN_PERIOD_S = 8.0
 SURF_MAX_WIND_KT = 12.0
+# Strength saturates here: more wind or swell no longer ranks a spot higher.
+WIND_FULL_KT = 25.0
+SURF_FULL_M = 2.5
 # A wind blowing at least this far away from the direction a spot faces is
 # offshore; offshore wind cleans up a surf break instead of spoiling it.
 OFFSHORE_MIN_ANGLE_DEG = 110.0
@@ -115,6 +124,33 @@ def _number(value: object) -> float | None:
     return float(value)
 
 
+def _scaled(value: float, threshold: float, full: float) -> float:
+    """1.0 at the threshold, rising linearly to 2.0 at ``full`` and capped there."""
+    return 1.0 + min(1.0, max(0.0, (value - threshold) / (full - threshold)))
+
+
+def _hour_start(hour: dict) -> datetime | None:
+    value = hour.get("time")
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed if parsed.tzinfo else parsed.replace(tzinfo=timezone.utc)
+
+
+def upcoming_hours(day: dict, now: datetime) -> dict:
+    """The day without the hours that have already ended."""
+    hours = [
+        hour for hour in day.get("hours") or []
+        if not isinstance(hour, dict)
+        or (start := _hour_start(hour)) is None
+        or start.timestamp() + 3600 > now.timestamp()
+    ]
+    return {**day, "hours": hours}
+
+
 def hour_strength(hour: dict, sport: str, editorial: dict, params: dict) -> float | None:
     """How far one hour clears the rule (1.0 = exactly at the threshold).
 
@@ -126,7 +162,7 @@ def hour_strength(hour: dict, sport: str, editorial: dict, params: dict) -> floa
     if sport in WIND_SPORTS:
         if wind is None or not (WIND_MIN_KT <= wind <= WIND_MAX_KT):
             return None
-        strength = wind / WIND_MIN_KT
+        strength = _scaled(wind, WIND_MIN_KT, WIND_FULL_KT)
     else:
         swell = _number(hour.get("swell"))
         period = _number(hour.get("period"))
@@ -144,7 +180,7 @@ def hour_strength(hour: dict, sport: str, editorial: dict, params: dict) -> floa
             )
             if not offshore:
                 return None
-        strength = swell / SURF_MIN_SWELL_M
+        strength = _scaled(swell, SURF_MIN_SWELL_M, SURF_FULL_M)
     _passed, reasons = apply_gates(_hour_values(hour), editorial, sport, params)
     if any(reason in _BLOCKING_GATES for reason in reasons):
         return None
@@ -246,6 +282,7 @@ def _compute_windows(
 ) -> dict[uuid.UUID, SpotWindows]:
     params = {sport: get_params(sport, db) for sport in sports}
     stored = persisted_forecast_days(db, (spot.id for spot in spots))
+    now = datetime.now(timezone.utc)
     result: dict[uuid.UUID, SpotWindows] = {}
     for spot in spots:
         spot_sports = [sport for sport in sports if sport in (spot.sports or [])]
@@ -257,6 +294,7 @@ def _compute_windows(
         editorial = spot_editorial(spot)
         good: dict[int, DayResult] = {}
         for index, day in enumerate(days):
+            day = upcoming_hours(day, now)
             results = [
                 found
                 for sport in spot_sports
@@ -317,19 +355,20 @@ def forecast_windows(
 
 
 def rank_for(windows: dict[uuid.UUID, SpotWindows], days: range) -> list[uuid.UUID]:
-    """Spots with a good day in ``days``, strongest first.
+    """Spots with a good day in ``days``, best first.
 
-    Order: strongest window on any of those days, then the number of good
-    days, then the good hours, then the name (stable).
+    Order: summed day strength (more and stronger good days), then the
+    strongest single day, then the good hours, then the name (stable).
     """
-    ranked: list[tuple[float, int, int, str, uuid.UUID]] = []
+    ranked: list[tuple[float, float, int, str, uuid.UUID]] = []
     for item in windows.values():
         hit = [result for day, result in item.days.items() if day in days]
         if not hit:
             continue
+        total = sum(result.strength for result in hit)
         peak = max(result.strength for result in hit)
         hours = sum(result.hours for result in hit)
-        ranked.append((-round(peak, 4), -len(hit), -hours, item.name.casefold(), item.spot_id))
+        ranked.append((-round(total, 4), -round(peak, 4), -hours, item.name.casefold(), item.spot_id))
     ranked.sort()
     return [entry[-1] for entry in ranked]
 

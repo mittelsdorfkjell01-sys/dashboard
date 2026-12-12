@@ -66,7 +66,6 @@ function LandingMap({ title }: { title: string }) {
       <div
         ref={frameRef}
         className="relative mt-6 h-[440px] overflow-hidden rounded-card border border-line sm:h-[560px]"
-        data-lenis-prevent
       >
         {near ? (
           <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>

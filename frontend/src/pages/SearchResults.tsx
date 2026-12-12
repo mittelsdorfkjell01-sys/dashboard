@@ -194,7 +194,6 @@ function ResultsLayout({
             <div
               className="sticky overflow-hidden rounded-card border border-line"
               style={mapBox}
-              data-lenis-prevent
             >
               <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
                 <PublicMap embedded={{ ...frame, minimal: true }} onSpotSelect={onMapSpot} />
