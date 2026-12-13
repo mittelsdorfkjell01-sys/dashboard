@@ -571,13 +571,9 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
   await page.keyboard.press("Escape");
   await expect(sheet).toHaveCount(0);
   for (let step = 0; step < 4; step += 1) await map.getByRole("button", { name: "Verkleinern" }).click();
-  // Zoomed out, the places step back in turn: café and restaurant first,
-  // and at the coast's scale none is left.
-  for (let step = 0; step < 2; step += 1) await map.getByRole("button", { name: "Verkleinern" }).click();
-  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeLessThan(14.3);
-  await expect(map.locator(".swd-poi-cafe:not([hidden])")).toHaveCount(0);
-  await expect(map.locator(".swd-poi-restaurant:not([hidden])")).toHaveCount(0);
-  for (let step = 0; step < 2; step += 1) await map.getByRole("button", { name: "Verkleinern" }).click();
+  // Zoomed out, every place steps back together with the parking
+  // (2026-12-13), and at the coast's scale none is left.
+  for (let step = 0; step < 4; step += 1) await map.getByRole("button", { name: "Verkleinern" }).click();
   await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeLessThan(13.5);
   await expect(visiblePins).toHaveCount(0);
 });

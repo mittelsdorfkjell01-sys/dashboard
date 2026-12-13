@@ -12,15 +12,17 @@ const poi = (
 ): PoiCandidate => ({ id, category, x, y, distance, name });
 
 describe("layoutPois", () => {
-  it("staggers categories by zoom", () => {
-    const items = [poi("s", "surf_school", 50, 50), poi("p", "parking", 200, 50), poi("c", "cafe", 350, 50), poi("b", "bar", 500, 50)];
+  it("shows every category together with the parking, the surf school a step earlier", () => {
+    const items = [
+      poi("s", "surf_school", 50, 50), poi("p", "parking", 150, 50), poi("k", "campsite", 250, 50),
+      poi("r", "restaurant", 350, 50), poi("c", "cafe", 450, 50), poi("b", "bar", 550, 50),
+    ];
     const at = (zoom: number) =>
-      [...layoutPois(items, { zoom, width: 600, height: 400 })].filter(([, p]) => p.visible).map(([id]) => id).sort();
+      [...layoutPois(items, { zoom, width: 640, height: 400 })].filter(([, p]) => p.visible).map(([id]) => id).sort();
     expect(at(13)).toEqual([]);
     expect(at(13.6)).toEqual(["s"]);
-    expect(at(14.2)).toEqual(["p", "s"]);
-    expect(at(14.6)).toEqual(["c", "p", "s"]);
-    expect(at(15.2)).toEqual(["b", "c", "p", "s"]);
+    expect(at(13.9)).toEqual(["s"]);
+    expect(at(14)).toEqual(["b", "c", "k", "p", "r", "s"]);
   });
 
   it("leaves out a pin that would touch a higher-priority one", () => {
