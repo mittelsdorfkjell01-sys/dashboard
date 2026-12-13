@@ -47,7 +47,27 @@ export interface HeroSeedSpot {
     focal?: { x: number; y: number } | null;
     focal_mobile?: { x: number; y: number } | null;
     rotation?: number | null;
+    /** Same-origin copy written by the build (`/hero-seed/<file>`), so the
+     * first photo arrives over the page's own connection. */
+    seed_path?: string | null;
   } | null;
+}
+
+/** Folder under the site root that holds the build's copies of the seed
+ * photos (content-hashed file names, cached immutably; see vercel.json). */
+export const HERO_SEED_DIR = "hero-seed";
+
+const SEED_PATH = /^\/hero-seed\/[A-Za-z0-9._-]+$/;
+
+/** URL the hero shows for a seed spot: the same-origin copy when the build
+ * made one, else the stored photo URL. Boot layer and React both use it, so the
+ * browser downloads the photo once. */
+export function heroSeedUrl(spot: HeroSeedSpot, origin?: string): string | undefined {
+  const path = spot.image?.seed_path;
+  const base = origin ?? (typeof location === "undefined" ? undefined : location.origin);
+  if (path && SEED_PATH.test(path) && base) return new URL(path, base).href;
+  const url = spot.image?.url;
+  return url && /^https:\/\//i.test(url) ? url : undefined;
 }
 
 /** Id of the pre-React hero layer; LandingHero removes it once its own
@@ -56,23 +76,28 @@ export const BOOT_HERO_ID = "swd-boot-hero";
 
 /** srcset of the hero, exactly as HeroImage builds it, or undefined when the
  * photo has no width-aware delivery (those never lead the reel). */
-export function heroSeedSrcSet(spot: HeroSeedSpot): string | undefined {
-  const url = spot.image?.url;
-  if (!url || !/^https:\/\//i.test(url)) return undefined;
+export function heroSeedSrcSet(spot: HeroSeedSpot, origin?: string): string | undefined {
+  const url = heroSeedUrl(spot, origin);
+  if (!url) return undefined;
   if (spot.image?.delivery === "hotlinked") {
     return hotlinkSrcSet(url, spot.image.provider);
   }
   return hostedSrcSet(url, spot.image?.width);
 }
 
-/** Build-time choice: curated reel spots with a responsive photo, shuffled,
- * at most HERO_SEED_COUNT. `random` is injectable for tests. */
+/** Build-time choice: curated reel spots with a responsive photo of our own
+ * (hosted: the build copies it to the site's origin; hotlinked Unsplash photos
+ * must stay on Unsplash's CDN under its API terms), shuffled, at most
+ * HERO_SEED_COUNT. `random` is injectable for tests. */
 export function selectHeroSeedSpots<T extends HeroSeedSpot>(
   spots: readonly T[],
   random: () => number = Math.random,
 ): T[] {
   const eligible = spots.filter(
-    (spot) => Boolean(spot.image?.hero_reel) && Boolean(heroSeedSrcSet(spot)),
+    (spot) =>
+      Boolean(spot.image?.hero_reel) &&
+      spot.image?.delivery !== "hotlinked" &&
+      Boolean(heroSeedSrcSet(spot)),
   );
   for (let i = eligible.length - 1; i > 0; i -= 1) {
     const j = Math.floor(random() * (i + 1));
