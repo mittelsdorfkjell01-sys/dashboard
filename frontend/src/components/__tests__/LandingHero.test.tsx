@@ -155,6 +155,8 @@ describe("LandingHero before the catalogue arrives", () => {
     const html = await renderLandingHero([selected]);
     expect(html).toContain("photo-selected");
     expect(html).toContain("Zum Spot Gewählt");
+    // Phones ask for at most the 768 px step (256 css px x 3), also on 3x screens.
+    expect(html).toContain('sizes="(max-width: 639px) 256px, 100vw"');
     expect(html).not.toContain("Zum Spot Baleal");
     expect(html).toContain("hero-reel-base");
   });

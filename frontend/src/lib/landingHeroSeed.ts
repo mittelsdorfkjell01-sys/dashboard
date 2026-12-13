@@ -35,6 +35,14 @@ export const HERO_SEED_COUNT = 3;
  * the rendered <img> select the same candidate (otherwise it loads twice). */
 export const HERO_SIZES = "(max-width: 639px) 98vw, 100vw";
 
+/** `sizes` of the landing reel. On phones it asks for at most a 768 px file
+ * even on 3x displays (256 css px x 3): the landing photo sits under the
+ * header wash and the bottom tint, and the next step up is 2-3x the bytes
+ * (351 kB vs 150 kB measured 2026-12-13), the largest cost of a cold first
+ * photo. Spot pages keep HERO_SIZES. Boot layer and LandingHero share it so the
+ * same file is chosen and downloaded once. */
+export const LANDING_HERO_SIZES = "(max-width: 639px) 256px, 100vw";
+
 /** The parts of a `/spots/landing` record this module reads. */
 export interface HeroSeedSpot {
   id: string;
@@ -165,7 +173,7 @@ function paintBootHero(pick: HeroSeedSpot, srcset: string): void {
   const img = document.createElement("img");
   img.alt = "";
   img.setAttribute("fetchpriority", "high");
-  img.sizes = HERO_SIZES;
+  img.sizes = LANDING_HERO_SIZES;
   // srcset only: it already lists the stored URL as its widest candidate, and
   // no seed text ever lands in `src` (CodeQL js/xss-through-dom).
   img.srcset = srcset;

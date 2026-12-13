@@ -158,7 +158,10 @@ export default defineConfig(({ command, mode }) => {
         // the bootstrap had run: one extra round trip (~0.4 s on a mobile
         // connection, measured 2026-12-11). Announce them in the landing HTML;
         // `modulepreload` downloads without executing, so the bootstrap still
-        // paints the hero first.
+        // paints the hero first. They are `fetchpriority="low"`: on a phone
+        // the ~30 app files otherwise shared the bandwidth with the bootstrap,
+        // which only asked for the first photo after ~0.47 s (measured
+        // 2026-12-13); the photo is what a visitor sees first.
         name: "landing-preload-app",
         apply: "build",
         enforce: "post",
@@ -180,14 +183,14 @@ export default defineConfig(({ command, mode }) => {
           return [
             ...[...styles].map((file) => ({
               tag: "link",
-              attrs: { rel: "preload", as: "style", href: `/${file}` },
+              attrs: { rel: "preload", as: "style", href: `/${file}`, fetchpriority: "low" },
               injectTo: "head" as const,
             })),
             ...[...scripts]
               .filter((file) => !chunk.imports.includes(file))
               .map((file) => ({
                 tag: "link",
-                attrs: { rel: "modulepreload", crossorigin: true, href: `/${file}` },
+                attrs: { rel: "modulepreload", crossorigin: true, href: `/${file}`, fetchpriority: "low" },
                 injectTo: "head" as const,
               })),
           ];

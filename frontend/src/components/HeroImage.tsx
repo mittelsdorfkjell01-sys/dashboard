@@ -74,6 +74,7 @@ export default function HeroImage({
   delivery,
   provider,
   priority = true,
+  sizes = HERO_SIZES,
 }: {
   src: string;
   fallbackSrc?: string;
@@ -93,6 +94,8 @@ export default function HeroImage({
   delivery?: "hotlinked" | "hosted";
   /** Provider slug — decides which CDN parameter dialect applies. */
   provider?: string | null;
+  /** srcset `sizes`; the landing reel passes LANDING_HERO_SIZES. */
+  sizes?: string;
   /** Reserve high network priority for the one image that can become LCP. */
   priority?: boolean;
 }) {
@@ -141,7 +144,7 @@ export default function HeroImage({
       <img
         src={displayedSrc}
         srcSet={dynamicSrcSet}
-        sizes={HERO_SIZES}
+        sizes={sizes}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         {...fetchPriorityAttribute(priority)}
@@ -164,7 +167,7 @@ export default function HeroImage({
         <source
           key={fmt}
           type={MIME[fmt]}
-          sizes={HERO_SIZES}
+          sizes={sizes}
           srcSet={entry.widths.map((w) => `/${key}-${w}.${fmt} ${w}w`).join(", ")}
         />
       ))}
