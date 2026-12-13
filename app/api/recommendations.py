@@ -21,6 +21,7 @@ from app.recommendations.multisport import (
     SCORED_SPORTS,
     scored_recommendations,
 )
+from app.recommendations.landing import threshold_spots
 from app.recommendations.service import RecommendationSurface, bucket_location, catalog_discovery, recommendations
 from app.weather.decision_gates import capability_status
 from app.schemas import SpotSummary
@@ -115,6 +116,24 @@ def get_recommendations(
         )
         if gate["ready"]:
             response.headers["X-Surfwinddata-Gate-Evidence"] = ",".join(gate["evidence_ids"])
+        elif region_id is None and surface in (
+            RecommendationSurface.NOW, RecommendationSurface.NEXT_WEEK,
+        ):
+            # The score ranking stays gated. The landing rows "Aktuelle
+            # Topspots" / "Für nächste Woche vormerken" instead apply the
+            # published threshold rule (product decision 2026-12-11): a spot
+            # appears because the forecast shows those values, strongest first.
+            rows = threshold_spots(
+                db, surface=surface,
+                sports=AGGREGATE_SPORTS if sport == AGGREGATE_SPORT else (sport,),
+                client=client, cache=cache, limit=limit,
+            )
+            response.headers["X-Surfwinddata-Decision-Mode"] = "forecast-threshold"
+            set_recommendation_cache(response, private=False)
+            response.headers["Server-Timing"] = (
+                f'recommendations;dur={(time.perf_counter() - started) * 1000:.1f}'
+            )
+            return _safe_summaries(rows, db)
         else:
             rows = catalog_discovery(
                 db,

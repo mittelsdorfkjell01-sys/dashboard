@@ -25,6 +25,7 @@ import {
   type SpotSummary,
 } from "../lib/api";
 import { validateHeroFile } from "../components/ImageUpload";
+import { IMAGE_ACCEPT, ImageConversionError, normalizeImageFile } from "../lib/imageNormalize";
 import { responsiveImageAttributes } from "../lib/heroSource";
 import ImageFocalEditor from "../components/ImageFocalEditor";
 import DuplicateWarningDialog from "../components/admin/DuplicateWarningDialog";
@@ -250,10 +251,17 @@ export default function AdminRegionForm() {
     }
   };
 
-  const uploadImage = async (file: File | null) => {
-    if (!id || !file) return;
+  const uploadImage = async (picked: File | null) => {
+    if (!id || !picked) return;
     if (!imgCredit.trim()) {
       setError("Für den Upload bitte einen Credit angeben.");
+      return;
+    }
+    let file: File;
+    try {
+      file = await normalizeImageFile(picked);
+    } catch (err) {
+      setError(err instanceof ImageConversionError ? err.message : "Bild konnte nicht gelesen werden.");
       return;
     }
     const res = await validateHeroFile(file);
@@ -527,12 +535,12 @@ export default function AdminRegionForm() {
     <div className="pb-20 xl:pb-0">
               <input
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept={IMAGE_ACCEPT}
                 onChange={(e) => uploadImage(e.target.files?.[0] ?? null)}
                 className="text-label text-ink"
               />
               <p className="mt-1 text-caption text-muted">
-                Upload: min. 3840×2000 px, Querformat, JPG/PNG.
+                Upload: min. 3840×2000 px, Querformat, JPG/PNG/WebP/HEIC/AVIF.
               </p>
             </div>
           </div>

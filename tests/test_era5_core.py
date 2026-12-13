@@ -230,3 +230,13 @@ def test_fake_client_cycle_writes_rawfile(tmp_path):
     rawfile.write_raw(path, fetched)
     assert rawfile.read_raw(path)["u10"].shape == series["u10"].shape
     assert client.submitted  # submission was recorded
+
+
+def test_finalized_record_does_not_store_raw_weeks():
+    from app.era5.freshness import finalize_record
+
+    record = derive_climatology(make_synthetic_series(), LAT, LON, window="2006-2025")
+    finalize_record(record, {"lat": LAT, "lon": LON})
+
+    assert "weeks_raw" not in record
+    assert len(record["weeks"]) == N_WEEKS

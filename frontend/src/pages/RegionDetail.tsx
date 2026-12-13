@@ -206,7 +206,7 @@ export default function RegionDetail() {
           <div className="grid items-start gap-10 lg:grid-cols-2">
             <Lede>{description || t("region.descriptionPending")}</Lede>
             {mapFrame && wideViewport && (
-              <div className="relative h-[360px] w-full overflow-hidden rounded-card" data-lenis-prevent>
+              <div className="relative h-[360px] w-full overflow-hidden rounded-card">
                 <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
                   <PublicMap embedded={{ ...mapFrame, spotsOnly: true }} />
                 </Suspense>

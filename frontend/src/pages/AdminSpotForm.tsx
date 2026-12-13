@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { validateHeroFile } from "../components/ImageUpload";
+import { IMAGE_ACCEPT, ImageConversionError, normalizeImageFile } from "../lib/imageNormalize";
 import ImageFocalEditor from "../components/ImageFocalEditor";
 import SpotOpsPanel from "../components/SpotOpsPanel";
 import SpotMapEditor, { type MapView } from "../components/SpotMapEditor";
@@ -1305,15 +1306,27 @@ export default function AdminSpotForm() {
               <input
                 ref={heroInputRef}
                 type="file"
-                accept="image/jpeg,image/png,image/webp"
+                accept={IMAGE_ACCEPT}
                 className="hidden"
                 onChange={async (e) => {
-                  const file = e.target.files?.[0];
+                  const picked = e.target.files?.[0];
                   // Reset the value so re-selecting the same file re-triggers change.
                   e.target.value = "";
                   setHeroUploadError(null);
-                  if (!file) return;
+                  if (!picked) return;
                   const pickGeneration = ++heroPickGenerationRef.current;
+                  // iPhone HEIC/AVIF → JPEG, so preview, gate and server all see JPEG.
+                  let file: File;
+                  try {
+                    file = await normalizeImageFile(picked);
+                  } catch (err) {
+                    if (pickGeneration !== heroPickGenerationRef.current) return;
+                    setHeroUploadError(
+                      err instanceof ImageConversionError ? err.message : "Bild konnte nicht gelesen werden.",
+                    );
+                    return;
+                  }
+                  if (pickGeneration !== heroPickGenerationRef.current) return;
                   const res = await validateHeroFile(file);
                   if (pickGeneration !== heroPickGenerationRef.current) return;
                   // Admin accepts below-minimum images (warn later on read).

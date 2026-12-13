@@ -158,6 +158,24 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const theme = useSiteTheme();
   const themeRef = useRef(theme);
   const embeddedRef = useRef(Boolean(embedded));
+  const rootRef = useRef<HTMLElement | null>(null);
+  const isEmbedded = Boolean(embedded);
+  // Embedded in a page, the wheel keeps scrolling the page through Lenis (an
+  // opted-out map stalled the page's glide as soon as it slid under the
+  // pointer, 2026-12-12). Only Ctrl/⌘ + wheel belongs to the map: Lenis
+  // already skips Ctrl, and this flag makes it skip ⌘ too, so a zoom never
+  // scrolls the page as well.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!isEmbedded || !root) return;
+    const claim = (event: WheelEvent) => {
+      if (event.ctrlKey || event.metaKey) {
+        (event as WheelEvent & { lenisStopPropagation?: boolean }).lenisStopPropagation = true;
+      }
+    };
+    root.addEventListener("wheel", claim, { capture: true, passive: true });
+    return () => root.removeEventListener("wheel", claim, { capture: true });
+  }, [isEmbedded]);
   const urlQuery = useRef(new URLSearchParams(embedded ? "" : window.location.search)).current;
   const initialUrl = useRef(embedded
     ? (() => {
@@ -845,7 +863,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const Title = embedded ? "h2" : "h1";
 
   return (
-    <Root data-lenis-prevent className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
+    <Root ref={rootRef} data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
       <Title id="swd-pm-title" className="sr-only">{t("map.title")}</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
@@ -897,7 +915,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       </div>
 
       {layersOpen && (
-        <section className="swd-pm-pop" aria-label={t("map.layers")}>
+        <section className="swd-pm-pop" data-lenis-prevent aria-label={t("map.layers")}>
           <h2 className="text-ui font-semibold text-ink">{t("map.layers")}</h2>
           <div className="swd-pm-segment" role="radiogroup" aria-label={t("map.baseMap")}>
             {([["map", t("map.mapGround")], ["satellite", t("map.satellite")]] as Array<[MapGround, string]>).map(([key, label]) => (

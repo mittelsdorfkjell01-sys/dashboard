@@ -1,6 +1,66 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { loadEnv } from "vite";
+import {
+  HERO_SEED_DIR,
+  HERO_SEED_ELEMENT_ID,
+  heroSeedSrcSet,
+  selectHeroSeedSpots,
+  serializeHeroSeed,
+  type HeroSeedSpot,
+} from "./src/lib/landingHeroSeed.ts";
+
+/** Fetch the live landing catalogue and keep a few curated reel spots for the
+ * landing HTML. Any failure only logs: the page then behaves as before (hero
+ * waits for `/spots/landing`), so a build never breaks on the network. */
+async function fetchHeroSeed(url: string): Promise<HeroSeedSpot[]> {
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const body = (await response.json()) as { spots?: HeroSeedSpot[] };
+    const seed = selectHeroSeedSpots(body.spots ?? []);
+    console.log(`[landing-hero-seed] embedded ${seed.length} hero photo(s) from ${url}`);
+    return seed;
+  } catch (error) {
+    console.warn(`[landing-hero-seed] no hero seed (${String(error)}); hero waits for the API`);
+    return [];
+  }
+}
+
+const SEED_FILE_NAME = /^[A-Za-z0-9._-]+$/;
+
+/** Copy every srcset candidate of each seed photo into the build, so the first
+ * photo comes over the page's own connection instead of a second TLS handshake
+ * to the photo host (~0.3-0.5 s on a mobile connection). A spot whose files do
+ * not all download keeps its remote URL. Returns the files to emit. */
+async function copySeedPhotos(seed: HeroSeedSpot[]): Promise<Map<string, Uint8Array>> {
+  const files = new Map<string, Uint8Array>();
+  for (const spot of seed) {
+    const srcset = heroSeedSrcSet(spot);
+    if (!srcset || !spot.image) continue;
+    const urls = srcset.split(", ").map((candidate) => candidate.split(" ")[0]);
+    try {
+      const copies = await Promise.all(
+        urls.map(async (url) => {
+          const name = new URL(url).pathname.split("/").pop() ?? "";
+          if (!SEED_FILE_NAME.test(name)) throw new Error(`unexpected file name in ${url}`);
+          const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+          if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+          return [name, new Uint8Array(await response.arrayBuffer())] as const;
+        }),
+      );
+      copies.forEach(([name, bytes]) => files.set(`${HERO_SEED_DIR}/${name}`, bytes));
+      // The stored URL is the widest candidate and the last one in the srcset.
+      spot.image.seed_path = `/${HERO_SEED_DIR}/${copies[copies.length - 1][0]}`;
+    } catch (error) {
+      console.warn(`[landing-hero-seed] keeping the remote photo for ${spot.id} (${String(error)})`);
+    }
+  }
+  return files;
+}
 
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => {
@@ -16,6 +76,9 @@ export default defineConfig(({ command, mode }) => {
   // CARTO_API_KEY. Empty = keyless tiles. `process` is read via globalThis so
   // this stays typecheckable without @types/node.
   const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+  // Filled in buildStart: the landing seed and the photo copies it points at.
+  let heroSeed: HeroSeedSpot[] = [];
+  let heroSeedFiles = new Map<string, Uint8Array>();
   const cartoKey =
     proc.VITE_CARTO_KEY ||
     proc.CARTO_API_KEY ||
@@ -47,6 +110,90 @@ export default defineConfig(({ command, mode }) => {
         transformIndexHtml(html, context) {
           if (!adminBuild || !context.filename.endsWith("landing.html")) return html;
           return html.replace("/src/landingBootstrap.ts", "/src/main.tsx");
+        },
+      },
+      {
+        // A first visit has no cached hero reel. Embedding a few curated reel
+        // spots lets the bootstrap preload a photo at once instead of waiting
+        // for `/spots/landing` (a cold Python start when the edge copy lapsed).
+        // Opt-in via SWD_HERO_SEED_URL (set in vercel.json), so local, CI and
+        // e2e builds stay offline and deterministic.
+        name: "landing-hero-seed",
+        apply: "build",
+        async buildStart() {
+          const seedUrl = proc.SWD_HERO_SEED_URL;
+          if (!seedUrl || adminBuild || e2eBuild) return;
+          heroSeed = await fetchHeroSeed(seedUrl);
+          heroSeedFiles = await copySeedPhotos(heroSeed);
+          const local = heroSeed.filter((spot) => spot.image?.seed_path).length;
+          console.log(`[landing-hero-seed] ${local} of ${heroSeed.length} photo(s) served from /${HERO_SEED_DIR}`);
+        },
+        generateBundle() {
+          heroSeedFiles.forEach((source, fileName) => this.emitFile({ type: "asset", fileName, source }));
+        },
+        transformIndexHtml(html, context) {
+          const seed = heroSeed;
+          if (seed.length === 0 || !context.filename.endsWith("landing.html")) return html;
+          // Open the hosts of photos that could not be copied while the
+          // bootstrap downloads (none when every copy succeeded).
+          const origins = [
+            ...new Set(seed.filter((spot) => !spot.image?.seed_path).map((spot) => new URL(spot.image!.url!).origin)),
+          ];
+          return {
+            html: html.replace(
+              "</head>",
+              `  <script type="application/json" id="${HERO_SEED_ELEMENT_ID}">${serializeHeroSeed(seed)}</script>\n  </head>`,
+            ),
+            tags: origins.map((href) => ({
+              tag: "link",
+              attrs: { rel: "preconnect", href },
+              injectTo: "head" as const,
+            })),
+          };
+        },
+      },
+      {
+        // The bootstrap loads the app with a dynamic import, so the browser
+        // only discovered the app chunk, its dependencies and its CSS after
+        // the bootstrap had run: one extra round trip (~0.4 s on a mobile
+        // connection, measured 2026-12-11). Announce them in the landing HTML;
+        // `modulepreload` downloads without executing, so the bootstrap still
+        // paints the hero first. They are `fetchpriority="low"`: on a phone
+        // the ~30 app files otherwise shared the bandwidth with the bootstrap,
+        // which only asked for the first photo after ~0.47 s (measured
+        // 2026-12-13); the photo is what a visitor sees first.
+        name: "landing-preload-app",
+        apply: "build",
+        enforce: "post",
+        transformIndexHtml(_html, context) {
+          const { bundle, chunk } = context;
+          if (adminBuild || !bundle || !chunk || !context.filename.endsWith("landing.html")) return [];
+          const scripts = new Set<string>();
+          const styles = new Set<string>();
+          const visit = (fileName: string) => {
+            const item = bundle[fileName];
+            if (!item || item.type !== "chunk" || scripts.has(fileName)) return;
+            scripts.add(fileName);
+            const css = (item as { viteMetadata?: { importedCss?: Set<string> } }).viteMetadata?.importedCss;
+            css?.forEach((file) => styles.add(file));
+            item.imports.forEach(visit);
+          };
+          chunk.dynamicImports.forEach(visit);
+          chunk.imports.forEach((file) => scripts.add(file));
+          return [
+            ...[...styles].map((file) => ({
+              tag: "link",
+              attrs: { rel: "preload", as: "style", href: `/${file}`, fetchpriority: "low" },
+              injectTo: "head" as const,
+            })),
+            ...[...scripts]
+              .filter((file) => !chunk.imports.includes(file))
+              .map((file) => ({
+                tag: "link",
+                attrs: { rel: "modulepreload", crossorigin: true, href: `/${file}`, fetchpriority: "low" },
+                injectTo: "head" as const,
+              })),
+          ];
         },
       },
       {

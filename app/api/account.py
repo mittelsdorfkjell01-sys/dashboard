@@ -14,7 +14,6 @@ import uuid
 from datetime import date
 from typing import Literal
 
-import jwt
 from fastapi import APIRouter, Depends, Form, HTTPException, Request, Response
 from fastapi.responses import JSONResponse, RedirectResponse
 from pydantic import BaseModel, EmailStr, Field, StrictInt, model_validator
@@ -595,6 +594,8 @@ def oauth_start(
         raise HTTPException(status_code=404, detail="Diese Anmeldung ist nicht eingerichtet.")
     state, nonce = secrets.token_urlsafe(24), secrets.token_urlsafe(24)
     verifier, challenge = oauth.new_pkce()
+    import jwt  # lazy: see app/auth/security.py
+
     settings = get_settings()
     flow = jwt.encode(
         {
@@ -632,6 +633,8 @@ def _oauth_finish(
 ) -> RedirectResponse:
     if error:
         return _oauth_failed("denied")
+    import jwt  # lazy: see app/auth/security.py
+
     raw = request.cookies.get(OAUTH_FLOW_COOKIE)
     try:
         flow = jwt.decode(raw or "", get_settings().jwt_secret, algorithms=["HS256"])

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { heroManifest } from "../heroManifest";
 import { hostedSrcSet, hotlinkSrcSet, objectPosition } from "../lib/heroSource";
 import { useImageReveal } from "../lib/useImageReveal";
+import { HERO_SIZES } from "../lib/landingHeroSeed";
 import { t } from "i18next";
 
 /** Below this breakpoint the mobile focal (if set) applies. Matches Tailwind's
@@ -12,8 +13,8 @@ const MOBILE_QUERY = "(max-width: 639.98px)";
 // A 390px phone at DPR 2 needs 780 source pixels. Without a tiny tolerance the
 // browser skips an available 768px derivative and downloads the next 1280px
 // image (often 2.5–3x the bytes) for a difference that is not perceptible in a
-// full-bleed photograph. Desktop keeps the exact full-viewport hint.
-const HERO_SIZES = "(max-width: 639px) 98vw, 100vw";
+// full-bleed photograph. Desktop keeps the exact full-viewport hint. Shared
+// with the landing bootstrap's preload, which must pick the same candidate.
 
 function useMobileViewport(): boolean {
   const [isMobile, setIsMobile] = useState(() =>
@@ -73,6 +74,7 @@ export default function HeroImage({
   delivery,
   provider,
   priority = true,
+  sizes = HERO_SIZES,
 }: {
   src: string;
   fallbackSrc?: string;
@@ -92,6 +94,8 @@ export default function HeroImage({
   delivery?: "hotlinked" | "hosted";
   /** Provider slug — decides which CDN parameter dialect applies. */
   provider?: string | null;
+  /** srcset `sizes`; the landing reel passes LANDING_HERO_SIZES. */
+  sizes?: string;
   /** Reserve high network priority for the one image that can become LCP. */
   priority?: boolean;
 }) {
@@ -140,7 +144,7 @@ export default function HeroImage({
       <img
         src={displayedSrc}
         srcSet={dynamicSrcSet}
-        sizes={HERO_SIZES}
+        sizes={sizes}
         alt={alt}
         loading={priority ? "eager" : "lazy"}
         {...fetchPriorityAttribute(priority)}
@@ -163,7 +167,7 @@ export default function HeroImage({
         <source
           key={fmt}
           type={MIME[fmt]}
-          sizes={HERO_SIZES}
+          sizes={sizes}
           srcSet={entry.widths.map((w) => `/${key}-${w}.${fmt} ${w}w`).join(", ")}
         />
       ))}

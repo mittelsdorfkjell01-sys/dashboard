@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useImageReveal } from "../lib/useImageReveal";
-import { cardHotlinkSrcSet, hostedSrcSet, objectPosition, unsplashSized } from "../lib/heroSource";
+import { cardHotlinkSrcSet, hostedSrcSet, isUnsplashUrl, objectPosition, unsplashSized } from "../lib/heroSource";
 
 // Start a below-fold card while it is still roughly one mobile viewport away.
 // The URL remains absent for genuinely distant catalogue rows, and the image
@@ -85,7 +85,7 @@ export default function SpotImage({
     const safeRotation = Math.max(-5, Math.min(5, rotation));
     return (
       <img
-        src={hotlinked ? unsplashSized(src, 640) : src}
+        src={isUnsplashUrl(src) ? unsplashSized(src, 640) : src}
         srcSet={srcSet}
         sizes={srcSet ? "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 20vw" : undefined}
         alt={name}

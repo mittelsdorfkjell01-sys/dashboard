@@ -6,7 +6,7 @@ import unicodedata
 from typing import Any
 
 from sqlalchemy import case, func, or_, select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, undefer
 
 # Match quality scores (higher = better).
 _EXACT = 4.0
@@ -114,6 +114,9 @@ def search_entities(query: str, *, db: Session) -> dict[str, list[Any]]:
             .order_by(exact_rank.desc(), model.name.asc())
             .limit(20)
         )
+        if model is Spot:
+            # Text hits are ranked by the scorer, which reads climatology.
+            stmt = stmt.options(undefer(Spot.climatology))
         return list(db.scalars(stmt).all())
 
     spots = _query(Spot, [])
