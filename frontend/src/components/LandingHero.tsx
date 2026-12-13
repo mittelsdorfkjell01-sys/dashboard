@@ -7,7 +7,7 @@ import { hostedSrcSet, hotlinkSrcSet } from "../lib/heroSource";
 import type { Spot } from "../lib/types";
 import type { SpotSummary } from "../lib/api";
 import { adaptSpot } from "../lib/adapt";
-import { chosenHeroSeed, REEL_CACHE_KEY, removeBootHero } from "../lib/landingHeroSeed";
+import { chosenHeroSeed, heroSeedUrl, REEL_CACHE_KEY, removeBootHero } from "../lib/landingHeroSeed";
 import { t } from "i18next";
 
 const ADVANCE_MS = 60000;
@@ -54,6 +54,13 @@ function shuffleWithSeed<T>(items: readonly T[], seed: number): T[] {
     [result[i], result[j]] = [result[j], result[i]];
   }
   return result;
+}
+
+/** Hosted photo files are content-hashed, so an equal file name is the same
+ * photo whichever origin serves it. */
+function sameFileName(a?: string | null, b?: string | null): boolean {
+  const name = (url?: string | null) => url?.split(/[?#]/)[0].split("/").pop();
+  return Boolean(a && b) && name(a) === name(b);
 }
 
 /** Pick the first responsive image from this visit's shuffled reel. A
@@ -144,7 +151,10 @@ export default function LandingHero({ spots }: {
     const seedSpot = chosenHeroSeed();
     if (!seedSpot) return null;
     const slide = adaptSpot(seedSpot as unknown as SpotSummary);
-    return slide.hero && slide.heroReel ? slide : null;
+    // The build's same-origin copy when there is one: the URL the boot layer
+    // already loaded, so the browser reuses it.
+    const hero = heroSeedUrl(seedSpot) ?? slide.hero;
+    return hero && slide.heroReel ? { ...slide, hero } : null;
   });
 
   // Persist even an empty selection so a cleared reel does not survive in the
@@ -155,9 +165,18 @@ export default function LandingHero({ spots }: {
 
   const slides = useMemo(() => {
     const cached = cachedSlidesRef.current!;
+    // The live record of the seed spot names the remote photo; keep showing
+    // the copy already on screen instead of downloading the same photo again.
+    const live = seedSlide
+      ? liveSlides.map((slide) =>
+          slide.id === seedSlide.id && sameFileName(slide.hero, seedSlide.hero)
+            ? { ...slide, hero: seedSlide.hero }
+            : slide,
+        )
+      : liveSlides;
     const source =
       spots.length > 0
-        ? liveSlides
+        ? live
         : cached.length > 0 || !seedSlide
           ? cached
           : [seedSlide];

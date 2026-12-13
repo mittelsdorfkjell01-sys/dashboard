@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { hotlinkSrcSet } from "../heroSource";
+import { hostedSrcSet, hotlinkSrcSet } from "../heroSource";
 import {
   HERO_SEED_COUNT,
   HERO_SEED_ELEMENT_ID,
   heroSeedSrcSet,
+  heroSeedUrl,
   readHeroSeed,
   selectHeroSeedSpots,
   serializeHeroSeed,
@@ -20,6 +21,18 @@ const unsplash = (id: string, heroReel = true): HeroSeedSpot => ({
   },
 });
 
+const BLOB = "https://store.public.blob.vercel-storage.com/images/ab";
+const hosted = (id: string, heroReel = true): HeroSeedSpot => ({
+  id,
+  image: {
+    url: `${BLOB}/${id}-responsive-480_768_1280.avif`,
+    width: 1920,
+    delivery: "hosted",
+    provider: "upload",
+    hero_reel: heroReel,
+  },
+});
+
 function documentWith(text: string | null): Document {
   return {
     getElementById: (id: string) => (id === HERO_SEED_ELEMENT_ID && text !== null ? { textContent: text } : null),
@@ -27,12 +40,9 @@ function documentWith(text: string | null): Document {
 }
 
 describe("selectHeroSeedSpots", () => {
-  it("keeps only curated reel spots with a responsive photo, capped", () => {
-    const wikimedia: HeroSeedSpot = {
-      id: "wiki",
-      image: { url: "https://upload.wikimedia.org/x.jpg", delivery: "hotlinked", provider: "wikimedia", hero_reel: true },
-    };
-    const spots = [unsplash("a"), unsplash("b", false), wikimedia, unsplash("c"), unsplash("d"), unsplash("e")];
+  it("keeps only curated reel spots with a responsive photo of our own, capped", () => {
+    const flat: HeroSeedSpot = { id: "flat", image: { url: `${BLOB}/flat.jpg`, width: 1920, hero_reel: true } };
+    const spots = [hosted("a"), hosted("b", false), flat, unsplash("u"), hosted("c"), hosted("d"), hosted("e")];
 
     const seed = selectHeroSeedSpots(spots, () => 0.5);
 
@@ -40,8 +50,12 @@ describe("selectHeroSeedSpots", () => {
     expect(seed.every((item) => ["a", "c", "d", "e"].includes(item.id))).toBe(true);
   });
 
+  it("never seeds hotlinked photos, which must stay on the provider's CDN", () => {
+    expect(selectHeroSeedSpots([unsplash("a"), unsplash("b")])).toEqual([]);
+  });
+
   it("returns nothing when no photo is curated", () => {
-    expect(selectHeroSeedSpots([unsplash("a", false)])).toEqual([]);
+    expect(selectHeroSeedSpots([hosted("a", false)])).toEqual([]);
   });
 });
 
@@ -54,6 +68,29 @@ describe("heroSeedSrcSet", () => {
   it("ignores relative or missing URLs", () => {
     expect(heroSeedSrcSet({ id: "x", image: { url: "/media/a.jpg", width: 1920 } })).toBeUndefined();
     expect(heroSeedSrcSet({ id: "x" })).toBeUndefined();
+  });
+});
+
+describe("heroSeedUrl", () => {
+  const origin = "https://surfwinddata.com";
+
+  it("serves the build's same-origin copy when there is one", () => {
+    const spot = hosted("a");
+    spot.image!.seed_path = "/hero-seed/a-responsive-480_768_1280.avif";
+
+    expect(heroSeedUrl(spot, origin)).toBe(`${origin}/hero-seed/a-responsive-480_768_1280.avif`);
+    expect(heroSeedSrcSet(spot, origin)).toBe(
+      hostedSrcSet(`${origin}/hero-seed/a-responsive-480_768_1280.avif`, 1920),
+    );
+  });
+
+  it("falls back to the stored photo for a missing or foreign seed path", () => {
+    const spot = hosted("a");
+    expect(heroSeedUrl(spot, origin)).toBe(spot.image!.url);
+    for (const bad of ["https://evil.example/x.avif", "/hero-seed/../x.avif", "/elsewhere/x.avif", "//evil.example/x"]) {
+      spot.image!.seed_path = bad;
+      expect(heroSeedUrl(spot, origin)).toBe(spot.image!.url);
+    }
   });
 });
 

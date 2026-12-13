@@ -2,7 +2,9 @@ import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { loadEnv } from "vite";
 import {
+  HERO_SEED_DIR,
   HERO_SEED_ELEMENT_ID,
+  heroSeedSrcSet,
   selectHeroSeedSpots,
   serializeHeroSeed,
   type HeroSeedSpot,
@@ -28,6 +30,38 @@ async function fetchHeroSeed(url: string): Promise<HeroSeedSpot[]> {
   }
 }
 
+const SEED_FILE_NAME = /^[A-Za-z0-9._-]+$/;
+
+/** Copy every srcset candidate of each seed photo into the build, so the first
+ * photo comes over the page's own connection instead of a second TLS handshake
+ * to the photo host (~0.3-0.5 s on a mobile connection). A spot whose files do
+ * not all download keeps its remote URL. Returns the files to emit. */
+async function copySeedPhotos(seed: HeroSeedSpot[]): Promise<Map<string, Uint8Array>> {
+  const files = new Map<string, Uint8Array>();
+  for (const spot of seed) {
+    const srcset = heroSeedSrcSet(spot);
+    if (!srcset || !spot.image) continue;
+    const urls = srcset.split(", ").map((candidate) => candidate.split(" ")[0]);
+    try {
+      const copies = await Promise.all(
+        urls.map(async (url) => {
+          const name = new URL(url).pathname.split("/").pop() ?? "";
+          if (!SEED_FILE_NAME.test(name)) throw new Error(`unexpected file name in ${url}`);
+          const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+          if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
+          return [name, new Uint8Array(await response.arrayBuffer())] as const;
+        }),
+      );
+      copies.forEach(([name, bytes]) => files.set(`${HERO_SEED_DIR}/${name}`, bytes));
+      // The stored URL is the widest candidate and the last one in the srcset.
+      spot.image.seed_path = `/${HERO_SEED_DIR}/${copies[copies.length - 1][0]}`;
+    } catch (error) {
+      console.warn(`[landing-hero-seed] keeping the remote photo for ${spot.id} (${String(error)})`);
+    }
+  }
+  return files;
+}
+
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, ".", "");
@@ -42,6 +76,9 @@ export default defineConfig(({ command, mode }) => {
   // CARTO_API_KEY. Empty = keyless tiles. `process` is read via globalThis so
   // this stays typecheckable without @types/node.
   const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
+  // Filled in buildStart: the landing seed and the photo copies it points at.
+  let heroSeed: HeroSeedSpot[] = [];
+  let heroSeedFiles = new Map<string, Uint8Array>();
   const cartoKey =
     proc.VITE_CARTO_KEY ||
     proc.CARTO_API_KEY ||
@@ -83,13 +120,25 @@ export default defineConfig(({ command, mode }) => {
         // e2e builds stay offline and deterministic.
         name: "landing-hero-seed",
         apply: "build",
-        async transformIndexHtml(html, context) {
+        async buildStart() {
           const seedUrl = proc.SWD_HERO_SEED_URL;
-          if (!seedUrl || adminBuild || e2eBuild || !context.filename.endsWith("landing.html")) return html;
-          const seed = await fetchHeroSeed(seedUrl);
-          if (seed.length === 0) return html;
-          // Open the photo hosts' connections while the bootstrap downloads.
-          const origins = [...new Set(seed.map((spot) => new URL(spot.image!.url!).origin))];
+          if (!seedUrl || adminBuild || e2eBuild) return;
+          heroSeed = await fetchHeroSeed(seedUrl);
+          heroSeedFiles = await copySeedPhotos(heroSeed);
+          const local = heroSeed.filter((spot) => spot.image?.seed_path).length;
+          console.log(`[landing-hero-seed] ${local} of ${heroSeed.length} photo(s) served from /${HERO_SEED_DIR}`);
+        },
+        generateBundle() {
+          heroSeedFiles.forEach((source, fileName) => this.emitFile({ type: "asset", fileName, source }));
+        },
+        transformIndexHtml(html, context) {
+          const seed = heroSeed;
+          if (seed.length === 0 || !context.filename.endsWith("landing.html")) return html;
+          // Open the hosts of photos that could not be copied while the
+          // bootstrap downloads (none when every copy succeeded).
+          const origins = [
+            ...new Set(seed.filter((spot) => !spot.image?.seed_path).map((spot) => new URL(spot.image!.url!).origin)),
+          ];
           return {
             html: html.replace(
               "</head>",
