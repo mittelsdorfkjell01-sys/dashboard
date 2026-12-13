@@ -34,7 +34,10 @@ from app.models import (
 
 
 def _forecast(*_args, **_kwargs):
-    start = datetime(2026, 7, 1, 9, tzinfo=timezone.utc)
+    # Tomorrow 09:00 UTC: the landing rows skip hours that already ended, so a
+    # fixed past date would leave them empty.
+    tomorrow = datetime.now(timezone.utc).date() + timedelta(days=1)
+    start = datetime(tomorrow.year, tomorrow.month, tomorrow.day, 9, tzinfo=timezone.utc)
     return {
         "days": [
             {
