@@ -13,8 +13,6 @@ from __future__ import annotations
 import datetime as dt
 import uuid
 
-import jwt
-
 from app.auth.security import hash_password, verify_password  # re-exported
 from app.config import get_settings
 
@@ -25,11 +23,17 @@ __all__ = [
     "decode_app_session_token",
 ]
 
+# PyJWT (and the cryptography backend it loads) is imported inside the token
+# functions: it costs ~0.2-0.3 s and a cold serverless start for public pages
+# never handles a token.
+
 _ALG = "HS256"
 _TYP = "app"
 
 
 def create_app_session_token(user_id: uuid.UUID, session_version: int = 0) -> str:
+    import jwt
+
     settings = get_settings()
     now = dt.datetime.now(dt.timezone.utc)
     payload = {
@@ -49,6 +53,8 @@ def decode_app_session_token(token: str) -> dict:
     is not an app-scoped session — e.g. an admin JWT presented to the account
     API.
     """
+    import jwt
+
     payload = jwt.decode(token, get_settings().jwt_secret, algorithms=[_ALG])
     if payload.get("typ") != _TYP:
         raise jwt.InvalidTokenError("not an app session token")
@@ -65,6 +71,8 @@ def create_account_action_token(
 ) -> str:
     """`device` is the SHA-256 of a nonce held in an httpOnly cookie by the
     browser that registered; see `app.account.service.device_hash`."""
+    import jwt
+
     now = dt.datetime.now(dt.timezone.utc)
     payload = {
         "sub": str(user_id), "typ": "app-action", "purpose": purpose,
@@ -77,6 +85,8 @@ def create_account_action_token(
 
 
 def decode_account_action_token(token: str, purpose: str) -> dict:
+    import jwt
+
     payload = jwt.decode(token, get_settings().jwt_secret, algorithms=[_ALG])
     if payload.get("typ") != "app-action" or payload.get("purpose") != purpose:
         raise jwt.InvalidTokenError("wrong account action")

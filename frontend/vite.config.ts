@@ -1,6 +1,32 @@
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import { loadEnv } from "vite";
+import {
+  HERO_SEED_ELEMENT_ID,
+  selectHeroSeedSpots,
+  serializeHeroSeed,
+  type HeroSeedSpot,
+} from "./src/lib/landingHeroSeed.ts";
+
+/** Fetch the live landing catalogue and keep a few curated reel spots for the
+ * landing HTML. Any failure only logs: the page then behaves as before (hero
+ * waits for `/spots/landing`), so a build never breaks on the network. */
+async function fetchHeroSeed(url: string): Promise<HeroSeedSpot[]> {
+  try {
+    const response = await fetch(url, {
+      headers: { Accept: "application/json" },
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const body = (await response.json()) as { spots?: HeroSeedSpot[] };
+    const seed = selectHeroSeedSpots(body.spots ?? []);
+    console.log(`[landing-hero-seed] embedded ${seed.length} hero photo(s) from ${url}`);
+    return seed;
+  } catch (error) {
+    console.warn(`[landing-hero-seed] no hero seed (${String(error)}); hero waits for the API`);
+    return [];
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig(({ command, mode }) => {
@@ -47,6 +73,75 @@ export default defineConfig(({ command, mode }) => {
         transformIndexHtml(html, context) {
           if (!adminBuild || !context.filename.endsWith("landing.html")) return html;
           return html.replace("/src/landingBootstrap.ts", "/src/main.tsx");
+        },
+      },
+      {
+        // A first visit has no cached hero reel. Embedding a few curated reel
+        // spots lets the bootstrap preload a photo at once instead of waiting
+        // for `/spots/landing` (a cold Python start when the edge copy lapsed).
+        // Opt-in via SWD_HERO_SEED_URL (set in vercel.json), so local, CI and
+        // e2e builds stay offline and deterministic.
+        name: "landing-hero-seed",
+        apply: "build",
+        async transformIndexHtml(html, context) {
+          const seedUrl = proc.SWD_HERO_SEED_URL;
+          if (!seedUrl || adminBuild || e2eBuild || !context.filename.endsWith("landing.html")) return html;
+          const seed = await fetchHeroSeed(seedUrl);
+          if (seed.length === 0) return html;
+          // Open the photo hosts' connections while the bootstrap downloads.
+          const origins = [...new Set(seed.map((spot) => new URL(spot.image!.url!).origin))];
+          return {
+            html: html.replace(
+              "</head>",
+              `  <script type="application/json" id="${HERO_SEED_ELEMENT_ID}">${serializeHeroSeed(seed)}</script>\n  </head>`,
+            ),
+            tags: origins.map((href) => ({
+              tag: "link",
+              attrs: { rel: "preconnect", href },
+              injectTo: "head" as const,
+            })),
+          };
+        },
+      },
+      {
+        // The bootstrap loads the app with a dynamic import, so the browser
+        // only discovered the app chunk, its dependencies and its CSS after
+        // the bootstrap had run: one extra round trip (~0.4 s on a mobile
+        // connection, measured 2026-12-11). Announce them in the landing HTML;
+        // `modulepreload` downloads without executing, so the bootstrap still
+        // paints the hero first.
+        name: "landing-preload-app",
+        apply: "build",
+        enforce: "post",
+        transformIndexHtml(_html, context) {
+          const { bundle, chunk } = context;
+          if (adminBuild || !bundle || !chunk || !context.filename.endsWith("landing.html")) return [];
+          const scripts = new Set<string>();
+          const styles = new Set<string>();
+          const visit = (fileName: string) => {
+            const item = bundle[fileName];
+            if (!item || item.type !== "chunk" || scripts.has(fileName)) return;
+            scripts.add(fileName);
+            const css = (item as { viteMetadata?: { importedCss?: Set<string> } }).viteMetadata?.importedCss;
+            css?.forEach((file) => styles.add(file));
+            item.imports.forEach(visit);
+          };
+          chunk.dynamicImports.forEach(visit);
+          chunk.imports.forEach((file) => scripts.add(file));
+          return [
+            ...[...styles].map((file) => ({
+              tag: "link",
+              attrs: { rel: "preload", as: "style", href: `/${file}` },
+              injectTo: "head" as const,
+            })),
+            ...[...scripts]
+              .filter((file) => !chunk.imports.includes(file))
+              .map((file) => ({
+                tag: "link",
+                attrs: { rel: "modulepreload", crossorigin: true, href: `/${file}` },
+                injectTo: "head" as const,
+              })),
+          ];
         },
       },
       {
