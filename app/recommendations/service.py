@@ -15,7 +15,7 @@ from typing import Any, Iterable, Sequence
 from geoalchemy2.shape import to_shape
 from sqlalchemy import case, select
 from sqlalchemy.dialects.postgresql import insert as pg_insert
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, selectinload, undefer
 
 from app.live.cache import Cache
 from app.live.client import OpenMeteoClient
@@ -224,7 +224,11 @@ def _recommendable(spot: Spot, sport: str) -> bool:
 
 
 def _load_candidates(
-    db: Session, *, sport: str, region_id: uuid.UUID | None = None
+    db: Session,
+    *,
+    sport: str,
+    region_id: uuid.UUID | None = None,
+    with_climatology: bool = False,
 ) -> list[Spot]:
     stmt = (
         select(Spot)
@@ -234,6 +238,8 @@ def _load_candidates(
             selectinload(Spot.weather_profile),
         )
     )
+    if with_climatology:
+        stmt = stmt.options(undefer(Spot.climatology))
     if region_id is not None:
         stmt = stmt.where(Spot.region_id == region_id)
     return list(db.scalars(stmt))
@@ -568,7 +574,14 @@ def recommendations(
         return selected
 
     rows = _evaluate(
-        _load_candidates(db, sport=sport, region_id=region_id), rider, surface,
+        _load_candidates(
+            db,
+            sport=sport,
+            region_id=region_id,
+            with_climatology=surface == RecommendationSurface.SEASON,
+        ),
+        rider,
+        surface,
         db=db, client=client, cache=cache, location=location, month=month, weeks=weeks,
     )
     user_ref = f"user:{app_user_id}" if app_user_id else f"anon:{audience_fingerprint}"

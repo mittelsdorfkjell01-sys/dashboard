@@ -183,10 +183,15 @@ def aggregate_all_spot_best_months(db) -> int:
     """(Re)aggregate ``best_months`` for every spot with climatology data.
     Returns the count processed."""
     from sqlalchemy import select
+    from sqlalchemy.orm import undefer
 
     from app.models import Spot
 
-    spots = db.scalars(select(Spot).where(Spot.climatology.isnot(None))).all()
+    spots = db.scalars(
+        select(Spot)
+        .where(Spot.climatology.isnot(None))
+        .options(undefer(Spot.climatology))
+    ).all()
     for spot in spots:
         spot.best_months = compute_spot_best_months(spot, db=db)
     db.commit()

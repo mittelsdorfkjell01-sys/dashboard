@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, undefer
 
 from app.scoring import Scorer, default_scorer, distance_decay_d0
 from app.scoring.context import primary_sport
@@ -309,7 +309,8 @@ def query_portfolio(
     from app.public_catalog import PUBLISHED
 
     profile = _with_sport(profile, sport)
-    stmt = select(Spot).where(Spot.status == PUBLISHED)
+    # Scoring reads every spot's climatology week: load it in this query.
+    stmt = select(Spot).where(Spot.status == PUBLISHED).options(undefer(Spot.climatology))
     if sport:
         stmt = stmt.where(Spot.sports.any(sport))
     spots = list(db.scalars(stmt).all())
@@ -395,8 +396,10 @@ def _area_spots(area: dict, db: Session, sport: str | None) -> list:
 
     area = area or {}
     if area.get("region_id"):
-        stmt = select(Spot).where(
-            Spot.region_id == area["region_id"], Spot.status == PUBLISHED
+        stmt = (
+            select(Spot)
+            .where(Spot.region_id == area["region_id"], Spot.status == PUBLISHED)
+            .options(undefer(Spot.climatology))
         )
         if sport:
             stmt = stmt.where(Spot.sports.any(sport))
@@ -425,7 +428,8 @@ def catalog_spots(db: Session, sport: str | None) -> list:
     from app.models import Spot
     from app.public_catalog import PUBLISHED
 
-    stmt = select(Spot).where(Spot.status == PUBLISHED)
+    # Scoring reads every spot's climatology week: load it in this query.
+    stmt = select(Spot).where(Spot.status == PUBLISHED).options(undefer(Spot.climatology))
     if sport:
         stmt = stmt.where(Spot.sports.any(sport))
     return list(db.scalars(stmt).all())
