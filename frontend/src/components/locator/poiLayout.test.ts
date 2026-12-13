@@ -12,7 +12,7 @@ const poi = (
 ): PoiCandidate => ({ id, category, x, y, distance, name });
 
 describe("layoutPois", () => {
-  it("shows every category together with the parking, the surf school a step earlier", () => {
+  it("shows every category together with the parking, the surf school included", () => {
     const items = [
       poi("s", "surf_school", 50, 50), poi("p", "parking", 150, 50), poi("k", "campsite", 250, 50),
       poi("r", "restaurant", 350, 50), poi("c", "cafe", 450, 50), poi("b", "bar", 550, 50),
@@ -20,8 +20,7 @@ describe("layoutPois", () => {
     const at = (zoom: number) =>
       [...layoutPois(items, { zoom, width: 640, height: 400 })].filter(([, p]) => p.visible).map(([id]) => id).sort();
     expect(at(13)).toEqual([]);
-    expect(at(13.6)).toEqual(["s"]);
-    expect(at(13.9)).toEqual(["s"]);
+    expect(at(13.9)).toEqual([]);
     expect(at(14)).toEqual(["b", "c", "k", "p", "r", "s"]);
   });
 

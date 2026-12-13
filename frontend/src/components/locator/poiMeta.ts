@@ -3,8 +3,8 @@ import { currentLocale, pick } from "../../lib/i18n/locale";
 
 /**
  * One entry per OpenStreetMap category the spot map draws. Every category
- * appears together with the parking (user decision 2026-12-13); only the surf
- * school shows half a step earlier. Zooms are in
+ * appears together with the parking, the surf school included (user decision
+ * 2026-12-13). Zooms are in
  * MapLibre's 512px convention (one less than the old Leaflet map's numbers).
  */
 export const POI_META: Record<MapPoiCategory, {
@@ -18,7 +18,7 @@ export const POI_META: Record<MapPoiCategory, {
   stroke?: string;
 }> = {
   surf_school: {
-    get label() { return pick("Surfschule", "Surf school"); }, priority: 0, minZoom: 13.5,
+    get label() { return pick("Surfschule", "Surf school"); }, priority: 0, minZoom: 14,
     // Mortarboard over one calm wave line (Welle 1, 2026-12-13).
     path: "M10 2.6 1.6 6.6 10 10.6l6.2-2.95v3.15h1.5V6.6L10 2.6ZM5.2 8.9v2.3c0 1.25 2.15 2.2 4.8 2.2s4.8-.95 4.8-2.2V8.9L10 11.2 5.2 8.9Z",
     stroke: "M2.4 16.6q1.9-2.1 3.8 0t3.8 0t3.8 0t3.8 0",
