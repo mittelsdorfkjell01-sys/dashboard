@@ -109,8 +109,22 @@ def process(db: Session, run_id: uuid.UUID, client: WindHistoryClient | None = N
 
 
 def public_state(db: Session, spot_id: uuid.UUID) -> dict:
-    active = db.scalar(select(WindClimatologyRun).where(WindClimatologyRun.spot_id == spot_id, WindClimatologyRun.is_active.is_(True)))
-    latest = db.scalar(select(WindClimatologyRun).where(WindClimatologyRun.spot_id == spot_id).order_by(WindClimatologyRun.created_at.desc()))
+    # Column-only reads: a run row carries ~0.8 MB of per-year aggregates that
+    # the default payload never needs, and Neon bills database egress.
+    active = db.execute(
+        select(
+            WindClimatologyRun.id,
+            WindClimatologyRun.public_data,
+            WindClimatologyRun.start_year,
+            WindClimatologyRun.end_year,
+        ).where(WindClimatologyRun.spot_id == spot_id, WindClimatologyRun.is_active.is_(True))
+    ).first()
+    latest = db.execute(
+        select(WindClimatologyRun.id, WindClimatologyRun.status)
+        .where(WindClimatologyRun.spot_id == spot_id)
+        .order_by(WindClimatologyRun.created_at.desc())
+        .limit(1)
+    ).first()
     if active:
         data = dict(active.public_data or {})
         data["status"] = "ready"

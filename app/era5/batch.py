@@ -37,6 +37,7 @@ import time
 from dataclasses import dataclass, field
 
 from sqlalchemy import select
+from sqlalchemy.orm import undefer
 
 from app.db.session import SessionLocal
 from app.era5 import cds, pipeline
@@ -58,7 +59,7 @@ def select_spots(
     slugs: list[str] | None = None,
 ) -> list[Spot]:
     """Deterministic (slug-ordered) spot selection with the CLI filters."""
-    stmt = select(Spot)
+    stmt = select(Spot).options(undefer(Spot.climatology))
     if status and status != "all":
         stmt = stmt.where(Spot.status == status)
     if regions:
