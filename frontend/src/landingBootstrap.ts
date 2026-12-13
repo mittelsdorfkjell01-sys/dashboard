@@ -1,8 +1,9 @@
 // The landing HTML carries a few curated hero photos (baked at build time, see
-// lib/landingHeroSeed.ts). Pick this visit's photo and start its download
-// before the app bundle, then start React immediately. A returning visitor's
-// cached reel still wins, so there is never a placeholder-to-photo swap.
+// lib/landingHeroSeed.ts). Pick this visit's photo, paint it, and start the
+// app once the photo is on screen (at most ~1.2 s later; at once when there is
+// no seed). The app files are already downloading meanwhile (modulepreload).
+// A returning visitor's cached reel still wins, so there is never a
+// placeholder-to-photo swap.
 import { startLandingHeroSeed } from "./lib/landingHeroSeed";
 
-startLandingHeroSeed();
-void import("./main");
+void startLandingHeroSeed().then(() => import("./main"));
