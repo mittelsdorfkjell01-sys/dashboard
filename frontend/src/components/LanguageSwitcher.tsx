@@ -55,8 +55,8 @@ export default function LanguageSwitcher({
         checked={english}
         icons={{
           motion: "slide",
-          off: <span className="text-[0.625rem] font-semibold leading-none tracking-caps">{"DE"}</span>,
-          on: <span className="text-[0.625rem] font-semibold leading-none tracking-caps">{"EN"}</span>,
+          off: <span className="text-[0.625rem] font-semibold leading-none">{"DE"}</span>,
+          on: <span className="text-[0.625rem] font-semibold leading-none">{"EN"}</span>,
         }}
       />
     </button>
