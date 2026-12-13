@@ -7,7 +7,13 @@ import { hostedSrcSet, hotlinkSrcSet } from "../lib/heroSource";
 import type { Spot } from "../lib/types";
 import type { SpotSummary } from "../lib/api";
 import { adaptSpot } from "../lib/adapt";
-import { chosenHeroSeed, heroSeedUrl, REEL_CACHE_KEY, removeBootHero } from "../lib/landingHeroSeed";
+import {
+  chosenHeroSeed,
+  heroSeedUrl,
+  LANDING_HERO_SIZES,
+  REEL_CACHE_KEY,
+  removeBootHero,
+} from "../lib/landingHeroSeed";
 import { t } from "i18next";
 
 const ADVANCE_MS = 60000;
@@ -299,6 +305,7 @@ export default function LandingHero({ spots }: {
                 focalMobile={s.heroFocalMobile}
                 rotation={s.heroRotation}
                 width={s.heroWidth}
+                sizes={LANDING_HERO_SIZES}
                 priority={active}
                 className="absolute inset-0 h-full w-full object-cover"
               />
