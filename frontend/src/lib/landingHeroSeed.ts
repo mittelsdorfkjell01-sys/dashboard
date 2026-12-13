@@ -152,9 +152,9 @@ function focalPosition(focal?: { x: number; y: number } | null): string {
  * bottom tint and the white header wash) so React's hero replaces it without a
  * visible change. Styles are inline because the app CSS is not loaded yet.
  */
-function paintBootHero(pick: HeroSeedSpot, srcset: string): void {
+function paintBootHero(pick: HeroSeedSpot, srcset: string): HTMLImageElement | null {
   const root = document.getElementById("root");
-  if (!root) return;
+  if (!root) return null;
   const image = pick.image ?? {};
   const rotation = Math.max(-5, Math.min(5, Number(image.rotation) || 0));
   const transform = rotation
@@ -184,6 +184,7 @@ function paintBootHero(pick: HeroSeedSpot, srcset: string): void {
   layer.append(img, tint, wash);
   document.head.appendChild(style);
   root.insertBefore(layer, root.firstChild);
+  return img;
 }
 
 /** Remove the pre-React hero layer (no-op when none was painted). */
@@ -197,16 +198,43 @@ export function removeBootHero(): void {
  * visitors keep their cached reel (LandingHero reads it), so nothing is chosen
  * for them here.
  */
-export function startLandingHeroSeed(): void {
+export function startLandingHeroSeed(): Promise<void> {
   window.__SWD_HERO_SEED__ = null;
-  if (hasCachedHeroReel()) return;
+  if (hasCachedHeroReel()) return Promise.resolve();
   const seeds = readHeroSeed();
-  if (seeds.length === 0) return;
+  if (seeds.length === 0) return Promise.resolve();
   const pick = seeds[Math.floor(Math.random() * seeds.length)];
   const srcset = heroSeedSrcSet(pick);
-  if (!srcset) return;
+  if (!srcset) return Promise.resolve();
   window.__SWD_HERO_SEED__ = pick;
-  paintBootHero(pick, srcset);
+  const img = paintBootHero(pick, srcset);
+  return img ? bootHeroPainted(img) : Promise.resolve();
+}
+
+/** Longest the app start waits for the boot photo (a slow or failing photo
+ * must never hold the page back for long). */
+export const BOOT_HERO_MAX_WAIT_MS = 1200;
+
+/**
+ * Resolves once the boot photo is decoded and has been on screen for a frame,
+ * or after BOOT_HERO_MAX_WAIT_MS. The bootstrap starts the app only then: on a
+ * throttled phone the photo had arrived at ~0.71 s but appeared only at
+ * ~1.1 s, because evaluating the app bundle kept the main thread from
+ * painting it (measured 2026-12-13).
+ */
+function bootHeroPainted(img: HTMLImageElement): Promise<void> {
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      resolve();
+    };
+    window.setTimeout(finish, BOOT_HERO_MAX_WAIT_MS);
+    const afterPaint = () =>
+      requestAnimationFrame(() => requestAnimationFrame(finish));
+    img.decode().then(afterPaint, finish);
+  });
 }
 
 /** The photo the bootstrap chose for this visit, if any. */
