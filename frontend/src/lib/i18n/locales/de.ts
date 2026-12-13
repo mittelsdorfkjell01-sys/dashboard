@@ -960,6 +960,8 @@ export const de = {
     fromSpot: "{{distance}} vom Spot",
     openingHours: "Öffnungszeiten: ",
     osmData: "Daten © OpenStreetMap-Mitwirkende",
+    places: "Orte in der Nähe",
+    osmShort: "© OpenStreetMap",
     mode: {
       car: "Auto",
       bike: "Fahrrad",

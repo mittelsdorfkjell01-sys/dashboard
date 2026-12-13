@@ -539,26 +539,33 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
 
   await map.getByRole("button", { name: "Karte aktivieren" }).click();
   await map.getByRole("button", { name: "Café: Dünen Café" }).click();
-  const sheet = map.getByRole("complementary", { name: "Café: Dünen Café" });
+  // The places open as a row of cards (Variante B, 2026-12-13): the tapped
+  // one in front, its neighbours beside it.
+  const row = map.getByRole("list", { name: "Orte in der Nähe" });
+  const sheet = row.getByRole("listitem", { name: "Café: Dünen Café" });
   await expect(sheet).toBeVisible();
+  await expect(sheet).toHaveAttribute("aria-current", "true");
+  await expect(row.getByRole("listitem")).toHaveCount(6);
   await expect(sheet.getByRole("heading", { name: "Dünen Café" })).toBeVisible();
   await expect(sheet.getByText("Mo–Fr 09:00–18:00")).toBeVisible();
   await expect(sheet.getByText("Café · 260 m vom Spot")).toBeVisible();
-  // Open/closed sits on the name's line, flush right, in the status green.
-  const badge = sheet.getByText("Geöffnet", { exact: true });
-  await expect(badge).toHaveCSS("color", "rgb(21, 128, 61)");
-  const [badgeBox, titleBox] = [await badge.boundingBox(), await sheet.getByRole("heading", { name: "Dünen Café" }).boundingBox()];
-  expect(Math.abs((badgeBox?.y ?? 0) + (badgeBox?.height ?? 0) / 2 - ((titleBox?.y ?? 0) + (titleBox?.height ?? 0) / 2))).toBeLessThan(6);
-  expect(badgeBox?.x ?? 0).toBeGreaterThan((titleBox?.x ?? 0) + 100);
-  // Minimal card (Variante B, 2026-11-21): name, distance, hours, one hand-off.
-  // Chromium is not Safari, so the hand-off is Google Maps.
+  await expect(sheet.getByText("Geöffnet", { exact: true })).toHaveCSS("color", "rgb(21, 128, 61)");
+  // One hand-off per card. Chromium is not Safari, so it is Google Maps.
   await expect(sheet.getByRole("link", { name: "In Google Maps öffnen" })).toHaveAttribute("href", /google\.com\/maps\/search\/\?api=1&query=/);
   await expect(sheet.getByRole("link")).toHaveCount(1);
-  for (const gone of ["Website", "Instagram", "Anrufen", "Route", "In OpenStreetMap ansehen"]) {
-    await expect(sheet.getByRole("link", { name: gone, exact: true })).toHaveCount(0);
-  }
   await expect(sheet.getByText("Nur bar")).toHaveCount(0);
-  await expect(sheet.getByText("Daten © OpenStreetMap-Mitwirkende")).toBeVisible();
+  await expect(sheet.getByText("© OpenStreetMap")).toBeVisible();
+  // Swiping to the next card selects its place on the map.
+  const target = await row.evaluate((element) => {
+    const cards = [...element.querySelectorAll<HTMLElement>("[data-poi-id]")];
+    const front = cards.findIndex((card) => card.getAttribute("aria-current") === "true");
+    const card = cards[front === 0 ? 1 : 0];
+    element.scrollTo({ left: card.offsetLeft - 12 });
+    return card.getAttribute("aria-label");
+  });
+  await expect(row.locator('[aria-current="true"]')).toHaveAttribute("aria-label", target!);
+  const swiped = await row.locator('[aria-current="true"]').getAttribute("aria-label");
+  await expect(map.locator('.swd-poi[data-selected="true"]')).toHaveAttribute("aria-label", swiped!);
   await expect(map.locator('.swd-poi[data-selected="true"]')).toHaveCount(1);
 
   await page.keyboard.press("Escape");

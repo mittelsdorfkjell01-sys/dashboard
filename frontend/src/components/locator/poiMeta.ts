@@ -12,11 +12,16 @@ export const POI_META: Record<MapPoiCategory, {
   /** Lower draws first when two pins compete for the same place. */
   priority: number;
   minZoom: number;
+  /** Filled shape of the glyph, 20×20. */
   path: string;
+  /** Optional line drawn on top (1.8 wide, round), e.g. the surf school's wave. */
+  stroke?: string;
 }> = {
   surf_school: {
     get label() { return pick("Surfschule", "Surf school"); }, priority: 0, minZoom: 13.5,
-    path: "M10.6 3.2c2.9 0 5.2 1.7 6.2 4.2-1.7-.9-3.6-1-5.2.2-1 .7-1.6 1.7-1.9 2.8H7.5c.4-4 1.6-7.2 3.1-7.2ZM2 13c1.6 0 2.4-1.2 4-1.2s2.4 1.2 4 1.2 2.4-1.2 4-1.2 2.4 1.2 4 1.2v2.2c-1.6 0-2.4-1.2-4-1.2s-2.4 1.2-4 1.2-2.4-1.2-4-1.2-2.4 1.2-4 1.2V13Z",
+    // Mortarboard over one calm wave line (Welle 1, 2026-12-13).
+    path: "M10 2.6 1.6 6.6 10 10.6l6.2-2.95v3.15h1.5V6.6L10 2.6ZM5.2 8.9v2.3c0 1.25 2.15 2.2 4.8 2.2s4.8-.95 4.8-2.2V8.9L10 11.2 5.2 8.9Z",
+    stroke: "M2.4 16.6q1.9-2.1 3.8 0t3.8 0t3.8 0t3.8 0",
   },
   parking: {
     get label() { return pick("Parkplatz", "Parking"); }, priority: 1, minZoom: 14,
@@ -39,6 +44,15 @@ export const POI_META: Record<MapPoiCategory, {
     path: "M3.2 3.8h13.6L11.1 10.7V15h2.3v1.9H6.6V15h2.3v-4.3L3.2 3.8Z",
   },
 };
+
+/** The glyph's inner SVG markup, for map pins and cards alike. */
+export function poiGlyphSvg(category: MapPoiCategory): string {
+  const { path, stroke } = POI_META[category];
+  const line = stroke
+    ? `<path d="${stroke}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+    : "";
+  return `<svg viewBox="0 0 20 20" focusable="false"><path d="${path}"/>${line}</svg>`;
+}
 
 /** POIs are fetched once the closest category could appear. */
 export const POI_LOAD_ZOOM = Math.min(...Object.values(POI_META).map((meta) => meta.minZoom));

@@ -14,9 +14,9 @@ import { useOptionalUnits } from "../context/PrefsContext";
 import { getMapPois, type MapPoi, type SpotOrigin } from "../lib/api";
 import { formatDistance } from "../lib/units";
 import { useMapLocation } from "../lib/useMapLocation";
-import { POI_LOAD_ZOOM, POI_META, poiTitle } from "./locator/poiMeta";
+import { POI_LOAD_ZOOM, POI_META, poiGlyphSvg, poiTitle } from "./locator/poiMeta";
 import { layoutPois, type Box } from "./locator/poiLayout";
-import { LocationSheet, PickSheet, PoiSheet, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
+import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
 import { GLOBE_SKY, setGround, standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
 import { t } from "i18next";
@@ -68,7 +68,7 @@ function poiElement(poi: MapPoi): HTMLButtonElement {
   const disc = document.createElement("span");
   disc.className = "swd-poi-disc";
   disc.setAttribute("aria-hidden", "true");
-  disc.innerHTML = `<svg viewBox="0 0 20 20" focusable="false"><path d="${meta.path}"/></svg>`;
+  disc.innerHTML = poiGlyphSvg(poi.category);
   button.append(disc);
   if (poi.name) {
     const name = document.createElement("span");
@@ -146,6 +146,7 @@ export default function LocatorMap({
   const [poiItems, setPoiItems] = useState<MapPoi[]>([]);
   const [poiZoom, setPoiZoom] = useState(false);
   const [poiStatus, setPoiStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [rowIds, setRowIds] = useState<string[]>([]);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [picking, setPicking] = useState(false);
   const [locateStatus, setLocateStatus] = useState<LocateStatus>("idle");
@@ -188,6 +189,53 @@ export default function LocatorMap({
   );
   const selectedPoi = sheet?.kind === "poi" ? poiItems.find((poi) => poi.id === sheet.id) ?? null : null;
   selectedIdRef.current = selectedPoi?.id ?? null;
+  const rowPois = useMemo(
+    () => rowIds.map((id) => poiItems.find((poi) => poi.id === id)).filter((poi): poi is MapPoi => Boolean(poi)),
+    [poiItems, rowIds],
+  );
+
+  // Keep the selected pin clear of the card row and the map's edges.
+  const revealPoi = useCallback((poi: MapPoi) => {
+    requestAnimationFrame(() => {
+      const map = mapRef.current;
+      if (!map) return;
+      const canvas = map.getCanvas();
+      const row = rootRef.current?.querySelector<HTMLElement>(".swd-poi-row");
+      const rowHeight = row ? canvas.getBoundingClientRect().bottom - row.getBoundingClientRect().top : 124;
+      const point = map.project([poi.lon, poi.lat]);
+      const margin = 36;
+      const clear = point.x > margin && point.x < canvas.clientWidth - margin
+        && point.y > margin && point.y < canvas.clientHeight - rowHeight - margin;
+      if (clear) return;
+      map.easeTo({
+        center: [poi.lon, poi.lat],
+        padding: { top: 0, left: 0, right: 0, bottom: Math.max(0, rowHeight) },
+        duration: reducedMotion() ? 0 : 350,
+      });
+    });
+  }, []);
+
+  // A pin tap opens the row with the places on screen, nearest the spot first;
+  // the row keeps its order while it is open, so cards never jump.
+  const selectFromPin = useCallback((id: string) => {
+    const shown = [...poiMarkersRef.current.values()].filter((entry) => entry.shown || entry.poi.id === id).map((entry) => entry.poi);
+    setRowIds((current) => (current.includes(id) ? current : shown.sort((a, b) => a.distance_m - b.distance_m).map((poi) => poi.id)));
+    setSheet({ kind: "poi", id });
+    const poi = poiItems.find((item) => item.id === id);
+    if (poi) revealPoi(poi);
+  }, [poiItems, revealPoi]);
+  const selectFromPinRef = useRef(selectFromPin);
+  selectFromPinRef.current = selectFromPin;
+
+  const selectFromRow = useCallback((id: string) => {
+    setSheet({ kind: "poi", id });
+    const poi = poiItems.find((item) => item.id === id);
+    if (poi) revealPoi(poi);
+  }, [poiItems, revealPoi]);
+
+  useEffect(() => {
+    if (sheet?.kind !== "poi") setRowIds((current) => (current.length ? [] : current));
+  }, [sheet]);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023.98px)");
@@ -438,7 +486,7 @@ export default function LocatorMap({
       const element = poiElement(poi);
       element.addEventListener("click", (event) => {
         event.stopPropagation();
-        setSheet({ kind: "poi", id: poi.id });
+        selectFromPinRef.current(poi.id);
       });
       element.addEventListener("animationend", () => element.classList.remove("is-entering"));
       const marker = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true }).setLngLat([poi.lon, poi.lat]);
@@ -608,10 +656,11 @@ export default function LocatorMap({
   // pin, not a drag) locks it again, as before.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !active || fullscreen || picking) return;
+    if (!map || picking || !(active || fullscreen)) return;
+    // In fullscreen a plain tap on the map closes the card row (no lock).
     const lock = () => {
       if (sheet) setSheet(null);
-      else setActive(false);
+      else if (!fullscreen) setActive(false);
     };
     map.on("click", lock);
     return () => { map.off("click", lock); };
@@ -824,14 +873,14 @@ export default function LocatorMap({
 
         {picking && <PickSheet onConfirm={confirmPick} onCancel={() => setPicking(false)} />}
 
-        {!picking && selectedPoi && (
-          <PoiSheet
-            key={selectedPoi.id}
-            poi={selectedPoi}
-            openHref={placeUrl([selectedPoi.lat, selectedPoi.lon], { label: selectedPoi.name, address: selectedPoi.address })}
+        {!picking && selectedPoi && rowPois.length > 0 && (
+          <PoiCarousel
+            pois={rowPois}
+            selectedId={selectedPoi.id}
+            onSelect={selectFromRow}
+            hrefFor={(poi) => placeUrl([poi.lat, poi.lon], { label: poi.name, address: poi.address })}
             unit={units.distance}
             timeZone={timeZone}
-            onClose={() => setSheet(null)}
           />
         )}
         {!picking && sheet?.kind === "spot" && (

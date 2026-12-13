@@ -235,7 +235,6 @@
   will-change: transform;
 }
 /* Apple draws parking as a rounded square, everything else as a circle. */
-.swd-poi-parking .swd-poi-disc { border-radius: 6px; }
 .swd-poi-disc svg { width: 13px; height: 13px; fill: currentColor; fill-rule: evenodd; }
 .swd-poi:hover .swd-poi-disc { transform: scale(1.1); }
 .swd-poi[data-selected="true"] { z-index: 2; }
@@ -396,13 +395,76 @@
   border-radius: 50%;
   background: var(--map-user);
 }
+/* The places as a row of cards (Variante B, 2026-12-13, after komoot and
+   AllTrails): one card in front, the next peeking in from the right; swiping
+   snaps card by card and selects that place on the map. */
+.swd-poi-row {
+  position: absolute;
+  right: 0;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: 600;
+  display: flex;
+  gap: 8px;
+  padding: 4px 12px 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 12px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  animation: swd-locator-sheet-in var(--sw-dur-slow) var(--sw-ease) both;
+}
+.swd-poi-row::-webkit-scrollbar { display: none; }
+.swd-poi-card {
+  display: flex;
+  flex: none;
+  width: min(20rem, calc(100% - 40px));
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--sw-line);
+  border-radius: var(--sw-radius);
+  background: var(--sw-surface);
+  box-shadow: var(--sw-shadow-float);
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+.swd-poi-card[aria-current="true"] { cursor: default; }
+.swd-poi-tile {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--poi-color);
+  color: #fff;
+}
+.swd-poi-tile svg { width: 28px; height: 28px; fill: currentColor; fill-rule: evenodd; }
+.swd-poi-go {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sw-teal);
+  color: #fff;
+  transition: transform var(--sw-dur-fast) var(--sw-ease);
+}
+.swd-poi-go:active { transform: scale(.94); }
+@media (min-width: 640px) {
+  .swd-poi-card { width: 20rem; }
+}
 @keyframes swd-locator-sheet-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .swd-locator-sheet,
+  .swd-poi-row,
   .swd-poi.is-entering .swd-poi-disc { animation: none; }
+  .swd-poi-go { transition: none; }
   .swd-poi-disc { transition: none; }
 }
 
