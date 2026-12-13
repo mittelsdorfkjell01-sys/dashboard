@@ -141,8 +141,9 @@ function paintBootHero(pick: HeroSeedSpot, srcset: string): void {
   img.alt = "";
   img.setAttribute("fetchpriority", "high");
   img.sizes = HERO_SIZES;
+  // srcset only: it already lists the stored URL as its widest candidate, and
+  // no seed text ever lands in `src` (CodeQL js/xss-through-dom).
   img.srcset = srcset;
-  img.src = image.url!;
   const tint = document.createElement("div");
   tint.className = "tint";
   const wash = document.createElement("div");
