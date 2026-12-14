@@ -11,7 +11,7 @@ import {
 import { createPortal } from "react-dom";
 import { useLocation, useNavigate } from "react-router-dom";
 import { t } from "i18next";
-import { SearchIcon } from "../../lib/icons";
+import { CloseIcon, SearchIcon } from "../../lib/icons";
 import { useRegions, useSpots } from "../../lib/hooks";
 import { sportLabel } from "../../lib/labels";
 import { monthNames, weekdayShort } from "../../lib/i18n/locale";
@@ -70,15 +70,16 @@ import {
  *    separately. On phones Wann and Was fold: one is open, the other shows its
  *    choice in its header.
  *
- * The size is chosen so the whole thing sits on the screen without scrolling;
- * the landing places its search bar so that it fits (see `.landing-search-at`).
+ * On phones the surface grows from the entry to the whole screen (no corners,
+ * a close disc top right), like the sheet before it. On larger screens it is
+ * a fixed-size panel chosen so it sits on the screen without scrolling; the
+ * landing places its search bar so that it fits (see `.landing-search-at`).
  */
 
 const EASE = "cubic-bezier(.22,1,.36,1)";
 const MORPH_MS = 460;
 const DESKTOP_BODY_H = 476;
 const TABS_H = 52;
-const PHONE_MIN_H = 560;
 const PHONE_QUERY = "(max-width: 639px)";
 const DISCOVER_DRAFT_KEY = "swd.discover-draft.v1";
 
@@ -98,17 +99,13 @@ function visibleHeight(): number {
 }
 
 function targetRect(anchor: Rect | null, phone: boolean, tabs: boolean): Rect {
+  // Phones: the whole screen, like the full-screen sheet before it.
+  if (phone) return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
   const vw = document.documentElement.clientWidth;
   const vh = visibleHeight();
-  const width = phone ? vw - 24 : Math.min(1040, vw - 32);
+  const width = Math.min(1040, vw - 32);
   const left = Math.round((vw - width) / 2);
-  const startTop = anchor ? anchor.top : phone ? 96 : 120;
-  if (phone) {
-    // Fills down to just above the bottom edge; moves up only if it would
-    // otherwise be shorter than the content needs.
-    const top = Math.max(12, Math.min(startTop, vh - PHONE_MIN_H - 12));
-    return { top, left, width, height: Math.max(300, vh - top - 12) };
-  }
+  const startTop = anchor ? anchor.top : 120;
   const want = DESKTOP_BODY_H + (tabs ? TABS_H : 0);
   const height = Math.min(want, vh - 32);
   const top = Math.max(16, Math.min(startTop, vh - height - 16));
@@ -251,7 +248,7 @@ export default function SearchPanel({
     left: rect.left,
     width: rect.width,
     height: rect.height,
-    borderRadius: atAnchor ? fromRadius : "14px",
+    borderRadius: atAnchor ? fromRadius : phone ? "0px" : "14px",
     transition: moving
       ? ["top", "left", "width", "height", "border-radius"].map((p) => `${p} ${MORPH_MS}ms ${EASE}`).join(",")
       : "opacity 140ms linear",
@@ -280,11 +277,20 @@ export default function SearchPanel({
           style={{
             width: to.width,
             height: to.height,
+            ...(phone ? { paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" } : null),
             opacity: contentShown ? 1 : 0,
             transition: contentShown ? `opacity 200ms linear ${moving ? 200 : 0}ms` : "opacity 100ms linear",
           }}
         >
-          {tabs && <ModeTabs mode={mode} onChange={setMode} />}
+          {tabs ? (
+            <ModeTabs mode={mode} onChange={setMode} onClose={phone ? () => requestClose() : undefined} />
+          ) : (
+            phone && (
+              <div className="flex shrink-0 items-center justify-end px-3" style={{ height: TABS_H }}>
+                <CloseDisc onClose={() => requestClose()} />
+              </div>
+            )
+          )}
           <div className="no-scrollbar relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
             {mode === "spot" ? (
               <SpotSearch
@@ -328,7 +334,24 @@ export default function SearchPanel({
 // --- tabs -------------------------------------------------------------------
 
 /** "Reiter mit Strich": two tabs, a slate underline that glides with a slight spring. */
-function ModeTabs({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
+function CloseDisc({ onClose }: { onClose: () => void }) {
+  return (
+    <button type="button" onClick={onClose} aria-label={t("search.close")} className="back-glyph">
+      <CloseIcon />
+    </button>
+  );
+}
+
+function ModeTabs({
+  mode,
+  onChange,
+  onClose,
+}: {
+  mode: Mode;
+  onChange: (m: Mode) => void;
+  /** Phones: the full-screen search closes from a disc beside the tabs. */
+  onClose?: () => void;
+}) {
   const listRef = useRef<HTMLDivElement>(null);
   const [bar, setBar] = useState<{ left: number; width: number } | null>(null);
   const first = useRef(true);
@@ -355,49 +378,55 @@ function ModeTabs({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void 
     listRef.current?.querySelector<HTMLElement>(`[data-mode="${next}"]`)?.focus();
   };
   return (
-    <div
-      ref={listRef}
-      role="tablist"
-      aria-label={t("search.panel.tabs")}
-      className="relative flex shrink-0 justify-center border-b border-line bg-surface"
-      style={{ height: TABS_H }}
-    >
-      {items.map((item) => {
-        const active = item.id === mode;
-        return (
-          <button
-            key={item.id}
-            type="button"
-            role="tab"
-            data-mode={item.id}
-            aria-selected={active}
-            tabIndex={active ? 0 : -1}
-            onClick={() => onChange(item.id)}
-            onKeyDown={onKey}
-            className="relative flex h-full min-w-[140px] flex-1 items-center justify-center px-4 text-ui sm:flex-none"
-          >
-            <span className="relative grid">
-              <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-medium">{item.label}</span>
-              <span
-                data-label
-                className={`col-start-1 row-start-1 text-center transition-colors duration-base ${active ? "font-medium text-ink" : "text-ink-soft"}`}
-              >
-                {item.label}
+    <div className="flex shrink-0 items-center border-b border-line bg-surface" style={{ height: TABS_H }}>
+      <div
+        ref={listRef}
+        role="tablist"
+        aria-label={t("search.panel.tabs")}
+        className="relative flex h-full flex-1 justify-center"
+      >
+        {items.map((item) => {
+          const active = item.id === mode;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              data-mode={item.id}
+              aria-selected={active}
+              tabIndex={active ? 0 : -1}
+              onClick={() => onChange(item.id)}
+              onKeyDown={onKey}
+              className="relative flex h-full min-w-[140px] flex-1 items-center justify-center px-4 text-ui sm:flex-none"
+            >
+              <span className="relative grid">
+                <span aria-hidden="true" className="invisible col-start-1 row-start-1 font-medium">{item.label}</span>
+                <span
+                  data-label
+                  className={`col-start-1 row-start-1 text-center transition-colors duration-base ${active ? "font-medium text-ink" : "text-ink-soft"}`}
+                >
+                  {item.label}
+                </span>
               </span>
-            </span>
-          </button>
-        );
-      })}
-      {bar && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute bottom-1.5 h-[3px] rounded-full bg-teal"
-          style={{
-            left: bar.left,
-            width: bar.width,
-            transition: first.current ? "none" : "left 420ms cubic-bezier(.3,1.25,.4,1), width 420ms cubic-bezier(.3,1.25,.4,1)",
-          }}
-        />
+            </button>
+          );
+        })}
+        {bar && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1.5 h-[3px] rounded-full bg-teal"
+            style={{
+              left: bar.left,
+              width: bar.width,
+              transition: first.current ? "none" : "left 420ms cubic-bezier(.3,1.25,.4,1), width 420ms cubic-bezier(.3,1.25,.4,1)",
+            }}
+          />
+        )}
+      </div>
+      {onClose && (
+        <span className="grid shrink-0 pr-3">
+          <CloseDisc onClose={onClose} />
+        </span>
       )}
     </div>
   );
@@ -564,14 +593,14 @@ function SpotSearch({
   return (
     <div ref={wrapRef} className="px-3 py-3 sm:px-5 sm:py-4">
       <form
-        className="flex h-12 items-center gap-3 rounded-card border border-line bg-surface pl-4 pr-1"
+        className="flex h-10 items-center gap-2.5 rounded-card border border-line bg-surface pl-3.5 pr-1"
         onSubmit={(e) => {
           e.preventDefault();
           submitFree();
         }}
         role="search"
       >
-        <SearchIcon aria-hidden className="shrink-0 text-body text-muted" />
+        <SearchIcon aria-hidden className="shrink-0 text-ui text-muted" />
         <input
           ref={inputRef}
           value={text}
@@ -590,18 +619,18 @@ function SpotSearch({
           aria-controls="search-panel-list"
           aria-activedescendant={active >= 0 ? optionId(active) : undefined}
           enterKeyHint="search"
-          className="search-plain min-w-0 flex-1 border-0 bg-transparent text-body text-ink outline-none placeholder:text-muted focus:outline-none focus:ring-0"
+          className="search-plain min-w-0 flex-1 border-0 bg-transparent text-ui text-ink outline-none placeholder:text-muted focus:outline-none focus:ring-0"
         />
         <button
           type="submit"
-          className="h-10 shrink-0 rounded-card bg-ink px-4 text-ui font-medium text-surface transition-opacity hover:opacity-90"
+          className="h-8 shrink-0 rounded-card bg-ink px-3 text-caption font-medium text-surface transition-opacity hover:opacity-90"
         >
           {t("search.searchVerb")}
         </button>
       </form>
 
       {!listOn && examples.length > 0 && (
-        <div className="mt-3 flex flex-wrap items-center gap-2">
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
           <span className="w-full text-caption font-medium uppercase tracking-caps text-muted">{t("search.panel.examples")}</span>
           {examples.map((label) => (
             <button
@@ -612,7 +641,7 @@ function SpotSearch({
                 setListOn(true);
                 inputRef.current?.focus();
               }}
-              className="min-h-10 rounded-full border border-line bg-surface px-3.5 text-ui font-medium text-ink transition-colors hover:border-muted"
+              className="min-h-8 rounded-card border border-line bg-surface px-3 text-caption font-medium text-ink transition-colors hover:border-muted"
             >
               {label}
             </button>
@@ -656,7 +685,7 @@ function SpotSearch({
                 onClick={submitFree}
                 className={`flex min-h-12 w-full items-center gap-3 rounded-card px-2 py-1 text-left transition-colors hover:bg-tile ${active === shown.length ? "bg-tile" : ""}`}
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-band text-ink-soft"><SearchIcon className="text-body" /></span>
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-card bg-band text-ink-soft"><SearchIcon className="text-body" /></span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-ui font-medium text-ink">{t("search.panel.searchFree", { q })}</span>
                   <span className="block truncate text-caption text-muted">{t("search.panel.searchFreeSub")}</span>
@@ -701,7 +730,7 @@ function KindIcon({ kind }: { kind: Entry["kind"] }) {
     country: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
   };
   return (
-    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-[10px] bg-band text-ink-soft">
+    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-card bg-band text-ink-soft">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {paths[kind]}
       </svg>
@@ -733,7 +762,7 @@ function Pick({
       aria-pressed={on}
       disabled={disabled}
       onClick={onClick}
-      className={`inline-flex min-h-[2.125rem] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 text-ui font-medium transition-colors duration-fast disabled:cursor-not-allowed disabled:opacity-40 ${
+      className={`inline-flex min-h-[2.125rem] shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-card px-3 text-ui font-medium transition-colors duration-fast disabled:cursor-not-allowed disabled:opacity-40 ${
         on ? "bg-teal text-white" : "bg-band text-ink-soft enabled:hover:text-ink"
       } ${className}`}
     >
@@ -847,17 +876,16 @@ function DiscoverForm({
           )}
           {!collapsed("when") && (v.cal === "flex" ? (
             <>
-              <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
+              <div className="grid grid-cols-6 gap-1.5">
                 {months.map(({ month, year }) => (
                   <Pick
                     key={month}
                     on={v.months.includes(month)}
                     check={false}
                     onClick={() => set({ months: toggle(v.months, month) })}
-                    className="min-h-[2.375rem] flex-col gap-0 px-0 leading-tight"
+                    className="px-0"
                   >
-                    <span>{monthShort(month)}</span>
-                    <span className="text-micro font-normal opacity-70">{year}</span>
+                    <span title={String(year)}>{monthShort(month)}</span>
                   </Pick>
                 ))}
               </div>
@@ -994,7 +1022,7 @@ function MiniCalendar({
           aria-label={t("search.prevMonth")}
           disabled={!canPrev}
           onClick={() => setView(new Date(y, m - 1, 1))}
-          className="grid h-8 w-8 place-items-center rounded-full text-ink hover:bg-band disabled:opacity-30"
+          className="grid h-8 w-8 place-items-center rounded-card text-ink hover:bg-band disabled:opacity-30"
         >
           ‹
         </button>
@@ -1003,7 +1031,7 @@ function MiniCalendar({
           type="button"
           aria-label={t("search.nextMonth")}
           onClick={() => setView(new Date(y, m + 1, 1))}
-          className="grid h-8 w-8 place-items-center rounded-full text-ink hover:bg-band"
+          className="grid h-8 w-8 place-items-center rounded-card text-ink hover:bg-band"
         >
           ›
         </button>
@@ -1028,12 +1056,12 @@ function MiniCalendar({
               onClick={() => tap(d)}
               className={`h-8 text-ui ${
                 edge
-                  ? "rounded-full bg-teal text-white"
+                  ? "rounded-card bg-teal text-white"
                   : inside
                     ? "discover-range text-ink"
                     : past
                       ? "text-line"
-                      : "rounded-full text-ink hover:bg-band"
+                      : "rounded-card text-ink hover:bg-band"
               }`}
             >
               {i + 1}
