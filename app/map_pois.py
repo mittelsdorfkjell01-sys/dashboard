@@ -66,6 +66,11 @@ class OverpassPoiClient:
                 payload = response.json()
                 if not isinstance(payload, dict) or not isinstance(payload.get("elements"), list):
                     raise ValueError("invalid Overpass response")
+                # A timed-out or aborted query still answers 200, with a
+                # remark and an empty or partial list: never "no places".
+                remark = payload.get("remark")
+                if isinstance(remark, str) and "error" in remark.lower():
+                    raise ValueError(f"Overpass runtime error: {remark}")
                 return parse_overpass_pois(
                     payload["elements"], latitude, longitude, radius_m=radius_m
                 )
@@ -93,7 +98,8 @@ def _overpass_query(latitude: float, longitude: float, radius_m: int) -> str:
         # Kite, wind and wing schools are mostly mapped as a sports centre or
         # a school with the sport, or only recognisable by their name.
         f'["leisure"="sports_centre"]["sport"~"{_WATER_SPORTS}"]',
-        f'["amenity"="school"]["sport"~"{_WATER_SPORTS}"]',
+        f'["amenity"~"^(school|sport_school)$"]["sport"~"{_WATER_SPORTS}"]',
+        f'["leisure"="sports_centre"]["name"~"{_RIDER_WORD}",i]',
         f'["name"~"{_SCHOOL_NAME.pattern}",i]',
         '["tourism"~"^(camp_site|caravan_site)$"]',
     )
@@ -105,10 +111,16 @@ _WATER_SPORTS = "(^|;)(surfing|kitesurfing|windsurfing|wingfoil|wing_foiling)(;|
 # "Kiteschule", "Windsurfschule", "Wingfoil School", "Escuela de Surf",
 # "École de kite" — the sport and the school word right next to each other,
 # so a "Windmühlen-Grundschule" never counts.
+# Also "Kite Tarifa School" (up to two words between) and the centres that
+# teach: "Surfcenter", "Windsurfing Center" — never a bare "Wind…" (wind farms).
+# POSIX-only syntax: the same pattern is sent to Overpass.
+_RIDER_WORD = "(^|[^a-z])(surf|kite|windsurf|wingfoil|wing foil)"
 _SCHOOL_NAME = re.compile(
     "(surf|kite|wind|wing)(surf|surfing|foil|board|boarding|sport)?[ -]?"
     "(schule|school|escuela|école|ecole|scuola|skole|skola)"
-    "|(school|schule|escuela|école|ecole|scuola) (de |di |of |für )?(surf|kite|wind|wing)",
+    "|(school|schule|escuela|école|ecole|scuola) (de |di |of |für )?(surf|kite|wind|wing)"
+    f"|{_RIDER_WORD}[a-z]*([^a-z]+[a-z]+){{0,2}}[^a-z]+(school|schule|escuela|école|ecole|scuola|skole|skola)"
+    f"|{_RIDER_WORD}[a-z]*[ -]?(center|centre|centro|zentrum)",
     re.IGNORECASE,
 )
 
@@ -120,8 +132,12 @@ def _is_surf_school(tags: dict[str, Any]) -> bool:
         or tags.get("training") == "surf"
     ):
         return True
-    if tags.get("leisure") == "sports_centre" or tags.get("amenity") == "school":
+    if tags.get("leisure") == "sports_centre" or tags.get("amenity") in {"school", "sport_school"}:
         if re.search(_WATER_SPORTS, str(tags.get("sport", ""))):
+            return True
+    name = tags.get("name")
+    if tags.get("leisure") == "sports_centre" and isinstance(name, str):
+        if re.search(_RIDER_WORD, name, re.IGNORECASE):
             return True
     name = tags.get("name")
     return isinstance(name, str) and bool(_SCHOOL_NAME.search(name))

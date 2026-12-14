@@ -175,3 +175,54 @@ def test_parse_overpass_pois_reads_restaurants_and_kite_schools():
     # A primary school with "Wind" in its name and a tennis club are not schools for riders.
     assert "node/14" not in result
     assert "node/15" not in result
+
+
+def test_timed_out_overpass_answer_is_an_error_not_an_empty_map():
+    """Overpass reports a timeout with HTTP 200 and a remark; caching that as
+    "no places" would empty the map for a week (2026-12-14)."""
+    requested_hosts: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requested_hosts.append(request.url.host)
+        return httpx.Response(
+            200,
+            request=request,
+            json={"elements": [], "remark": "runtime error: Query timed out in \"query\" at line 3 after 8 seconds."},
+        )
+
+    provider = OverpassPoiClient(
+        global_endpoints=("https://global.test/interpreter",),
+        europe_endpoint="https://europe.test/interpreter",
+        user_agent="test/1.0",
+        timeout_seconds=2,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+
+    try:
+        provider.nearby(54.4, 10.2, 3_000)
+    except PoiProviderError:
+        pass
+    else:
+        raise AssertionError("a timed-out answer must not count as an empty map")
+    assert requested_hosts == ["europe.test", "global.test"]
+
+
+def test_parse_overpass_pois_finds_schools_mapped_as_sport_school_centre_or_by_name():
+    elements = [
+        {"type": "node", "id": 21, "lat": 36.01, "lon": -5.60, "tags": {"amenity": "sport_school", "sport": "windsurfing"}},
+        {"type": "node", "id": 22, "lat": 36.011, "lon": -5.601, "tags": {"name": "Kite Tarifa School", "shop": "water_sports"}},
+        {"type": "node", "id": 23, "lat": 36.012, "lon": -5.602, "tags": {"name": "Surfcenter Kirschner"}},
+        {"type": "node", "id": 24, "lat": 36.013, "lon": -5.603, "tags": {"leisure": "sports_centre", "name": "Kite Praso"}},
+        {"type": "node", "id": 25, "lat": 36.014, "lon": -5.604, "tags": {"leisure": "sports_centre", "name": "Windsurfing Center", "sport": "windsurfing"}},
+        {"type": "node", "id": 26, "lat": 36.015, "lon": -5.605, "tags": {"amenity": "sport_school", "sport": "tennis"}},
+        {"type": "node", "id": 27, "lat": 36.016, "lon": -5.606, "tags": {"name": "Windpark Center"}},
+        {"type": "node", "id": 28, "lat": 36.017, "lon": -5.607, "tags": {"shop": "water_sports", "name": "Reedin"}},
+    ]
+
+    result = {item["id"]: item for item in parse_overpass_pois(elements, 36.0, -5.6)}
+
+    for found in ("node/21", "node/22", "node/23", "node/24", "node/25"):
+        assert result[found]["category"] == "surf_school", found
+    # A tennis school, a wind farm and a plain board shop are not schools for riders.
+    for left_out in ("node/26", "node/27", "node/28"):
+        assert left_out not in result, left_out
