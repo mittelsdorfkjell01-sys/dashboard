@@ -7,7 +7,7 @@
     Abstand >= 10 cm          -> grüne LED blinkt langsam
     5 cm <= Abstand < 10 cm   -> weiße LED blinkt schneller
     Abstand < 5 cm            -> rote LED blinkt am schnellsten
-    keine gültige Messung     -> alle LEDs aus
+    keine gültige Messung     -> grüne LED leuchtet dauerhaft
 
   Zusätzlich wird der Abstand im Seriellen Monitor (9600 Baud) angezeigt.
   Board: Arduino Uno
@@ -88,7 +88,8 @@ void loop() {
 
     if (distanz < 0) {
       // Negative Zahl bedeutet bei uns: Messung ungültig
-      waehleBlinkLed(0, 0);             // keine LED blinkt
+      // -> grüne LED leuchtet dauerhaft (Intervall 0 = nicht blinken)
+      waehleBlinkLed(PIN_LED_GRUEN, 0);
       Serial.println(F("Distanz: ungueltig (kein Echo)"));
     } else {
       waehleLedNachAbstand(distanz);
@@ -155,12 +156,13 @@ void waehleLedNachAbstand(float distanz) {
 
 // ---------------------------------------------------------------------
 // Legt fest, welche LED blinken soll (pin = 0 bedeutet: keine).
-// Nur wenn sich die LED ändert, wird neu gestartet – sonst würde das
-// Blinken bei jeder Messung unterbrochen.
+// intervall = 0 bedeutet: LED leuchtet dauerhaft, ohne zu blinken.
+// Nur wenn sich LED oder Blinkzeit ändern, wird neu gestartet – sonst
+// würde das Blinken bei jeder Messung unterbrochen.
 // ---------------------------------------------------------------------
 void waehleBlinkLed(uint8_t pin, unsigned long intervall) {
-  if (pin == aktiveLed) {
-    return;   // gleiche LED wie vorher -> einfach weiterblinken lassen
+  if (pin == aktiveLed && intervall == blinkIntervall) {
+    return;   // alles wie vorher -> einfach weitermachen
   }
 
   alleLedsAus();             // alte LED aus, damit nie zwei gleichzeitig leuchten
@@ -179,8 +181,8 @@ void waehleBlinkLed(uint8_t pin, unsigned long intervall) {
 // Schaltet die aktive LED um (an <-> aus), sobald ihre Blinkzeit um ist.
 // ---------------------------------------------------------------------
 void blinken() {
-  if (aktiveLed == 0) {
-    return;   // gerade soll nichts blinken
+  if (aktiveLed == 0 || blinkIntervall == 0) {
+    return;   // keine LED aktiv oder LED soll dauerhaft leuchten
   }
 
   if (millis() - letzterWechsel >= blinkIntervall) {
