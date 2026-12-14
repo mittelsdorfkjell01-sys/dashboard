@@ -17,8 +17,9 @@ export function allowsPrefetch(): boolean {
   return !connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType ?? "");
 }
 
-/** The Lage map opens at canvas zoom 15 (components/LocatorMap INITIAL_ZOOM). */
-const LOCATOR_ZOOM = 15;
+/** The Lage map opens at canvas zoom 14 (components/LocatorMap INITIAL_ZOOM
+ *  = POI_LOAD_ZOOM). */
+const LOCATOR_ZOOM = 14;
 /** /map from the Daten tab: shared SPOT_FOCUS_ZOOM 11 = canvas 10. */
 const WEATHER_MAP_ZOOM = 10;
 

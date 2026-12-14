@@ -7,7 +7,7 @@ describe("spotMapTileUrls", () => {
   const urls = spotMapTileUrls(vector, 10, 54, { width: 390, height: 844 });
   const zooms = (prefix: string) => new Set(urls.filter((url) => url.startsWith(prefix)).map((url) => Number(url.slice(prefix.length).split("/")[0])));
 
-  it("warms what both maps open on: Lage on Luftbild (names z14 for canvas 15, no heights) and /map (z10, heights z11)", () => {
+  it("warms what both maps open on: Lage on Luftbild (names z14 for canvas 14, no heights) and /map (z10, heights z11)", () => {
     expect(zooms("https://tiles.openfreemap.org/planet/20261201/")).toEqual(new Set([14, 10]));
     expect(zooms(DEM_URL.split("{z}")[0])).toEqual(new Set([11]));
     expect(urls.some((url) => url.includes("arcgisonline"))).toBe(false);

@@ -391,10 +391,11 @@ test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({
   expect(tiles.tiles).toBeGreaterThan(0);
   // The spot page no longer shrinks its desktop body with CSS zoom.
   expect(await root.evaluate((element) => Number.parseFloat(getComputedStyle(element).zoom))).toBeCloseTo(1, 5);
-  // Luftbild first, close enough for the places around the spot (2026-12-12).
+  // Luftbild first, at the zoom where the places around the spot appear
+  // (2026-12-12; zoom 14 since 2026-12-14).
   await expect(root).toHaveAttribute("data-ground", "satellite");
   await expect(root).toHaveCSS("background-color", "rgb(42, 58, 68)");
-  expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(15, 1);
+  expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(14, 1);
   // The page's own spot is the chosen-spot pin shared with /map (2026-11-28):
   // a 26px slate disc with the glyph of its sport.
   await expect(map.locator(".swd-locator-spot .swd-mark-selected")).toHaveCSS("width", "26px");
@@ -517,13 +518,18 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
   const root = map.locator(".swd-locator-map");
   const visiblePins = map.locator(".swd-poi:not([hidden])");
 
-  // The map opens close enough (zoom 15) that every place shows at once,
-  // restaurants included — names only from the label zoom (2026-12-12).
+  // The map opens at zoom 14, where the places start to show (2026-12-14).
+  // Placed this close, pins that would overlap give way by priority (the
+  // surf school first), the rest as soon as there is room.
+  await expect(map.locator(".swd-poi-surf_school:not([hidden])")).toHaveCount(1);
+  await expect.poll(() => visiblePins.count()).toBeGreaterThanOrEqual(2);
+  await expect(map.locator(".swd-poi.has-label")).toHaveCount(0);
+  // Closer in, every place shows, restaurants included.
+  await zoomTo(map, 15);
   await expect(visiblePins).toHaveCount(6);
   await expect(map.locator(".swd-poi-restaurant:not([hidden])")).toHaveCount(1);
-  await expect(map.locator(".swd-poi.has-label")).toHaveCount(0);
   // Names follow from the label zoom; a name never covers another pin.
-  await zoomTo(map, 15.6);
+  await zoomTo(map, 15.5);
   await expect(map.locator(".swd-poi.has-label").first()).toBeVisible();
 
   // No two visible pins overlap.
@@ -730,7 +736,7 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
   await expect(root).toHaveAttribute("data-globe", "true");
   await choose("Globus");
   await expect(root).toHaveAttribute("data-globe", "false");
-  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeGreaterThan(14);
+  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeGreaterThan(13.9);
 
   // The menu also closes with Escape.
   await map.getByRole("button", { name: "Kartenebene wählen" }).click();

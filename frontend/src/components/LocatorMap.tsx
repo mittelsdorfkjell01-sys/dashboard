@@ -23,9 +23,12 @@ import { t } from "i18next";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
 import { useSiteTheme } from "../lib/theme";
 
-/** Close enough that parking, cafés, restaurants, campsites and surf schools
- *  show at once (2026-12-12; was 12, where the rider saw only the coast). */
-const INITIAL_ZOOM = 15;
+/** Exactly where parking, cafés, restaurants, campsites and surf schools
+ *  start to show, all at once — the widest view that still has them
+ *  (2026-12-14: 14, the places' own threshold; 2026-12-12: 15; before 12,
+ *  where the rider saw only the coast). Tied to the threshold so the two
+ *  cannot drift apart. */
+const INITIAL_ZOOM = POI_LOAD_ZOOM;
 const MAX_ZOOM = 18.5;
 const ZOOM_STEP = 0.75;
 
