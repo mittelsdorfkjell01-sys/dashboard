@@ -1,11 +1,11 @@
-import type { ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import type { MapPoi, MapRouteResponse, RouteMode } from "../../lib/api";
 import type { MapLocation } from "../../lib/account";
 import { CloseIcon } from "../../lib/icons";
 import { mapsAppName } from "../../lib/mapLinks";
 import { formatDistance, type DistanceUnit } from "../../lib/units";
 import { openingState } from "./openingStatus";
-import { POI_META, poiTitle, readableOpeningHours } from "./poiMeta";
+import { POI_META, poiGlyphSvg, poiTitle, readableOpeningHours } from "./poiMeta";
 import { t } from "i18next";
 
 /* The cards' two action looks. The hand-off to the maps app is the one
@@ -107,54 +107,138 @@ function OpeningBadge({ state }: { state: "open" | "closed" }) {
   );
 }
 
-export function PoiSheet({
-  poi,
-  openHref,
+/** The category disc, as on the map (shared .swd-poi-disc). */
+export function PoiGlyph({ category }: { category: MapPoi["category"] }) {
+  return (
+    <span className={`swd-poi-${category}`}>
+      <span className="swd-poi-disc" dangerouslySetInnerHTML={{ __html: poiGlyphSvg(category) }} />
+    </span>
+  );
+}
+
+/**
+ * The places as a row of cards along the bottom edge (Variante B, 2026-12-13,
+ * after komoot and AllTrails): the tapped place's card in front, its
+ * neighbours peeking at the side. Swiping to a card selects its place on the
+ * map; tapping a pin brings its card into view. Each card is name, category
+ * and distance, today's state and hours, and the hand-off to the maps app.
+ */
+export function PoiCarousel({
+  pois,
+  selectedId,
+  onSelect,
+  hrefFor,
   unit,
   timeZone,
   now = new Date(),
-  onClose,
 }: {
-  poi: MapPoi;
-  openHref: string;
+  pois: MapPoi[];
+  selectedId: string;
+  /** A card came into front by swiping or a tap on it. */
+  onSelect: (id: string) => void;
+  hrefFor: (poi: MapPoi) => string;
   unit: DistanceUnit;
   /** The spot's IANA time zone; without it no open/closed state is shown. */
   timeZone?: string | null;
   now?: Date;
-  onClose: () => void;
 }) {
-  const meta = POI_META[poi.category];
-  const hours = poi.opening_hours ? readableOpeningHours(poi.opening_hours) : [];
-  const state = openingState(poi.opening_hours, now, timeZone);
-  const fee = feeWord(poi);
+  const rowRef = useRef<HTMLDivElement>(null);
+  const frontRef = useRef(selectedId);
+  const settleRef = useRef<number | undefined>(undefined);
+  const programmaticRef = useRef(false);
+
+  // The card whose left edge is closest to the row's start is in front.
+  const frontCard = useCallback(() => {
+    const row = rowRef.current;
+    if (!row) return null;
+    const start = row.scrollLeft + Number.parseFloat(getComputedStyle(row).scrollPaddingLeft || "0");
+    let best: HTMLElement | null = null;
+    for (const card of row.querySelectorAll<HTMLElement>("[data-poi-id]")) {
+      if (!best || Math.abs(card.offsetLeft - start) < Math.abs(best.offsetLeft - start)) best = card;
+    }
+    return best;
+  }, []);
+
+  // A pin tap (or the first render) brings its card to the front.
+  useLayoutEffect(() => {
+    const row = rowRef.current;
+    if (!row || frontCard()?.dataset.poiId === selectedId) { frontRef.current = selectedId; return; }
+    const card = row.querySelector<HTMLElement>(`[data-poi-id="${CSS.escape(selectedId)}"]`);
+    if (!card) return;
+    const first = frontRef.current === selectedId;
+    frontRef.current = selectedId;
+    programmaticRef.current = true;
+    const left = card.offsetLeft - Number.parseFloat(getComputedStyle(row).scrollPaddingLeft || "0");
+    row.scrollTo({ left, behavior: first || reducedMotion() ? "auto" : "smooth" });
+    if (first) programmaticRef.current = false;
+  }, [frontCard, selectedId]);
+
+  useEffect(() => () => window.clearTimeout(settleRef.current), []);
+
+  const onScroll = () => {
+    window.clearTimeout(settleRef.current);
+    settleRef.current = window.setTimeout(() => {
+      const id = frontCard()?.dataset.poiId;
+      const fromCode = programmaticRef.current;
+      programmaticRef.current = false;
+      if (fromCode || !id || id === frontRef.current) return;
+      frontRef.current = id;
+      onSelect(id);
+    }, 90);
+  };
+
   return (
-    <LocatorSheet
-      label={`${meta.label}: ${poiTitle(poi)}`}
-      glyph={
-        <span className={`swd-poi-${poi.category}`}>
-          <span className="swd-poi-disc">
-            <svg viewBox="0 0 20 20" focusable="false"><path d={meta.path} /></svg>
-          </span>
-        </span>
-      }
-      title={poiTitle(poi)}
-      status={state && <OpeningBadge state={state} />}
-      subtitle={<>{meta.label} · {t("locator.fromSpot", { distance: formatMeters(poi.distance_m, unit) })}{fee && <> · {fee}</>}</>}
-      onClose={onClose}
-    >
-      {hours.length > 0 && (
-        <p className="text-caption text-ink-soft">
-          <span className="sr-only">{t("locator.openingHours")}</span>
-          {hours.map((line) => <span key={line} className="block">{line}</span>)}
-        </p>
-      )}
-      <OpenInMaps href={openHref} />
-      {/* The card covers the map's sources glyph on a phone; the place data
-          is OpenStreetMap's, so the card names it (ODbL attribution). */}
-      <p className="-mt-1 text-micro text-muted">{t("locator.osmData")}</p>
-    </LocatorSheet>
+    <div ref={rowRef} className="swd-poi-row" role="list" aria-label={t("locator.places")} onScroll={onScroll}>
+      {pois.map((poi) => {
+        const meta = POI_META[poi.category];
+        const hours = poi.opening_hours ? readableOpeningHours(poi.opening_hours) : [];
+        const state = openingState(poi.opening_hours, now, timeZone);
+        const fee = feeWord(poi);
+        const selected = poi.id === selectedId;
+        return (
+          <section
+            key={poi.id}
+            role="listitem"
+            aria-label={`${meta.label}: ${poiTitle(poi)}`}
+            aria-current={selected || undefined}
+            data-poi-id={poi.id}
+            className="swd-poi-card"
+            onClick={() => { if (!selected) { frontRef.current = poi.id; onSelect(poi.id); } }}
+          >
+            <span aria-hidden className={`swd-poi-tile swd-poi-${poi.category}`} dangerouslySetInnerHTML={{ __html: poiGlyphSvg(poi.category) }} />
+            <div className="min-w-0 flex-1">
+              <h3 className="truncate text-body font-semibold leading-snug text-ink">{poiTitle(poi)}</h3>
+              <p className="truncate text-caption text-muted">
+                {meta.label} · {t("locator.fromSpot", { distance: formatMeters(poi.distance_m, unit) })}{fee && <> · {fee}</>}
+              </p>
+              {(state || hours.length > 0) && (
+                <p className="truncate text-caption text-ink-soft" title={hours.join("\n") || undefined}>
+                  {state && <OpeningBadge state={state} />}
+                  {state && hours.length > 0 && " · "}
+                  {hours.length > 0 && <><span className="sr-only">{t("locator.openingHours")}</span>{hours[0]}{hours.length > 1 && " …"}</>}
+                </p>
+              )}
+              <p className="truncate text-micro text-muted" title={t("locator.osmData")}>{t("locator.osmShort")}</p>
+            </div>
+            <a
+              href={hrefFor(poi)}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("locator.openIn", { app: mapsAppName() })}
+              title={t("locator.openIn", { app: mapsAppName() })}
+              className="swd-poi-go"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <svg aria-hidden width="17" height="17" viewBox="0 0 20 20"><path d="M4 16.5 10 3l6 13.5-6-3.2-6 3.2Z" fill="currentColor" /></svg>
+            </a>
+          </section>
+        );
+      })}
+    </div>
   );
 }
+
+const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const modeLabel = (mode: RouteMode) => t(`locator.mode.${mode}`);
 

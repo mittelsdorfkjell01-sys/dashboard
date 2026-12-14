@@ -636,7 +636,7 @@ export const getSpot = (id: string): Promise<SpotRead> => {
   return request<SpotRead>(`/spots/${id}`, { auth: "omit" });
 };
 
-export type MapPoiCategory = "parking" | "cafe" | "bar" | "surf_school" | "campsite";
+export type MapPoiCategory = "parking" | "cafe" | "restaurant" | "bar" | "surf_school" | "campsite";
 
 export interface MapPoi {
   id: string;

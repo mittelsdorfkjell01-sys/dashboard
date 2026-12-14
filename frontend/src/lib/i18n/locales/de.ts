@@ -708,13 +708,6 @@ export const de = {
     showMore: "Mehr anzeigen",
     hideValidity: "Gültigkeit der Vorhersage ausblenden",
     showValidity: "Gültigkeit der Vorhersage anzeigen",
-    live: {
-      label: "Live-Werte",
-      now: "Jetzt · {{time}}",
-      gust: "Böen",
-      wave: "Welle",
-      water: "Wasser",
-    },
     profile: {
       level: "Level",
       water: "Gewässer",
@@ -967,6 +960,8 @@ export const de = {
     fromSpot: "{{distance}} vom Spot",
     openingHours: "Öffnungszeiten: ",
     osmData: "Daten © OpenStreetMap-Mitwirkende",
+    places: "Orte in der Nähe",
+    osmShort: "© OpenStreetMap",
     mode: {
       car: "Auto",
       bike: "Fahrrad",
@@ -977,8 +972,6 @@ export const de = {
     routeInApp: "Zeiten zeigt die Karten-App.",
     routeNeedsStart: "Lege deinen Standort fest, um Fahrzeiten zu sehen.",
     spotLabel: "Spot {{name}}",
-    windNow: "Wind jetzt laut Vorhersage: aus {{dir}}",
-    swellNow: "Dünung jetzt laut Vorhersage: aus {{dir}}",
     spot: "Spot",
     crowFlies: "{{distance}} Luftlinie von dir",
     denied: "Standortfreigabe abgelehnt. Wähle ihn auf der Karte.",
