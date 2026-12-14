@@ -547,7 +547,7 @@ test.fixme("the wind map carries the same overlay furniture as the spot map", as
   await expect(legend).toContainText(/ICON|GFS|Lauf/);
   await expect(page.locator(".swd-wx-sheet")).toHaveCount(0);
   await expect(page.getByRole("combobox", { name: "Wetterebene" })).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Jetzt suchen" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Spot, Region, Land oder Ort" })).toHaveCount(0);
 
   // The zoom glyphs drive the camera.
   const zoomBefore = Number(new URL(page.url()).searchParams.get("z"));

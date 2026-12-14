@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import MobileSearchTrigger from "./MobileSearchTrigger";
 import type { WhereSelection } from "../lib/searchSubmit";
 
-const MobileSearchSheet = lazy(() => import("./MobileSearchSheet"));
+const SearchPanel = lazy(() => import("./search/SearchPanel"));
 
 /**
  * The public map's search entry: the magnifier glyph alone, sized to sit in
@@ -45,7 +45,7 @@ export default function Header({
       </div>
       {mobileSearchLoaded && (
         <Suspense fallback={null}>
-          <MobileSearchSheet
+          <SearchPanel
             open={mobileSearchOpen}
             onClose={() => setMobileSearchOpen(false)}
             returnFocusRef={mobileSearchTriggerRef}

@@ -4,8 +4,10 @@ import type { ReactNode } from "react";
  * The visual on/off track — exported on its own for rows where the whole row
  * is already the `role="switch"` button (e.g. the theme row in the menu).
  * Off: band track with a hairline. On: the brand blue with the thumb slid
- * across. 56×28 track, 24px thumb — 44px rows carry the touch target, so the
- * track itself can sit lower than the row without shrinking what you can hit.
+ * across. 40×24 track, 18px thumb (since 2026-12-13 the one switch size on the
+ * whole site, the map's layer switches included; until then 56×28 with a 24px
+ * thumb) — 44px rows carry the touch target, so the track itself can sit lower
+ * than the row without shrinking what you can hit.
  *
  * Motion (2026-11-25, the site's one toggle motion "Dehnen"):
  *  - the thumb stretches over: its leading edge travels first, the trailing
@@ -41,7 +43,7 @@ export function SwitchTrack({
   return (
     <span
       aria-hidden="true"
-      className={`relative inline-flex h-7 w-14 shrink-0 items-center overflow-hidden rounded-full bg-band px-1 ring-1 transition-shadow duration-fast ${
+      className={`relative inline-flex h-6 w-10 shrink-0 items-center overflow-hidden rounded-full bg-band ring-1 transition-shadow duration-fast ${
         checked ? "ring-transparent" : "ring-line"
       }`}
     >

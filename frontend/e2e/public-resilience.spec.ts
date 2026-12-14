@@ -43,16 +43,21 @@ test("mobile search keeps choices manageable and touch targets usable", async ({
   await page.goto("/");
   await page.getByRole("button", { name: "Jetzt suchen" }).click();
   const dialog = page.getByRole("dialog", { name: "Suche" });
-  await dialog.getByRole("button", { name: /Wann/ }).click();
+  await dialog.getByRole("tab", { name: "Entdecken" }).click();
+  // Phones open one box at a time; "Genau" shows a single month of days.
+  await dialog.getByRole("radio", { name: "Genau" }).or(dialog.getByRole("button", { name: "Genau" })).first().click();
 
   const dayButtons = dialog.getByRole("button", { name: /^\d+\. / });
   await expect(dayButtons.first()).toBeVisible();
   expect(await dayButtons.count()).toBeLessThanOrEqual(31);
 
+  // The compact panel (2026-12-14) fits on one phone screen without scrolling;
+  // its day cells and small switches are 28–32 px, so the floor is WCAG 2.2 AA
+  // (2.5.8, 24 px) rather than the old sheet's 44 px.
   const smallTargets = await dialog.locator("button:visible").evaluateAll((buttons) =>
     buttons
       .map((button) => ({ label: button.getAttribute("aria-label") || button.textContent?.trim(), rect: button.getBoundingClientRect() }))
-      .filter(({ rect }) => rect.width < 44 || rect.height < 44)
+      .filter(({ rect }) => rect.width < 24 || rect.height < 24)
       .map(({ label, rect }) => ({ label, width: rect.width, height: rect.height })),
   );
   expect(smallTargets).toEqual([]);

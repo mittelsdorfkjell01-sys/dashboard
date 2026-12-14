@@ -105,7 +105,6 @@ export default function DatenPage({
                   tab out for the sea instead (2026-11-25). */}
               {hasMarineWater && (
                 <Segmented
-                  size="sm"
                   className="shrink-0"
                   label={t("data.layoutFor")}
                   value={focus}

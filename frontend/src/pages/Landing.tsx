@@ -37,7 +37,7 @@ function isoWeek(date: Date): number {
 }
 
 const SearchBar = lazy(() => import("../components/SearchBar"));
-const MobileSearchSheet = lazy(() => import("../components/MobileSearchSheet"));
+const SearchPanel = lazy(() => import("../components/search/SearchPanel"));
 const PublicMap = lazy(() => import("../public-map/PublicMap"));
 
 /**
@@ -155,7 +155,7 @@ export default function Landing() {
   // the docked header lupe — opens instantly, with no lazy-chunk stall before
   // the slide-up begins.
   useEffect(() => {
-    const preload = () => void import("../components/MobileSearchSheet");
+    const preload = () => void import("../components/search/SearchPanel");
     const idle = window as typeof window & {
       requestIdleCallback?: (cb: () => void) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -244,10 +244,11 @@ export default function Landing() {
 
         <div className="flex-1" />
 
-        {/* Search — vertically centered in the desktop hero. On mobile it is the search
-            entry and docks into the header once scrolled (see LandingHeader);
-            the inline SearchBar dropdown takes over from sm. */}
-        <div className="flex justify-center px-4 pb-32 sm:absolute sm:inset-0 sm:items-center sm:px-6 sm:pb-0">
+        {/* Search — at 40 % of the hero, raised on short screens just enough
+            that the search panel growing out of it fits below without
+            scrolling (`.landing-search-at`). On mobile it is the search entry
+            and docks into the header once scrolled (see LandingHeader). */}
+        <div className="landing-search-at absolute inset-x-0 flex justify-center px-4 sm:px-6">
           <div id="landing-search" className="relative z-modal w-full max-w-content">
             <span data-landing-header-sentinel aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" />
             {/* Mobile pill; hidden (kept in layout) while the sheet is open. At
@@ -282,7 +283,7 @@ export default function Landing() {
 
       {mobileSearchLoaded && (
         <Suspense fallback={null}>
-          <MobileSearchSheet
+          <SearchPanel
             open={searchOpen}
             onClose={() => setSearchOpen(false)}
             returnFocusRef={mobileSearchTriggerRef}

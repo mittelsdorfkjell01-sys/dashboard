@@ -296,7 +296,7 @@ test.describe("phone", () => {
     await row.click();
     expect(await widest).toBeGreaterThan(resting + 2);
     await page.waitForTimeout(200);
-    expect((await left()) - startLeft).toBeGreaterThan(20);
+    expect((await left()) - startLeft).toBeGreaterThan(12); // 40×24 track: the thumb travels 16px
     expect(await width()).toBeCloseTo(resting, 0);
     const fillScale = await fill.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
     expect(fillScale).toBeCloseTo(1, 2);
@@ -333,7 +333,7 @@ test.describe("desktop", () => {
 
   test("the landing search keeps its place while the menu is open", async ({ page }) => {
     await page.goto("/");
-    const search = page.getByText("Jetzt suchen").filter({ visible: true }).first();
+    const search = page.getByText("Spot, Region, Land oder Ort").filter({ visible: true }).first();
     await expect(search).toBeVisible();
     const before = await box(search);
     await openMenu(page);
