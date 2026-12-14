@@ -1,12 +1,12 @@
 /*
-  Abstandsampel mit HC-SR04 und drei LEDs
-  ---------------------------------------
+  Abstandsampel mit HC-SR04 und drei blinkenden LEDs
+  --------------------------------------------------
   Der Ultraschallsensor misst laufend den Abstand zu einem Gegenstand.
-  Je nach Abstand leuchtet genau eine LED:
+  Je nach Abstand blinkt genau eine LED – je näher, desto schneller:
 
-    Abstand >= 10 cm          -> grüne LED
-    5 cm <= Abstand < 10 cm   -> weiße LED
-    Abstand < 5 cm            -> rote LED
+    Abstand >= 10 cm          -> grüne LED blinkt langsam
+    5 cm <= Abstand < 10 cm   -> weiße LED blinkt schneller
+    Abstand < 5 cm            -> rote LED blinkt am schnellsten
     keine gültige Messung     -> alle LEDs aus
 
   Zusätzlich wird der Abstand im Seriellen Monitor (9600 Baud) angezeigt.
@@ -30,6 +30,12 @@ const uint8_t PIN_LED_ROT   = 7;
 const float GRENZE_NAH  = 5.0;   // unter diesem Wert: rot
 const float GRENZE_FERN = 10.0;  // ab diesem Wert: grün (dazwischen: weiß)
 
+// --- Blinkgeschwindigkeit (Zeit in ms, bis die LED umschaltet) ---
+// Kleinere Zahl = schnelleres Blinken
+const unsigned long BLINK_GRUEN_MS = 500;   // langsam
+const unsigned long BLINK_WEISS_MS = 200;   // schneller
+const unsigned long BLINK_ROT_MS   = 70;    // am schnellsten
+
 // --- Weitere Einstellungen ---
 const unsigned long MESS_INTERVALL_MS = 100;    // alle 100 ms eine Messung
 const unsigned long ECHO_TIMEOUT_US   = 30000;  // max. Wartezeit auf das Echo
@@ -43,6 +49,12 @@ const long  SERIELL_BAUD   = 9600;   // Geschwindigkeit des Seriellen Monitors
 
 // Merkt sich, wann zuletzt gemessen wurde (für das 100-ms-Intervall)
 unsigned long letzteMessung = 0;
+
+// Merker für das Blinken
+uint8_t       aktiveLed       = 0;     // Pin der LED, die gerade blinkt (0 = keine)
+unsigned long blinkIntervall  = 0;     // wie schnell sie gerade blinkt
+unsigned long letzterWechsel  = 0;     // wann sie zuletzt umgeschaltet hat
+bool          ledIstAn        = false; // ist die blinkende LED gerade an?
 
 
 // setup() läuft genau einmal nach dem Einschalten bzw. nach einem Reset
@@ -67,8 +79,8 @@ void setup() {
 
 // loop() wird immer wieder von vorne ausgeführt – endlos
 void loop() {
+  // --- Teil 1: Messen (alle 100 ms) ---
   // millis() liefert die Zeit seit dem Start in Millisekunden.
-  // Wir messen nur, wenn seit der letzten Messung genug Zeit vergangen ist.
   if (millis() - letzteMessung >= MESS_INTERVALL_MS) {
     letzteMessung = millis();
 
@@ -76,15 +88,18 @@ void loop() {
 
     if (distanz < 0) {
       // Negative Zahl bedeutet bei uns: Messung ungültig
-      alleLedsAus();
+      waehleBlinkLed(0, 0);             // keine LED blinkt
       Serial.println(F("Distanz: ungueltig (kein Echo)"));
     } else {
-      zeigeAbstandMitLeds(distanz);
+      waehleLedNachAbstand(distanz);
       Serial.print(F("Distanz: "));
       Serial.print(distanz, 1);         // mit einer Nachkommastelle
       Serial.println(F(" cm"));
     }
   }
+
+  // --- Teil 2: Blinken (läuft ständig, unabhängig von der Messung) ---
+  blinken();
 }
 
 
@@ -125,17 +140,53 @@ float messeDistanzCm() {
 
 
 // ---------------------------------------------------------------------
-// Schaltet je nach Abstand genau eine LED ein.
+// Entscheidet anhand des Abstands, welche LED wie schnell blinkt.
 // ---------------------------------------------------------------------
-void zeigeAbstandMitLeds(float distanz) {
-  alleLedsAus();   // erst alles aus, damit nie zwei LEDs gleichzeitig leuchten
-
+void waehleLedNachAbstand(float distanz) {
   if (distanz >= GRENZE_FERN) {
-    digitalWrite(PIN_LED_GRUEN, HIGH);   // 10 cm oder mehr
+    waehleBlinkLed(PIN_LED_GRUEN, BLINK_GRUEN_MS);   // 10 cm oder mehr
   } else if (distanz >= GRENZE_NAH) {
-    digitalWrite(PIN_LED_WEISS, HIGH);   // 5 cm bis unter 10 cm
+    waehleBlinkLed(PIN_LED_WEISS, BLINK_WEISS_MS);   // 5 cm bis unter 10 cm
   } else {
-    digitalWrite(PIN_LED_ROT, HIGH);     // unter 5 cm
+    waehleBlinkLed(PIN_LED_ROT, BLINK_ROT_MS);       // unter 5 cm
+  }
+}
+
+
+// ---------------------------------------------------------------------
+// Legt fest, welche LED blinken soll (pin = 0 bedeutet: keine).
+// Nur wenn sich die LED ändert, wird neu gestartet – sonst würde das
+// Blinken bei jeder Messung unterbrochen.
+// ---------------------------------------------------------------------
+void waehleBlinkLed(uint8_t pin, unsigned long intervall) {
+  if (pin == aktiveLed) {
+    return;   // gleiche LED wie vorher -> einfach weiterblinken lassen
+  }
+
+  alleLedsAus();             // alte LED aus, damit nie zwei gleichzeitig leuchten
+  aktiveLed      = pin;
+  blinkIntervall = intervall;
+
+  if (aktiveLed != 0) {
+    digitalWrite(aktiveLed, HIGH);   // neue LED sofort einschalten
+    ledIstAn       = true;
+    letzterWechsel = millis();
+  }
+}
+
+
+// ---------------------------------------------------------------------
+// Schaltet die aktive LED um (an <-> aus), sobald ihre Blinkzeit um ist.
+// ---------------------------------------------------------------------
+void blinken() {
+  if (aktiveLed == 0) {
+    return;   // gerade soll nichts blinken
+  }
+
+  if (millis() - letzterWechsel >= blinkIntervall) {
+    letzterWechsel = millis();
+    ledIstAn = !ledIstAn;                          // Zustand umdrehen
+    digitalWrite(aktiveLed, ledIstAn ? HIGH : LOW);
   }
 }
 
@@ -147,4 +198,5 @@ void alleLedsAus() {
   digitalWrite(PIN_LED_GRUEN, LOW);
   digitalWrite(PIN_LED_WEISS, LOW);
   digitalWrite(PIN_LED_ROT,   LOW);
+  ledIstAn = false;
 }
