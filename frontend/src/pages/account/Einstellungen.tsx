@@ -184,7 +184,6 @@ function UnitsSection() {
     <Section title={t("settings.units.title")}>
       <Row label={t("settings.units.wind")}>
         <Segmented<WindUnit>
-          size="sm"
           label={t("settings.units.wind")}
           value={units.wind}
           onChange={(v) => setUnit("wind", v)}
@@ -193,7 +192,6 @@ function UnitsSection() {
       </Row>
       <Row label={t("settings.units.measures")}>
         <Segmented<Measure>
-          size="sm"
           label={t("settings.units.measures")}
           value={measure}
           onChange={(v) => updateUnits(v === "imperial" ? IMPERIAL : METRIC)}

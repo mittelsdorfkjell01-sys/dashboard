@@ -1079,6 +1079,34 @@ export interface BestWeeksResponse {
 export const getBestRegions = (params: { sport?: string; month?: number; weeks?: string; limit?: number } = {}) =>
   request<BestRegionsResponse>(`/search/best-regions${qs(params as Record<string, unknown>)}`);
 
+/** „Entdecken“: comma lists, see `/search/discover`. */
+export interface DiscoverQuery {
+  sports?: string;
+  disciplines?: string;
+  levels?: string;
+  waters?: string;
+  months?: string;
+  weeks?: string;
+  stay?: number;
+  limit?: number;
+}
+
+export interface DiscoverSpot extends SearchSpot {
+  /** The sport the spot was ranked for. */
+  sport?: string;
+  /** With a stay length: ISO weeks [first, last] of the spot's best run. */
+  best_weeks?: [number, number];
+}
+
+export interface DiscoverResponse {
+  stay_weeks: number | null;
+  total: number;
+  spots: DiscoverSpot[];
+}
+
+export const getDiscover = (params: DiscoverQuery) =>
+  request<DiscoverResponse>(`/search/discover${qs(params as Record<string, unknown>)}`);
+
 export const getBestWeeks = (params: { region_id?: string; spot_id?: string; sport?: string; top?: number }) =>
   request<BestWeeksResponse>(`/areas/best-weeks${qs(params as Record<string, unknown>)}`);
 

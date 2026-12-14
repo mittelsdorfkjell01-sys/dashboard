@@ -946,15 +946,15 @@ html { -webkit-tap-highlight-color: transparent; }
    The track is 56 × 28 with a 2px rim; the thumb is 24px at rest. */
 .swd-switch-thumb {
   position: absolute;
-  top: 2px;
-  bottom: 2px;
-  left: 2px;
-  right: 30px;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  right: 19px;
   transition: left var(--sw-dur-base) var(--sw-ease), right var(--sw-dur-base) var(--sw-ease) 70ms;
 }
 .swd-switch-thumb[data-on="true"] {
-  left: 30px;
-  right: 2px;
+  left: 19px;
+  right: 3px;
   transition: right var(--sw-dur-base) var(--sw-ease), left var(--sw-dur-base) var(--sw-ease) 70ms;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1011,3 +1011,35 @@ html { -webkit-tap-highlight-color: transparent; }
 .swd-mark-tap svg { display: block; }
 @keyframes swd-mark-drop { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .swd-mark-tap { animation: none; } }
+
+/* The search panel's „Entdecken“ (components/search/SearchPanel.tsx). */
+.discover-range {
+  background: color-mix(in srgb, var(--sw-teal) 16%, transparent);
+}
+@media (max-width: 639px) {
+  /* Phones: one chip row per group, swiped sideways instead of wrapping, so
+     „Was?“ keeps its height and the panel fits the screen. */
+  .discover-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -0.875rem;
+    padding-inline: 0.875rem;
+  }
+  .discover-chips::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Landing search entry: 40 % down the hero, but raised on short screens so the
+   search panel (tabs + 476px desktop, ~560px phone) fits below it. From sm
+   never above 180px: LandingHeader starts its dock fade once the bar crosses
+   TRIGGER_Y + RANGE (84 + 96), and at rest the header must stay clear. */
+.landing-search-at {
+  top: clamp(96px, calc(100svh - 612px), 40svh);
+}
+@media (min-width: 640px) {
+  .landing-search-at {
+    top: clamp(180px, calc(100svh - 552px), 40svh);
+  }
+}
