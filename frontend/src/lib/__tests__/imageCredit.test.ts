@@ -160,6 +160,29 @@ describe("hotlinked delivery", () => {
     expect(cardHotlinkSrcSet("https://example.com/photo.jpg")).toBeUndefined();
   });
 
+  it("lets Unsplash pick AVIF/WebP for browsers that accept them", () => {
+    const sized = unsplashSized("https://images.unsplash.com/p", 640);
+    expect(sized).toContain("auto=format");
+    expect(sized).not.toContain("fm=jpg");
+  });
+
+  it("sizes Commons card thumbnails with Wikimedia's fixed steps only", () => {
+    const thumb =
+      "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Praia_do_Baleal%2C_Peniche.jpg/960px-Praia_do_Baleal%2C_Peniche.jpg";
+    expect(cardHotlinkSrcSet(thumb)).toBe(
+      [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Praia_do_Baleal%2C_Peniche.jpg/330px-Praia_do_Baleal%2C_Peniche.jpg 330w",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Praia_do_Baleal%2C_Peniche.jpg/500px-Praia_do_Baleal%2C_Peniche.jpg 500w",
+        `${thumb} 960w`,
+      ].join(", "),
+    );
+    // Never a step wider than the stored thumbnail (it could be an upscale).
+    expect(cardHotlinkSrcSet(thumb.replace(/960px-/, "400px-"))).toContain("330px-");
+    expect(cardHotlinkSrcSet(thumb.replace(/960px-/, "400px-"))).not.toContain("500px-");
+    // An original file has no known width: left as it is.
+    expect(cardHotlinkSrcSet("https://upload.wikimedia.org/wikipedia/commons/a/a3/Praia_de_Lahinch.jpg")).toBeUndefined();
+  });
+
   it("never upscales", () => {
     expect(unsplashSized("https://images.unsplash.com/p", 1600)).toContain("fit=max");
   });

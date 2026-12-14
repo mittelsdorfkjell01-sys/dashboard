@@ -5,13 +5,22 @@ import { spotPath } from "../lib/spotRoutes";
 import { PinIcon } from "../lib/icons";
 import { hostedSrcSet, hotlinkSrcSet } from "../lib/heroSource";
 import type { Spot } from "../lib/types";
+import type { SpotSummary } from "../lib/api";
+import { adaptSpot } from "../lib/adapt";
+import {
+  chosenHeroSeed,
+  heroSeedUrl,
+  LANDING_HERO_SIZES,
+  REEL_CACHE_KEY,
+  removeBootHero,
+} from "../lib/landingHeroSeed";
 import { t } from "i18next";
 
 const ADVANCE_MS = 60000;
 
-// Persist the curated reel so a returning visitor paints a real hero
-// immediately while the bounded `/spots/landing` response revalidates it.
-const REEL_CACHE_KEY = "swd.hero-reel.v1";
+// The curated reel is persisted (REEL_CACHE_KEY) so a returning visitor paints
+// a real hero immediately while `/spots/landing` revalidates it. A first visit
+// starts from the photo the bootstrap chose from the build-time seed.
 
 function loadCachedReel(): Spot[] {
   try {
@@ -53,17 +62,31 @@ function shuffleWithSeed<T>(items: readonly T[], seed: number): T[] {
   return result;
 }
 
-/** Pick the first responsive image from this visit's shuffled reel. */
+/** Hosted photo files are content-hashed, so an equal file name is the same
+ * photo whichever origin serves it. */
+function sameFileName(a?: string | null, b?: string | null): boolean {
+  const name = (url?: string | null) => url?.split(/[?#]/)[0].split("/").pop();
+  return Boolean(a && b) && name(a) === name(b);
+}
+
+/** Pick the first responsive image from this visit's shuffled reel. A
+ * `leadId` (the photo already on screen from the build-time seed) stays first
+ * while it is still part of the reel, so the live list never swaps it. */
 export function orderLandingHeroSlides(
   slides: readonly Spot[],
   seed: number,
+  leadId?: string,
 ): Spot[] {
   if (slides.length <= 1) return [...slides];
   const responsiveIds = new Set(
     slides.filter(hasResponsiveHeroDelivery).map((spot) => spot.id),
   );
   const shuffled = shuffleWithSeed(slides, seed);
-  const first = shuffled.find((spot) => responsiveIds.has(spot.id));
+  const lead = leadId ? shuffled.find((spot) => spot.id === leadId) : undefined;
+  const first =
+    lead && responsiveIds.has(lead.id)
+      ? lead
+      : shuffled.find((spot) => responsiveIds.has(spot.id));
   return first
     ? [first, ...shuffled.filter((spot) => spot.id !== first.id)]
     : shuffled;
@@ -128,6 +151,17 @@ export default function LandingHero({ spots }: {
   if (cachedSlidesRef.current === null) {
     cachedSlidesRef.current = selectLandingHeroSlides(loadCachedReel());
   }
+  // First visit: the photo the bootstrap already preloads from the build-time
+  // seed (null when a cached reel exists or the build carried no seed).
+  const [seedSlide] = useState<Spot | null>(() => {
+    const seedSpot = chosenHeroSeed();
+    if (!seedSpot) return null;
+    const slide = adaptSpot(seedSpot as unknown as SpotSummary);
+    // The build's same-origin copy when there is one: the URL the boot layer
+    // already loaded, so the browser reuses it.
+    const hero = heroSeedUrl(seedSpot) ?? slide.hero;
+    return hero && slide.heroReel ? { ...slide, hero } : null;
+  });
 
   // Persist even an empty selection so a cleared reel does not survive in the
   // browser cache. Before the catalogue arrives, keep the previous reel for LCP.
@@ -136,9 +170,24 @@ export default function LandingHero({ spots }: {
   }, [liveSlides, spots.length]);
 
   const slides = useMemo(() => {
-    const source = spots.length > 0 ? liveSlides : cachedSlidesRef.current!;
-    return orderLandingHeroSlides(source, seed);
-  }, [liveSlides, seed, spots.length]);
+    const cached = cachedSlidesRef.current!;
+    // The live record of the seed spot names the remote photo; keep showing
+    // the copy already on screen instead of downloading the same photo again.
+    const live = seedSlide
+      ? liveSlides.map((slide) =>
+          slide.id === seedSlide.id && sameFileName(slide.hero, seedSlide.hero)
+            ? { ...slide, hero: seedSlide.hero }
+            : slide,
+        )
+      : liveSlides;
+    const source =
+      spots.length > 0
+        ? live
+        : cached.length > 0 || !seedSlide
+          ? cached
+          : [seedSlide];
+    return orderLandingHeroSlides(source, seed, seedSlide?.id);
+  }, [liveSlides, seed, seedSlide, spots.length]);
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [preloadNeighbours, setPreloadNeighbours] = useState(false);
@@ -156,6 +205,35 @@ export default function LandingHero({ spots }: {
     );
     return () => window.clearTimeout(timer);
   }, [count]);
+
+  // Hand over from the bootstrap's pre-React hero layer: drop it once this
+  // component's first photo is decoded (same image, so nothing visibly
+  // changes), or at once when there is no photo to show.
+  const heroBaseRef = useRef<HTMLDivElement | null>(null);
+  const firstSlideId = slides[0]?.id;
+  useEffect(() => {
+    const img = heroBaseRef.current?.querySelector("img");
+    if (!img) {
+      if (spots.length > 0) removeBootHero();
+      return;
+    }
+    let cancelled = false;
+    const done = () => {
+      if (!cancelled) removeBootHero();
+    };
+    const decoded = () => void img.decode().then(done, done);
+    if (img.complete) {
+      decoded();
+    } else {
+      img.addEventListener("load", decoded, { once: true });
+      img.addEventListener("error", done, { once: true });
+    }
+    return () => {
+      cancelled = true;
+      img.removeEventListener("load", decoded);
+      img.removeEventListener("error", done);
+    };
+  }, [firstSlideId, spots.length]);
 
   // Keep the index valid if the slide set shrinks between renders.
   useEffect(() => {
@@ -192,6 +270,7 @@ export default function LandingHero({ spots }: {
           A brand-dark base sits under it so nothing white shows through in the
           instant before the first selected hero decodes. */}
       <div
+        ref={heroBaseRef}
         className={`pointer-events-none absolute inset-0 z-0 select-none ${
           "hero-reel-base"
         }`}
@@ -226,6 +305,7 @@ export default function LandingHero({ spots }: {
                 focalMobile={s.heroFocalMobile}
                 rotation={s.heroRotation}
                 width={s.heroWidth}
+                sizes={LANDING_HERO_SIZES}
                 priority={active}
                 className="absolute inset-0 h-full w-full object-cover"
               />

@@ -1,4 +1,9 @@
-// The landing HTML no longer paints a fixed photo before the curated reel.
-// Start React immediately; its cached reel or in-flight catalogue selects the
-// first randomized image without a placeholder-to-photo swap.
-void import("./main");
+// The landing HTML carries a few curated hero photos (baked at build time, see
+// lib/landingHeroSeed.ts). Pick this visit's photo, paint it, and start the
+// app once the photo is on screen (at most ~1.2 s later; at once when there is
+// no seed). The app files are already downloading meanwhile (modulepreload).
+// A returning visitor's cached reel still wins, so there is never a
+// placeholder-to-photo swap.
+import { startLandingHeroSeed } from "./lib/landingHeroSeed";
+
+void startLandingHeroSeed().then(() => import("./main"));

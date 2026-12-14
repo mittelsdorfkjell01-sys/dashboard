@@ -118,7 +118,11 @@ class Spot(Base, TimestampMixin):
     # keeps the variant filter (`col[key]->>...`) and the 0063 backfill's
     # COALESCE well-behaved.
     variant_conditions: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
-    climatology: Mapped[dict | None] = mapped_column(JSONB)
+    # ~137 KB per spot (52 display weeks + raw weeks). Deferred so a plain
+    # select(Spot) does not ship it: Neon bills database egress, and most
+    # public reads never touch it. Scoring paths that read it for many spots
+    # opt in with undefer(Spot.climatology) to stay one query.
+    climatology: Mapped[dict | None] = mapped_column(JSONB, deferred=True)
     overrides: Mapped[dict | None] = mapped_column(JSONB)
     image: Mapped[dict | None] = mapped_column(JSONB)
     # Persisted cache of this spot's own best (working) months — same "≥50% of

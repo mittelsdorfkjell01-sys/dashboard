@@ -94,6 +94,29 @@ describe("orderLandingHeroSlides", () => {
   });
 });
 
+describe("orderLandingHeroSlides with a seeded lead", () => {
+  const responsive = (id: string) =>
+    spot(id, {
+      hero: `https://images.unsplash.com/photo-${id}`,
+      heroDelivery: "hotlinked",
+      heroCredit: { provider: "unsplash" },
+    });
+
+  it("keeps the photo already on screen first when the live reel arrives", () => {
+    const live = ["a", "b", "c", "d"].map(responsive);
+    for (let seed = 0; seed < 16; seed += 1) {
+      const ordered = orderLandingHeroSlides(live, seed, "c");
+      expect(ordered[0].id).toBe("c");
+      expect(ordered.map((item) => item.id).sort()).toEqual(["a", "b", "c", "d"]);
+    }
+  });
+
+  it("falls back to the random order when the lead left the reel", () => {
+    const live = ["a", "b"].map(responsive);
+    expect(orderLandingHeroSlides(live, 7, "gone")).toEqual(orderLandingHeroSlides(live, 7));
+  });
+});
+
 describe("LandingHero before the catalogue arrives", () => {
   const selected = spot("selected", {
     name: "Gewählt",
@@ -132,6 +155,8 @@ describe("LandingHero before the catalogue arrives", () => {
     const html = await renderLandingHero([selected]);
     expect(html).toContain("photo-selected");
     expect(html).toContain("Zum Spot Gewählt");
+    // Phones ask for at most the 768 px step (256 css px x 3), also on 3x screens.
+    expect(html).toContain('sizes="(max-width: 639px) 256px, 100vw"');
     expect(html).not.toContain("Zum Spot Baleal");
     expect(html).toContain("hero-reel-base");
   });

@@ -71,7 +71,13 @@ def mark_stale(record: dict | None, reason: str) -> dict | None:
 
 
 def finalize_record(record: dict, grid_cell: dict) -> dict:
-    """Attach the metadata needed to determine future freshness."""
+    """Attach the metadata needed to determine future freshness.
+
+    Also drops ``weeks_raw``: the unsmoothed weeks are only an intermediate of
+    ``derive_climatology``. Nothing reads them once stored, and they were ~40 %
+    of every ``spots.climatology`` row that public reads send out of Neon.
+    """
+    record.pop("weeks_raw", None)
     record["schema_version"] = CLIMATOLOGY_SCHEMA_VERSION
     record["algorithm_version"] = CLIMATOLOGY_ALGORITHM_VERSION
     record["grid_cell"] = deepcopy(grid_cell)

@@ -21,11 +21,18 @@ from functools import lru_cache
 from typing import Literal
 from urllib.parse import urlencode
 
+from typing import TYPE_CHECKING
+
 import httpx
-import jwt
-from jwt import PyJWKClient
 
 from app.config import get_settings
+
+if TYPE_CHECKING:
+    from jwt import PyJWKClient
+
+# PyJWT (and the cryptography backend it loads) is imported inside the token
+# functions: it costs ~0.2-0.3 s and a cold serverless start for public pages
+# never handles a token.
 
 Provider = Literal["google", "apple"]
 
@@ -106,6 +113,8 @@ def authorization_url(provider: Provider, *, state: str, nonce: str, challenge: 
 
 def apple_client_secret() -> str:
     """Apple's client secret is a short-lived JWT signed with our key (ES256)."""
+    import jwt
+
     s = get_settings()
     now = dt.datetime.now(dt.timezone.utc)
     key = (s.apple_oauth_private_key or "").replace("\\n", "\n")
@@ -125,10 +134,14 @@ def apple_client_secret() -> str:
 
 @lru_cache(maxsize=2)
 def _jwks(url: str) -> PyJWKClient:
+    from jwt import PyJWKClient
+
     return PyJWKClient(url, cache_keys=True, lifespan=3600)
 
 
 def verify_id_token(token: str, *, provider: Provider, nonce: str) -> dict:
+    import jwt
+
     s = get_settings()
     if provider == "google":
         jwks_url, issuers, audience, algorithms = GOOGLE_JWKS, GOOGLE_ISSUERS, s.google_oauth_client_id, ["RS256"]
