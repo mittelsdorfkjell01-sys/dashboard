@@ -112,7 +112,20 @@ function LocaleOutlet() {
 // surfaces as an uncaught render error that trips the top-level ErrorBoundary
 // over what a reload fixes in place. The sessionStorage guard stops a reload
 // loop if the asset is actually missing for good.
+//
+// Leaving the page also fails imports: Firefox and WebKit abort a chunk still
+// in flight when the next document takes over, and Vite reports that as the
+// same event. Reloading then would cancel the very navigation that is under
+// way and drop the visitor back on the page they left (2026-12-14).
+let leavingPage = false;
+window.addEventListener("beforeunload", () => { leavingPage = true; });
+window.addEventListener("pagehide", () => { leavingPage = true; });
+window.addEventListener("pageshow", () => { leavingPage = false; });
 window.addEventListener("vite:preloadError", (event) => {
+  if (leavingPage) {
+    event.preventDefault();
+    return;
+  }
   const key = "swd-preload-reload";
   const now = Date.now();
   const previousAttempt = Number(sessionStorage.getItem(key) ?? 0);
