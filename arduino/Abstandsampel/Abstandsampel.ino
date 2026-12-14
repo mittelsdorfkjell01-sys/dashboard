@@ -1,13 +1,16 @@
 /*
-  Abstandsampel mit HC-SR04 und drei blinkenden LEDs
-  --------------------------------------------------
+  Abstandsampel mit HC-SR04, drei blinkenden LEDs und Pieper
+  ----------------------------------------------------------
   Der Ultraschallsensor misst laufend den Abstand zu einem Gegenstand.
   Je nach Abstand blinkt genau eine LED – je näher, desto schneller:
 
     Abstand >= 10 cm          -> grüne LED blinkt langsam
     5 cm <= Abstand < 10 cm   -> weiße LED blinkt schneller
     Abstand < 5 cm            -> rote LED blinkt am schnellsten
-    keine gültige Messung     -> grüne LED leuchtet dauerhaft
+    keine gültige Messung     -> grüne LED leuchtet dauerhaft, Pieper still
+
+  Der Pieper piept immer genau dann, wenn die LED an ist –
+  also im selben Takt wie das Blinken.
 
   Zusätzlich wird der Abstand im Seriellen Monitor (9600 Baud) angezeigt.
   Board: Arduino Uno
@@ -25,6 +28,20 @@ const uint8_t PIN_ECHO = 10;   // Echo-Pin: Sensor meldet hier die Laufzeit zur�
 const uint8_t PIN_LED_GRUEN = 5;
 const uint8_t PIN_LED_WEISS = 6;
 const uint8_t PIN_LED_ROT   = 7;
+
+// --- Pieper (Buzzer) ---
+const uint8_t PIN_PIEPER = 8;
+
+// Welche Art Pieper hast du?
+//   true  = aktiver Pieper  (piept von selbst, sobald Strom anliegt)
+//   false = passiver Pieper (braucht einen Ton vom Arduino)
+const bool PIEPER_AKTIV = true;
+
+// Tonhöhe in Hertz – nur für den PASSIVEN Pieper wichtig.
+// Höhere Zahl = höherer Ton. Je näher, desto höher.
+const unsigned int TON_GRUEN_HZ = 800;
+const unsigned int TON_WEISS_HZ = 1200;
+const unsigned int TON_ROT_HZ   = 2000;
 
 // --- Grenzwerte in Zentimetern ---
 const float GRENZE_NAH  = 5.0;   // unter diesem Wert: rot
@@ -55,6 +72,7 @@ uint8_t       aktiveLed       = 0;     // Pin der LED, die gerade blinkt (0 = ke
 unsigned long blinkIntervall  = 0;     // wie schnell sie gerade blinkt
 unsigned long letzterWechsel  = 0;     // wann sie zuletzt umgeschaltet hat
 bool          ledIstAn        = false; // ist die blinkende LED gerade an?
+unsigned int  aktuellerTon    = 0;     // Tonhöhe, die gerade dazu gehört
 
 
 // setup() läuft genau einmal nach dem Einschalten bzw. nach einem Reset
@@ -70,6 +88,9 @@ void setup() {
   pinMode(PIN_LED_GRUEN, OUTPUT);
   pinMode(PIN_LED_WEISS, OUTPUT);
   pinMode(PIN_LED_ROT,   OUTPUT);
+
+  // Pieper-Pin als Ausgang einstellen
+  pinMode(PIN_PIEPER, OUTPUT);
 
   alleLedsAus();                // zum Start ist alles aus
 
@@ -89,7 +110,7 @@ void loop() {
     if (distanz < 0) {
       // Negative Zahl bedeutet bei uns: Messung ungültig
       // -> grüne LED leuchtet dauerhaft (Intervall 0 = nicht blinken)
-      waehleBlinkLed(PIN_LED_GRUEN, 0);
+      waehleBlinkLed(PIN_LED_GRUEN, 0, 0);
       Serial.println(F("Distanz: ungueltig (kein Echo)"));
     } else {
       waehleLedNachAbstand(distanz);
@@ -145,34 +166,41 @@ float messeDistanzCm() {
 // ---------------------------------------------------------------------
 void waehleLedNachAbstand(float distanz) {
   if (distanz >= GRENZE_FERN) {
-    waehleBlinkLed(PIN_LED_GRUEN, BLINK_GRUEN_MS);   // 10 cm oder mehr
+    waehleBlinkLed(PIN_LED_GRUEN, BLINK_GRUEN_MS, TON_GRUEN_HZ);  // 10 cm oder mehr
   } else if (distanz >= GRENZE_NAH) {
-    waehleBlinkLed(PIN_LED_WEISS, BLINK_WEISS_MS);   // 5 cm bis unter 10 cm
+    waehleBlinkLed(PIN_LED_WEISS, BLINK_WEISS_MS, TON_WEISS_HZ);  // 5 bis unter 10 cm
   } else {
-    waehleBlinkLed(PIN_LED_ROT, BLINK_ROT_MS);       // unter 5 cm
+    waehleBlinkLed(PIN_LED_ROT, BLINK_ROT_MS, TON_ROT_HZ);        // unter 5 cm
   }
 }
 
 
 // ---------------------------------------------------------------------
 // Legt fest, welche LED blinken soll (pin = 0 bedeutet: keine).
-// intervall = 0 bedeutet: LED leuchtet dauerhaft, ohne zu blinken.
+// intervall = 0 bedeutet: LED leuchtet dauerhaft, ohne zu blinken
+//               (dann bleibt der Pieper still).
+// ton        = Tonhöhe für den passiven Pieper.
 // Nur wenn sich LED oder Blinkzeit ändern, wird neu gestartet – sonst
 // würde das Blinken bei jeder Messung unterbrochen.
 // ---------------------------------------------------------------------
-void waehleBlinkLed(uint8_t pin, unsigned long intervall) {
+void waehleBlinkLed(uint8_t pin, unsigned long intervall, unsigned int ton) {
   if (pin == aktiveLed && intervall == blinkIntervall) {
     return;   // alles wie vorher -> einfach weitermachen
   }
 
-  alleLedsAus();             // alte LED aus, damit nie zwei gleichzeitig leuchten
+  alleLedsAus();             // alte LED und Pieper aus
   aktiveLed      = pin;
   blinkIntervall = intervall;
+  aktuellerTon   = ton;
 
   if (aktiveLed != 0) {
     digitalWrite(aktiveLed, HIGH);   // neue LED sofort einschalten
     ledIstAn       = true;
     letzterWechsel = millis();
+
+    if (blinkIntervall > 0) {
+      pieperAn();                    // nur beim Blinken piepen
+    }
   }
 }
 
@@ -188,17 +216,48 @@ void blinken() {
   if (millis() - letzterWechsel >= blinkIntervall) {
     letzterWechsel = millis();
     ledIstAn = !ledIstAn;                          // Zustand umdrehen
-    digitalWrite(aktiveLed, ledIstAn ? HIGH : LOW);
+    if (ledIstAn) {
+      digitalWrite(aktiveLed, HIGH);   // LED an  ...
+      pieperAn();                      // ... und Pieper an
+    } else {
+      digitalWrite(aktiveLed, LOW);    // LED aus ...
+      pieperAus();                     // ... und Pieper aus
+    }
   }
 }
 
 
 // ---------------------------------------------------------------------
-// Schaltet alle drei LEDs aus.
+// Schaltet alle drei LEDs und den Pieper aus.
 // ---------------------------------------------------------------------
 void alleLedsAus() {
   digitalWrite(PIN_LED_GRUEN, LOW);
   digitalWrite(PIN_LED_WEISS, LOW);
   digitalWrite(PIN_LED_ROT,   LOW);
   ledIstAn = false;
+  pieperAus();
+}
+
+
+// ---------------------------------------------------------------------
+// Pieper einschalten.
+// ---------------------------------------------------------------------
+void pieperAn() {
+  if (PIEPER_AKTIV) {
+    digitalWrite(PIN_PIEPER, HIGH);    // aktiver Pieper: einfach Strom an
+  } else {
+    tone(PIN_PIEPER, aktuellerTon);    // passiver Pieper: Ton erzeugen
+  }
+}
+
+
+// ---------------------------------------------------------------------
+// Pieper ausschalten.
+// ---------------------------------------------------------------------
+void pieperAus() {
+  if (PIEPER_AKTIV) {
+    digitalWrite(PIN_PIEPER, LOW);
+  } else {
+    noTone(PIN_PIEPER);
+  }
 }
