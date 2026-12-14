@@ -96,6 +96,28 @@ def test_european_overpass_request_falls_back_after_a_provider_error():
     assert requested_hosts == ["europe.test", "global.test"]
 
 
+def test_canary_islands_skip_the_european_extract_which_answers_them_empty():
+    requested_hosts: list[str] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requested_hosts.append(request.url.host)
+        return httpx.Response(200, request=request, json={"elements": []})
+
+    provider = OverpassPoiClient(
+        global_endpoints=("https://global.test/interpreter",),
+        europe_endpoint="https://europe.test/interpreter",
+        user_agent="test/1.0",
+        timeout_seconds=2,
+        client=httpx.Client(transport=httpx.MockTransport(handler)),
+    )
+
+    provider.nearby(28.045, -16.535, 3_000)  # El Médano, Tenerife
+    provider.nearby(28.96, -13.55, 3_000)  # Costa Teguise, Lanzarote
+    provider.nearby(32.65, -16.91, 3_000)  # Madeira stays in the extract
+
+    assert requested_hosts == ["global.test", "global.test", "europe.test"]
+
+
 def test_parse_overpass_pois_keeps_only_mapped_details():
     elements = [
         {"type": "node", "id": 9, "lat": 54.401, "lon": 10.201, "tags": {

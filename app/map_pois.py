@@ -80,7 +80,13 @@ class OverpassPoiClient:
 
 
 def _is_in_europe(latitude: float, longitude: float) -> bool:
-    """Broad coverage bounds including the Canaries, Azores and Iceland."""
+    """Broad coverage bounds including the Azores, Madeira and Iceland.
+
+    The Canary Islands are in the African extract: the European server
+    answers them with an empty list, not an error, so they go global.
+    """
+    if 27 <= latitude <= 29.6 and -18.5 <= longitude <= -13:
+        return False
     return 27 <= latitude <= 72 and -32 <= longitude <= 45
 
 
