@@ -43,12 +43,12 @@ export default function Segmented<T extends string>({
       ref={trayRef}
       role="group"
       aria-label={label}
-      className={`no-scrollbar relative inline-flex max-w-full gap-0.5 rounded-card bg-band p-[3px] ${className}`}
+      className={`no-scrollbar relative inline-flex max-w-full gap-0.5 rounded-full bg-band p-[3px] ${className}`}
     >
       <span
         ref={indicatorRef}
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-[3px] rounded-[11px] bg-surface opacity-0 shadow-card ring-1 ring-line"
+        className="pointer-events-none absolute inset-y-[3px] rounded-full bg-surface opacity-0 shadow-card ring-1 ring-line"
       />
       {options.map((option) => {
         const active = option.id === value;
@@ -61,7 +61,7 @@ export default function Segmented<T extends string>({
             title={option.title}
             disabled={option.disabled}
             onClick={() => onChange(option.id)}
-            className={`relative grid min-h-7 min-w-8 shrink-0 place-items-center whitespace-nowrap rounded-[11px] px-3 text-caption font-medium transition-colors before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] disabled:cursor-not-allowed disabled:opacity-50 ${
+            className={`relative grid min-h-7 min-w-8 shrink-0 place-items-center whitespace-nowrap rounded-full px-3 text-caption font-medium transition-colors before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] disabled:cursor-not-allowed disabled:opacity-50 ${
               active ? "text-ink" : "text-muted enabled:hover:text-ink"
             }`}
           >

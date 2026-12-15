@@ -405,7 +405,7 @@ test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({
   const zoomIn = map.getByRole("button", { name: "Vergrößern" });
   await expect(zoomIn).toHaveCSS("color", "rgb(26, 31, 36)");
   const tile = map.locator(".swd-locator-controls").first();
-  await expect(tile).toHaveCSS("border-radius", "14px");
+  await expect(tile).toHaveCSS("border-radius", "20px");
   await expect(tile).toHaveCSS("background-color", "rgba(255, 255, 255, 0.94)");
 
   for (const control of [
@@ -754,7 +754,7 @@ test("Daten-Seite zeigt Meteogramm und Ausblick", async ({ page }) => {
   await expect(page.getByText("Welle", { exact: true }).first()).toBeVisible();
   await expect(page.getByText("Richt", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("group", { name: "Meteogramm — Zeitpunkt wählen" })).toBeVisible();
-  await expect(page.locator("[data-meteogram-row-label]").first()).toHaveCSS("font-size", "10px");
+  await expect(page.locator("[data-meteogram-row-label]").first()).toHaveCSS("font-size", "11px");
   await expect(page.locator(".swd-meteogram-temperature").first()).toHaveCSS("font-size", "12px");
   await expect(page.locator(".swd-today-low").first()).toHaveCSS("font-weight", "400");
   await expect(page.locator(".swd-today-low").first()).toHaveCSS("opacity", "1");
