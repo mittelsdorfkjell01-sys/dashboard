@@ -262,7 +262,7 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
             <Cell key={i}>
               {from != null && (
                 <svg width={16} height={16} viewBox="0 0 16 16" style={{ transform: `rotate(${from}deg)` }} aria-hidden className="text-[color:var(--sw-data-swell)]">
-                  <path d="M8 2 L8 13 M4.5 6 L8 2 L11.5 6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M8 2 L8 13 M4.5 6 L8 2 L11.5 6" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               )}
             </Cell>

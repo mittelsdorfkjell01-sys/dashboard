@@ -57,7 +57,7 @@ export default function UpvoteButton({ kind, id, count, active, stacked = false 
 
   return <span className="relative inline-flex items-center gap-1.5">
     <button type="button" aria-pressed={pressed} aria-busy={busy} onClick={() => void toggle()} className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-card text-caption ${stacked ? "flex-col gap-0.5 px-1 py-1" : "gap-1.5 px-2"} font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${pressed ? "text-accent" : "text-muted hover:text-ink"}`}>
-      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" className={`transition-transform duration-slow motion-reduce:transition-none ${popping ? "-translate-y-0.5" : ""}`}><path d="m5 9 5-5 5 5M10 4v12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 20 20" fill="none" className={`transition-transform duration-slow motion-reduce:transition-none ${popping ? "-translate-y-0.5" : ""}`}><path d="m5 9 5-5 5 5M10 4v12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
       {/* No "0". A row of zeroes reads as an empty form; the arrow alone
           is an invitation, and the number appears once there is one. */}
       {value > 0 && <span key={value} className="swd-count-in">{value}</span>}

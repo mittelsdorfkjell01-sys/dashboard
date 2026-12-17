@@ -161,6 +161,15 @@ export default {
         caps: "0.14em",
       },
 
+      // Vexto weights (2026-12-15): no heavy type on the public site. The
+      // strongest step is Medium; `semibold` and `bold` are remapped so the
+      // existing classes follow without touching every call site. Figures use
+      // Light (300). The admin restores 600/700 under `.admin-scope`.
+      fontWeight: {
+        semibold: "500",
+        bold: "600",
+      },
+
       // --- Layout widths ----------------------------------------------------
       // Three container tokens instead of a dozen ad-hoc max-widths:
       //   page    — the outer frame every public page aligns to (header, hero,
@@ -241,7 +250,7 @@ export default {
       // Public code uses ONLY these. `text-[Npx]`, Tailwind's default sizes
       // and the legacy keys below are not allowed in public code.
       fontSize: {
-        micro: ["0.625rem", { lineHeight: "1.3" }], // 10px — chart ticks, dense legends
+        micro: ["0.6875rem", { lineHeight: "1.3" }], // 11px (Vexto, 2026-12-15; vorher 10px) — chart ticks, dense legends
         caption: ["0.75rem", { lineHeight: "1.45" }], // 12px — captions, meta
         ui: ["0.875rem", { lineHeight: "1.5" }], // 14px — controls, labels, chips, UI copy
         body: ["1rem", { lineHeight: "1.6" }], // 16px — reading copy
@@ -280,7 +289,8 @@ export default {
     },
 
     // --- Corner radius ------------------------------------------------------
-    // ONE radius for the whole public site: 14px. Every named step resolves to
+    // ONE container radius for the whole public site: 20px (Vexto, 2026-12-15;
+    // before: 14px). Controls (buttons, chips, segmented) are pills (`full`). Every named step resolves to
     // it, so `rounded`, `rounded-lg`, `rounded-t-xl` … all land on the same
     // corner. Use `rounded-card` in new code. `full` stays for true circles
     // (avatars, round icon buttons, dots, spinners, slider thumbs) — a circle
@@ -289,14 +299,14 @@ export default {
     // components/admin/ui/admin-theme.css under `.admin-scope`.
     borderRadius: {
       none: "0",
-      DEFAULT: "0.875rem",
-      sm: "0.875rem",
-      md: "0.875rem",
-      lg: "0.875rem",
-      xl: "0.875rem",
-      "2xl": "0.875rem",
-      "3xl": "0.875rem",
-      card: "0.875rem", // 14px — canonical
+      DEFAULT: "1.25rem",
+      sm: "1.25rem",
+      md: "1.25rem",
+      lg: "1.25rem",
+      xl: "1.25rem",
+      "2xl": "1.25rem",
+      "3xl": "1.25rem",
+      card: "1.25rem", // 20px — canonical (Vexto-Kachel, 2026-12-15; vorher 14px)
       full: "9999px",
     },
   },
