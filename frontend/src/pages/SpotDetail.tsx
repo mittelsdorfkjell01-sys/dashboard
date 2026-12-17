@@ -14,7 +14,10 @@ import SpotCommentBox from "../components/SpotCommentBox";
 import Footer from "../components/Footer";
 import SimilarSpots from "../components/SimilarSpots";
 import { SpotOriginLine } from "../components/SpotOriginMark";
-import SpotProfileCard from "../components/SpotProfileCard";
+import { SpotFacilities, SpotFacts } from "../components/SpotProfileCard";
+import SpotStatus from "../components/SpotStatus";
+import SpotWindMonthsTile from "../components/SpotWindMonthsTile";
+import SpotRoseTile from "../components/rose/SpotRoseTile";
 import SpotActions from "../components/SpotActions";
 import SpotDescription from "../components/SpotDescription";
 import SpotConditionHints from "../components/SpotConditionHints";
@@ -78,15 +81,21 @@ export default function SpotDetail() {
     reload: reloadLive,
   } = useSpotLive(activeTab === "daten" ? spotId : undefined);
   const { data: forecastSummary } = useSpotForecastSummary(activeTab === "info" ? spotId : undefined);
+  // The Info tab reads the full forecast only once it has been warmed in the
+  // idle time below: the rose then shows whether the wind turns.
+  const [forecastWarm, setForecastWarm] = useState(false);
   const { data: forecast, loading: forecastLoading, error: forecastError } =
-    useSpotForecast(activeTab === "daten" ? spotId : undefined);
+    useSpotForecast(activeTab === "daten" || forecastWarm ? spotId : undefined);
   const { posts, photos, loading: commentsLoading, error: commentsError, reload: reloadFeed, addTip, removeTip, replaceTip } =
     useCommunityFeed(activeTab === "info" ? spotId : undefined);
   // On the Info tab, fetch the Daten tab's forecast once the page is idle, so
   // the switch to "Daten" needs no wait.
   useEffect(() => {
     if (activeTab !== "info" || !spotId) return;
-    const run = () => prefetchSpotForecast(spotId);
+    const run = () => {
+      prefetchSpotForecast(spotId);
+      setForecastWarm(true);
+    };
     if (typeof window.requestIdleCallback === "function") {
       const handle = window.requestIdleCallback(run, { timeout: 3000 });
       return () => window.cancelIdleCallback(handle);
@@ -109,6 +118,18 @@ export default function SpotDetail() {
       });
     }
   }, [activeTab, location.pathname, location.state, navigate, spot]);
+
+  // The rose's hours: the hour now from the summary, then the later hours of
+  // the full forecast once it is there (for a turning wind).
+  const roseHours = useMemo(() => {
+    const now = forecastSummary?.hour;
+    if (!now) return [];
+    const start = Date.parse(now.time);
+    const later = (forecast?.days ?? [])
+      .flatMap((day) => day.hours)
+      .filter((hour) => Date.parse(hour.time) > start);
+    return [now, ...later];
+  }, [forecastSummary, forecast]);
 
   const [galleryOpen, setGalleryOpen] = useState(false);
   const galleryTriggerRef = useRef<HTMLButtonElement>(null);
@@ -282,71 +303,80 @@ export default function SpotDetail() {
             {/* Text / Galerie-Kachel / Facilities+Kommentar — drei Spalten */}
             <SectionBand tone="page" pad="md" width="spotBody">
               <div
-                className={`spot-detail-content-grid grid min-w-0 gap-x-8 gap-y-6 sm:gap-y-8 lg:gap-y-12 ${SPOT_INFO_GRID}`}
+                className={`spot-detail-content-grid grid min-w-0 gap-x-8 gap-y-10 lg:gap-y-12 ${SPOT_INFO_GRID}`}
                 style={{
                   "--spot-gallery-height": galleryHeight ? `${galleryHeight}px` : undefined,
                   "--spot-gallery-right-inset": `${galleryRightInset}px`,
                 } as CSSProperties}
               >
-                {/* Collapsed, this column is exactly as tall as the gallery
-                    tile — the same measured height the profile column uses —
-                    so the description clips before the safety tile under it
-                    would cross the gallery's bottom edge. Expanded, the height
-                    is released and the text may run past the tile. */}
-                <section
-                  aria-label={t("spot.descriptionSection")}
-                  className={`order-1 flex min-w-0 flex-col ${
-                    descriptionExpanded
-                      ? "self-start"
-                      : "self-stretch lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
+                {/* Layout since 2026-12-17 (UX-Fassung). Desktop: the text
+                    column (identity, status, the five actions, the safety
+                    tile, the description) beside the gallery, the profile
+                    column (three facts, the rose, Windmonate, facilities) on
+                    the right. Phone: identity and actions, facts and rose,
+                    safety, description, Windmonate and facilities, Lage, the
+                    photos, the comments. The two column wrappers are
+                    `display: contents` below `lg`, so their pieces take their
+                    own place in the phone order — one copy of everything,
+                    never a CSS-hidden twin. */}
+                <div
+                  className={`contents lg:order-1 lg:flex lg:min-w-0 lg:flex-col ${
+                    descriptionExpanded ? "lg:self-start" : "lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
                   }`}
                 >
-                  {/* Spot identity — shared with the Daten tab. */}
-                  {/* Classification and credit as the eyebrow over the name
-                      (2026-12-10), not as a line under it. */}
-                  <SpotEditorialClassification spot={spot} className="mb-2" />
-                  <SpotTitle spot={spot} />
+                  <div className="order-1 min-w-0 lg:order-none lg:shrink-0">
+                    {/* Classification and credit as the eyebrow over the name
+                        (2026-12-10), not as a line under it. */}
+                    <SpotEditorialClassification spot={spot} className="mb-2" />
+                    <SpotTitle spot={spot} />
 
-                  {/* Sports are plain label + white check, not
-                      filled pills — datengetrieben aus spot.sports. */}
-                  {spot.sports && spot.sports.length > 0 && (
-                    <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-8">
-                      {spot.sports.map((s) => (
-                        <span
-                          key={s}
-                          className="inline-flex items-center gap-1 text-ui font-medium text-ink"
-                        >
-                          {sportLabel(s)}
-                          <CheckCircleIcon checkOnly width={16} height={16} className="text-ink" />
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                    {/* Sports are plain label + check, not filled pills. */}
+                    {spot.sports && spot.sports.length > 0 && (
+                      <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+                        {spot.sports.map((s) => (
+                          <span
+                            key={s}
+                            className="inline-flex items-center gap-1 text-ui font-medium text-ink"
+                          >
+                            {sportLabel(s)}
+                            <CheckCircleIcon checkOnly width={16} height={16} className="text-ink" />
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
-                  <SpotDescription
-                    text={spot.description || t("spot.noDescription")}
-                    onExpandedChange={setDescriptionExpanded}
-                  />
-                  {/* Safety notices as one tile under the text they qualify
-                      (2026-12-08; before, at the head of the profile column).
-                      It never shrinks: collapsed on desktop the description
-                      above clips (with its fade) so the tile always closes
-                      the column inside the gallery's height. */}
-                  {/* Collapsed on desktop the spacer takes the free height, so
-                      the tile sits at the column's foot, level with the
-                      gallery's bottom edge (2026-12-10); it never drops under
-                      24px, because the description above shrinks first. */}
-                  <div aria-hidden className="h-6 shrink-0 lg:h-auto lg:min-h-6 lg:flex-1" />
-                  <SpotConditionHints
-                    spot={spot}
-                    forecast={forecastSummary}
-                    className="shrink-0"
-                  />
-                </section>
+                    {/* What the visitor did with the spot — only when true —
+                        then the five actions, once, under the sports. */}
+                    <SpotStatus spotId={spotId} className="mt-7" />
+                    <SpotActions spot={spot} spotId={spotId} className="mt-7" />
+                  </div>
+
+                  {/* The safety tile leads the text (2026-12-17): seen before
+                      the description, not under it. On desktop the
+                      description takes the rest of the column and clips
+                      (with its fade) at the gallery's foot; phones show it
+                      whole. */}
+                  <section
+                    aria-label={t("spot.descriptionSection")}
+                    className="order-3 flex min-w-0 flex-col lg:order-none lg:mt-10 lg:min-h-0 lg:flex-1"
+                  >
+                    <SpotConditionHints
+                      spot={spot}
+                      forecast={forecastSummary}
+                      className="shrink-0"
+                    />
+                    <SpotDescription
+                      text={spot.description || t("spot.noDescription")}
+                      onExpandedChange={setDescriptionExpanded}
+                      clampBelowLg={false}
+                      className="mt-8 first:mt-0 lg:mt-10"
+                    />
+                  </section>
+                </div>
 
                 <div
                   ref={galleryFrameRef}
-                  className={`spot-gallery-compact order-4 w-full min-w-0 justify-self-center lg:order-2 ${
+                  className={`spot-gallery-compact order-6 w-full min-w-0 justify-self-center lg:order-2 ${
                     descriptionExpanded ? "lg:h-[var(--spot-gallery-height)] lg:self-start" : ""
                   }`}
                 >
@@ -357,25 +387,24 @@ export default function SpotDetail() {
                   />
                 </div>
 
-                {/* Profile column, running the gallery's full height on
-                    desktop (2026-12-08): best-season tile, the spot's actions,
-                    the two-by-two facts and the facilities, with the free
-                    space shared between them. The action row lives here now —
-                    one copy, never a CSS-hidden second one (see SpotActions). */}
-                <aside
-                  aria-label={t("spot.profileSection")}
-                  className="order-2 flex min-w-0 flex-col lg:order-3 lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
-                >
-                  <SpotProfileCard
-                    spot={spot}
-                    bestSeason={bestSeason}
-                    facilities={facilities}
-                    actions={<SpotActions spot={spot} spotId={spotId} className="mt-3 lg:mt-6" />}
-                    className="lg:flex-1 lg:justify-between"
-                  />
-                </aside>
+                <div className="contents lg:order-3 lg:flex lg:min-w-0 lg:flex-col lg:gap-8 lg:self-start">
+                  <aside
+                    aria-label={t("spot.profileSection")}
+                    className="order-2 flex min-w-0 flex-col gap-8 lg:order-none"
+                  >
+                    <SpotFacts spot={spot} />
+                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} />}
+                  </aside>
+                  <aside
+                    aria-label={t("spot.seasonFacilitiesSection")}
+                    className="order-4 flex min-w-0 flex-col gap-8 lg:order-none"
+                  >
+                    <SpotWindMonthsTile spot={spot} spotId={spotId} bestSeason={bestSeason} />
+                    <SpotFacilities facilities={facilities} />
+                  </aside>
+                </div>
                   {spot.coords ? (
-                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-3 flex min-w-0 flex-col lg:order-4 lg:col-span-2">
+                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-5 flex min-w-0 flex-col lg:order-4 lg:col-span-2">
                       {/* No live line and no wind rose on this map since
                           2026-12-12: Lage is about getting there; the
                           conditions live in the Daten tab. */}
@@ -392,9 +421,9 @@ export default function SpotDetail() {
                       </div>
                     </section>
                   ) : (
-                    <div aria-hidden className="order-3 lg:order-4 lg:col-span-2" />
+                    <div aria-hidden className="order-5 lg:order-4 lg:col-span-2" />
                   )}
-                  <div className="order-5 min-w-0">
+                  <div className="order-7 min-w-0 lg:order-5">
                     <SpotCommentBox
                       spotId={spotId}
                       posts={sortedPosts}

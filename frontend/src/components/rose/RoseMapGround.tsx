@@ -1,0 +1,56 @@
+import { useEffect, useRef } from "react";
+import * as maplibregl from "maplibre-gl";
+import "../../lib/maplibreWorker";
+import "maplibre-gl/dist/maplibre-gl.css";
+import { standardStyle } from "../locator/standardStyle";
+import { useSiteTheme } from "../../lib/theme";
+
+/** Close enough to read the beach and the roads, wide enough for the rose. */
+const ROSE_ZOOM = 13.5;
+
+/**
+ * The fixed map under the wind-and-waves rose: the Lage map's look, no
+ * controls, no gestures, no markers — the rose draws the spot on top. It
+ * follows the site theme like every other map ground.
+ */
+export default function RoseMapGround({ lat, lng }: { lat: number; lng: number }) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<maplibregl.Map | null>(null);
+  const theme = useSiteTheme();
+  const themeRef = useRef(theme);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    let map: maplibregl.Map;
+    try {
+      map = new maplibregl.Map({
+        container,
+        style: standardStyle({ ground: "map", globe: false }, themeRef.current),
+        center: [lng, lat],
+        zoom: ROSE_ZOOM,
+        interactive: false,
+        attributionControl: false,
+        renderWorldCopies: false,
+        fadeDuration: 0,
+      });
+    } catch (error) {
+      // The rose still reads on the plain tile ground behind it.
+      console.error("Rose map unavailable:", error);
+      return;
+    }
+    mapRef.current = map;
+    return () => {
+      mapRef.current = null;
+      map.remove();
+    };
+  }, [lat, lng]);
+
+  useEffect(() => {
+    if (themeRef.current === theme) return;
+    themeRef.current = theme;
+    mapRef.current?.setStyle(standardStyle({ ground: "map", globe: false }, theme), { diff: false });
+  }, [theme]);
+
+  return <div ref={containerRef} aria-hidden className="absolute inset-0" />;
+}
