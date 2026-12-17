@@ -96,7 +96,7 @@
 
   /* The one corner radius (mirrors `rounded-card` in tailwind.config.js) for
      hand-written CSS such as map.css. */
-  --sw-radius: 14px;
+  --sw-radius: 20px;
 
   /* The only two shadows on the public site, as variables so hand-written CSS
      (map.css, weather-map.css) uses the same two values the `shadow-card` /
@@ -268,9 +268,16 @@ html { -webkit-tap-highlight-color: transparent; }
     height: 100%;
   }
 
+  /* Vexto (2026-12-15): running text sits one tone below the figures.
+     Headings, strong text and anything marked `text-ink` stay full ink. */
   body {
-    @apply font-sans text-ink antialiased;
+    @apply font-sans text-ink-soft antialiased;
     margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6, strong, b,
+  .tabular-nums, .font-figures, .font-num {
+    color: var(--sw-ink);
   }
 
   /* Lenis smooth-scroll layer (System A). Lenis toggles these classes on <html>;
@@ -478,9 +485,9 @@ html { -webkit-tap-highlight-color: transparent; }
     text-underline-offset: 4px;
   }
 
-  /* 14px radius — matches the app-wide corner radius. */
+  /* Matches the app-wide corner radius. */
   .spot-media-frame {
-    border-radius: 0.875rem;
+    border-radius: var(--sw-radius);
   }
 
   .spot-gallery-compact > div:first-child {

@@ -731,7 +731,7 @@ function KindIcon({ kind }: { kind: Entry["kind"] }) {
   };
   return (
     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-card bg-band text-ink-soft">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {paths[kind]}
       </svg>
     </span>
