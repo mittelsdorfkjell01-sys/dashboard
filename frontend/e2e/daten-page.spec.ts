@@ -911,7 +911,17 @@ test("Info-Hinweise bleiben auf kleinen Displays ohne Seitenüberlauf lesbar", a
   expect(overflow).toBeLessThanOrEqual(1);
 });
 
-test("Sicherheitskachel unter der Beschreibung, Aktionen in der Profilspalte", async ({ page }) => {
+const climatologySections = Array.from({ length: 12 }, (_, index) => ({
+  month: index + 1, section: 1, day_start: 1, day_end: "month_end", date_label: "", calendar_days: 30, daylight_hours: 12,
+  windows: {
+    "10_15": { hours: 0, percent: 10, hours_per_day: 0 },
+    "15_20": { hours: 0, percent: [8, 9, 12, 18, 28, 34, 38, 36, 30, 14, 10, 8][index], hours_per_day: 0 },
+    "20_30": { hours: 0, percent: 5, hours_per_day: 0 },
+    "30_plus": { hours: 0, percent: 1, hours_per_day: 0 },
+  },
+}));
+
+test("Sicherheit über der Beschreibung, Aktionen unter den Sportarten, Profilspalte rechts", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockApi(page);
   // From `lg` the collapsed description takes whatever height the column has
@@ -924,82 +934,99 @@ test("Sicherheitskachel unter der Beschreibung, Aktionen in der Profilspalte", a
         ...spot,
         editorial: {
           ...spot.editorial,
-          description: `${spot.editorial.description} ${spot.editorial.description} ${spot.editorial.description} ${spot.editorial.description}`,
+          description: `${spot.editorial.description} ${spot.editorial.description} ${spot.editorial.description} ${spot.editorial.description} ${spot.editorial.description} ${spot.editorial.description}`,
         },
       },
     }));
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/spots\/test\/wind-climatology/, (route) =>
+    route.fulfill({ json: { status: "ready", sections: climatologySections } }));
   await page.goto("/spot/test/info");
 
   const gallery = page.locator(".spot-gallery-compact > div:first-child");
   const details = page.getByRole("region", { name: "Spotbeschreibung" });
   const profile = page.getByRole("complementary", { name: "Spotprofil und Ausstattung" });
+  const months = page.getByRole("complementary", { name: "Windmonate und Ausstattung" });
   const more = details.getByRole("button", { name: "Mehr anzeigen" });
   await expect(gallery).toBeVisible();
   await expect(details).toBeVisible();
   await expect(profile).toBeVisible();
   await expect(more).toBeVisible();
-  await expect(profile).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 
-  // The safety notices are one tile under the description (2026-12-08):
-  // one tone step, no visible heading, and one red glyph for the whole group.
+  // The safety tile leads the text (2026-12-17): one tone step, no visible
+  // heading, one red glyph for the whole group — and above the description.
   const hintsCard = details.getByRole("region", { name: "Sicherheit", exact: true });
   await expect(hintsCard).toBeVisible();
   await expect(hintsCard).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
-  await expect(hintsCard).toHaveCSS("border-top-width", "0px");
   await expect(details.getByRole("heading", { name: "Sicherheit", exact: true })).toHaveCount(0);
-  await expect(profile.getByRole("region", { name: "Sicherheit", exact: true })).toHaveCount(0);
   expect(await hintsCard.locator("svg.text-danger").count()).toBeLessThanOrEqual(1);
 
-  // The actions: one copy, in the profile column, not under the description
-  // and not under the gallery.
-  const favorite = page.locator(".spot-detail-content-grid").getByRole("button", { name: "Zu Favoriten hinzufügen" });
+  // The five actions: one copy, under the sports, above the safety tile;
+  // none in the profile column or under the gallery.
+  const grid = page.locator(".spot-detail-content-grid");
+  const favorite = grid.getByRole("button", { name: "Zu Favoriten hinzufügen" });
   await expect(favorite).toHaveCount(1);
-  await expect(profile.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toBeVisible();
-  await expect(details.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
+  await expect(profile.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
   await expect(page.locator(".spot-gallery-compact").getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
+  // Not visited and in no trip: no status line at all.
+  await expect(grid.getByText("Besucht", { exact: true })).toHaveCount(0);
 
-  const [collapsedGallery, collapsedProfile] = await Promise.all([gallery.boundingBox(), profile.boundingBox()]);
-  expect(collapsedGallery).not.toBeNull();
-  expect(collapsedProfile).not.toBeNull();
-  expect(collapsedGallery!.width / collapsedGallery!.height).toBeCloseTo(2 / 3, 2);
-  expect(Math.abs(collapsedProfile!.height - collapsedGallery!.height)).toBeLessThanOrEqual(1);
-
-  const facilityTable = profile.getByRole("table", { name: "Ausstattung am Spot" });
-  await expect(facilityTable.getByRole("row")).toHaveCount(7);
-  await expect(facilityTable.getByText("Unbekannt", { exact: true })).toHaveCount(2);
-  await expect(facilityTable.getByText("Camping")).toHaveCount(0);
-  await expect(facilityTable.getByText("Direkt am Deich")).toHaveCount(0);
-
-  // Top to bottom in the profile column: actions, the facts, the facilities,
-  // all inside the gallery's height.
-  const level = profile.getByText("Level", { exact: true });
-  const [tableBox, levelBox, actionsBox, hintsBox] = await Promise.all([
-    facilityTable.boundingBox(), level.boundingBox(), favorite.boundingBox(), hintsCard.boundingBox(),
+  const sport = grid.getByText("Surfen", { exact: true }).first();
+  const descriptionText = details.locator("p").first();
+  const [sportBox, actionsBox, hintsBox, textBox, collapsedGallery, moreBox] = await Promise.all([
+    sport.boundingBox(), favorite.boundingBox(), hintsCard.boundingBox(), descriptionText.boundingBox(), gallery.boundingBox(), more.boundingBox(),
   ]);
+  expect(sportBox!.y + sportBox!.height).toBeLessThanOrEqual(actionsBox!.y);
+  expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(hintsBox!.y);
+  expect(hintsBox!.y + hintsBox!.height).toBeLessThanOrEqual(textBox!.y);
+  // Collapsed, the long description clips so the column ends at the
+  // gallery's foot.
   const galleryBottom = collapsedGallery!.y + collapsedGallery!.height;
-  expect(actionsBox!.y).toBeGreaterThanOrEqual(collapsedGallery!.y - 1);
-  expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(levelBox!.y);
-  expect(levelBox!.y).toBeLessThan(tableBox!.y);
-  expect(tableBox!.y + tableBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
-  // Collapsed, the long description clips so the safety tile still closes
-  // the text column inside the gallery's height.
-  expect(hintsBox!.y + hintsBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
+  expect(moreBox!.y + moreBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
+  expect(collapsedGallery!.width / collapsedGallery!.height).toBeCloseTo(2 / 3, 2);
+
+  // Three facts in one row, no "Beste Windrichtung" any more.
+  const level = profile.getByText("Level", { exact: true });
+  const water = profile.getByText("Gewässer", { exact: true });
+  const bottom = profile.getByText("Untergrund", { exact: true });
+  await expect(level).toBeVisible();
+  await expect(profile.getByText("Beste Windrichtung")).toHaveCount(0);
+  const [levelBox, waterBox, bottomBox] = await Promise.all([level.boundingBox(), water.boundingBox(), bottom.boundingBox()]);
+  expect(Math.abs(levelBox!.y - waterBox!.y)).toBeLessThanOrEqual(1);
+  expect(Math.abs(levelBox!.y - bottomBox!.y)).toBeLessThanOrEqual(1);
+
+  // The rose tile: one link to the weather map at the spot, its name the
+  // reading in words; a legend of wind, gusts and waves under it.
+  const rose = profile.getByRole("link", { name: /Wind jetzt 9 kn aus .*Böen 14 kn.*zur Karte/ });
+  await expect(rose).toBeVisible();
+  await expect(rose).toHaveAttribute("href", /^\/map/);
+  await expect(rose.getByText("Böen", { exact: true })).toBeVisible();
+  await expect(rose.getByText("Wellen", { exact: true })).toBeVisible();
+  const roseBox = await rose.boundingBox();
+  expect(roseBox!.y).toBeGreaterThan(levelBox!.y);
+
+  // Windmonate: twelve bars, the whole tile opens Daten → Windmonate.
+  const windMonths = months.getByRole("link", { name: /Windmonate öffnen/ });
+  await expect(windMonths).toBeVisible();
+  await expect(windMonths).toHaveAttribute("href", /\/daten#windmonate$/);
+  await expect(windMonths.getByText(/Anteil Stunden mit 15–20 kn/)).toBeVisible();
+  const facilityTable = months.getByRole("table", { name: "Ausstattung am Spot" });
+  await expect(facilityTable.getByRole("row")).toHaveCount(7);
+  const [monthsBox, tableBox] = await Promise.all([windMonths.boundingBox(), facilityTable.boundingBox()]);
+  expect(roseBox!.y + roseBox!.height).toBeLessThanOrEqual(monthsBox!.y);
+  expect(monthsBox!.y + monthsBox!.height).toBeLessThanOrEqual(tableBox!.y);
 
   await more.click();
   const less = details.getByRole("button", { name: "Weniger anzeigen" });
   await expect(less).toBeVisible();
   const expandedGallery = await gallery.boundingBox();
   expect(Math.abs(expandedGallery!.height - collapsedGallery!.height)).toBeLessThanOrEqual(1);
-  // Expanded, the safety tile follows the text and stays reachable.
   await expect(hintsCard).toBeVisible();
   await expect(favorite).toBeVisible();
   await less.click();
   await expect(more).toBeVisible();
 });
 
-test("Aktionen stehen auf dem Handy in der Profilspalte, vor Karte und Galerie", async ({ page }) => {
-  // On a phone the profile column follows the description, and the gallery
-  // is the fourth block, below the locator map. The action row exists once.
+test("Handy: Aktionen, Kacheln und Rose, Sicherheit, ganze Beschreibung, dann Lage und Fotos", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await mockApi(page);
   await page.goto("/spot/test/info");
@@ -1007,18 +1034,28 @@ test("Aktionen stehen auf dem Handy in der Profilspalte, vor Karte und Galerie",
   const profile = page.getByRole("complementary", { name: "Spotprofil und Ausstattung" });
   const favorite = grid.getByRole("button", { name: "Zu Favoriten hinzufügen" });
   await expect(favorite).toHaveCount(1);
-  await expect(profile.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toBeVisible();
+  const details = page.getByRole("region", { name: "Spotbeschreibung" });
+  // Phones show the whole description: no clamp, so no toggle.
+  await expect(details.locator("p").first()).toBeVisible();
+  await expect(details.getByRole("button", { name: "Mehr anzeigen" })).toHaveCount(0);
 
-  const [actions, hints, galleryColumn, locator] = await Promise.all([
+  const [actions, level, rose, hints, text, facilities, galleryColumn, locator] = await Promise.all([
     favorite.boundingBox(),
+    profile.getByText("Level", { exact: true }).boundingBox(),
+    profile.getByRole("link", { name: /zur Karte/ }).boundingBox(),
     page.getByRole("region", { name: "Sicherheit", exact: true }).boundingBox(),
+    details.locator("p").first().boundingBox(),
+    page.getByRole("table", { name: "Ausstattung am Spot" }).boundingBox(),
     page.locator(".spot-gallery-compact").boundingBox(),
     page.getByRole("region", { name: "Lage", exact: true }).boundingBox(),
   ]);
-  expect(actions).not.toBeNull();
-  expect(hints!.y).toBeLessThan(actions!.y);
-  expect(actions!.y).toBeLessThan(locator!.y);
-  expect(actions!.y).toBeLessThan(galleryColumn!.y);
+  expect(actions!.y).toBeLessThan(level!.y);
+  expect(level!.y).toBeLessThan(rose!.y);
+  expect(rose!.y).toBeLessThan(hints!.y);
+  expect(hints!.y).toBeLessThan(text!.y);
+  expect(text!.y).toBeLessThan(facilities!.y);
+  expect(facilities!.y).toBeLessThan(locator!.y);
+  expect(locator!.y).toBeLessThan(galleryColumn!.y);
 });
 
 test("Die Gültigkeit der Vorhersage liegt eingeklappt hinter einem Marker", async ({ page }) => {
@@ -1040,7 +1077,7 @@ test("Die Gültigkeit der Vorhersage liegt eingeklappt hinter einem Marker", asy
   ).toHaveAttribute("aria-expanded", "true");
 });
 
-test("Level, Gewässer, Untergrund und Windrichtung stehen auf dem Handy als zwei mal zwei Kacheln", async ({ page }) => {
+test("Level, Gewässer und Untergrund stehen auf dem Handy als drei Kacheln in einer Reihe", async ({ page }) => {
   await mockApi(page);
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/spots\/(test|laboe|Alcyons)$/, (route) =>
     route.fulfill({ json: { ...spot, best_wind_directions: ["nw", "w"] } }));
@@ -1050,7 +1087,7 @@ test("Level, Gewässer, Untergrund und Windrichtung stehen auf dem Handy als zwe
   const boxes = async () => {
     const profile = page.getByRole("complementary", { name: "Spotprofil und Ausstattung" });
     return Promise.all(
-      ["Level", "Gewässer", "Untergrund", "Beste Windrichtung"].map((label) =>
+      ["Level", "Gewässer", "Untergrund"].map((label) =>
         profile
           .locator("dl")
           .filter({ has: page.getByRole("term").filter({ hasText: new RegExp(`^${label}$`, "i") }) })
@@ -1059,8 +1096,8 @@ test("Level, Gewässer, Untergrund und Windrichtung stehen auf dem Handy als zwe
     );
   };
 
-  // Two per row, two rows — at every phone width. Four across fit the width
-  // but not the words: every long German value broke into syllables.
+  // Since 2026-12-17: one row of three at every phone width; the best wind
+  // direction left the row (the rose under it shows the wind).
   for (const width of [390, 320]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/spot/test/info");
@@ -1068,10 +1105,12 @@ test("Level, Gewässer, Untergrund und Windrichtung stehen auf dem Handy als zwe
     const tiles = await boxes();
     expect(tiles.every((box) => box !== null)).toBe(true);
     expect(Math.abs(tiles[1]!.y - tiles[0]!.y)).toBeLessThanOrEqual(1);
+    expect(Math.abs(tiles[2]!.y - tiles[0]!.y)).toBeLessThanOrEqual(1);
     expect(tiles[1]!.x).toBeGreaterThan(tiles[0]!.x);
-    expect(tiles[2]!.y).toBeGreaterThan(tiles[0]!.y);
-    expect(Math.abs(tiles[3]!.y - tiles[2]!.y)).toBeLessThanOrEqual(1);
-    expect(tiles[3]!.x).toBeGreaterThan(tiles[2]!.x);
+    expect(tiles[2]!.x).toBeGreaterThan(tiles[1]!.x);
+    await expect(page.getByText("Beste Windrichtung")).toHaveCount(0);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(1);
   }
 });
 
