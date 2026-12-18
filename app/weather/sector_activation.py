@@ -46,7 +46,9 @@ class GateEvidenceUnavailable(RuntimeError):
 def gate_evidence_table_exists(db) -> bool:
     """Whether the 0051 gate-evidence table has been migrated into this database."""
     try:
-        return sa_inspect(db.get_bind()).has_table(GATE_EVIDENCE_TABLE)
+        return sa_inspect(db.get_bind()).has_table(
+            GATE_EVIDENCE_TABLE, schema=ForecastSectorGateEvidence.__table__.schema
+        )
     except Exception:
         return False
 

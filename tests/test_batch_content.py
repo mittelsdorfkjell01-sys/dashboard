@@ -72,7 +72,7 @@ def test_batch_populates_climatology_and_makes_spot_rankable(
     assert seeded_spot.overrides is None
     # at least one spot in the catalogue now carries climatology
     assert db.scalar(select(func.count()).select_from(Spot).where(
-        Spot.climatology.is_not(None))) >= 1
+        Spot.climatology_record.has())) >= 1
 
     sport = seeded_spot.sports[0]
 

@@ -17,11 +17,12 @@ from sqlalchemy import (
 )
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
-from app.db.base import Base
+from app.db.base import Base, RESEARCH_SCHEMA
 
 
 class WeatherShadowStudy(Base):
     __tablename__ = "weather_shadow_studies"
+    __table_args__ = {"schema": RESEARCH_SCHEMA}
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid()
     )
@@ -39,12 +40,13 @@ class WeatherShadowStudy(Base):
 
 class WeatherShadowRun(Base):
     __tablename__ = "weather_shadow_runs"
+    __table_args__ = {"schema": RESEARCH_SCHEMA}
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid()
     )
     study_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_shadow_studies.id", ondelete="RESTRICT"),
+        ForeignKey("research.weather_shadow_studies.id", ondelete="RESTRICT"),
         nullable=False,
     )
     run_key: Mapped[str] = mapped_column(String(160), unique=True, nullable=False)
@@ -69,7 +71,7 @@ class WeatherShadowForecast(Base):
     )
     run_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_shadow_runs.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_shadow_runs.id", ondelete="CASCADE"),
         nullable=False,
     )
     spot_id: Mapped[uuid.UUID] = mapped_column(
@@ -77,7 +79,7 @@ class WeatherShadowForecast(Base):
     )
     shadow_profile_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("spot_geo_shadow_profiles.id", ondelete="RESTRICT"),
+        ForeignKey("research.spot_geo_shadow_profiles.id", ondelete="RESTRICT"),
         nullable=False,
     )
     variant: Mapped[str] = mapped_column(String(48), nullable=False)
@@ -113,6 +115,7 @@ class WeatherShadowForecast(Base):
             name="uq_weather_shadow_forecast_issued",
         ),
         Index("ix_weather_shadow_forecast_match", "spot_id", "valid_at", "variant"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -123,7 +126,7 @@ class WeatherShadowStationBinding(Base):
     )
     study_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_shadow_studies.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_shadow_studies.id", ondelete="CASCADE"),
         nullable=False,
     )
     spot_id: Mapped[uuid.UUID] = mapped_column(
@@ -150,6 +153,7 @@ class WeatherShadowStationBinding(Base):
             "study_id", "spot_id", "provider", "station_id", "binding_version",
             name="uq_weather_shadow_station_binding",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -160,7 +164,7 @@ class WeatherShadowObservation(Base):
     )
     binding_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_shadow_station_bindings.id", ondelete="RESTRICT"),
+        ForeignKey("research.weather_shadow_station_bindings.id", ondelete="RESTRICT"),
         nullable=False,
     )
     observed_at: Mapped[datetime] = mapped_column(
@@ -183,23 +187,25 @@ class WeatherShadowObservation(Base):
             "binding_id", "observed_at", "interval_minutes",
             name="uq_weather_shadow_observation",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
 class WeatherShadowMatch(Base):
     __tablename__ = "weather_shadow_matches"
+    __table_args__ = {"schema": RESEARCH_SCHEMA}
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid()
     )
     forecast_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_shadow_forecasts.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_shadow_forecasts.id", ondelete="CASCADE"),
         unique=True,
         nullable=False,
     )
     observation_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_shadow_observations.id", ondelete="RESTRICT"),
+        ForeignKey("research.weather_shadow_observations.id", ondelete="RESTRICT"),
         nullable=False,
     )
     time_delta_seconds: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -215,7 +221,7 @@ class WeatherShadowMetric(Base):
     )
     study_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_shadow_studies.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_shadow_studies.id", ondelete="CASCADE"),
         nullable=False,
     )
     dimension_hash: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -229,4 +235,5 @@ class WeatherShadowMetric(Base):
         UniqueConstraint(
             "study_id", "dimension_hash", name="uq_weather_shadow_metric_dimension"
         ),
+        {"schema": RESEARCH_SCHEMA},
     )

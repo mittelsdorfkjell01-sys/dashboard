@@ -21,7 +21,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base
+from app.db.base import Base, RESEARCH_SCHEMA
 
 
 class WeatherLiveWindJob(Base):
@@ -166,4 +166,5 @@ class WeatherLiveWindJob(Base):
                 "status IN ('queued','processing','retry_wait')"
             ),
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
