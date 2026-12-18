@@ -9,11 +9,16 @@ import {
   serializeHeroSeed,
   type HeroSeedSpot,
 } from "./src/lib/landingHeroSeed.ts";
+import {
+  LANDING_CATALOG_DIR,
+  LANDING_CATALOG_META,
+  isLandingCatalogSeed,
+} from "./src/lib/landingCatalogSeed.ts";
 
 /** Fetch the live landing catalogue and keep a few curated reel spots for the
  * landing HTML. Any failure only logs: the page then behaves as before (hero
  * waits for `/spots/landing`), so a build never breaks on the network. */
-async function fetchHeroSeed(url: string): Promise<HeroSeedSpot[]> {
+async function fetchHeroSeed(url: string): Promise<{ seed: HeroSeedSpot[]; catalogue: string | null }> {
   try {
     const response = await fetch(url, {
       headers: { Accept: "application/json" },
@@ -21,13 +26,22 @@ async function fetchHeroSeed(url: string): Promise<HeroSeedSpot[]> {
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const body = (await response.json()) as { spots?: HeroSeedSpot[] };
+    // Serialised before the photo copies add `seed_path` to the hero spots.
+    const catalogue = isLandingCatalogSeed(body) ? JSON.stringify(body) : null;
     const seed = selectHeroSeedSpots(body.spots ?? []);
     console.log(`[landing-hero-seed] embedded ${seed.length} hero photo(s) from ${url}`);
-    return seed;
+    return { seed, catalogue };
   } catch (error) {
     console.warn(`[landing-hero-seed] no hero seed (${String(error)}); hero waits for the API`);
-    return [];
+    return { seed: [], catalogue: null };
   }
+}
+
+/** Content-addressed name, so the file can be cached immutably. */
+async function catalogueFileName(json: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(json));
+  const hex = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${LANDING_CATALOG_DIR}/${hex.slice(0, 16)}.json`;
 }
 
 const SEED_FILE_NAME = /^[A-Za-z0-9._-]+$/;
@@ -79,6 +93,8 @@ export default defineConfig(({ command, mode }) => {
   // Filled in buildStart: the landing seed and the photo copies it points at.
   let heroSeed: HeroSeedSpot[] = [];
   let heroSeedFiles = new Map<string, Uint8Array>();
+  // The whole landing catalogue as a static file (see landingCatalogSeed.ts).
+  let catalogue: { fileName: string; json: string } | null = null;
   const cartoKey =
     proc.VITE_CARTO_KEY ||
     proc.CARTO_API_KEY ||
@@ -123,17 +139,30 @@ export default defineConfig(({ command, mode }) => {
         async buildStart() {
           const seedUrl = proc.SWD_HERO_SEED_URL;
           if (!seedUrl || adminBuild || e2eBuild) return;
-          heroSeed = await fetchHeroSeed(seedUrl);
+          const fetched = await fetchHeroSeed(seedUrl);
+          heroSeed = fetched.seed;
+          catalogue = fetched.catalogue
+            ? { fileName: await catalogueFileName(fetched.catalogue), json: fetched.catalogue }
+            : null;
+          if (catalogue) console.log(`[landing-catalog] /${catalogue.fileName} (${catalogue.json.length} bytes)`);
           heroSeedFiles = await copySeedPhotos(heroSeed);
           const local = heroSeed.filter((spot) => spot.image?.seed_path).length;
           console.log(`[landing-hero-seed] ${local} of ${heroSeed.length} photo(s) served from /${HERO_SEED_DIR}`);
         },
         generateBundle() {
           heroSeedFiles.forEach((source, fileName) => this.emitFile({ type: "asset", fileName, source }));
+          if (catalogue) this.emitFile({ type: "asset", fileName: catalogue.fileName, source: catalogue.json });
         },
         transformIndexHtml(html, context) {
           const seed = heroSeed;
-          if (seed.length === 0 || !context.filename.endsWith("landing.html")) return html;
+          if (!context.filename.endsWith("landing.html")) return html;
+          if (catalogue) {
+            html = html.replace(
+              "</head>",
+              `  <meta name="${LANDING_CATALOG_META}" content="/${catalogue.fileName}">\n  </head>`,
+            );
+          }
+          if (seed.length === 0) return html;
           // Open the hosts of photos that could not be copied while the
           // bootstrap downloads (none when every copy succeeded).
           const origins = [

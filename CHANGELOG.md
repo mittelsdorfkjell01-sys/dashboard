@@ -6,6 +6,17 @@ approved.
 
 ## Unreleased
 
+### Changed
+
+- Landing spot tiles no longer wait for a cold API. The release build writes
+  the landing catalogue to `/landing-catalog/<hash>.json` (immutable, ~8 kB
+  gzip) and names it in the landing HTML; the bootstrap fetches it at once and
+  the live catalogue replaces it when it arrives. Measured with a 6 s API
+  delay: tiles clickable after ~0.4 s instead of ~6.5 s.
+- A spot page opened from a tile shows the photo, tabs, classification, name,
+  region and sports at once from the already loaded catalogue while the full
+  record loads, instead of a grey skeleton.
+
 ### Fixed
 
 - Updated the image-processing dependency to the patched Pillow 13.0.0 release.
