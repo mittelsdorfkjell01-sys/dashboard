@@ -995,12 +995,14 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   expect(Math.abs(levelBox!.y - bottomBox!.y)).toBeLessThanOrEqual(1);
 
   // The rose tile: one link to the weather map at the spot, its name the
-  // reading in words; a legend of wind, gusts and waves under it.
+  // reading in words; the wind bar carries "wind / gust"; a legend of wind,
+  // gusts and waves under it.
   const rose = profile.getByRole("link", { name: /Wind jetzt 9 kn aus .*Böen 14 kn.*zur Karte/ });
   await expect(rose).toBeVisible();
   await expect(rose).toHaveAttribute("href", /^\/map/);
-  await expect(rose.getByText("Böen", { exact: true })).toBeVisible();
-  await expect(rose.getByText("Wellen", { exact: true })).toBeVisible();
+  await expect(rose.getByText("9 / 14", { exact: true })).toBeVisible();
+  await expect(profile.getByText("Böen", { exact: true })).toBeVisible();
+  await expect(profile.getByText("Wellen", { exact: true })).toBeVisible();
   const roseBox = await rose.boundingBox();
   expect(roseBox!.y).toBeGreaterThan(levelBox!.y);
 
@@ -1027,6 +1029,16 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   await expect(favorite).toBeVisible();
   await less.click();
   await expect(more).toBeVisible();
+
+  // Two pages: the arrow beside the legend swipes to today's directions.
+  const next = profile.getByRole("button", { name: "Richtung über den Tag" });
+  await expect(profile.getByRole("button", { name: "Wind und Wellen jetzt" })).toBeDisabled();
+  await next.click();
+  await expect(profile.getByRole("img", { name: "Windrose des gewählten Tages" })).toBeInViewport();
+  await expect(profile.getByText(/\d+ von \d+ Stunden aus /)).toBeVisible();
+  await expect(next).toBeDisabled();
+  await profile.getByRole("button", { name: "Wind und Wellen jetzt" }).click();
+  await expect(rose).toBeInViewport();
 });
 
 test("Handy: Aktionen, Kacheln und Rose, ganze Beschreibung, Sicherheit, dann Lage und Fotos", async ({ page }) => {
