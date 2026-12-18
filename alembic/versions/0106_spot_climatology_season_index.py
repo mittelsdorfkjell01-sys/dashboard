@@ -8,7 +8,9 @@
   (``python -m scripts.rebuild_season_index``), every reader falls back to the
   histograms, i.e. to today's behaviour.
 
-The downgrade copies the climatology back into ``spots.climatology``.
+``spots.climatology`` is kept here (expand step) so the previous build keeps
+working between this migration and the deploy; 0108 drops it. The downgrade
+copies the climatology back into it.
 
 Revision ID: 0106_spot_climatology_season_index
 Revises: 0105_shadow_sample_snapshot_idx
@@ -54,7 +56,8 @@ def upgrade() -> None:
         "SELECT id, climatology FROM spots "
         "WHERE climatology IS NOT NULL AND jsonb_typeof(climatology) <> 'null'"
     )
-    op.drop_column("spots", "climatology")
+    # ``spots.climatology`` stays until 0108: the build that is still live
+    # while this runs selects it. The new models no longer map it.
 
     op.add_column(
         "spots",
@@ -92,7 +95,6 @@ def downgrade() -> None:
     op.drop_index("ix_spot_season_index_key", table_name="spot_season_index")
     op.drop_table("spot_season_index")
     op.drop_column("spots", "season_inputs_md5")
-    op.add_column("spots", sa.Column("climatology", postgresql.JSONB(), nullable=True))
     op.execute(
         "UPDATE spots SET climatology = c.data FROM spot_climatology c WHERE c.spot_id = spots.id"
     )

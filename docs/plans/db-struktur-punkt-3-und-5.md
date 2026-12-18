@@ -105,4 +105,12 @@ Stand 18.12.2026 · Grundlage: Prod-Metadaten (nur Zeilenzahlen/Größen/Zeitste
 
 **Offene Schuld laut Register (`DEBT`):** Forschungs-Zeitreihen, Wetterfeld-Zeilen (Objekte werden gelöscht, Zeilen bleiben), Tiden, Benachrichtigungen. Alle sind heute klein oder leer.
 
-**Rollout (nur mit Freigabe):** Backup → `alembic upgrade head` (0106 + 0107, DIRECT-URL) → `python -m scripts.rebuild_season_index --all` → `/health` prüfen → Workflow „Database Retention“ einmal manuell starten.
+**Rollout (nur mit Freigabe), ohne Ausfall:**
+1. Neon-Backup-Branch von `production` (Slot freimachen: alten `preview/*`-Branch löschen)
+2. `alembic upgrade 0107_research_ops_schemas` mit DIRECT-URL – der live laufende alte Build arbeitet weiter (Spalte `spots.climatology` bleibt, `search_path` findet `research`/`ops`); nur `/health` meldet „outdated“
+3. PR #148 mergen, Vercel-Deploy abwarten
+4. `alembic upgrade head` (0108 übernimmt Nachzügler-Änderungen und löscht die alte Spalte)
+5. `python -m scripts.rebuild_season_index --all` (46 Spots, ~1 min)
+6. `/health` → `ok`, Workflow „Database Retention“ einmal manuell starten
+
+Geprobt am 18.12. an einer Kopie der lokalen DB: alter Build gegen 0107 (Lesen + Event schreiben), neuer Build gegen 0107 und 0108, Rückweg bis 0105 und wieder hoch.

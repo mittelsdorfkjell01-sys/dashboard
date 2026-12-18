@@ -18,8 +18,12 @@ approved.
   by Postgres), otherwise the histograms are scored as before.
 - ORM writes rebuild the affected spot's index on commit
   (`season_index_auto_rebuild`); the forecast-refresh workflow rebuilds stale
-  rows. After deploying 0106, fill it once with
+  rows. After deploying, fill it once with
   `python -m scripts.rebuild_season_index --all`.
+- Rollout without downtime: 0106 keeps `spots.climatology` and 0107 sets the
+  database `search_path` to `public, research, ops`, so the previous build
+  keeps working after 0106/0107 are applied ahead of the deploy. 0108 drops
+  the legacy column once the new build is live.
 - Migration 0107 moves research and verification tables into a `research`
   schema and logs/job queues into an `ops` schema (`ALTER TABLE ... SET
   SCHEMA`, no data copied, reversible). Product tables stay in `public`.

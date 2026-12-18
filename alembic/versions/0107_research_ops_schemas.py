@@ -6,6 +6,9 @@
   ERA5 jobs, media cache and budget).
 * Product tables stay in ``public``. ``ALTER TABLE ... SET SCHEMA`` moves
   indexes, constraints and owned sequences with each table; no row is copied.
+* Sets the database's default ``search_path`` to ``public, research, ops``
+  so unqualified names keep working (the previous build during the rollout,
+  ad-hoc SQL). Models still name their schema explicitly.
 * Drops ``playing_with_neon`` (Neon's demo table; never part of the app).
 
 The table lists are frozen here on purpose: later code changes must not change
@@ -77,15 +80,31 @@ OPS_TABLES = (
 )
 
 
+# Unqualified table names (the previous build during the rollout, ad-hoc SQL
+# in the Neon console) still resolve. Applies to new sessions of this database.
+SEARCH_PATH = '"$user", public, research, ops'
+
+
+def _set_database_search_path(value: str | None) -> None:
+    action = f"SET search_path = {value}" if value else "RESET search_path"
+    op.execute(
+        "DO $$ BEGIN EXECUTE format('ALTER DATABASE %I "
+        + action.replace("'", "''")
+        + "', current_database()); END $$"
+    )
+
+
 def upgrade() -> None:
     op.execute("DROP TABLE IF EXISTS public.playing_with_neon")
     for schema, tables in (("research", RESEARCH_TABLES), ("ops", OPS_TABLES)):
         op.execute(f"CREATE SCHEMA IF NOT EXISTS {schema}")
         for table in tables:
             op.execute(f"ALTER TABLE public.{table} SET SCHEMA {schema}")
+    _set_database_search_path(SEARCH_PATH)
 
 
 def downgrade() -> None:
+    _set_database_search_path(None)
     for schema, tables in (("research", RESEARCH_TABLES), ("ops", OPS_TABLES)):
         for table in tables:
             op.execute(f"ALTER TABLE {schema}.{table} SET SCHEMA public")
