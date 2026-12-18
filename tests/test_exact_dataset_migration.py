@@ -8,7 +8,9 @@ import uuid
 
 from alembic import command
 from alembic.config import Config
-from sqlalchemy import create_engine, inspect, text
+from sqlalchemy import create_engine, text
+
+from tests.schema_inspect import inspect
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
@@ -30,6 +32,11 @@ def _isolated_database(db):
     return admin, name, url.set(database=name)
 
 
+# Raw fixture SQL names tables unqualified; from 0107 on the research tables
+# live in their own schema. Missing schemas in a search_path are ignored.
+_SEARCH_PATH = {"options": "-csearch_path=public,research,ops"}
+
+
 def _upgrade(url, revision):
     root = Path(__file__).resolve().parents[1]
     cfg = Config(str(root / "alembic.ini"))
@@ -41,7 +48,7 @@ def _upgrade(url, revision):
 def test_exact_dataset_identity_empty_and_legacy_upgrade(db):
     for legacy in (False, True):
         admin, name, url = _isolated_database(db)
-        target_engine = create_engine(url)
+        target_engine = create_engine(url, connect_args=_SEARCH_PATH)
         try:
             _upgrade(url, "0057_exact_run_baseline" if legacy else "head")
             with target_engine.begin() as connection:
@@ -155,7 +162,7 @@ def test_exact_dataset_identity_empty_and_legacy_upgrade(db):
 
 def test_disposable_0056_to_0059_keeps_legacy_residual_ineligible(db):
     admin, name, url = _isolated_database(db)
-    target_engine = create_engine(url)
+    target_engine = create_engine(url, connect_args=_SEARCH_PATH)
     try:
         _upgrade(url, "0056_live_wind_verification")
         with target_engine.begin() as connection:

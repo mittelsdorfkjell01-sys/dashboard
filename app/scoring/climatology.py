@@ -58,11 +58,18 @@ def evaluate_week_cells(
     profile: dict | None,
     sport: str,
     params: dict | None = None,
+    memo: dict | None = None,
 ) -> dict:
     """Score one climatology week. Pure — operates on the week dict directly.
 
     Returns ``{week, total_hours, usable_hours, good_hours, pct_usable,
     gut_anteil}`` where the percentages are over the week's daylight hours.
+
+    ``memo`` (optional) caches the rating per cell input. It is only valid for
+    one fixed ``editorial``/``profile``/``sport``/``params``. The season-index
+    builder uses it: a wind cell's rating does not depend on the week, so 52
+    weeks need its evaluation once. The sums are taken in the same order, so
+    the result is identical.
     """
     params = params or get_params(sport)
     editorial = editorial or {}
@@ -82,7 +89,17 @@ def evaluate_week_cells(
                     if is_wind
                     else _wave_cell_values(sector, mag_bin, week_entry)
                 )
-                result = evaluate_conditions(values, editorial, profile, sport, params)
+                if memo is None:
+                    rating = evaluate_conditions(values, editorial, profile, sport, params)["rating"]
+                else:
+                    cell_key = tuple(values.items())
+                    rating = memo.get(cell_key)
+                    if rating is None:
+                        rating = evaluate_conditions(
+                            values, editorial, profile, sport, params
+                        )["rating"]
+                        memo[cell_key] = rating
+                result = {"rating": rating}
                 if result["rating"] != NO:
                     usable += hours
                     if result["rating"] == GOOD:

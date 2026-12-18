@@ -67,8 +67,13 @@ class InterimScorer:
                 return _clamp01(
                     (p50 - _WIND_LOW_KT) / (_WIND_HIGH_KT - _WIND_LOW_KT)
                 )
-        conf = getattr(spot, "confidence", None)
-        return _clamp01(conf) if isinstance(conf, (int, float)) else 0.5
+        return _confidence_score(spot)
+
+
+def _confidence_score(spot: Any) -> float:
+    """The interim fallback when no climatology week applies."""
+    conf = getattr(spot, "confidence", None)
+    return _clamp01(conf) if isinstance(conf, (int, float)) else 0.5
 
 
 class SeasonalRuleScorer:
@@ -87,15 +92,13 @@ class SeasonalRuleScorer:
     def score(
         self, spot: Any, time_context: dict | None = None, profile: dict | None = None
     ) -> float:
-        from app.scoring.climatology import _week_entry, evaluate_week_cells
         from app.scoring.context import (
             primary_sport,
             scoring_sport,
-            spot_editorial,
-            variant_editorial,
             variant_is_offered,
         )
         from app.scoring.params import SCORING_PARAMS_V1, get_params
+        from app.scoring.season_index import week_arrays
 
         variant = (profile or {}).get("variant")
         if variant:
@@ -108,22 +111,27 @@ class SeasonalRuleScorer:
             sport = scoring_sport(variant)
             if sport is None or sport not in SCORING_PARAMS_V1:
                 return 0.0
-            editorial = variant_editorial(spot, variant)
         else:
             sport = primary_sport(spot, (profile or {}).get("sport"))
-            editorial = spot_editorial(spot)
 
-        clim = getattr(spot, "climatology", None)
-        if sport in SCORING_PARAMS_V1 and isinstance(clim, dict):
-            entry = _week_entry(clim, _week_of(time_context))
-            if entry is not None:
-                # Resolve via get_params so a deployed scoring_params override wins
-                # on the ranking path too (falls back to in-code params if db=None).
-                if sport not in self._params_by_sport:
-                    self._params_by_sport[sport] = get_params(sport, self._db)
-                params = self._params_by_sport[sport]
-                res = evaluate_week_cells(entry, editorial, profile, sport, params)
-                return _clamp01(0.6 * res["gut_anteil"] + 0.4 * res["pct_usable"])
+        if sport in SCORING_PARAMS_V1:
+            # Resolve via get_params so a deployed scoring_params override wins
+            # on the ranking path too (falls back to in-code params if db=None).
+            if sport not in self._params_by_sport:
+                self._params_by_sport[sport] = get_params(sport, self._db)
+            params = self._params_by_sport[sport]
+            # The precomputed season index when fresh, else the histograms.
+            arrays = week_arrays(
+                spot, sport=sport, profile=profile, params=params, variant=variant
+            )
+            week = _week_of(time_context)
+            if arrays is not None and 1 <= week <= len(arrays[0]):
+                usable, good = arrays[0][week - 1], arrays[1][week - 1]
+                if usable is not None:
+                    return _clamp01(0.6 * good + 0.4 * usable)
+            # No climatology, or no entry for this week: the interim score
+            # would find no p50 either and use the spot's confidence.
+            return _confidence_score(spot)
         return self._fallback.score(spot, time_context, profile)
 
 

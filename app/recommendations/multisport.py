@@ -20,7 +20,7 @@ from typing import Any, Sequence
 import uuid
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, selectinload, undefer
+from sqlalchemy.orm import Session, selectinload
 
 from app.live.cache import Cache
 from app.live.client import OpenMeteoClient
@@ -62,15 +62,12 @@ def _load_candidates(
     *,
     sports: Sequence[str],
     region_id: uuid.UUID | None = None,
-    with_climatology: bool = False,
 ) -> list[Spot]:
     stmt = (
         select(Spot)
         .where(Spot.status == "published", Spot.sports.overlap(list(sports)))
         .options(selectinload(Spot.region))
     )
-    if with_climatology:
-        stmt = stmt.options(undefer(Spot.climatology))
     if region_id is not None:
         stmt = stmt.where(Spot.region_id == region_id)
     return list(db.scalars(stmt))
@@ -207,7 +204,6 @@ def scored_recommendations(
         db,
         sports=sports,
         region_id=region_id,
-        with_climatology=surface == RecommendationSurface.SEASON,
     )
     forecast_days = (
         {}

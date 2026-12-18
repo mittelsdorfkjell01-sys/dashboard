@@ -23,7 +23,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, TimestampMixin
+from app.db.base import Base, TimestampMixin, OPS_SCHEMA
 
 
 class MediaUsage(Base, TimestampMixin):
@@ -91,7 +91,7 @@ class MediaSearchCache(Base):
         DateTime(timezone=True), server_default=text("now()"), nullable=False
     )
 
-    __table_args__ = (Index("ix_media_search_cache_expires", "expires_at"),)
+    __table_args__ = (Index("ix_media_search_cache_expires", "expires_at"), {"schema": OPS_SCHEMA})
 
 
 class MediaProviderBudget(Base):
@@ -114,6 +114,7 @@ class MediaProviderBudget(Base):
 
     __table_args__ = (
         CheckConstraint("request_count >= 0", name="ck_media_budget_count"),
+        {"schema": OPS_SCHEMA},
     )
 
 

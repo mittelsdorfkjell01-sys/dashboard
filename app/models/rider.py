@@ -24,7 +24,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, TimestampMixin
+from app.db.base import Base, TimestampMixin, OPS_SCHEMA
 
 
 class RiderProfile(Base, TimestampMixin):
@@ -198,7 +198,7 @@ class UserEvent(Base):
     surface: Mapped[str | None] = mapped_column(String(40))
     recommendation_log_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("recommendation_log.id", ondelete="SET NULL"),
+        ForeignKey("ops.recommendation_log.id", ondelete="SET NULL"),
     )
     context: Mapped[dict] = mapped_column(
         JSONB, nullable=False, server_default=text("'{}'::jsonb")
@@ -221,4 +221,5 @@ class UserEvent(Base):
         Index("ix_user_events_spot_created", "spot_id", "created_at"),
         Index("ix_user_events_account", "app_user_id"),
         Index("ix_user_events_recommendation", "recommendation_log_id"),
+        {"schema": OPS_SCHEMA},
     )
