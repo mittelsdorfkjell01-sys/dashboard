@@ -33,6 +33,7 @@ import { facilitiesFromMap } from "../lib/spotView";
 import { mapLinkProps } from "../lib/mapLinks";
 import { spotPath } from "../lib/spotRoutes";
 import { prefetchSpotMaps } from "../lib/mapPrefetch";
+import { spotForecastDayHours } from "../lib/spotForecastWindow";
 
 const SPOT_INFO_GRID = "lg:grid-cols-[minmax(320px,1fr)_minmax(420px,560px)_minmax(320px,1fr)]";
 const LocatorMap = lazy(() => import("../components/LocatorMap"));
@@ -130,6 +131,22 @@ export default function SpotDetail() {
       .filter((hour) => Date.parse(hour.time) > start);
     return [now, ...later];
   }, [forecastSummary, forecast]);
+
+  // Today's hours for the rose tile's second page ("Richtung über den Tag"):
+  // the spot's local today, else the first day that carries hours.
+  const todayHours = useMemo(() => {
+    const days = forecast?.days ?? [];
+    if (!days.length) return [];
+    let today: string | null = null;
+    try {
+      today = new Intl.DateTimeFormat("en-CA", { timeZone: forecast?.timezone || "UTC" }).format(new Date());
+    } catch {
+      today = null;
+    }
+    const withHours = days.filter((day) => spotForecastDayHours(day).length >= 2);
+    const day = withHours.find((d) => (d.local_date ?? d.date) === today) ?? withHours[0];
+    return day ? spotForecastDayHours(day) : [];
+  }, [forecast]);
 
   const [galleryOpen, setGalleryOpen] = useState(false);
   const galleryTriggerRef = useRef<HTMLButtonElement>(null);
@@ -348,14 +365,16 @@ export default function SpotDetail() {
                     {/* What the visitor did with the spot — only when true —
                         then the five actions, once, under the sports. */}
                     <SpotStatus spotId={spotId} className="mt-7" />
-                    <SpotActions spot={spot} spotId={spotId} className="mt-7" />
+                    {/* More air above the actions (2026-12-18). */}
+                    <SpotActions spot={spot} spotId={spotId} className="mt-10 lg:mt-14" />
                   </div>
 
                   {/* The safety tile sits under the description again
-                      (2026-12-18, reverses 2026-12-17). On desktop the
-                      description takes the rest of the column and clips
-                      (with its fade) so the safety tile ends at the
-                      gallery's foot; phones show both whole. */}
+                      (2026-12-18, reverses 2026-12-17). On desktop it always
+                      closes the column at the gallery's foot (mt-auto), even
+                      under a short text; a long description clips (with its
+                      fade) above it. Phones show both whole. The room is
+                      sized for the description length set in AGENTS.md. */}
                   <section
                     aria-label={t("spot.descriptionSection")}
                     className="order-3 flex min-w-0 flex-col lg:order-none lg:mt-10 lg:min-h-0 lg:flex-1"
@@ -364,12 +383,12 @@ export default function SpotDetail() {
                       text={spot.description || t("spot.noDescription")}
                       onExpandedChange={setDescriptionExpanded}
                       clampBelowLg={false}
-                      className=""
+                      className="lg:mb-8"
                     />
                     <SpotConditionHints
                       spot={spot}
                       forecast={forecastSummary}
-                      className="mt-8 shrink-0 lg:mt-10"
+                      className="mt-8 shrink-0 lg:mt-auto"
                     />
                   </section>
                 </div>
@@ -397,7 +416,7 @@ export default function SpotDetail() {
                     className="order-2 flex min-w-0 flex-col gap-8 lg:order-none lg:min-h-0 lg:flex-1 lg:gap-6"
                   >
                     <SpotFacts spot={spot} className="lg:shrink-0" />
-                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} fill className="lg:min-h-0 lg:flex-1" />}
+                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} dayHours={todayHours} fill className="lg:min-h-0 lg:flex-1" />}
                   </aside>
                   <aside
                     aria-label={t("spot.seasonFacilitiesSection")}

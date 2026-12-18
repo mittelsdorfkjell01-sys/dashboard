@@ -5,9 +5,10 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { standardStyle } from "../locator/standardStyle";
 import { useSiteTheme } from "../../lib/theme";
 
-/** Close in on the spot (2026-12-18): the shore line and the beach read
- *  clearly, so the bars show which way the wind meets the coast. */
-const ROSE_ZOOM = 15;
+/** Close in on the spot (2026-12-18, a step closer in the second round):
+ *  the shore line and the beach read clearly, so the bars show which way
+ *  the wind meets the coast. */
+const ROSE_ZOOM = 16;
 
 /**
  * The fixed map under the wind-and-waves rose: the Lage map's look, no
