@@ -24,7 +24,7 @@ export function SpotFacts({ spot, className = "" }: { spot: Spot; className?: st
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       {items.map((item) => (
-        <dl key={item.label} className="flex min-h-[5.5rem] min-w-0 flex-col rounded-card bg-tile px-3 py-4 lg:min-h-[6.5rem]">
+        <dl key={item.label} className="flex min-h-[5.5rem] min-w-0 flex-col rounded-card bg-tile px-3 py-4 lg:min-h-[5rem] lg:py-3.5">
           <dt className="hyphens-auto break-words text-micro font-medium uppercase tracking-caps leading-tight text-muted">
             {item.label}
           </dt>

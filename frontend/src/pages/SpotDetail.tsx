@@ -351,25 +351,25 @@ export default function SpotDetail() {
                     <SpotActions spot={spot} spotId={spotId} className="mt-7" />
                   </div>
 
-                  {/* The safety tile leads the text (2026-12-17): seen before
-                      the description, not under it. On desktop the
+                  {/* The safety tile sits under the description again
+                      (2026-12-18, reverses 2026-12-17). On desktop the
                       description takes the rest of the column and clips
-                      (with its fade) at the gallery's foot; phones show it
-                      whole. */}
+                      (with its fade) so the safety tile ends at the
+                      gallery's foot; phones show both whole. */}
                   <section
                     aria-label={t("spot.descriptionSection")}
                     className="order-3 flex min-w-0 flex-col lg:order-none lg:mt-10 lg:min-h-0 lg:flex-1"
                   >
-                    <SpotConditionHints
-                      spot={spot}
-                      forecast={forecastSummary}
-                      className="shrink-0"
-                    />
                     <SpotDescription
                       text={spot.description || t("spot.noDescription")}
                       onExpandedChange={setDescriptionExpanded}
                       clampBelowLg={false}
-                      className="mt-8 first:mt-0 lg:mt-10"
+                      className=""
+                    />
+                    <SpotConditionHints
+                      spot={spot}
+                      forecast={forecastSummary}
+                      className="mt-8 shrink-0 lg:mt-10"
                     />
                   </section>
                 </div>
@@ -387,17 +387,21 @@ export default function SpotDetail() {
                   />
                 </div>
 
-                <div className="contents lg:order-3 lg:flex lg:min-w-0 lg:flex-col lg:gap-8 lg:self-start">
+                {/* Desktop (2026-12-18): the profile column is exactly as
+                    tall as the gallery — the facilities end on its lower
+                    edge. The rose tile takes whatever height is left, its
+                    map filling the tile around the square rose. */}
+                <div className="contents lg:order-3 lg:flex lg:h-[var(--spot-gallery-height,630px)] lg:min-w-0 lg:flex-col lg:justify-between lg:gap-6 lg:self-start">
                   <aside
                     aria-label={t("spot.profileSection")}
-                    className="order-2 flex min-w-0 flex-col gap-8 lg:order-none"
+                    className="order-2 flex min-w-0 flex-col gap-8 lg:order-none lg:min-h-0 lg:flex-1 lg:gap-6"
                   >
-                    <SpotFacts spot={spot} />
-                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} />}
+                    <SpotFacts spot={spot} className="lg:shrink-0" />
+                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} fill className="lg:min-h-0 lg:flex-1" />}
                   </aside>
                   <aside
                     aria-label={t("spot.seasonFacilitiesSection")}
-                    className="order-4 flex min-w-0 flex-col gap-8 lg:order-none"
+                    className="order-4 flex min-w-0 flex-col gap-8 lg:order-none lg:shrink-0 lg:gap-6"
                   >
                     <SpotWindMonthsTile spot={spot} spotId={spotId} bestSeason={bestSeason} />
                     <SpotFacilities facilities={facilities} />

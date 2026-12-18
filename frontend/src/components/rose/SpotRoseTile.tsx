@@ -35,11 +35,15 @@ const BAR_CLASS: Record<RoseBarKind, string> = {
 export default function SpotRoseTile({
   coords,
   hours,
+  fill = false,
   className = "",
 }: {
   coords: [number, number];
   /** The hour now first; later hours (optional) let the rose show a turn. */
   hours: ForecastHour[];
+  /** Desktop: fill the height the column gives instead of a square; the map
+   *  runs on around the rose, which stays square in the middle. */
+  fill?: boolean;
   className?: string;
 }) {
   const { t } = useTranslation();
@@ -81,9 +85,9 @@ export default function SpotRoseTile({
     <Link
       to={windMapHref([lng, lat], SPOT_FOCUS_ZOOM, { toggle: false })}
       aria-label={`${roseSummary(reading, units.wind, units.wave, t)} – ${t("spot.rose.openMap")}`}
-      className={`group block min-w-0 rounded-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
+      className={`group block min-w-0 rounded-card ${fill ? "lg:flex lg:flex-col" : ""} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
     >
-      <span ref={frameRef} className="relative block aspect-square w-full overflow-hidden rounded-card bg-tile">
+      <span ref={frameRef} className={`relative block aspect-square w-full overflow-hidden rounded-card bg-tile ${fill ? "lg:aspect-auto lg:min-h-[13rem] lg:flex-1" : ""}`}>
         {showMap && (
           <Suspense fallback={null}>
             <RoseMapGround lat={lat} lng={lng} />
@@ -112,7 +116,7 @@ export default function SpotRoseTile({
         </svg>
         <CornerArrow className="absolute right-3.5 top-3.5" />
       </span>
-      <span aria-hidden className="mt-2 flex flex-wrap items-center gap-x-3.5 gap-y-1 text-micro leading-snug text-muted">
+      <span aria-hidden className="mt-2 flex shrink-0 flex-wrap items-center gap-x-3.5 gap-y-1 text-micro leading-snug text-muted">
         <LegendSwatch className="bg-[var(--sw-rose-wind)]" label={t("spot.rose.wind")} />
         {hasGust && <LegendSwatch className="bg-[var(--sw-rose-gust)]" label={t("spot.rose.gust")} />}
         {hasWaves && <LegendSwatch className="bg-[var(--sw-rose-wave)]" label={t("spot.rose.waves")} />}
