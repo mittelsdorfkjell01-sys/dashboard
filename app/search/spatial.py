@@ -10,7 +10,7 @@ from typing import Any
 
 from geoalchemy2 import Geography, Geometry
 from sqlalchemy import cast, func, select
-from sqlalchemy.orm import Session, undefer
+from sqlalchemy.orm import Session
 
 from app.admin.constants import SUITABILITY_OFFERED
 from app.models import Spot
@@ -54,7 +54,7 @@ def _within_radius(
     dist = func.ST_Distance(Spot.location, center).label("d")
     stmt = _scope_filter(
         # Results are scored, which reads each spot's climatology week.
-        select(Spot, dist).options(undefer(Spot.climatology)).where(
+        select(Spot, dist).where(
             Spot.status == PUBLISHED,
             func.ST_DWithin(Spot.location, center, radius_km * 1000.0),
         ),
@@ -123,7 +123,7 @@ def bounds_query(
     dist = func.ST_Distance(Spot.location, center).label("d")
     stmt = _scope_filter(
         # Results are scored, which reads each spot's climatology week.
-        select(Spot, dist).options(undefer(Spot.climatology)).where(
+        select(Spot, dist).where(
             Spot.status == PUBLISHED,
             func.ST_Within(cast(Spot.location, Geometry), envelope)
         ),

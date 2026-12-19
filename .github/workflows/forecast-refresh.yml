@@ -68,3 +68,9 @@ jobs:
 
       - name: Publish fresh snapshots for every published spot
         run: python -m scripts.forecast_snapshot_worker
+
+      # ORM writes rebuild their spot's season index on commit; this repairs
+      # the rest (raw-SQL edits, a changed scoring-params row). It reads only
+      # md5 columns unless a spot is actually stale.
+      - name: Rebuild stale season-index rows
+        run: python -m scripts.rebuild_season_index

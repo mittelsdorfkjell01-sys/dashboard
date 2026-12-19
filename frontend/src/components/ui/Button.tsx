@@ -9,7 +9,7 @@ type Size = "sm" | "md" | "icon";
 // disabled and loading. `rounded-lg` resolves to the one public 14px radius
 // (the admin scope maps it back to its own 8px).
 const BASE =
-  "relative inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg font-semibold transition-[background-color,border-color,color,opacity,transform] active:scale-[0.98] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50 aria-busy:disabled:cursor-progress aria-busy:disabled:opacity-100";
+  "relative inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full font-semibold transition-[background-color,border-color,color,opacity,transform] active:scale-[0.98] motion-reduce:active:scale-100 disabled:cursor-not-allowed disabled:opacity-50 aria-busy:disabled:cursor-progress aria-busy:disabled:opacity-100";
 
 // One filled primary style (Ink), used for every genuine main action (form
 // submits, confirm dialogs, reload). Ink/surface are tokens, so the button

@@ -9,7 +9,7 @@ from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, Integer, St
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base
+from app.db.base import Base, RESEARCH_SCHEMA
 
 
 class WeatherLiveWindHoldoutCase(Base):
@@ -22,13 +22,13 @@ class WeatherLiveWindHoldoutCase(Base):
     )
     candidate_version: Mapped[str] = mapped_column(String(80), nullable=False)
     target_station_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("weather_stations.id"), nullable=False
+        UUID(as_uuid=True), ForeignKey("research.weather_stations.id"), nullable=False
     )
     target_observation_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("weather_observations.id"), nullable=False
+        UUID(as_uuid=True), ForeignKey("research.weather_observations.id"), nullable=False
     )
     shadow_job_id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("weather_live_wind_jobs.id"), nullable=False
+        UUID(as_uuid=True), ForeignKey("research.weather_live_wind_jobs.id"), nullable=False
     )
     analysis_cutoff_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     model_valid_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -57,6 +57,7 @@ class WeatherLiveWindHoldoutCase(Base):
         ),
         Index("ix_live_wind_holdout_candidate_time", "candidate_version", "analysis_cutoff_at"),
         Index("ix_live_wind_holdout_eligibility", "candidate_version", "eligibility_status"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -122,4 +123,5 @@ class WeatherLiveWindVerificationEvidence(Base):
             "status",
             "computed_at",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )

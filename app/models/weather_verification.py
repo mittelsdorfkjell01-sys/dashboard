@@ -9,7 +9,7 @@ from sqlalchemy import Boolean, CheckConstraint, DateTime, Float, ForeignKey, In
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, TimestampMixin
+from app.db.base import Base, TimestampMixin, RESEARCH_SCHEMA
 
 
 class WeatherStation(Base, TimestampMixin):
@@ -59,7 +59,7 @@ class WeatherStation(Base, TimestampMixin):
     residual_approved: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
     holdout_target_approved: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
     holdout_input_approved: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
-    current_epoch_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_station_epochs.id"))
+    current_epoch_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_station_epochs.id"))
 
     __table_args__ = (
         UniqueConstraint("spot_id", "provider", "provider_station_id", name="uq_weather_station_spot_provider"),
@@ -81,6 +81,7 @@ class WeatherStation(Base, TimestampMixin):
             "(measurement_height_m >= 0 AND measurement_height_m <= 300)",
             name="ck_weather_station_measurement_height",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -88,7 +89,7 @@ class WeatherObservation(Base):
     __tablename__ = "weather_observations"
 
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid())
-    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_stations.id", ondelete="CASCADE"), nullable=False)
+    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_stations.id", ondelete="CASCADE"), nullable=False)
     observed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     wind_speed_ms: Mapped[float] = mapped_column(Float, nullable=False)
     wind_gust_ms: Mapped[float | None] = mapped_column(Float)
@@ -110,8 +111,8 @@ class WeatherObservation(Base):
     qc_version: Mapped[str | None] = mapped_column(String(80))
     qc_stage: Mapped[str | None] = mapped_column(String(40))
     qc_flags: Mapped[list] = mapped_column(JSONB, nullable=False, server_default=text("'[]'::jsonb"))
-    raw_revision_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_observation_revisions.id"))
-    epoch_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_station_epochs.id"))
+    raw_revision_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_observation_revisions.id"))
+    epoch_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_station_epochs.id"))
     availability_class: Mapped[str] = mapped_column(String(32), nullable=False, server_default="availability_unproven")
     first_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
@@ -129,6 +130,7 @@ class WeatherObservation(Base):
             "(gust_period_seconds >= 1 AND gust_period_seconds <= 86400)",
             name="ck_weather_observation_gust_period",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -137,7 +139,7 @@ class WeatherStationMetadataRevision(Base):
 
     __tablename__ = "weather_station_metadata_revisions"
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid())
-    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_stations.id", ondelete="CASCADE"), nullable=False)
+    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_stations.id", ondelete="CASCADE"), nullable=False)
     payload_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     raw_payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
     source_url: Mapped[str | None] = mapped_column(Text)
@@ -145,17 +147,17 @@ class WeatherStationMetadataRevision(Base):
     received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
-    __table_args__ = (UniqueConstraint("station_id", "payload_hash", name="uq_weather_station_metadata_revision"),)
+    __table_args__ = (UniqueConstraint("station_id", "payload_hash", name="uq_weather_station_metadata_revision"), {"schema": RESEARCH_SCHEMA})
 
 
 class WeatherStationEpoch(Base):
     __tablename__ = "weather_station_epochs"
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid())
-    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_stations.id", ondelete="CASCADE"), nullable=False)
+    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_stations.id", ondelete="CASCADE"), nullable=False)
     epoch_number: Mapped[int] = mapped_column(Integer, nullable=False)
     configuration_hash: Mapped[str] = mapped_column(String(64), nullable=False)
     configuration: Mapped[dict] = mapped_column(JSONB, nullable=False)
-    metadata_revision_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_station_metadata_revisions.id"))
+    metadata_revision_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_station_metadata_revisions.id"))
     status: Mapped[str] = mapped_column(String(24), nullable=False, server_default="pending_review")
     reviewer: Mapped[str | None] = mapped_column(String(160))
     review_reason: Mapped[str | None] = mapped_column(Text)
@@ -169,25 +171,26 @@ class WeatherStationEpoch(Base):
         UniqueConstraint("station_id", "configuration_hash", name="uq_station_epoch_configuration"),
         CheckConstraint("status IN ('pending_review','reviewed','superseded')", name="ck_station_epoch_status"),
         Index("ix_station_epoch_status", "station_id", "status"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
 class WeatherStationDossier(Base):
     __tablename__ = "weather_station_dossiers"
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid())
-    epoch_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_station_epochs.id", ondelete="CASCADE"), nullable=False)
+    epoch_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_station_epochs.id", ondelete="CASCADE"), nullable=False)
     dossier_hash: Mapped[str] = mapped_column(String(64), nullable=False, unique=True)
     payload: Mapped[dict] = mapped_column(JSONB, nullable=False)
     ready_for_review: Mapped[bool] = mapped_column(Boolean, nullable=False)
     generated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
 
-    __table_args__ = (Index("ix_dossier_epoch_generated", "epoch_id", "generated_at"),)
+    __table_args__ = (Index("ix_dossier_epoch_generated", "epoch_id", "generated_at"), {"schema": RESEARCH_SCHEMA})
 
 
 class WeatherStationGroupDecision(Base):
     __tablename__ = "weather_station_group_decisions"
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid())
-    epoch_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_station_epochs.id", ondelete="CASCADE"), nullable=False)
+    epoch_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_station_epochs.id", ondelete="CASCADE"), nullable=False)
     group_type: Mapped[str] = mapped_column(String(24), nullable=False)
     group_key: Mapped[str] = mapped_column(String(100), nullable=False)
     status: Mapped[str] = mapped_column(String(16), nullable=False)
@@ -203,11 +206,13 @@ class WeatherStationGroupDecision(Base):
         Index("ix_group_decision_epoch_type_time", "epoch_id", "group_type", "decided_at"),
         Index("uq_station_group_proposal", "epoch_id", "group_type", "group_key",
               unique=True, postgresql_where=text("status = 'proposed'")),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
 class WeatherStationProviderCursor(Base):
     __tablename__ = "weather_station_provider_cursors"
+    __table_args__ = {"schema": RESEARCH_SCHEMA}
     provider: Mapped[str] = mapped_column(String(20), primary_key=True)
     watermark_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     paused: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
@@ -256,6 +261,7 @@ class WeatherProviderHttpResource(Base):
         CheckConstraint("payload_size_bytes >= 0", name="ck_provider_http_payload_size"),
         CheckConstraint("last_status_code IN (200, 304)", name="ck_provider_http_status"),
         Index("ix_provider_http_checked", "provider", "last_checked_at"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -280,6 +286,7 @@ class WeatherStationCatalogState(Base):
         CheckConstraint(
             "consecutive_failures >= 0", name="ck_station_catalog_failures"
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -312,6 +319,7 @@ class WeatherStationCaptureCycle(Base):
             "ix_station_capture_cycle_provider_time",
             "job_type", "provider", "started_at",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -327,7 +335,7 @@ class WeatherObservationQuarantine(Base):
 
     station_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_stations.id", ondelete="SET NULL"),
+        ForeignKey("research.weather_stations.id", ondelete="SET NULL"),
     )
     provider: Mapped[str] = mapped_column(Text, nullable=False)
     provider_station_id: Mapped[str] = mapped_column(Text, nullable=False)
@@ -365,6 +373,7 @@ class WeatherObservationQuarantine(Base):
         UniqueConstraint(
             "fingerprint", name="uq_weather_observation_quarantine_fingerprint"
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -373,7 +382,7 @@ class WeatherObservationRevision(Base):
 
     __tablename__ = "weather_observation_revisions"
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid())
-    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_stations.id", ondelete="CASCADE"), nullable=False)
+    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_stations.id", ondelete="CASCADE"), nullable=False)
     observed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     imported_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
@@ -392,7 +401,7 @@ class WeatherObservationRevision(Base):
     qc_flags: Mapped[list] = mapped_column(JSONB, nullable=False)
     revision_status: Mapped[str] = mapped_column(String(24), nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    epoch_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_station_epochs.id"))
+    epoch_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_station_epochs.id"))
     availability_class: Mapped[str] = mapped_column(String(32), nullable=False, server_default="availability_unproven")
     first_seen_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     revised_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
@@ -408,25 +417,26 @@ class WeatherObservationRevision(Base):
             "availability_class IN ('captured_operationally','historical_backfill','availability_unproven')",
             name="ck_weather_revision_availability",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
 class WeatherStationApprovalAudit(Base):
     __tablename__ = "weather_station_approval_audit"
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, server_default=func.gen_random_uuid())
-    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_stations.id", ondelete="CASCADE"), nullable=False)
+    station_id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_stations.id", ondelete="CASCADE"), nullable=False)
     scope: Mapped[str] = mapped_column(String(24), nullable=False)
     approved: Mapped[bool] = mapped_column(Boolean, nullable=False)
     actor: Mapped[str] = mapped_column(String(160), nullable=False)
     reason: Mapped[str] = mapped_column(Text, nullable=False)
     decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), nullable=False)
-    epoch_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("weather_station_epochs.id"))
+    epoch_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True), ForeignKey("research.weather_station_epochs.id"))
     dossier_hash: Mapped[str | None] = mapped_column(String(64))
     policy_version: Mapped[str | None] = mapped_column(String(80))
     group_version: Mapped[str | None] = mapped_column(String(80))
     expires_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
-    __table_args__ = (Index("ix_station_approval_epoch_scope_time", "epoch_id", "scope", "decided_at"),)
+    __table_args__ = (Index("ix_station_approval_epoch_scope_time", "epoch_id", "scope", "decided_at"), {"schema": RESEARCH_SCHEMA})
 
 
 class WeatherObservationImportState(Base):
@@ -436,7 +446,7 @@ class WeatherObservationImportState(Base):
 
     station_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_stations.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_stations.id", ondelete="CASCADE"),
         primary_key=True,
     )
     provider: Mapped[str] = mapped_column(String(20), nullable=False)
@@ -469,6 +479,7 @@ class WeatherObservationImportState(Base):
             "provider",
             "status",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -482,7 +493,7 @@ class WeatherStationPhysicsProfile(Base, TimestampMixin):
     )
     station_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_stations.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_stations.id", ondelete="CASCADE"),
         nullable=False,
     )
     version: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -528,6 +539,7 @@ class WeatherStationPhysicsProfile(Base, TimestampMixin):
             unique=True,
             postgresql_where=text("active"),
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -541,17 +553,17 @@ class WeatherStationModelResidual(Base):
     )
     station_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_stations.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_stations.id", ondelete="CASCADE"),
         nullable=False,
     )
     observation_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_observations.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_observations.id", ondelete="CASCADE"),
         nullable=False,
     )
     station_profile_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_station_physics_profiles.id", ondelete="SET NULL"),
+        ForeignKey("research.weather_station_physics_profiles.id", ondelete="SET NULL"),
     )
     analysis_id: Mapped[str] = mapped_column(String(64), nullable=False)
     calculation_version: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -627,6 +639,7 @@ class WeatherStationModelResidual(Base):
             "station_id",
             "observed_at",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -674,6 +687,7 @@ class WeatherExactModelBundle(Base):
             "ix_weather_exact_bundle_target_time",
             "target_kind", "target_id", "sampled_for_at",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -687,7 +701,7 @@ class WeatherExactModelPoint(Base):
     )
     bundle_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_exact_model_bundles.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_exact_model_bundles.id", ondelete="CASCADE"),
         nullable=False,
     )
     provider: Mapped[str] = mapped_column(String(80), nullable=False)
@@ -738,6 +752,7 @@ class WeatherExactModelPoint(Base):
         Index(
             "ix_weather_exact_point_model_time", "model_id", "model_run_at", "valid_at"
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -759,6 +774,7 @@ class WeatherForecastSample(Base):
         UniqueConstraint("spot_id", "model_id", "issued_at", "valid_at", name="uq_weather_forecast_sample"),
         CheckConstraint("lead_hours >= 0 AND lead_hours <= 300", name="ck_weather_sample_lead"),
         Index("ix_weather_forecast_sample_valid_at", "valid_at"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -783,6 +799,7 @@ class WeatherModelCalibration(Base, TimestampMixin):
         UniqueConstraint("spot_id", "model_id", "lead_bucket", name="uq_weather_calibration"),
         CheckConstraint("sample_count >= 0", name="ck_weather_calibration_samples"),
         CheckConstraint("weight_multiplier >= 0.5 AND weight_multiplier <= 2.0", name="ck_weather_calibration_weight"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -822,6 +839,7 @@ class ForecastVerificationScore(Base):
                          name="uq_forecast_verification_score"),
         CheckConstraint("direction_sector >= 0 AND direction_sector < 12", name="ck_forecast_verification_sector"),
         CheckConstraint("sample_count >= 0", name="ck_forecast_verification_samples"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -888,6 +906,7 @@ class ForecastSectorGateEvidence(Base):
             "candidate_version",
             "computed_at",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -912,4 +931,5 @@ class ForecastSectorBuild(Base):
 
     __table_args__ = (
         UniqueConstraint("spot_id", "producer", name="uq_forecast_sector_build"),
+        {"schema": RESEARCH_SCHEMA},
     )

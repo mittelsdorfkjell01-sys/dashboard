@@ -9,7 +9,7 @@ from sqlalchemy import DateTime, ForeignKey, Index, Integer, String, Text, Uniqu
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base
+from app.db.base import Base, OPS_SCHEMA
 
 
 class RecommendationLog(Base):
@@ -46,6 +46,7 @@ class RecommendationLog(Base):
         Index("ix_recommendation_log_user_created", "app_user_id", "created_at"),
         Index("ix_recommendation_log_surface_window", "surface", "window_start"),
         Index("ix_recommendation_log_created", "created_at"),
+        {"schema": OPS_SCHEMA},
     )
 
 

@@ -24,9 +24,15 @@ import { t } from "i18next";
 export default function SpotDescription({
   text,
   onExpandedChange,
+  clampBelowLg = true,
+  className = "mt-5 sm:mt-8",
 }: {
   text: string;
   onExpandedChange?: (expanded: boolean) => void;
+  /** Below `lg`, cut to three lines. Off since 2026-12-17 on the Info tab:
+   *  phones show the whole text, only the desktop column clips. */
+  clampBelowLg?: boolean;
+  className?: string;
 }) {
   const [expanded, setExpanded] = useState(false);
   const [clipped, setClipped] = useState(false);
@@ -80,7 +86,7 @@ export default function SpotDescription({
       // shrinks (clipping with the fade) when the text would crowd out the
       // action row's zone below it (2026-12-06: the actions sit centred
       // between the text's end and the gallery's foot, see SpotDetail).
-      className={`mt-5 sm:mt-8 ${
+      className={`${className} ${
         expanded ? "" : "lg:flex lg:min-h-0 lg:shrink lg:flex-col"
       }`}
     >
@@ -92,7 +98,7 @@ export default function SpotDescription({
         <p
           ref={ref}
           className={`max-w-measure text-ui leading-relaxed text-ink-soft ${
-            expanded ? "" : "line-clamp-3 lg:line-clamp-none lg:h-full lg:overflow-hidden"
+            expanded ? "" : `${clampBelowLg ? "line-clamp-3 " : ""}lg:line-clamp-none lg:h-full lg:overflow-hidden`
           }`}
         >
           {text}

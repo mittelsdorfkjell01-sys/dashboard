@@ -79,6 +79,8 @@ def _migrated_db():
     global DB_AVAILABLE
     try:
         with engine.begin() as conn:
+            for schema in ("research", "ops"):
+                conn.execute(text(f"DROP SCHEMA IF EXISTS {schema} CASCADE"))
             conn.execute(text("DROP SCHEMA IF EXISTS public CASCADE"))
             conn.execute(text("CREATE SCHEMA public"))
         command.upgrade(_alembic_config(), "head")

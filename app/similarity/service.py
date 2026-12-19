@@ -6,7 +6,7 @@ import math
 from typing import Any
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, undefer
+from sqlalchemy.orm import Session
 
 from app.scoring import Scorer, default_scorer, distance_decay_d0
 from app.scoring.context import primary_sport, typical_figures
@@ -153,7 +153,7 @@ def _candidates(db: Session, sport: str | None) -> list:
     from app.public_catalog import PUBLISHED
 
     stmt = select(Spot).where(Spot.status == PUBLISHED).options(
-        selectinload(Spot.region), undefer(Spot.climatology)
+        selectinload(Spot.region)
     )
     if sport:
         stmt = stmt.where(Spot.sports.any(sport))

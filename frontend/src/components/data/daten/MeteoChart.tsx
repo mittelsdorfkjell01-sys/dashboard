@@ -1,4 +1,4 @@
-import { startTransition, useEffect, useMemo, useRef, useState } from "react";
+import { Children, createContext, startTransition, useContext, useEffect, useMemo, useRef, useState } from "react";
 import type { NormalizedForecastSeries } from "../../../lib/forecastNormalization";
 import { isSpotForecastDisplayHour } from "../../../lib/spotForecastWindow";
 import { buildMeteogramModel } from "../meteogramModel";
@@ -13,13 +13,24 @@ import WeatherGlyph from "./WeatherGlyph";
 import { SizedWaveIcon, WAVE_PATH } from "../../../lib/icons";
 import MeteogramWindBar, {
   METEOGRAM_COLUMN_WIDTH,
+  METEOGRAM_GUST_LABEL_HEIGHT,
   METEOGRAM_WIND_BASE_HEIGHT,
   METEOGRAM_WIND_HEADROOM,
   useMeteogramWindHeight,
 } from "../../forecast/MeteogramWindBar";
 import { t } from "i18next";
+import { intlLocale } from "../../../lib/i18n/locale";
+import { dateTimeFormat } from "../../../lib/intlFormat";
 
 const COL_W = METEOGRAM_COLUMN_WIDTH; // 22px bar + 3px gap
+// Day boundaries (2026-12-18, Entwurf "Luftspalt + Tagesflächen"): an air
+// gap between two days, every second day on a faint surface, and the day's
+// name in a head row above its own columns.
+const DAY_GAP = 16;
+const DAY_HEAD_H = 24;
+// Each row slips a DAY_GAP spacer in front of the first hour of every day
+// after the first, so all rows share one column grid.
+const DayStartsContext = createContext<ReadonlySet<number>>(new Set());
 // Wave row: a wave glyph that grows and rolls over with the wave height
 // (lib/icons SizedWaveIcon, at most 24px), with the metres underneath. The
 // row keeps room for 26px.
@@ -53,8 +64,8 @@ const WAVE_BAND_TRIM = PERIOD_ROW_H + WAVE_DIR_ROW_H + 2 * SWELL_ROW_H - (RICHT_
  * the strength, with the gust translucent behind in its own colour;
  * direction arrows; a wave glyph that grows with the wave, its height
  * underneath; a weather-glyph + precip row; temperature as a number; and a
- * time axis. Faint vertical day separators sit
- * behind the data for orientation. Pointer interaction over the strip picks the
+ * time axis. Days are set apart by an air gap,
+ * a faint surface on every second day and the day's name above it. Pointer interaction over the strip picks the
  * nearest hour and writes it to the shared SpotDataScope selection, so every
  * other module on the page moves together; the selected hour is a soft column.
  */
@@ -71,7 +82,7 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
   const [labelsHidden, setLabelsHidden] = useState(false);
   // On phones the wind band shrinks so the whole instrument fits at a glance.
   const barH = useMeteogramWindHeight();
-  const windBandH = METEOGRAM_WIND_HEADROOM + METEOGRAM_WIND_BASE_HEIGHT + barH;
+  const windBandH = METEOGRAM_GUST_LABEL_HEIGHT + METEOGRAM_WIND_HEADROOM + METEOGRAM_WIND_BASE_HEIGHT + barH;
 
   // Coalesce pointer moves to one selection write per animation frame — during a
   // fast drag the browser fires many pointermove events, and handling each one
@@ -81,7 +92,19 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
   const pendingXRef = useRef<number | null>(null);
   useEffect(() => () => { if (rafRef.current != null) cancelAnimationFrame(rafRef.current); }, []);
 
-  const width = Math.max(slots.length * COL_W, 1);
+  // Column positions with the day gaps folded in.
+  const dayStarts = useMemo(
+    () => new Set(model.dayGroups.filter((group) => group.start > 0).map((group) => group.start)),
+    [model.dayGroups],
+  );
+  const colLeft = useMemo(() => {
+    let gaps = 0;
+    return slots.map((_, i) => {
+      if (dayStarts.has(i)) gaps += 1;
+      return i * COL_W + gaps * DAY_GAP;
+    });
+  }, [slots, dayStarts]);
+  const width = Math.max(slots.length * COL_W + dayStarts.size * DAY_GAP, 1);
   const selectedIndex = slots.findIndex((s) => s.utcKey === selectedAtUtc);
   const selectedSlot = selectedIndex >= 0 ? slots[selectedIndex] : null;
   // Bars scale to the strongest reading in view (wind or gust), floored so a
@@ -112,7 +135,7 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
         {slots.map((s, i) => (
           <Cell key={i}>
             {s.wind != null && (
-              <MeteogramWindBar wind={s.wind} gust={s.gust} maximum={windMax} windUnit={windUnit} proportionalHeight={barH} gustTone="gust" />
+              <MeteogramWindBar wind={s.wind} gust={s.gust} maximum={windMax} windUnit={windUnit} proportionalHeight={barH} gustStyle="cap" />
             )}
           </Cell>
         ))}
@@ -262,7 +285,7 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
             <Cell key={i}>
               {from != null && (
                 <svg width={16} height={16} viewBox="0 0 16 16" style={{ transform: `rotate(${from}deg)` }} aria-hidden className="text-[color:var(--sw-data-swell)]">
-                  <path d="M8 2 L8 13 M4.5 6 L8 2 L11.5 6" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" />
+                  <path d="M8 2 L8 13 M4.5 6 L8 2 L11.5 6" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               )}
             </Cell>
@@ -341,7 +364,10 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
       const rect = data.getBoundingClientRect();
       const zoom = data.offsetWidth ? rect.width / data.offsetWidth : 1;
       const x = Math.max(0, Math.min(width, (px - rect.left) / zoom));
-      const idx = Math.min(slots.length - 1, Math.max(0, Math.round(x / COL_W - 0.5)));
+      // The last column starting at or before x; a pointer in a day gap
+      // belongs to the evening before.
+      let idx = 0;
+      while (idx + 1 < colLeft.length && colLeft[idx + 1] <= x) idx += 1;
       const slot = slots[idx];
       if (slot && slot.utcKey !== selectedAtUtc) {
         startTransition(() => setSelectedAtUtc(slot.utcKey));
@@ -378,18 +404,31 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
           <RowLabels windBandH={windBandH} hidden={labelsHidden} focus={focus} />
 
           <div ref={dataRef} className="relative shrink-0" style={{ width }}>
-          {/* Raster — a faint vertical separator at each day boundary so it's
-              clear which day a column belongs to. */}
-          {model.dayGroups.map((group) =>
-            group.start > 0 ? (
+          {/* Day surfaces — every second day lies on a faint surface; with the
+              air gap between days it reads as its own block (2026-12-18). */}
+          {model.dayGroups.map((group, index) =>
+            index % 2 === 1 ? (
               <span
-                key={`sep-${group.date}`}
+                key={`surface-${group.date}`}
                 aria-hidden="true"
-                className="pointer-events-none absolute top-0 bottom-0 w-px"
-                style={{ left: group.start * COL_W, background: "var(--sw-line)", opacity: 0.7 }}
+                data-day-surface
+                className="pointer-events-none absolute top-0 bottom-0 rounded-card bg-ink/[0.05]"
+                style={{ left: colLeft[group.start] - DAY_GAP / 4, width: group.count * COL_W + DAY_GAP / 2 }}
               />
             ) : null,
           )}
+          {/* Day names, each above its own columns. */}
+          {model.dayGroups.map((group) => (
+            <span
+              key={`name-${group.date}`}
+              data-day-name
+              className="pointer-events-none absolute top-0 flex items-center gap-1.5 whitespace-nowrap text-caption leading-none"
+              style={{ left: colLeft[group.start] + 4, height: DAY_HEAD_H }}
+            >
+              <span className="font-semibold text-ink">{dayName(group.date, "weekday")}</span>
+              <span className="text-muted">{dayName(group.date, "date")}</span>
+            </span>
+          ))}
           {/* Day anchors for scroll-to-day (ForecastDayStrip → scrollMeteogramToDay). */}
           {model.dayGroups.map((group) => (
             <span
@@ -398,7 +437,7 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
               // The first day is the strip's start; it needs no snap point.
               data-snap={group.start > 0 ? "" : undefined}
               className="pointer-events-none absolute top-0 h-px w-px"
-              style={{ left: group.start * COL_W }}
+              style={{ left: Math.max(0, colLeft[group.start] - DAY_GAP / 2) }}
               aria-hidden="true"
             />
           ))}
@@ -407,8 +446,8 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
               raster behind them. */}
           {/* A switch of focus fades the new rows in where they stand; the
               strip keeps its scroll position. */}
-          <div key={focus} className="swd-view-in relative">
-            {rows}
+          <div key={focus} className="swd-view-in relative" style={{ paddingTop: DAY_HEAD_H }}>
+            <DayStartsContext.Provider value={dayStarts}>{rows}</DayStartsContext.Provider>
           </div>
 
           {/* Selection highlight — a soft column of light on top, no separators. */}
@@ -417,7 +456,7 @@ export default function MeteoChart({ forecast, focus = "wind" }: { forecast: Nor
           {selectedIndex >= 0 && (
             <div
               className="pointer-events-none absolute top-0 bottom-0 left-0 rounded bg-ink/[0.06] transition-transform duration-fast ease-brand motion-reduce:transition-none"
-              style={{ width: COL_W, transform: `translateX(${selectedIndex * COL_W}px)` }}
+              style={{ width: COL_W, transform: `translateX(${colLeft[selectedIndex]}px)` }}
               aria-hidden
             />
           )}
@@ -452,6 +491,7 @@ function RowLabels({ windBandH, hidden = false, focus = "wind" }: { windBandH: n
         hidden ? "bg-transparent opacity-0" : "bg-page opacity-100"
       }`}
     >
+      <div style={{ height: DAY_HEAD_H }} aria-hidden="true" />
       {focus === "wave" ? (
         <>
           <RowLabel h={windBandH - WAVE_BAND_TRIM} align="center" label={t("data.wave")} icon={<LabelWave />} />
@@ -491,13 +531,13 @@ function RowLabel({ icon, label, h, align = "center" }: { icon: React.ReactNode;
  */
 export function MeteoChartSkeleton() {
   const barH = useMeteogramWindHeight();
-  const windBandH = METEOGRAM_WIND_HEADROOM + METEOGRAM_WIND_BASE_HEIGHT + barH;
+  const windBandH = METEOGRAM_GUST_LABEL_HEIGHT + METEOGRAM_WIND_HEADROOM + METEOGRAM_WIND_BASE_HEIGHT + barH;
   const cols = 40;
   const windH = (i: number) => 0.25 + (((i * 5) % 7) / 7) * 0.6;
   return (
     <div className="flex min-w-0 gap-1 overflow-hidden pb-1" role="status" aria-label={t("data.meteogramLoading")}>
       <RowLabels windBandH={windBandH} />
-      <div className="flex animate-pulse motion-reduce:animate-none" aria-hidden="true">
+      <div className="flex animate-pulse motion-reduce:animate-none" style={{ paddingTop: DAY_HEAD_H }} aria-hidden="true">
         {Array.from({ length: cols }).map((_, i) => (
           <div key={i} className="flex flex-col items-center" style={{ width: COL_W }}>
             <div className="flex w-full items-end justify-center" style={{ height: windBandH }}>
@@ -519,11 +559,24 @@ export function MeteoChartSkeleton() {
 }
 
 function Row({ children, h, align = "start" }: { children: React.ReactNode; h: number; align?: "start" | "end" }) {
+  const dayStarts = useContext(DayStartsContext);
+  const cells = Children.toArray(children).flatMap((child, i) =>
+    dayStarts.has(i) ? [<div key={`day-gap-${i}`} aria-hidden="true" className="shrink-0" style={{ width: DAY_GAP }} />, child] : [child],
+  );
   return (
     <div className="flex" style={{ height: h, alignItems: align === "end" ? "flex-end" : "flex-start" }}>
-      {children}
+      {cells}
     </div>
   );
+}
+
+/** "Sa" / "19.12." for a local YYYY-MM-DD day key. */
+function dayName(date: string, part: "weekday" | "date"): string {
+  const at = new Date(`${date}T12:00:00Z`);
+  if (Number.isNaN(at.getTime())) return part === "date" ? date : "";
+  return dateTimeFormat(intlLocale(), part === "weekday"
+    ? { weekday: "short", timeZone: "UTC" }
+    : { day: "numeric", month: "numeric", timeZone: "UTC" }).format(at);
 }
 
 function Cell({

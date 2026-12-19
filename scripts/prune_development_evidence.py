@@ -85,7 +85,13 @@ def main() -> None:
     )
     manifest = _verified_manifest(args.archive_manifest, settings)
     cutoff = _parse_cutoff(args.before)
-    engine = create_engine(settings.database_url, poolclass=NullPool)
+    # Raw SQL below names tables unqualified; since 0107 they live in the
+    # research/ops schemas. Runs on a direct connection, so options work.
+    engine = create_engine(
+        settings.database_url,
+        poolclass=NullPool,
+        connect_args={"options": "-csearch_path=public,research,ops"},
+    )
     counts = {}
     try:
         with engine.connect() as conn:

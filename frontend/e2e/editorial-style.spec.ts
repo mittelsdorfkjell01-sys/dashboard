@@ -203,7 +203,7 @@ test("search is the filled-action exception and loads regions on demand", async 
   // link beside the filter is gone since 2026-12-06 (the map sits on the page).
   const heroSearch = page
     .locator("#landing-search")
-    .getByRole("button", { name: "Jetzt suchen" });
+    .getByRole("button", { name: "Spot, Region, Land oder Ort" });
   await expect(heroSearch).toBeVisible();
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Karte öffnen" })).toHaveCount(0);
