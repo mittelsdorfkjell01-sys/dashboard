@@ -27,6 +27,7 @@ export const HELP_ANCHOR = {
   contribute: "mitmachen",
   /** Entry-level anchors, linked from outside the page or from other answers. */
   regionUnknown: "regionale-windverfuegbarkeit",
+  windMonths: "windmonate-suche",
   spotSuggest: "spot-vorschlagen",
   community: "community-beitraege",
 } as const;

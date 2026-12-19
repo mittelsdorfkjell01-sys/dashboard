@@ -8,6 +8,16 @@ approved.
 
 ### Changed
 
+- Search results: the "saved search results" notice is gone, the result
+  breadcrumb replaces the h1 ("Übersicht › Suche › Direkte Treffer" on the
+  tiles, "… › <place>" by region). The region view has a wind-window
+  dropdown sized like the sort toggle, six fixed colour steps of 10 % for
+  the wind months, months that can be tapped (figure, outline and month sort
+  follow), and no legend: its text moved to Daten & Fragen
+  (`#windmonate-suche`), reached by a small "!" under the list
+  (`ExplainLink`, DESIGN.md Explain-Elsewhere Rule).
+- Spot tiles give the name the whole first line; wind sits beside the
+  region, waves beside the sports, so long names no longer break mid-word.
 - Landing spot tiles no longer wait for a cold API. The release build writes
   the landing catalogue to `/landing-catalog/<hash>.json` (immutable, ~8 kB
   gzip) and names it in the landing HTML; the bootstrap fetches it at once and

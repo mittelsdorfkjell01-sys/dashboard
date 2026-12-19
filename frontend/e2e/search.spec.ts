@@ -140,6 +140,9 @@ test("results switch between the tiles and the region view with wind months", as
   const tabs = page.getByRole("tablist", { name: "Ergebnis-Ansicht" });
   await expect(tabs.getByRole("tab", { name: "Übersicht" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("link", { name: /Laboe/ }).first()).toBeVisible();
+  // "Direkte Treffer" is the breadcrumb's last step, not a heading over the tiles.
+  await expect(page.getByRole("heading", { level: 1, name: "Direkte Treffer" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Direkte Treffer" })).toHaveCount(0);
 
   await tabs.getByRole("tab", { name: "Nach Region" }).click();
   await expect(page).toHaveURL(/view=regionen/);
@@ -148,7 +151,18 @@ test("results switch between the tiles and the region view with wind months", as
   // Juni share at ≥15 kn: Heidkate 30+5 = 35 %, sorted first in its region.
   const kiel = page.getByRole("region", { name: "Kieler Bucht" });
   await expect(kiel.getByRole("link").first()).toContainText("Heidkate");
-  await expect(kiel.getByRole("link").first()).toContainText("35 %");
+  await expect(kiel).toContainText("35 %");
+  // The place is the last breadcrumb, not a "Results for" heading.
+  await expect(page.getByRole("heading", { level: 1, name: "Kiel" })).toBeVisible();
+  await expect(page.getByText(/Gespeicherte Suchergebnisse/)).toHaveCount(0);
+  // The wind window is a dropdown; the explanation sits on Daten & Fragen.
+  await expect(page.getByRole("combobox", { name: "Windfenster" })).toHaveValue("15");
+  await expect(page.getByRole("link", { name: "Erklärung unter Daten & Fragen" })).toHaveAttribute("href", "/fragen#windmonate-suche");
+  await expect(page.getByText(/Farbtiefe/)).toHaveCount(0);
+  // A tap on a month picks it for the whole list; the sort label follows.
+  await kiel.getByRole("button", { name: /^Januar:/ }).first().click();
+  await expect(kiel.getByRole("button", { name: /^Januar:/ }).first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("group", { name: "Sortieren" }).getByRole("button", { name: "Januar-Wind" })).toBeVisible();
 
   const accessibility = await new AxeBuilder({ page }).analyze();
   expect(accessibility.violations.filter((item) => ["serious", "critical"].includes(item.impact ?? ""))).toEqual([]);

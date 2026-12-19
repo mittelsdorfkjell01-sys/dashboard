@@ -203,6 +203,19 @@ const SECTIONS: Section[] = [
         ],
       },
       {
+        q: "help.season.windMonths.q",
+        anchor: ANCHOR.windMonths,
+        blocks: [
+          p("help.season.windMonths.p1"),
+          list(
+            "help.season.windMonths.steps",
+            "help.season.windMonths.month",
+            "help.season.windMonths.data",
+          ),
+          p("help.season.windMonths.limits"),
+        ],
+      },
+      {
         q: "help.season.regionUnknown.q",
         anchor: ANCHOR.regionUnknown,
         blocks: [p("help.season.regionUnknown.p1")],

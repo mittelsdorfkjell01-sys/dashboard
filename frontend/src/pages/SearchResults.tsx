@@ -40,7 +40,22 @@ const PublicMap = lazy(() => import("../public-map/PublicMap"));
 /** Breadcrumb + heading — shared by every axis so it can sit either above the
  *  content (loading/error/best-weeks) or inside the split-view grid (so its
  *  row lines up with the map). */
-function ResultHead({ heading }: { heading: string }) {
+function ResultHead({ heading, crumb }: { heading: string; crumb?: string }) {
+  // A place search (2026-12-19) carries no "Results for …" heading: the
+  // place is the last crumb, "Übersicht › Suche › Balneario", and that crumb
+  // is the page's h1 so the outline keeps one.
+  if (crumb) {
+    return (
+      <nav aria-label={t("search.search")} className="flex flex-wrap items-baseline text-caption font-medium text-muted">
+        {/* py/-my: a 44px tap target without moving the breadcrumb line. */}
+        <Link to="/" className="-my-3.5 inline-block py-3.5 hover:underline">{t("search.overview")}</Link>
+        <span className="mx-1.5 text-muted" aria-hidden="true">›</span>
+        <span>{t("search.search")}</span>
+        <span className="mx-1.5 text-muted" aria-hidden="true">›</span>
+        <h1 className="min-w-0 break-words text-caption font-medium text-ink">{crumb}</h1>
+      </nav>
+    );
+  }
   return (
     <>
       <nav className="text-caption font-medium text-muted">
@@ -63,16 +78,17 @@ function SpotRow({
   live,
   surface = "search",
 }: {
-  title: string;
+  /** Left out when the breadcrumb already names the row ("Direkte Treffer"). */
+  title?: string;
   spots: Spot[];
   live?: Map<string, api.LiveConditionsRead>;
   surface?: string;
 }) {
   if (spots.length === 0) return null;
   return (
-    <section className="pt-2">
-      <h2 className="text-title font-semibold text-ink">{title}</h2>
-      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
+    <section className="pt-2" aria-label={title ? undefined : t("search.directHits")}>
+      {title && <h2 className="mb-3 text-title font-semibold text-ink">{title}</h2>}
+      <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
         {spots.map((spot) => (
           <div key={spot.id}>
             <SpotCard spot={spot} live={live?.get(spot.id)} surface={surface} />
@@ -108,14 +124,14 @@ function RegionRow({
   title,
   regions,
 }: {
-  title: string;
+  title?: string;
   regions: { slug: string; name: string; country?: string | null; image?: string | api.ImageRecord | null; spotCount?: number | null; sports?: string[] | null }[];
 }) {
   if (regions.length === 0) return null;
   return (
-    <section className="pt-2">
-      <h2 className="text-title font-semibold text-ink">{title}</h2>
-      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
+    <section className="pt-2" aria-label={title ? undefined : t("search.directHits")}>
+      {title && <h2 className="mb-3 text-title font-semibold text-ink">{title}</h2>}
+      <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
         {regions.map((r, i) => (
           <div key={r.slug || i}>
             <RegionTile slug={r.slug} name={r.name} country={r.country} image={r.image} spotCount={r.spotCount} sports={r.sports} />
@@ -529,6 +545,12 @@ function PlaceResults() {
     : nearby && geocodeName
     ? result?.resolved === "area" ? t("search.spotsIn", { name: geocodeName }) : t("search.spotsNear", { name: geocodeName })
     : q ? t("search.resultsFor", { q }) : t("search.search");
+  // The breadcrumb's last step replaces the "Results for" h1: on the tile
+  // view it is "Direkte Treffer" (the row below loses that heading — the
+  // spot itself already names the place), on the region view the place.
+  const crumb = showSearch
+    ? view === "uebersicht" ? t("search.directHits") : q || undefined
+    : undefined;
   const pageLoading = loading || (discovery && catalogueLoading && !catalogue);
   const criticalError = error ?? (discovery && !catalogue ? catalogueError : null);
   const partialError = criticalError ? null : catalogueError ?? topSpotsError ?? regionsError;
@@ -634,11 +656,6 @@ function PlaceResults() {
       <ResultsHeader />
 
       <main className="flex-1 pt-24">
-        {activeSearch.data && activeSearch.stale && (
-          <p role="status" className="mx-auto max-w-page px-4 pb-2 text-ui text-muted sm:px-8">
-            {t("search.savedSearchResults")}
-          </p>
-        )}
         {/* The loading state takes the results' own shape — same column,
             same map column, same card grid, and room for the view tabs a
             place search gets — so the arriving results do not shove the
@@ -646,7 +663,7 @@ function PlaceResults() {
         {pageLoading && (
           <>
             {showSearch && <div aria-hidden="true" className="h-16" />}
-            <ResultsLayout frame={null} reserveMap={showSearch} head={<ResultHead heading={heading} />}>
+            <ResultsLayout frame={null} reserveMap={showSearch} head={<ResultHead heading={heading} crumb={crumb} />}>
               <ResultsSkeleton />
             </ResultsLayout>
           </>
@@ -654,7 +671,7 @@ function PlaceResults() {
 
         {criticalError && !pageLoading && (
           <div className="mx-auto w-full max-w-page px-4 pt-2 sm:px-8">
-            <ResultHead heading={heading} />
+            <ResultHead heading={heading} crumb={crumb} />
             <div className="mt-8">
               <ErrorBanner title={t("search.unavailable")} message={criticalError} onRetry={retryAll} />
             </div>
@@ -663,7 +680,7 @@ function PlaceResults() {
 
         {!pageLoading && !criticalError && showWeeks && bestWeeks && (
           <div className={RESULTS_COLUMN}>
-            <ResultHead heading={heading} />
+            <ResultHead heading={heading} crumb={crumb} />
             <div className="mt-8">
               <BestWeeksList data={bestWeeks} place={q} />
             </div>
@@ -676,13 +693,13 @@ function PlaceResults() {
 
         {!pageLoading && !criticalError && showSearch && view === "regionen" && viewSpots.length > 0 && (
           <div className={RESULTS_COLUMN}>
-            <ResultHead heading={heading} />
+            <ResultHead heading={heading} crumb={crumb} />
             <RegionWindView spots={viewSpots} month={focusMonth} />
           </div>
         )}
 
         {!pageLoading && !criticalError && (discovery || showBestRegions || showSearch) && !(showSearch && view === "regionen" && viewSpots.length > 0) && (
-          <ResultsLayout frame={mapFrame} head={<ResultHead heading={heading} />} onMapSpot={onMapSpot}>
+          <ResultsLayout frame={mapFrame} head={<ResultHead heading={heading} crumb={crumb} />} onMapSpot={onMapSpot}>
             {mapSpot && (
               <SpotRow title={t("search.pickedOnMap")} spots={[mapSpot]} live={live} />
             )}
@@ -698,9 +715,9 @@ function PlaceResults() {
             )}
             {showSearch && (
               <>
-                <RegionRow title={t("search.directHits")} regions={directRegions} />
+                <RegionRow regions={directRegions} />
                 <SpotRow
-                  title={directRegions.length ? t("search.spots") : t("search.directHits")}
+                  title={directRegions.length ? t("search.spots") : undefined}
                   spots={withoutPick(directSpots)}
                   live={live}
                 />

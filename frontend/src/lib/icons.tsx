@@ -227,6 +227,15 @@ export const InfoIcon = (p: IconProps) => (
   </svg>
 );
 
+/** Explanation on Daten & Fragen (`ExplainLink`): the info circle with an
+ *  exclamation mark instead of the i — same stroke and size as `InfoIcon`. */
+export const ExplainIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 7.5v5.5M12 16.2h.01" />
+  </svg>
+);
+
 /** Safety / hazard notice. */
 export const SafetyIcon = (p: IconProps) => (
   <svg {...base} {...p}>
