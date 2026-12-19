@@ -5,13 +5,14 @@ from sqlalchemy import DateTime, ForeignKey, String, Text, text
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, TimestampMixin
+from app.db.base import Base, TimestampMixin, OPS_SCHEMA
 
 
 class Era5Job(Base, TimestampMixin):
     """Tracks ERA5 climatology download/processing jobs (executed in a later sprint)."""
 
     __tablename__ = "era5_jobs"
+    __table_args__ = {"schema": OPS_SCHEMA}
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),

@@ -39,25 +39,25 @@ typography:
   hero:
     fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "clamp(2.5rem, 6vw, 5rem)"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.02
     letterSpacing: "-0.02em"
   display:
     fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "3rem"
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: 1.05
     letterSpacing: "-0.02em"
   headline:
     fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "clamp(1.75rem, 3vw, 2.125rem)"
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: 1.15
     letterSpacing: "-0.01em"
   title:
     fontFamily: "Poppins, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.4375rem"
-    fontWeight: 600
+    fontWeight: 500
     lineHeight: 1.25
     letterSpacing: "-0.005em"
   body:
@@ -86,7 +86,7 @@ typography:
     lineHeight: 1
 rounded:
   none: "0"
-  card: "14px"
+  card: "20px"
   full: "9999px"
 spacing:
   xs: "4px"
@@ -108,14 +108,14 @@ components:
     backgroundColor: "transparent"
     textColor: "{colors.ink-light}"
     typography: "{typography.ui}"
-    rounded: "{rounded.card}"
+    rounded: "{rounded.full}"
     padding: "8px 16px"
     height: "44px"
   button-primary-exception:
     backgroundColor: "{colors.ink-light}"
     textColor: "{colors.surface-light}"
     typography: "{typography.ui}"
-    rounded: "{rounded.card}"
+    rounded: "{rounded.full}"
     padding: "8px 16px"
     height: "44px"
   card-spot:
@@ -162,7 +162,8 @@ Alles darunter erklaert, warum.
    sonst ineinanderlaufen, nie als Dekoration um eine Gruppe.
 4. **Schatten:** standardmaessig keiner. `shadow-card` / `shadow-float` nur
    fuer Dinge, die wirklich ueber dem Inhalt schweben.
-5. **Radius:** `rounded-card` (14px) fuer jedes Rechteck. `rounded-full` nur
+5. **Radius:** `rounded-card` (20px) fuer jedes Rechteck; Buttons, Chips und
+   Segmented sind Pillen (`rounded-full`). Sonst `rounded-full` nur
    bei wirklich runder Silhouette.
 6. **Typo:** ausschliesslich die Skala (`micro` … `hero`, `data-*`). Kein
    `text-[14px]`, kein `text-sm`, keine `sz-*` im oeffentlichen Code.
@@ -261,7 +262,9 @@ Die Palette basiert auf warmen Off-Whites und braun getoenten Inks im Light Mode
 - **Caption:** fuer Metadaten, Einheiten, Bildnachweise und dichte Legenden. Nie fuer handlungsrelevante Anweisungen.
 - **Figures:** fuer Wind, Boeen, Wellen, Temperaturen und tabellarische Werte; immer mit tabellarischen Ziffern.
 
-Versale Labels verwenden ein einheitliches Tracking von `0.14em`. Gewichte 500 und 600 tragen die Hierarchie; 700 bleibt grossen Hero-Titeln vorbehalten. Fliesstext wird nicht fett gesetzt, um fehlende Struktur auszugleichen.
+Versale Labels verwenden ein einheitliches Tracking von `0.14em`. Fliesstext wird nicht fett gesetzt, um fehlende Struktur auszugleichen.
+
+**The Light Figures Rule** (Vexto, 2026-12-15). Schwer gibt es nicht mehr: Medium (500) ist die staerkste Stufe fuer UI, Titel und aktive Zustaende, 600 nur noch fuer grosse Hero-Titel (`font-bold`). In Tailwind sind `font-semibold` auf 500 und `font-bold` auf 600 umgelegt, damit bestehende Klassen folgen; der Admin stellt 600/700 unter `.admin-scope` wieder her. Grosse Werte stehen in Light (300). Zahlen sind hell (`ink`), der Text drumherum einen Ton dunkler: Der Seitengrund setzt Fliesstext auf `ink-soft`, Ueberschriften, `strong` und Ziffern (`tabular-nums`, `font-figures`) bleiben `ink`; Einheiten neben einer Zahl in `muted`. Die Mikrostufe ist 11px (vorher 10px). Vorher: 500 und 600 trugen die Hierarchie, 700 fuer Hero-Titel, Fliesstext in `ink`.
 
 **The One Editorial Voice Rule.** Ausser Wortmarke und Datenziffern spricht die gesamte Anwendung mit Poppins.
 
@@ -312,7 +315,7 @@ Beide Werte stehen einmal in `index.css` als `--sw-shadow-card` und `--sw-shadow
 
 ## Shapes
 
-Ein sanft gerundetes Rechteck mit `card`-Radius ist die gemeinsame Form fuer Medien, Karten, Eingaben, Dialoge und Tafeln. Die konstante Rundung erzeugt Ruhe und verhindert eine beliebige Mischung aus kleinen und grossen Ecken. Vollrunde Formen sind echten Kreisen, Statuspunkten, Avataren, Slider-Griffen und Filter-Pills vorbehalten.
+Ein sanft gerundetes Rechteck mit `card`-Radius (20px, seit 2026-12-15 nach dem Vexto-Inventar; vorher 14px) ist die gemeinsame Form fuer Medien, Karten, Eingaben, Dialoge und Tafeln. Die konstante Rundung erzeugt Ruhe und verhindert eine beliebige Mischung aus kleinen und grossen Ecken. Alles, was man drueckt oder waehlt, ist eine Pille oder ein Kreis: Buttons, Chips, Segmented (Ruecken und Schieber) sowie echte Kreise, Statuspunkte, Avatare und Slider-Griffe. Linien-Icons zeichnen mit 1,5 px Strich und runden Enden (vorher 1,8 px).
 
 Konturen sind fein und neutral. Dicke Rahmen, doppelte Einfassungen und dekorative Kartenrahmen werden vermieden. Bilder werden sauber auf den gemeinsamen Radius beschnitten; vollbreite Hero-Bilder duerfen kantenlos sein.
 
@@ -402,7 +405,7 @@ Feste Bewegungsmuster seit 2026-11-24 — Neues nimmt eines davon, statt ein eig
 - **Fotos** (`useImageReveal`): blenden nach dem Laden ein und setzen sich von `1.04` auf `1`. Bilder aus dem Cache erscheinen sofort.
 - **Vom Rand herein**: Die Karte-Pill steigt einmal vom unteren Rand auf. Der Zurueck-Pfeil gleitet seit 2026-11-25 nicht mehr herein (er las sich wie ein zweiter Knopf): Auf der Spotseite ist es EIN Pfeil, der an seiner Stelle oben links stehen bleibt und mitscrollt, ueber dem Foto weiss auf dunkler Scheibe, ueber Inhalt auf der gemeinsamen Scheibe (`.back-glyph`, seit 2026-11-29; vorher `.back-glyph-disc` in Seitenfarbe nur hier). Auf den Textseiten blendet die angeheftete Kopie nur noch ein.
 - **Wellenzeichen nach Hoehe** (`SizedWaveIcon`, gewaehlt 2026-11-25): Das Wellen-Icon im Meteogramm wechselt mit der Wellenhoehe seine Gestalt und waechst leicht mit, auf einer festen Skala: unter 0,5 m Kraeuseln (17 px), 0,5–1 m flacher Buckel (19 px), 1–2 m steile Welle, deren Front bis zur Wasserlinie zurueckfaellt (21 px), 2–3 m der volle Brecher (23 px), ab 3 m Brecher mit Gischt (26 px). Kurz davor wurde das Zeichen stattdessen flachgedrueckt; das war nicht gewollt.
-- **Checkbox/Radio** sind gezeichnet statt nativ eingefaerbt: Das echte Input bleibt das Bedienelement, die blaue Flaeche waechst aus der Mitte, Haken oder Punkt folgen `90ms` spaeter. Ausnahme vom Radius: Die Box hat `6px`, weil `14px` sie bei `20px` Groesse zum Kreis machen wuerde.
+- **Checkbox/Radio** sind gezeichnet statt nativ eingefaerbt: Das echte Input bleibt das Bedienelement, die blaue Flaeche waechst aus der Mitte, Haken oder Punkt folgen `90ms` spaeter. Ausnahme vom Radius: Die Box hat `6px`, weil der Kartenradius sie bei `20px` Groesse zum Kreis machen wuerde.
 - **Optimistisches Speichern** (gewaehlt 2026-12-07, Variante A): Favorit und „Spot besucht“ wechseln beim Tippen, nicht erst nach der Serverantwort. Beim Favoriten steigt die Fuellung in `300ms` von unten im Lesezeichen auf (`.swd-fill-up`), bei „besucht“ waechst die Ink-Scheibe aus der Mitte und die Glyphe wird `90ms` spaeter weiss (`.swd-grow-disc`, wie die Checkboxen). Lehnt der Server ab, laeuft dieselbe Bewegung rueckwaerts und eine sachliche Zeile faellt `6px` herein (`.swd-drop-in`), die nach `5s` geht; kein Zittern, kein roter Knopf. Waehrend eine Anfrage laeuft, wird ein zweiter Tipp ignoriert, der Knopf wird dabei nicht ausgegraut. Nicht optimistisch sind Aktionen, deren falsches „erledigt“ schaden wuerde: Reise teilen oder loeschen, Spot zurueckziehen, Profil und Rueckmeldungen. Vorher war der Knopf bis zur Antwort gesperrt und halbtransparent. Dasselbe Muster gilt fuer bestehende optimistische Stellen: „Hilfreich“ hebt den Pfeil `2px` an, ohne Skalierung (vorher `scale-125`), die Zahl rollt von unten ein (`.swd-count-in`), und eine Ablehnung zeigt die Zeile sichtbar (vorher nur fuer Screenreader). Ein eigener Kommentar klappt beim Loeschen in `250ms` zusammen (`.swd-collapse`) und wird erst nach der Bestaetigung aus der Liste genommen; eine Ablehnung klappt ihn mit Grund wieder auf (vorher verschwand er sofort und kam bei einem Fehler nicht zurueck).
 - **Ladeplatzhalter in Listenform**: Die Kontolisten (Favoriten, Besuchte Spots, Reiseplaner) und die geteilte Reise zeigen beim Laden Zeilen in der Form und Hoehe der echten Eintraege (`ListRowsSkeleton`) statt „Lädt …“.
 - Der gewaehlte Tag in der Tagesuebersicht traegt einen Rahmen, der sich wie die Segment-Flaeche zum naechsten Tag dehnt. Vorher hatte der gewaehlte Tag gar keine sichtbare Markierung.

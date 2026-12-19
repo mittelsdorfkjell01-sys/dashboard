@@ -43,6 +43,10 @@ CALIBRATION_DECISION_VERSION = "holdout-v1"
 TIME_NORMALIZATION_VERSION = "provider-utc-v1"
 
 
+# Leads above this keep a coarser grid (see store_forecast_samples).
+LONG_LEAD_HOURS = 48
+
+
 def lead_bucket(hours: float) -> str:
     if hours <= 48:
         return "0-48h"
@@ -231,12 +235,17 @@ def store_forecast_samples(db, spot_id, raw: dict, models: list[str], issued_at:
     # shifted every sample by the spot's offset, so valid_at no longer referenced
     # the same real instant as the observations and lead buckets were wrong.
     axis = provider_axis_utc(times, provider_timezone(raw))
+    from app.config import get_settings
+
+    stride = get_settings().weather_forecast_sample_long_lead_stride_hours
     rows = []
     for index, _value in enumerate(times):
         valid_at = axis[index] if index < len(axis) else None
         if valid_at is None:
             continue
         lead = max(0, round((valid_at - issued_at).total_seconds() / 3600))
+        if lead > LONG_LEAD_HOURS and valid_at.hour % stride:
+            continue
         for model in models:
             suffix = f"_{model}" if multi else ""
             speed_col = hourly.get(f"wind_speed_10m{suffix}") or []

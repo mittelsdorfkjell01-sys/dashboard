@@ -3,6 +3,8 @@
 from app.db.base import Base
 from app.models.region import Region
 from app.models.spot import Spot
+from app.models.spot_climatology import SpotClimatology, SpotSeasonIndex
+from app.models import season_events  # noqa: F401  (registers listeners)
 from app.models.spot_content_source import SpotContentSource
 from app.models.era5_job import Era5Job
 from app.models.watch import Watch
@@ -122,6 +124,8 @@ __all__ = [
     "Base",
     "Region",
     "Spot",
+    "SpotClimatology",
+    "SpotSeasonIndex",
     "SpotContentSource",
     "Era5Job",
     "Watch",

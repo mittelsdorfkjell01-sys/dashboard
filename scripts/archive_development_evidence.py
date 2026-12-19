@@ -18,6 +18,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.pool import NullPool
 
 from app.config import Settings
+from app.db.base import schema_of
 
 
 EVIDENCE_TABLES = (
@@ -93,6 +94,7 @@ def archive(*, settings: Settings, output_root: Path, allow_remote_read: bool) -
                     table = Table(
                         table_name,
                         MetaData(),
+                        schema=schema_of(table_name),
                         autoload_with=conn,
                         resolve_fks=False,
                     )

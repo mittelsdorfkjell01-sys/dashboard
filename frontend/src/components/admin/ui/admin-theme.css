@@ -521,3 +521,8 @@
     line-height: 1.45;
   }
 }
+
+/* The public site remaps font-semibold/bold to 500/600 (Vexto, 2026-12-15).
+   The admin keeps its own heavier weights. */
+.admin-scope .font-semibold { font-weight: 600; }
+.admin-scope .font-bold { font-weight: 700; }

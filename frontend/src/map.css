@@ -164,8 +164,8 @@
   outline-offset: -5px;
 }
 
-/* Controls are bare glyphs in the house ink — no button surface, no shadow,
-   no glow (2026-11-18). White vanished on light land, so they take the dark
+/* Controls are glyphs in the house ink, on a tile since 2026-12-12 (below;
+   2026-11-18 to 12-12 bare, no surface, no shadow, no glow). White vanished on light land, so they take the dark
    map ink. The 44px target stays invisible around each glyph. */
 .swd-locator-control {
   display: grid;
@@ -181,6 +181,23 @@
 .swd-locator-control:hover { opacity: .75; }
 .swd-locator-control[aria-pressed="true"] { color: var(--map-user); }
 .swd-locator-control:focus-visible { outline: 2px solid var(--map-spot); outline-offset: -4px; }
+/* Since 2026-12-12 the glyphs sit on a tile again: on Luftbild the dark ink
+   was lost in the imagery. One tile per group (zoom, location + route,
+   layers), with the map's own corner radius; the buttons inside stay bare. */
+.swd-locator-controls {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--sw-radius);
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 1px 3px rgb(15 25 25 / 22%);
+}
+[data-theme="dark"] .swd-locator-controls { background: rgb(26 31 36 / 94%); }
+[data-theme="dark"] .swd-locator-controls .swd-locator-control { color: #E8ECEF; }
+[data-theme="dark"] .swd-locator-controls .swd-locator-control[aria-pressed="true"] { color: var(--map-user); }
+.swd-locator-controls .swd-locator-control { border-radius: 0; }
+.swd-locator-controls .swd-locator-control:hover { opacity: 1; background: rgb(0 0 0 / 6%); }
+[data-theme="dark"] .swd-locator-controls .swd-locator-control:hover { background: rgb(255 255 255 / 8%); }
 /* The sources "i" matches the glyph controls. */
 .swd-locator-map .swd-map-sources-glyph { color: var(--map-spot); filter: none; }
 .swd-locator-map .swd-map-sources-glyph:hover { color: var(--map-spot); opacity: .75; }
@@ -201,6 +218,7 @@
 .swd-poi[hidden] { display: none !important; }
 .swd-poi-parking { --poi-color: var(--map-poi-parking); --poi-ink: var(--map-poi-parking-ink); }
 .swd-poi-cafe { --poi-color: var(--map-poi-cafe); --poi-ink: var(--map-poi-cafe-ink); }
+.swd-poi-restaurant { --poi-color: var(--map-poi-restaurant); --poi-ink: var(--map-poi-restaurant-ink); }
 .swd-poi-bar { --poi-color: var(--map-poi-bar); --poi-ink: var(--map-poi-bar-ink); }
 .swd-poi-surf_school { --poi-color: var(--map-poi-surf); --poi-ink: var(--map-poi-surf-ink); }
 .swd-poi-campsite { --poi-color: var(--map-poi-camp); --poi-ink: var(--map-poi-camp-ink); }
@@ -213,10 +231,10 @@
   background: var(--poi-color);
   color: #fff;
   box-shadow: 0 1px 2px rgb(0 0 0 / 22%);
-  transition: transform var(--sw-dur-fast) var(--sw-ease);
+  transition: transform var(--sw-dur-fast) var(--sw-ease), box-shadow var(--sw-dur-fast) var(--sw-ease);
+  will-change: transform;
 }
 /* Apple draws parking as a rounded square, everything else as a circle. */
-.swd-poi-parking .swd-poi-disc { border-radius: 6px; }
 .swd-poi-disc svg { width: 13px; height: 13px; fill: currentColor; fill-rule: evenodd; }
 .swd-poi:hover .swd-poi-disc { transform: scale(1.1); }
 .swd-poi[data-selected="true"] { z-index: 2; }
@@ -282,24 +300,6 @@
 .swd-locator-dot.is-community { background: var(--map-dot-ring); box-shadow: var(--map-mark-halo), inset 0 0 0 3px var(--map-dot); }
 .swd-locator-spot:hover .swd-locator-dot { transform: scale(1.15); }
 .swd-locator-spot:focus-visible { outline: 2px solid var(--map-selection); outline-offset: -4px; }
-
-/* Wind and wave rose at the page's spot (locator/rose.ts, 2026-12-07;
-   before, a slate inflow fan): a white circle, the light-blue wind window
-   with its gust window reaching past it, and the dark-blue swell cone.
-   Behind the mark (z-index -1 stays inside the marker's own stacking
-   context, which MapLibre's transform creates) and never takes a tap;
-   centred with margins, not translate. */
-.swd-locator-wind {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  z-index: -1;
-  width: 320px;
-  height: 320px;
-  margin: -160px 0 0 -160px;
-  line-height: 0;
-  pointer-events: none;
-}
 
 /* The rider's own position, as Apple draws it: a blue dot in a white ring
    inside a soft blue halo. */
@@ -395,13 +395,76 @@
   border-radius: 50%;
   background: var(--map-user);
 }
+/* The places as a row of cards (Variante B, 2026-12-13, after komoot and
+   AllTrails): one card in front, the next peeking in from the right; swiping
+   snaps card by card and selects that place on the map. */
+.swd-poi-row {
+  position: absolute;
+  right: 0;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: 600;
+  display: flex;
+  gap: 8px;
+  padding: 4px 12px 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 12px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  animation: swd-locator-sheet-in var(--sw-dur-slow) var(--sw-ease) both;
+}
+.swd-poi-row::-webkit-scrollbar { display: none; }
+.swd-poi-card {
+  display: flex;
+  flex: none;
+  width: min(20rem, calc(100% - 40px));
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--sw-line);
+  border-radius: var(--sw-radius);
+  background: var(--sw-surface);
+  box-shadow: var(--sw-shadow-float);
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+.swd-poi-card[aria-current="true"] { cursor: default; }
+.swd-poi-tile {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--poi-color);
+  color: #fff;
+}
+.swd-poi-tile svg { width: 28px; height: 28px; fill: currentColor; fill-rule: evenodd; }
+.swd-poi-go {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sw-teal);
+  color: #fff;
+  transition: transform var(--sw-dur-fast) var(--sw-ease);
+}
+.swd-poi-go:active { transform: scale(.94); }
+@media (min-width: 640px) {
+  .swd-poi-card { width: 20rem; }
+}
 @keyframes swd-locator-sheet-in {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .swd-locator-sheet,
+  .swd-poi-row,
   .swd-poi.is-entering .swd-poi-disc { animation: none; }
+  .swd-poi-go { transition: none; }
   .swd-poi-disc { transition: none; }
 }
 
@@ -468,6 +531,8 @@
   --map-poi-parking-ink: #1F5FC4;
   --map-poi-cafe: #F29A2E;
   --map-poi-cafe-ink: #B5660F;
+  --map-poi-restaurant: #E06A2C;
+  --map-poi-restaurant-ink: #A84716;
   --map-poi-bar: #B05CD6;
   --map-poi-bar-ink: #8B3DB0;
   --map-poi-surf: #14A3C7;

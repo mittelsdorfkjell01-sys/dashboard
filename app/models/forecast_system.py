@@ -22,7 +22,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, TimestampMixin
+from app.db.base import Base, TimestampMixin, OPS_SCHEMA, RESEARCH_SCHEMA
 
 
 class ForecastProvider(Base, TimestampMixin):
@@ -171,6 +171,7 @@ class SpotGeoShadowProfile(Base, TimestampMixin):
             name="ck_geo_shadow_status",
         ),
         Index("ix_geo_shadow_active", "spot_id", "active_shadow"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -181,7 +182,7 @@ class SpotGeoShadowSector(Base, TimestampMixin):
     )
     shadow_profile_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("spot_geo_shadow_profiles.id", ondelete="CASCADE"),
+        ForeignKey("research.spot_geo_shadow_profiles.id", ondelete="CASCADE"),
         nullable=False,
     )
     sector_index: Mapped[int] = mapped_column(Integer, nullable=False)
@@ -201,6 +202,7 @@ class SpotGeoShadowSector(Base, TimestampMixin):
             name="ck_geo_shadow_sector_status",
         ),
         Index("ix_geo_shadow_sector_profile", "shadow_profile_id", "sector_index"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -231,6 +233,7 @@ class ForecastModelRun(Base, TimestampMixin):
             name="ck_forecast_model_run_status",
         ),
         Index("ix_forecast_model_run_latest", "provider_key", "model_key", "run_at"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -369,4 +372,5 @@ class ForecastProcessingJob(Base, TimestampMixin):
                 "status IN ('succeeded','failed','superseded') AND finished_at IS NOT NULL"
             ),
         ),
+        {"schema": OPS_SCHEMA},
     )

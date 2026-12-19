@@ -87,26 +87,23 @@ test("hero search remains fully visible when opened after scrolling", async ({ p
   const sentinelBox = await page.locator("[data-landing-header-sentinel]").boundingBox();
   expect(sentinelBox).not.toBeNull();
   await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 120));
-  await page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" }).click();
+  await page.locator("#landing-search").getByRole("button", { name: "Spot, Region, Land oder Ort" }).click();
 
-  const stack = page.getByTestId("desktop-search-stack");
-  const panel = page.getByTestId("desktop-search-panel");
-  await expect(stack).toBeVisible();
+  // The panel grows out of the bar (same top edge) and stays on screen.
+  const panel = page.getByTestId("search-panel");
   await expect(panel).toBeVisible();
-  await expect(page.getByRole("combobox", { name: "Region oder Spot suchen" })).toBeFocused();
+  await expect(page.getByRole("combobox", { name: "Spot, Region, Land oder Ort" })).toBeFocused();
+  await expect(page.getByRole("tab", { name: "Spot suchen" })).toHaveAttribute("aria-selected", "true");
 
-  const box = await stack.boundingBox();
-  const panelBox = await panel.boundingBox();
   const viewport = page.viewportSize();
-  expect(box).not.toBeNull();
-  expect(panelBox).not.toBeNull();
   expect(viewport).not.toBeNull();
-  expect(box!.y).toBeGreaterThanOrEqual(23);
-  expect(panelBox!.y).toBeGreaterThanOrEqual(box!.y + 56 + 11);
-  expect(panelBox!.y + panelBox!.height).toBeLessThanOrEqual(viewport!.height - 23);
+  await expect.poll(async () => {
+    const box = await panel.boundingBox();
+    return box ? box.y >= 0 && box.y + box.height <= viewport!.height : false;
+  }).toBe(true);
 });
 
-test("mobile search contains focus and returns it to its trigger", async ({ page }, testInfo) => {
+test("mobile search closes on Escape and returns focus to its trigger", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes("mobile"), "Mobile search uses the full-screen sheet");
 
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
@@ -126,13 +123,11 @@ test("mobile search contains focus and returns it to its trigger", async ({ page
   await trigger.click();
 
   const dialog = page.getByRole("dialog", { name: "Suche" });
-  const close = dialog.getByRole("button", { name: "Schließen" });
-  await expect(close).toBeFocused();
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("tab", { name: "Spot suchen" })).toBeVisible();
 
-  await page.keyboard.press("Shift+Tab");
-  await expect(dialog.getByRole("button", { name: "Suchen", exact: true })).toBeFocused();
-
-  await close.click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("search-panel-root")).toHaveCount(0);
   await expect(trigger).toBeFocused();
 });
 
@@ -188,7 +183,7 @@ test("desktop hero search folds into the header pill", async ({ page }, testInfo
   });
 
   await page.goto("/");
-  const heroTrigger = page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" });
+  const heroTrigger = page.locator("#landing-search").getByRole("button", { name: "Spot, Region, Land oder Ort" });
   await expect(heroTrigger).toBeVisible();
   const sentinelBox = await page.locator("[data-landing-header-sentinel]").boundingBox();
   expect(sentinelBox).not.toBeNull();

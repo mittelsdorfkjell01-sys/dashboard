@@ -1,4 +1,6 @@
-from sqlalchemy import inspect, text
+from sqlalchemy import text
+
+from tests.schema_inspect import inspect
 
 from app.db.schema import EXPECTED_DB_REVISION
 
@@ -69,7 +71,11 @@ def test_alembic_version_column_fits_current_revision(db):
 
 def test_all_tables_created(db):
     inspector = inspect(db.get_bind())
-    tables = set(inspector.get_table_names())
+    tables = {
+        table
+        for schema in (None, "research", "ops")
+        for table in inspector.get_table_names(schema=schema)
+    }
     assert EXPECTED_TABLES.issubset(tables)
 
 

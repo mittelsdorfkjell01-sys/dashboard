@@ -13,6 +13,7 @@ import WeatherGlyph, { weatherLabel } from "./WeatherGlyph";
 import { t } from "i18next";
 import { intlLocale } from "../../../lib/i18n/locale";
 import { dateTimeFormat } from "../../../lib/intlFormat";
+import { useSummaryDay } from "./useSummaryDay";
 
 // Celestial-body colours — the only chroma on the sky arc besides the glow:
 // the warm/cool of sun vs moon, one tone per theme (daten-theme.css).
@@ -31,21 +32,11 @@ const MOON_GLOW = "var(--sw-sky-moon-glow)";
  * celestial body's glow; everything else is quiet grey hairlines.
  */
 export default function TodaySummary({ forecast, focus = "wind" }: { forecast: NormalizedForecastSeries; focus?: DatenFocus }) {
-  const { selectedForecast, selectedAtUtc, setSelectedAtUtc, windUnit } = useSpotDataScope();
+  const { selectedAtUtc, setSelectedAtUtc, windUnit } = useSpotDataScope();
   const units = useOptionalUnits();
 
-  // Resolve to a day that actually carries hourly values — the shared selection
-  // can land on a trend day (no hours), which would blank the readouts.
-  const day = useMemo<NormalizedForecastDay | null>(() => {
-    const hourly = forecast.days.filter((d) => spotForecastDayHours(d).length >= 2);
-    const date = selectedForecast?.localDate;
-    return (
-      hourly.find((d) => (d.local_date ?? d.date) === date) ??
-      hourly.find((d) => d.hours.some((h) => h.utcKey === selectedAtUtc)) ??
-      hourly[0] ??
-      null
-    );
-  }, [forecast.days, selectedForecast?.localDate, selectedAtUtc]);
+  // Resolve to a day that actually carries hourly values (see useSummaryDay).
+  const day = useSummaryDay(forecast);
 
   const [prevDay, nextDay] = useMemo<[NormalizedForecastDay | null, NormalizedForecastDay | null]>(() => {
     if (!day) return [null, null];
@@ -416,6 +407,14 @@ function SkyArc({
 
 // ── Day wind band ────────────────────────────────────────────────────────────
 
+/** The wind's scale colour at 25 %, for the gust veil behind a day-band bar. */
+function windVeil(kts: number): string {
+  const hex = windColor(kts);
+  const match = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(hex);
+  if (!match) return hex;
+  return `rgba(${parseInt(match[1], 16)}, ${parseInt(match[2], 16)}, ${parseInt(match[3], 16)}, 0.25)`;
+}
+
 /**
  * The day's wind as one bar per hour in the wind-scale colours, laid over a
  * faint band for daylight (chosen 2026-11-24, "Tagesband mit Licht"). The
@@ -515,17 +514,33 @@ function DayWindBand({
             style={{ left: `${rise}%`, width: `${set - rise}%` }}
           />
         )}
-        <div className="absolute inset-0 grid items-end gap-[3px]" style={{ gridTemplateColumns: `repeat(${hours.length}, minmax(0, 1fr))` }} aria-hidden="true">
-          {hours.map((h, i) => (
-            <span
-              key={h.utcKey}
-              className="rounded-t-[3px] transition-[height] duration-base ease-brand motion-reduce:transition-none"
-              style={{
-                height: `${Math.max(2, (winds[i] / scaleMax) * 100)}%`,
-                background: barColor(i),
-              }}
-            />
-          ))}
+        <div className="absolute inset-0 grid gap-[3px]" style={{ gridTemplateColumns: `repeat(${hours.length}, minmax(0, 1fr))`, gridTemplateRows: "minmax(0, 1fr)" }} aria-hidden="true">
+          {hours.map((h, i) => {
+            // Gust (2026-12-18, Variante 4 "Schleier"): the wind bar stretched
+            // up to the gust in its own colour at a quarter strength, behind
+            // the wind bar on the same scale.
+            const gustPct = !waveFocus && h.wind != null && h.gust != null && h.gust > h.wind
+              ? Math.min(100, (h.gust / scaleMax) * 100)
+              : null;
+            return (
+              <span key={h.utcKey} className="relative">
+                {gustPct != null && (
+                  <span
+                    data-day-gust
+                    className="absolute inset-x-0 bottom-0 rounded-t-[3px] transition-[height] duration-base ease-brand motion-reduce:transition-none"
+                    style={{ height: `${gustPct}%`, background: windVeil(h.wind as number) }}
+                  />
+                )}
+                <span
+                  className="absolute inset-x-0 bottom-0 rounded-t-[3px] transition-[height] duration-base ease-brand motion-reduce:transition-none"
+                  style={{
+                    height: `${Math.max(2, (winds[i] / scaleMax) * 100)}%`,
+                    background: barColor(i),
+                  }}
+                />
+              </span>
+            );
+          })}
         </div>
         {/* The selection ring glides from bar to bar and takes the new bar's
             height, instead of jumping (2026-11-25). Position = i columns plus

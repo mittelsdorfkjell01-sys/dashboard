@@ -31,7 +31,7 @@ const overlaps = (a: Box, b: Box) =>
 
 /**
  * Greedy placement in priority order: the selected pin, then category
- * (surf school → parking → camping → café → bar), then distance from the spot.
+ * (surf school → parking → camping → restaurant → café → bar), then distance from the spot.
  * A pin that would touch one already placed — or the spot pin, or the rider's
  * own position — is left out rather than stacked; a name is dropped before
  * its pin. Pure, so it can be tested without a map.

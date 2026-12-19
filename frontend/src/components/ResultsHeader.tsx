@@ -7,7 +7,7 @@ import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { t } from "i18next";
 
 const SearchBar = lazy(() => import("./SearchBar"));
-const MobileSearchSheet = lazy(() => import("./MobileSearchSheet"));
+const SearchPanel = lazy(() => import("./search/SearchPanel"));
 
 /**
  * Header for the search results page: logo left, search pill centred, account
@@ -74,7 +74,7 @@ export default function ResultsHeader() {
     </header>
     {mobileSearchLoaded && (
       <Suspense fallback={null}>
-        <MobileSearchSheet
+        <SearchPanel
           open={mobileSearchOpen}
           onClose={() => setMobileSearchOpen(false)}
           returnFocusRef={mobileSearchTriggerRef}

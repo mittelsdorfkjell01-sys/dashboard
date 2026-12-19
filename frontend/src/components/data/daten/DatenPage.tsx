@@ -14,6 +14,7 @@ import { EmptyState } from "../../AsyncStates";
 import "./daten-theme.css";
 import MeteoChart, { MeteoChartSkeleton } from "./MeteoChart";
 import TodaySummary, { TodaySummarySkeleton } from "./TodaySummary";
+import DaySideColumn from "./DaySideColumn";
 import ForecastDayStrip, { ForecastDayStripSkeleton } from "./ForecastDayStrip";
 import { SPOT_FOCUS_ZOOM } from "../../../weather-map/camera";
 import { windMapHref } from "../../../weather-map/fieldUrlState";
@@ -105,7 +106,6 @@ export default function DatenPage({
                   tab out for the sea instead (2026-11-25). */}
               {hasMarineWater && (
                 <Segmented
-                  size="sm"
                   className="shrink-0"
                   label={t("data.layoutFor")}
                   value={focus}
@@ -189,11 +189,18 @@ export default function DatenPage({
               (The 10-day confidence list that sat beside it was removed on
               2026-11-24 — the day strip above already covers the ten days.) */}
           {(hasForecast || forecastLoading) && (
-            <section aria-label={t("data.daySummary")} className="mt-6 max-w-[900px]">
+            <section aria-label={t("data.daySummary")} className="mt-6 lg:grid lg:grid-cols-[minmax(0,900px)_minmax(0,1fr)] lg:gap-12">
               {hasForecast ? (
                 <div className="swd-fade-in"><TodaySummary forecast={forecast!} focus={focus} /></div>
               ) : (
                 <TodaySummarySkeleton />
+              )}
+              {/* Beside the day on wide screens, under it on phones
+                  (2026-12-18): the day's wind rose and the model spread. */}
+              {hasForecast && (
+                <aside className="swd-fade-in mt-12 max-w-[420px] lg:mt-0">
+                  <DaySideColumn forecast={forecast!} />
+                </aside>
               )}
             </section>
           )}

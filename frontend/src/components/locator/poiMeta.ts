@@ -2,9 +2,9 @@ import type { MapPoi, MapPoiCategory } from "../../lib/api";
 import { currentLocale, pick } from "../../lib/i18n/locale";
 
 /**
- * One entry per OpenStreetMap category the spot map draws. `minZoom` staggers
- * them like Apple Maps does: what a rider needs first on arrival (the surf
- * school, a place to park) appears before the cafés and bars. Zooms are in
+ * One entry per OpenStreetMap category the spot map draws. Every category
+ * appears together with the parking, the surf school included (user decision
+ * 2026-12-13). Zooms are in
  * MapLibre's 512px convention (one less than the old Leaflet map's numbers).
  */
 export const POI_META: Record<MapPoiCategory, {
@@ -12,11 +12,16 @@ export const POI_META: Record<MapPoiCategory, {
   /** Lower draws first when two pins compete for the same place. */
   priority: number;
   minZoom: number;
+  /** Filled shape of the glyph, 20×20. */
   path: string;
+  /** Optional line drawn on top (1.8 wide, round), e.g. the surf school's wave. */
+  stroke?: string;
 }> = {
   surf_school: {
-    get label() { return pick("Surfschule", "Surf school"); }, priority: 0, minZoom: 13.5,
-    path: "M10.6 3.2c2.9 0 5.2 1.7 6.2 4.2-1.7-.9-3.6-1-5.2.2-1 .7-1.6 1.7-1.9 2.8H7.5c.4-4 1.6-7.2 3.1-7.2ZM2 13c1.6 0 2.4-1.2 4-1.2s2.4 1.2 4 1.2 2.4-1.2 4-1.2 2.4 1.2 4 1.2v2.2c-1.6 0-2.4-1.2-4-1.2s-2.4 1.2-4 1.2-2.4-1.2-4-1.2-2.4 1.2-4 1.2V13Z",
+    get label() { return pick("Surfschule", "Surf school"); }, priority: 0, minZoom: 14,
+    // Mortarboard over one calm wave line (Welle 1, 2026-12-13).
+    path: "M10 2.6 1.6 6.6 10 10.6l6.2-2.95v3.15h1.5V6.6L10 2.6ZM5.2 8.9v2.3c0 1.25 2.15 2.2 4.8 2.2s4.8-.95 4.8-2.2V8.9L10 11.2 5.2 8.9Z",
+    stroke: "M2.4 16.6q1.9-2.1 3.8 0t3.8 0t3.8 0t3.8 0",
   },
   parking: {
     get label() { return pick("Parkplatz", "Parking"); }, priority: 1, minZoom: 14,
@@ -26,15 +31,28 @@ export const POI_META: Record<MapPoiCategory, {
     get label() { return pick("Campingplatz", "Campsite"); }, priority: 2, minZoom: 14,
     path: "M10 2.8 18.2 17H1.8L10 2.8Zm0 7.4L7 17h6l-3-6.8Z",
   },
+  restaurant: {
+    get label() { return pick("Restaurant", "Restaurant"); }, priority: 3, minZoom: 14,
+    path: "M4 2.5h1.1v4.3H6V2.5h1.1v4.3H8V2.5h1.1v5.2a2.2 2.2 0 0 1-1.9 2.2v7.6H5.9V9.9A2.2 2.2 0 0 1 4 7.7V2.5Zm11.5 0v15h-1.4v-6h-1.8v-4c0-2.9 1.3-4.6 3.2-5Z",
+  },
   cafe: {
-    get label() { return pick("Café", "Café"); }, priority: 3, minZoom: 14.5,
+    get label() { return pick("Café", "Café"); }, priority: 4, minZoom: 14,
     path: "M3.8 5.5h9.4V10a4.7 4.7 0 0 1-9.4 0V5.5Zm9.4 1.3h1.1a2.5 2.5 0 0 1 0 5h-1.5c.2-.5.3-1 .4-1.6h1.1a.9.9 0 0 0 0-1.8h-1.1V6.8ZM2.8 16h12.4v1.8H2.8V16Z",
   },
   bar: {
-    get label() { return pick("Bar", "Bar"); }, priority: 4, minZoom: 15,
+    get label() { return pick("Bar", "Bar"); }, priority: 5, minZoom: 14,
     path: "M3.2 3.8h13.6L11.1 10.7V15h2.3v1.9H6.6V15h2.3v-4.3L3.2 3.8Z",
   },
 };
+
+/** The glyph's inner SVG markup, for map pins and cards alike. */
+export function poiGlyphSvg(category: MapPoiCategory): string {
+  const { path, stroke } = POI_META[category];
+  const line = stroke
+    ? `<path d="${stroke}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`
+    : "";
+  return `<svg viewBox="0 0 20 20" focusable="false"><path d="${path}"/>${line}</svg>`;
+}
 
 /** POIs are fetched once the closest category could appear. */
 export const POI_LOAD_ZOOM = Math.min(...Object.values(POI_META).map((meta) => meta.minZoom));

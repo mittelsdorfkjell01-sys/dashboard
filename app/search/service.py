@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, undefer
+from sqlalchemy.orm import Session
 
 from app.scoring import Scorer, default_scorer, distance_decay_d0
 from app.scoring.context import primary_sport
@@ -310,7 +310,7 @@ def query_portfolio(
 
     profile = _with_sport(profile, sport)
     # Scoring reads every spot's climatology week: load it in this query.
-    stmt = select(Spot).where(Spot.status == PUBLISHED).options(undefer(Spot.climatology))
+    stmt = select(Spot).where(Spot.status == PUBLISHED)
     if sport:
         stmt = stmt.where(Spot.sports.any(sport))
     spots = list(db.scalars(stmt).all())
@@ -399,7 +399,6 @@ def _area_spots(area: dict, db: Session, sport: str | None) -> list:
         stmt = (
             select(Spot)
             .where(Spot.region_id == area["region_id"], Spot.status == PUBLISHED)
-            .options(undefer(Spot.climatology))
         )
         if sport:
             stmt = stmt.where(Spot.sports.any(sport))
@@ -429,10 +428,79 @@ def catalog_spots(db: Session, sport: str | None) -> list:
     from app.public_catalog import PUBLISHED
 
     # Scoring reads every spot's climatology week: load it in this query.
-    stmt = select(Spot).where(Spot.status == PUBLISHED).options(undefer(Spot.climatology))
+    stmt = select(Spot).where(Spot.status == PUBLISHED)
     if sport:
         stmt = stmt.where(Spot.sports.any(sport))
     return list(db.scalars(stmt).all())
+
+
+def _rank_window(
+    db: Session,
+    *,
+    sport: str | None,
+    profile: dict | None,
+    window: dict | None,
+    region_id: Any,
+    limit: int | None,
+) -> list[dict]:
+    """Coverage-first window ranking of published spots, prefiltered in SQL.
+
+    Same result as ``rank_by_timewindow`` over the catalogue (or a region):
+    SQL orders the precomputed season index and returns only the top rows;
+    coverage/intensity and the final order are then computed exactly as before.
+    Spots whose index row is missing or stale are scored from the histograms.
+    """
+    from app.models import Spot
+    from app.scoring.season_index import rank_window_candidates
+    from app.search.timewindow import spot_week_scores, window_weeks
+
+    weeks = window_weeks(window)
+    scored, fallback = rank_window_candidates(
+        db, sport=sport, profile=profile, weeks=weeks, region_id=region_id, limit=limit
+    )
+    ids = [spot_id for spot_id, _ in scored] + list(fallback)
+    spots = {
+        spot.id: spot
+        for spot in db.scalars(select(Spot).where(Spot.id.in_(ids))).all()
+    } if ids else {}
+    params_by_sport: dict[str, dict] = {}
+
+    def params_for(spot: Any) -> dict | None:
+        sp = sport or primary_sport(spot)
+        if sp is None:
+            return None
+        if sp not in params_by_sport:
+            params_by_sport[sp] = get_params(sp, db)
+        return params_by_sport[sp]
+
+    ranked: list[dict] = []
+
+    def add(spot: Any, scores: list[float]) -> None:
+        params = params_for(spot)
+        threshold = params["week_good_threshold"] if params else WEEK_GOOD_THRESHOLD
+        cov, inten = coverage_intensity(scores, weeks, threshold)
+        ranked.append(
+            {"spot": spot, "coverage": round(cov, 4), "intensity": round(inten, 4)}
+        )
+
+    for spot_id, curve in scored:
+        spot = spots.get(spot_id)
+        if spot is None:
+            continue
+        if curve is None or (sport or primary_sport(spot)) is None:
+            add(spot, [0.0] * N_WEEKS)
+        else:
+            add(spot, [0.0 if v is None else v for v in curve])
+    for spot_id in fallback:
+        spot = spots.get(spot_id)
+        if spot is None:
+            continue
+        sp = sport or primary_sport(spot)
+        add(spot, spot_week_scores(spot, sp, profile, params_for(spot), db))
+    ranked.sort(
+        key=lambda r: (-r["coverage"], -r["intensity"], getattr(r["spot"], "name", ""))
+    )
+    return ranked[:limit] if limit else ranked
 
 
 def best_spots_in_region(
@@ -445,10 +513,10 @@ def best_spots_in_region(
     limit: int | None = None,
 ) -> dict:
     """Region → spot zoom: rank a region's spots over a time window (coverage)."""
-    from app.search.timewindow import rank_by_timewindow
-
-    spots = _area_spots({"region_id": region_id}, db, sport)
-    ranked = rank_by_timewindow(spots, window, sport, _with_sport(profile, sport), db=db)
+    ranked = _rank_window(
+        db, sport=sport, profile=_with_sport(profile, sport), window=window,
+        region_id=region_id, limit=limit,
+    )
     out = [_timewindow_brief(r) for r in ranked]
     return {"region_id": str(region_id), "sport": sport, "window": window,
             "spots": out[:limit] if limit else out}
@@ -463,10 +531,10 @@ def best_spots_open_place(
     limit: int | None = None,
 ) -> dict:
     """Open *place*: rank the whole catalogue (Europe) over a time window."""
-    from app.search.timewindow import rank_by_timewindow
-
-    spots = catalog_spots(db, sport)
-    ranked = rank_by_timewindow(spots, window, sport, _with_sport(profile, sport), db=db)
+    ranked = _rank_window(
+        db, sport=sport, profile=_with_sport(profile, sport), window=window,
+        region_id=None, limit=limit,
+    )
     out = [_timewindow_brief(r) for r in ranked]
     return {"scope": "europe", "sport": sport, "window": window,
             "spots": out[:limit] if limit else out}
@@ -481,27 +549,32 @@ def best_regions_for_window(
     limit: int | None = None,
 ) -> dict:
     """Rank regions over a time window by coverage of their *best* spot."""
-    from sqlalchemy.orm import selectinload
-
     from app.scoring.region import region_score_series
+    from app.scoring.season_index import region_window_series
     from app.search.timewindow import coverage_intensity, window_weeks
     from app.scoring.params import WEEK_GOOD_THRESHOLD, get_params
-    from app.models import Region
+    from app.models import Region, Spot
     from app.public_catalog import PUBLISHED
 
     weeks = window_weeks(window)
     thr = get_params(sport, db)["week_good_threshold"] if sport else WEEK_GOOD_THRESHOLD
 
     ranked = []
-    # Eager-load spots so the per-region loop isn't an N+1 of lazy loads.
-    regions = db.scalars(
-        select(Region)
-        .where(Region.status == PUBLISHED)
-        .options(selectinload(Region.spots))
-    ).all()
+    # The best spot's curve per region and week, aggregated in SQL from the
+    # season index. Spots without a fresh index row are added from their
+    # histograms (region_score_series = the same max over spot curves).
+    series_by_region, fallback = region_window_series(db, sport=sport, profile=profile)
+    fallback_spots: dict[Any, list] = {}
+    fallback_ids = [spot_id for ids in fallback.values() for spot_id in ids]
+    if fallback_ids:
+        for spot in db.scalars(select(Spot).where(Spot.id.in_(fallback_ids))).all():
+            fallback_spots.setdefault(spot.region_id, []).append(spot)
+    regions = db.scalars(select(Region).where(Region.status == PUBLISHED)).all()
     for region in regions:
-        public_spots = [s for s in region.spots if s.status == PUBLISHED]
-        series = region_score_series(public_spots, sport, profile, db)
+        series = list(series_by_region.get(region.id, [0.0] * N_WEEKS))
+        if region.id in fallback_spots:
+            extra = region_score_series(fallback_spots[region.id], sport, profile, db)
+            series = [max(a, b) for a, b in zip(series, extra)]
         cov, inten = coverage_intensity(series, weeks, thr)
         ranked.append(
             {**_region_brief(region), "coverage": round(cov, 4),

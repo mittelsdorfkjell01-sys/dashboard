@@ -39,6 +39,13 @@ def _ensure_version_table_capacity(connection) -> None:
     ).create(connection)
 
 
+def _include_name(name, type_, parent_names) -> bool:
+    """Autogenerate compares only the app's schemas (not PostGIS extras)."""
+    if type_ == "schema":
+        return name in (None, "public", "research", "ops")
+    return True
+
+
 def run_migrations_offline() -> None:
     url = config.get_main_option("sqlalchemy.url")
     context.configure(
@@ -65,6 +72,8 @@ def run_migrations_online() -> None:
             connection=connection,
             target_metadata=target_metadata,
             compare_type=True,
+            include_schemas=True,
+            include_name=_include_name,
         )
         with context.begin_transaction():
             context.run_migrations()

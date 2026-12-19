@@ -77,12 +77,13 @@ test("the wind opens as field and particles, a bare time slider and no legend", 
 test("Ebenen draws the wind as particles OR arrows, never both", async ({ page }) => {
   await open(page, "mode=wind&lat=54&lon=10&z=9");
   await page.getByRole("button", { name: "Ebenen" }).click();
-  const particles = page.getByRole("radio", { name: "Partikel" });
-  const arrows = page.getByRole("radio", { name: "Pfeile" });
-  await expect(particles).toHaveAttribute("aria-checked", "true");
+  const display = page.getByRole("group", { name: "Wind zeichnen als" });
+  const particles = display.getByRole("button", { name: "Partikel" });
+  const arrows = display.getByRole("button", { name: "Pfeile" });
+  await expect(particles).toHaveAttribute("aria-pressed", "true");
   await arrows.click();
-  await expect(arrows).toHaveAttribute("aria-checked", "true");
-  await expect(particles).toHaveAttribute("aria-checked", "false");
+  await expect(arrows).toHaveAttribute("aria-pressed", "true");
+  await expect(particles).toHaveAttribute("aria-pressed", "false");
   await page.keyboard.press("Escape");
   await page.waitForTimeout(500);
   await shot(page, "wind-arrows");
@@ -250,16 +251,16 @@ test("Ebenen switches Karte and Luftbild and turns either into a globe", async (
   const main = page.locator("main.swd-pm");
   // The ground choice is there on the spot map too, not only for the weather.
   await page.getByRole("button", { name: "Ebenen" }).click();
-  const ground = page.getByRole("radiogroup", { name: "Grundkarte" });
-  await expect(ground.getByRole("radio", { name: "Karte" })).toHaveAttribute("aria-checked", "true");
+  const ground = page.getByRole("group", { name: "Grundkarte" });
+  await expect(ground.getByRole("button", { name: "Karte" })).toHaveAttribute("aria-pressed", "true");
   await expect(main).toHaveClass(/is-ground-map/);
-  await ground.getByRole("radio", { name: "Luftbild" }).click();
+  await ground.getByRole("button", { name: "Luftbild" }).click();
   await expect(main).toHaveClass(/is-ground-satellite/);
   await expect(page.locator(".swd-pm-pop")).toContainText("Esri");
   await page.getByRole("checkbox", { name: "Globus" }).check({ force: true });
   await expect(main).toHaveClass(/is-globe/);
   await expect.poll(() => page.evaluate(() => Number(new URL(location.href).searchParams.get("z")))).toBeLessThan(4);
-  await ground.getByRole("radio", { name: "Karte" }).click();
+  await ground.getByRole("button", { name: "Karte" }).click();
   await expect(main).toHaveClass(/is-ground-map/);
   await expect(main).toHaveClass(/is-globe/);
   await page.getByRole("checkbox", { name: "Globus" }).uncheck({ force: true });
