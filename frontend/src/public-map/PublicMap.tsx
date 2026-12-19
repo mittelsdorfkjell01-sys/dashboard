@@ -7,14 +7,12 @@ import Header from "../components/Header";
 import { useRegions, useSpotForecast, useSpots } from "../lib/hooks";
 import { useMapBack } from "../lib/mapBack";
 import { spotPath } from "../lib/spotRoutes";
-import { sortViewportSpots } from "../lib/publicMap";
 import { countryName } from "../lib/flags";
-import { ChevronLeftIcon, ListIcon } from "../lib/icons";
+import { ChevronLeftIcon } from "../lib/icons";
 import type { Spot } from "../lib/types";
 import type { WhereSelection } from "../lib/searchSubmit";
 import { usePrefs } from "../context/PrefsContext";
 import { useSpotOriginsMixed } from "../context/SpotOriginContext";
-import { windValue, WIND_UNIT_SUFFIX, waveValue, WAVE_UNIT_SUFFIX } from "../lib/units";
 import { FieldSource } from "../weather-map/FieldSource";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import type { FieldViewportBounds } from "../weather-map/contracts";
@@ -34,9 +32,10 @@ import ModeSwitch from "./ModeSwitch";
 import Segmented from "../components/ui/Segmented";
 import { SwitchTrack } from "../components/ui/Switch";
 import SpotBar from "./SpotBar";
-import { spotValue } from "./spotValue";
 import SpotKeyList from "./SpotKeyList";
-import { clusterCamera, installSpotLayers, spotMarkAt, updateSpotLayers, type SpotLayerState, type SpotMark } from "./spotLayers";
+import { clusterLeaves, heldMarks, installSpotLayers, showSpotNames, spotMarkAt, updateSpotLayers, whenSpotsDrawn, whenSpotsReady, type SpotLayerState, type SpotMark } from "./spotLayers";
+import { ClusterBloom } from "./clusterBloom";
+import { clusterFocus, houseEase } from "./clusterFocus";
 import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_FONT } from "./spotImages";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
 import MapPins from "./MapPins";
@@ -142,13 +141,13 @@ function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean
  * first visit to the wave map.
  */
 export default function PublicMap({ embedded, onSpotSelect }: {
-  /** Docked inside a page (results, region, landing): starts on Spots with
-   *  the mode switch (2026-12-02, before Spots only), no back button or
-   *  search, and it never writes the URL. Without a camera it frames the
-   *  whole catalogue (the landing page). `spotsOnly` (the landing page since
-   *  2026-12-06) keeps it on Spots and hides the mode switch. `minimal`
-   *  (results page, 2026-12-06) is Spots only too and also drops the list and
-   *  layer glyphs and the spot bar: the page shows the chosen spot itself,
+  /** Docked inside a page (results, region, landing): Spots only, with no
+   *  mode switch (2026-12-04, user decision; 2026-12-02 to 12-03 it offered
+   *  all three), no back button or search, and it never writes the URL.
+   *  Without a camera it frames the whole catalogue (the landing page).
+   *  `spotsOnly` (the landing page, 2026-12-06) is accepted but implied by
+   *  docking itself. `minimal` (results page, 2026-12-06) also drops the
+   *  layer glyph and the spot bar: the page shows the chosen spot itself,
    *  through `onSpotSelect`. */
   embedded?: { center?: [number, number]; zoom?: number; spotsOnly?: boolean; minimal?: boolean };
   /** The spot chosen on the map (null once cleared), for a page that shows
@@ -187,12 +186,14 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     })()
     : parseFieldUrlState(window.location.search));
   // Which tabs the map offers: from a spot's Daten tab Wind and Wellen only
-  // (`toggle=0`). Landing, results and embedded maps offer all three since
-  // 2026-12-02; `only=spots` (2026-11-28 to 2026-12-01) is still honoured for
-  // links shared in that time.
+  // (`toggle=0`). A map docked in a page (landing, results, region) is a spot
+  // overview with no tabs (2026-12-04, user decision; 2026-12-02 to 12-03 it
+  // offered all three); the full-screen /map keeps Spots, Wind and Wellen.
+  // `only=spots` (2026-11-28 to 2026-12-01) is still honoured for links
+  // shared in that time.
   const weatherOnly = urlQuery.get("toggle") === "0";
   const minimal = Boolean(embedded?.minimal);
-  const spotsOnly = minimal || Boolean(embedded?.spotsOnly) || urlQuery.get("only") === "spots";
+  const spotsOnly = Boolean(embedded) || urlQuery.get("only") === "spots";
   if (spotsOnly) initialUrl.current.mode = "spots";
   const hasUrlCamera = useRef(embedded ? Boolean(embedded.center) : urlQuery.has("lat"));
   const initialSpot = useRef(urlQuery.get("spot") ?? undefined);
@@ -215,6 +216,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   // --- map ------------------------------------------------------------------
   const groundRef = useRef<HTMLDivElement>(null);
   const maskRef = useRef<HTMLDivElement>(null);
+  const bloomRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
   const [viewport, setViewport] = useState<{ center: [number, number]; bounds: FieldViewportBounds }>();
@@ -428,7 +430,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }, []);
 
   // --- field tiles ------------------------------------------------------------
-  const [tiles, setTiles] = useState<DecodedFieldTile[]>([]);
   const tilesRef = useRef<DecodedFieldTile[]>([]);
   const requestRef = useRef<AbortController | null>(null);
   const paintRef = useRef<() => void>(() => undefined);
@@ -475,7 +476,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       .then((loaded) => {
         if (controller.signal.aborted) return;
         tilesRef.current = loaded;
-        setTiles(loaded);
         paintRef.current();
         transitionRef.current = "smooth";
         setMapError(null);
@@ -554,7 +554,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
 
   // --- selection --------------------------------------------------------------
   const [selection, setSelection] = useState<Selection | null>(() => (initialSpot.current ? { kind: "spot", id: initialSpot.current } : null));
-  const [listOpen, setListOpen] = useState(false);
   const [layersOpen, setLayersOpen] = useState(false);
   const selectedSpot = selection?.kind === "spot" ? spots.find((spot) => spot.id === selection.id) ?? null : null;
   const onSpotSelectRef = useRef(onSpotSelect);
@@ -644,32 +643,121 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     if (map) showCoastline(map, mode !== "spots", mode === "wind");
   }, [map, mode]);
 
+  // --- group bloom (2026-12-04) ------------------------------------------------------
+  // A tap on a group flies in until its spots stand apart; meanwhile the group
+  // stays one disc, then the spots travel out of it (clusterBloom.ts). Names
+  // keep out of the way while the camera moves on its own and fade back after.
+  const bloomRun = useRef(0);
+  const bloomer = useRef<ClusterBloom | null>(null);
+  useEffect(() => {
+    if (!map || !bloomRef.current) return;
+    const bloom = new ClusterBloom(bloomRef.current, map);
+    bloomer.current = bloom;
+    return () => { bloom.clear(); bloomer.current = null; };
+  }, [map]);
+  const holdSpots = useCallback((held: ReadonlySet<string> | null) => {
+    spotStateRef.current = { ...spotStateRef.current, held };
+    if (map) updateSpotLayers(map, spotStateRef.current, { held: true });
+  }, [map]);
+  /** Ends a running bloom at once: the map shows every spot and name again. */
+  const endBloom = useCallback(() => {
+    bloomRun.current += 1;
+    bloomer.current?.clear();
+    if (spotStateRef.current.held) holdSpots(null);
+    if (map) showSpotNames(map, true);
+  }, [map, holdSpots]);
+  // A hand on the map (drag, pinch, wheel) ends a bloom in progress.
+  useEffect(() => {
+    if (!map) return;
+    const onMoveStart = (event: { originalEvent?: unknown }) => { if (event.originalEvent && bloomRun.current && spotStateRef.current.held) endBloom(); };
+    map.on("movestart", onMoveStart);
+    return () => { map.off("movestart", onMoveStart); };
+  }, [map, endBloom]);
+
   const selectSpot = useCallback((spot: Spot) => {
     setSelection({ kind: "spot", id: spot.id });
-    setListOpen(false);
     if (map && spot.coords) {
-      // A tap on a spot always zooms in to it, as a real flight (2026-11-28,
-      // before a short pan that kept the zoom): out, across and down onto the
-      // spot. Wind/Wellen open the forecast strip, so the spot sits a little higher.
+      endBloom();
+      const center: [number, number] = [spot.coords[1], spot.coords[0]];
+      // A tap on a spot always zooms in to it (2026-11-28). Wind/Wellen open
+      // the forecast strip, so the spot sits a little higher.
       const zoom = Math.max(map.getZoom(), toCanvasZoom(SPOT_FOCUS_ZOOM) + 1);
-      map.flyTo({ center: [spot.coords[1], spot.coords[0]], zoom, duration: reducedMotion() ? 0 : 1400, curve: 1.5, padding: { bottom: minimal ? 0 : mode === "spots" ? 200 : 260, top: 0, left: 0, right: 0 } });
+      const padding = { bottom: minimal ? 0 : mode === "spots" ? 200 : 260, top: 0, left: 0, right: 0 };
+      const duration = reducedMotion() ? 0 : undefined;
+      // Other names step back during the flight and fade in once it lands;
+      // the chosen spot keeps its own (2026-12-04).
+      if (duration !== 0) {
+        showSpotNames(map, false);
+        const run = bloomRun.current;
+        map.once("moveend", () => { if (run === bloomRun.current) showSpotNames(map, true); });
+      }
+      // A spot already in view (typically after a bloom) is reached with the
+      // bloom's own calm curve; a distant one by a real flight out, across and
+      // down (2026-11-28).
+      if (map.getBounds().contains(center)) map.easeTo({ center, zoom, padding, duration: duration ?? 1100, easing: houseEase });
+      else map.flyTo({ center, zoom, padding, duration: duration ?? 1400, curve: 1.5 });
     }
-  }, [map, mode, minimal]);
+  }, [map, mode, minimal, endBloom]);
 
   const zoomToCluster = useCallback(async (mark: Extract<SpotMark, { kind: "cluster" }>) => {
     if (!map) return;
-    // Same flight and the same closest zoom as a tap on one spot (2026-12-06).
-    const maxZoom = Math.max(map.getZoom(), toCanvasZoom(SPOT_FOCUS_ZOOM) + 1);
-    const camera = await clusterCamera(map, mark.clusterId, maxZoom)
-      .catch(() => ({ center: mark.lngLat, zoom: map.getZoom() + 2 }));
-    map.flyTo({ ...camera, duration: reducedMotion() ? 0 : 1400, curve: 1.5 });
-  }, [map]);
+    endBloom();
+    const run = bloomRun.current;
+    const leaves = await clusterLeaves(map, mark.clusterId).catch(() => []);
+    if (run !== bloomRun.current) return;
+    const canvas = map.getCanvas();
+    const focus = clusterFocus({
+      points: leaves.map((leaf) => map.project(leaf.lngLat)),
+      zoom: map.getZoom(),
+      maxZoom: MAX_ZOOM,
+      // As close as a tap on one spot (2026-12-06), all of the group in view.
+      closeZoom: Math.max(map.getZoom(), toCanvasZoom(SPOT_FOCUS_ZOOM) + 1),
+      view: { width: canvas.clientWidth, height: canvas.clientHeight },
+      padding: 64,
+    });
+    const center = leaves.length ? map.unproject([focus.center.x, focus.center.y]) : mark.lngLat;
+    const bloom = bloomer.current;
+    if (reducedMotion() || !bloom || !leaves.length) {
+      map.jumpTo({ center, zoom: focus.zoom });
+      return;
+    }
+    showSpotNames(map, false);
+    const held = new Set(leaves.map((leaf) => leaf.spotId));
+    holdSpots(held);
+    bloom.hold(mark.lngLat, mark.count);
+    // On landing — or after the flight's time, should the camera have had
+    // nowhere to go (a group at the deepest zoom) and never moved.
+    let landed = false;
+    const land = async () => {
+      if (landed || run !== bloomRun.current) return;
+      landed = true;
+      map.off("moveend", land);
+      await whenSpotsReady(map);
+      if (run !== bloomRun.current) return;
+      await bloom.open(heldMarks(map));
+      if (run !== bloomRun.current) return;
+      // Hand the spots back to the map; the overlay stays until the map draws
+      // them and its own short symbol fade has run, so nothing blinks.
+      holdSpots(null);
+      await whenSpotsDrawn(map, held);
+      window.setTimeout(() => {
+        if (run !== bloomRun.current) return;
+        bloom.clear();
+        showSpotNames(map, true);
+      }, 200);
+    };
+    // Listen only after starting: easeTo first stops any running camera
+    // move, and that move's own "moveend" must not count as landing.
+    map.easeTo({ center, zoom: focus.zoom, duration: 700, easing: houseEase });
+    map.on("moveend", land);
+    window.setTimeout(() => void land(), 1000);
+  }, [map, endBloom, holdSpots]);
 
   // --- tap on the map ------------------------------------------------------------
   useEffect(() => {
     if (!map) return;
     const onClick = (event: maplibregl.MapMouseEvent) => {
-      setListOpen(false); setLayersOpen(false);
+      setLayersOpen(false);
       // A tap on a drawn spot or group (2026-12-03: layers, no buttons).
       const mark = spotMarkAt(map, event.point);
       if (mark?.kind === "cluster") { void zoomToCluster(mark); return; }
@@ -752,16 +840,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     );
   };
 
-  const listSpots = useMemo(() => {
-    if (!listOpen || !map) return [];
-    const bounds = map.getBounds();
-    const center = map.getCenter();
-    const inView = spots.filter((spot) => bounds.contains([spot.coords![1], spot.coords![0]]));
-    return sortViewportSpots(inView, [center.lat, center.lng]).slice(0, 40);
-  }, [listOpen, map, spots]);
-
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { setListOpen(false); setLayersOpen(false); } };
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setLayersOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -771,7 +851,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const unavailable = mode !== "spots" && !manifest && manifestState.status !== "loading";
   const weather = mode !== "spots";
   const barOpen = !minimal && mode === "spots" && Boolean(selectedSpot);
-  const wavesTiles = tilesAre(tiles, product) ? tiles : [];
   // Which weather layers are switched on, for tests and debugging: since
   // stage 2 they are layers inside the map, not elements on the page.
   const drawnLayers = (mode === "wind"
@@ -805,6 +884,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         data-layers={drawnLayers}
       />
       <div ref={maskRef} className="swd-pm-mask" aria-hidden="true" />
+      <div ref={bloomRef} className="swd-pm-bloom" aria-hidden="true" />
 
       {map && (
         <SpotKeyList map={map} spots={spots} selectedId={selectedSpot?.id} originsMixed={originsMixed} onSpot={selectSpot} onCluster={(mark) => void zoomToCluster(mark)} />
@@ -821,10 +901,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         <button type="button" className="swd-pm-glyph" aria-label={t("map.myLocation")} aria-pressed={Boolean(user)} onClick={locate}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
         </button>
-        {!minimal && <button type="button" className="swd-pm-glyph" aria-label={t("map.spotsInView")} aria-pressed={listOpen} aria-expanded={listOpen} onClick={() => { setListOpen(!listOpen); setLayersOpen(false); }}>
-          <ListIcon className="text-title" />
-        </button>}
-        {!minimal && <button type="button" className="swd-pm-glyph" aria-label={t("map.layers")} aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => { setLayersOpen(!layersOpen); setListOpen(false); }}>
+        {!minimal && <button type="button" className="swd-pm-glyph" aria-label={t("map.layers")} aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => setLayersOpen(!layersOpen)}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
         </button>}
         {/* Plus/minus (2026-12-02): without them a page-embedded map only
@@ -889,32 +966,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         </section>
       )}
 
-      {listOpen && (
-        <section className="swd-pm-pop is-list" data-lenis-prevent aria-label={t("map.spotsInView")}>
-          <h2 className="text-ui font-semibold text-ink">{t("map.spotsInView")}</h2>
-          {listSpots.length === 0 ? (
-            <p className="text-caption text-muted">{t("map.noSpotHere")}</p>
-          ) : (
-            <ul>
-              {listSpots.map((spot) => {
-                const value = spotValue(spot, wavesTiles, mode, component);
-                return (
-                  <li key={spot.id}>
-                    <button type="button" onClick={() => selectSpot(spot)}>
-                      <span className="min-w-0 flex-1">
-                        <span className="block truncate text-ui text-ink">{spot.name}</span>
-                        <span className="block truncate text-caption text-muted">{[spot.regionName ?? spot.region, countryName(spot.regionCountry ?? undefined)].filter(Boolean).join(" · ")}</span>
-                      </span>
-                      {value?.kind === "wind" && <span className="font-num text-ui font-semibold tabular-nums text-ink">{windValue(value.knots, units.wind)} {WIND_UNIT_SUFFIX[units.wind]}</span>}
-                      {value?.kind === "waves" && <span className="font-num text-ui font-semibold tabular-nums text-ink">{waveValue(value.height, units.wave)} {WAVE_UNIT_SUFFIX[units.wave]}</span>}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-        </section>
-      )}
 
       {(mapError || unavailable || (spotsError && !spots.length)) && (
         <div className="swd-pm-message" role="alert">
