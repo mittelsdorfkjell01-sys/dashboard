@@ -4,6 +4,11 @@
 // no seed). The app files are already downloading meanwhile (modulepreload).
 // A returning visitor's cached reel still wins, so there is never a
 // placeholder-to-photo swap.
+//
+// The spot catalogue file (lib/landingCatalogSeed.ts) starts downloading at
+// the same time, so the tiles do not wait for a cold API.
+import { startLandingCatalogSeed } from "./lib/landingCatalogSeed";
 import { startLandingHeroSeed } from "./lib/landingHeroSeed";
 
+startLandingCatalogSeed();
 void startLandingHeroSeed().then(() => import("./main"));
