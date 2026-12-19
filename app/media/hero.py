@@ -68,18 +68,6 @@ _CONTENT_TYPE_EXT = {
 }
 
 
-def _avif_available() -> bool:
-    try:
-        import pillow_avif  # noqa: F401  registers the AVIF plugin with Pillow
-
-        return True
-    except Exception:
-        return False
-
-
-AVIF_AVAILABLE = _avif_available()
-
-
 @dataclass(frozen=True)
 class EncodedImageSet:
     """One canonical image plus smaller width derivatives."""
@@ -97,10 +85,6 @@ def _encode_pillow_image(img, *, quality: int) -> tuple[bytes, str]:
     save_kwargs = {}
     if icc_profile := img.info.get("icc_profile"):
         save_kwargs["icc_profile"] = icc_profile
-    if not AVIF_AVAILABLE:
-        raise RuntimeError(
-            "AVIF image encoding is unavailable; install the pinned pillow-avif-plugin"
-        )
     img.save(
         out,
         format="AVIF",
@@ -228,8 +212,12 @@ def reencode_image_set(
 
     Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
 
-    if AVIF_AVAILABLE:
-        import pillow_avif  # noqa: F401
+    try:
+        import pillow_avif  # noqa: F401  register the pinned codec before opening input
+    except Exception as exc:
+        raise RuntimeError(
+            "AVIF image encoding is unavailable; install the pinned pillow-avif-plugin"
+        ) from exc
 
     try:
         with Image.open(io.BytesIO(data)) as source:

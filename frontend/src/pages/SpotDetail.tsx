@@ -32,6 +32,7 @@ import { useCommunityFeed } from "../lib/communityHooks";
 import { facilitiesFromMap } from "../lib/spotView";
 import { mapLinkProps } from "../lib/mapLinks";
 import { spotPath } from "../lib/spotRoutes";
+import { findSpotPreview } from "../lib/spotPreview";
 import { prefetchSpotMaps } from "../lib/mapPrefetch";
 import { spotForecastDayHours } from "../lib/spotForecastWindow";
 
@@ -46,7 +47,7 @@ function historyIndex(): number | null {
 
 export default function SpotDetail() {
   const { spotName } = useParams();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const activeTab = location.pathname.endsWith("/daten") ? "daten" : "info";
@@ -73,6 +74,13 @@ export default function SpotDetail() {
   };
 
   const { data: spot, loading, error, errorStatus, reload } = useSpot(spotName);
+  // While the full record loads (several seconds on a cold API), show what the
+  // clicked tile already knew: photo, name, region, sports.
+  const previewLocale = i18n.resolvedLanguage === "en" ? "en" : "de";
+  const preview = useMemo(
+    () => (loading ? findSpotPreview(spotName, previewLocale) : null),
+    [loading, spotName, previewLocale],
+  );
   const spotId = spot?.uuid;
   const {
     data: live,
@@ -217,6 +225,62 @@ export default function SpotDetail() {
     }
     navigate(-(Math.max(current - entryIndex, 0) + 1));
   };
+
+  if (loading && preview) {
+    return (
+      <div className="spot-detail-page relative min-h-screen min-w-0 max-w-full overflow-x-clip bg-page" aria-busy="true">
+        <LandingHeader
+          width="body"
+          mobileSpotControls
+          left={
+            <PinnedPageBack onBack={goBack} photoSelector=".spot-detail-page main > :first-child" />
+          }
+        />
+        <main className="min-w-0 max-w-full">
+          <EditorialHero
+            image={preview.hero}
+            focal={preview.heroFocal}
+            focalMobile={preview.heroFocalMobile}
+            rotation={preview.heroRotation}
+            imageWidth={preview.heroWidth}
+            alt={preview.name}
+            credit={preview.heroCredit}
+            delivery={preview.heroDelivery}
+            frameClassName="h-[clamp(220px,62vw,260px)] sm:aspect-[21/9] sm:h-auto"
+          />
+          <div className="relative" style={{ backgroundColor: "var(--sw-page)" }}>
+            <SpotTabs
+              tabs={[
+                { id: "info", label: t("spot.tabs.info"), href: spotPath(preview, "info") },
+                { id: "daten", label: t("spot.tabs.data"), href: spotPath(preview, "daten") },
+              ]}
+            />
+            <SectionBand tone="page" pad="md" width="spotBody">
+              <div className={`grid min-w-0 gap-x-8 gap-y-10 lg:gap-y-12 ${SPOT_INFO_GRID}`}>
+                <div className="min-w-0">
+                  <SpotEditorialClassification spot={preview} className="mb-2" />
+                  <SpotTitle spot={preview} />
+                  {preview.sports && preview.sports.length > 0 && (
+                    <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
+                      {preview.sports.map((s) => (
+                        <span key={s} className="inline-flex items-center gap-1 text-ui font-medium text-ink">
+                          {sportLabel(s)}
+                          <CheckCircleIcon checkOnly width={16} height={16} className="text-ink" />
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  <div className="mt-10 h-4 w-full animate-pulse rounded-card bg-line" />
+                  <div className="mt-3 h-4 w-5/6 animate-pulse rounded-card bg-line" />
+                  <div className="mt-3 h-4 w-2/3 animate-pulse rounded-card bg-line" />
+                </div>
+              </div>
+            </SectionBand>
+          </div>
+        </main>
+      </div>
+    );
+  }
 
   if (loading) {
     return (
