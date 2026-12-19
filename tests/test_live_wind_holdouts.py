@@ -404,8 +404,8 @@ def test_real_exact_residuals_build_immutable_idempotent_case(db, tmp_path):
         assert case_row.payload["target_truth"]["u_ms"] is not None
         case_id = case_row.id
         for statement in (
-            "UPDATE weather_live_wind_holdout_cases SET eligibility_status='not_activation_eligible' WHERE id=:id",
-            "DELETE FROM weather_live_wind_holdout_cases WHERE id=:id",
+            "UPDATE research.weather_live_wind_holdout_cases SET eligibility_status='not_activation_eligible' WHERE id=:id",
+            "DELETE FROM research.weather_live_wind_holdout_cases WHERE id=:id",
         ):
             with pytest.raises(DBAPIError, match="LiveWind holdout cases are immutable"):
                 db.execute(text(statement), {"id": case_id})

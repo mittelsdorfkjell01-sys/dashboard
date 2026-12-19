@@ -274,7 +274,7 @@ def recent_spots(db: Session, *, limit: int = 8) -> list[dict[str, Any]]:
     rows = db.scalars(
         select(Spot)
         .options(
-            defer(Spot.climatology), defer(Spot.editorial),
+            defer(Spot.editorial),
             defer(Spot.overrides), defer(Spot.era5_cell),
         )
         .order_by(Spot.updated_at.desc())

@@ -13,9 +13,9 @@ from datetime import date, timedelta
 from statistics import mean
 from typing import Any
 
-from app.scoring.context import primary_sport, spot_editorial
-from app.scoring.climatology import climatology_curve
+from app.scoring.context import primary_sport
 from app.scoring.params import WEEK_GOOD_THRESHOLD, get_params
+from app.scoring.season_index import week_arrays
 
 N_WEEKS = 52
 MAX_CURRENT_DAYS = 7  # the live/forecast horizon (Sprint 3)
@@ -107,16 +107,15 @@ def spot_week_scores(
     sport params resolve from a deployed ``scoring_params`` row (else in-code).
     """
     sp = sport or primary_sport(spot)
-    clim = getattr(spot, "climatology", None)
-    if sp is None or not (isinstance(clim, dict) and clim.get("weeks")):
+    if sp is None:
         return [0.0] * N_WEEKS
     params = params or get_params(sp, db)
-    scores = [0.0] * N_WEEKS
-    for w in climatology_curve(clim, spot_editorial(spot), profile, sp, params):
-        wk = w.get("week")
-        if wk and 1 <= wk <= N_WEEKS:
-            scores[wk - 1] = w["pct_usable"]
-    return scores
+    # Precomputed season index when fresh, else the histograms (same values).
+    arrays = week_arrays(spot, sport=sp, profile=profile, params=params)
+    if arrays is None:
+        return [0.0] * N_WEEKS
+    usable, _good = arrays
+    return [0.0 if v is None else v for v in usable]
 
 
 def coverage_intensity(

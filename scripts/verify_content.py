@@ -53,7 +53,7 @@ def main() -> int:
             select(func.count()).select_from(Spot).where(Spot.status == "published")
         )
         n_clim = db.scalar(
-            select(func.count()).select_from(Spot).where(Spot.climatology.is_not(None))
+            select(func.count()).select_from(Spot).where(Spot.climatology_record.has())
         )
         print("Content counts:")
         checks.append(_p(n_regions > 0, "regions seeded", f"{n_regions}"))
@@ -73,7 +73,7 @@ def main() -> int:
         )
 
         # pick a spot that has climatology for the season/curve checks
-        clim_spot = db.scalar(select(Spot).where(Spot.climatology.is_not(None)))
+        clim_spot = db.scalar(select(Spot).where(Spot.climatology_record.has()))
         if clim_spot is None:
             checks.append(_p(False, "a climatology spot exists to probe", "none"))
         else:

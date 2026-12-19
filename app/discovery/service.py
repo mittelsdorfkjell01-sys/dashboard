@@ -63,7 +63,6 @@ def _load_candidates(db: Session, sport: str | None) -> list[Spot]:
     stmt = (
         select(Spot)
         .options(
-            defer(Spot.climatology),
             defer(Spot.overrides),
             defer(Spot.era5_cell),
         )
