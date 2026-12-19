@@ -32,6 +32,8 @@ import { useCommunityFeed } from "../lib/communityHooks";
 import { facilitiesFromMap } from "../lib/spotView";
 import { mapLinkProps } from "../lib/mapLinks";
 import { spotPath } from "../lib/spotRoutes";
+import type { SpotSummary } from "../lib/api";
+import { adaptSpot } from "../lib/adapt";
 import { findSpotPreview } from "../lib/spotPreview";
 import { prefetchSpotMaps } from "../lib/mapPrefetch";
 import { spotForecastDayHours } from "../lib/spotForecastWindow";
@@ -77,10 +79,25 @@ export default function SpotDetail() {
   // While the full record loads (several seconds on a cold API), show what the
   // clicked tile already knew: photo, name, region, sports.
   const previewLocale = i18n.resolvedLanguage === "en" ? "en" : "de";
-  const preview = useMemo(
-    () => (loading ? findSpotPreview(spotName, previewLocale) : null),
-    [loading, spotName, previewLocale],
-  );
+  const [directPreview, setDirectPreview] = useState<SpotSummary>();
+  const cachedPreview = useMemo(() => loading ? findSpotPreview(spotName, previewLocale) : null,
+    [loading, spotName, previewLocale]);
+  const preview = cachedPreview ?? (loading && directPreview && spotName &&
+    (directPreview.id === spotName || directPreview.slug === spotName)
+      ? adaptSpot(directPreview, undefined, previewLocale) : null);
+  useEffect(() => {
+    if (!loading || cachedPreview || !spotName || !/^[a-z0-9_-]+$/i.test(spotName)) return;
+    const controller = new AbortController();
+    fetch(`/spot-preview/${encodeURIComponent(spotName)}.json`, { signal: controller.signal })
+      .then(async (res) => {
+        if (!res.ok || !res.headers.get("content-type")?.includes("application/json")) return;
+        const row = await res.json();
+        if (!controller.signal.aborted && typeof row?.name === "string" &&
+            (row.id === spotName || row.slug === spotName)) setDirectPreview(row);
+      })
+      .catch(() => undefined); // The normal spot request also handles missing previews.
+    return () => controller.abort();
+  }, [loading, cachedPreview, spotName]);
   const spotId = spot?.uuid;
   const {
     data: live,
@@ -89,7 +106,7 @@ export default function SpotDetail() {
     stale: liveStale,
     reload: reloadLive,
   } = useSpotLive(activeTab === "daten" ? spotId : undefined);
-  const { data: forecastSummary } = useSpotForecastSummary(activeTab === "info" ? spotId : undefined);
+  const { data: forecastSummary } = useSpotForecastSummary(activeTab === "info" ? spotId ?? preview?.uuid : undefined);
   // The Info tab reads the full forecast only once it has been warmed in the
   // idle time below: the rose then shows whether the wind turns.
   const [forecastWarm, setForecastWarm] = useState(false);
@@ -260,6 +277,9 @@ export default function SpotDetail() {
                 <div className="min-w-0">
                   <SpotEditorialClassification spot={preview} className="mb-2" />
                   <SpotTitle spot={preview} />
+                  {forecastSummary?.spot_id === preview.uuid && forecastSummary?.hour && (
+                    <SpotConditionHints spot={preview} forecast={forecastSummary} className="mt-4" />
+                  )}
                   {preview.sports && preview.sports.length > 0 && (
                     <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
                       {preview.sports.map((s) => (
