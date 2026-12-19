@@ -11,7 +11,7 @@ import {
   ROSE_CENTER, ROSE_RINGS_KN, ROSE_SIZE, ringRadius, roseBars, roseReading, roseValueLabels,
   type RoseBarKind, type RoseReading,
 } from "../../lib/spotRose";
-import { ChevronLeftIcon, ChevronRightIcon } from "../../lib/icons";
+import Segmented from "../ui/Segmented";
 import DayDirectionRose, { dayDirections } from "./DayDirectionRose";
 import { windMapHref } from "../../weather-map/fieldUrlState";
 import { SPOT_FOCUS_ZOOM } from "../../weather-map/camera";
@@ -31,9 +31,11 @@ const BAR_CLASS: Record<RoseBarKind, string> = {
  * "Wind & Wellen jetzt" as one tile (2026-12-17): a fixed map of the spot,
  * the rose over it, a three-word legend under it; the whole first page opens
  * the weather map at the spot. Since 2026-12-18 the wind bars carry their
- * figures (wind / gust), and a second page — reached by swiping or by the two
- * small arrows beside the legend — shows today's wind directions as a classic
- * day rose.
+ * figures (wind / gust), and a second page — reached by swiping or by the
+ * "Jetzt | Tagesverlauf" switch under the tile (2026-12-19, it replaced two
+ * small arrows nobody found) — shows today's wind directions as a classic day
+ * rose. A light veil of the page tone over the map keeps the pale wind bars
+ * readable on pale water; a compass letter under a figure steps aside.
  *
  * Renders nothing without a wind reading: an empty rose would claim calm.
  */
@@ -94,12 +96,13 @@ export default function SpotRoseTile({
   };
   const hasGust = bars.some((bar) => bar.kind === "gust");
   const hasWaves = reading.waves.length > 0;
+  // A wind figure near the rim would sit on a compass letter: the figure wins.
   const compass = [
     { label: t("spot.rose.north"), x: ROSE_CENTER, y: 20 },
     { label: t("spot.rose.east"), x: ROSE_SIZE - 14, y: ROSE_CENTER + 4 },
     { label: t("spot.rose.south"), x: ROSE_CENTER, y: ROSE_SIZE - 8 },
     { label: t("spot.rose.west"), x: 14, y: ROSE_CENTER + 4 },
-  ];
+  ].filter((c) => !labels.some((l) => Math.abs(c.x - l.x) < l.width / 2 + 10 && Math.abs(c.y - 4 - l.y) < 20));
 
   return (
     <div className={`relative min-w-0 ${fill ? "lg:flex lg:flex-col" : ""} ${className}`}>
@@ -117,12 +120,13 @@ export default function SpotRoseTile({
           aria-label={`${roseSummary(reading, units.wind, units.wave, t)} – ${t("spot.rose.openMap")}`}
           className={`group block h-full w-full min-w-0 shrink-0 snap-start rounded-card ${fill ? "lg:flex lg:flex-col" : ""} focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent`}
         >
-          <span ref={frameRef} className={`relative block aspect-square w-full overflow-hidden rounded-card bg-tile ${fill ? "lg:aspect-auto lg:min-h-[13rem] lg:flex-1" : ""}`}>
+          <span ref={frameRef} className={`relative block aspect-square w-full overflow-hidden rounded-card bg-tile ${fill ? "lg:aspect-auto lg:min-h-0 lg:flex-1" : ""}`}>
           {showMap && (
             <Suspense fallback={null}>
               <RoseMapGround lat={lat} lng={lng} />
             </Suspense>
           )}
+          <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40" />
           <svg
             aria-hidden
             viewBox={`0 0 ${ROSE_SIZE} ${ROSE_SIZE}`}
@@ -133,7 +137,14 @@ export default function SpotRoseTile({
               <line x1={ROSE_CENTER} y1={30} x2={ROSE_CENTER} y2={ROSE_SIZE - 30} />
               <line x1={30} y1={ROSE_CENTER} x2={ROSE_SIZE - 30} y2={ROSE_CENTER} />
             </g>
-            {bars.map((bar, index) => <path key={`${bar.kind}-${index}`} d={bar.d} className={BAR_CLASS[bar.kind]} />)}
+            {bars.map((bar, index) => (
+              <path
+                key={`${bar.kind}-${index}`}
+                d={bar.d}
+                className={`${BAR_CLASS[bar.kind]} ${bar.kind === "gust" || bar.kind === "wind" ? "stroke-[var(--sw-rose-wave)] [stroke-opacity:0.45]" : ""}`}
+                strokeWidth={1}
+              />
+            ))}
             <g className="fill-[var(--sw-rose-label)] font-figures" fontSize={10}>
               {ROSE_RINGS_KN.map((kn) => (
                 <text key={kn} x={ROSE_CENTER + ringRadius(kn) - 14} y={ROSE_CENTER - 4}>{windValue(kn, units.wind)}</text>
@@ -167,7 +178,7 @@ export default function SpotRoseTile({
           </section>
         )}
       </div>
-      <div className="mt-2 flex shrink-0 items-center justify-between gap-3">
+      <div className="mt-2 flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2">
         {page === 0 ? (
           <span aria-hidden className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-micro leading-snug text-muted">
             <LegendSwatch className="bg-[var(--sw-rose-wind)]" label={t("spot.rose.wind")} />
@@ -180,26 +191,16 @@ export default function SpotRoseTile({
           </span>
         )}
         {pages > 1 && (
-          <span className="flex shrink-0 items-center gap-1">
-            <button
-              type="button"
-              onClick={() => goTo(0)}
-              disabled={page === 0}
-              aria-label={t("spot.rose.prevPage")}
-              className="grid h-8 w-8 place-items-center rounded-full text-ink transition-opacity hover:bg-ink/5 disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-            >
-              <ChevronLeftIcon width={16} height={16} aria-hidden />
-            </button>
-            <button
-              type="button"
-              onClick={() => goTo(1)}
-              disabled={page === pages - 1}
-              aria-label={t("spot.rose.nextPage")}
-              className="grid h-8 w-8 place-items-center rounded-full text-ink transition-opacity hover:bg-ink/5 disabled:opacity-30 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-            >
-              <ChevronRightIcon width={16} height={16} aria-hidden />
-            </button>
-          </span>
+          <Segmented
+            label={t("spot.rose.pages")}
+            value={page === 0 ? "now" : "day"}
+            onChange={(id) => goTo(id === "now" ? 0 : 1)}
+            options={[
+              { id: "now", label: t("spot.rose.pageNow") },
+              { id: "day", label: t("spot.rose.pageDay") },
+            ]}
+            className="ml-auto shrink-0"
+          />
         )}
       </div>
     </div>

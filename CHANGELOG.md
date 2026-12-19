@@ -18,6 +18,15 @@ approved.
   (`ExplainLink`, DESIGN.md Explain-Elsewhere Rule).
 - Spot tiles give the name the whole first line; wind sits beside the
   region, waves beside the sports, so long names no longer break mid-word.
+- Spot info: the wind rose is never cut off any more (it was at ~1280 px);
+  on desktop the facilities moved beside Lage, over the comments, so the rose
+  gets the profile column's spare height. A light veil over the map and an
+  outline on the wind/gust bars keep them readable; a compass letter under a
+  figure steps aside. "Jetzt | Tagesverlauf" under the tile replaces the two
+  small arrows to the day page.
+- Spot info on phones: description and safety before the rose, the photos
+  right after it, then Windmonate, facilities and a lower Lage map. Two or
+  more unchecked facilities share one "Keine Angaben: …" row.
 - Landing spot tiles no longer wait for a cold API. The release build writes
   the landing catalogue to `/landing-catalog/<hash>.json` (immutable, ~8 kB
   gzip) and names it in the landing HTML; the bootstrap fetches it at once and
