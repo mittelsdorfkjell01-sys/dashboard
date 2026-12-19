@@ -5,8 +5,10 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { standardStyle } from "../locator/standardStyle";
 import { useSiteTheme } from "../../lib/theme";
 
-/** Close enough to read the beach and the roads, wide enough for the rose. */
-const ROSE_ZOOM = 13.5;
+/** Close in on the spot (2026-12-18, a step closer in the second round):
+ *  the shore line and the beach read clearly, so the bars show which way
+ *  the wind meets the coast. */
+const ROSE_ZOOM = 16;
 
 /**
  * The fixed map under the wind-and-waves rose: the Lage map's look, no
@@ -52,5 +54,13 @@ export default function RoseMapGround({ lat, lng }: { lat: number; lng: number }
     mapRef.current?.setStyle(standardStyle({ ground: "map", globe: false }, theme), { diff: false });
   }, [theme]);
 
-  return <div ref={containerRef} aria-hidden className="absolute inset-0" />;
+  // The map sits in its own positioned wrapper: maplibre-gl.css sets
+  // `.maplibregl-map { position: relative }`, which beat `absolute inset-0`
+  // on the container itself and left the map 0 px tall (invisible) until
+  // 2026-12-18.
+  return (
+    <div aria-hidden className="absolute inset-0">
+      <div ref={containerRef} className="h-full w-full" />
+    </div>
+  );
 }

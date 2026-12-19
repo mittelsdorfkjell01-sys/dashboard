@@ -186,7 +186,6 @@ def _safe_summaries(
 def _summary_options(*, load_region: bool = True):
     """Columns/relationships shared by small public collection responses."""
     options = (
-        defer(Spot.climatology),
         defer(Spot.overrides),
         defer(Spot.era5_cell),
         load_only(
@@ -426,8 +425,7 @@ def list_spots(
         select(Spot)
         .where(Spot.status == PUBLISHED)
         .options(
-            defer(Spot.climatology),
-            defer(Spot.overrides),
+                defer(Spot.overrides),
             defer(Spot.era5_cell),
             load_only(
                 Spot.id,

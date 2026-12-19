@@ -79,7 +79,9 @@ def test_plain_spot_select_defers_climatology(db):
 
         loaded = db.scalar(select(Spot).where(Spot.id == spot.id))
 
-        assert "climatology" in inspect(loaded).unloaded
+        # The histograms live in spot_climatology now: a plain select never
+        # joins or loads that relationship.
+        assert "climatology_record" in inspect(loaded).unloaded
         # Still readable on demand inside the session.
         assert loaded.climatology["weeks"] == [{"week": 1}]
     finally:

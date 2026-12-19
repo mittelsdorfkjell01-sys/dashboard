@@ -22,7 +22,7 @@ from __future__ import annotations
 from typing import Any
 
 from sqlalchemy import select
-from sqlalchemy.orm import Session, undefer
+from sqlalchemy.orm import Session
 
 from app.scoring.context import variant_is_offered
 from app.scoring.params import WEEK_GOOD_THRESHOLD, get_params
@@ -153,7 +153,7 @@ def _candidates(
     from app.models import Spot
     from app.public_catalog import PUBLISHED
 
-    stmt = select(Spot).where(Spot.status == PUBLISHED).options(undefer(Spot.climatology))
+    stmt = select(Spot).where(Spot.status == PUBLISHED)
     if sports:
         stmt = stmt.where(Spot.sports.overlap(sports))
     if levels:

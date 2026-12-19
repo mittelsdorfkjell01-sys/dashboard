@@ -16,6 +16,41 @@ approved.
 - A spot page opened from a tile shows the photo, tabs, classification, name,
   region and sports at once from the already loaded catalogue while the full
   record loads, instead of a grey skeleton.
+- Moved the ERA5 climatology out of `spots` into `spot_climatology` (migration
+  0106, data copied in SQL, reversible) and added the precomputed
+  `spot_season_index`. Season ranking (search, best spots/regions,
+  recommendations, discover, similarity, multisport) reads ~100 bytes per spot
+  instead of ~85 KB of histograms. Best-spots and best-regions rank in SQL and
+  ship only the top rows. Results are unchanged: a row is used only while its
+  climatology, spot inputs and scoring params still match (md5 columns kept
+  by Postgres), otherwise the histograms are scored as before.
+- ORM writes rebuild the affected spot's index on commit
+  (`season_index_auto_rebuild`); the forecast-refresh workflow rebuilds stale
+  rows. After deploying, fill it once with
+  `python -m scripts.rebuild_season_index --all`.
+- Rollout without downtime: 0106 keeps `spots.climatology` and 0107 sets the
+  database `search_path` to `public, research, ops`, so the previous build
+  keeps working after 0106/0107 are applied ahead of the deploy. 0108 drops
+  the legacy column once the new build is live.
+- Migration 0107 moves research and verification tables into a `research`
+  schema and logs/job queues into an `ops` schema (`ALTER TABLE ... SET
+  SCHEMA`, no data copied, reversible). Product tables stay in `public`.
+  Models name their schema; raw SQL must qualify `research.`/`ops.` tables.
+  Drops Neon's `playing_with_neon` demo table.
+- Verification samples beyond 48 h lead keep every third UTC hour
+  (`weather_forecast_sample_long_lead_stride_hours`, default 3): about half the
+  rows, every lead bucket still filled.
+
+### Added
+
+- Daily `Database Retention` workflow (`scripts/maintenance_retention.py`) runs
+  every pruning rule independent of the paused forecast worker: operational
+  history and recommendation log, verification samples, personal data
+  (`cleanup_personal_data` had no schedule), media cache. Reports the largest
+  tables and per-schema sizes.
+- Retention registry (`app/db/retention_registry.py`): every table is a
+  scheduled rule, kept on purpose, catalogue state or listed debt; a test fails
+  for an unregistered table.
 
 ### Fixed
 

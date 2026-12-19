@@ -156,3 +156,35 @@ export function roseBars(reading: RoseReading): RoseBar[] {
   }
   return bars;
 }
+
+export interface RoseValueLabel {
+  key: string;
+  /** Centre of the label in viewBox units. */
+  x: number;
+  y: number;
+  /** Estimated pill width in viewBox units. */
+  width: number;
+  text: string;
+}
+
+/** Room kept between a label and the viewBox edge. */
+const LABEL_EDGE = 6;
+
+/**
+ * Figures for the wind bars (2026-12-18): "wind / gust" — or the wind alone
+ * without a gust — just past the tip of each wind bar, so the gust can be
+ * read off the rose. `format` turns knots into the visitor's wind unit. The
+ * label is kept inside the viewBox.
+ */
+export function roseValueLabels(reading: RoseReading, format: (kn: number) => string): RoseValueLabel[] {
+  return reading.winds.map((wind, index) => {
+    const gust = wind.gustKn != null && wind.gustKn > wind.kn ? wind.gustKn : null;
+    const tip = radiusFor((gust ?? wind.kn) * ROSE_PX_PER_KN);
+    const text = gust != null ? `${format(wind.kn)} / ${format(gust)}` : format(wind.kn);
+    const width = text.length * 7 + 14;
+    const [px, py] = point(wind.fromDeg, Math.min(tip + 16, ROSE_CENTER - 14));
+    const x = Math.min(ROSE_SIZE - LABEL_EDGE - width / 2, Math.max(LABEL_EDGE + width / 2, px));
+    const y = Math.min(ROSE_SIZE - LABEL_EDGE - 10, Math.max(LABEL_EDGE + 10, py));
+    return { key: `wind-${index}`, x, y, width, text };
+  });
+}

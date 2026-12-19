@@ -921,7 +921,7 @@ const climatologySections = Array.from({ length: 12 }, (_, index) => ({
   },
 }));
 
-test("Sicherheit über der Beschreibung, Aktionen unter den Sportarten, Profilspalte rechts", async ({ page }) => {
+test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilspalte rechts", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await mockApi(page);
   // From `lg` the collapsed description takes whatever height the column has
@@ -952,15 +952,15 @@ test("Sicherheit über der Beschreibung, Aktionen unter den Sportarten, Profilsp
   await expect(profile).toBeVisible();
   await expect(more).toBeVisible();
 
-  // The safety tile leads the text (2026-12-17): one tone step, no visible
-  // heading, one red glyph for the whole group — and above the description.
+  // The safety tile follows the text (2026-12-18): one tone step, no visible
+  // heading, one red glyph for the whole group — and under the description.
   const hintsCard = details.getByRole("region", { name: "Sicherheit", exact: true });
   await expect(hintsCard).toBeVisible();
   await expect(hintsCard).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   await expect(details.getByRole("heading", { name: "Sicherheit", exact: true })).toHaveCount(0);
   expect(await hintsCard.locator("svg.text-danger").count()).toBeLessThanOrEqual(1);
 
-  // The five actions: one copy, under the sports, above the safety tile;
+  // The five actions: one copy, under the sports, above the description;
   // none in the profile column or under the gallery.
   const grid = page.locator(".spot-detail-content-grid");
   const favorite = grid.getByRole("button", { name: "Zu Favoriten hinzufügen" });
@@ -976,12 +976,12 @@ test("Sicherheit über der Beschreibung, Aktionen unter den Sportarten, Profilsp
     sport.boundingBox(), favorite.boundingBox(), hintsCard.boundingBox(), descriptionText.boundingBox(), gallery.boundingBox(), more.boundingBox(),
   ]);
   expect(sportBox!.y + sportBox!.height).toBeLessThanOrEqual(actionsBox!.y);
-  expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(hintsBox!.y);
-  expect(hintsBox!.y + hintsBox!.height).toBeLessThanOrEqual(textBox!.y);
-  // Collapsed, the long description clips so the column ends at the
-  // gallery's foot.
+  expect(actionsBox!.y + actionsBox!.height).toBeLessThanOrEqual(textBox!.y);
+  expect(moreBox!.y + moreBox!.height).toBeLessThanOrEqual(hintsBox!.y);
+  // Collapsed, the long description clips so the safety tile under it ends
+  // at the gallery's foot.
   const galleryBottom = collapsedGallery!.y + collapsedGallery!.height;
-  expect(moreBox!.y + moreBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
+  expect(hintsBox!.y + hintsBox!.height).toBeLessThanOrEqual(galleryBottom + 1);
   expect(collapsedGallery!.width / collapsedGallery!.height).toBeCloseTo(2 / 3, 2);
 
   // Three facts in one row, no "Beste Windrichtung" any more.
@@ -995,12 +995,14 @@ test("Sicherheit über der Beschreibung, Aktionen unter den Sportarten, Profilsp
   expect(Math.abs(levelBox!.y - bottomBox!.y)).toBeLessThanOrEqual(1);
 
   // The rose tile: one link to the weather map at the spot, its name the
-  // reading in words; a legend of wind, gusts and waves under it.
+  // reading in words; the wind bar carries "wind / gust"; a legend of wind,
+  // gusts and waves under it.
   const rose = profile.getByRole("link", { name: /Wind jetzt 9 kn aus .*Böen 14 kn.*zur Karte/ });
   await expect(rose).toBeVisible();
   await expect(rose).toHaveAttribute("href", /^\/map/);
-  await expect(rose.getByText("Böen", { exact: true })).toBeVisible();
-  await expect(rose.getByText("Wellen", { exact: true })).toBeVisible();
+  await expect(rose.getByText("9 / 14", { exact: true })).toBeVisible();
+  await expect(profile.getByText("Böen", { exact: true })).toBeVisible();
+  await expect(profile.getByText("Wellen", { exact: true })).toBeVisible();
   const roseBox = await rose.boundingBox();
   expect(roseBox!.y).toBeGreaterThan(levelBox!.y);
 
@@ -1014,6 +1016,9 @@ test("Sicherheit über der Beschreibung, Aktionen unter den Sportarten, Profilsp
   const [monthsBox, tableBox] = await Promise.all([windMonths.boundingBox(), facilityTable.boundingBox()]);
   expect(roseBox!.y + roseBox!.height).toBeLessThanOrEqual(monthsBox!.y);
   expect(monthsBox!.y + monthsBox!.height).toBeLessThanOrEqual(tableBox!.y);
+  // The profile column is as tall as the gallery: the facilities end on its
+  // lower edge (2026-12-18), the rose tile takes the height left over.
+  expect(Math.abs(tableBox!.y + tableBox!.height - galleryBottom)).toBeLessThanOrEqual(2);
 
   await more.click();
   const less = details.getByRole("button", { name: "Weniger anzeigen" });
@@ -1024,9 +1029,19 @@ test("Sicherheit über der Beschreibung, Aktionen unter den Sportarten, Profilsp
   await expect(favorite).toBeVisible();
   await less.click();
   await expect(more).toBeVisible();
+
+  // Two pages: the arrow beside the legend swipes to today's directions.
+  const next = profile.getByRole("button", { name: "Richtung über den Tag" });
+  await expect(profile.getByRole("button", { name: "Wind und Wellen jetzt" })).toBeDisabled();
+  await next.click();
+  await expect(profile.getByRole("img", { name: "Windrose des gewählten Tages" })).toBeInViewport();
+  await expect(profile.getByText(/\d+ von \d+ Stunden aus /)).toBeVisible();
+  await expect(next).toBeDisabled();
+  await profile.getByRole("button", { name: "Wind und Wellen jetzt" }).click();
+  await expect(rose).toBeInViewport();
 });
 
-test("Handy: Aktionen, Kacheln und Rose, Sicherheit, ganze Beschreibung, dann Lage und Fotos", async ({ page }) => {
+test("Handy: Aktionen, Kacheln und Rose, ganze Beschreibung, Sicherheit, dann Lage und Fotos", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await mockApi(page);
   await page.goto("/spot/test/info");
@@ -1051,9 +1066,9 @@ test("Handy: Aktionen, Kacheln und Rose, Sicherheit, ganze Beschreibung, dann La
   ]);
   expect(actions!.y).toBeLessThan(level!.y);
   expect(level!.y).toBeLessThan(rose!.y);
-  expect(rose!.y).toBeLessThan(hints!.y);
-  expect(hints!.y).toBeLessThan(text!.y);
-  expect(text!.y).toBeLessThan(facilities!.y);
+  expect(rose!.y).toBeLessThan(text!.y);
+  expect(text!.y).toBeLessThan(hints!.y);
+  expect(hints!.y).toBeLessThan(facilities!.y);
   expect(facilities!.y).toBeLessThan(locator!.y);
   expect(locator!.y).toBeLessThan(galleryColumn!.y);
 });

@@ -2,7 +2,18 @@ import uuid
 from datetime import datetime
 
 from geoalchemy2 import Geography
-from sqlalchemy import CheckConstraint, DateTime, ForeignKey, Index, SmallInteger, String, Float, text
+from sqlalchemy import (
+    CheckConstraint,
+    Computed,
+    DateTime,
+    Float,
+    ForeignKey,
+    Index,
+    SmallInteger,
+    String,
+    Text,
+    text,
+)
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship, validates
 
@@ -118,11 +129,28 @@ class Spot(Base, TimestampMixin):
     # keeps the variant filter (`col[key]->>...`) and the 0063 backfill's
     # COALESCE well-behaved.
     variant_conditions: Mapped[dict | None] = mapped_column(JSONB(none_as_null=True))
-    # ~137 KB per spot (52 display weeks + raw weeks). Deferred so a plain
-    # select(Spot) does not ship it: Neon bills database egress, and most
-    # public reads never touch it. Scoring paths that read it for many spots
-    # opt in with undefer(Spot.climatology) to stay one query.
-    climatology: Mapped[dict | None] = mapped_column(JSONB, deferred=True)
+    # The ERA5 climatology (~85 KB per spot) lives in ``spot_climatology``
+    # and is reached through the ``climatology`` property below. Public
+    # ranking reads only the precomputed ``spot_season_index``
+    # (app.scoring.season_index), never these histograms in bulk.
+    climatology_record: Mapped["SpotClimatology | None"] = relationship(  # noqa: F821
+        uselist=False,
+        lazy="select",
+        cascade="all, delete-orphan",
+        passive_deletes=True,
+    )
+    # Fingerprint of every column the season index is derived from, besides
+    # the climatology itself. Postgres maintains it on any write, including
+    # raw SQL, so a stale index row is detectable in SQL.
+    season_inputs_md5: Mapped[str] = mapped_column(
+        Text,
+        Computed(
+            "md5(coalesce(editorial::text, '') || '|' || "
+            "coalesce(variant_conditions::text, '') || '|' || "
+            "coalesce(facing::text, ''))",
+            persisted=True,
+        ),
+    )
     overrides: Mapped[dict | None] = mapped_column(JSONB)
     image: Mapped[dict | None] = mapped_column(JSONB)
     # Persisted cache of this spot's own best (working) months — same "≥50% of
@@ -199,6 +227,33 @@ class Spot(Base, TimestampMixin):
             postgresql_where=text("region_id IS NULL"),
         ),
     )
+
+    @property
+    def climatology(self) -> dict | None:
+        """The ERA5 climatology record (lazy: one extra query per spot).
+
+        Load it for many spots with ``selectinload(Spot.climatology_record)``.
+        Public ranking must use the season index instead.
+        """
+        record = self.climatology_record
+        return record.data if record is not None else None
+
+    @climatology.setter
+    def climatology(self, value: dict | None) -> None:
+        from sqlalchemy.orm.attributes import flag_modified
+
+        from app.models.spot_climatology import SpotClimatology
+
+        if value is None:
+            self.climatology_record = None
+            return
+        record = self.climatology_record
+        if record is None:
+            self.climatology_record = SpotClimatology(data=value)
+        else:
+            record.data = value
+            # A caller may hand back the same (mutated) dict.
+            flag_modified(record, "data")
 
     @validates("name")
     def _set_name(self, _key: str, value: str) -> str:
