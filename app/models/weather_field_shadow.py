@@ -21,7 +21,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, TimestampMixin
+from app.db.base import Base, TimestampMixin, RESEARCH_SCHEMA
 
 
 class WeatherFieldShadowRun(Base, TimestampMixin):
@@ -68,6 +68,7 @@ class WeatherFieldShadowRun(Base, TimestampMixin):
             "publication_id",
             "created_at",
         ),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -79,7 +80,7 @@ class WeatherFieldShadowSample(Base, TimestampMixin):
     )
     shadow_run_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_field_shadow_runs.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_field_shadow_runs.id", ondelete="CASCADE"),
         nullable=False,
     )
     spot_id: Mapped[uuid.UUID] = mapped_column(
@@ -128,6 +129,7 @@ class WeatherFieldShadowSample(Base, TimestampMixin):
         ),
         Index("ix_weather_field_shadow_sample_spot", "spot_id", "valid_at"),
         Index("ix_weather_field_shadow_sample_snapshot", "snapshot_id"),
+        {"schema": RESEARCH_SCHEMA},
     )
 
 
@@ -139,7 +141,7 @@ class WeatherFieldShadowMetric(Base, TimestampMixin):
     )
     shadow_run_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
-        ForeignKey("weather_field_shadow_runs.id", ondelete="CASCADE"),
+        ForeignKey("research.weather_field_shadow_runs.id", ondelete="CASCADE"),
         nullable=False,
     )
     dimension_hash: Mapped[str] = mapped_column(String(64), nullable=False)
@@ -158,4 +160,5 @@ class WeatherFieldShadowMetric(Base, TimestampMixin):
             "sample_count > 0", name="ck_weather_field_shadow_metric_samples"
         ),
         Index("ix_weather_field_shadow_metric_run", "shadow_run_id"),
+        {"schema": RESEARCH_SCHEMA},
     )

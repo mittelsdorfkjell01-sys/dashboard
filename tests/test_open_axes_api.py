@@ -123,3 +123,37 @@ def test_areas_best_weeks_open_time(client, sardinia_id):
     assert len(weeks) == 5
     # The public contract exposes only the ordered week identifiers.
     assert all(set(week) == {"week"} for week in weeks)
+
+
+# --- „Entdecken“ -------------------------------------------------------------
+
+def test_discover_ranks_summer_spots_first_with_their_best_fortnight(client):
+    resp = client.get(
+        "/search/discover",
+        params={"sports": "kitesurf", "months": "6,7,8", "stay": 2, "limit": 100},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    slugs = [s["slug"] for s in body["spots"]]
+    # Summer spot ahead of the winter one (which may not list kitesurf at all).
+    if "sardinia-capo-mannu" in slugs:
+        assert slugs.index("sardinia-porto-pollo") < slugs.index("sardinia-capo-mannu")
+    assert "sardinia-porto-pollo" in slugs[:3]
+    pollo = next(s for s in body["spots"] if s["slug"] == "sardinia-porto-pollo")
+    start, end = pollo["best_weeks"]
+    assert 23 <= start <= end <= 30 and end - start == 1
+    assert all("coverage" not in s and "intensity" not in s for s in body["spots"])
+
+
+def test_discover_without_anything_ranks_the_whole_year(client):
+    resp = client.get("/search/discover")
+    assert resp.status_code == 200
+    assert resp.json()["spots"]
+    assert all("best_weeks" not in s for s in resp.json()["spots"])
+
+
+def test_discover_rejects_unknown_keys_and_orphan_disciplines(client):
+    assert client.get("/search/discover", params={"sports": "golf"}).status_code == 422
+    assert client.get("/search/discover", params={"waters": "lava"}).status_code == 422
+    resp = client.get("/search/discover", params={"disciplines": "kitesurf:foil"})
+    assert resp.status_code == 422

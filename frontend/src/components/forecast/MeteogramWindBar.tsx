@@ -43,6 +43,7 @@ export default function MeteogramWindBar({
   windUnit,
   proportionalHeight = METEOGRAM_WIND_HEIGHT,
   gustTone = "wind",
+  gustStyle = "bar",
 }: {
   wind: number;
   gust?: number | null;
@@ -53,11 +54,18 @@ export default function MeteogramWindBar({
    *  sheet) or the gust's colour on the wind scale (Spot-Daten, 2026-11-24),
    *  so a gusty hour shows both strengths at once. */
   gustTone?: "wind" | "gust";
+  /** "bar": translucent full bar behind (map sheet). "cap" (Spot-Daten,
+   *  2026-12-18): a cap at gust height on a thin stem, the gust figure in
+   *  grey above it — see MeteogramGustCap. */
+  gustStyle?: "bar" | "cap";
 }) {
   const safeMaximum = Math.max(maximum, 5);
   const gustValue = Math.max(gust ?? wind, wind);
   const windHeight = METEOGRAM_WIND_BASE_HEIGHT + (wind / safeMaximum) * proportionalHeight;
   const gustHeight = METEOGRAM_WIND_BASE_HEIGHT + (gustValue / safeMaximum) * proportionalHeight;
+  if (gustStyle === "cap") {
+    return <MeteogramGustCap wind={wind} gust={gust} windHeight={windHeight} gustHeight={gustHeight} windUnit={windUnit} />;
+  }
   const showGust = gustValue > wind + 0.5 && gustHeight - windHeight >= 14;
 
   return (
@@ -67,6 +75,78 @@ export default function MeteogramWindBar({
       style={{ width: METEOGRAM_BAR_WIDTH, height: gustHeight, background: fade(windColor(gustTone === "gust" ? gustValue : wind)) }}
     >
       {showGust && <BarValue>{windValue(gustValue, windUnit)}</BarValue>}
+      <span
+        data-wind-bar="wind"
+        className="absolute inset-x-0 bottom-0 rounded-[5px]"
+        style={{ height: windHeight, background: windColor(wind) }}
+      >
+        <BarValue>{windValue(wind, windUnit)}</BarValue>
+      </span>
+    </span>
+  );
+}
+
+/** Room above the tallest cap for the gust figure. */
+export const METEOGRAM_GUST_LABEL_HEIGHT = 14;
+// The cap never sits closer than this above the wind bar, so a gust of a
+// knot or two still shows (chosen 2026-12-18, "immer sichtbar, Zahl außen").
+const CAP_MIN_LIFT = 3;
+const CAP_HEIGHT = 4;
+
+/**
+ * Spot-Daten gust (2026-12-18, Variante 3 "Böenkappe" + Regel R2): the wind
+ * bar stays the only filled shape; the gust is a short cap at its height in
+ * the gust's scale colour, joined to the wind bar by a thin stem, with the
+ * gust figure in grey above. Every gust that reads as a different number
+ * shows — however small — and always at the same place, above the cap. No
+ * gust (missing, or equal to the wind) draws nothing.
+ */
+function MeteogramGustCap({
+  wind,
+  gust,
+  windHeight,
+  gustHeight,
+  windUnit,
+}: {
+  wind: number;
+  gust?: number | null;
+  windHeight: number;
+  gustHeight: number;
+  windUnit: WindUnit;
+}) {
+  const gustLabel = gust == null ? null : windValue(gust, windUnit);
+  const showGust = gust != null && gust > wind && gustLabel !== windValue(wind, windUnit);
+  const capTop = showGust ? Math.max(gustHeight, windHeight + CAP_MIN_LIFT + CAP_HEIGHT) : windHeight;
+  const tone = showGust ? windColor(gust) : undefined;
+
+  return (
+    <span
+      data-wind-bar="gust"
+      data-gust-style="cap"
+      className="relative"
+      style={{ width: METEOGRAM_BAR_WIDTH, height: capTop }}
+    >
+      {showGust && (
+        <>
+          <span
+            aria-hidden="true"
+            className="absolute w-0.5"
+            style={{ left: METEOGRAM_BAR_WIDTH / 2 - 1, bottom: windHeight, height: Math.max(0, capTop - CAP_HEIGHT - windHeight), background: fade(tone!, 0.6) }}
+          />
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-[3px] rounded-[2px]"
+            style={{ bottom: capTop - CAP_HEIGHT, height: CAP_HEIGHT, background: tone }}
+          />
+          <span
+            data-gust-value
+            className="pointer-events-none absolute inset-x-[-4px] text-center font-semibold leading-none text-muted"
+            style={{ bottom: capTop + 3, fontSize: 10 }}
+          >
+            {gustLabel}
+          </span>
+        </>
+      )}
       <span
         data-wind-bar="wind"
         className="absolute inset-x-0 bottom-0 rounded-[5px]"

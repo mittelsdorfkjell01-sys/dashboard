@@ -1,14 +1,17 @@
 import { useRef, type ReactNode } from "react";
 import { useStretchIndicator } from "../../lib/useStretchIndicator";
 
-export type SegmentedOption<T extends string> = { id: T; label: ReactNode; ariaLabel?: string; title?: string };
+export type SegmentedOption<T extends string> = { id: T; label: ReactNode; ariaLabel?: string; title?: string; disabled?: boolean };
 
 /**
  * Atom: segmented control — one choice out of a few, switched in place (unit,
- * time window, view, Wind/Welle). Since 2026-11-25 the site's one toggle
- * design ("2 · Ganz rund"): a round band tray; the chosen segment sits on a
- * white floating pill and reads in ink. Each segment is a 44px target.
- * (Until then a 14px tray with the choice on an ink chip.)
+ * time window, view, Wind/Welle, map layers). A round band tray; the chosen
+ * segment sits on a white floating pill and reads in ink. Since 2026-12-13
+ * there is ONE size everywhere: the compact one (28px segments, the tap
+ * target extended to 44px above and below). The 40px "md" size is gone, and
+ * the map's layer menu uses this control too instead of its own pill.
+ * (2026-11-25 to 2026-12-12: a 40px default plus `size="sm"`; before that a
+ * 14px tray with the choice on an ink chip.)
  *
  * Motion ("B · Dehnen"): the pill is one element that stretches over to the
  * pressed segment — leading edge first, trailing edge 70 ms later (see
@@ -23,7 +26,6 @@ export default function Segmented<T extends string>({
   onChange,
   label,
   className = "",
-  size = "md",
 }: {
   options: SegmentedOption<T>[];
   value: T;
@@ -31,11 +33,7 @@ export default function Segmented<T extends string>({
   /** Accessible name of the group, e.g. "Windfenster". */
   label: string;
   className?: string;
-  /** "sm": half-height segments (28px) for dense instrument headers; the
-   *  tap target still extends to 44px above and below the segment. */
-  size?: "md" | "sm";
 }) {
-  const small = size === "sm";
   const trayRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   useStretchIndicator(trayRef, indicatorRef, value);
@@ -45,7 +43,7 @@ export default function Segmented<T extends string>({
       ref={trayRef}
       role="group"
       aria-label={label}
-      className={`no-scrollbar relative inline-flex max-w-full gap-0.5 rounded-full bg-band p-[3px] ${small ? "" : "overflow-x-auto"} ${className}`}
+      className={`no-scrollbar relative inline-flex max-w-full gap-0.5 rounded-full bg-band p-[3px] ${className}`}
     >
       <span
         ref={indicatorRef}
@@ -61,12 +59,11 @@ export default function Segmented<T extends string>({
             aria-pressed={active}
             aria-label={option.ariaLabel}
             title={option.title}
+            disabled={option.disabled}
             onClick={() => onChange(option.id)}
-            className={`relative shrink-0 whitespace-nowrap rounded-full font-medium transition-colors ${
-              small
-                ? "grid min-h-7 min-w-8 place-items-center px-3 text-caption before:absolute before:inset-x-0 before:-inset-y-2 before:content-['']"
-                : "min-h-10 min-w-11 px-4 text-ui before:absolute before:inset-x-0 before:-inset-y-0.5 before:content-['']"
-            } ${active ? "text-ink" : "text-muted hover:text-ink"}`}
+            className={`relative grid min-h-7 min-w-8 shrink-0 place-items-center whitespace-nowrap rounded-full px-3 text-caption font-medium transition-colors before:absolute before:inset-x-0 before:-inset-y-2 before:content-[''] disabled:cursor-not-allowed disabled:opacity-50 ${
+              active ? "text-ink" : "text-muted enabled:hover:text-ink"
+            }`}
           >
             {option.label}
           </button>

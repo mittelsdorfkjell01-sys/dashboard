@@ -53,7 +53,7 @@ export default function ThemeToggle({
         <span>{targetLabel}</span>
         <SwitchTrack
           checked={dark}
-          icons={{ off: <SunIcon width={12} height={12} />, on: <MoonIcon width={12} height={12} /> }}
+          icons={{ off: <SunIcon width={10} height={10} />, on: <MoonIcon width={10} height={10} /> }}
         />
       </button>
     );

@@ -518,6 +518,9 @@ class Settings(BaseSettings):
     # Forecast captures are only a verification sample.  Quantising their
     # identity avoids treating every cache refresh as an independent model run.
     weather_forecast_sample_interval_hours: int = Field(default=6, ge=1, le=24)
+    # Leads beyond 48 h keep every Nth UTC hour only: their buckets (49-120 h,
+    # 121-240 h) are wide, so a 3-hour grid still fills them while halving rows.
+    weather_forecast_sample_long_lead_stride_hours: int = Field(default=3, ge=1, le=6)
     weather_forecast_sample_retention_days: int = Field(default=120, ge=120, le=730)
     weather_forecast_sample_retention_batch_size: int = Field(
         default=5000, ge=100, le=50_000
@@ -529,6 +532,11 @@ class Settings(BaseSettings):
     live_wind_job_retention_days: int = Field(default=7, ge=2, le=730)
     live_wind_failed_job_retention_days: int = Field(default=14, ge=2, le=730)
     operational_retention_batch_size: int = Field(default=5000, ge=100, le=50_000)
+    # Rebuild a spot's season index (app.scoring.season_index) in the same
+    # transaction whenever an ORM write changes its climatology or scoring
+    # inputs. Off = only the scheduled stale rebuild; readers fall back to the
+    # histograms meanwhile, so results never change, only cost.
+    season_index_auto_rebuild: bool = True
     # Fully assembled public responses. These avoid Postgres reads on cache hits;
     # forecast entries are additionally capped to the snapshot's valid_until.
     weather_public_live_cache_ttl: int = 300

@@ -31,6 +31,8 @@ import { groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
 import ModeSwitch from "./ModeSwitch";
+import Segmented from "../components/ui/Segmented";
+import { SwitchTrack } from "../components/ui/Switch";
 import SpotBar from "./SpotBar";
 import { spotValue } from "./spotValue";
 import SpotKeyList from "./SpotKeyList";
@@ -840,48 +842,41 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       {layersOpen && (
         <section className="swd-pm-pop" data-lenis-prevent aria-label={t("map.layers")}>
           <h2 className="text-ui font-semibold text-ink">{t("map.layers")}</h2>
-          <div className="swd-pm-segment" role="radiogroup" aria-label={t("map.baseMap")}>
-            {([["map", t("map.mapGround")], ["satellite", t("map.satellite")]] as Array<[MapGround, string]>).map(([key, label]) => (
-              <button key={key} type="button" role="radio" aria-checked={view.ground === key} className="text-caption" onClick={() => { if (view.ground !== key) applyView({ ...view, ground: key }); }}>
-                {label}
-              </button>
-            ))}
-          </div>
-          <label className="swd-pm-switch text-ui text-ink" htmlFor="swd-pm-layer-globe">
-            <span>{t("map.globe")}</span>
-            <input id="swd-pm-layer-globe" type="checkbox" checked={view.globe} onChange={(event) => applyView({ ...view, globe: event.target.checked })} />
-          </label>
+          {/* Since 2026-12-13 the site's one segmented switch and one switch
+              (Segmented, SwitchTrack): the layer menu had its own pill that
+              jumped without the stretch, and a second, smaller switch. */}
+          <Segmented<MapGround>
+            className="swd-pm-segment w-full"
+            label={t("map.baseMap")}
+            value={view.ground}
+            onChange={(key) => { if (view.ground !== key) applyView({ ...view, ground: key }); }}
+            options={[{ id: "map", label: t("map.mapGround") }, { id: "satellite", label: t("map.satellite") }]}
+          />
+          <LayerSwitch id="swd-pm-layer-globe" label={t("map.globe")} checked={view.globe} onChange={(on) => applyView({ ...view, globe: on })} />
           {weather && <>
-          <label className="swd-pm-switch text-ui text-ink" htmlFor="swd-pm-layer-field">
-            <span>{t("map.colourField")}</span>
-            <input id="swd-pm-layer-field" type="checkbox" checked={fieldOn} onChange={(event) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: event.target.checked } } : { ...current, waves: { ...current.waves, field: event.target.checked } })} />
-          </label>
+          <LayerSwitch id="swd-pm-layer-field" label={t("map.colourField")} checked={fieldOn} onChange={(on) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: on } } : { ...current, waves: { ...current.waves, field: on } })} />
           {mode === "wind" ? (
-            <div className="swd-pm-segment" role="radiogroup" aria-label={t("map.drawWindAs")}>
-              {(["particles", "arrows"] as const).map((key) => {
-                const disabled = key === "particles" && reducedMotion();
-                const checked = (reducedMotion() ? "arrows" : layers.wind.display) === key;
-                return (
-                  <button key={key} type="button" role="radio" aria-checked={checked} disabled={disabled} className="text-caption" onClick={() => setLayers((current) => ({ ...current, wind: { ...current.wind, display: key } }))}>
-                    {key === "particles" ? t("map.particles") : t("map.arrows")}
-                  </button>
-                );
-              })}
-            </div>
+            <Segmented<"particles" | "arrows">
+              className="swd-pm-segment w-full"
+              label={t("map.drawWindAs")}
+              value={reducedMotion() ? "arrows" : layers.wind.display}
+              onChange={(key) => setLayers((current) => ({ ...current, wind: { ...current.wind, display: key } }))}
+              options={[
+                { id: "particles", label: t("map.particles"), disabled: reducedMotion() },
+                { id: "arrows", label: t("map.arrows") },
+              ]}
+            />
           ) : (
             <>
-              <label className="swd-pm-switch text-ui text-ink" htmlFor="swd-pm-layer-arrows">
-                <span>{t("map.arrowsDirection")}</span>
-                <input id="swd-pm-layer-arrows" type="checkbox" checked={layers.waves.arrows} onChange={(event) => setLayers((current) => ({ ...current, waves: { ...current.waves, arrows: event.target.checked } }))} />
-              </label>
+              <LayerSwitch id="swd-pm-layer-arrows" label={t("map.arrowsDirection")} checked={layers.waves.arrows} onChange={(on) => setLayers((current) => ({ ...current, waves: { ...current.waves, arrows: on } }))} />
               {components.length > 1 && (
-                <div className="swd-pm-segment" role="radiogroup" aria-label={t("map.waveComponent")}>
-                  {components.map((key) => (
-                    <button key={key} type="button" role="radio" aria-checked={component === key} className="text-caption" onClick={() => setComponent(key)}>
-                      {{ total: t("map.total"), swell: t("map.swell"), sea: t("map.windSea") }[key]}
-                    </button>
-                  ))}
-                </div>
+                <Segmented<WaveComponent>
+                  className="swd-pm-segment w-full"
+                  label={t("map.waveComponent")}
+                  value={component}
+                  onChange={setComponent}
+                  options={components.map((key) => ({ id: key, label: { total: t("map.total"), swell: t("map.swell"), sea: t("map.windSea") }[key] }))}
+                />
               )}
             </>
           )}
@@ -960,5 +955,18 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         )}
       </div>
     </Root>
+  );
+}
+
+/** A layer switch: the site's one switch (SwitchTrack) on a real, visually
+ *  hidden checkbox, so the whole row is the label and keyboards and screen
+ *  readers keep a checkbox. */
+function LayerSwitch({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <label className="swd-pm-switch text-ui text-ink" htmlFor={id}>
+      <span>{label}</span>
+      <input id={id} type="checkbox" className="sr-only" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+      <SwitchTrack checked={checked} />
+    </label>
   );
 }
