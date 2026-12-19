@@ -1073,7 +1073,7 @@ test("Handy: Aktionen, Kacheln, ganze Beschreibung, Sicherheit, Rose, Fotos, Win
   const [actions, level, rose, hints, text, galleryColumn, facilities, locator] = await Promise.all([
     favorite.boundingBox(),
     profile.getByText("Level", { exact: true }).boundingBox(),
-    profile.getByRole("link", { name: /zur Karte/ }).boundingBox(),
+    profile.getByRole("link", { name: /Wind jetzt.*zur Karte/ }).boundingBox(),
     page.getByRole("region", { name: "Sicherheit", exact: true }).boundingBox(),
     details.locator("p").first().boundingBox(),
     page.locator(".spot-gallery-compact").boundingBox(),
