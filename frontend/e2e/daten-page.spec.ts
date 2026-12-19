@@ -994,12 +994,13 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   expect(Math.abs(levelBox!.y - bottomBox!.y)).toBeLessThanOrEqual(1);
 
   // The rose tile: one link to the weather map at the spot, its name the
-  // reading in words; the wind bar carries "wind / gust"; a legend of wind,
-  // gusts and waves under it.
+  // reading in words; no figures on the rose itself (2026-12-19); a legend of
+  // wind, gusts and waves under it; the page's name top left.
   const rose = profile.getByRole("link", { name: /Wind jetzt 9 kn aus .*Böen 14 kn.*zur Karte/ });
   await expect(rose).toBeVisible();
   await expect(rose).toHaveAttribute("href", /^\/map/);
-  await expect(rose.getByText("9 / 14", { exact: true })).toBeVisible();
+  await expect(rose.getByText("9 / 14", { exact: true })).toHaveCount(0);
+  await expect(rose.getByText("Jetzt", { exact: true })).toBeVisible();
   await expect(profile.getByText("Böen", { exact: true })).toBeVisible();
   await expect(profile.getByText("Wellen", { exact: true })).toBeVisible();
   const roseBox = await rose.boundingBox();
@@ -1039,16 +1040,17 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   await less.click();
   await expect(more).toBeVisible();
 
-  // Two pages: "Jetzt | Tagesverlauf" under the tile swipes to today's directions.
-  const pages = profile.getByRole("group", { name: "Ansicht der Windrose" });
-  const now = pages.getByRole("button", { name: "Jetzt" });
-  const dayPage = pages.getByRole("button", { name: "Tagesverlauf" });
-  await expect(now).toHaveAttribute("aria-pressed", "true");
-  await dayPage.click();
+  // Two pages: a bare chevron on the tile's edge flips to today's directions;
+  // that page also leads to the map, and the other chevron leads back.
+  await expect(profile.getByRole("button", { name: "Zurück zu Jetzt" })).toHaveCount(0);
+  await profile.getByRole("button", { name: "Zum Tagesverlauf" }).click();
   await expect(profile.getByRole("img", { name: "Windrose des gewählten Tages" })).toBeInViewport();
   await expect(profile.getByText(/\d+ von \d+ Stunden aus /)).toBeVisible();
-  await expect(dayPage).toHaveAttribute("aria-pressed", "true");
-  await now.click();
+  const dayLink = profile.getByRole("link", { name: /Richtung über den Tag.*zur Karte/ });
+  await expect(dayLink).toHaveAttribute("href", /^\/map/);
+  await expect(dayLink.getByText("Tagesverlauf", { exact: true })).toBeVisible();
+  await expect(profile.getByRole("button", { name: "Zum Tagesverlauf" })).toHaveCount(0);
+  await profile.getByRole("button", { name: "Zurück zu Jetzt" }).click();
   await expect(rose).toBeInViewport();
 });
 
