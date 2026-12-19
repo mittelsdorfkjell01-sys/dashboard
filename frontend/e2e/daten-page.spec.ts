@@ -829,6 +829,24 @@ test("Die Daten-Seite hat keine eigene Karte mehr, sondern führt auf die Wetter
   await expect(modes.getByRole("button", { name: "Spots", exact: true })).toHaveCount(0);
 });
 
+test("Spot-Info führt über die schwebende Karte zur Spots-Karte mit dem Spot", async ({ page }) => {
+  // 2026-12-19: the bottom-centre "Karte" pill is back on Info and Daten.
+  await mockApi(page);
+  await page.goto("/spot/test");
+  const link = page.getByRole("link", { name: "Karte öffnen" });
+  await expect(link).toBeVisible();
+  const href = (await link.getAttribute("href")) ?? "";
+  expect(href).toContain("mode=spots");
+  expect(href).toMatch(/[?&]spot=/);
+  // It floats at the bottom of the viewport, not somewhere in the page flow.
+  const box = await link.boundingBox();
+  const viewport = page.viewportSize()!;
+  expect(box!.y + box!.height).toBeGreaterThan(viewport.height - 120);
+  // Centred like on the landing and results pages (within half a desktop
+  // scrollbar).
+  expect(Math.abs(box!.x + box!.width / 2 - viewport.width / 2)).toBeLessThan(9);
+});
+
 test("Meteogramm zeigt Temperatur nur als Zahl ohne Balken", async ({ page }) => {
   await mockApi(page);
   await page.goto("/spot/test/daten");
@@ -1410,6 +1428,8 @@ test("Der Daten-Tab lässt sich für die Welle auslegen", async ({ page }) => {
   await expect(labels.first()).toHaveText("Welle");
   await expect(labels.nth(1)).toHaveText("Periode");
   await expect(page.getByRole("slider", { name: /Welle des Tages/ })).toBeVisible();
+  // The floating "Karte" pill follows the switch: Welle opens the wave map.
+  await expect(page.getByRole("link", { name: "Karte öffnen" })).toHaveAttribute("href", /mode=waves/);
   // Remembered for the next visit without the link.
   await page.goto("/spot/test/daten");
   await expect(page.getByRole("group", { name: "Daten ausgelegt für" }).getByRole("button", { name: "Welle" }))

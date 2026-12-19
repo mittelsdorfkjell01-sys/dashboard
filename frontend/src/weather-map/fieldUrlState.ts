@@ -62,8 +62,19 @@ export function fieldUrlSearch(search: string, patch: Partial<FieldUrlState>): s
  *  `toggle: false` leaves out the Spots half: the switch offers Wind and
  *  Wellen only — what the spot Daten page and the results page open. */
 export function windMapHref(center: [number, number], zoom: number, options: { toggle?: boolean } = {}): string {
+  return fieldMapHref("wind", center, zoom, options);
+}
+
+/** The same link opening on the wind or the wave field — what the spot Daten
+ *  tab's map pill opens, following its Wind | Welle switch (2026-12-19). */
+export function fieldMapHref(
+  mode: "wind" | "waves",
+  center: [number, number],
+  zoom: number,
+  options: { toggle?: boolean } = {},
+): string {
   const query = new URLSearchParams({
-    mode: "wind",
+    mode,
     lat: center[1].toFixed(5),
     lon: center[0].toFixed(5),
     z: zoom.toFixed(2),
@@ -78,9 +89,11 @@ export function windMapHref(center: [number, number], zoom: number, options: { t
 export function spotMapHref(
   center?: [number, number],
   zoom?: number,
-  options: { spotsOnly?: boolean } = {},
+  options: { spotsOnly?: boolean; spot?: string } = {},
 ): string {
   const query = new URLSearchParams({ mode: "spots" });
+  // `spot` opens the map with that spot already chosen (the Spot-Info pill).
+  if (options.spot) query.set("spot", options.spot);
   // `only=spots` hides the Spots|Wind|Wellen switch: the region page opens
   // just the spot map it shows itself (2026-12-07).
   if (options.spotsOnly) query.set("only", "spots");

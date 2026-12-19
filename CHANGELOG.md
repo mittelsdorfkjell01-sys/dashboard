@@ -8,6 +8,10 @@ approved.
 
 ### Changed
 
+- Spot page: the floating "Karte" pill is back at the bottom of Info (opens
+  the spot map with the spot selected) and Daten (wind or wave map, following
+  the Wind | Welle toggle); the map link under the spot name on Daten is gone.
+  The pill now portals to the body so tab transforms can't move it.
 - Spot info rose tile: the page's name ("Jetzt" / "Tagesverlauf") sits top
   left in the tile, the ↗ to the weather map stays on both pages (the day page
   links to the map too), bare chevrons on the tile's edges flip the pages

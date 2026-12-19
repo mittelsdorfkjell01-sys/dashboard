@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Link, type LinkProps } from "react-router-dom";
 import { MapIcon } from "../lib/icons";
 import { t } from "i18next";
@@ -62,7 +63,10 @@ export default function MapPill({
     };
   }, []);
 
-  return (
+  // Portalled to <body> (2026-12-19): on the spot page the pill is rendered
+  // inside the animated tab panel, whose transform would turn `fixed` into
+  // "fixed to the panel" and carry the pill off with the content.
+  return createPortal(
     <Link
       to={to}
       state={state}
@@ -76,6 +80,7 @@ export default function MapPill({
       } ${className}`}
     >
       {t("map.pill")} <MapIcon className="text-body" />
-    </Link>
+    </Link>,
+    document.body,
   );
 }
