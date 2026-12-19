@@ -944,8 +944,7 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
 
   const gallery = page.locator(".spot-gallery-compact > div:first-child");
   const details = page.getByRole("region", { name: "Spotbeschreibung" });
-  const profile = page.getByRole("complementary", { name: "Spotprofil und Ausstattung" });
-  const months = page.getByRole("complementary", { name: "Windmonate und Ausstattung" });
+  const profile = page.getByRole("complementary", { name: "Spotprofil" });
   const more = details.getByRole("button", { name: "Mehr anzeigen" });
   await expect(gallery).toBeVisible();
   await expect(details).toBeVisible();
@@ -1007,18 +1006,28 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   expect(roseBox!.y).toBeGreaterThan(levelBox!.y);
 
   // Windmonate: twelve bars, the whole tile opens Daten → Windmonate.
-  const windMonths = months.getByRole("link", { name: /Windmonate öffnen/ });
+  const windMonths = grid.getByRole("link", { name: /Windmonate öffnen/ });
   await expect(windMonths).toBeVisible();
   await expect(windMonths).toHaveAttribute("href", /\/daten#windmonate$/);
   await expect(windMonths.getByText(/Anteil Stunden mit 15–20 kn/)).toBeVisible();
-  const facilityTable = months.getByRole("table", { name: "Ausstattung am Spot" });
-  await expect(facilityTable.getByRole("row")).toHaveCount(7);
+  // Facilities (2026-12-19): beside Lage, over the comments; the two
+  // unchecked ones (toilet, changing room) share one "Keine Angaben" row.
+  const facilityTable = grid.getByRole("table", { name: "Ausstattung am Spot" });
+  await expect(facilityTable.getByRole("row")).toHaveCount(6);
+  await expect(facilityTable.getByRole("rowheader", { name: "Keine Angaben:" })).toBeVisible();
+  await expect(facilityTable.getByText("Unbekannt", { exact: true })).toHaveCount(0);
   const [monthsBox, tableBox] = await Promise.all([windMonths.boundingBox(), facilityTable.boundingBox()]);
   expect(roseBox!.y + roseBox!.height).toBeLessThanOrEqual(monthsBox!.y);
-  expect(monthsBox!.y + monthsBox!.height).toBeLessThanOrEqual(tableBox!.y);
-  // The profile column is as tall as the gallery: the facilities end on its
-  // lower edge (2026-12-18), the rose tile takes the height left over.
-  expect(Math.abs(tableBox!.y + tableBox!.height - galleryBottom)).toBeLessThanOrEqual(2);
+  // The profile column is as tall as the gallery: Windmonate end on its lower
+  // edge, the rose tile takes the height left over — the whole rose.
+  expect(Math.abs(monthsBox!.y + monthsBox!.height - galleryBottom)).toBeLessThanOrEqual(2);
+  expect(tableBox!.y).toBeGreaterThan(galleryBottom);
+  // The rose is never cut off: its frame ends inside the swipe track.
+  const [roseFrame, roseTrack] = await Promise.all([
+    rose.locator("svg[viewBox]").first().boundingBox(),
+    rose.locator("xpath=..").boundingBox(),
+  ]);
+  expect(roseFrame!.y + roseFrame!.height).toBeLessThanOrEqual(roseTrack!.y + roseTrack!.height + 1);
 
   await more.click();
   const less = details.getByRole("button", { name: "Weniger anzeigen" });
@@ -1030,23 +1039,25 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   await less.click();
   await expect(more).toBeVisible();
 
-  // Two pages: the arrow beside the legend swipes to today's directions.
-  const next = profile.getByRole("button", { name: "Richtung über den Tag" });
-  await expect(profile.getByRole("button", { name: "Wind und Wellen jetzt" })).toBeDisabled();
-  await next.click();
+  // Two pages: "Jetzt | Tagesverlauf" under the tile swipes to today's directions.
+  const pages = profile.getByRole("group", { name: "Ansicht der Windrose" });
+  const now = pages.getByRole("button", { name: "Jetzt" });
+  const dayPage = pages.getByRole("button", { name: "Tagesverlauf" });
+  await expect(now).toHaveAttribute("aria-pressed", "true");
+  await dayPage.click();
   await expect(profile.getByRole("img", { name: "Windrose des gewählten Tages" })).toBeInViewport();
   await expect(profile.getByText(/\d+ von \d+ Stunden aus /)).toBeVisible();
-  await expect(next).toBeDisabled();
-  await profile.getByRole("button", { name: "Wind und Wellen jetzt" }).click();
+  await expect(dayPage).toHaveAttribute("aria-pressed", "true");
+  await now.click();
   await expect(rose).toBeInViewport();
 });
 
-test("Handy: Aktionen, Kacheln und Rose, ganze Beschreibung, Sicherheit, dann Lage und Fotos", async ({ page }) => {
+test("Handy: Aktionen, Kacheln, ganze Beschreibung, Sicherheit, Rose, Fotos, Windmonate, Ausstattung, Lage", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await mockApi(page);
   await page.goto("/spot/test/info");
   const grid = page.locator(".spot-detail-content-grid");
-  const profile = page.getByRole("complementary", { name: "Spotprofil und Ausstattung" });
+  const profile = page.getByRole("complementary", { name: "Spotprofil" });
   const favorite = grid.getByRole("button", { name: "Zu Favoriten hinzufügen" });
   await expect(favorite).toHaveCount(1);
   const details = page.getByRole("region", { name: "Spotbeschreibung" });
@@ -1054,23 +1065,26 @@ test("Handy: Aktionen, Kacheln und Rose, ganze Beschreibung, Sicherheit, dann La
   await expect(details.locator("p").first()).toBeVisible();
   await expect(details.getByRole("button", { name: "Mehr anzeigen" })).toHaveCount(0);
 
-  const [actions, level, rose, hints, text, facilities, galleryColumn, locator] = await Promise.all([
+  // 2026-12-19: what the spot is before the conditions, photos before the map.
+  // (Windmonate sit between the photos and the facilities; this mock has no
+  // climatology, so the tile is not drawn here.)
+  const [actions, level, rose, hints, text, galleryColumn, facilities, locator] = await Promise.all([
     favorite.boundingBox(),
     profile.getByText("Level", { exact: true }).boundingBox(),
     profile.getByRole("link", { name: /zur Karte/ }).boundingBox(),
     page.getByRole("region", { name: "Sicherheit", exact: true }).boundingBox(),
     details.locator("p").first().boundingBox(),
-    page.getByRole("table", { name: "Ausstattung am Spot" }).boundingBox(),
     page.locator(".spot-gallery-compact").boundingBox(),
+    page.getByRole("table", { name: "Ausstattung am Spot" }).boundingBox(),
     page.getByRole("region", { name: "Lage", exact: true }).boundingBox(),
   ]);
   expect(actions!.y).toBeLessThan(level!.y);
-  expect(level!.y).toBeLessThan(rose!.y);
-  expect(rose!.y).toBeLessThan(text!.y);
+  expect(level!.y).toBeLessThan(text!.y);
   expect(text!.y).toBeLessThan(hints!.y);
-  expect(hints!.y).toBeLessThan(facilities!.y);
+  expect(hints!.y).toBeLessThan(rose!.y);
+  expect(rose!.y).toBeLessThan(galleryColumn!.y);
+  expect(galleryColumn!.y).toBeLessThan(facilities!.y);
   expect(facilities!.y).toBeLessThan(locator!.y);
-  expect(locator!.y).toBeLessThan(galleryColumn!.y);
 });
 
 test("Die Gültigkeit der Vorhersage liegt eingeklappt hinter einem Marker", async ({ page }) => {
@@ -1100,7 +1114,7 @@ test("Level, Gewässer und Untergrund stehen auf dem Handy als drei Kacheln in e
   // The tiles themselves, not their labels: a label can wrap to a second line
   // without that saying anything about where its tile sits.
   const boxes = async () => {
-    const profile = page.getByRole("complementary", { name: "Spotprofil und Ausstattung" });
+    const profile = page.getByRole("complementary", { name: "Spotprofil" });
     return Promise.all(
       ["Level", "Gewässer", "Untergrund"].map((label) =>
         profile
