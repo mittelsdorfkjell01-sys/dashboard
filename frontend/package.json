@@ -20,7 +20,7 @@
     "i18n:report": "node scripts/i18n-report.mjs"
   },
   "dependencies": {
-    "framer-motion": "^14.14.0",
+    "framer-motion": "^15.0.2",
     "heic-to": "^1.6.7",
     "i18next": "^27.2.11",
     "leaflet": "1.9.4",
