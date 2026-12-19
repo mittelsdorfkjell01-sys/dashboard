@@ -237,3 +237,38 @@ def test_sql_region_ranking_equals_python(db, fixture_spots):
         expected.append((round(cov, 4), round(inten, 4), region.name, str(region.id)))
     expected.sort(key=lambda r: (-r[0], -r[1], r[2]))
     assert [r["id"] for r in got["regions"]] == [r[3] for r in expected]
+
+
+def test_rebuild_uses_inputs_from_same_revision_as_hash(db, fixture_spots):
+    from sqlalchemy.orm import Session
+    from app.models.spot_climatology import SpotClimatology
+    from app.scoring.season_index import rebuild_spot
+
+    spot = fixture_spots[1][0]
+    old = spot.climatology_record
+    assert old.data["weeks"]
+    # Simulate the worker holding an old ORM object while an importer commits.
+    with Session(db.get_bind()) as writer:
+        writer.execute(
+            SpotClimatology.__table__.update()
+            .where(SpotClimatology.spot_id == spot.id)
+            .values(data={"weeks": []})
+        )
+        writer.commit()
+    assert rebuild_spot(db, spot) == 0
+    assert db.scalar(select(func.count()).select_from(SpotSeasonIndex)
+                     .where(SpotSeasonIndex.spot_id == spot.id)) == 0
+
+def test_savepoint_rollback_preserves_outer_season_edit(db, fixture_spots):
+    spot = fixture_spots[1][0]
+    spot.editorial = _editorial(90)
+    db.flush()
+    outer_hash = spot.season_inputs_md5
+    with pytest.raises(ValueError):
+        with db.begin_nested():
+            spot.editorial = _editorial(91)
+            db.flush()
+            raise ValueError("discard inner edit")
+    db.commit()
+    assert set(db.scalars(select(SpotSeasonIndex.spot_inputs_md5)
+                          .where(SpotSeasonIndex.spot_id == spot.id))) == {outer_hash}

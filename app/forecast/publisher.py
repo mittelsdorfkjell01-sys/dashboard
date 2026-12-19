@@ -3,6 +3,7 @@
 from __future__ import annotations
 import hashlib
 import logging
+import os
 from datetime import datetime, timedelta, timezone
 from sqlalchemy import and_, or_, select, update
 from sqlalchemy.orm import load_only, noload
@@ -417,6 +418,13 @@ def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
                 valid_until=cached_valid_until,
                 generation=cached_generation,
             )
+            if bucket := os.environ.get("FORECAST_R2_BUCKET"):
+                from app.forecast.r2_summary import publish_summary
+
+                try:
+                    publish_summary(bucket, cached_public_payload, cached_spot_id, generated, cached_valid_until)
+                except Exception:
+                    logger.exception("R2 summary upload failed for spot %s", cached_spot_id)
         logger.info(
             "weather_forecast_publisher_succeeded",
             extra={
@@ -441,18 +449,23 @@ def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
 
 
 def active_snapshot(db, spot_id, *, allow_stale=True):
-    row = db.scalar(
+    cutoff = datetime.now(timezone.utc)
+    if allow_stale:
+        cutoff -= MAX_PUBLIC_STALE
+    return db.scalar(
         select(ForecastSnapshot)
-        .where(ForecastSnapshot.spot_id == spot_id, ForecastSnapshot.active.is_(True))
+        .options(load_only(
+            ForecastSnapshot.payload, ForecastSnapshot.generated_at,
+            ForecastSnapshot.valid_until, ForecastSnapshot.attributions,
+        ))
+        .where(
+            ForecastSnapshot.spot_id == spot_id,
+            ForecastSnapshot.active.is_(True),
+            ForecastSnapshot.valid_until >= cutoff,
+        )
         .order_by(ForecastSnapshot.generated_at.desc())
+        .limit(1)
     )
-    if row:
-        now = datetime.now(timezone.utc)
-        if row.valid_until >= now:
-            return row
-        if allow_stale and row.valid_until >= now - MAX_PUBLIC_STALE:
-            return row
-    return None
 
 
 def public_payload(snapshot):
