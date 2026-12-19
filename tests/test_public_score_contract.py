@@ -159,6 +159,7 @@ def test_all_public_catalog_and_discovery_json_hides_scoring(
         ("get", "/portfolio", {"params": {"sport": "kitesurf"}}),
         ("get", "/search/best-spots", {"params": {"sport": "kitesurf"}}),
         ("get", "/search/best-regions", {"params": {"sport": "kitesurf"}}),
+        ("get", "/search/discover", {"params": {"sports": "kitesurf", "months": "6,7", "stay": 2}}),
         ("get", "/areas/best-weeks", {"params": {"spot_id": str(spot.id), "sport": "kitesurf"}}),
         ("get", "/weather-fields/wind", {}),
         ("get", "/weather-fields/waves", {}),

@@ -244,7 +244,7 @@ def test_batch_station_measurements_use_set_based_queries(db, seeded_spot_ids):
             for table in (
                 "FROM spots",
                 "FROM spot_weather_profiles",
-                "FROM weather_stations",
+                "FROM research.weather_stations",
                 "FROM spot_geo_profile_versions",
             )
         ):
@@ -260,7 +260,7 @@ def test_batch_station_measurements_use_set_based_queries(db, seeded_spot_ids):
         event.remove(engine, "before_cursor_execute", capture)
 
     assert set(result) == {uuid.UUID(value) for value in seeded_spot_ids}
-    assert sum("FROM weather_stations" in statement for statement in statements) == 1
+    assert sum("FROM research.weather_stations" in statement for statement in statements) == 1
     assert sum("FROM spots" in statement for statement in statements) == 1
     assert len(statements) <= 4
 

@@ -14,18 +14,21 @@ import { useOptionalUnits } from "../context/PrefsContext";
 import { getMapPois, type MapPoi, type SpotOrigin } from "../lib/api";
 import { formatDistance } from "../lib/units";
 import { useMapLocation } from "../lib/useMapLocation";
-import { POI_LOAD_ZOOM, POI_META, poiTitle } from "./locator/poiMeta";
+import { POI_LOAD_ZOOM, POI_META, poiGlyphSvg, poiTitle } from "./locator/poiMeta";
 import { layoutPois, type Box } from "./locator/poiLayout";
-import { LocationSheet, PickSheet, PoiSheet, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
+import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
-import { standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
+import { GLOBE_SKY, setGround, standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
 import { t } from "i18next";
-import { windDirectionLabel } from "../lib/labels";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
 import { useSiteTheme } from "../lib/theme";
-import { finiteDeg, roseSvg, type LocatorRose } from "./locator/rose";
 
-const INITIAL_ZOOM = 12;
+/** Exactly where parking, cafés, restaurants, campsites and surf schools
+ *  start to show, all at once — the widest view that still has them
+ *  (2026-12-14: 14, the places' own threshold; 2026-12-12: 15; before 12,
+ *  where the rider saw only the coast). Tied to the threshold so the two
+ *  cannot drift apart. */
+const INITIAL_ZOOM = POI_LOAD_ZOOM;
 const MAX_ZOOM = 18.5;
 const ZOOM_STEP = 0.75;
 
@@ -68,7 +71,7 @@ function poiElement(poi: MapPoi): HTMLButtonElement {
   const disc = document.createElement("span");
   disc.className = "swd-poi-disc";
   disc.setAttribute("aria-hidden", "true");
-  disc.innerHTML = `<svg viewBox="0 0 20 20" focusable="false"><path d="${meta.path}"/></svg>`;
+  disc.innerHTML = poiGlyphSvg(poi.category);
   button.append(disc);
   if (poi.name) {
     const name = document.createElement("span");
@@ -78,35 +81,6 @@ function poiElement(poi: MapPoi): HTMLButtonElement {
     button.append(name);
   }
   return button;
-}
-
-const COMPASS_KEYS = ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"] as const;
-
-function applyRose(button: HTMLElement, rose: LocatorRose, name: string) {
-  const spotLabel = t("locator.spotLabel", { name });
-  const windDir = finiteDeg(rose.windDir);
-  const swellDir = finiteDeg(rose.swellDir);
-  let ring = button.querySelector<HTMLElement>(".swd-locator-wind");
-  if (windDir == null && swellDir == null) {
-    ring?.remove();
-    button.setAttribute("aria-label", spotLabel);
-    button.removeAttribute("title");
-    return;
-  }
-  if (!ring) {
-    ring = document.createElement("span");
-    ring.className = "swd-locator-wind";
-    ring.setAttribute("aria-hidden", "true");
-    button.prepend(ring);
-  }
-  ring.innerHTML = roseSvg(rose);
-  const label = (deg: number) => windDirectionLabel(COMPASS_KEYS[Math.round(deg / 22.5) % 16]);
-  const parts = [
-    windDir != null ? t("locator.windNow", { dir: label(windDir) }) : null,
-    swellDir != null ? t("locator.swellNow", { dir: label(swellDir) }) : null,
-  ].filter(Boolean).join(". ");
-  button.setAttribute("aria-label", `${spotLabel}. ${parts}`);
-  button.setAttribute("title", parts);
 }
 
 /**
@@ -124,7 +98,6 @@ export default function LocatorMap({
   sports,
   name = "Spot",
   timeZone,
-  rose = null,
 }: {
   coords: [number, number];
   /** Herkunft des Spots — variiert nur die Füllung des Pins. */
@@ -134,13 +107,13 @@ export default function LocatorMap({
   name?: string;
   /** IANA-Zeitzone des Spots — für „Geöffnet/Geschlossen“ in der Ortskachel. */
   timeZone?: string | null;
-  /** Wind und Welle der aktuellen Vorhersagestunde; null = keine Rose. */
-  rose?: LocatorRose | null;
 }) {
   const [lat, lng] = coords;
   const originsMixed = useSpotOriginsMixed();
   const units = useOptionalUnits();
-  const [view, setView] = useState<MapView>({ ground: "map", globe: false });
+  // Luftbild first (2026-12-12): the rider sees the beach, the car park and
+  // the water as they are; Karte stays one tap away in the layer menu.
+  const [view, setView] = useState<MapView>({ ground: "satellite", globe: false });
   const viewRef = useRef<MapView>(view);
   // Light mode draws the Papier ground, dark mode Schiefer und Sand (2026-12-07).
   const theme = useSiteTheme();
@@ -153,15 +126,10 @@ export default function LocatorMap({
   const containerRef = useRef<HTMLDivElement>(null);
   const activationButtonRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const controlsRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
-  const poiMarkersRef = useRef(new Map<string, { marker: maplibregl.Marker; element: HTMLButtonElement; poi: MapPoi }>());
+  const poiMarkersRef = useRef(new Map<string, { marker: maplibregl.Marker; element: HTMLButtonElement; poi: MapPoi; shown: boolean }>());
   const userMarkerRef = useRef<maplibregl.Marker | null>(null);
-  const spotElementRef = useRef<HTMLButtonElement | null>(null);
-  const roseWindDir = rose?.windDir ?? null;
-  const roseWind = rose?.wind ?? null;
-  const roseGust = rose?.gust ?? null;
-  const roseSwellDir = rose?.swellDir ?? null;
-  const roseRef = useRef<LocatorRose>({ windDir: roseWindDir, wind: roseWind, gust: roseGust, swellDir: roseSwellDir });
   const poiAbortRef = useRef<AbortController | null>(null);
   const poiRequestedRef = useRef(false);
   const selectedIdRef = useRef<string | null>(null);
@@ -181,6 +149,7 @@ export default function LocatorMap({
   const [poiItems, setPoiItems] = useState<MapPoi[]>([]);
   const [poiZoom, setPoiZoom] = useState(false);
   const [poiStatus, setPoiStatus] = useState<"idle" | "loading" | "ready" | "error">("idle");
+  const [rowIds, setRowIds] = useState<string[]>([]);
   const [sheet, setSheet] = useState<Sheet>(null);
   const [picking, setPicking] = useState(false);
   const [locateStatus, setLocateStatus] = useState<LocateStatus>("idle");
@@ -223,6 +192,53 @@ export default function LocatorMap({
   );
   const selectedPoi = sheet?.kind === "poi" ? poiItems.find((poi) => poi.id === sheet.id) ?? null : null;
   selectedIdRef.current = selectedPoi?.id ?? null;
+  const rowPois = useMemo(
+    () => rowIds.map((id) => poiItems.find((poi) => poi.id === id)).filter((poi): poi is MapPoi => Boolean(poi)),
+    [poiItems, rowIds],
+  );
+
+  // Keep the selected pin clear of the card row and the map's edges.
+  const revealPoi = useCallback((poi: MapPoi) => {
+    requestAnimationFrame(() => {
+      const map = mapRef.current;
+      if (!map) return;
+      const canvas = map.getCanvas();
+      const row = rootRef.current?.querySelector<HTMLElement>(".swd-poi-row");
+      const rowHeight = row ? canvas.getBoundingClientRect().bottom - row.getBoundingClientRect().top : 124;
+      const point = map.project([poi.lon, poi.lat]);
+      const margin = 36;
+      const clear = point.x > margin && point.x < canvas.clientWidth - margin
+        && point.y > margin && point.y < canvas.clientHeight - rowHeight - margin;
+      if (clear) return;
+      map.easeTo({
+        center: [poi.lon, poi.lat],
+        padding: { top: 0, left: 0, right: 0, bottom: Math.max(0, rowHeight) },
+        duration: reducedMotion() ? 0 : 350,
+      });
+    });
+  }, []);
+
+  // A pin tap opens the row with the places on screen, nearest the spot first;
+  // the row keeps its order while it is open, so cards never jump.
+  const selectFromPin = useCallback((id: string) => {
+    const shown = [...poiMarkersRef.current.values()].filter((entry) => entry.shown || entry.poi.id === id).map((entry) => entry.poi);
+    setRowIds((current) => (current.includes(id) ? current : shown.sort((a, b) => a.distance_m - b.distance_m).map((poi) => poi.id)));
+    setSheet({ kind: "poi", id });
+    const poi = poiItems.find((item) => item.id === id);
+    if (poi) revealPoi(poi);
+  }, [poiItems, revealPoi]);
+  const selectFromPinRef = useRef(selectFromPin);
+  selectFromPinRef.current = selectFromPin;
+
+  const selectFromRow = useCallback((id: string) => {
+    setSheet({ kind: "poi", id });
+    const poi = poiItems.find((item) => item.id === id);
+    if (poi) revealPoi(poi);
+  }, [poiItems, revealPoi]);
+
+  useEffect(() => {
+    if (sheet?.kind !== "poi") setRowIds((current) => (current.length ? [] : current));
+  }, [sheet]);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 1023.98px)");
@@ -268,13 +284,6 @@ export default function LocatorMap({
   }, [lat, lng]);
 
   // --- The map itself -------------------------------------------------------
-  // Declared before the map effect, so the ref holds the direction by the
-  // time that effect builds the spot marker; later changes restyle it here.
-  useEffect(() => {
-    roseRef.current = { windDir: roseWindDir, wind: roseWind, gust: roseGust, swellDir: roseSwellDir };
-    if (spotElementRef.current) applyRose(spotElementRef.current, roseRef.current, name);
-  }, [roseWindDir, roseWind, roseGust, roseSwellDir, name]);
-
   // A theme switch restyles the ground; markers are DOM and stay put.
   useEffect(() => {
     if (themeRef.current === theme) return;
@@ -357,12 +366,22 @@ export default function LocatorMap({
       }
     });
     map.on("zoom", updateZoomDataset);
+    // Placement depends on the zoom only: a pure pan moves every pin by the
+    // same offset, so it is laid out once the pan ends instead of on every
+    // frame (2026-12-12 — re-laying out 100+ pins per frame made panning
+    // stutter and pins blink in and out).
     let layoutFrame = 0;
+    let laidOutZoom = Number.NaN;
     const scheduleLayout = () => {
-      cancelAnimationFrame(layoutFrame);
-      layoutFrame = requestAnimationFrame(() => relayoutRef.current());
+      if (layoutFrame) return;
+      layoutFrame = requestAnimationFrame(() => {
+        layoutFrame = 0;
+        laidOutZoom = map.getZoom();
+        relayoutRef.current();
+      });
     };
-    map.on("move", scheduleLayout);
+    map.on("zoom", () => { if (Math.abs(map.getZoom() - laidOutZoom) > 0.02) scheduleLayout(); });
+    map.on("moveend", scheduleLayout);
     map.on("resize", scheduleLayout);
     updateZoomDataset();
 
@@ -373,15 +392,13 @@ export default function LocatorMap({
     // The page's own spot is the chosen spot: the slate disc with its sport
     // glyph, as on /map (2026-11-28).
     spotElement.innerHTML = selectedSpotHtml(sports);
-    applyRose(spotElement, roseRef.current, name);
-    spotElementRef.current = spotElement;
     spotElement.addEventListener("click", (event) => {
       event.stopPropagation();
       setSheet({ kind: "spot" });
       // A tap on the spot always zooms in to it, as a real zoom (2026-11-28).
       map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), SPOT_TAP_ZOOM), duration: reducedMotion() ? 0 : 1400, essential: false });
     });
-    new maplibregl.Marker({ element: spotElement, anchor: "center" }).setLngLat([lng, lat]).addTo(map);
+    new maplibregl.Marker({ element: spotElement, anchor: "center", subpixelPositioning: true }).setLngLat([lng, lat]).addTo(map);
 
     const poiMarkers = poiMarkersRef.current;
     const resizeObserver = new ResizeObserver(() => map.resize({ fromResize: true }));
@@ -394,7 +411,6 @@ export default function LocatorMap({
       resizeObserver.disconnect();
       poiMarkers.clear();
       userMarkerRef.current = null;
-      spotElementRef.current = null;
       map.remove();
       mapRef.current = null;
       setReady(false);
@@ -413,6 +429,15 @@ export default function LocatorMap({
       left: spot.x - SPOT_DOT_SIZE / 2, right: spot.x + SPOT_DOT_SIZE / 2,
       top: spot.y - SPOT_DOT_SIZE / 2, bottom: spot.y + SPOT_DOT_SIZE / 2,
     }];
+    // Pins never hide under the control column (2026-12-12).
+    const controls = controlsRef.current?.getBoundingClientRect();
+    const canvasBox = canvas.getBoundingClientRect();
+    if (controls && controls.width > 0) {
+      reserved.push({
+        left: controls.left - canvasBox.left - 4, right: controls.right - canvasBox.left + 4,
+        top: controls.top - canvasBox.top - 4, bottom: controls.bottom - canvasBox.top + 4,
+      });
+    }
     if (userCoords) {
       const me = map.project([userCoords[1], userCoords[0]]);
       reserved.push({ left: me.x - 12, right: me.x + 12, top: me.y - 12, bottom: me.y + 12 });
@@ -425,15 +450,26 @@ export default function LocatorMap({
       }),
       { zoom: map.getZoom(), width, height, selectedId: selectedIdRef.current, reserved },
     );
-    for (const { element, poi } of entries) {
+    // Only the placed pins are on the map: MapLibre repositions every
+    // attached marker on each frame, hidden or not.
+    for (const entry of entries) {
+      const { element, poi, marker } = entry;
       const placement = placements.get(poi.id);
       const visible = Boolean(placement?.visible);
-      if (element.hidden === visible) {
+      if (entry.shown !== visible) {
+        entry.shown = visible;
         element.hidden = !visible;
-        if (visible) element.classList.add("is-entering");
+        if (visible) {
+          marker.addTo(map);
+          element.classList.add("is-entering");
+        } else {
+          marker.remove();
+        }
       }
-      element.classList.toggle("has-label", Boolean(placement?.label));
-      element.dataset.selected = poi.id === selectedIdRef.current ? "true" : "false";
+      const label = Boolean(placement?.label);
+      if (element.classList.contains("has-label") !== label) element.classList.toggle("has-label", label);
+      const selected = poi.id === selectedIdRef.current ? "true" : "false";
+      if (element.dataset.selected !== selected) element.dataset.selected = selected;
     }
     if (rootRef.current) rootRef.current.dataset.visiblePois = String([...placements.values()].filter((p) => p.visible).length);
   }, [lat, lng, userCoords]);
@@ -453,11 +489,11 @@ export default function LocatorMap({
       const element = poiElement(poi);
       element.addEventListener("click", (event) => {
         event.stopPropagation();
-        setSheet({ kind: "poi", id: poi.id });
+        selectFromPinRef.current(poi.id);
       });
       element.addEventListener("animationend", () => element.classList.remove("is-entering"));
-      const marker = new maplibregl.Marker({ element, anchor: "center" }).setLngLat([poi.lon, poi.lat]).addTo(map);
-      markers.set(poi.id, { marker, element, poi });
+      const marker = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true }).setLngLat([poi.lon, poi.lat]);
+      markers.set(poi.id, { marker, element, poi, shown: false });
     }
     relayoutRef.current();
   }, [poiItems, ready]);
@@ -479,7 +515,7 @@ export default function LocatorMap({
       element.append(document.createElement("span"));
       element.setAttribute("role", "img");
       element.setAttribute("aria-label", "Dein Standort");
-      userMarkerRef.current = new maplibregl.Marker({ element, anchor: "center" });
+      userMarkerRef.current = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true });
     }
     userMarkerRef.current.setLngLat([userCoords[1], userCoords[0]]).addTo(map);
     relayoutRef.current();
@@ -560,8 +596,12 @@ export default function LocatorMap({
     if (!map || (next.ground === previous.ground && next.globe === previous.globe)) return;
     viewRef.current = next;
     setView(next);
-    map.setStyle(standardStyle(next, themeRef.current), { diff: false });
+    // A flip of layer visibility and projection: no new style, no reloaded
+    // tiles, the camera stays where it is (2026-12-12).
+    if (next.ground !== previous.ground) setGround(map, next.ground);
     if (next.globe === previous.globe) return;
+    map.setProjection({ type: next.globe ? "globe" : "mercator" });
+    map.setSky(next.globe ? GLOBE_SKY : {});
     const duration = reducedMotion() ? 0 : 1600;
     if (next.globe) {
       map.setMinZoom(GLOBE_ZOOM - 0.6);
@@ -619,10 +659,11 @@ export default function LocatorMap({
   // pin, not a drag) locks it again, as before.
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !active || fullscreen || picking) return;
+    if (!map || picking || !(active || fullscreen)) return;
+    // In fullscreen a plain tap on the map closes the card row (no lock).
     const lock = () => {
       if (sheet) setSheet(null);
-      else setActive(false);
+      else if (!fullscreen) setActive(false);
     };
     map.on("click", lock);
     return () => { map.off("click", lock); };
@@ -724,9 +765,17 @@ export default function LocatorMap({
             ref={activationButtonRef}
             type="button"
             aria-label={small ? t("locator.openFullscreen") : t("locator.activate")}
-            onClick={() => {
+            onClick={(event) => {
+              // A tap that lands on a pin opens that pin at once, instead of
+              // only unlocking the map and needing a second tap (2026-12-12).
+              const pin = event.detail > 0
+                ? document.elementsFromPoint(event.clientX, event.clientY)
+                  .map((element) => element.closest<HTMLElement>(".swd-poi, .swd-locator-spot"))
+                  .find((element): element is HTMLElement => Boolean(element && rootRef.current?.contains(element)))
+                : undefined;
               activate();
-              if (!small) requestAnimationFrame(() => mapRef.current?.getCanvas().focus({ preventScroll: true }));
+              pin?.click();
+              if (!small && !pin) requestAnimationFrame(() => mapRef.current?.getCanvas().focus({ preventScroll: true }));
             }}
             className="absolute inset-0 z-map-overlay bg-transparent"
           />
@@ -745,8 +794,8 @@ export default function LocatorMap({
           </button>
         )}
 
-        <div className="absolute right-3 top-3 z-map-control flex flex-col items-end gap-2" style={topOffset}>
-          <div className="flex flex-col">
+        <div ref={controlsRef} className="absolute right-3 top-3 z-map-control flex flex-col items-end gap-2" style={topOffset}>
+          <div className="swd-locator-controls">
             <button type="button" aria-label={t("locator.zoomIn")} onClick={() => requestZoom(ZOOM_STEP)} className="swd-locator-control">
               <PlusGlyph />
             </button>
@@ -754,7 +803,7 @@ export default function LocatorMap({
               <PlusGlyph minus />
             </button>
           </div>
-          <div className="flex flex-col">
+          <div className="swd-locator-controls">
             <button
               type="button"
               aria-label={t("locator.yourLocation")}
@@ -781,6 +830,7 @@ export default function LocatorMap({
             </a>
           </div>
           <div ref={layersRef} className="relative">
+            <div className="swd-locator-controls">
             <button
               type="button"
               aria-label={t("locator.chooseLayer")}
@@ -791,6 +841,7 @@ export default function LocatorMap({
             >
               <LayersGlyph />
             </button>
+            </div>
             {layersOpen && (
               <div
                 id="swd-locator-layers"
@@ -825,14 +876,14 @@ export default function LocatorMap({
 
         {picking && <PickSheet onConfirm={confirmPick} onCancel={() => setPicking(false)} />}
 
-        {!picking && selectedPoi && (
-          <PoiSheet
-            key={selectedPoi.id}
-            poi={selectedPoi}
-            openHref={placeUrl([selectedPoi.lat, selectedPoi.lon], { label: selectedPoi.name, address: selectedPoi.address })}
+        {!picking && selectedPoi && rowPois.length > 0 && (
+          <PoiCarousel
+            pois={rowPois}
+            selectedId={selectedPoi.id}
+            onSelect={selectFromRow}
+            hrefFor={(poi) => placeUrl([poi.lat, poi.lon], { label: poi.name, address: poi.address })}
             unit={units.distance}
             timeZone={timeZone}
-            onClose={() => setSheet(null)}
           />
         )}
         {!picking && sheet?.kind === "spot" && (

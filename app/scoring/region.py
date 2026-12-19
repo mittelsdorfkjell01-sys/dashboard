@@ -11,9 +11,9 @@ from __future__ import annotations
 from statistics import median
 from typing import Any
 
-from app.scoring.context import primary_sport, spot_editorial
-from app.scoring.climatology import _week_entry, climatology_curve
-from app.scoring.params import WEEK_GOOD_THRESHOLD, get_params
+from app.scoring.context import primary_sport
+from app.scoring.climatology import _week_entry
+from app.scoring.params import get_params
 
 N_WEEKS = 52
 
@@ -26,13 +26,10 @@ def _spot_curve_and_threshold(spot, sport, profile, db=None, params_by_sport=Non
     if sp not in params_by_sport:
         params_by_sport[sp] = get_params(sp, db)
     params = params_by_sport[sp]
-    scores = [0.0] * N_WEEKS
-    clim = getattr(spot, "climatology", None)
-    if isinstance(clim, dict) and clim.get("weeks"):
-        for w in climatology_curve(clim, spot_editorial(spot), profile, sp, params):
-            wk = w.get("week")
-            if wk and 1 <= wk <= N_WEEKS:
-                scores[wk - 1] = w["pct_usable"]
+    from app.search.timewindow import spot_week_scores
+
+    # Same curve as the time-window ranking (season index when fresh).
+    scores = spot_week_scores(spot, sp, profile, params, db)
     return scores, params["week_good_threshold"]
 
 
@@ -183,14 +180,14 @@ def aggregate_all_spot_best_months(db) -> int:
     """(Re)aggregate ``best_months`` for every spot with climatology data.
     Returns the count processed."""
     from sqlalchemy import select
-    from sqlalchemy.orm import undefer
+    from sqlalchemy.orm import selectinload
 
     from app.models import Spot
 
     spots = db.scalars(
         select(Spot)
-        .where(Spot.climatology.isnot(None))
-        .options(undefer(Spot.climatology))
+        .where(Spot.climatology_record.has())
+        .options(selectinload(Spot.climatology_record))
     ).all()
     for spot in spots:
         spot.best_months = compute_spot_best_months(spot, db=db)

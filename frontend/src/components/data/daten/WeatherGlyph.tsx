@@ -173,7 +173,7 @@ export default function WeatherGlyph({
         <g>
           <Cloud />
           {[8.5, 12, 15.5].map((x) => (
-            <line key={x} x1={x} y1={16.5} x2={x - 1.4} y2={21} stroke={rain} strokeWidth={1.8} strokeLinecap="round" />
+            <line key={x} x1={x} y1={16.5} x2={x - 1.4} y2={21} stroke={rain} strokeWidth={1.5} strokeLinecap="round" />
           ))}
         </g>
       );

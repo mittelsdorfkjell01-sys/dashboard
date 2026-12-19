@@ -991,7 +991,6 @@ function IconToggle<T extends string>({
 }) {
   return (
     <Segmented
-      size="sm"
       label={label}
       value={value}
       onChange={onChange}
