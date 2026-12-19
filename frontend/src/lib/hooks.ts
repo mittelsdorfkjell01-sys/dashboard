@@ -11,6 +11,12 @@ import type { Spot } from "./types";
 import * as api from "./api";
 import { adaptSpot, adaptSpots } from "./adapt";
 import { peek, revalidate, usePersistentSwr, useSwr, type SwrState } from "./swr";
+import {
+  landingCatalogSeed,
+  rememberLandingCatalogSeed,
+  resolvedLandingCatalogSeed,
+  type LandingCatalogSeed,
+} from "./landingCatalogSeed";
 import type { NormalizedForecastSeries } from "./forecastNormalization";
 export {
   useCommunityFeed,
@@ -58,18 +64,42 @@ export function useLandingSpots(): AsyncStateReloadable<LandingSpotsData> {
   });
   const savedAt = peek(key)?.ts;
   const expired = useDeadlinePassed(savedAt === undefined ? NaN : savedAt + LANDING_FALLBACK_MS);
+  const live = state.data && !expired ? state.data : null;
+  // The build's catalogue file covers a cold API: shown only until the live
+  // catalogue arrives (or instead of it when the API fails, marked stale).
+  const seed = useLandingCatalogSeed(!live);
+  const shown = live ?? (seed as api.LandingSpotsResponse | null);
   const data = useMemo(
-    () => state.data && !expired
-      ? { ...state.data, spots: adaptSpots(state.data.spots, new Map()) }
-      : null,
-    [state.data, expired],
+    () => shown ? { ...shown, spots: adaptSpots(shown.spots, new Map()) } : null,
+    [shown],
   );
   return {
     ...state,
     data,
-    loading: state.loading || (expired && state.refreshing),
+    loading: data ? false : state.loading || (expired && state.refreshing),
     stale: Boolean(data && (offline || state.stale || state.error)),
   };
+}
+
+/** The landing catalogue file the bootstrap started, once it has arrived. */
+function useLandingCatalogSeed(wanted: boolean): LandingCatalogSeed | null {
+  const [seed, setSeed] = useState<LandingCatalogSeed | null>(
+    () => resolvedLandingCatalogSeed() ?? null,
+  );
+  useEffect(() => {
+    if (!wanted || seed) return;
+    const pending = landingCatalogSeed();
+    if (!pending) return;
+    let active = true;
+    void pending.then((body) => {
+      rememberLandingCatalogSeed(body);
+      if (active && body) setSeed(body);
+    });
+    return () => {
+      active = false;
+    };
+  }, [wanted, seed]);
+  return wanted ? seed : null;
 }
 
 /** Load one additional landing catalogue page only when the visitor opens it. */
