@@ -699,7 +699,7 @@ export default function LocatorMap({
   if (unavailable) {
     const link = mapLinkProps(lat, lng);
     return (
-      <div className="grid h-[clamp(20rem,55svh,27.5rem)] place-items-center rounded-card bg-band px-6 text-center lg:h-full lg:min-h-[360px]">
+      <div className="grid h-[clamp(16rem,40svh,20rem)] place-items-center rounded-card bg-band px-6 text-center lg:h-full lg:min-h-[360px]">
         <div>
           <p className="text-ui font-semibold text-ink">{t("locator.mapUnavailable")}</p>
           <a
@@ -729,7 +729,7 @@ export default function LocatorMap({
 
   return (
     <>
-      {fullscreen && <div aria-hidden className="h-[clamp(20rem,55svh,27.5rem)] lg:h-full" />}
+      {fullscreen && <div aria-hidden className="h-[clamp(16rem,40svh,20rem)] lg:h-full" />}
       <div
         ref={rootRef}
         data-lenis-prevent={active ? "" : undefined}
@@ -742,7 +742,7 @@ export default function LocatorMap({
         className={`swd-locator-map ${
           fullscreen
             ? "fixed inset-0 z-fullscreen h-[100dvh] w-[100dvw] overflow-hidden"
-            : "relative h-[clamp(20rem,55svh,27.5rem)] w-full min-w-0 max-w-full overflow-hidden rounded-card lg:h-full"
+            : "relative h-[clamp(16rem,40svh,20rem)] w-full min-w-0 max-w-full overflow-hidden rounded-card lg:h-full"
         }`}
       >
         <div ref={containerRef} className="swd-locator-canvas" />
