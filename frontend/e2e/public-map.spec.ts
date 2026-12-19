@@ -99,8 +99,8 @@ test("on the Spots map a spot shows only name, region and the way to the spot", 
   const link = bar.getByRole("link", { name: "Zum Spot" });
   await expect(link).toHaveAttribute("href", /\/spot\//);
   await expect(link).not.toHaveAttribute("href", /daten/);
-  await page.getByRole("button", { name: "Spots im Ausschnitt" }).click();
-  await expect(page.getByRole("region", { name: "Spots im Ausschnitt" })).toContainText("Spot A");
+  // The in-view list is gone (2026-12-04, user decision): the map itself is the overview.
+  await expect(page.getByRole("button", { name: "Spots im Ausschnitt" })).toHaveCount(0);
   await shot(page, "spots-bar");
 });
 

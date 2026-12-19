@@ -1,5 +1,6 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { sportGlyphSrc } from "../lib/mapMarks";
+import type { SpotKind } from "./spotLayers";
 
 /**
  * The One Pin Rule's marks as map images (2026-12-03). Until then the spots
@@ -67,15 +68,8 @@ const PAD = 6;
 
 /** The three quiet dots: plain (14 px, white ring), editorial (16 px with the
  *  house mark), community (open: white with a dark inset ring, no outer ring). */
-function addDots(map: MapLibreMap) {
-  {
-    const size = 18 + PAD * 2, c = size / 2;
-    const { canvas, context } = surface(size, size);
-    circle(context, c, c, 9, RING, HALO);
-    circle(context, c, c, 7, SPOT_INK);
-    add(map, "swd-dot", canvas);
-  }
-  {
+function drawDot(kind: SpotKind): HTMLCanvasElement {
+  if (kind === "editorial") {
     const size = 20 + PAD * 2, c = size / 2;
     const { canvas, context } = surface(size, size);
     circle(context, c, c, 10, RING, HALO);
@@ -86,18 +80,29 @@ function addDots(map: MapLibreMap) {
     context.fillStyle = RING;
     context.fill(new Path2D(HOUSE_MARK), "evenodd");
     context.restore();
-    add(map, "swd-dot-editorial", canvas);
+    return canvas;
   }
-  {
+  if (kind === "community") {
     const size = 14 + PAD * 2, c = size / 2;
     const { canvas, context } = surface(size, size);
     circle(context, c, c, 7, SPOT_INK, HALO);
     circle(context, c, c, 4, RING);
-    add(map, "swd-dot-community", canvas);
+    return canvas;
   }
+  const size = 18 + PAD * 2, c = size / 2;
+  const { canvas, context } = surface(size, size);
+  circle(context, c, c, 9, RING, HALO);
+  circle(context, c, c, 7, SPOT_INK);
+  return canvas;
 }
 
-function addCluster(map: MapLibreMap, id: string, count: number) {
+function addDots(map: MapLibreMap) {
+  add(map, "swd-dot", drawDot("plain"));
+  add(map, "swd-dot-editorial", drawDot("editorial"));
+  add(map, "swd-dot-community", drawDot("community"));
+}
+
+function drawCluster(count: number): HTMLCanvasElement {
   const diameter = clusterSize(count);
   const size = diameter + PAD * 2, c = size / 2;
   const { canvas, context } = surface(size, size);
@@ -107,7 +112,18 @@ function addCluster(map: MapLibreMap, id: string, count: number) {
   context.textAlign = "center";
   context.textBaseline = "middle";
   context.fillText(String(count), c, c + 0.5);
-  add(map, id, canvas);
+  return canvas;
+}
+
+function addCluster(map: MapLibreMap, id: string, count: number) {
+  add(map, id, drawCluster(count));
+}
+
+/** A mark drawn exactly as the map draws it, as a fresh canvas for the page
+ *  (the bloom overlay, 2026-12-04); `size` is its CSS size in px. */
+export function markCanvas(mark: { kind: "cluster"; count: number } | { kind: "spot"; spotKind: SpotKind }): { canvas: HTMLCanvasElement; size: number } {
+  const canvas = mark.kind === "cluster" ? drawCluster(mark.count) : drawDot(mark.spotKind);
+  return { canvas, size: canvas.width / RATIO };
 }
 
 function addName(map: MapLibreMap, id: string, name: string, ink: string) {
@@ -174,20 +190,24 @@ export async function ensureSelectedImage(map: MapLibreMap, sports?: readonly st
 export const addStaticSpotImages = addDots;
 
 /**
- * Cluster counts and spot names are drawn when MapLibre first asks for them
- * (`setMissingStyleImageResolver` resolves them before rendering). Ids carry what to draw:
- * `swd-cluster:<count>`, `swd-name:<dark|light>:<spotId>` — dark ink on the
- * drawn map, white on imagery (`--pm-name-ink`). Register once per map.
+ * Cluster counts and spot names are drawn when MapLibre first asks for them.
+ * Ids carry what to draw: `swd-cluster:<count>`, `swd-name:<dark|light>:<spotId>`
+ * — dark ink on the drawn map, white on imagery (`--pm-name-ink`). Register
+ * once per map; the resolver carries over to every later style.
+ *
+ * Through the resolver, not `styleimagemissing` (2026-12-04): since MapLibre
+ * 6.20 that event fires only after the tile was laid out without the image,
+ * so a view built once — the landing after a group's bloom — kept every name
+ * missing until the zoom changed. The resolver runs before the layout.
  */
 export function drawSpotImagesOnDemand(map: MapLibreMap, names: () => Map<string, string>) {
-  const resolveMissing = (id: string) => {
+  map.setMissingStyleImageResolver((id: string) => {
     if (id.startsWith("swd-cluster:")) addCluster(map, id, Number(id.slice("swd-cluster:".length)));
     else if (id.startsWith("swd-name:")) {
       const [, ink, spotId] = id.split(":");
       const name = names().get(spotId);
       if (name) addName(map, id, name, ink === "light" ? RING : MARK_INK);
     }
-  };
-  map.setMissingStyleImageResolver(resolveMissing);
+  });
   return () => { map.setMissingStyleImageResolver(null); };
 }
