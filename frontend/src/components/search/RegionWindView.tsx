@@ -6,8 +6,11 @@ import { sportLabelShort } from "../../lib/labels";
 import { spotPath } from "../../lib/spotRoutes";
 import { windColor } from "../../lib/windScale";
 import Segmented from "../ui/Segmented";
+import ExplainLink from "../ExplainLink";
+import { HELP_ANCHOR } from "../../lib/infoSections";
 import { t } from "i18next";
 import { monthNames } from "../../lib/i18n/locale";
+import { ChevronDownIcon } from "../../lib/icons";
 
 const MONTHS_SHORT = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"];
 
@@ -77,17 +80,40 @@ function useClimatologies(ids: string[]) {
 }
 
 /**
+ * Six fixed steps of 10 % instead of a continuous mix (2026-12-19): the
+ * continuous tone put 18 % and 21 % a few percent of colour apart, so two
+ * spots could not be told apart. Each step is a clearly separate tone from
+ * the band up to the wind colour; the last one goes past it towards the ink
+ * (dark in light mode, light in dark mode), so "a lot" stays readable in both
+ * themes. Fixed, so tones compare across spots and searches.
+ */
+const STEP_MIX = [14, 32, 52, 74, 100];
+function shareColor(value: number | null, base: string): string {
+  if (value == null) return "var(--sw-band)";
+  const step = Math.min(5, Math.floor(value / 10));
+  if (step >= 5) return `color-mix(in oklab, ${base} 62%, var(--sw-ink))`;
+  return `color-mix(in oklab, ${base} ${STEP_MIX[step]}%, var(--sw-band))`;
+}
+
+/**
  * Results grouped by region, each spot with a strip of its twelve wind
  * months (chosen 2026-11-24, the right-hand view of the results toggle).
- * The searched month is outlined; the figure on the right is that month's
- * share of daylight hours at or above the chosen wind. Informs, does not
- * rank spots by quality — sorting by that month is the visitor's choice.
+ * The chosen month is outlined; the figure on the right is that month's
+ * share of daylight hours at or above the chosen wind. Since 2026-12-19 a
+ * tap on any month of a strip chooses that month for the whole list (figure,
+ * outline and the month sort follow), the wind floor is a dropdown, and the
+ * explanation lives on Daten & Fragen behind the "!" button instead of a
+ * legend under the list. Informs, does not rank spots by quality — sorting
+ * by the month is the visitor's choice.
  */
 export default function RegionWindView({ spots, month }: { spots: Spot[]; month: number }) {
   const [floor, setFloor] = useState<Floor>("15");
   const [sort, setSort] = useState<"month" | "name">("month");
+  const [active, setActive] = useState(month);
+  useEffect(() => { setActive(month); }, [month]);
   const ids = useMemo(() => spots.map((s) => s.id), [spots]);
   const raw = useClimatologies(ids);
+  const names = monthNames();
 
   const shares = useMemo(() => {
     const out = new Map<string, Shares>();
@@ -103,7 +129,7 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
 
   const monthValue = (spot: Spot) => {
     const s = shares.get(spot.id);
-    return s?.state === "ready" ? s.months[month - 1] ?? null : null;
+    return s?.state === "ready" ? s.months[active - 1] ?? null : null;
   };
 
   const groups = useMemo(() => {
@@ -118,29 +144,34 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
     }
     return [...byRegion.entries()];
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spots, sort, shares, month]);
+  }, [spots, sort, shares, active]);
 
-  const max = 60; // share scale ceiling (%), so tones compare across spots
+  const base = windColor(Number(floor));
 
   return (
     <div className="mt-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Segmented<Floor>
-          label={t("search.windFrom")}
-          value={floor}
-          onChange={setFloor}
-          options={[
-            { id: "10", label: t("search.fromKn", { value: 10 }) },
-            { id: "15", label: t("search.fromKn", { value: 15 }) },
-            { id: "20", label: t("search.fromKn", { value: 20 }) },
-          ]}
-        />
+      {/* Dropdown and sort toggle share one line and one size (34px pill on
+          the band, caption type), so they read as one row of controls. */}
+      <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-3">
+        <label className="relative inline-flex items-center">
+          <span className="sr-only">{t("search.windWindow")}</span>
+          <select
+            value={floor}
+            onChange={(event) => setFloor(event.target.value as Floor)}
+            className="h-[34px] cursor-pointer appearance-none rounded-full border-0 bg-band pl-3 pr-7 text-caption font-medium text-ink transition-colors duration-fast hover:bg-line"
+          >
+            {(["10", "15", "20"] as Floor[]).map((value) => (
+              <option key={value} value={value}>{t("search.fromKn", { value })}</option>
+            ))}
+          </select>
+          <ChevronDownIcon width={14} height={14} className="pointer-events-none absolute right-2.5 text-muted" aria-hidden="true" />
+        </label>
         <Segmented<"month" | "name">
           label={t("search.sort")}
           value={sort}
           onChange={setSort}
           options={[
-            { id: "month", label: t("search.monthWind", { month: monthNames()[month - 1] }) },
+            { id: "month", label: t("search.monthWind", { month: names[active - 1] }) },
             { id: "name", label: t("search.name") },
           ]}
         />
@@ -159,24 +190,34 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
                 const value = monthValue(spot);
                 const sports = (spot.sports ?? []).map(sportLabelShort).join(" · ");
                 return (
-                  <Link
+                  <div
                     key={spot.id}
-                    to={spotPath(spot, "daten")}
-                    className="grid grid-cols-[minmax(0,1fr)_3.5rem] items-center gap-x-4 gap-y-2 rounded-card px-2 py-2.5 transition-colors duration-fast hover:bg-tile sm:grid-cols-[minmax(0,1.2fr)_minmax(13rem,2fr)_4rem]"
+                    className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2 rounded-card px-2 py-2.5 sm:grid-cols-[minmax(0,1.2fr)_minmax(13rem,2fr)_4rem] sm:items-center"
                   >
-                    <span className="min-w-0">
-                      <span className="block truncate text-body font-semibold text-ink">{spot.name}</span>
-                      {sports && <span className="block truncate text-caption text-muted">{sports}</span>}
-                    </span>
+                    {/* The name wraps instead of being cut (2026-12-19:
+                        "Valdevaqueros - Tarifa" lost its end on phones). */}
+                    <Link to={spotPath(spot, "daten")} className="group min-w-0 rounded-card">
+                      <span className="block break-words text-body font-semibold text-ink group-hover:underline">{spot.name}</span>
+                      {sports && <span className="block text-caption text-muted">{sports}</span>}
+                    </Link>
                     <span className="col-span-2 row-start-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1">
                       {s.state === "ready" ? (
-                        <span className="grid grid-cols-12 gap-0.5" role="img" aria-label={t("search.windShareAria", { floor, month: monthNames()[month - 1], value: value == null ? t("search.noValue") : t("search.percentValue", { value: Math.round(value) }) })}>
+                        <span className="grid grid-cols-12 gap-0.5" role="group" aria-label={t("search.windShareAria", { floor, month: names[active - 1], value: value == null ? t("search.noValue") : t("search.percentValue", { value: Math.round(value) }) })}>
                           {s.months.map((v, i) => (
-                            <span
+                            <button
                               key={i}
-                              className={`h-5 rounded-[4px] ${i === month - 1 ? "outline outline-2 outline-offset-1 outline-ink" : ""}`}
-                              style={{ background: v == null ? "var(--sw-band)" : `color-mix(in oklab, ${windColor(Number(floor))} ${Math.round(12 + Math.min(1, v / max) * 88)}%, var(--sw-band))` }}
-                            />
+                              type="button"
+                              onClick={() => setActive(i + 1)}
+                              aria-pressed={i === active - 1}
+                              aria-label={`${names[i]}: ${v == null ? t("search.noValue") : t("search.percentValue", { value: Math.round(v) })}`}
+                              className="group/cell flex flex-col items-stretch gap-0.5 py-0.5"
+                            >
+                              <span
+                                className={`h-5 rounded-[4px] transition-[outline-color] duration-fast ${i === active - 1 ? "outline outline-2 outline-offset-1 outline-ink" : "group-hover/cell:outline group-hover/cell:outline-1 group-hover/cell:outline-offset-1 group-hover/cell:outline-muted"}`}
+                                style={{ background: shareColor(v, base) }}
+                              />
+                              <span className={`text-center text-micro ${i === active - 1 ? "font-semibold text-ink" : "text-muted"}`} aria-hidden="true">{MONTHS_SHORT[i]}</span>
+                            </button>
                           ))}
                         </span>
                       ) : (
@@ -188,15 +229,11 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
                           )}
                         </span>
                       )}
-                      <span className="mt-0.5 grid grid-cols-12 gap-0.5 text-center text-micro text-muted" aria-hidden="true">
-                        {MONTHS_SHORT.map((m, i) => <span key={i} className={i === month - 1 ? "font-semibold text-ink" : ""}>{m}</span>)}
-                      </span>
                     </span>
-                    <span className="text-right sm:col-start-3 sm:row-start-1">
-                      <span className="block font-figures text-lead font-bold tabular-nums text-ink">{value == null ? "–" : `${Math.round(value)} %`}</span>
-                      <span className="block text-micro text-muted">{t("search.inMonth", { month: monthNames()[month - 1] })}</span>
+                    <span className="text-right sm:col-start-3 sm:row-start-1" aria-live="polite">
+                      <span className="block whitespace-nowrap font-figures text-lead font-bold tabular-nums text-ink">{value == null ? "–" : `${Math.round(value)} %`}</span>
                     </span>
-                  </Link>
+                  </div>
                 );
               })}
             </div>
@@ -204,9 +241,11 @@ export default function RegionWindView({ spots, month }: { spots: Spot[]; month:
         ))}
       </div>
 
-      <p className="mt-6 text-data-caption text-muted">
-        {t("search.windLegend", { floor, month: monthNames()[month - 1] })}
-      </p>
+      {/* The explanation lives on Daten & Fragen; only its glyph stays here,
+          under the list where the legend used to be. */}
+      <div className="mt-6 px-2">
+        <ExplainLink anchor={HELP_ANCHOR.windMonths} />
+      </div>
     </div>
   );
 }

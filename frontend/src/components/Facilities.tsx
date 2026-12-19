@@ -35,7 +35,10 @@ const facilityIcon: Record<FacilityKind, (p: { width?: number; height?: number; 
  *  hairline spec sheet that forms the foot of the Info tab's profile card —
  *  one row per amenity. Present and absent are glyphs (✓ / ✗); the third
  *  state is the word "Unbekannt", because "nobody has checked" is a claim a
- *  reader has to be told, not a quieter version of "no"; `variant="rail"` is the
+ *  reader has to be told, not a quieter version of "no". Since 2026-12-19 two
+ *  or more unchecked amenities share ONE row ("Keine Angaben: Toilette,
+ *  Umkleide") under the known ones, so a sparse spot does not spend six rows
+ *  saying "Unbekannt"; every name is still on the page. `variant="rail"` is the
  *  hairline-table look for the sticky spec rail next to the lede; `variant="list"`
  *  is the calm facts list and `variant="compact"` is its denser profile-panel
  *  counterpart.
@@ -50,6 +53,9 @@ export default function Facilities({
   if (items.length === 0) return null;
 
   if (variant === "table") {
+    const unknownItems = items.filter((f) => f.available === null);
+    const groupUnknown = unknownItems.length >= 2;
+    const rows = groupUnknown ? items.filter((f) => f.available !== null) : items;
     return (
       <table className="w-full" aria-label={t("spot.facilities.table")}>
         <thead className="sr-only">
@@ -61,7 +67,7 @@ export default function Facilities({
         {/* Spacing, not rules: six rows of the same kind read as a list on
             their own (DESIGN.md, The Earned Line Rule). */}
         <tbody className="flex flex-col gap-3 lg:gap-4">
-          {items.map((f) => {
+          {rows.map((f) => {
             const Icon = facilityIcon[f.kind];
             const absent = f.available === false;
             const unknown = f.available === null;
@@ -115,6 +121,16 @@ export default function Facilities({
               </tr>
             );
           })}
+          {groupUnknown && (
+            <tr className="flex min-w-0 items-start gap-3">
+              <th scope="row" className="shrink-0 text-left text-ui font-normal leading-tight text-muted">
+                {t("spot.facilities.unknownGroup")}
+              </th>
+              <td className="min-w-0 text-ui leading-tight text-muted">
+                {unknownItems.map((f) => f.title).join(", ")}
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
     );

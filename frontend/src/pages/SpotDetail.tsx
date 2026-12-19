@@ -410,16 +410,18 @@ export default function SpotDetail() {
                   "--spot-gallery-right-inset": `${galleryRightInset}px`,
                 } as CSSProperties}
               >
-                {/* Layout since 2026-12-17 (UX-Fassung). Desktop: the text
-                    column (identity, status, the five actions, the safety
-                    tile, the description) beside the gallery, the profile
-                    column (three facts, the rose, Windmonate, facilities) on
-                    the right. Phone: identity and actions, facts and rose,
-                    safety, description, Windmonate and facilities, Lage, the
-                    photos, the comments. The two column wrappers are
-                    `display: contents` below `lg`, so their pieces take their
-                    own place in the phone order — one copy of everything,
-                    never a CSS-hidden twin. */}
+                {/* Layout since 2026-12-19. Desktop: the text column
+                    (identity, status, the five actions, the description, the
+                    safety tile) beside the gallery, the profile column (three
+                    facts, the rose, Windmonate) on the right; under them Lage
+                    and, beside it, the facilities over the comments. Phone:
+                    identity and actions, facts, description and safety, the
+                    rose, the photos, Windmonate, facilities, Lage, comments —
+                    what the spot is comes before the conditions, and the
+                    photos no longer wait behind the map. The column wrappers
+                    are `display: contents` below `lg`, so their pieces take
+                    their own place in the phone order — one copy of
+                    everything, never a CSS-hidden twin. */}
                 <div
                   className={`contents lg:order-1 lg:flex lg:min-w-0 lg:flex-col ${
                     descriptionExpanded ? "lg:self-start" : "lg:h-[var(--spot-gallery-height,630px)] lg:self-start"
@@ -479,7 +481,7 @@ export default function SpotDetail() {
 
                 <div
                   ref={galleryFrameRef}
-                  className={`spot-gallery-compact order-6 w-full min-w-0 justify-self-center lg:order-2 ${
+                  className={`spot-gallery-compact order-5 w-full min-w-0 justify-self-center lg:order-2 ${
                     descriptionExpanded ? "lg:h-[var(--spot-gallery-height)] lg:self-start" : ""
                   }`}
                 >
@@ -490,28 +492,26 @@ export default function SpotDetail() {
                   />
                 </div>
 
-                {/* Desktop (2026-12-18): the profile column is exactly as
-                    tall as the gallery — the facilities end on its lower
-                    edge. The rose tile takes whatever height is left, its
-                    map filling the tile around the square rose. */}
+                {/* Desktop: the profile column is exactly as tall as the
+                    gallery — Windmonate end on its lower edge. The rose tile
+                    takes the height left over (since 2026-12-19 the
+                    facilities sit beside Lage, so that is enough for the
+                    whole rose); its map fills the tile around the square
+                    rose. */}
                 <div className="contents lg:order-3 lg:flex lg:h-[var(--spot-gallery-height,630px)] lg:min-w-0 lg:flex-col lg:justify-between lg:gap-6 lg:self-start">
                   <aside
                     aria-label={t("spot.profileSection")}
-                    className="order-2 flex min-w-0 flex-col gap-8 lg:order-none lg:min-h-0 lg:flex-1 lg:gap-6"
+                    className="contents lg:flex lg:min-h-0 lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-6"
                   >
-                    <SpotFacts spot={spot} className="lg:shrink-0" />
-                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} dayHours={todayHours} fill className="lg:min-h-0 lg:flex-1" />}
+                    <SpotFacts spot={spot} className="order-2 lg:order-none lg:shrink-0" />
+                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} dayHours={todayHours} fill className="order-4 lg:order-none lg:min-h-0 lg:flex-1" />}
                   </aside>
-                  <aside
-                    aria-label={t("spot.seasonFacilitiesSection")}
-                    className="order-4 flex min-w-0 flex-col gap-8 lg:order-none lg:shrink-0 lg:gap-6"
-                  >
+                  <div className="order-6 min-w-0 lg:order-none lg:shrink-0">
                     <SpotWindMonthsTile spot={spot} spotId={spotId} bestSeason={bestSeason} />
-                    <SpotFacilities facilities={facilities} />
-                  </aside>
+                  </div>
                 </div>
                   {spot.coords ? (
-                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-5 flex min-w-0 flex-col lg:order-4 lg:col-span-2">
+                    <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-8 flex min-w-0 flex-col lg:order-4 lg:col-span-2">
                       {/* No live line and no wind rose on this map since
                           2026-12-12: Lage is about getting there; the
                           conditions live in the Daten tab. */}
@@ -528,9 +528,12 @@ export default function SpotDetail() {
                       </div>
                     </section>
                   ) : (
-                    <div aria-hidden className="order-5 lg:order-4 lg:col-span-2" />
+                    <div aria-hidden className="order-8 lg:order-4 lg:col-span-2" />
                   )}
-                  <div className="order-7 min-w-0 lg:order-5">
+                  {/* Desktop: the facilities over the comments, beside Lage. */}
+                  <div className="contents lg:order-5 lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col lg:gap-10">
+                  <SpotFacilities facilities={facilities} className="order-7 lg:order-none lg:shrink-0" />
+                  <div className="order-9 min-w-0 lg:order-none lg:min-h-0 lg:flex-1">
                     <SpotCommentBox
                       spotId={spotId}
                       posts={sortedPosts}
@@ -546,6 +549,7 @@ export default function SpotDetail() {
                       loading={commentsLoading}
                       error={commentsError}
                     />
+                  </div>
                   </div>
               </div>
 
@@ -603,7 +607,7 @@ export default function SpotDetail() {
 }
 
 function MapPlaceholder() {
-  return <div role="status" aria-label={i18next.t("spot.mapLoading")} className="h-[clamp(20rem,55svh,27.5rem)] w-full animate-pulse rounded-card bg-band lg:h-full" />;
+  return <div role="status" aria-label={i18next.t("spot.mapLoading")} className="h-[clamp(16rem,40svh,20rem)] w-full animate-pulse rounded-card bg-band lg:h-full" />;
 }
 
 class LocatorMapBoundary extends Component<
@@ -625,7 +629,7 @@ class LocatorMapBoundary extends Component<
     const [lat, lng] = this.props.coords;
     const link = mapLinkProps(lat, lng);
     return (
-      <div className="grid h-[clamp(20rem,55svh,27.5rem)] place-items-center bg-band px-6 text-center lg:h-full lg:min-h-[360px]">
+      <div className="grid h-[clamp(16rem,40svh,20rem)] place-items-center bg-band px-6 text-center lg:h-full lg:min-h-[360px]">
         <div>
           <p className="text-ui font-semibold text-ink">{i18next.t("spot.mapUnavailable")}</p>
           <p className="mt-2 text-ui text-muted">{i18next.t("spot.mapUnavailableRest")}</p>

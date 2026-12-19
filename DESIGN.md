@@ -237,6 +237,8 @@ Die Palette basiert auf warmen Off-Whites und braun getoenten Inks im Light Mode
 
 **The Semantic Status Rule.** Gefahr, Erfolg und Warnung verwenden ausschliesslich ihre semantischen Tokens. Datenfarben duerfen keinen Status vortaeuschen.
 
+**The Explain-Elsewhere Rule.** Jede Form von Erklaerung — Legende, Methodenhinweis, Farbschluessel, Quellen- oder Einschraenkungssatz, „So liest du …“ — steht auf **Daten & Fragen** (`/fragen`), nie auf der Seite selbst. Wo es zu einem Element eine Erklaerung gibt, steht dort nur ein runder Knopf mit Ausrufezeichen (`components/ExplainLink.tsx`: Tinte auf der neutralen Scheibe `--sw-disc`, 44px Tippflaeche), der direkt zur passenden Antwort auf `/fragen#<anker>` fuehrt; die Anker stehen in `lib/infoSections.ts` und sind oeffentliche URLs. Das Ausrufezeichen ist hier nie rot: Rot bleibt allein dem Sicherheitshinweis vorbehalten. Gilt fuer jede neue und jede ueberarbeitete Oberflaeche (seit 2026-12-19; erster Fall: die Farbtiefe-Legende unter „Nach Region“ in der Suche, jetzt `#windmonate-suche`). Ausgenommen sind Achsenbeschriftungen, Einheiten und Quellenzeilen, die rechtlich oder lizenzbedingt am Inhalt stehen muessen.
+
 **The Photo Contrast Rule.** Inhalte auf Bildern verwenden ausschliesslich `on-photo` und `on-photo-muted` sowie einen lokal begrenzten Scrim, wenn der Bildkontrast nicht reicht.
 
 ## Typography
