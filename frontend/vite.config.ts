@@ -92,6 +92,7 @@ export default defineConfig(({ command, mode }) => {
   const proc = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env ?? {};
   // Filled in buildStart: the landing seed and the photo copies it points at.
   let heroSeed: HeroSeedSpot[] = [];
+  const spotPreviewFiles = new Map<string, string>();
   let heroSeedFiles = new Map<string, Uint8Array>();
   // The whole landing catalogue as a static file (see landingCatalogSeed.ts).
   let catalogue: { fileName: string; json: string } | null = null;
@@ -145,11 +146,34 @@ export default defineConfig(({ command, mode }) => {
             ? { fileName: await catalogueFileName(fetched.catalogue), json: fetched.catalogue }
             : null;
           if (catalogue) console.log(`[landing-catalog] /${catalogue.fileName} (${catalogue.json.length} bytes)`);
+          if (catalogue) {
+            let page = JSON.parse(catalogue.json);
+            let loaded = 0;
+            for (let number = 1; ; number++) {
+              for (const spot of page.spots) {
+                for (const ref of [spot.slug, spot.id]) {
+                  if (typeof ref === "string" && /^[a-z0-9_-]+$/i.test(ref)) {
+                    spotPreviewFiles.set(ref, JSON.stringify(spot));
+                  }
+                }
+              }
+              loaded += page.spots.length;
+              if (!page.spots.length || loaded >= page.total) break;
+              const url = new URL(seedUrl);
+              url.searchParams.set("page", String(number + 1));
+              const next = await fetchHeroSeed(url.href);
+              if (!next.catalogue) break;
+              page = JSON.parse(next.catalogue);
+            }
+          }
           heroSeedFiles = await copySeedPhotos(heroSeed);
           const local = heroSeed.filter((spot) => spot.image?.seed_path).length;
           console.log(`[landing-hero-seed] ${local} of ${heroSeed.length} photo(s) served from /${HERO_SEED_DIR}`);
         },
         generateBundle() {
+          spotPreviewFiles.forEach((source, ref) => this.emitFile({
+            type: "asset", fileName: `spot-preview/${ref}.json`, source,
+          }));
           heroSeedFiles.forEach((source, fileName) => this.emitFile({ type: "asset", fileName, source }));
           if (catalogue) this.emitFile({ type: "asset", fileName: catalogue.fileName, source: catalogue.json });
         },

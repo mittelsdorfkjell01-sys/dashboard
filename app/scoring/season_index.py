@@ -215,16 +215,16 @@ def rebuild_spot(db: Session, spot: Any, *, cache: _ParamsCache | None = None) -
 
     Does not commit. A spot without climatology just loses its rows.
     """
-    from app.models.spot_climatology import SpotSeasonIndex
+    from app.models.spot_climatology import SpotClimatology, SpotSeasonIndex
 
     cache = cache or _ParamsCache(db)
     db.flush()  # make the generated md5 columns current
     db.execute(delete(SpotSeasonIndex).where(SpotSeasonIndex.spot_id == spot.id))
-    record = spot.climatology_record
+    # Read each fingerprint together with its source, including for previously loaded rows.
+    record = db.get(SpotClimatology, spot.id, populate_existing=True)
     if record is None or not isinstance(record.data, dict) or not record.data.get("weeks"):
         return 0
-    db.refresh(record, ["data_md5"])
-    db.refresh(spot, ["season_inputs_md5"])
+    db.refresh(spot, ["editorial", "variant_conditions", "facing", "season_inputs_md5"])
     rows = []
     for target in _targets(spot):
         params = cache.params(target.sport)
@@ -263,6 +263,13 @@ def stale_spot_ids(db: Session) -> list[uuid.UUID]:
     """
     cache = _ParamsCache(db)
     current = {sport: params_md5(cache.params(sport)) for sport in _scorable_sports()}
+    from app.admin.constants import VARIANT_KEYS
+
+    hashes = dict(current)
+    for variant in VARIANT_KEYS:
+        sport = scoring_sport(variant)
+        if sport in current:
+            hashes[variant_key(variant)] = current[sport]
     rows = db.execute(
         text(
             """
@@ -281,25 +288,17 @@ def stale_spot_ids(db: Session) -> list[uuid.UUID]:
             SELECT i.spot_id FROM spot_season_index i
             LEFT JOIN spot_climatology c ON c.spot_id = i.spot_id
             WHERE c.spot_id IS NULL
+               OR i.params_md5 IS DISTINCT FROM
+                  (CAST(:hashes AS jsonb) ->> i.scoring_key)
             """
-        )
+        ),
+        {"hashes": json.dumps(hashes)},
     ).scalars().all()
-    ids = set(rows)
-    # Params drift: any row whose sport's params changed since it was built.
-    keyed = db.execute(
-        text("SELECT DISTINCT spot_id, scoring_key, params_md5 FROM spot_season_index")
-    ).all()
-    for spot_id, key, pmd5 in keyed:
-        sport = scoring_sport(key[len(VARIANT_PREFIX):]) if key.startswith(VARIANT_PREFIX) else key
-        if current.get(sport) != pmd5:
-            ids.add(spot_id)
-    return sorted(ids, key=str)
+    return sorted(rows, key=str)
 
 
 def rebuild(db: Session, spot_ids: Iterable[uuid.UUID] | None = None, *, commit_every: int = 20) -> dict:
     """Rebuild the given spots (default: every stale one). Commits in batches."""
-    from sqlalchemy.orm import selectinload
-
     from app.models import Spot
 
     ids = list(spot_ids) if spot_ids is not None else stale_spot_ids(db)
@@ -310,7 +309,6 @@ def rebuild(db: Session, spot_ids: Iterable[uuid.UUID] | None = None, *, commit_
         spots = db.scalars(
             select(Spot)
             .where(Spot.id.in_(chunk))
-            .options(selectinload(Spot.climatology_record))
         ).all()
         for spot in spots:
             written += rebuild_spot(db, spot, cache=cache)

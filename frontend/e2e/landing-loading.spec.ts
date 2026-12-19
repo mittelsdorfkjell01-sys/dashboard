@@ -252,3 +252,19 @@ test("back from a spot returns to the same catalogue page and scroll position", 
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(before - 40);
   expect(await page.evaluate(() => window.scrollY)).toBeLessThan(before + 40);
 });
+
+test("direct spot link shows its static preview while the record is pending", async ({ page }) => {
+  await page.route("**/spot-preview/spot-12.json", route => route.fulfill({ json: spots[12] }));
+  let release!: () => void;
+  const pending = new Promise<void>(resolve => { release = resolve; });
+  await page.route("**/spots/spot-12", async route => {
+    await pending;
+    await route.fulfill({ status: 404, json: { detail: "Spot not found" } });
+  });
+  try {
+    await page.goto("/spot/spot-12/info", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { name: "Spot 12", exact: true })).toBeVisible();
+  } finally {
+    release();
+  }
+});

@@ -831,8 +831,14 @@ export const unpublishRegion = (id: string) =>
 export const getSpotForecast = (id: string, days?: number) =>
   request<ForecastSeries>(`/spots/${id}/forecast${qs({ days })}`).then(normalizeForecast) as Promise<NormalizedForecastSeries>;
 
-export const getSpotForecastSummary = (id: string) =>
-  request<ForecastSummaryRead>(`/spots/${id}/forecast-summary`);
+export async function getSpotForecastSummary(id: string): Promise<ForecastSummaryRead> {
+  if (import.meta.env.VITE_FORECAST_R2_ENABLED === "true") {
+    const { readR2Summary } = await import("./r2Summary");
+    const summary = await readR2Summary(id);
+    if (summary) return summary;
+  }
+  return request<ForecastSummaryRead>(`/spots/${id}/forecast-summary`);
+}
 
 export interface WeatherReferencePoint { latitude: number; longitude: number; source?: string | null; reason?: string | null }
 export interface WeatherSector { id?: string; start_deg: number; end_deg: number; speed_factor: number; direction_offset_deg: number; version: number; enabled: boolean; note?: string | null }

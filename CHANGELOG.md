@@ -12,6 +12,11 @@ approved.
   the spot map with the spot selected) and Daten (wind or wave map, following
   the Wind | Welle toggle); the map link under the spot name on Daten is gone.
   The pill now portals to the body so tab transforms can't move it.
+- Spot info rose tile: the page's name ("Jetzt" / "Tagesverlauf") sits top
+  left in the tile, the ↗ to the weather map stays on both pages (the day page
+  links to the map too), bare chevrons on the tile's edges flip the pages
+  instead of the switch under it, and the rose no longer prints the wind /
+  gust figures.
 - Search results: the "saved search results" notice is gone, the result
   breadcrumb replaces the h1 ("Übersicht › Suche › Direkte Treffer" on the
   tiles, "… › <place>" by region). The region view has a wind-window

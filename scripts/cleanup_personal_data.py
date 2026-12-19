@@ -10,7 +10,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 import sys
 
-from sqlalchemy import delete, update
+from sqlalchemy import delete, or_, update
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -34,7 +34,10 @@ def run() -> int:
         ):
             result = db.execute(
                 update(model)
-                .where(model.created_at < cutoff)
+                .where(
+                    model.created_at < cutoff,
+                    or_(model.ip_hash.is_not(None), getattr(model, email_field).is_not(None)),
+                )
                 .values({"ip_hash": None, email_field: None})
             )
             total += result.rowcount or 0

@@ -67,6 +67,11 @@ jobs:
           test "$current" = "$expected"
 
       - name: Publish fresh snapshots for every published spot
+        env:
+          FORECAST_R2_BUCKET: ${{ vars.FORECAST_R2_BUCKET }}
+          FORECAST_R2_ENDPOINT: ${{ vars.FORECAST_R2_ENDPOINT }}
+          FORECAST_R2_ACCESS_KEY_ID: ${{ secrets.FORECAST_R2_ACCESS_KEY_ID }}
+          FORECAST_R2_SECRET_ACCESS_KEY: ${{ secrets.FORECAST_R2_SECRET_ACCESS_KEY }}
         run: python -m scripts.forecast_snapshot_worker
 
       # ORM writes rebuild their spot's season index on commit; this repairs
