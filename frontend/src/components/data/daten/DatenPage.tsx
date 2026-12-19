@@ -6,8 +6,7 @@ import Segmented from "../../ui/Segmented";
 import { useDatenFocus } from "./datenFocus";
 import type { NormalizedForecastSeries } from "../../../lib/forecastNormalization";
 import { formatMonthDayRange } from "../../../lib/bestSeason";
-import { Link } from "react-router-dom";
-import { InfoIcon, MapIcon } from "../../../lib/icons";
+import { InfoIcon } from "../../../lib/icons";
 import { intlLocale } from "../../../lib/i18n/locale";
 import { SpotDataScopeProvider } from "../../../state/SpotDataScope";
 import { EmptyState } from "../../AsyncStates";
@@ -17,7 +16,8 @@ import TodaySummary, { TodaySummarySkeleton } from "./TodaySummary";
 import DaySideColumn from "./DaySideColumn";
 import ForecastDayStrip, { ForecastDayStripSkeleton } from "./ForecastDayStrip";
 import { SPOT_FOCUS_ZOOM } from "../../../weather-map/camera";
-import { windMapHref } from "../../../weather-map/fieldUrlState";
+import { fieldMapHref } from "../../../weather-map/fieldUrlState";
+import MapPill from "../../MapPill";
 import TidePanel from "../../TidePanel";
 import { t } from "i18next";
 
@@ -118,14 +118,11 @@ export default function DatenPage({
               )}
             </div>
 
-            {/* Two header links. The page's core answer — "when should I go?" —
-                as a jump to the detailed Windmonate section below, so it isn't
-                buried under the near-term forecast. And the map: it lives here
-                since 2026-12-05; as a floating pill it covered forecast values
-                in the meteogram while the visitor scrolled (review F5). It
-                opens the shared weather map zoomed to this spot, locked to the
-                wind field: on a spot surface there is nothing to toggle to. */}
-            {(bestSeason || spot.coords) && (
+            {/* The page's core answer — "when should I go?" — as a jump to the
+                detailed Windmonate section below, so it isn't buried under the
+                near-term forecast. The map is the floating pill again since
+                2026-12-19 (user decision; 2026-12-05 to 12-18 a link here). */}
+            {bestSeason && (
               <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
                 {bestSeason && (
                   <a
@@ -136,15 +133,6 @@ export default function DatenPage({
                     {t("data.bestSeasonLink", { range: formatMonthDayRange(bestSeason.start_date, bestSeason.end_date) })}
                     <span aria-hidden="true" className="transition-transform group-hover:translate-y-0.5">↓</span>
                   </a>
-                )}
-                {spot.coords && (
-                  <Link
-                    to={windMapHref([spot.coords[1], spot.coords[0]], SPOT_FOCUS_ZOOM, { toggle: false })}
-                    aria-label={t("map.openMap")}
-                    className="inline-flex min-h-11 items-center gap-1.5 text-ui font-medium text-ink underline decoration-ink/40 underline-offset-4 transition-opacity hover:opacity-80 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                  >
-                    {t("map.pill")} <MapIcon aria-hidden className="text-body" />
-                  </Link>
                 )}
               </div>
             )}
@@ -228,6 +216,14 @@ export default function DatenPage({
         </div>
 
       </div>
+
+      {/* "Karte" floats bottom-centre again (2026-12-19), on the page colour,
+          and opens the field the Wind | Welle switch shows: the wind map on
+          Wind, the wave map on Welle — framed on this spot, without the
+          Spots half. */}
+      {spot.coords && (
+        <MapPill to={fieldMapHref(focus === "wave" ? "waves" : "wind", [spot.coords[1], spot.coords[0]], SPOT_FOCUS_ZOOM, { toggle: false })} />
+      )}
     </SpotDataScopeProvider>
   );
 }

@@ -7,6 +7,9 @@ import LandingHeader from "../components/LandingHeader";
 import { PinnedPageBack } from "../components/ScrollBackButton";
 import SpotTabs from "../components/SpotTabs";
 import DatenPage from "../components/data/daten/DatenPage";
+import MapPill from "../components/MapPill";
+import { spotMapHref } from "../weather-map/fieldUrlState";
+import { SPOT_FOCUS_ZOOM } from "../weather-map/camera";
 import SpotTitle from "../components/SpotTitle";
 import SpotGalleryTile from "../components/SpotGalleryTile";
 import PhotoGalleryOverlay from "../components/PhotoGalleryOverlay";
@@ -544,6 +547,12 @@ export default function SpotDetail() {
                   other quiet credits at the foot of the Info tab. */}
               <SpotOriginLine spot={spot} className="mt-12 sm:mt-16" />
             </SectionBand>
+
+            {/* "Karte" floats bottom-centre again (2026-12-19): the Spots map,
+                framed on this spot with it already chosen. */}
+            {spot.coords && (
+              <MapPill to={spotMapHref([spot.coords[1], spot.coords[0]], SPOT_FOCUS_ZOOM, { spot: spot.id })} />
+            )}
 
             <PhotoGalleryOverlay
               open={galleryOpen}

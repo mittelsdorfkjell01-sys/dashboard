@@ -8,6 +8,10 @@ approved.
 
 ### Changed
 
+- Spot page: the floating "Karte" pill is back at the bottom of Info (opens
+  the spot map with the spot selected) and Daten (wind or wave map, following
+  the Wind | Welle toggle); the map link under the spot name on Daten is gone.
+  The pill now portals to the body so tab transforms can't move it.
 - Search results: the "saved search results" notice is gone, the result
   breadcrumb replaces the h1 ("Übersicht › Suche › Direkte Treffer" on the
   tiles, "… › <place>" by region). The region view has a wind-window
