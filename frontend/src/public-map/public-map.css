@@ -96,6 +96,9 @@
 
 .swd-pm-user,
 .swd-pm-tapmark { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; }
+/* The bloom overlay (clusterBloom.ts): a tapped group opening, above the spot layers. */
+.swd-pm-bloom { position: absolute; inset: 0; z-index: 6; overflow: hidden; pointer-events: none; }
+.swd-pm-bloom canvas { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
 .swd-pm-user { width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 999px; background: var(--pm-user); box-shadow: 0 0 0 3px var(--pm-ring), 0 0 0 14px rgb(30 123 242 / 16%); }
 /* The tapped place: the shared pin, its tip on the point (2026-11-28). */
 .swd-pm-tapmark { margin: -39px 0 0 -15px; }
@@ -198,7 +201,7 @@
   z-index: 11;
   top: calc(68px + env(safe-area-inset-top, 0px));
   right: calc(60px + env(safe-area-inset-right, 0px));
-  width: min(300px, calc(100vw - 76px));
+  width: min(300px, calc(100% - 76px));
   box-sizing: border-box;
   padding: 12px 14px;
   border-radius: var(--sw-radius, 14px);
@@ -206,10 +209,6 @@
   box-shadow: var(--sw-shadow-float);
 }
 .swd-pm-pop h2 { margin-bottom: 4px; }
-.swd-pm-pop ul { margin: 0 -14px; max-height: min(60vh, 420px); overflow: auto; }
-.swd-pm-pop li button { display: flex; width: 100%; align-items: center; gap: 12px; min-height: 44px; padding: 6px 14px; text-align: left; }
-.swd-pm-pop li button:hover,
-.swd-pm-pop li button:focus-visible { background: var(--sw-line-soft); outline: none; }
 .swd-pm-switch { display: flex; min-height: 44px; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
 /* The switch itself is SwitchTrack (ui/Switch.tsx) on a hidden checkbox. */
 .swd-pm-switch input:focus-visible + span { outline: 2px solid var(--sw-accent); outline-offset: 2px; }
@@ -226,7 +225,7 @@
   right: 0;
   margin-inline: auto;
   display: flex;
-  width: min(360px, calc(100vw - 32px));
+  width: min(360px, calc(100% - 32px));
   box-sizing: border-box;
   flex-direction: column;
   align-items: flex-start;
@@ -245,7 +244,7 @@
   right: 0;
   width: max-content;
   margin-inline: auto;
-  max-width: calc(100vw - 32px);
+  max-width: calc(100% - 32px);
   padding: 8px 14px;
   border-radius: 999px;
   background: var(--sw-ink);
@@ -262,7 +261,10 @@
   bottom: var(--pm-gap);
   margin-inline: auto;
   display: flex;
-  width: min(720px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  /* Measured against the map, not the window (2026-12-04): a map docked in a
+     page is narrower than the screen, and a window-wide bar ran out of it on
+     the right. */
+  width: min(720px, calc(100% - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
   flex-direction: column;
   align-items: stretch;
   gap: 8px;
