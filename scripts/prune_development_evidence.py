@@ -85,18 +85,11 @@ def main() -> None:
     )
     manifest = _verified_manifest(args.archive_manifest, settings)
     cutoff = _parse_cutoff(args.before)
-    # Raw SQL below names tables unqualified; since 0107 they live in the
-    # research/ops schemas. Runs on a direct connection, so options work.
-    engine = create_engine(
-        settings.database_url,
-        poolclass=NullPool,
-        connect_args={"options": "-csearch_path=public,research,ops"},
-    )
-    counts = {}
+    engine = create_engine(settings.database_url, poolclass=NullPool)
     try:
         with engine.connect() as conn:
             current = {
-                name: conn.scalar(text(f'SELECT count(*) FROM "{name}"'))
+                name: conn.scalar(text(f'SELECT count(*) FROM research."{name}"'))
                 for name in ARCHIVED_TABLES
             }
             for name, count in current.items():
@@ -108,10 +101,10 @@ def main() -> None:
                 "weather_observations": conn.scalar(
                     text(
                         """
-                        SELECT count(*) FROM weather_observations o
+                        SELECT count(*) FROM research.weather_observations o
                         WHERE o.observed_at < :cutoff
                           AND NOT EXISTS (
-                            SELECT 1 FROM weather_live_wind_holdout_cases h
+                            SELECT 1 FROM research.weather_live_wind_holdout_cases h
                             WHERE h.target_observation_id = o.id
                           )
                         """
@@ -120,7 +113,7 @@ def main() -> None:
                 ),
                 "weather_forecast_samples": conn.scalar(
                     text(
-                        "SELECT count(*) FROM weather_forecast_samples "
+                        "SELECT count(*) FROM research.weather_forecast_samples "
                         "WHERE valid_at < :cutoff"
                     ),
                     {"cutoff": cutoff},
@@ -136,12 +129,12 @@ def main() -> None:
                 rows = conn.execute(
                     text(
                         """
-                        DELETE FROM weather_observations
+                        DELETE FROM research.weather_observations
                         WHERE id IN (
-                          SELECT o.id FROM weather_observations o
+                          SELECT o.id FROM research.weather_observations o
                           WHERE o.observed_at < :cutoff
                             AND NOT EXISTS (
-                              SELECT 1 FROM weather_live_wind_holdout_cases h
+                              SELECT 1 FROM research.weather_live_wind_holdout_cases h
                               WHERE h.target_observation_id = o.id
                             )
                           ORDER BY o.observed_at
@@ -158,12 +151,12 @@ def main() -> None:
                 rows = conn.execute(
                     text(
                         """
-                        DELETE FROM weather_observation_revisions
+                        DELETE FROM research.weather_observation_revisions
                         WHERE id IN (
-                          SELECT r.id FROM weather_observation_revisions r
+                          SELECT r.id FROM research.weather_observation_revisions r
                           WHERE r.received_at < :cutoff
                             AND NOT EXISTS (
-                              SELECT 1 FROM weather_observations o
+                              SELECT 1 FROM research.weather_observations o
                               WHERE o.raw_revision_id = r.id
                             )
                           ORDER BY r.received_at
@@ -180,9 +173,9 @@ def main() -> None:
                 rows = conn.execute(
                     text(
                         """
-                        DELETE FROM weather_forecast_samples
+                        DELETE FROM research.weather_forecast_samples
                         WHERE id IN (
-                          SELECT id FROM weather_forecast_samples
+                          SELECT id FROM research.weather_forecast_samples
                           WHERE valid_at < :cutoff
                           ORDER BY valid_at
                           LIMIT :batch_size
@@ -197,7 +190,7 @@ def main() -> None:
         if args.compact:
             with engine.connect().execution_options(isolation_level="AUTOCOMMIT") as conn:
                 for table_name in ARCHIVED_TABLES:
-                    conn.execute(text(f'VACUUM (FULL, ANALYZE) "{table_name}"'))
+                    conn.execute(text(f'VACUUM (FULL, ANALYZE) research."{table_name}"'))
         print(json.dumps({"mode": "applied", "cutoff": cutoff.isoformat(), **deleted}))
     finally:
         engine.dispose()

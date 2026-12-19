@@ -49,6 +49,8 @@ def _collect(session: Session, _flush_context) -> None:
 def _rebuild(session: Session) -> None:
     # before_commit runs before the commit's own flush; flush now so pending
     # objects are collected too.
+    if session.in_nested_transaction():
+        return  # The outer commit rebuilds after all successful savepoints.
     if session.new or session.dirty or session.deleted:
         session.flush()
     dirty = session.info.pop(_DIRTY, None)
@@ -69,6 +71,23 @@ def _rebuild(session: Session) -> None:
     session.info.pop(_DIRTY, None)
 
 
-@event.listens_for(Session, "after_rollback")
-def _forget(session: Session) -> None:
-    session.info.pop(_DIRTY, None)
+@event.listens_for(Session, "after_transaction_create")
+def _remember_savepoint(session: Session, transaction) -> None:
+    if transaction.nested:
+        transaction._season_dirty_before = set(session.info.get(_DIRTY, ()))
+
+
+@event.listens_for(Session, "after_soft_rollback")
+def _forget(session: Session, transaction) -> None:
+    session.info.pop("season_index_reader", None)
+    if transaction.nested:
+        session.info[_DIRTY] = transaction._season_dirty_before
+    elif transaction.parent is None:
+        session.info.pop(_DIRTY, None)
+
+
+@event.listens_for(Session, "after_transaction_end")
+def _end_reader(session: Session, transaction) -> None:
+    if transaction.parent is None:
+        session.info.pop("season_index_reader", None)
+        session.info.pop(_DIRTY, None)
