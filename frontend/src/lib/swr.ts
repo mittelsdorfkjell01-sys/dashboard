@@ -100,6 +100,15 @@ export function peek<T>(key: string): Entry<T> | undefined {
   return store.get(key) as Entry<T> | undefined;
 }
 
+/** Cached data of every key starting with `prefix` (most recent last). */
+export function peekPrefix(prefix: string): unknown[] {
+  const found: unknown[] = [];
+  store.forEach((entry, key) => {
+    if (key.startsWith(prefix) && entry.data !== undefined) found.push(entry.data);
+  });
+  return found;
+}
+
 /** Clear the whole cache — used by tests. */
 export function __resetCache() {
   store.clear();
