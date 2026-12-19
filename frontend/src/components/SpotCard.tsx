@@ -122,23 +122,22 @@ export default function SpotCard({
       </div>
 
       <div className={`flex flex-1 flex-col ${compact ? "gap-0 pt-1.5" : "gap-0 pt-1.5 sm:pt-2"}`}>
+        {/* The name owns the whole first line (2026-12-19). Beside the wind
+            figure it had half a phone tile, and a single long word broke mid-
+            letter ("Valdevaquer|os", "Brouwersda|m"). Now it wraps at spaces
+            over up to two lines; `break-words` is only the last resort for a
+            word wider than the whole tile. The figures moved one line down,
+            to the right of region (wind) and sports (wave). The compact map
+            tile has no second line, so its wind keeps its place beside the
+            name. */}
         <div className="flex items-baseline justify-between gap-3">
-          {/* Name and origin mark share one baseline row: the mark trails the
-              name, inside the clamping flex so a long name still clips. Two
-              lines, not one: in the two-up phone grid a single line cut most
-              names to a stub ("Capo M…", "Fehmar…"), and the name is the one
-              thing on the tile a visitor must be able to read. A word too
-              long for the half-width tile is hyphenated at a syllable
-              (`hyphens-auto`, from the page's lang) instead of being cut at
-              whatever letter hit the edge; `break-words` stays as the last
-              resort so nothing ever overflows. */}
           <p
             className={`flex min-w-0 items-baseline gap-1.5 font-semibold text-ink ${compact ? "text-ui" : "text-body"}`}
           >
             <span className="line-clamp-2 min-w-0 break-words hyphens-auto">{spot.name}</span>
             <SpotOriginMark origin={spot.origin} />
           </p>
-          {!mapRail && windValue != null && (
+          {compact && !mapRail && windValue != null && (
             <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap" title={windStatus}>
               <span className="sr-only">{windStatus}: </span>
               {windIsLive && (!preferLiveWind || adjustedLiveWind) && <span aria-hidden className="inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-green" />}
@@ -152,9 +151,25 @@ export default function SpotCard({
           <p className="min-w-0 truncate text-caption text-muted sm:text-caption">{regionLine}</p>
         )}
 
-        {!compact && !mapRail && (
+        {!compact && !mapRail && (regionLine || windValue != null) && (
           <div className="flex items-baseline justify-between gap-3">
-            {regionLine && <p className="min-w-0 truncate text-caption text-muted sm:text-caption">{regionLine}</p>}
+            <p className="min-w-0 truncate text-caption text-muted sm:text-caption">{regionLine}</p>
+            {windValue != null && (
+            <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap" title={windStatus}>
+              <span className="sr-only">{windStatus}: </span>
+              {windIsLive && (!preferLiveWind || adjustedLiveWind) && <span aria-hidden className="inline-block h-1.5 w-1.5 translate-y-[-1px] rounded-full bg-green" />}
+              <span className="text-ui font-semibold text-ink">{fmtWindValue(windValue, units.wind)}</span>
+              <span className="text-caption text-ink-soft">{WIND_UNIT_SUFFIX[units.wind]}</span>
+            </div>
+          )}
+          </div>
+        )}
+
+        {!compact && !mapRail && (sports || waveValue != null) && (
+          <div className="mt-auto flex min-w-0 items-baseline justify-between gap-3 pt-1">
+            {/* `block` so `truncate` actually clips: an inline <span> ignores
+                overflow, letting a full sports list spill past the card edge. */}
+            <span className="block min-w-0 truncate text-caption text-muted sm:text-caption">{sports}</span>
             {waveValue != null && (
               <div className="flex shrink-0 items-baseline gap-1 whitespace-nowrap" title={t("ui.waveTypical")}>
                 <span className="sr-only">{t("ui.waveTypical")}: </span>
@@ -162,14 +177,6 @@ export default function SpotCard({
                 <span className="text-caption text-ink-soft">{WAVE_UNIT_SUFFIX[units.wave]}</span>
               </div>
             )}
-          </div>
-        )}
-
-        {!compact && !mapRail && sports && (
-          <div className="mt-auto min-w-0 pt-1">
-            {/* `block` so `truncate` actually clips: an inline <span> ignores
-                overflow, letting a full sports list spill past the card edge. */}
-            <span className="block truncate text-caption text-muted sm:text-caption">{sports}</span>
           </div>
         )}
       </div>
