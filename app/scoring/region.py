@@ -136,7 +136,8 @@ def _load_region_and_spots(db, region_id):
 
 
 def aggregate_region_season(
-    region_id, *, db, sport: str | None = None, profile: dict | None = None
+    region_id, *, db, sport: str | None = None, profile: dict | None = None,
+    commit: bool = True,
 ) -> dict:
     """Compute and persist ``regions.season`` (52-week aggregate). Idempotent."""
     region, spots = _load_region_and_spots(db, region_id)
@@ -145,8 +146,9 @@ def aggregate_region_season(
     season["weeks"] = weeks
     season["aggregated_sport"] = sport
     region.season = season
-    db.commit()
-    db.refresh(region)
+    if commit:
+        db.commit()
+        db.refresh(region)
     return season
 
 
