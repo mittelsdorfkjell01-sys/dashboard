@@ -272,7 +272,7 @@ export default function Landing() {
               }`}
             >
               {desktopSearch && (
-                <Suspense fallback={<div aria-hidden className="h-14 w-full rounded-card bg-surface/90 shadow-float" />}>
+                <Suspense fallback={<div aria-hidden className="hero-glass h-10 w-full rounded-full" />}>
                   <SearchBar />
                 </Suspense>
               )}

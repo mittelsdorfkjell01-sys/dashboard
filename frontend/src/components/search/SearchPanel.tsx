@@ -30,14 +30,20 @@ import {
  * no tabs and no "Entdecken" any more (removed 2026-12-20; a trip planner will
  * follow as its own tool).
  *
- * Phones: a full-screen sheet that slides up from the bottom of the screen,
- * with a close disc top right. Larger screens: the panel grows out of the
- * search bar it was opened from (keeps its top edge, widens and drops down)
- * to a fixed size, so typing never resizes it.
+ * Opening morphs the panel out of the search entry it was opened from and
+ * closing morphs it back into it (chosen 2026-12-20, "Öffnen 1 · Morph" /
+ * "Schließen 1 · Morph zurück"). Phones: it grows to the whole screen, with
+ * a close disc top right. Larger screens: it keeps the entry's top edge,
+ * widens and drops down to a fixed size, so typing never resizes it.
+ *
+ * Look "Dunkles Glas · C Kompakt" (2026-12-20): a frosted light panel, a
+ * 36px pill field with the lupe in a small ink disc, one-line suggestions
+ * with a kind tag, small outlined example pills.
  */
 
 const EASE = "cubic-bezier(.22,1,.36,1)";
 const MORPH_MS = 460;
+const PANEL_RADIUS = "28px";
 const DESKTOP_BODY_H = 420;
 const CLOSE_ROW_H = 52;
 const PHONE_QUERY = "(max-width: 639px)";
@@ -57,7 +63,7 @@ function visibleHeight(): number {
 }
 
 function targetRect(anchor: Rect | null, phone: boolean): Rect {
-  // Phones: the whole screen; the sheet slides up into it.
+  // Phones: the whole screen.
   if (phone) return { top: 0, left: 0, width: window.innerWidth, height: window.innerHeight };
   const vw = document.documentElement.clientWidth;
   const vh = visibleHeight();
@@ -106,10 +112,12 @@ export default function SearchPanel({
     setPhone(isPhone);
     setReduce(reduced);
     setFrom(anchor);
-    setFromRadius(anchorEl ? getComputedStyle(anchorEl).borderRadius || "14px" : "14px");
+    // A pill's radius reads 9999px; cap it at half the entry's height so the
+    // corners shrink smoothly during the morph instead of staying an oval.
+    const radius = anchorEl ? parseFloat(getComputedStyle(anchorEl).borderRadius) || 14 : 14;
+    setFromRadius(`${Math.min(radius, anchor ? anchor.height / 2 : radius)}px`);
     setTo(targetRect(anchor, isPhone));
-    // Phones always slide in from below; larger screens grow from the entry.
-    setPhase(!reduced && (isPhone || anchor) ? "from" : "open");
+    setPhase(anchor && !reduced ? "from" : "open");
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -129,8 +137,8 @@ export default function SearchPanel({
     (restoreFocus = true) => {
       if (phase === "closed" || phase === "closing") return;
       const anchor = rectOf(returnFocusRef?.current);
-      if (anchor && !reduce && !phone) setFrom(anchor);
-      const animated = !reduce && (phone || Boolean(anchor));
+      if (anchor && !reduce) setFrom(anchor);
+      const animated = !reduce && Boolean(anchor);
       setPhase("closing");
       closeTimer.current = window.setTimeout(
         () => {
@@ -147,7 +155,7 @@ export default function SearchPanel({
         animated ? MORPH_MS - 40 : 140,
       );
     },
-    [phase, reduce, phone, onClose, returnFocusRef],
+    [phase, reduce, onClose, returnFocusRef],
   );
 
   useEffect(() => () => {
@@ -178,45 +186,26 @@ export default function SearchPanel({
 
   if (phase === "closed") return null;
 
-  const away = phase === "from" || phase === "closing";
-  let panelStyle: CSSProperties;
-  if (phone) {
-    // Slide up from the bottom edge, and back down on close.
-    panelStyle = {
-      top: 0,
-      left: 0,
-      width: to.width,
-      height: to.height,
-      borderRadius: 0,
-      transform: away && !reduce ? "translateY(100%)" : "translateY(0)",
-      transition: reduce ? "opacity 140ms linear" : `transform ${MORPH_MS}ms ${EASE}`,
-      opacity: reduce ? (phase === "open" ? 1 : 0) : 1,
-    };
-  } else {
-    const atAnchor = away && from && !reduce;
-    const rect = atAnchor && from ? from : to;
-    const moving = !reduce && Boolean(from);
-    panelStyle = {
-      top: rect.top,
-      left: rect.left,
-      width: rect.width,
-      height: rect.height,
-      borderRadius: atAnchor ? fromRadius : "14px",
-      transition: moving
-        ? ["top", "left", "width", "height", "border-radius"].map((p) => `${p} ${MORPH_MS}ms ${EASE}`).join(",")
-        : "opacity 140ms linear",
-      opacity: reduce || !from ? (phase === "open" ? 1 : 0) : 1,
-    };
-  }
+  const atAnchor = (phase === "from" || phase === "closing") && from && !reduce;
+  const rect = atAnchor && from ? from : to;
+  const moving = !reduce && Boolean(from);
+  const panelStyle: CSSProperties = {
+    top: rect.top,
+    left: rect.left,
+    width: rect.width,
+    height: rect.height,
+    borderRadius: atAnchor ? fromRadius : phone ? "0px" : PANEL_RADIUS,
+    transition: moving
+      ? ["top", "left", "width", "height", "border-radius"].map((p) => `${p} ${MORPH_MS}ms ${EASE}`).join(",")
+      : "opacity 140ms linear",
+    opacity: reduce || !from ? (phase === "open" ? 1 : 0) : 1,
+  };
   const contentShown = phase === "open";
-  // The phone sheet carries its content along as it slides; the desktop
-  // morph fades it in once the panel has grown.
-  const contentStyle: CSSProperties = phone
-    ? { opacity: 1 }
-    : {
-        opacity: contentShown ? 1 : 0,
-        transition: contentShown ? `opacity 200ms linear ${from && !reduce ? 200 : 0}ms` : "opacity 100ms linear",
-      };
+  // The content fades in once the panel has grown, and leaves first on close.
+  const contentStyle: CSSProperties = {
+    opacity: contentShown ? 1 : 0,
+    transition: contentShown ? `opacity 200ms linear ${moving ? 200 : 0}ms` : "opacity 100ms linear",
+  };
 
   return createPortal(
     <div className="fixed inset-0 z-sheet" data-testid="search-panel-root">
@@ -231,7 +220,7 @@ export default function SearchPanel({
         aria-modal="true"
         aria-label={t("search.search")}
         data-testid="search-panel"
-        className="absolute overflow-hidden bg-surface shadow-float"
+        className="search-glass-panel absolute overflow-hidden shadow-float"
         style={panelStyle}
       >
         <div
@@ -441,7 +430,7 @@ function SpotSearch({
   return (
     <div ref={wrapRef} className="px-3 py-3 sm:px-5 sm:py-4">
       <form
-        className="flex h-10 items-center gap-2.5 rounded-card border border-line bg-surface pl-3.5 pr-1"
+        className="flex h-9 items-center gap-2 rounded-full bg-tile pl-3.5 pr-1"
         onSubmit={(e) => {
           e.preventDefault();
           submitFree();
@@ -466,20 +455,20 @@ function SpotSearch({
           aria-controls="search-panel-list"
           aria-activedescendant={active >= 0 ? optionId(active) : undefined}
           enterKeyHint="search"
-          className="search-plain min-w-0 flex-1 border-0 bg-transparent text-ui text-ink outline-none placeholder:text-muted focus:outline-none focus:ring-0"
+          className="search-plain min-w-0 flex-1 border-0 bg-transparent text-caption text-ink outline-none placeholder:text-muted focus:outline-none focus:ring-0"
         />
         <button
           type="submit"
           aria-label={t("search.searchVerb")}
-          className="grid h-8 w-8 shrink-0 place-items-center rounded-card text-ink transition-colors hover:bg-tile"
+          className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-ink text-surface transition-opacity hover:opacity-90"
         >
-          <SearchIcon aria-hidden className="text-body" />
+          <SearchIcon aria-hidden className="text-caption" />
         </button>
       </form>
 
       {!listOn && examples.length > 0 && (
         <div className="mt-3 flex flex-wrap items-center gap-1.5">
-          <span className="w-full text-caption font-medium uppercase tracking-caps text-muted">{t("search.panel.examples")}</span>
+          <span className="w-full text-micro font-semibold uppercase tracking-caps text-muted">{t("search.panel.examples")}</span>
           {examples.map((label) => (
             <button
               key={label}
@@ -489,7 +478,7 @@ function SpotSearch({
                 setListOn(true);
                 inputRef.current?.focus();
               }}
-              className="min-h-8 rounded-card border border-line bg-surface px-3 text-caption font-medium text-ink transition-colors hover:border-muted"
+              className="min-h-7 rounded-full border border-line bg-transparent px-3 text-micro font-medium text-ink transition-colors hover:border-muted"
             >
               {label}
             </button>
@@ -499,7 +488,7 @@ function SpotSearch({
 
       {listOn && (
         <ul id="search-panel-list" role="listbox" aria-label={t("search.panel.suggestions")} className="mt-2">
-          <li aria-hidden="true" className="px-1 py-1.5 text-caption font-medium uppercase tracking-caps text-muted">
+          <li aria-hidden="true" className="px-1.5 py-1.5 text-micro font-semibold uppercase tracking-caps text-muted">
             {q ? t("search.panel.suggestions") : t("search.panel.popular")}
           </li>
           {shown.map((entry, i) => (
@@ -510,14 +499,14 @@ function SpotSearch({
                 role="option"
                 aria-selected={i === active}
                 onClick={() => choose(entry)}
-                className={`flex min-h-12 w-full items-center gap-3 rounded-card px-2 py-1 text-left transition-colors hover:bg-tile ${i === active ? "bg-tile" : ""}`}
+                className={`flex min-h-8 w-full items-center gap-2 rounded-card px-1.5 py-1 text-left transition-colors hover:bg-tile ${i === active ? "bg-tile" : ""}`}
               >
                 <KindIcon kind={entry.kind} />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-ui font-medium text-ink"><Highlight label={entry.label} q={q} /></span>
-                  {entry.sub && <span className="block truncate text-caption text-muted">{entry.sub}</span>}
+                <span className="min-w-0 flex-1 truncate text-caption text-ink">
+                  <Highlight label={entry.label} q={q} />
+                  {entry.sub && <span className="text-muted"> · {entry.sub}</span>}
                 </span>
-                <span className="shrink-0 text-caption text-muted">
+                <span className="shrink-0 rounded-full border border-line px-[7px] text-micro text-muted">
                   {entry.kind === "spot" ? t("search.panel.kindSpot") : entry.kind === "region" ? t("search.panel.kindRegion") : t("search.panel.kindCountry")}
                 </span>
               </button>
@@ -531,12 +520,12 @@ function SpotSearch({
                 role="option"
                 aria-selected={active === shown.length}
                 onClick={submitFree}
-                className={`flex min-h-12 w-full items-center gap-3 rounded-card px-2 py-1 text-left transition-colors hover:bg-tile ${active === shown.length ? "bg-tile" : ""}`}
+                className={`flex min-h-8 w-full items-center gap-2 rounded-card px-1.5 py-1 text-left transition-colors hover:bg-tile ${active === shown.length ? "bg-tile" : ""}`}
               >
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-card bg-band text-ink-soft"><SearchIcon className="text-body" /></span>
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-ui font-medium text-ink">{t("search.panel.searchFree", { q })}</span>
-                  <span className="block truncate text-caption text-muted">{t("search.panel.searchFreeSub")}</span>
+                <span className="grid w-4 shrink-0 place-items-center text-ink-soft"><SearchIcon className="text-caption" /></span>
+                <span className="min-w-0 flex-1 truncate text-caption text-ink">
+                  {t("search.panel.searchFree", { q })}
+                  <span className="text-muted"> · {t("search.panel.searchFreeSub")}</span>
                 </span>
               </button>
             </li>
@@ -578,8 +567,8 @@ function KindIcon({ kind }: { kind: Entry["kind"] }) {
     country: <path d="M5 21V4M5 4h11l-2 4 2 4H5" />,
   };
   return (
-    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-card bg-band text-ink-soft">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <span className="grid w-4 shrink-0 place-items-center text-ink-soft">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {paths[kind]}
       </svg>
     </span>

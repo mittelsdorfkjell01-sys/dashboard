@@ -54,15 +54,15 @@ export default function SearchBar({
           onClick={show}
           onPointerEnter={warm}
           onFocus={warm}
-          className={`flex h-14 w-full items-center gap-3 rounded-card border border-line bg-surface p-1 pl-5 text-left shadow-float ${
+          className={`hero-glass flex h-10 w-full items-center gap-2.5 rounded-full p-1.5 pl-5 text-left text-white ${
             open ? "invisible" : ""
           }`}
         >
-          <span data-fold-label className="flex-1 truncate text-body text-muted">
+          <span data-fold-label className="flex-1 truncate text-caption">
             {t("search.panel.fieldLabel")}
           </span>
-          <span className="grid h-12 w-12 shrink-0 place-items-center text-ink">
-            <SearchIcon className="text-lead" />
+          <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-white text-ink">
+            <SearchIcon className="text-caption" />
           </span>
         </button>
       )}

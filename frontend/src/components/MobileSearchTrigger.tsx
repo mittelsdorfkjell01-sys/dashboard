@@ -35,10 +35,12 @@ export default function MobileSearchTrigger({
     <button
       type="button"
       onClick={(event) => onClick(event.currentTarget)}
-      className={`flex min-h-11 w-full items-center justify-center gap-2.5 rounded-card border border-line bg-surface text-ink shadow-float transition-transform active:scale-[0.99] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${compact ? "px-4 py-2.5" : "px-6 py-4"}`}
+      className={compact
+        ? "flex min-h-11 w-full items-center justify-center gap-2.5 rounded-card border border-line bg-surface px-4 py-2.5 text-ink shadow-float transition-transform active:scale-[0.99] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+        : "hero-glass flex h-11 w-full items-center justify-center gap-2 rounded-full px-5 text-white transition-transform active:scale-[0.99] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"}
     >
-      <SearchIcon className={`shrink-0 ${compact ? "text-body" : "text-lead"}`} />
-      <span data-fold-label className={`font-medium ${compact ? "text-ui" : "text-body"}`}>{label}</span>
+      <SearchIcon className={`shrink-0 ${compact ? "text-body" : "text-ui"}`} />
+      <span data-fold-label className={`font-medium ${compact ? "text-ui" : "text-caption"}`}>{label}</span>
     </button>
   );
 }
