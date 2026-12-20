@@ -1,0 +1,196 @@
+import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useStretchIndicator } from "../../lib/useStretchIndicator";
+import { SwitchTrack } from "../ui/Switch";
+import "./map-island.css";
+
+/**
+ * The control island of every public map (2026-12-20, user decision: concept
+ * 7 "Schwebende Insel", layer field E "Breite Liste", desktop artifact
+ * RF3wUj8y): one dark capsule at the bottom centre holding, left to right,
+ * the map's own toggle (Spots | Wind | Wellen, Karte | Luftbild), − and +,
+ * the map's actions and the layer button.
+ *
+ * The layer field morphs out of the layer button: closed it is the button's
+ * own 44px disc behind the button; open it grows upward to EXACTLY the
+ * island's width and the height of its content, 8px above the island. The
+ * content fades in once the field has room; the layers glyph turns into ×.
+ *
+ * Theme-independent: the island is dark in both site themes, so the house
+ * controls inside (Segmented, SwitchTrack) get dark tokens locally (CSS).
+ */
+export type IslandToggleOption<T extends string> = { id: T; label: string; icon?: ReactNode };
+
+export default function MapIsland<T extends string>({
+  label,
+  toggle,
+  zoom,
+  actions,
+  layers,
+  touchZoom = false,
+  className = "",
+}: {
+  /** Accessible name of the toolbar. */
+  label: string;
+  toggle?: { label: string; value: T; options: IslandToggleOption<T>[]; onChange: (id: T) => void };
+  zoom?: { onIn: () => void; onOut: () => void; inLabel: string; outLabel: string; disabled?: boolean };
+  /** Further island buttons (IslandButton or an <a> with the same class). */
+  actions?: ReactNode;
+  layers?: { label: string; groupLabel: string; open: boolean; onOpenChange: (open: boolean) => void; content: ReactNode };
+  /** Keep − and + on touch-only screens too (a map docked in a page, where
+   *  pinching needs two fingers). Otherwise touch screens pinch. */
+  touchZoom?: boolean;
+  className?: string;
+}) {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const panelId = useId();
+  const open = Boolean(layers?.open);
+  const onOpenChange = layers?.onOpenChange;
+  const hasLayers = Boolean(layers);
+
+  // The field is as wide as the island and as tall as its content, capped by
+  // the room above the island inside the map.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const bar = barRef.current;
+    const body = bodyRef.current;
+    if (!root || !bar) return;
+    const measure = () => {
+      root.style.setProperty("--island-w", `${bar.offsetWidth}px`);
+      if (body) root.style.setProperty("--island-panel-h", `${body.scrollHeight}px`);
+      const frame = root.closest<HTMLElement>("[data-island-frame]");
+      if (frame) {
+        const room = root.getBoundingClientRect().top - frame.getBoundingClientRect().top - 16;
+        root.style.setProperty("--island-room", `${Math.max(120, Math.round(room))}px`);
+      }
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(bar);
+    if (body) observer.observe(body);
+    window.addEventListener("resize", measure);
+    return () => { observer.disconnect(); window.removeEventListener("resize", measure); };
+  }, [hasLayers]);
+
+  // A tap outside the island or Escape closes the field.
+  useEffect(() => {
+    if (!open || !onOpenChange) return;
+    const outside = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) onOpenChange(false);
+    };
+    const key = (event: KeyboardEvent) => { if (event.key === "Escape") onOpenChange(false); };
+    document.addEventListener("pointerdown", outside, true);
+    window.addEventListener("keydown", key);
+    return () => { document.removeEventListener("pointerdown", outside, true); window.removeEventListener("keydown", key); };
+  }, [open, onOpenChange]);
+
+  return (
+    <div ref={rootRef} className={`swd-island ${open ? "is-open" : ""} ${touchZoom ? "has-touch-zoom" : ""} ${className}`}>
+      {layers && (
+        <div id={panelId} className="swd-island-panel" role="group" aria-label={layers.groupLabel} inert={!open} data-lenis-prevent>
+          <div ref={bodyRef} className="swd-island-body">{layers.content}</div>
+        </div>
+      )}
+      <div ref={barRef} className="swd-island-bar" role="toolbar" aria-label={label}>
+        {toggle && <IslandToggle {...toggle} />}
+        {toggle && (zoom || actions || layers) && <span className="swd-island-sep" aria-hidden="true" />}
+        {zoom && (
+          <span className="swd-island-zoom">
+            <IslandButton label={zoom.outLabel} onClick={zoom.onOut} disabled={zoom.disabled}><MinusGlyph /></IslandButton>
+            <IslandButton label={zoom.inLabel} onClick={zoom.onIn} disabled={zoom.disabled}><PlusGlyph /></IslandButton>
+            {(actions || layers) && <span className="swd-island-sep" aria-hidden="true" />}
+          </span>
+        )}
+        {actions}
+        {layers && (
+          <button
+            type="button"
+            className="swd-island-btn swd-island-layers"
+            aria-label={layers.label}
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => layers.onOpenChange(!open)}
+          >
+            <span className="swd-island-glyph-layers"><LayersGlyph /></span>
+            <span className="swd-island-glyph-close"><CloseGlyph /></span>
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** One round 44px island button. */
+export function IslandButton({ label, onClick, pressed, disabled, children }: {
+  label: string; onClick: () => void; pressed?: boolean; disabled?: boolean; children: ReactNode;
+}) {
+  return (
+    <button type="button" className="swd-island-btn" aria-label={label} aria-pressed={pressed} disabled={disabled} onClick={onClick}>
+      {children}
+    </button>
+  );
+}
+
+/** The map's own choice inside the island: the site's toggle (a pill that
+ *  stretches over, "Dehnen"), white on the dark island. */
+function IslandToggle<T extends string>({ label, value, options, onChange }: {
+  label: string; value: T; options: IslandToggleOption<T>[]; onChange: (id: T) => void;
+}) {
+  const trayRef = useRef<HTMLDivElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+  useStretchIndicator(trayRef, pillRef, value);
+  return (
+    <div ref={trayRef} className="swd-island-toggle" role="group" aria-label={label}>
+      <span ref={pillRef} className="swd-island-pill" aria-hidden="true" />
+      {options.map((option) => (
+        <button key={option.id} type="button" className="swd-island-seg" aria-pressed={option.id === value} onClick={() => onChange(option.id)}>
+          {option.icon}
+          <span>{option.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** A layer row in the field: a small picture of the ground, its name and a
+ *  check when chosen. */
+export function IslandChoice({ label, thumb, selected, onSelect }: {
+  label: string; thumb: "map" | "satellite"; selected: boolean; onSelect: () => void;
+}) {
+  return (
+    <button type="button" className="swd-island-choice" aria-pressed={selected} onClick={onSelect}>
+      <span className="swd-island-thumb" data-ground={thumb} aria-hidden="true" />
+      <span className="swd-island-choice-label">{label}</span>
+      <svg className="swd-island-check" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m4 9.5 3 3 7-7" /></svg>
+    </button>
+  );
+}
+
+/** A switch row: the site's one switch on a real, visually hidden checkbox. */
+export function IslandSwitch({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <label className="swd-island-switch" htmlFor={id}>
+      <span>{label}</span>
+      <input id={id} type="checkbox" className="sr-only" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+      <SwitchTrack checked={checked} />
+    </label>
+  );
+}
+
+export function IslandDivider() {
+  return <span className="swd-island-divider" aria-hidden="true" />;
+}
+
+const glyph = { width: 20, height: 20, viewBox: "0 0 20 20", fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true };
+function PlusGlyph() { return <svg {...glyph}><path d="M10 4v12M4 10h12" /></svg>; }
+function MinusGlyph() { return <svg {...glyph}><path d="M4 10h12" /></svg>; }
+function LayersGlyph() { return <svg {...glyph}><path d="m10 2.5 7.5 4-7.5 4-7.5-4 7.5-4Z" /><path d="m2.5 10.5 7.5 4 7.5-4" /></svg>; }
+function CloseGlyph() { return <svg {...glyph}><path d="m5 5 10 10M15 5 5 15" /></svg>; }
+/** "My location": the navigation arrow every maps app uses. */
+export function LocateGlyph({ filled = false }: { filled?: boolean }) {
+  return <svg {...glyph} fill={filled ? "currentColor" : "none"}><path d="M17.5 2.5 2.8 8.6l6.3 2.3 2.3 6.3 6.1-14.7Z" /></svg>;
+}
+export function RouteGlyph() {
+  return <svg {...glyph}><path d="M10 1.8 18.2 10 10 18.2 1.8 10 10 1.8Z" /><path d="M7.5 12.5V10a1.5 1.5 0 0 1 1.5-1.5h3.5" /><path d="m11 6.5 2 2-2 2" /></svg>;
+}

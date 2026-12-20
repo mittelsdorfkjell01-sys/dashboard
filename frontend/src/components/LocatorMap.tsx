@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
 import "../lib/imageryProtocol";
@@ -23,6 +24,7 @@ import { GLOBE_SKY, setGround, standardStyle, type MapGround, type MapView } fro
 import { t } from "i18next";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
 import { useSiteTheme } from "../lib/theme";
+import MapIsland, { IslandButton, IslandSwitch, LocateGlyph, RouteGlyph } from "./map/MapIsland";
 
 /** Exactly where parking, cafés, restaurants, campsites and surf schools
  *  start to show, all at once — the widest view that still has them
@@ -44,6 +46,19 @@ const SPOT_TAP_ZOOM = 15;
 
 const reducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const MORPH_MS = 460;
+const MORPH_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+
+/** Keeps the map's canvas the size of its box while the box morphs. */
+function followMorph(animation: Animation, map: MapLibreMap | null) {
+  if (!map) return;
+  const step = () => {
+    map.resize();
+    if (animation.playState === "running") requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
 
 type Sheet =
   | { kind: "poi"; id: string }
@@ -88,10 +103,12 @@ function poiElement(poi: MapPoi): HTMLButtonElement {
  * "Lage" — the spot's map, modelled on Apple Maps' standard map: a soft
  * vector ground, small round category icons that appear as you zoom in and
  * never crowd each other, a card for whatever you tap, your own position, and
- * a route hand-off to the rider's maps app. The controls are bare white glyphs.
+ * a route hand-off to the rider's maps app. The controls are the map island
+ * (2026-12-20), shown on the full-screen map only.
  *
- * Interaction is click-to-activate on desktop (page scroll is never
- * hijacked) and a tap-to-fullscreen on phones.
+ * A tap or click on the card opens it full-screen on every screen, as a morph
+ * from the card (2026-12-20; until then desktops unlocked the card inline).
+ * Page scroll is never hijacked by the card.
  */
 export default function LocatorMap({
   coords,
@@ -120,7 +137,6 @@ export default function LocatorMap({
   const theme = useSiteTheme();
   const themeRef = useRef(theme);
   const [layersOpen, setLayersOpen] = useState(false);
-  const layersRef = useRef<HTMLDivElement>(null);
   const { location, save: saveLocation, syncError } = useMapLocation();
 
   const rootRef = useRef<HTMLDivElement>(null);
@@ -139,9 +155,11 @@ export default function LocatorMap({
 
   const [active, setActive] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
-  const [small, setSmall] = useState(
-    () => typeof window !== "undefined" && window.matchMedia("(max-width: 1023.98px)").matches,
-  );
+  /** The map stands full-screen: the island fades in only then (Morph). */
+  const [settled, setSettled] = useState(false);
+  const [poisShown, setPoisShown] = useState(true);
+  const placeholderRef = useRef<HTMLDivElement>(null);
+  const morphFromRef = useRef<DOMRect | null>(null);
   const [ready, setReady] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
   const [tilesLoading, setTilesLoading] = useState(false);
@@ -240,14 +258,6 @@ export default function LocatorMap({
   useEffect(() => {
     if (sheet?.kind !== "poi") setRowIds((current) => (current.length ? [] : current));
   }, [sheet]);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1023.98px)");
-    const update = () => setSmall(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
 
   const loadPois = useCallback(async () => {
     if (poiRequestedRef.current) return;
@@ -537,10 +547,17 @@ export default function LocatorMap({
     }));
   }, [lat, lng, sheetPadding]);
 
+  // Since 2026-12-20 the card opens full-screen on every screen (Morph, user
+  // decision): it grows in place from the card to the window, and the island
+  // appears once the map stands. Until then desktops unlocked it inline.
   const activate = useCallback(() => {
-    if (small) setFullscreen(true);
+    if (!fullscreen) {
+      morphFromRef.current = rootRef.current?.getBoundingClientRect() ?? null;
+      setSettled(false);
+      setFullscreen(true);
+    }
     setActive(true);
-  }, [small]);
+  }, [fullscreen]);
 
   const locate = useCallback(() => {
     if (!canLocate) return;
@@ -613,15 +630,6 @@ export default function LocatorMap({
     }
   }, [lat, lng]);
 
-  useEffect(() => {
-    if (!layersOpen) return;
-    const close = (event: PointerEvent) => {
-      if (!layersRef.current?.contains(event.target as Node)) setLayersOpen(false);
-    };
-    document.addEventListener("pointerdown", close);
-    return () => document.removeEventListener("pointerdown", close);
-  }, [layersOpen]);
-
 
   const reloadPois = useCallback(() => {
     poiRequestedRef.current = false;
@@ -629,12 +637,47 @@ export default function LocatorMap({
   }, [loadPois]);
 
   const closeFullscreen = useCallback(() => {
-    setFullscreen(false);
-    setActive(false);
-    setPicking(false);
-    setSheet(null);
+    const finish = () => {
+      setFullscreen(false);
+      setSettled(false);
+      setActive(false);
+      setPicking(false);
+      setSheet(null);
+      setLayersOpen(false);
+    };
+    const root = rootRef.current;
+    const slot = placeholderRef.current?.getBoundingClientRect();
     requestAnimationFrame(() => activationButtonRef.current?.focus({ preventScroll: true }));
+    if (!root || !slot || reducedMotion()) { finish(); return; }
+    // Morph back: the window shrinks into the card's place, then the card
+    // takes over in the same frame.
+    setSettled(false);
+    setLayersOpen(false);
+    setSheet(null);
+    setPicking(false);
+    const animation = root.animate([
+      { top: "0px", left: "0px", width: `${window.innerWidth}px`, height: `${window.innerHeight}px`, borderRadius: "0px" },
+      { top: `${slot.top}px`, left: `${slot.left}px`, width: `${slot.width}px`, height: `${slot.height}px`, borderRadius: "14px" },
+    ], { duration: MORPH_MS, easing: MORPH_EASE, fill: "forwards" });
+    followMorph(animation, mapRef.current);
+    animation.onfinish = () => { flushSync(finish); animation.cancel(); };
   }, []);
+
+  // Morph open: from the card's rectangle to the window.
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    const from = morphFromRef.current;
+    morphFromRef.current = null;
+    if (!fullscreen || !root) return;
+    if (!from || reducedMotion()) { setSettled(true); return; }
+    const animation = root.animate([
+      { top: `${from.top}px`, left: `${from.left}px`, width: `${from.width}px`, height: `${from.height}px`, borderRadius: "14px" },
+      { top: "0px", left: "0px", width: `${window.innerWidth}px`, height: `${window.innerHeight}px`, borderRadius: "0px" },
+    ], { duration: MORPH_MS, easing: MORPH_EASE });
+    followMorph(animation, mapRef.current);
+    animation.onfinish = () => setSettled(true);
+    return () => animation.cancel();
+  }, [fullscreen]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -721,7 +764,7 @@ export default function LocatorMap({
     if (picking) return null;
     if (showLoadingNotice) return { role: "status" as const, text: t("locator.mapLoading") };
     if (tilesIncomplete && !tilesLoading) return { role: "alert" as const, text: t("locator.mapIncomplete"), action: reloadTiles };
-    if (!poiZoom || tilesLoading) return null;
+    if (!poiZoom || tilesLoading || !poisShown) return null;
     if (poiStatus === "loading") return { role: "status" as const, text: t("locator.placesLoading") };
     if (poiStatus === "error") return { role: "alert" as const, text: t("locator.placesUnavailable"), action: reloadPois };
     if (poiStatus === "ready" && poiItems.length === 0) return { role: "status" as const, text: t("locator.noPlaces") };
@@ -730,7 +773,7 @@ export default function LocatorMap({
 
   return (
     <>
-      {fullscreen && <div aria-hidden className="h-[clamp(16rem,40svh,20rem)] lg:h-full" />}
+      {fullscreen && <div ref={placeholderRef} aria-hidden className="h-[clamp(16rem,40svh,20rem)] lg:h-full" />}
       <div
         ref={rootRef}
         data-lenis-prevent={active ? "" : undefined}
@@ -738,6 +781,8 @@ export default function LocatorMap({
         data-fullscreen={fullscreen ? "true" : "false"}
         data-ground={view.ground}
         data-globe={view.globe ? "true" : "false"}
+        data-pois={poisShown ? undefined : "off"}
+        data-island-frame
         // Locked: the browser keeps one-finger scrolling, the pinch is ours.
         style={active ? undefined : { touchAction: "pan-x pan-y" }}
         className={`swd-locator-map ${
@@ -765,7 +810,7 @@ export default function LocatorMap({
           <button
             ref={activationButtonRef}
             type="button"
-            aria-label={small ? t("locator.openFullscreen") : t("locator.activate")}
+            aria-label={t("locator.openFullscreen")}
             onClick={(event) => {
               // A tap that lands on a pin opens that pin at once, instead of
               // only unlocking the map and needing a second tap (2026-12-12).
@@ -776,7 +821,6 @@ export default function LocatorMap({
                 : undefined;
               activate();
               pin?.click();
-              if (!small && !pin) requestAnimationFrame(() => mapRef.current?.getCanvas().focus({ preventScroll: true }));
             }}
             className="absolute inset-0 z-map-overlay bg-transparent"
           />
@@ -795,89 +839,56 @@ export default function LocatorMap({
           </button>
         )}
 
-        <div ref={controlsRef} className="absolute right-3 top-3 z-map-control flex flex-col items-end gap-2" style={topOffset}>
-          <div className="swd-locator-controls">
-            <button type="button" aria-label={t("locator.zoomIn")} onClick={() => requestZoom(ZOOM_STEP)} className="swd-locator-control">
-              <PlusGlyph />
-            </button>
-            <button type="button" aria-label={t("locator.zoomOut")} onClick={() => requestZoom(-ZOOM_STEP)} className="swd-locator-control">
-              <PlusGlyph minus />
-            </button>
-          </div>
-          <div className="swd-locator-controls">
-            <button
-              type="button"
-              aria-label={t("locator.yourLocation")}
-              aria-pressed={sheet?.kind === "location"}
-              onClick={() => {
-                activate();
-                setPicking(false);
-                setSheet({ kind: "location" });
-                if (userCoords) showBoth(userCoords);
+        {/* The island (2026-12-20): only on the full-screen map, once it
+            stands, and out of the way while a card or the pick sheet holds
+            the bottom edge. */}
+        {fullscreen && !sheet && !picking && (
+          <div ref={controlsRef} className={`swd-locator-island${settled ? " is-settled" : ""}`}>
+            <MapIsland<MapGround>
+              label={t("map.controls")}
+              toggle={{
+                label: t("locator.layer"),
+                value: view.ground,
+                options: GROUNDS.map((option) => ({ id: option.id, label: option.label() })),
+                onChange: (ground) => { if (ground !== view.ground) chooseView({ ...view, ground }); },
               }}
-              className="swd-locator-control"
-            >
-              <LocateGlyph filled={Boolean(location)} />
-            </button>
-            <a
-              href={spotRoute}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t("locator.routeInMaps")}
-              title={t("locator.routeShort")}
-              className="swd-locator-control"
-            >
-              <RouteGlyph />
-            </a>
-          </div>
-          <div ref={layersRef} className="relative">
-            <div className="swd-locator-controls">
-            <button
-              type="button"
-              aria-label={t("locator.chooseLayer")}
-              aria-expanded={layersOpen}
-              aria-controls="swd-locator-layers"
-              onClick={() => setLayersOpen((open) => !open)}
-              className="swd-locator-control"
-            >
-              <LayersGlyph />
-            </button>
-            </div>
-            {layersOpen && (
-              <div
-                id="swd-locator-layers"
-                role="group"
-                aria-label={t("locator.layer")}
-                className="absolute right-full top-0 mr-1 flex w-40 flex-col rounded-card bg-surface p-1.5 shadow-float"
-              >
-                {GROUNDS.map((option) => (
-                  <button
-                    key={option.id}
-                    type="button"
-                    aria-pressed={view.ground === option.id}
-                    onClick={() => { setLayersOpen(false); chooseView({ ...view, ground: option.id }); }}
-                    className="flex min-h-11 w-full items-center rounded-card px-3 text-left text-ui text-ink-soft transition-colors hover:bg-band aria-pressed:bg-band aria-pressed:font-medium aria-pressed:text-ink"
+              zoom={{ onIn: () => requestZoom(ZOOM_STEP), onOut: () => requestZoom(-ZOOM_STEP), inLabel: t("locator.zoomIn"), outLabel: t("locator.zoomOut") }}
+              actions={(
+                <>
+                  <IslandButton
+                    label={t("locator.yourLocation")}
+                    onClick={() => {
+                      setPicking(false);
+                      setSheet({ kind: "location" });
+                      if (userCoords) showBoth(userCoords);
+                    }}
                   >
-                    {option.label()}
-                  </button>
-                ))}
-                <span aria-hidden className="mx-3 my-1 h-px bg-line" />
-                <button
-                  type="button"
-                  aria-pressed={view.globe}
-                  onClick={() => { setLayersOpen(false); chooseView({ ...view, globe: !view.globe }); }}
-                  className="flex min-h-11 w-full items-center rounded-card px-3 text-left text-ui text-ink-soft transition-colors hover:bg-band aria-pressed:bg-band aria-pressed:font-medium aria-pressed:text-ink"
-                >
-                  {t("locator.globe")}
-                </button>
-              </div>
-            )}
+                    <LocateGlyph filled={Boolean(location)} />
+                  </IslandButton>
+                  <a href={spotRoute} target="_blank" rel="noopener noreferrer" aria-label={t("locator.routeInMaps")} title={t("locator.routeShort")} className="swd-island-btn">
+                    <RouteGlyph />
+                  </a>
+                </>
+              )}
+              layers={{
+                label: t("locator.chooseLayer"),
+                groupLabel: t("locator.chooseLayer"),
+                open: layersOpen,
+                onOpenChange: setLayersOpen,
+                content: (
+                  <>
+                    <IslandSwitch id="swd-locator-globe" label={t("locator.globe")} checked={view.globe} onChange={(on) => chooseView({ ...view, globe: on })} />
+                    <IslandSwitch id="swd-locator-pois" label={t("locator.nearbyPlaces")} checked={poisShown} onChange={setPoisShown} />
+                  </>
+                ),
+              }}
+            />
           </div>
-        </div>
+        )}
 
         {picking && <PickSheet onConfirm={confirmPick} onCancel={() => setPicking(false)} />}
 
-        {!picking && selectedPoi && rowPois.length > 0 && (
+        {!picking && poisShown && selectedPoi && rowPois.length > 0 && (
           <PoiCarousel
             pois={rowPois}
             selectedId={selectedPoi.id}
@@ -916,47 +927,10 @@ export default function LocatorMap({
           <LeafletAttributionDisclosure
             source={view.ground === "satellite" ? "esri" : "openfreemap"}
             heights={view.ground === "map"}
+            className={fullscreen ? "!bottom-auto top-[calc(0.75rem+env(safe-area-inset-top,0px))]" : ""}
           />
         )}
       </div>
     </>
-  );
-}
-
-function PlusGlyph({ minus = false }: { minus?: boolean }) {
-  return (
-    <svg aria-hidden width="18" height="18" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round">
-      <path d="M2 7h10" />
-      {!minus && <path d="M7 2v10" />}
-    </svg>
-  );
-}
-
-/** The navigation arrow every maps app uses for "my location". */
-function LocateGlyph({ filled }: { filled: boolean }) {
-  return (
-    <svg aria-hidden width="17" height="17" viewBox="0 0 20 20" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
-      <path d="M17.5 2.5 2.8 8.6l6.3 2.3 2.3 6.3 6.1-14.7Z" />
-    </svg>
-  );
-}
-
-/** Two stacked sheets: the usual "map layers" mark. */
-function LayersGlyph() {
-  return (
-    <svg aria-hidden width="19" height="19" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round">
-      <path d="m10 2.5 7.5 4-7.5 4-7.5-4 7.5-4Z" />
-      <path d="m2.5 10.5 7.5 4 7.5-4" />
-    </svg>
-  );
-}
-
-function RouteGlyph() {
-  return (
-    <svg aria-hidden width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M10 1.8 18.2 10 10 18.2 1.8 10 10 1.8Z" />
-      <path d="M7.5 12.5V10a1.5 1.5 0 0 1 1.5-1.5h3.5" />
-      <path d="m11 6.5 2 2-2 2" />
-    </svg>
   );
 }

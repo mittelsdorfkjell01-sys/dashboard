@@ -366,19 +366,35 @@ async function openLocator(page: Page) {
   return map;
 }
 
+/** Opens the card full-screen (2026-12-20: on every screen, as a morph) on
+ *  empty ground near the left edge, and waits until the island stands. */
+async function openFullscreen(map: ReturnType<Page["getByRole"]>) {
+  await map.getByRole("button", { name: "Karte im Vollbild öffnen" }).click({ position: { x: 24, y: 200 } });
+  await expect(map.locator(".swd-locator-map")).toHaveAttribute("data-fullscreen", "true");
+  await expect(map.locator(".swd-locator-island.is-settled")).toBeVisible();
+}
+
+/** One zoom step: − and + where the island has them, the map's own keys on
+ *  phones, which pinch (the island holds no − and + there, 2026-12-20). */
+async function zoomStep(map: ReturnType<Page["getByRole"]>, direction: 1 | -1) {
+  const button = map.getByRole("button", { name: direction > 0 ? "Vergrößern" : "Verkleinern" });
+  if (await button.isVisible()) await button.click();
+  else await map.locator(".maplibregl-canvas").press(direction > 0 ? "Equal" : "Minus");
+}
+
 async function zoomTo(map: ReturnType<Page["getByRole"]>, target: number) {
   const root = map.locator(".swd-locator-map");
   for (let step = 0; step < 12; step += 1) {
     const current = Number(await root.getAttribute("data-current-zoom"));
     if (current >= target) return;
-    await map.getByRole("button", { name: "Vergrößern" }).click();
+    await zoomStep(map, 1);
     // One step is a 220 ms ease, but a loaded CI runner shading relief can
     // need far longer than the default 5 s to finish it (2026-11-28).
     await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 20_000 }).toBeGreaterThan(current + 0.5);
   }
 }
 
-test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({ page }) => {
+test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({ page, isMobile }) => {
   const tiles = await mockMapTiles(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   const map = await openLocator(page);
@@ -400,35 +416,35 @@ test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({
   // a 26px slate disc with the glyph of its sport.
   await expect(map.locator(".swd-locator-spot .swd-mark-selected")).toHaveCSS("width", "26px");
   await expect(map.locator(".swd-locator-spot .swd-mark-selected")).toHaveCSS("background-color", "rgb(47, 71, 90)");
-  // Dark glyphs on a white tile per group, with the map's own corner
-  // radius (2026-12-12: bare glyphs were lost on Luftbild).
-  const zoomIn = map.getByRole("button", { name: "Vergrößern" });
-  await expect(zoomIn).toHaveCSS("color", "rgb(26, 31, 36)");
-  const tile = map.locator(".swd-locator-controls").first();
-  await expect(tile).toHaveCSS("border-radius", "20px");
-  await expect(tile).toHaveCSS("background-color", "rgba(255, 255, 255, 0.94)");
-
+  // The card carries no controls: one tap opens it full-screen.
+  await expect(map.getByRole("toolbar", { name: "Kartensteuerung" })).toHaveCount(0);
+  await openFullscreen(map);
+  await expect(root).toHaveAttribute("data-map-active", "true");
+  await expect(root).toHaveAttribute("data-lenis-prevent", "");
+  // The island (2026-12-20): one dark capsule at the bottom centre, the same
+  // in both themes, with Karte | Luftbild, − +, location, route and layers.
+  const island = map.getByRole("toolbar", { name: "Kartensteuerung" });
+  await expect(island).toHaveCSS("background-color", "rgb(30, 36, 41)");
+  const islandBox = (await island.boundingBox())!;
+  expect(Math.abs(islandBox.x + islandBox.width / 2 - 640)).toBeLessThanOrEqual(2);
+  expect(islandBox.y + islandBox.height).toBeGreaterThan(900 - 60);
+  await expect(island.getByRole("group", { name: "Kartenebene" }).getByRole("button")).toHaveText(["Karte", "Luftbild"]);
+  // Phones pinch: − and + only where a pointer hovers.
+  const zoomControls = isMobile ? [] : [island.getByRole("button", { name: "Vergrößern" }), island.getByRole("button", { name: "Verkleinern" })];
+  await expect(island.getByRole("button", { name: "Vergrößern" })).toHaveCount(isMobile ? 0 : 1);
   for (const control of [
-    map.getByRole("button", { name: "Vergrößern" }),
-    map.getByRole("button", { name: "Verkleinern" }),
-    map.getByRole("button", { name: "Dein Standort" }),
-    map.getByRole("link", { name: "Route zum Spot in Karten-App öffnen" }),
+    ...zoomControls,
+    island.getByRole("button", { name: "Dein Standort" }),
+    island.getByRole("link", { name: "Route zum Spot in Karten-App öffnen" }),
+    island.getByRole("button", { name: "Kartenebene wählen" }),
     map.getByRole("button", { name: "Kartenquellen anzeigen" }),
   ]) {
     const box = await control.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(44);
     expect(box?.height).toBeGreaterThanOrEqual(44);
   }
-  await expect(map.getByRole("link", { name: "Route zum Spot in Karten-App öffnen" }))
+  await expect(island.getByRole("link", { name: "Route zum Spot in Karten-App öffnen" }))
     .toHaveAttribute("href", /destination=54\.4%2C10\.2|daddr=54\.4%2C10\.2/);
-
-  // Locked until clicked: page scroll is never hijacked.
-  // Off any pin: a tap on a pin (the spot sits in the middle) opens it at
-  // once (2026-12-12), so unlock on empty ground near the left edge.
-  await map.getByRole("button", { name: "Karte aktivieren" }).click({ position: { x: 24, y: 200 } });
-  await expect(root).toHaveAttribute("data-map-active", "true");
-  await expect(root).toHaveAttribute("data-lenis-prevent", "");
-  await expect(map.locator(".maplibregl-canvas")).toBeFocused();
 
   await map.getByRole("button", { name: "Kartenquellen anzeigen" }).click();
   await expect(map.getByRole("complementary", { name: "Kartenquellen" })).toContainText("Esri");
@@ -525,6 +541,7 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
   await expect.poll(() => visiblePins.count()).toBeGreaterThanOrEqual(2);
   await expect(map.locator(".swd-poi.has-label")).toHaveCount(0);
   // Closer in, every place shows, restaurants included.
+  await openFullscreen(map);
   await zoomTo(map, 15);
   await expect(visiblePins).toHaveCount(6);
   await expect(map.locator(".swd-poi-restaurant:not([hidden])")).toHaveCount(1);
@@ -543,7 +560,6 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
     }
   }
 
-  await map.getByRole("button", { name: "Karte aktivieren" }).click();
   await map.getByRole("button", { name: "Café: Dünen Café" }).click();
   // The places open as a row of cards (Variante B, 2026-12-13): the tapped
   // one in front, its neighbours beside it.
@@ -576,10 +592,10 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
 
   await page.keyboard.press("Escape");
   await expect(sheet).toHaveCount(0);
-  for (let step = 0; step < 4; step += 1) await map.getByRole("button", { name: "Verkleinern" }).click();
+  for (let step = 0; step < 4; step += 1) await zoomStep(map, -1);
   // Zoomed out, every place steps back together with the parking
   // (2026-12-13), and at the coast's scale none is left.
-  for (let step = 0; step < 4; step += 1) await map.getByRole("button", { name: "Verkleinern" }).click();
+  for (let step = 0; step < 4; step += 1) await zoomStep(map, -1);
   await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeLessThan(13.5);
   await expect(visiblePins).toHaveCount(0);
 });
@@ -601,13 +617,13 @@ test("Spot-Karte setzt den eigenen Standort per GPS oder auf der Karte und über
     ] } });
   });
 
+  await openFullscreen(map);
   await map.getByRole("button", { name: "Dein Standort" }).click();
   const sheet = map.getByRole("complementary", { name: "Dein Standort" });
   await expect(sheet.getByText("Noch nicht festgelegt")).toBeVisible();
   await sheet.getByRole("button", { name: "Aktuellen Standort verwenden" }).click();
   await expect(sheet.getByText(/GPS · \d+,?\d* km zum Spot/)).toBeVisible();
   await expect(map.getByRole("img", { name: "Dein Standort" })).toBeVisible();
-  await expect(map.getByRole("link", { name: "Route zum Spot in Karten-App öffnen" })).toHaveAttribute("href", /(origin|saddr)=54\.33%2C10\.13/);
   // Car, bike and on foot with time and road distance (2026-11-28), each a
   // hand-off to the maps app in that mode.
   const routeRows = sheet.getByRole("list", { name: "Route zum Spot" });
@@ -618,6 +634,11 @@ test("Spot-Karte setzt den eigenen Standort per GPS oder auf der Karte und über
   expect(routeAsked[0]).toContain("from_lat=54.33");
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem("swd.mapLocation") ?? "null")))
     .toEqual({ lat: 54.33, lon: 10.13, source: "gps" });
+  // The island steps aside while a card holds the bottom edge; back, its
+  // route hand-off starts from the saved position.
+  await page.keyboard.press("Escape");
+  await expect(map.getByRole("link", { name: "Route zum Spot in Karten-App öffnen" })).toHaveAttribute("href", /(origin|saddr)=54\.33%2C10\.13/);
+  await map.getByRole("button", { name: "Dein Standort" }).click();
 
   await sheet.getByRole("button", { name: "Auf der Karte wählen" }).click();
   await expect(map.locator(".swd-locator-crosshair")).toBeVisible();
@@ -629,13 +650,13 @@ test("Spot-Karte setzt den eigenen Standort per GPS oder auf der Karte und über
   expect(await page.evaluate(() => localStorage.getItem("swd.mapLocation"))).toBeNull();
 });
 
-test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced Motion", async ({ page }) => {
+test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced Motion", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await mockMapTiles(page);
   await page.setViewportSize({ width: 390, height: 844 });
   const map = await openLocator(page);
 
-  await map.getByRole("button", { name: "Karte im Vollbild öffnen" }).click();
+  await openFullscreen(map);
   const close = map.getByRole("button", { name: "Vollbild schließen" });
   await expect(close).toBeVisible();
   await expect(close).toBeFocused();
@@ -644,7 +665,9 @@ test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced
   expect(canvas?.y).toBeLessThanOrEqual(0);
   expect(canvas?.width).toBeGreaterThanOrEqual(390);
   expect(canvas?.height).toBeGreaterThanOrEqual(844);
-  for (const control of [close, map.getByRole("button", { name: "Vergrößern" }), map.getByRole("button", { name: "Dein Standort" })]) {
+  // Phones pinch: the island holds no − and + there (2026-12-20).
+  const zoomControls = isMobile ? [] : [map.getByRole("button", { name: "Vergrößern" })];
+  for (const control of [close, ...zoomControls, map.getByRole("button", { name: "Dein Standort" }), map.getByRole("button", { name: "Kartenebene wählen" })]) {
     const box = await control.boundingBox();
     expect(box?.width).toBeGreaterThanOrEqual(44);
     expect(box?.height).toBeGreaterThanOrEqual(44);
@@ -658,20 +681,15 @@ test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced
   const sheetBox = await spotSheet.boundingBox();
   expect((sheetBox?.x ?? 0) + (sheetBox?.width ?? 0)).toBeLessThanOrEqual(390);
   // The card follows the site theme; the Luftbild ground (default since
-  // 2026-12-12), the glyphs and the spot dot stay.
+  // 2026-12-12) and the spot dot stay.
   const mapRoot = map.locator(".swd-locator-map");
-  const zoomIn = map.getByRole("button", { name: "Vergrößern" });
   const dot = map.locator(".swd-locator-spot .swd-mark-selected");
-  const glyph = await zoomIn.evaluate((element) => getComputedStyle(element).color);
   const ring = await dot.evaluate((element) => getComputedStyle(element).backgroundColor);
   await expect(spotSheet).toHaveCSS("background-color", "rgb(255, 255, 255)");
   await expect(mapRoot).toHaveCSS("background-color", "rgb(42, 58, 68)");
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await expect(spotSheet).toHaveCSS("background-color", "rgb(26, 31, 36)");
   await expect(mapRoot).toHaveCSS("background-color", "rgb(42, 58, 68)");
-  // The control tiles turn dark with the site theme (2026-12-12).
-  await expect(zoomIn).toHaveCSS("color", "rgb(232, 236, 239)");
-  expect(glyph).toBe("rgb(26, 31, 36)");
   await expect(dot).toHaveCSS("background-color", ring);
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
 
@@ -710,12 +728,19 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
   await expect(root).toHaveAttribute("data-globe", "false");
   await expect.poll(() => asked.imagery).toBeGreaterThan(0);
 
-  const choose = async (name: string) => {
-    await map.getByRole("button", { name: "Kartenebene wählen" }).click();
-    const menu = map.getByRole("group", { name: "Kartenebene" });
-    await expect(menu.getByRole("button")).toHaveText(["Karte", "Luftbild", "Globus"]);
-    await menu.getByRole("button", { name, exact: true }).click();
-    await expect(menu).toHaveCount(0);
+  await openFullscreen(map);
+  const island = map.getByRole("toolbar", { name: "Kartensteuerung" });
+  // Karte | Luftbild sit in the island itself; the layer field holds the rest.
+  const choose = async (name: "Karte" | "Luftbild") => {
+    await island.getByRole("group", { name: "Kartenebene" }).getByRole("button", { name, exact: true }).click();
+  };
+  const field = map.getByRole("group", { name: "Kartenebene wählen" });
+  const globe = async () => {
+    await island.getByRole("button", { name: "Kartenebene wählen" }).click();
+    await expect(field.getByText("Orte in der Nähe")).toBeVisible();
+    await field.getByText("Globus").click();
+    await island.getByRole("button", { name: "Kartenebene wählen" }).click();
+    await expect(island.getByRole("button", { name: "Kartenebene wählen" })).toHaveAttribute("aria-expanded", "false");
   };
 
   // Karte carries relief and sea depth, so it asks for height tiles.
@@ -727,21 +752,23 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
 
   // The globe works with either ground: it flies out to the whole earth, and
   // back to the spot when it is switched off.
-  await choose("Globus");
+  await globe();
   await expect(root).toHaveAttribute("data-globe", "true");
   await expect(root).toHaveAttribute("data-ground", "satellite");
   await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeLessThan(3);
   await choose("Karte");
   await expect(root).toHaveAttribute("data-ground", "map");
   await expect(root).toHaveAttribute("data-globe", "true");
-  await choose("Globus");
+  await globe();
   await expect(root).toHaveAttribute("data-globe", "false");
   await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeGreaterThan(13.9);
 
-  // The menu also closes with Escape.
-  await map.getByRole("button", { name: "Kartenebene wählen" }).click();
+  // The field also closes with Escape, and the map stays full-screen.
+  await island.getByRole("button", { name: "Kartenebene wählen" }).click();
+  await expect(island.getByRole("button", { name: "Kartenebene wählen" })).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Escape");
-  await expect(map.getByRole("group", { name: "Kartenebene" })).toHaveCount(0);
+  await expect(island.getByRole("button", { name: "Kartenebene wählen" })).toHaveAttribute("aria-expanded", "false");
+  await expect(root).toHaveAttribute("data-fullscreen", "true");
 });
 
 test("Daten-Seite zeigt Meteogramm und Ausblick", async ({ page }) => {

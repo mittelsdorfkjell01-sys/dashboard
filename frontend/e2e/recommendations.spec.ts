@@ -225,7 +225,7 @@ test("region page: spot map beside the lede on desktop, a map pill on phones", a
   // Spots only — no Spots|Wind|Wellen switch — and there is no pill.
   const map = page.locator(".swd-pm.is-embedded");
   await expect(map).toBeVisible();
-  await expect(map.locator(".swd-pm-modeswitch")).toHaveCount(0);
+  await expect(map.locator(".swd-island-toggle")).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Karte öffnen/ })).toHaveCount(0);
 
   await page.setViewportSize({ width: 390, height: 844 });
