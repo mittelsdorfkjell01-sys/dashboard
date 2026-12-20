@@ -332,7 +332,7 @@ function flatHeightPng(): Buffer {
 
 async function mockMapTiles(page: Page, options: { failTiles?: () => boolean } = {}) {
   const counts = { tilejson: 0, tiles: 0, glyphs: 0 };
-  await page.route(/elevation-tiles-prod\/terrarium\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
+  await page.route(/elevation-tiles-prod\/terrarium\/|tiles\.mapterhorn\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
   // Luftbild is the spot map's default ground since 2026-12-12; any PNG
   // stands in for the imagery.
   await page.route(/server\.arcgisonline\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
@@ -700,7 +700,7 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
   await mockMapTiles(page);
   // Height and imagery tiles: answer with nothing so no network is needed.
   const asked = { dem: 0, imagery: 0 };
-  await page.route(/elevation-tiles-prod\/terrarium\//, (route) => { asked.dem += 1; return route.abort("failed"); });
+  await page.route(/elevation-tiles-prod\/terrarium\/|tiles\.mapterhorn\.com\//, (route) => { asked.dem += 1; return route.abort("failed"); });
   await page.route(/server\.arcgisonline\.com\//, (route) => { asked.imagery += 1; return route.abort("failed"); });
   await page.setViewportSize({ width: 1280, height: 900 });
   const map = await openLocator(page);

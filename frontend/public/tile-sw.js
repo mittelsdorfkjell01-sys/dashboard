@@ -3,9 +3,10 @@
  * neu laden"). Handles ONLY map tiles; every other request passes through
  * untouched (no respondWith).
  *
- * - OpenFreeMap vector tiles and fonts, and the terrarium height tiles, are
- *   immutable per address: cache first, so a view seen once opens at once,
- *   also after a restart.
+ * - OpenFreeMap vector tiles and fonts, and the terrarium height tiles
+ *   (Mapterhorn relief, Mapzen depths), are immutable per address — or
+ *   change so rarely that an old copy is fine: cache first, so a view seen
+ *   once opens at once, also after a restart.
  * - The OpenFreeMap TileJSON (/planet) names the current dated build: network
  *   first, the cached copy only offline — new builds arrive on their own.
  * - Esri imagery is NOT stored: its terms restrict keeping tiles. It stays in
@@ -33,6 +34,7 @@ self.addEventListener("activate", (event) => {
 function kindOf(url) {
   if (url.hostname === "tiles.openfreemap.org") return /^\/planet\/?$/.test(url.pathname) ? "index" : "tile";
   if (url.hostname === "s3.amazonaws.com" && url.pathname.startsWith("/elevation-tiles-prod/terrarium/")) return "tile";
+  if (url.hostname === "tiles.mapterhorn.com" && !url.pathname.startsWith("/imagery/") && url.pathname.endsWith(".webp")) return "tile";
   return null;
 }
 

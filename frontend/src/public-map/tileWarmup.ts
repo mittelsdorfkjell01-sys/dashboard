@@ -1,4 +1,5 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
+import { fetchableTileUrl } from "../lib/mapTileSources";
 
 /**
  * Zooming out used to show empty ground while the coarser tiles loaded
@@ -89,7 +90,7 @@ export function warmCoarserTiles(map: MapLibreMap, sourceIds: string[], allowed:
         if (requested.has(url)) continue;
         requested.add(url);
         // A miss is harmless: MapLibre requests the tile itself when needed.
-        void fetch(url, { priority: "low" } as RequestInit).catch(() => requested.delete(url));
+        void fetch(fetchableTileUrl(url), { priority: "low" } as RequestInit).catch(() => requested.delete(url));
       }
     }
     if (requested.size > 2000) requested.clear();
