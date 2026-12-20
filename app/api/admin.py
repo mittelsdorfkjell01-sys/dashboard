@@ -1119,14 +1119,17 @@ def go_live(
     spot_id: uuid.UUID,
     db: Session = Depends(get_db),
     actor: str = Depends(get_actor),
+    client=Depends(get_extract_client),
 ) -> dict:
     # Publishing enforces editorial completeness: incomplete spots are blocked
     # (409 with the blocking gaps) so nothing half-finished reaches the public
-    # site. The climatology is the one exempt gap — it is derived just below.
+    # site. A missing weekly series is derived after editorial checks pass.
     try:
-        result = admin_spots.set_spot_live(spot_id, db=db, actor=actor)
+        result = admin_spots.set_spot_live(spot_id, db=db, actor=actor, client=client)
     except LookupError:
         raise HTTPException(status_code=404, detail="Spot not found")
+    except admin_spots.ClimatologyUnavailable:
+        raise HTTPException(status_code=502, detail="Klimatologie konnte nicht berechnet werden.")
     except admin_spots.NotReadyError as exc:
         raise HTTPException(
             status_code=409,
@@ -1136,8 +1139,7 @@ def go_live(
             },
         )
 
-    # Publishing queues V2 and V3 independently. No legacy V1 climatology is
-    # generated, and neither queue may roll back the already-published spot.
+    # V2 and V3 remain independent of the weekly season-index source.
     try:
         from app.wind_climatology.service import enqueue as enqueue_wind_v2
 
