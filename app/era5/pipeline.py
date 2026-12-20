@@ -185,6 +185,7 @@ def derive_and_store(
     client,
     years: int = CLIMATOLOGY_YEARS,
     job_id=None,
+    commit: bool = True,
 ) -> dict:
     """Request-path climatology: fetch the hourly series *in memory* via the
     client seam and persist the derived 52-week record — with **no on-disk
@@ -248,8 +249,11 @@ def derive_and_store(
         job.status = "derived"
     job.error = None
     job.completed_at = now
-    db.commit()
-    db.refresh(spot)
+    if commit:
+        db.commit()
+        db.refresh(spot)
+    else:
+        db.flush()
     return record
 
 

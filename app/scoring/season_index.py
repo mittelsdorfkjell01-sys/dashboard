@@ -172,21 +172,23 @@ class _Target:
     editorial: dict
 
 
+def scoring_keys(spot: Any) -> dict[str, str]:
+    """Index keys and parameter sports materialized by the builder."""
+    sports = _scorable_sports()
+    keys = {sport_key(sport): sport for sport in sports}
+    for variant in sorted(getattr(spot, "variant_conditions", None) or {}):
+        sport = scoring_sport(variant)
+        if sport in sports and variant_is_offered(spot, variant):
+            keys[variant_key(variant)] = sport
+    return keys
+
+
 def _targets(spot: Any) -> list[_Target]:
-    targets = [
-        _Target(sport_key(sport), sport, spot_editorial(spot))
-        for sport in _scorable_sports()
+    return [
+        _Target(key, sport, variant_editorial(spot, key.removeprefix(VARIANT_PREFIX))
+                if key.startswith(VARIANT_PREFIX) else spot_editorial(spot))
+        for key, sport in scoring_keys(spot).items()
     ]
-    conditions = getattr(spot, "variant_conditions", None)
-    if isinstance(conditions, dict):
-        scorable = set(_scorable_sports())
-        for variant in sorted(conditions):
-            sport = scoring_sport(variant)
-            if sport in scorable and variant_is_offered(spot, variant):
-                targets.append(
-                    _Target(variant_key(variant), sport, variant_editorial(spot, variant))
-                )
-    return targets
 
 
 class _ParamsCache:

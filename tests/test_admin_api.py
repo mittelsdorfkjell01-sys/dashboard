@@ -104,10 +104,7 @@ def _create_spot(admin, region_id, **overrides):
 
 
 def _make_publishable(admin, sid):
-    """Fill the editorial hard-gate fields (description + fully-credited image)
-    so a spot passes the publish gate. Climatology is exempt from blocking
-    go-live but is not derived by it — go-live only queues an async
-    wind_climatology_v2 run, so the "climatology" gap stays open afterwards."""
+    """Complete editorial fields. Go-live derives the missing weekly series."""
     admin.patch(f"/admin/spots/{sid}", json={
         "editorial": {
             "description": "A breezy Baltic flatwater spot.",
@@ -412,29 +409,15 @@ def test_go_live_blocks_incomplete_spot(admin, region_id, db):
     # The spot stayed a draft.
     assert db.get(Spot, sid).status == "draft"
 
-    # Complete the editorial hard-gate fields → go-live now succeeds. The
-    # climatology gap stays open (it is only ever exempt from *blocking*,
-    # never satisfied by go-live itself): go-live no longer derives it
-    # synchronously, it only queues a wind_climatology_v2 run — see
-    # app/api/admin.py's go_live and test_go_live_enqueues_wind_climatology_v2.
     _make_publishable(admin, sid)
     again = admin.post(f"/admin/spots/{sid}/live")
     assert again.status_code == 200, again.text
     body = again.json()
     assert body["status"] == "published"
-    assert body["ready"] is False and body["gaps"] == ["climatology"]
+    assert body["ready"] is True and body["gaps"] == []
 
 
 def test_go_live_enqueues_wind_climatology_v2_and_v3(admin, region_id, db):
-    """Go-live no longer derives the legacy per-spot climatology snapshot
-    synchronously (that in-memory ``compute_now`` path — and the failure/retry
-    reporting built around it — was retired together with the region season
-    aggregate; see app/api/admin.py's go_live). It only queues an async
-    wind_climatology_v2 run, surfaced under ``wind_climatology_v2`` in the
-    response. Manual retry-on-failure behaviour for the legacy pipeline is
-    still covered via the ``/admin/spots/{id}/era5`` path by
-    test_manual_climatology_failure_can_be_retried and
-    test_climatology_job_fails_permanently_after_three_attempts below."""
     from app.models import WindClimatologyRun, WindClimatologyV3Run
 
     spot = _create_spot(admin, region_id)
@@ -443,10 +426,20 @@ def test_go_live_enqueues_wind_climatology_v2_and_v3(admin, region_id, db):
 
     body = admin.post(f"/admin/spots/{sid}/live").json()
     assert body["status"] == "published"
-    # Legacy climatology is untouched by go-live — still absent.
-    assert "climatology_job" not in body
+    from app.models import SpotSeasonIndex
     db.expire_all()
-    assert db.get(Spot, sid).climatology is None
+    assert db.get(Spot, sid).climatology["weeks"]
+    assert db.scalar(select(SpotSeasonIndex.spot_id).where(
+        SpotSeasonIndex.spot_id == uuid.UUID(sid)
+    ).limit(1)) is not None
+
+    from scripts.climatology_coverage import coverage
+    result = coverage(db, spot_id=uuid.UUID(sid))
+    assert result["missing"] == []
+    db.execute(delete(SpotSeasonIndex).where(SpotSeasonIndex.spot_id == uuid.UUID(sid),
+                                             SpotSeasonIndex.scoring_key == "kitesurf"))
+    assert coverage(db, spot_id=uuid.UUID(sid))["missing"][0]["missing_keys"] == ["kitesurf"]
+    db.rollback()
 
     run_info = body["wind_climatology_v2"]
     assert run_info["created"] is True
@@ -717,15 +710,7 @@ def test_era5_process_queue(admin, region_id, db, tmp_path, monkeypatch):
 def test_climatology_cron_is_secret_guarded_and_leaves_wind_refresh_to_worker(
     admin, region_id, db, monkeypatch
 ):
-    """The daily maintenance route does not drain the semiannual wind queue.
-
-    It still runs unrelated media, forecast and featured housekeeping.
-    The old legacy-ERA5-only batch (keyed "processed", driven by the
-    now-unused ``climatology_cron_batch_size`` setting) was retired alongside
-    go-live's synchronous climatology derivation — see app/api/cron.py and
-    test_go_live_enqueues_wind_climatology_v2. The legacy Era5Job queue is
-    still processed, just no longer by this cron — see
-    test_era5_process_queue's manual ``/admin/era5/process-queue`` instead."""
+    """Maintenance leaves the semiannual wind queues to their workers."""
     from app.config import get_settings
     from app.models import WindClimatologyRun
     from app.wind_climatology.service import enqueue

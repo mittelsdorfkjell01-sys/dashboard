@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import json
 import time
+import uuid
 
 from sqlalchemy import select
 
@@ -22,7 +23,9 @@ from app.db.session import SessionLocal
 
 def main(argv: list[str] | None = None) -> dict:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--all", action="store_true", help="rebuild every spot with climatology")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--spot-id", action="append", type=uuid.UUID, help="only this spot / nur dieser Spot")
+    scope.add_argument("--all", action="store_true", help="rebuild every spot with climatology")
     args = parser.parse_args(argv)
 
     from app.models import SpotClimatology
@@ -30,7 +33,9 @@ def main(argv: list[str] | None = None) -> dict:
 
     started = time.perf_counter()
     with SessionLocal() as db:
-        if args.all:
+        if args.spot_id:
+            ids = args.spot_id
+        elif args.all:
             ids = list(db.scalars(select(SpotClimatology.spot_id)))
         else:
             ids = stale_spot_ids(db)

@@ -494,27 +494,32 @@ def fetch_commons_images(spot_id, *, db: Session, client: Any) -> list[Any]:
     return create_commons_image_records(db, spot_id, results)
 
 
-# Readiness fields that must NOT block go-live: the legacy per-spot
-# climatology snapshot is no longer derived by go-live at all (it only
-# queues an async wind_climatology_v2 run — see app/api/admin.py's go_live),
-# so a missing snapshot is expected and must not be an editorial gap.
-PUBLISH_GAP_EXEMPT = {"climatology"}
+class ClimatologyUnavailable(Exception):
+    """Publication can be retried after the archive becomes available."""
 
 
-def set_spot_live(spot_id, *, db: Session, actor: str | None = "admin") -> dict:
-    """Publish a spot — only when it is editorially complete.
+def set_spot_live(spot_id, *, db: Session, actor: str | None = "admin", client=None) -> dict:
+    """Derive a missing weekly series only after passing the editorial checks."""
+    from app.models import Spot
 
-    Every ``required`` gap blocks go-live (``NotReadyError`` → 409) except the
-    climatology, which is never treated as a blocking editorial gap (it is
-    tracked asynchronously via wind_climatology_v2, not synchronously here).
-    A field that legitimately does not apply is cleared with the ``n/a``
-    sentinel in the editor, which satisfies the requirement without a real
-    value."""
+    spot = db.get(Spot, spot_id, with_for_update=True, populate_existing=True)
+    if spot is None:
+        raise LookupError(f"unknown spot {spot_id}")
     readiness = validate_spot_readiness(spot_id, db=db)
-    blocking = [g for g in readiness["gaps"] if g not in PUBLISH_GAP_EXEMPT]
-    if blocking:
-        raise NotReadyError(blocking, readiness["checklist"])
-    spot = _load(db, spot_id)
+    gaps = readiness["gaps"]
+    if gaps == ["climatology"]:
+        from app.admin.deps import get_extract_client
+        from app.era5.pipeline import derive_and_store
+
+        try:
+            derive_and_store(spot, db=db, client=client or get_extract_client(), commit=False)
+        except Exception as exc:
+            db.rollback()
+            raise ClimatologyUnavailable() from exc
+        readiness = validate_spot_readiness(spot_id, db=db)
+    blocking = [gap for gap in readiness["gaps"] if gap != "climatology"]
+    if blocking or readiness["gaps"]:
+        raise NotReadyError(blocking or readiness["gaps"], readiness["checklist"])
     spot.status = STATUS_LIVE
     record_audit(db, spot.id, "publish", {"status": STATUS_LIVE}, actor)
     db.commit()
