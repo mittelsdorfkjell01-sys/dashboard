@@ -39,8 +39,7 @@ const isScreen = (value: string): value is Screen => value in SCREENS;
 /**
  * The large rows, in the order the user set on 2026-12-10: Profil, Mein
  * Setup, Gespeicherte Spots, and Einstellungen last. Each opens its page in
- * the panel. Visited spots live in the profile only; the trip planner is
- * linked from there too.
+ * the panel. Visited spots live in the profile only.
  */
 const NAV: (Omit<NavItem, "to"> & { screen: Screen })[] = [
   { key: "accountNav.profile", screen: "profile", signedIn: true },

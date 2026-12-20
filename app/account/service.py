@@ -381,8 +381,6 @@ def export_account_data(db: Session, user: AppUser) -> dict:
         .order_by(RecommendationLog.created_at)
     ).all()
     visits = db.scalars(select(SpotVisit).where(SpotVisit.app_user_id == user.id)).all()
-    from app.account import trips as trip_service
-    trips = trip_service.list_trips(db, user)
     from app.account import rider as rider_service
 
     rider_profile = rider_service._profile(db, user)
@@ -450,7 +448,6 @@ def export_account_data(db: Session, user: AppUser) -> dict:
              "outcome": row.outcome, "notes": row.notes}
             for row in visits
         ],
-        "trips": trips,
         "upvotes": [
             {**stamp(row), "tip_id": str(row.tip_id) if row.tip_id else None,
              "rating_id": str(row.rating_id) if row.rating_id else None}

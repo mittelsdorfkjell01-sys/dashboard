@@ -106,7 +106,7 @@ def _app() -> FastAPI:
 
     @app.get("/spots/structured")
     def structured() -> None:
-        raise HTTPException(status_code=409, detail={"code": "x", "message": "Reise nicht gefunden."})
+        raise HTTPException(status_code=409, detail={"code": "x", "message": "Spot nicht gefunden."})
 
     @app.get("/admin/spots/missing")
     def admin_missing() -> None:
@@ -126,7 +126,7 @@ def test_middleware_translates_public_errors_for_english_readers() -> None:
     assert response.status_code == 404
     assert response.json() == {"detail": "Spot not found."}
     assert "accept-language" in response.headers["vary"].lower()
-    assert client.get("/spots/structured", headers=en).json()["detail"] == {"code": "x", "message": "Trip not found."}
+    assert client.get("/spots/structured", headers=en).json()["detail"] == {"code": "x", "message": "Spot not found."}
 
 
 def test_middleware_keeps_german_admin_and_success_responses() -> None:

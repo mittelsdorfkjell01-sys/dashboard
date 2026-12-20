@@ -16,7 +16,6 @@ from app.models.admin_user import AdminUser
 from app.models.app_user import AppUser
 from app.models.app_user_identity import AppUserIdentity
 from app.models.favorite import Favorite
-from app.models.trip import Trip, TripStop
 from app.models.spot_visit import SpotVisit
 from app.models.decision_support_gate import DecisionSupportGate
 from app.models.rider import GearItem, RiderProfile, RiderSportProfile, UserEvent
@@ -151,8 +150,6 @@ __all__ = [
     "GearUseProfile",
     "GearResearchCoverage",
     "UserEvent",
-    "Trip",
-    "TripStop",
     "SpotVisit",
     "DecisionSupportGate",
     "RecommendationLog",

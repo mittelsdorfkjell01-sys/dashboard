@@ -70,43 +70,6 @@ export interface VisitedSpot {
   notes: string | null;
 }
 
-export interface TripChecklistItem { text: string; done: boolean }
-export interface TripDay {
-  date: string;
-  notes: string | null;
-  accommodation: string | null;
-  travel: string | null;
-}
-export interface TripStop {
-  id?: string;
-  spotId: string | null;
-  spotName: string;
-  position: number;
-  plannedDate: string | null;
-  notes: string | null;
-  role: "main" | "alternative";
-  contentChanged: boolean;
-  spotAvailable: boolean;
-}
-export interface TripPlan {
-  id: string;
-  title: string;
-  startDate: string;
-  endDate: string;
-  notes: string | null;
-  checklist: TripChecklistItem[];
-  days: TripDay[];
-  status: "draft" | "planned" | "completed" | "cancelled";
-  stops: TripStop[];
-  createdAt: string;
-  updatedAt: string;
-  shareUrl?: string | null;
-  shareNotes?: boolean;
-}
-export type TripInput = Omit<TripPlan, "id" | "createdAt" | "updatedAt" | "stops" | "shareUrl" | "shareNotes"> & {
-  stops: Array<{ spotId: string; plannedDate: string; notes: string | null; role: "main" | "alternative" }>;
-};
-
 // Mirrors the backend submission lifecycle (app/admin/moderation.py): a proposal
 // is "pending", becomes "merged" once an admin turns it into a (draft) spot, or
 // "rejected". The UI maps these to badges with a safe fallback for any value it
@@ -586,34 +549,6 @@ export async function unmarkVisited(spotId: string): Promise<void> {
     throw error;
   }
 }
-
-// --- manual trip planner ---------------------------------------------------
-
-export const getTrips = async () =>
-  (await call<{ items: TripPlan[] }>("/account/trips")).items;
-
-export const createTrip = (input: TripInput) =>
-  call<TripPlan>("/account/trips", { method: "POST", body: JSON.stringify(input) });
-
-export const updateTrip = (id: string, input: Partial<TripInput>) =>
-  call<TripPlan>(`/account/trips/${id}`, { method: "PATCH", body: JSON.stringify(input) });
-
-export const deleteTrip = (id: string) =>
-  call<void>(`/account/trips/${id}`, { method: "DELETE" });
-
-export const copyTrip = (id: string) =>
-  call<TripPlan>(`/account/trips/${id}/copy`, { method: "POST" });
-
-export const setTripSharing = (id: string, enabled: boolean, shareNotes = false) =>
-  call<TripPlan>(`/account/trips/${id}/share`, {
-    method: "PUT", body: JSON.stringify({ enabled, shareNotes }),
-  });
-
-export const getSharedTrip = (token: string) =>
-  call<TripPlan>(`/account/trips/shared/${encodeURIComponent(token)}`);
-
-export const searchTripSpots = async (q: string) =>
-  (await call<{ items: { id: string; name: string }[] }>(`/account/trips/spots?q=${encodeURIComponent(q)}`)).items;
 
 // --- private rider setup --------------------------------------------------
 

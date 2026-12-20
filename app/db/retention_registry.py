@@ -52,7 +52,7 @@ STATE: frozenset[str] = frozenset(
         # accounts and user content (bounded by users, removed with the account)
         "app_users", "app_user_identities", "admin_users", "favorites",
         "watches", "spot_visits", "rider_profiles", "rider_sport_profiles",
-        "trips", "trip_stops", "spot_ratings", "local_tips", "spot_submissions",
+        "spot_ratings", "local_tips", "spot_submissions",
         "community_upvotes",
         # team tools
         "board_tasks", "team_notes",
