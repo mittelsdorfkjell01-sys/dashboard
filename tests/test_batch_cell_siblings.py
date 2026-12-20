@@ -157,3 +157,13 @@ def test_batch_computes_both_cell_siblings(db, cell_siblings, tmp_path):
         )
     }
     assert rids == {RID}, rids
+
+def test_resume_missing_snapshot_after_in_memory_publication(db, cell_siblings, tmp_path):
+    spot = cell_siblings[0]
+    db.add(Era5Job(spot_id=spot.id, cell=CELL, params={"window": "2006-2025"}, status="derived"))
+    db.commit()
+    report = batch.run_batch(
+        _args(slug=[spot.slug]), db=db, client=CellFakeClient(make_synthetic_series()),
+        raw_dir=str(tmp_path),
+    )
+    assert report.ok == [spot.slug], report.summary()

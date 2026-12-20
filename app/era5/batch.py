@@ -35,6 +35,7 @@ from __future__ import annotations
 import argparse
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from sqlalchemy import select
 from sqlalchemy.orm import selectinload
@@ -154,6 +155,14 @@ def process_spot(
     job = cds.request_era5_extract(
         spot.id, cell, db=db, client=client, years=years
     )
+    # A previous in-memory publication can leave a completed job without a
+    # reusable request. Raw files can also be absent on a resumed batch host.
+    if (job.status == "derived" and not job.params.get("cds_request_id")) or (
+        job.raw_path and not Path(job.raw_path).is_file()
+    ):
+        job = cds.request_era5_extract(
+            spot.id, cell, db=db, client=client, years=years, force=True
+        )
     request_id = job.params.get("cds_request_id")
     if not request_id:
         return "fail", f"job {job.id} has no cds_request_id (status={job.status})"
