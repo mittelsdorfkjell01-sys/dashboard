@@ -37,8 +37,7 @@ function monthYear(iso: string): string {
 
 /**
  * Profile (redesign 2026-12-10): the initials, name and sports; three small
- * counts (saved, visited, suggested); the spots you have visited — they live
- * here only, no longer in the menu — and a way to the trip planner. Small
+ * counts (saved, visited, suggested); the spots you have visited. Small
  * headings, no lines, no boxes. In the menu's panel it drops its page frame.
  */
 export default function Profil() {
@@ -125,12 +124,6 @@ export default function Profil() {
         </Link>
       </section>
 
-      {/* Trips */}
-      <section className="mt-10">
-        <Link to="/konto/reisen" className="inline-flex min-h-11 items-center text-ui text-ink transition-opacity hover:opacity-70">
-          {t("accountNav.trips")}
-        </Link>
-      </section>
     </div>
   );
 }

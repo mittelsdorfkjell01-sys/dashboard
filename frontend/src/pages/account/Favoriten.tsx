@@ -91,7 +91,6 @@ export default function Favoriten() {
           >
             <BookmarkFilledIcon className="text-lead" />
           </button>
-          <Link to={`/konto/reisen?spotId=${encodeURIComponent(f.id)}&spotName=${encodeURIComponent(f.name)}`} className="min-h-11 content-center px-2 text-caption text-muted transition-colors hover:text-ink">{t("favorites.plan")}</Link>
         </li>
       ))}
     </ul>
