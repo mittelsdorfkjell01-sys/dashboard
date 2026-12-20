@@ -26,8 +26,6 @@ import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { t } from "i18next";
 import { monthNames } from "../lib/i18n/locale";
 import { getLenis, prefersReducedMotion } from "../lib/lenis";
-import { discoverApiQuery, discoverFromParams, isDiscoverEmpty } from "../lib/discoverQuery";
-import { weekRunLabel, whatSummary, whenSummary } from "../lib/discoverLabels";
 
 // The one weather map, docked beside the results. Lazily imported: a result
 // column read on a phone never pays for MapLibre.
@@ -343,100 +341,6 @@ function enrichSpots(hits: api.SearchSpot[], catalogue: Spot[]): Spot[] {
  *  • ?mode=weeks + an entity → GET /areas/best-weeks → the temporal "best weeks" list.
  */
 export default function SearchResults() {
-  const [params] = useSearchParams();
-  // „Entdecken“ (no place) has its own answer; every other search keeps the
-  // place-first results below.
-  return params.get("mode") === "entdecken" ? <DiscoverResults /> : <PlaceResults />;
-}
-
-/**
- * „Entdecken“: spots for a time of year and a kind of riding, ranked by the
- * server (`/search/discover`). With months and a stay length each card says
- * when its best run of that many weeks falls.
- */
-function DiscoverResults() {
-  const [params] = useSearchParams();
-  const eventKey = params.toString();
-  const value = useMemo(() => discoverFromParams(new URLSearchParams(eventKey)), [eventKey]);
-  const query = useMemo(() => discoverApiQuery(value), [value]);
-  useEffect(() => {
-    trackEvent("search", { surface: "search", context: { mode: "entdecken", query: eventKey.slice(0, 120) } });
-  }, [eventKey]);
-
-  const found = useSwr(`discover:${JSON.stringify(query)}`, () => api.getDiscover(query), {
-    revalidateOnMount: "stale",
-  });
-  const { data: catalogue } = useSpots({ limit: 100 });
-  const hits = found.data?.spots;
-  const spots = useMemo(() => (hits ? enrichSpots(hits, catalogue ?? []) : []), [hits, catalogue]);
-  const runs = useMemo(
-    () => new Map((hits ?? []).flatMap((h) => (h.best_weeks ? [[h.slug, h.best_weeks] as const] : []))),
-    [hits],
-  );
-  const { data: liveData } = useSpotsLive(spots.map((s) => s.id));
-  const frame = useMemo(
-    () => framingFor(spots.flatMap((spot) => (spot.coords ? [spot.coords] : []))),
-    [spots],
-  );
-
-  const summary = [whenSummary(value), whatSummary(value)].filter(Boolean).join(" · ");
-  const heading = isDiscoverEmpty(value) || !summary ? t("search.panel.resultsAll") : summary;
-  const timeChosen = Boolean(value.months.length || value.from);
-  const loading = found.loading && !found.data;
-
-  return (
-    <div className="flex min-h-screen flex-col bg-page">
-      <ResultsHeader />
-      <main className="flex-1 pt-24">
-        {loading && (
-          <ResultsLayout frame={null} reserveMap head={<ResultHead heading={heading} />}>
-            <ResultsSkeleton />
-          </ResultsLayout>
-        )}
-        {!loading && found.error && !found.data && (
-          <div className="mx-auto w-full max-w-page px-4 pt-2 sm:px-8">
-            <ResultHead heading={heading} />
-            <div className="mt-8">
-              <ErrorBanner title={t("search.unavailable")} message={found.error} onRetry={found.reload} />
-            </div>
-          </div>
-        )}
-        {!loading && found.data && (
-          <ResultsLayout frame={frame} head={<ResultHead heading={heading} />}>
-            <p className="max-w-measure text-ui text-muted">
-              {timeChosen ? t("search.panel.resultsLede") : t("search.panel.resultsLedeYear")}
-            </p>
-            {spots.length === 0 ? (
-              <EmptyState message={t("search.panel.noResults")} />
-            ) : (
-              <section className="pt-2">
-                <h2 className="text-title font-semibold text-ink">{t("search.panel.resultsTitle")}</h2>
-                <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
-                  {spots.map((spot) => {
-                    const run = spot.slug ? runs.get(spot.slug) : undefined;
-                    return (
-                      <div key={spot.id}>
-                        <SpotCard spot={spot} live={liveData?.get(spot.id)} surface="discover" />
-                        {run && (
-                          <p className="mt-1 text-caption text-ink-soft">
-                            {t("search.panel.bestRun", { range: weekRunLabel(run) })}
-                          </p>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </section>
-            )}
-          </ResultsLayout>
-        )}
-      </main>
-      <Footer />
-    </div>
-  );
-}
-
-function PlaceResults() {
   const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
   const q = (params.get("q") ?? "").trim();

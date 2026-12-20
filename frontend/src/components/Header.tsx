@@ -19,11 +19,8 @@ const SearchPanel = lazy(() => import("./search/SearchPanel"));
  * only one, in the corner, on both.
  */
 export default function Header({
-  whereOnly = false,
   onResolve,
 }: {
-  /** Place-only search: the sheet drops "Wann?" and "Welche Sportart?". */
-  whereOnly?: boolean;
   /** When set, submitting hands the picked place back instead of navigating to
    *  the results page — the map moves its camera to it instead. */
   onResolve?: (selection: WhereSelection | null, text: string) => void;
@@ -49,7 +46,6 @@ export default function Header({
             open={mobileSearchOpen}
             onClose={() => setMobileSearchOpen(false)}
             returnFocusRef={mobileSearchTriggerRef}
-            whereOnly={whereOnly}
             onResolve={onResolve}
           />
         </Suspense>

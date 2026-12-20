@@ -93,7 +93,8 @@ test("hero search remains fully visible when opened after scrolling", async ({ p
   const panel = page.getByTestId("search-panel");
   await expect(panel).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Spot, Region, Land oder Ort" })).toBeFocused();
-  await expect(page.getByRole("tab", { name: "Spot suchen" })).toHaveAttribute("aria-selected", "true");
+  // One field, no tabs (Entdecken removed 2026-12-20).
+  await expect(panel.getByRole("tab")).toHaveCount(0);
 
   const viewport = page.viewportSize();
   expect(viewport).not.toBeNull();
@@ -124,7 +125,7 @@ test("mobile search closes on Escape and returns focus to its trigger", async ({
 
   const dialog = page.getByRole("dialog", { name: "Suche" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("tab", { name: "Spot suchen" })).toBeVisible();
+  await expect(dialog.getByRole("combobox", { name: "Spot, Region, Land oder Ort" })).toBeVisible();
 
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("search-panel-root")).toHaveCount(0);

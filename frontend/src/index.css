@@ -1031,34 +1031,3 @@ html { -webkit-tap-highlight-color: transparent; }
 @keyframes swd-mark-drop { from { transform: translateY(-14px); opacity: 0; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .swd-mark-tap { animation: none; } }
 
-/* The search panel's „Entdecken“ (components/search/SearchPanel.tsx). */
-.discover-range {
-  background: color-mix(in srgb, var(--sw-teal) 16%, transparent);
-}
-@media (max-width: 639px) {
-  /* Phones: one chip row per group, swiped sideways instead of wrapping, so
-     „Was?“ keeps its height and the panel fits the screen. */
-  .discover-chips {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin-inline: -0.875rem;
-    padding-inline: 0.875rem;
-  }
-  .discover-chips::-webkit-scrollbar {
-    display: none;
-  }
-}
-
-/* Landing search entry: 40 % down the hero, but raised on short screens so the
-   search panel (tabs + 476px desktop, ~560px phone) fits below it. From sm
-   never above 180px: LandingHeader starts its dock fade once the bar crosses
-   TRIGGER_Y + RANGE (84 + 96), and at rest the header must stay clear. */
-.landing-search-at {
-  top: clamp(96px, calc(100svh - 612px), 40svh);
-}
-@media (min-width: 640px) {
-  .landing-search-at {
-    top: clamp(180px, calc(100svh - 552px), 40svh);
-  }
-}

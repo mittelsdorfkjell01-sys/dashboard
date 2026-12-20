@@ -244,12 +244,12 @@ export default function Landing() {
 
         <div className="flex-1" />
 
-        {/* Search — at 40 % of the hero, raised on short screens just enough
-            that the search panel growing out of it fits below without
-            scrolling (`.landing-search-at`). On mobile it is the search entry
-            and docks into the header once scrolled (see LandingHeader). */}
-        <div className="landing-search-at absolute inset-x-0 flex justify-center px-4 sm:px-6">
-          <div id="landing-search" className="relative z-modal w-full max-w-content">
+        {/* Search — low in the hero on phones, vertically centred on larger
+            screens (restored 2026-12-20, as before the tabbed panel). On
+            mobile it is the search entry and docks into the header once
+            scrolled (see LandingHeader). */}
+        <div className="flex justify-center px-4 pb-32 sm:pointer-events-none sm:absolute sm:inset-0 sm:items-center sm:px-6 sm:pb-0">
+          <div id="landing-search" className="pointer-events-auto relative z-modal w-full max-w-content">
             <span data-landing-header-sentinel aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" />
             {/* Mobile pill; hidden (kept in layout) while the sheet is open. At
                 the header line it disappears at once and the header lupe fades

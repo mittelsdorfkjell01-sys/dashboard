@@ -13,12 +13,9 @@ const SearchPanel = lazy(() => import("./search/SearchPanel"));
  */
 export default function SearchBar({
   variant = "hero",
-  whereOnly = false,
   onResolve,
 }: {
   variant?: "hero" | "pill";
-  /** Place-only search (the map): the panel has no Entdecken tab. */
-  whereOnly?: boolean;
   /** When set, a pick is handed back instead of opening the results page. */
   onResolve?: (selection: WhereSelection | null, text: string) => void;
 }) {
@@ -75,7 +72,6 @@ export default function SearchBar({
             open={open}
             onClose={() => setOpen(false)}
             returnFocusRef={triggerRef}
-            whereOnly={whereOnly}
             onResolve={onResolve}
           />
         </Suspense>

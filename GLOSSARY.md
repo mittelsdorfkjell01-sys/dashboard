@@ -1,6 +1,6 @@
 # Surfwinddata Domain Language
 
-This glossary defines the product terms shared by the spot catalogue, forecasts, and trip-planning features.
+This glossary defines the product terms shared by the spot catalogue and forecasts.
 
 ## Places and catalogue
 
@@ -8,7 +8,7 @@ This glossary defines the product terms shared by the spot catalogue, forecasts,
 A geographic place where a person can practise a watersport. A Spot can be published or unpublished, and those states do not describe its editorial quality or the quality of its forecast.
 
 **Region**:
-A geographic area used to group Spots for discovery and trip planning.
+A geographic area used to group Spots in the catalogue and in search.
 
 **Spot submission**:
 A proposal from a community member to add or change a Spot. A submission is reviewed before it can become catalogue content.
