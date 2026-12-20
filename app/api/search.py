@@ -12,7 +12,6 @@ from app.account.deps import optional_account
 from app.api._http_cache import set_recommendation_cache
 from app.models import AppUser
 from app.scoring import Scorer
-from app.search import discover as discover_mod
 from app.search import service
 from app.search.deps import get_geocoder, get_scorer
 from app.search.geocode import Geocoder
@@ -216,76 +215,6 @@ def best_spots(
         )
     return service.best_spots_open_place(
         db=db, sport=sport, profile=profile, window=window, limit=limit
-    )
-
-
-def _csv(value: str | None, allowed: tuple[str, ...] | list[str], name: str) -> list[str]:
-    """Split a comma list and reject unknown keys (422), keeping the given order."""
-    if not value:
-        return []
-    out: list[str] = []
-    for part in (p.strip() for p in value.split(",")):
-        if not part:
-            continue
-        if part not in allowed:
-            raise HTTPException(
-                status_code=422, detail=f"Unknown {name} {part!r}; allowed: {list(allowed)}"
-            )
-        if part not in out:
-            out.append(part)
-    return out
-
-
-@router.get("/search/discover", tags=["open-axes"])
-def search_discover(
-    sports: str | None = Query(default=None, description="Comma list: kitesurf,windsurf,wing,surf"),
-    disciplines: str | None = Query(
-        default=None,
-        description="Comma list of sport:discipline, e.g. kitesurf:foil,windsurf:wave",
-    ),
-    levels: str | None = Query(default=None, description="Comma list: beginner,advanced,expert"),
-    waters: str | None = Query(default=None, description="Comma list: flach,chop,welle"),
-    months: str | None = Query(default=None, description="Comma list of months 1..12"),
-    weeks: str | None = Query(
-        default=None,
-        pattern=r"^([1-9]|[1-4][0-9]|5[0-2])-([1-9]|[1-4][0-9]|5[0-2])$",
-        description="Exact week range 'start-end' (wins over months)",
-    ),
-    stay: int | None = Query(
-        default=None, ge=1, le=discover_mod.MAX_STAY_WEEKS,
-        description="Stay length in weeks: rank by each spot's best consecutive run",
-    ),
-    limit: int = Query(default=24, ge=1, le=100),
-    db: Session = Depends(get_db),
-) -> dict:
-    """„Entdecken“: rank spots for a time of year and a kind of riding, no place."""
-    sport_list = _csv(sports, discover_mod.SEARCH_SPORTS, "sport")
-    known = [f"{s}:{d}" for s, ds in discover_mod.DISCIPLINES.items() for d in ds]
-    by_sport: dict[str, list[str]] = {}
-    for key in _csv(disciplines, known, "discipline"):
-        sport, discipline = key.split(":", 1)
-        if sport not in sport_list:
-            raise HTTPException(
-                status_code=422, detail=f"Discipline {key!r} needs its sport {sport!r}"
-            )
-        by_sport.setdefault(sport, []).append(discipline)
-    month_list: list[int] = []
-    for part in _csv(months, [str(m) for m in range(1, 13)], "month"):
-        month_list.append(int(part))
-    week_range = None
-    if weeks:
-        a, b = (int(x) for x in weeks.split("-"))
-        week_range = (a, b)
-    return discover_mod.discover(
-        db=db,
-        sports=sport_list,
-        disciplines=by_sport,
-        levels=_csv(levels, tuple(discover_mod.LEVEL_KEYS), "level"),
-        waters=_csv(waters, tuple(discover_mod.WATER_KEYS), "water"),
-        months=month_list,
-        week_range=week_range,
-        stay_weeks=stay,
-        limit=limit,
     )
 
 

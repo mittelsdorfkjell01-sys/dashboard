@@ -402,7 +402,6 @@ bestehende `SpotExplorer`-Ebene, nicht in eine neue Karte:
 ### 4.8 Konto · Saved
 
 Saved bekommt eine zweite Gruppe „Orte“ unter den Spots, gruppiert nach Spot.
-Das ist die Keimzelle für einen späteren Trip (Abschnitt 8).
 
 ### 4.9 Suche (Phase 3)
 
@@ -609,26 +608,6 @@ selbst schreibt, ist kein Community-Tipp, sondern ein Partner (Abschnitt 9).
 
 ---
 
-## 8. Das Rundum-Paket: Trips (Phase 4)
-
-Das Ziel „Rundum-Paket für den Spot“ entsteht, wenn die Teile zusammenkommen:
-
-```
-Spot (Saved)  +  Monat (Windmonate/best_months)  +  Basislager/Unterkunft (Saved)
-       └──────────── Trip „Fehmarn im Mai“ ────────────┘
-```
-
-- **Trip-Seite** im Konto: Titel, Zeitraum, gesparte Spots, gesparte Orte,
-  für den Zeitraum die Windmonate-Zeile je Spot („Im Mai meist 4–5 Bft“,
-  aus 5.3 der 8 Punkte), Entfernungen Ort ↔ Spots.
-- **Teilen** über `ShareButton` als Link (nur lesend). Für Surfgruppen, die
-  zusammen fahren.
-- Rückkopplung mit dem Spot-Wecker (Punkt 1 der 8 Punkte): Ein Trip kann die
-  Wecker seiner Spots für den Zeitraum gesammelt einschalten.
-- Kein Buchen, keine Preise. Der Trip ist ein Plan, kein Warenkorb.
-
----
-
 ## 9. Partner und Geld (Phase 5, Entscheidung offen)
 
 Lifestyle-Inhalte sind der naheliegendste Weg zu Einnahmen. Gerade deshalb
@@ -717,7 +696,7 @@ ersten Phasen.
 | **1 · Rund um den Spot** | `places`/`spot_places`, Import-Worker (Schatten → aktiv), `/spots/{id}/places`, Sheet „Alle Orte“, Ort-Sheet, Facilities-Notiz, Admin-Ausblenden; Redaktion kuratiert die Pilot-Spots mit eigenen Fotos | M | Jeder Pilot-Spot hat ein Umfeld und eine erste Auswahl |
 | **2 · Kuratierung** | Ort-Tipps mit Foto im Composer, „hilfreich“, Auswahlregel 3.1 als Wochenjob, Leitgeschichte + Geschichten, „So werden die Orte ausgewählt“, Merkmale mit Bestätigung, Ort vorschlagen/melden, Saved-Orte, teilbare Ort-URL | M | Die Auswahl pflegt sich selbst |
 | **3 · Region & Wege** | Routing-Matrix offline, Gehzeit/Fahrzeit, Basislager auf der Regionsseite, Suchfilter „Unterkunft in Gehweite“/„Van-Stellplatz“ | M–L | Das Feature, das nur surfwinddata kann |
-| **4 · Verknüpfung** | Orte-Ebene in `SpotExplorer`, Zweit-Pin im Luftbild, Flautentag-Link, Trips | M | Rundum-Paket |
+| **4 · Verknüpfung** | Orte-Ebene in `SpotExplorer`, Zweit-Pin im Luftbild, Flautentag-Link | M | Rundum-Paket |
 | **5 · Partner** | Verifizierte Betriebe, Affiliate-Links, Partner-Profile, `/methode`-Ergänzung, Datenschutz | L | Einnahmen ohne Vertrauensverlust |
 
 Abhängigkeiten: Phase 1 setzt nur die Probe voraus. Phase 2 nutzt die

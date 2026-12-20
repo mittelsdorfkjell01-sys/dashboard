@@ -36,7 +36,6 @@ The command is read-only.
 | Visit history | implemented | `frontend/src/pages/account/BesuchteSpots.tsx` |
 | User alerts | models only / incomplete flow | `app/models/watch.py`, `app/models/notification.py` |
 | Community submission and moderation | implemented; approval creates a draft | `app/api/community.py`, `app/admin/moderation.py` |
-| Stored multi-day trip | implemented after audit | `app/models/trip.py`, `app/account/trips.py`, `frontend/src/pages/account/Reiseplaner.tsx` |
 | Forecast verification | harness and gates exist; no current all-product pass | `app/weather/verification.py`, `app/weather/live_wind_verification.py` |
 
 ## Catalogue counts kept separate
@@ -127,7 +126,7 @@ climatology explanations do not depend on those gates.
 ## Implementation update — 2026-10-30
 
 - Migrations `0087`–`0093` add field-level content provenance, region content
-  review, manual trips, durable visits and fail-closed decision-support
+  review, durable visits and fail-closed decision-support
   evidence. They remain pending production migration at this snapshot.
 - The Supertubos repair is migration `0092`: exact UUID, slug and old-copy
   guards; a reviewed Turismo de Portugal description source; downgrade only

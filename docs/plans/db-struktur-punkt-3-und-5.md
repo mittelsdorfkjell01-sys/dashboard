@@ -12,7 +12,7 @@ Stand 18.12.2026 · Grundlage: Prod-Metadaten (nur Zeilenzahlen/Größen/Zeitste
 
 | Bereich | Tabellen | davon leer (nie beschrieben) | Größe |
 |---|---|---|---|
-| Produktkern (Spots, Regionen, Bilder, Inhalte, Konten, UGC, Trips, Gear, Admin) | ~50 | ~20 (normal: noch keine Nutzer) | ~12 MB |
+| Produktkern (Spots, Regionen, Bilder, Inhalte, Konten, UGC, Gear, Admin) | ~50 | ~20 (normal: noch keine Nutzer) | ~12 MB |
 | Forecast-Ausspielung (Snapshots, Jobs, Profile, Scoring, Klimatologie) | ~12 | ~3 | ~15 MB |
 | Wetterfelder (Karte Wind/Wellen) | 6 | 1 | ~20 MB |
 | **Forschung / Verifikation** (Stationen, Beobachtungen, Shadow-Studien, Live-Wind-Holdouts, Sektor-Builds, Geodaten, Exact-Model, V3-Klimatologie) | **~45** | **~30** | **~49 MB** |

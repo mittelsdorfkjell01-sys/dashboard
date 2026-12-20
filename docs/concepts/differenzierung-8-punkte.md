@@ -15,7 +15,7 @@ ein Produkt- und UI-Konzept, keine Implementierung. Es gilt nur für die
 
 Rohdaten (Modelle, Karten, Messstationen) gewinnen wir nicht gegen Windy oder
 Windfinder. Wir gewinnen auf der Ebene darüber: Spotwissen, Einordnung,
-Reiseplanung, Ruhe.
+Ruhe.
 
 ### 0.2 Designregeln für alle acht Punkte
 
@@ -413,56 +413,6 @@ die bestehende Moderation. Der wöchentliche Link-Check aus 4.3 Schritt 5 gilt
 auch für sie.
 
 **Startumfang:** deutsche Nord- und Ostseeküste, danach Europa über Natura 2000 und OSM.
-
----
-
-## 5. Reiseplanung: „Wo geht es wann?“
-
-**Problem:** Niemand beantwortet gut, wohin man im März fahren sollte.
-**Bestand:** Windmonate (Klimatologie), `best_months`, WANN-Achse in der Suche,
-Landing-Reihe „Topspots in der nächsten Zeit“.
-
-Die Bausteine sind da, sie sind nur nicht als Reise-Erlebnis verbunden. Alles
-in diesem Abschnitt wird **automatisch** aus der Klimatologie berechnet;
-redaktionelle Pflege ist nicht nötig. `best_months` wird nach jedem
-Klimatologie-Lauf neu berechnet (`aggregate_spot_best_months`), Regionsbänder
-aggregieren automatisch, die Monatszeile der Landing startet immer beim
-nächsten Monat.
-
-### 5.1 Monatsband auf Spot und Region
-
-Im Info-Tab ersetzt ein kleines **Monatsband** die heutige Textzeile „Beste Saison“
-in `SpotMetaGrid`:
-
-```
-SAISON
-J  F  M  A  M  J  J  A  S  O  N  D
-·  ·  ▪  ▪  ▪  ▪  ▪  ·  ▪  ▪  ·  ·
-                       → Windmonate
-```
-
-- Zwölf Kästchen, gefüllte = beste Monate (`best_months`). Kein Farbverlauf, kein Prozent.
-- Tap führt in den Daten-Tab zum Windmonate-Modul.
-- Gleiches Band auf `RegionTile` und der Regionsseite (aggregiert).
-
-### 5.2 Monatssuche als Einstieg
-
-Auf der Landing unter der Suche eine leise Zeile mit Monatsnamen, horizontal scrollbar:
-
-```
-WOHIN IM …
-Nov   Dez   Jan   Feb   Mär   Apr   →
-```
-
-Tap auf einen Monat führt auf `/search` mit gesetzter WANN-Achse. Kein neuer
-Screen nötig, nur ein neuer, schnellerer Einstieg. Vor dem Bau prüfen, ob die
-Ergebnisseite bei reiner WANN-Suche über die Klimatologie rankt (wie die Surface
-`season`); falls nicht, dort angleichen.
-
-### 5.3 Reise-Kontext in der Ergebnisliste
-
-Bei aktiver WANN-Suche zeigt `SpotCard` statt der Live-Windzahl die Zeile
-„Im März meist 4–5 Bft“ (Median aus Klimatologie). Fakt, kein Score.
 
 ---
 

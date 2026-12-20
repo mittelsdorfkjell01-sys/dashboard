@@ -33,7 +33,6 @@ Daraus folgen drei Regeln:
 | Burger-Menü | Große Zeilen: Profil, Mein Setup, Gespeicherte Spots, Einstellungen. Die ersten drei gibt es nur angemeldet; ein Gast sieht stattdessen „Anmelden“. Kleine Links: Kontakt, Daten & Fragen, Fehler melden. Unten eine Foto-Kachel „Spot vorschlagen“, die einen Gast über die Anmeldung führt. | `frontend/src/components/AccountMenu.tsx` |
 | Mein Setup | Eine Seite für Gewicht, Level, Stil, Reiseart **und** Quiver (Ausrüstung) je Sportart | `pages/account/MeinSetup.tsx`, `QuiverEditor.tsx` |
 | Gespeicherte Spots | Nur mit Konto (`/account/favorites`). Im Code und in Texten heißt es teils noch „Favoriten“. | `pages/account/Favoriten.tsx` |
-| Reiseplaner | Nur mit Konto; auch die Spotsuche darin (`/account/trips/spots`) verlangt eine Anmeldung. Nicht im Menü, nur über das Profil erreichbar. | `pages/account/Reiseplaner.tsx` |
 | Ausrüstung (Daten) | `gear_items` mit **genau einer** Sportart pro Teil (`sport`), Art (`kind`), Größe, Boardtyp, optional ein Katalogeintrag | `app/models/rider.py` |
 | Gerätekatalog | Marken, Produkte, Versionen, Größen- und Farbvarianten | `app/models/gear.py` |
 | Impressum, Datenschutz | Nur im Footer | `components/Footer.tsx` |
@@ -47,8 +46,7 @@ Daraus folgen drei Regeln:
 **Große Zeilen**
 1. Anmelden
 2. Gespeicherte Spots
-3. Reiseplaner
-4. Einstellungen
+3. Einstellungen
 
 ### 2.2 Angemeldet
 
@@ -56,8 +54,7 @@ Daraus folgen drei Regeln:
 1. Profil
 2. Ausrüstung *(ersetzt „Mein Setup“)*
 3. Gespeicherte Spots
-4. Reiseplaner
-5. Einstellungen
+4. Einstellungen
 
 ### 2.3 Fuß des Menüs (in beiden Zuständen gleich)
 
@@ -126,43 +123,6 @@ können vorerst bleiben.
   `POST /account/favorites/merge` mit der Liste auf. Dieser Endpunkt ist idempotent.
 - Die Seite „Gespeicherte Spots“ liest für Gäste aus dem Browser und braucht
   dafür einen öffentlichen Endpunkt, der Namen und Bilder zu einer Liste von IDs liefert.
-
----
-
-## 4. Reiseplaner als Gast
-
-### 4.1 Verhalten
-
-- Ohne Konto: Reise anlegen, Spots suchen und hinzufügen, Tage planen, Packliste.
-  Alles läuft im Browser.
-- **„Speichern“** ist der Moment, in dem die Anmeldung kommt. Der Entwurf
-  überlebt die Anmeldung und wird danach als Reise im Konto angelegt.
-- **„Teilen“ und „Kopieren“** brauchen ein Konto. Die Buttons sind für Gäste
-  sichtbar und führen zur Anmeldung, weil sie zum Speichern gehören.
-
-### 4.2 Das Problem mit der Bestätigungsmail
-
-Eine neue Registrierung bestätigt man per Link in der Mail. Dieser Link öffnet
-sich oft in einem **anderen Browser**, etwa der Mail-App auf dem Handy. Dort gibt
-es den Entwurf aus `localStorage` nicht.
-
-Lösung in zwei Stufen:
-
-1. **Server-Entwurf:** Beim Tippen auf „Speichern“ legt der Client den Entwurf
-   als anonymen Entwurf auf dem Server ab. Der Entwurf bekommt eine zufällige ID,
-   läuft nach 7 Tagen ab und wird mit der Registrierung verknüpft. Nach der
-   Bestätigung, egal in welchem Browser, wird er dem neuen Konto zugeordnet.
-2. **Google und Apple vorne:** Bei diesen beiden Anmeldungen bleibt man im selben
-   Browser. Wir zeigen sie im Anmeldedialog an erster Stelle.
-
-### 4.3 Technik
-
-- `GET /account/trips/spots` wird öffentlich. Die Spotsuche braucht kein Konto,
-  denn sie liefert nur veröffentlichte Spots.
-- Neuer Speicher `lib/guestTrip.ts` für **einen** Entwurf. Mehrere Gast-Reisen
-  sind nicht nötig.
-- Neu: `POST /trip-drafts`, liefert eine Entwurfs-ID. Außerdem
-  `POST /account/trips/claim-draft` nach der Anmeldung.
 
 ---
 
@@ -266,7 +226,7 @@ Jeder Schritt ist für sich nutzbar und kann einzeln live gehen.
 
 1. **Klickbare Handy-Vorschau** (Artifact) von Menü, Gespeicherte Spots als Gast,
    Ausrüstung hinzufügen und Profil. Gebaut wird erst nach der Freigabe.
-2. **Menü:** neue Zeilen je Zustand, Reiseplaner hinein, Impressum und
+2. **Menü:** neue Zeilen je Zustand, Impressum und
    Datenschutz in die kleinen Links, die Kachel angepasst, „Favoriten“ umbenannt,
    „Spot vorschlagen“ ohne Konto (Endpunkt öffentlich, Honeypot, Rate-Limit).
 3. **Gespeicherte Spots als Gast**, mit Zusammenführung beim Anmelden.
@@ -275,7 +235,6 @@ Jeder Schritt ist für sich nutzbar und kann einzeln live gehen.
 5. **Ausrüstung neu:** Migration (mehrere Sportarten, einheitliche Schlüssel,
    neue Arten, Freitext), dann der neue Ablauf „Ausrüstung hinzufügen“ und die
    gruppierte Liste.
-6. **Reiseplaner als Gast**, mit Server-Entwurf und Übernahme nach der Anmeldung.
 
 Für jeden Schritt gilt: alle Texte in i18n (de und en), die Regeln aus
 `DESIGN.md`, Unit-Tests für die Speicher und die Zusammenführung, und ein

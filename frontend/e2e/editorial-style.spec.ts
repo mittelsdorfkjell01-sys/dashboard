@@ -212,12 +212,11 @@ test("search is the filled-action exception and loads regions on demand", async 
   expect(regionCalls).toBe(0);
   await heroSearch.click();
 
-  const submit = page.getByRole("button", { name: "Suchen", exact: true });
+  // Submitting is a bare lupe (2026-12-20), no filled "Suchen" button.
+  const submit = page.getByTestId("search-panel").getByRole("button", { name: "Suchen", exact: true });
   await expect(submit).toBeVisible();
-  const submitBackground = await submit.evaluate(
-    (node) => getComputedStyle(node).backgroundColor,
-  );
-  expect(submitBackground).not.toBe("rgba(0, 0, 0, 0)");
+  await expect(submit.locator("svg")).toHaveCount(1);
+  await expect(submit).not.toHaveText(/\S/);
 
   await expect.poll(() => regionCalls).toBe(1);
   await page.keyboard.press("Escape");

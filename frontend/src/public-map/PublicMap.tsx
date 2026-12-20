@@ -897,7 +897,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       {!spotsOnly && <ModeSwitch mode={mode} onMode={setMode} modes={weatherOnly ? ["wind", "waves"] : undefined} />}
 
       <div className="swd-pm-glyphs">
-        {!embedded && <div className="swd-pm-search"><Header whereOnly onResolve={resolvePlace} /></div>}
+        {!embedded && <div className="swd-pm-search"><Header onResolve={resolvePlace} /></div>}
         <button type="button" className="swd-pm-glyph" aria-label={t("map.myLocation")} aria-pressed={Boolean(user)} onClick={locate}>
           <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
         </button>
