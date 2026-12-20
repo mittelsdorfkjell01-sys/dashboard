@@ -194,7 +194,7 @@ test("dark theme turns the panels dark but keeps the map's mid tone", async ({ p
 
 test("the mode pill keeps one width and switching modes adds no history", async ({ page }) => {
   await open(page, "mode=spots&lat=54&lon=10&z=7", true);
-  const pill = page.locator(".swd-pm-modeswitch");
+  const pill = page.locator(".swd-island-toggle");
   const widths: number[] = [];
   const length = await page.evaluate(() => history.length);
   for (const name of ["Wind", "Wellen", "Spots"]) {
@@ -250,13 +250,17 @@ test("Ebenen switches Karte and Luftbild and turns either into a globe", async (
   const errors = await open(page, "mode=spots&lat=54&lon=10&z=7");
   const main = page.locator("main.swd-pm");
   // The ground choice is there on the spot map too, not only for the weather.
+  // Since 2026-12-20 the layer field grows out of the island's layer button,
+  // exactly as wide as the island.
   await page.getByRole("button", { name: "Ebenen" }).click();
-  const ground = page.getByRole("group", { name: "Grundkarte" });
+  const ground = page.getByRole("group", { name: "Ebenen" });
   await expect(ground.getByRole("button", { name: "Karte" })).toHaveAttribute("aria-pressed", "true");
   await expect(main).toHaveClass(/is-ground-map/);
+  await expect.poll(async () => Math.round((await ground.boundingBox())!.width))
+    .toBe(Math.round((await page.getByRole("toolbar", { name: "Kartensteuerung" }).boundingBox())!.width));
   await ground.getByRole("button", { name: "Luftbild" }).click();
   await expect(main).toHaveClass(/is-ground-satellite/);
-  await expect(page.locator(".swd-pm-pop")).toContainText("Esri");
+  await expect(ground).toContainText("Esri");
   await page.getByRole("checkbox", { name: "Globus" }).check({ force: true });
   await expect(main).toHaveClass(/is-globe/);
   await expect.poll(() => page.evaluate(() => Number(new URL(location.href).searchParams.get("z")))).toBeLessThan(4);

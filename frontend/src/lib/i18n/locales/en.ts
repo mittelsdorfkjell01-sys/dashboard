@@ -701,6 +701,7 @@ export const en = {
     unavailable: "Image not available",
   },
   locator: {
+    nearbyPlaces: "Places nearby",
     close: "Close",
     openIn: "Open in {{app}}",
     fee: "paid",
@@ -1048,6 +1049,7 @@ export const en = {
     back: "Back",
     myLocation: "My location",
     layers: "Layers",
+    controls: "Map controls",
     baseMap: "Base map",
     mapGround: "Map",
     satellite: "Aerial",
