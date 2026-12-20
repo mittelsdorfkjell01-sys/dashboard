@@ -13,8 +13,6 @@ EXPECTED_TABLES = {
     "scoring_params",
     "spot_audit",
     "spot_content_sources",
-    "trips",
-    "trip_stops",
     "spot_visits",
     "decision_support_gates",
     "required_fields",
@@ -77,6 +75,7 @@ def test_all_tables_created(db):
         for table in inspector.get_table_names(schema=schema)
     }
     assert EXPECTED_TABLES.issubset(tables)
+    assert tables.isdisjoint({"trips", "trip_stops"})
 
 
 def test_content_governance_schema_matches_review_contract(db):
@@ -102,7 +101,7 @@ def test_content_governance_schema_matches_review_contract(db):
     assert "uq_spot_content_sources_field_url" in unique_constraints
 
 
-def test_region_content_and_trip_planner_schema(db):
+def test_region_content_visits_and_decision_gate_schema(db):
     inspector = inspect(db.get_bind())
     region_columns = {column["name"] for column in inspector.get_columns("regions")}
     assert {
@@ -110,14 +109,6 @@ def test_region_content_and_trip_planner_schema(db):
         "content_reviewed_at", "content_reviewed_by",
     } <= region_columns
 
-    trip_columns = {column["name"] for column in inspector.get_columns("trips")}
-    assert {"days", "share_token", "share_notes"} <= trip_columns
-    trip_stop_columns = {column["name"] for column in inspector.get_columns("trip_stops")}
-    assert {"role", "spot_updated_at"} <= trip_stop_columns
-    trip_columns = {column["name"] for column in inspector.get_columns("trips")}
-    assert {"app_user_id", "title", "start_date", "end_date", "checklist", "status"} <= trip_columns
-    stop_columns = {column["name"] for column in inspector.get_columns("trip_stops")}
-    assert {"trip_id", "spot_id", "spot_name", "position", "planned_date", "notes"} <= stop_columns
     visit_columns = {column["name"] for column in inspector.get_columns("spot_visits")}
     assert {"app_user_id", "spot_id", "visited_at", "outcome", "notes"} <= visit_columns
     gate_columns = {column["name"] for column in inspector.get_columns("decision_support_gates")}

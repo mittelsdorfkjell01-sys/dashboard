@@ -40,7 +40,6 @@ const FEATURES: { key: TranslationKey; to: string; keywords?: TranslationKey }[]
   { key: "accountNav.setup", to: "/konto/setup", keywords: "menu.search.keywords.setup" },
   { key: "accountNav.saved", to: "/konto/favoriten", keywords: "menu.search.keywords.saved" },
   { key: "accountNav.visited", to: "/konto/besucht" },
-  { key: "accountNav.trips", to: "/konto/reisen", keywords: "menu.search.keywords.trips" },
   { key: "accountNav.addSpots", to: "/konto/spots", keywords: "menu.search.keywords.addSpots" },
   { key: "accountNav.settings", to: "/konto/einstellungen", keywords: "menu.search.keywords.settings" },
   { key: "menu.search.map", to: "/map", keywords: "menu.search.keywords.map" },

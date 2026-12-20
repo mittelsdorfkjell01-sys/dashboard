@@ -107,7 +107,7 @@ test.describe("phone", () => {
     await expect(sheet.getByRole("heading", { name: "Lena Kraus" })).toBeVisible();
     // Visited spots live in the profile now.
     await expect(sheet.getByRole("heading", { name: "Besuchte Spots" })).toBeVisible();
-    await expect(sheet.getByRole("link", { name: "Reiseplaner" })).toHaveAttribute("href", "/konto/reisen");
+    await expect(sheet.getByRole("link", { name: "Reiseplaner" })).toHaveCount(0);
     await expect(page).toHaveURL(/\/$/);
 
     await sheet.getByRole("button", { name: "Menü" }).click();
@@ -131,8 +131,8 @@ test.describe("phone", () => {
     // A link inside a page leaves the menu.
     await sheet.getByRole("button", { name: "Menü" }).click();
     await sheet.getByRole("button", { name: "Profil" }).click();
-    await sheet.getByRole("link", { name: "Reiseplaner" }).click();
-    await expect(page).toHaveURL(/\/konto\/reisen$/);
+    await sheet.locator('a[href="/konto/besucht"]').first().click();
+    await expect(page).toHaveURL(/\/konto\/besucht$/);
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
