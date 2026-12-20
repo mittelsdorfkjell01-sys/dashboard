@@ -1,5 +1,5 @@
 import { viewAround, viewTileUrls } from "../public-map/tileWarmup";
-import { DEM_URL, VECTOR_TILEJSON_URL } from "./mapTileSources";
+import { RELIEF_URL, VECTOR_TILEJSON_URL } from "./mapTileSources";
 
 /**
  * Warming the maps a spot page leads to (2026-12-03, "wenn man einen Spot
@@ -46,11 +46,12 @@ export function spotMapTileUrls(vector: string | null, lng: number, lat: number,
   // Same source limits as the styles (else the warmed addresses would not be
   // the ones asked for). The Lage map opens on Luftbild since 2026-12-12: it
   // asks for the vector names but no heights; its imagery is Esri's and is
-  // never fetched ahead. /map's heights reach z12.
+  // never fetched ahead. /map's relief (Mapterhorn, 512 px) reaches z11;
+  // its depth tint is already faded out at the zoom it opens on.
   const urls = [
     ...(vector ? viewTileUrls(vector, locator, { tileSize: 512, maxzoom: 14 }) : []),
     ...(vector ? viewTileUrls(vector, weather, { tileSize: 512, maxzoom: 14 }) : []),
-    ...viewTileUrls(DEM_URL, weather, { tileSize: 256, maxzoom: 12 }),
+    ...viewTileUrls(RELIEF_URL, weather, { tileSize: 512, maxzoom: 11 }),
   ];
   return [...new Set(urls)];
 }

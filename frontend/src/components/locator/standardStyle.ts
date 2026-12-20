@@ -1,11 +1,12 @@
 import type { ExpressionSpecification, LayerSpecification, SkySpecification, StyleSpecification } from "maplibre-gl";
 import type { Theme } from "../../lib/theme";
-import { DEM_URL, GLYPHS_URL, IMAGERY_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../../lib/mapTileSources";
+import { DEPTH_LAYER_MAXZOOM, DEPTH_MAXZOOM, DEPTH_URL, GLYPHS_URL, IMAGERY_URL, RELIEF_MAXZOOM, RELIEF_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../../lib/mapTileSources";
 
 /**
  * The spot map's ground, the same look as /map. Dark mode keeps "Schiefer
  * und Sand" (2026-11-28): sand-grey land with a soft relief, a sea that
- * deepens from pale shallows to slate blue (Mapzen terrain tiles), muted
+ * deepens from pale shallows to slate blue (relief from Mapterhorn, depths
+ * from the Mapzen terrain tiles — lib/mapTileSources), muted
  * streets and dark names. Light mode has its own "Papier" ground since
  * 2026-12-07 (owner's pick from five drafts): the mid tone sat as a dark
  * block on the white page, so land goes near-white and warm, streets white
@@ -157,6 +158,8 @@ function satelliteStyle(): StyleSpecification {
     glyphs: GLYPHS_URL,
     sources: {
       base: { type: "vector", url: TILES_URL },
+      // Through `imagery://` (lib/imageryProtocol): where Esri has no z19
+      // (or z18) image, the coarser one fills in instead of a grey tile.
       imagery: { type: "raster", tiles: [IMAGERY_URL], tileSize: 256, maxzoom: 19 },
     },
     layers: [
@@ -195,14 +198,15 @@ function groundStyle(theme: Theme): StyleSpecification {
     glyphs: GLYPHS_URL,
     sources: {
       base: { type: "vector", url: TILES_URL },
-      dem: { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", maxzoom: 15 },
+      relief: { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: RELIEF_MAXZOOM },
+      depth: { type: "raster-dem", tiles: [DEPTH_URL], tileSize: 256, encoding: "terrarium", maxzoom: DEPTH_MAXZOOM },
     },
     layers: [
       { id: "land", type: "background", paint: { "background-color": C.land } },
       // Relief first, so land fills and water lie over it: it shapes the land
       // and stays out of the sea.
       {
-        id: "relief", type: "hillshade", source: "dem",
+        id: "relief", type: "hillshade", source: "relief",
         paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": C.relief.shadow, "hillshade-highlight-color": C.relief.highlight, "hillshade-accent-color": "rgba(0,0,0,0)" },
       },
       {
@@ -232,7 +236,7 @@ function groundStyle(theme: Theme): StyleSpecification {
         paint: { "fill-color": C.park, "fill-opacity": 0.7 },
       },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": C.water } },
-      { id: "sea-depth", type: "color-relief", source: "dem", paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
+      { id: "sea-depth", type: "color-relief", source: "depth", maxzoom: DEPTH_LAYER_MAXZOOM, paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
       {
         id: "waterway", type: "line", source: "base", "source-layer": "waterway",
         paint: { "line-color": C.waterLine, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 16, 2.5] },

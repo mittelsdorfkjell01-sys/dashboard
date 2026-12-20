@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
+import "../lib/imageryProtocol";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import Header from "../components/Header";
@@ -344,7 +345,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     resize.observe(groundRef.current);
     // Coarser ground and relief tiles are fetched ahead while the map idles,
     // so zooming out finds them in the cache (2026-12-02).
-    const stopWarming = warmCoarserTiles(ground, ["base", "dem", "imagery"], allowsPrefetch);
+    const stopWarming = warmCoarserTiles(ground, ["base", "dem", "depth", "imagery"], allowsPrefetch);
     return () => {
       stopWarming();
       stopSpotImages();

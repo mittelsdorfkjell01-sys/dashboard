@@ -201,8 +201,9 @@ function PrivacyDe({ controller }: { controller: Controller }) {
                 <li>E-Mail-Versand: der konfigurierte SMTP-Dienstleister.</li>
                 <li>
                   Karten: Kartenkacheln und Schriften von OpenFreeMap, CARTO, Esri/ArcGIS und MapTiler
-                  auf Basis von OpenStreetMap-Daten; Höhen und Meerestiefen für Gelände und Globus aus den
-                  Mapzen Terrain Tiles, abgerufen von Amazon Web Services (Amazon S3).
+                  auf Basis von OpenStreetMap-Daten; Höhen für das Gelände von Mapterhorn, ausgeliefert über
+                  Cloudflare; Meerestiefen aus den Mapzen Terrain Tiles, abgerufen von Amazon Web Services
+                  (Amazon S3).
                 </li>
                 <li>
                   Orte in der Nähe eines Spots (Cafés, Parkplätze u. a.): OpenStreetMap über einen
@@ -406,8 +407,8 @@ function PrivacyEn({ controller }: { controller: Controller }) {
           <li>Email delivery: the configured SMTP provider.</li>
           <li>
             Maps: map tiles and fonts from OpenFreeMap, CARTO, Esri/ArcGIS and MapTiler based on
-            OpenStreetMap data; elevation and ocean depth for terrain and globe from the Mapzen Terrain
-            Tiles, retrieved from Amazon Web Services (Amazon S3).
+            OpenStreetMap data; elevation for the terrain from Mapterhorn, delivered via Cloudflare; ocean
+            depth from the Mapzen Terrain Tiles, retrieved from Amazon Web Services (Amazon S3).
           </li>
           <li>
             Places near a spot (cafés, car parks and so on): OpenStreetMap via an Overpass service,

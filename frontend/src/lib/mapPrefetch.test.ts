@@ -1,15 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { spotMapTileUrls } from "./mapPrefetch";
-import { DEM_URL } from "./mapTileSources";
+import { RELIEF_URL } from "./mapTileSources";
 
 describe("spotMapTileUrls", () => {
   const vector = "https://tiles.openfreemap.org/planet/20261201/{z}/{x}/{y}.pbf";
   const urls = spotMapTileUrls(vector, 10, 54, { width: 390, height: 844 });
   const zooms = (prefix: string) => new Set(urls.filter((url) => url.startsWith(prefix)).map((url) => Number(url.slice(prefix.length).split("/")[0])));
 
-  it("warms what both maps open on: Lage on Luftbild (names z14 for canvas 14, no heights) and /map (z10, heights z11)", () => {
+  it("warms what both maps open on: Lage on Luftbild (names z14 for canvas 14, no heights) and /map (z10, relief z10)", () => {
     expect(zooms("https://tiles.openfreemap.org/planet/20261201/")).toEqual(new Set([14, 10]));
-    expect(zooms(DEM_URL.split("{z}")[0])).toEqual(new Set([11]));
+    expect(zooms(RELIEF_URL.split("{z}")[0])).toEqual(new Set([10]));
     expect(urls.some((url) => url.includes("arcgisonline"))).toBe(false);
   });
 
@@ -21,6 +21,6 @@ describe("spotMapTileUrls", () => {
   it("without the vector index it still warms the heights", () => {
     const heights = spotMapTileUrls(null, 10, 54, { width: 390, height: 844 });
     expect(heights.length).toBeGreaterThan(0);
-    expect(heights.every((url) => url.startsWith(DEM_URL.split("{z}")[0]))).toBe(true);
+    expect(heights.every((url) => url.startsWith(RELIEF_URL.split("{z}")[0]))).toBe(true);
   });
 });

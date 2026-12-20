@@ -1,7 +1,7 @@
 import { LngLat } from "maplibre-gl";
 import type { ExpressionSpecification, LayerSpecification, Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import type { Theme } from "../lib/theme";
-import { DEM_URL, GLYPHS_URL, IMAGERY_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../lib/mapTileSources";
+import { DEPTH_LAYER_MAXZOOM, DEPTH_MAXZOOM, DEPTH_URL, GLYPHS_URL, IMAGERY_URL, RELIEF_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../lib/mapTileSources";
 
 /**
  * The ground of the public map.
@@ -9,7 +9,7 @@ import { DEM_URL, GLYPHS_URL, IMAGERY_URL, VECTOR_TILEJSON_URL as TILES_URL } fr
  * Dark mode: "Schiefer und Sand" (2026-11-28, "Tiefenkarte Mittelton,
  * Variante 1"): warm sand-grey land with a soft relief, a sea that deepens
  * from pale shallows to slate blue (real depth from the Mapzen terrain
- * tiles). Light mode: "Papier" (2026-12-07, owner's pick from five drafts):
+ * tiles; relief from Mapterhorn since 2026-12-20). Light mode: "Papier" (2026-12-07, owner's pick from five drafts):
  * the mid tone sat as a dark block on the white page, so land goes
  * near-white and warm and the sea pale. From 2026-11-28 to 12-07 the mid tone
  * served both themes; before, one light and one dark ground (2026-11-20/21).
@@ -119,14 +119,17 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }, 
       { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": "rgba(255,255,255,0.5)", "line-width": 0.8, "line-dasharray": [3, 2] } },
     );
   } else {
-    sources.dem = { type: "raster-dem", tiles: [DEM_URL], tileSize: 256, encoding: "terrarium", maxzoom: 12 };
+    // Relief from Mapterhorn (fast, 512 px; z11 = the old z12 of 256 px),
+    // the depth tint from the Mapzen tiles, coarse and only out to zoom 10.
+    sources.dem = { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: 11 };
+    sources.depth = { type: "raster-dem", tiles: [DEPTH_URL], tileSize: 256, encoding: "terrarium", maxzoom: DEPTH_MAXZOOM };
     layers.push(
       { id: "land", type: "background", paint: { "background-color": G.land } },
       // Relief under the water fill, so it shapes the land only.
       { id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": relief.shadow, "hillshade-highlight-color": relief.highlight, "hillshade-accent-color": "rgba(0,0,0,0)" } },
       { id: "green", type: "fill", source: "base", "source-layer": "landcover", filter: classIn("wood", "forest"), paint: { "fill-color": G.wood, "fill-opacity": 0.6 } },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": G.water } },
-      { id: "depth", type: "color-relief", source: "dem", paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
+      { id: "depth", type: "color-relief", source: "depth", maxzoom: DEPTH_LAYER_MAXZOOM, paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
       { id: "coast", type: "line", source: "base", "source-layer": "water", paint: { "line-color": G.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 1] } },
       { id: "road", type: "line", source: "base", "source-layer": "transportation", minzoom: 8, filter: classIn("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": G.road, "line-width": roadWidth(0.6, 8) } },
       { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": G.border, "line-width": 0.8, "line-dasharray": [3, 2] } },

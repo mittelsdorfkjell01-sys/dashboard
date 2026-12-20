@@ -17,7 +17,7 @@ export default function LeafletAttributionDisclosure({
   heights = false,
 }: {
   source: AttributionSource;
-  /** The map shades terrain or sea depth from the Mapzen terrain tiles. */
+  /** The map shades terrain (Mapterhorn) and sea depth (Mapzen terrain tiles). */
   heights?: boolean;
   tone?: "light" | "overlay";
   /** Extra class on the outer dock — lets a map move the glyph out of the way
@@ -90,6 +90,10 @@ export default function LeafletAttributionDisclosure({
           {heights && (
             <>
               {t("ui.heights")}
+              <a className="underline underline-offset-2" href="https://mapterhorn.com/attribution" target="_blank" rel="noreferrer">
+                {"Mapterhorn"}
+              </a>
+              {t("ui.depths")}
               <a className="underline underline-offset-2" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">
                 {"Mapzen Terrain Tiles"}
               </a>
