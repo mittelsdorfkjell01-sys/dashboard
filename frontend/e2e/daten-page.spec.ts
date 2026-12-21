@@ -1029,7 +1029,7 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   await expect(windMonths).toBeVisible();
   await expect(windMonths).toHaveAttribute("href", /\/daten#windmonate$/);
   await expect(windMonths.getByText(/Anteil Stunden mit 15–20 kn/)).toBeVisible();
-  // Facilities (2026-12-19): beside Lage, over the comments; the two
+  // Facilities (2026-12-20): in the profile column under Windmonate; the two
   // unchecked ones (toilet, changing room) share one "Keine Angaben" row.
   const facilityTable = grid.getByRole("table", { name: "Ausstattung am Spot" });
   await expect(facilityTable.getByRole("row")).toHaveCount(6);
@@ -1037,10 +1037,13 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   await expect(facilityTable.getByText("Unbekannt", { exact: true })).toHaveCount(0);
   const [monthsBox, tableBox] = await Promise.all([windMonths.boundingBox(), facilityTable.boundingBox()]);
   expect(roseBox!.y + roseBox!.height).toBeLessThanOrEqual(monthsBox!.y);
-  // The profile column is as tall as the gallery: Windmonate end on its lower
-  // edge, the rose tile takes the height left over — the whole rose.
-  expect(Math.abs(monthsBox!.y + monthsBox!.height - galleryBottom)).toBeLessThanOrEqual(2);
-  expect(tableBox!.y).toBeGreaterThan(galleryBottom);
+  expect(monthsBox!.y + monthsBox!.height).toBeLessThanOrEqual(tableBox!.y);
+  // The profile column is as tall as the gallery: the facilities end on its
+  // lower edge, the rose takes the height left over as a square — the map
+  // only as large as the rose.
+  expect(Math.abs(tableBox!.y + tableBox!.height - galleryBottom)).toBeLessThanOrEqual(2);
+  expect(Math.abs(roseBox!.width - roseBox!.height)).toBeLessThanOrEqual(1);
+  expect(roseBox!.x + roseBox!.width).toBeLessThanOrEqual(monthsBox!.x + monthsBox!.width + 1);
   // The rose is never cut off: its frame ends inside the swipe track.
   const [roseFrame, roseTrack] = await Promise.all([
     rose.locator("svg[viewBox]").first().boundingBox(),
