@@ -37,7 +37,7 @@ export default function MobileSearchTrigger({
       onClick={(event) => onClick(event.currentTarget)}
       className={compact
         ? "flex min-h-11 w-full items-center justify-center gap-2.5 rounded-card border border-line bg-surface px-4 py-2.5 text-ink shadow-float transition-transform active:scale-[0.99] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-        : "hero-glass flex h-12 w-full items-center gap-2.5 rounded-full py-1.5 pl-5 pr-1.5 text-left transition-transform active:scale-[0.99] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"}
+        : "hero-glass flex h-12 w-full items-center gap-2.5 rounded-full py-1.5 pl-5 pr-1.5 text-left transition-transform active:scale-[0.99] focus:outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"}
     >
       {compact ? (
         <>
