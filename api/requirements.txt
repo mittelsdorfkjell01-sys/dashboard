@@ -8,16 +8,16 @@
 #   - pytest   -> excluded (tests don't run in the function).
 # Keep this in sync with the runtime imports of app/ (minus the above).
 
-fastapi==0.167.0
+fastapi==0.168.3
 sqlalchemy==2.1.10
 geoalchemy2==0.21.0
 psycopg[binary]==3.3.10
 pydantic==2.14.4
 pydantic-settings==2.16.4
-redis==8.2.0
+redis==8.2.1
 shapely==2.2.0
 httpx==0.29.0
-python-multipart==0.0.34
+python-multipart==0.0.36
 pillow==13.0.0
 pillow-avif-plugin==1.6.0
 bcrypt==5.1.0
