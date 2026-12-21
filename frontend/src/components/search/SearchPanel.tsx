@@ -14,6 +14,7 @@ import { t } from "i18next";
 import { CloseIcon, SearchIcon } from "../../lib/icons";
 import { useRegions, useSpots } from "../../lib/hooks";
 import { addRecent, getRecent } from "../../lib/recentSearches";
+import { searchExamples } from "../../lib/searchExamples";
 import {
   EMPTY_SEARCH,
   buildSearchParams,
@@ -80,6 +81,7 @@ export default function SearchPanel({
   onClose,
   returnFocusRef,
   onResolve,
+  initialText = "",
 }: {
   open: boolean;
   onClose: () => void;
@@ -88,6 +90,9 @@ export default function SearchPanel({
   returnFocusRef?: { current: HTMLElement | null };
   /** When set, a pick is handed back instead of opening the results page. */
   onResolve?: (selection: WhereSelection | null, text: string) => void;
+  /** Opens with this term already in the field and its suggestions shown
+   *  (a landing example pill). */
+  initialText?: string;
 }) {
   const navigate = useNavigate();
   const [phase, setPhase] = useState<Phase>("closed");
@@ -239,6 +244,7 @@ export default function SearchPanel({
           )}
           <div className="no-scrollbar relative min-h-0 flex-1 overflow-y-auto overscroll-contain">
             <SpotSearch
+              initialText={initialText}
               ready={contentShown}
               phone={phone}
               onDone={(selection, text) => {
@@ -292,16 +298,18 @@ function norm(s: string): string {
 }
 
 function SpotSearch({
+  initialText,
   ready,
   phone,
   onDone,
 }: {
+  initialText: string;
   ready: boolean;
   phone: boolean;
   onDone: (selection: WhereSelection | null, text: string) => void;
 }) {
-  const [text, setText] = useState("");
-  const [listOn, setListOn] = useState(false);
+  const [text, setText] = useState(initialText);
+  const [listOn, setListOn] = useState(Boolean(initialText));
   const [active, setActive] = useState(-1);
   const [rows, setRows] = useState(8);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -370,14 +378,7 @@ function SpotSearch({
         return ra - rb || KIND_ORDER[a.kind] - KIND_ORDER[b.kind];
       });
   }, [q, entries]);
-  const examples = useMemo(() => {
-    const recent = getRecent().map((r) => r.label);
-    const regionNames = (regions ?? [])
-      .slice()
-      .sort((a, b) => (b.spot_count ?? 0) - (a.spot_count ?? 0))
-      .map((r) => r.name);
-    return [...new Set([...recent, ...regionNames])].slice(0, 6);
-  }, [regions]);
+  const examples = useMemo(() => searchExamples(regions, 6), [regions]);
 
   const exact = suggestions.some((e) => norm(e.label) === norm(q));
   const showFree = Boolean(q) && !exact;

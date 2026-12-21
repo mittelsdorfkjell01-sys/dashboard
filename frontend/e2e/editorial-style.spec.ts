@@ -170,7 +170,7 @@ test("saved dark mode is applied before the results route renders", async ({ pag
   expect(pageBackground.toLowerCase()).toBe("#0e1114");
 });
 
-test("search is the filled-action exception and loads regions on demand", async ({ page }, testInfo) => {
+test("search is the filled-action exception and loads regions once, when idle", async ({ page }, testInfo) => {
   // Desktop landing docks the inline SearchBar panel; mobile uses the separate
   // MobileSearchTrigger/Sheet, covered elsewhere.
   test.skip(testInfo.project.name.includes("mobile"), "Desktop hero search uses the inline panel");
@@ -179,7 +179,12 @@ test("search is the filled-action exception and loads regions on demand", async 
     const url = new URL(route.request().url());
     if (url.pathname === "/regions") {
       regionCalls += 1;
-      return route.fulfill({ json: [] });
+      return route.fulfill({
+        json: [
+          { id: "r-tarifa", name: "Tarifa", country: "ES", spot_count: 9 },
+          { id: "r-fehmarn", name: "Fehmarn", country: "DE", spot_count: 4 },
+        ],
+      });
     }
     if (url.pathname === "/spots/landing") {
       return route.fulfill({ json: { spots: [], total: 0, version: "t-1" } });
@@ -208,8 +213,22 @@ test("search is the filled-action exception and loads regions on demand", async 
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Karte öffnen" })).toHaveCount(0);
 
-  // Regions are only fetched once the search is actually opened.
-  expect(regionCalls).toBe(0);
+  // Example pills under the bar (2026-12-21) come from the region list, which
+  // loads once when the browser is idle; nothing else fetches it before then.
+  const examples = page.locator("#landing-search").getByRole("group", { name: "Zum Beispiel" });
+  await expect(examples.getByRole("button")).toHaveText(["Tarifa", "Fehmarn"]);
+  expect(regionCalls).toBe(1);
+
+  // A pill opens the panel with its term already in the field. Chosen by
+  // keyboard: Playwright's own pre-click scroll moves the page for this
+  // absolutely placed row (a real mouse click does not), which would dock the
+  // hero bar into the header before the next step.
+  await examples.getByRole("button", { name: "Tarifa" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("search-panel").getByRole("combobox")).toHaveValue("Tarifa");
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("search-panel")).toHaveCount(0);
+
   await heroSearch.click();
 
   // Submitting is a bare lupe (2026-12-20), no filled "Suchen" button.
@@ -218,7 +237,6 @@ test("search is the filled-action exception and loads regions on demand", async 
   await expect(submit.locator("svg")).toHaveCount(1);
   await expect(submit).not.toHaveText(/\S/);
 
-  await expect.poll(() => regionCalls).toBe(1);
   await page.keyboard.press("Escape");
 
   // The map further down is Spots only, without the Spots/Wind/Wellen switch.

@@ -1032,15 +1032,31 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .swd-mark-tap { animation: none; } }
 
 
-/* Landing hero search entries, "Dunkles Glas · C Kompakt" (2026-12-20): a
-   smoky frosted pill on the photo, white type. The tint alone keeps white
-   text readable on a bright photo; the blur only softens what shows through. */
+/* Landing hero search entries: the search panel, folded shut (chosen
+   2026-12-21, "5 · Mit Beispielen"; replaces the 45 % smoky glass, which read
+   grey on a bright sky). The open panel's dark surface at 92 %, no rim, the
+   lupe in a light disc. Always dark: it sits on the photo, not on the page,
+   so it does not follow the theme. The example pills share the surface. */
 .hero-glass {
-  background: rgba(14, 20, 26, 0.45);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(26, 31, 36, 0.92);
+  color: #F1EDE7;
+  box-shadow: var(--sw-shadow-float);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.hero-glass-hint { color: #C7BFB6; }
+.hero-glass-disc { background: #F1EDE7; color: #1A1F24; }
+.hero-glass-chip {
+  background: rgba(26, 31, 36, 0.85);
+  color: #F1EDE7;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
+.hero-glass-chip:hover { background: rgba(26, 31, 36, 0.95); }
+/* The pills arrive after the idle region fetch: ease them in, don't pop. */
+.hero-glass-chips { animation: hero-glass-chips-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hero-glass-chips-in { from { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: reduce) { .hero-glass-chips { animation: none; } }
 
 /* The search panel over the page: frosted surface, works in both themes. */
 .search-glass-panel {
