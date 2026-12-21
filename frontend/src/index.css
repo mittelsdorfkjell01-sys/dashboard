@@ -158,6 +158,22 @@ html[data-theme="dark"] {
 html { color-scheme: light dark; scrollbar-gutter: stable; transition: background-color var(--sw-dur-base) var(--sw-ease), color var(--sw-dur-base) var(--sw-ease); }
 html[data-theme="dark"] { color-scheme: dark; }
 
+/* The rose on its map (2026-12-20): the map ground is the mid-tone "Schiefer
+   und Sand" in dark mode and no longer sits under a dark veil, so the rose,
+   its labels and the tile's name/arrow keep the light theme's dark inks there
+   — map-fixed, like the marks on /map. The legend under the map wears the
+   same class so its swatches match the bars. */
+html[data-theme="dark"] .swd-rose-map {
+  --sw-ink: #241C17;
+  --sw-ink-soft: #3D332C;
+  --sw-page: #F8F6F2;
+  --sw-rose-wind: #8FA6B8;
+  --sw-rose-gust: #CBD6DF;
+  --sw-rose-wave: #2F475A;
+  --sw-rose-ring: rgba(47, 71, 90, 0.4);
+  --sw-rose-label: #241C17;
+}
+
 /* The page scrolls only vertically. Any stray element wider than the viewport
    (a full-bleed hero, an off-canvas sheet mid-animation, a rounded overshoot)
    is clipped rather than opening a sideways scroll. The clip lives on the app

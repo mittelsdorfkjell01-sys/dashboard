@@ -416,8 +416,9 @@ export default function SpotDetail() {
                 {/* Layout since 2026-12-19. Desktop: the text column
                     (identity, status, the five actions, the description, the
                     safety tile) beside the gallery, the profile column (three
-                    facts, the rose, Windmonate) on the right; under them Lage
-                    and, beside it, the facilities over the comments. Phone:
+                    facts, the rose, Windmonate, facilities — since
+                    2026-12-20) on the right; under them Lage and, beside it,
+                    the comments. Phone:
                     identity and actions, facts, description and safety, the
                     rose, the photos, Windmonate, facilities, Lage, comments —
                     what the spot is comes before the conditions, and the
@@ -495,23 +496,25 @@ export default function SpotDetail() {
                   />
                 </div>
 
-                {/* Desktop: the profile column is exactly as tall as the
-                    gallery — Windmonate end on its lower edge. The rose tile
-                    takes the height left over (since 2026-12-19 the
-                    facilities sit beside Lage, so that is enough for the
-                    whole rose); its map fills the tile around the square
-                    rose. */}
-                <div className="contents lg:order-3 lg:flex lg:h-[var(--spot-gallery-height,630px)] lg:min-w-0 lg:flex-col lg:justify-between lg:gap-6 lg:self-start">
+                {/* Desktop: the profile column is as tall as the gallery
+                    and holds all four (2026-12-20): facts, the rose,
+                    Windmonate, the facilities, which end on the gallery's
+                    lower edge. The rose takes the height left over and is a
+                    square exactly that size (the map only under the rose).
+                    Should the four ever not fit, the column grows rather
+                    than squeeze the rose below 11rem. */}
+                <div className="contents lg:order-3 lg:flex lg:min-h-[var(--spot-gallery-height,630px)] lg:min-w-0 lg:flex-col lg:gap-6 lg:self-start">
                   <aside
                     aria-label={t("spot.profileSection")}
                     className="contents lg:flex lg:min-h-0 lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-6"
                   >
                     <SpotFacts spot={spot} className="order-2 lg:order-none lg:shrink-0" />
-                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} dayHours={todayHours} fill className="order-4 lg:order-none lg:min-h-0 lg:flex-1" />}
+                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} dayHours={todayHours} fill className="order-4 lg:order-none lg:min-h-[11rem] lg:flex-1" />}
                   </aside>
                   <div className="order-6 min-w-0 lg:order-none lg:shrink-0">
                     <SpotWindMonthsTile spot={spot} spotId={spotId} bestSeason={bestSeason} />
                   </div>
+                  <SpotFacilities facilities={facilities} className="order-7 lg:order-none lg:shrink-0" />
                 </div>
                   {spot.coords ? (
                     <section ref={mapSlotRef} aria-label={t("ui.location")} className="spot-locator-compact order-8 flex min-w-0 flex-col lg:order-4 lg:col-span-2">
@@ -533,9 +536,8 @@ export default function SpotDetail() {
                   ) : (
                     <div aria-hidden className="order-8 lg:order-4 lg:col-span-2" />
                   )}
-                  {/* Desktop: the facilities over the comments, beside Lage. */}
-                  <div className="contents lg:order-5 lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col lg:gap-10">
-                  <SpotFacilities facilities={facilities} className="order-7 lg:order-none lg:shrink-0" />
+                  {/* Desktop: the comments beside Lage. */}
+                  <div className="contents lg:order-5 lg:flex lg:min-h-0 lg:min-w-0 lg:flex-col">
                   <div className="order-9 min-w-0 lg:order-none lg:min-h-0 lg:flex-1">
                     <SpotCommentBox
                       spotId={spotId}
