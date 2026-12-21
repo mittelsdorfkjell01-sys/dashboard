@@ -164,40 +164,25 @@
   outline-offset: -5px;
 }
 
-/* Controls are glyphs in the house ink, on a tile since 2026-12-12 (below;
-   2026-11-18 to 12-12 bare, no surface, no shadow, no glow). White vanished on light land, so they take the dark
-   map ink. The 44px target stays invisible around each glyph. */
-.swd-locator-control {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 0;
-  border-radius: var(--sw-radius);
-  background: transparent;
-  color: var(--map-spot);
-  transition: opacity var(--sw-dur-fast) var(--sw-ease);
+/* Controls: the map island (components/map/MapIsland, 2026-12-20) at the
+   bottom centre of the full-screen map. It fades in once the morph from the
+   card has finished ("Knöpfe erst, wenn die Karte steht"). */
+.swd-locator-island {
+  position: absolute;
+  z-index: 500; /* z-map-control */
+  left: 12px;
+  right: 12px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms var(--sw-ease);
 }
-.swd-locator-control:hover { opacity: .75; }
-.swd-locator-control[aria-pressed="true"] { color: var(--map-user); }
-.swd-locator-control:focus-visible { outline: 2px solid var(--map-spot); outline-offset: -4px; }
-/* Since 2026-12-12 the glyphs sit on a tile again: on Luftbild the dark ink
-   was lost in the imagery. One tile per group (zoom, location + route,
-   layers), with the map's own corner radius; the buttons inside stay bare. */
-.swd-locator-controls {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border-radius: var(--sw-radius);
-  background: rgb(255 255 255 / 94%);
-  box-shadow: 0 1px 3px rgb(15 25 25 / 22%);
-}
-[data-theme="dark"] .swd-locator-controls { background: rgb(26 31 36 / 94%); }
-[data-theme="dark"] .swd-locator-controls .swd-locator-control { color: #E8ECEF; }
-[data-theme="dark"] .swd-locator-controls .swd-locator-control[aria-pressed="true"] { color: var(--map-user); }
-.swd-locator-controls .swd-locator-control { border-radius: 0; }
-.swd-locator-controls .swd-locator-control:hover { opacity: 1; background: rgb(0 0 0 / 6%); }
-[data-theme="dark"] .swd-locator-controls .swd-locator-control:hover { background: rgb(255 255 255 / 8%); }
+.swd-locator-island.is-settled { opacity: 1; }
+.swd-locator-island.is-settled .swd-island { pointer-events: auto; }
+.swd-locator-island:not(.is-settled) .swd-island { pointer-events: none; }
+/* "Orte in der Nähe" switched off in the layer field. */
+.swd-locator-map[data-pois="off"] .swd-poi { display: none; }
+@media (prefers-reduced-motion: reduce) { .swd-locator-island { transition: none; } }
 /* The sources "i" matches the glyph controls. */
 .swd-locator-map .swd-map-sources-glyph { color: var(--map-spot); filter: none; }
 .swd-locator-map .swd-map-sources-glyph:hover { color: var(--map-spot); opacity: .75; }

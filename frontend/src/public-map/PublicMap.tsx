@@ -26,12 +26,12 @@ import { ParticleLayer } from "./ParticleLayer";
 import ForecastTile, { type TileHour } from "./ForecastTile";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView, type MapGround } from "./mapStyle";
+import { groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView } from "./mapStyle";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
-import ModeSwitch from "./ModeSwitch";
+import MapIsland, { IslandButton, IslandChoice, IslandDivider, IslandSwitch, LocateGlyph } from "../components/map/MapIsland";
+import { MODES } from "./mapModes";
 import Segmented from "../components/ui/Segmented";
-import { SwitchTrack } from "../components/ui/Switch";
 import SpotBar from "./SpotBar";
 import SpotKeyList from "./SpotKeyList";
 import { clusterLeaves, heldMarks, installSpotLayers, showSpotNames, spotMarkAt, updateSpotLayers, whenSpotsDrawn, whenSpotsReady, type SpotLayerState, type SpotMark } from "./spotLayers";
@@ -866,7 +866,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const Title = embedded ? "h2" : "h1";
 
   return (
-    <Root ref={rootRef} data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
+    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
       <Title id="swd-pm-title" className="sr-only">{t("map.title")}</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
@@ -893,80 +893,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       {map && <MapPins map={map} user={user} tapped={selectedPoint} />}
 
       {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label={t("map.back")} onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
-      {/* A map opened from a spot (`toggle=0`) offers the weather only. */}
-      {/* One tab is no choice: the Spots-only map shows no switch. */}
-      {!spotsOnly && <ModeSwitch mode={mode} onMode={setMode} modes={weatherOnly ? ["wind", "waves"] : undefined} />}
-
-      <div className="swd-pm-glyphs">
-        {!embedded && <div className="swd-pm-search"><Header onResolve={resolvePlace} /></div>}
-        <button type="button" className="swd-pm-glyph" aria-label={t("map.myLocation")} aria-pressed={Boolean(user)} onClick={locate}>
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
-        </button>
-        {!minimal && <button type="button" className="swd-pm-glyph" aria-label={t("map.layers")} aria-pressed={layersOpen} aria-expanded={layersOpen} onClick={() => setLayersOpen(!layersOpen)}>
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /></svg>
-        </button>}
-        {/* Plus/minus (2026-12-02): without them a page-embedded map only
-            zoomed with Ctrl/⌘ + wheel, and a trackpad or mouse without a wheel
-            could not zoom at all. Hidden on touch-only full-screen maps, where
-            pinching is the gesture (CSS). */}
-        <button type="button" className="swd-pm-glyph swd-pm-zoom" aria-label={t("locator.zoomIn")} disabled={!map} onClick={() => zoomBy(1)}>
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-        </button>
-        <button type="button" className="swd-pm-glyph swd-pm-zoom" aria-label={t("locator.zoomOut")} disabled={!map} onClick={() => zoomBy(-1)}>
-          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" aria-hidden="true"><path d="M5 12h14" /></svg>
-        </button>
-      </div>
-
-      {layersOpen && (
-        <section className="swd-pm-pop" data-lenis-prevent aria-label={t("map.layers")}>
-          <h2 className="text-ui font-semibold text-ink">{t("map.layers")}</h2>
-          {/* Since 2026-12-13 the site's one segmented switch and one switch
-              (Segmented, SwitchTrack): the layer menu had its own pill that
-              jumped without the stretch, and a second, smaller switch. */}
-          <Segmented<MapGround>
-            className="swd-pm-segment w-full"
-            label={t("map.baseMap")}
-            value={view.ground}
-            onChange={(key) => { if (view.ground !== key) applyView({ ...view, ground: key }); }}
-            options={[{ id: "map", label: t("map.mapGround") }, { id: "satellite", label: t("map.satellite") }]}
-          />
-          <LayerSwitch id="swd-pm-layer-globe" label={t("map.globe")} checked={view.globe} onChange={(on) => applyView({ ...view, globe: on })} />
-          {weather && <>
-          <LayerSwitch id="swd-pm-layer-field" label={t("map.colourField")} checked={fieldOn} onChange={(on) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: on } } : { ...current, waves: { ...current.waves, field: on } })} />
-          {mode === "wind" ? (
-            <Segmented<"particles" | "arrows">
-              className="swd-pm-segment w-full"
-              label={t("map.drawWindAs")}
-              value={reducedMotion() ? "arrows" : layers.wind.display}
-              onChange={(key) => setLayers((current) => ({ ...current, wind: { ...current.wind, display: key } }))}
-              options={[
-                { id: "particles", label: t("map.particles"), disabled: reducedMotion() },
-                { id: "arrows", label: t("map.arrows") },
-              ]}
-            />
-          ) : (
-            <>
-              <LayerSwitch id="swd-pm-layer-arrows" label={t("map.arrowsDirection")} checked={layers.waves.arrows} onChange={(on) => setLayers((current) => ({ ...current, waves: { ...current.waves, arrows: on } }))} />
-              {components.length > 1 && (
-                <Segmented<WaveComponent>
-                  className="swd-pm-segment w-full"
-                  label={t("map.waveComponent")}
-                  value={component}
-                  onChange={setComponent}
-                  options={components.map((key) => ({ id: key, label: { total: t("map.total"), swell: t("map.swell"), sea: t("map.windSea") }[key] }))}
-                />
-              )}
-            </>
-          )}
-          {mode === "wind" && reducedMotion() && <p className="text-caption text-muted">{t("map.reducedMotion")}</p>}
-          </>}
-          <p className="text-micro text-muted">
-            {view.ground === "satellite" ? t("map.creditSatellite") : t("map.creditTerrain")}
-            {t("map.creditMap")}
-          </p>
-        </section>
-      )}
-
+      {!embedded && <div className="swd-pm-search"><Header onResolve={resolvePlace} /></div>}
 
       {(mapError || unavailable || (spotsError && !spots.length)) && (
         <div className="swd-pm-message" role="alert">
@@ -980,6 +907,69 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       {notice && <p className="swd-pm-notice text-caption" role="status">{notice}</p>}
 
       <div className="swd-pm-dock">
+        <MapIsland<ExplorerMode>
+          label={t("map.controls")}
+          touchZoom={Boolean(embedded)}
+          // A map opened from a spot (`toggle=0`) offers the weather only;
+          // one tab is no choice, so the Spots-only map shows no toggle.
+          toggle={spotsOnly ? undefined : {
+            label: t("map.mode"),
+            value: mode,
+            onChange: setMode,
+            options: MODES.filter((option) => !weatherOnly || option.id !== "spots").map((option) => ({ id: option.id, label: option.label(), icon: <option.Icon /> })),
+          }}
+          // Plus/minus (2026-12-02): without them a page-embedded map only
+          // zoomed with Ctrl/⌘ + wheel. Touch-only full-screen maps pinch.
+          zoom={{ onIn: () => zoomBy(1), onOut: () => zoomBy(-1), inLabel: t("locator.zoomIn"), outLabel: t("locator.zoomOut"), disabled: !map }}
+          actions={<IslandButton label={t("map.myLocation")} pressed={Boolean(user)} onClick={locate}><LocateGlyph filled={Boolean(user)} /></IslandButton>}
+          layers={minimal ? undefined : {
+            label: t("map.layers"),
+            groupLabel: t("map.layers"),
+            open: layersOpen,
+            onOpenChange: setLayersOpen,
+            content: (
+              <>
+                <IslandChoice label={t("map.mapGround")} thumb="map" selected={view.ground === "map"} onSelect={() => { if (view.ground !== "map") applyView({ ...view, ground: "map" }); }} />
+                <IslandChoice label={t("map.satellite")} thumb="satellite" selected={view.ground === "satellite"} onSelect={() => { if (view.ground !== "satellite") applyView({ ...view, ground: "satellite" }); }} />
+                <IslandDivider />
+                <IslandSwitch id="swd-pm-layer-globe" label={t("map.globe")} checked={view.globe} onChange={(on) => applyView({ ...view, globe: on })} />
+                {weather && <>
+                  <IslandSwitch id="swd-pm-layer-field" label={t("map.colourField")} checked={fieldOn} onChange={(on) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: on } } : { ...current, waves: { ...current.waves, field: on } })} />
+                  {mode === "wind" ? (
+                    <Segmented<"particles" | "arrows">
+                      className="swd-pm-segment w-full"
+                      label={t("map.drawWindAs")}
+                      value={reducedMotion() ? "arrows" : layers.wind.display}
+                      onChange={(key) => setLayers((current) => ({ ...current, wind: { ...current.wind, display: key } }))}
+                      options={[
+                        { id: "particles", label: t("map.particles"), disabled: reducedMotion() },
+                        { id: "arrows", label: t("map.arrows") },
+                      ]}
+                    />
+                  ) : (
+                    <>
+                      <IslandSwitch id="swd-pm-layer-arrows" label={t("map.arrowsDirection")} checked={layers.waves.arrows} onChange={(on) => setLayers((current) => ({ ...current, waves: { ...current.waves, arrows: on } }))} />
+                      {components.length > 1 && (
+                        <Segmented<WaveComponent>
+                          className="swd-pm-segment w-full"
+                          label={t("map.waveComponent")}
+                          value={component}
+                          onChange={setComponent}
+                          options={components.map((key) => ({ id: key, label: { total: t("map.total"), swell: t("map.swell"), sea: t("map.windSea") }[key] }))}
+                        />
+                      )}
+                    </>
+                  )}
+                  {mode === "wind" && reducedMotion() && <p className="text-caption text-muted">{t("map.reducedMotion")}</p>}
+                </>}
+                <p className="swd-pm-credit text-micro text-muted">
+                  {view.ground === "satellite" ? t("map.creditSatellite") : t("map.creditTerrain")}
+                  {t("map.creditMap")}
+                </p>
+              </>
+            ),
+          }}
+        />
         {barOpen && selectedSpot && (
           <SpotBar
             title={selectedSpot.name}
@@ -1007,18 +997,5 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         )}
       </div>
     </Root>
-  );
-}
-
-/** A layer switch: the site's one switch (SwitchTrack) on a real, visually
- *  hidden checkbox, so the whole row is the label and keyboards and screen
- *  readers keep a checkbox. */
-function LayerSwitch({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (on: boolean) => void }) {
-  return (
-    <label className="swd-pm-switch text-ui text-ink" htmlFor={id}>
-      <span>{label}</span>
-      <input id={id} type="checkbox" className="sr-only" checked={checked} onChange={(event) => onChange(event.target.checked)} />
-      <SwitchTrack checked={checked} />
-    </label>
   );
 }
