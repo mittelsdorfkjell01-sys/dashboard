@@ -1048,27 +1048,35 @@ html { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .swd-mark-tap { animation: none; } }
 
 
-/* Landing hero search entries: the search panel, folded shut (chosen
-   2026-12-21, "5 · Mit Beispielen"; replaces the 45 % smoky glass, which read
-   grey on a bright sky). The open panel's dark surface at 92 %, no rim, the
-   lupe in a light disc. Always dark: it sits on the photo, not on the page,
-   so it does not follow the theme. The example pills share the surface. */
+/* Landing hero search entries: the search panel, folded shut (2026-12-21,
+   "Maske, zugeklappt"; replaces the 45 % smoky glass, which read grey on a
+   bright sky). It wears the open panel's colours in each theme: light = the
+   white panel at 94 % with the lupe in an ink disc, dark = the dark panel at
+   92 % with the lupe in a light disc. No rim. The example pills share the
+   surface. Literals, not tokens: the landing root re-tints `--sw-ink` to
+   petrol, but the panel (portalled to <body>) keeps the plain ink, and the
+   bar must match the panel it opens into. */
 .hero-glass {
-  background: rgba(26, 31, 36, 0.92);
-  color: #F1EDE7;
+  background: rgba(255, 255, 255, 0.94);
+  color: #241C17;
   box-shadow: var(--sw-shadow-float);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
 }
-.hero-glass-hint { color: #C7BFB6; }
-.hero-glass-disc { background: #F1EDE7; color: #1A1F24; }
+.hero-glass-hint { color: #6B625B; }
+.hero-glass-disc { background: #241C17; color: #FFFFFF; }
 .hero-glass-chip {
-  background: rgba(26, 31, 36, 0.85);
-  color: #F1EDE7;
+  background: rgba(255, 255, 255, 0.9);
+  color: #241C17;
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
-.hero-glass-chip:hover { background: rgba(26, 31, 36, 0.95); }
+.hero-glass-chip:hover { background: #FFFFFF; }
+html[data-theme="dark"] .hero-glass { background: rgba(26, 31, 36, 0.92); color: #F1EDE7; }
+html[data-theme="dark"] .hero-glass-hint { color: #C7BFB6; }
+html[data-theme="dark"] .hero-glass-disc { background: #F1EDE7; color: #1A1F24; }
+html[data-theme="dark"] .hero-glass-chip { background: rgba(26, 31, 36, 0.85); color: #F1EDE7; }
+html[data-theme="dark"] .hero-glass-chip:hover { background: rgba(26, 31, 36, 0.95); }
 /* The pills arrive after the idle region fetch: ease them in, don't pop. */
 .hero-glass-chips { animation: hero-glass-chips-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes hero-glass-chips-in { from { opacity: 0; transform: translateY(-4px); } }
