@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
@@ -39,7 +39,12 @@ const BAR_CLASS: Record<RoseBarKind, string> = {
  * on the left and right edge flip the pages (swiping still works). No wind
  * figures on the rose any more: the bars and rings say it, the link's name
  * carries the numbers. A light veil of the page tone over the map keeps the
- * pale wind bars readable on pale water.
+ * pale wind bars readable on pale water — in light mode only: on the dark
+ * page the same veil turned the sand ground into a dark khaki (2026-12-20).
+ *
+ * Since 2026-12-20 the desktop tile is exactly the rose: a square as large
+ * as the column's leftover height allows (measured), centred, no map
+ * running on beside it.
  *
  * Renders nothing without a wind reading: an empty rose would claim calm.
  */
@@ -55,8 +60,8 @@ export default function SpotRoseTile({
   hours: ForecastHour[];
   /** Today's hours for the second page; empty hides it. */
   dayHours?: NormalizedForecastHour[];
-  /** Desktop: fill the height the column gives instead of a square; the map
-   *  runs on around the rose, which stays square in the middle. */
+  /** Desktop: take the height the column leaves and size the square tile
+   *  (map and rose alike) to it, the legend under it. */
   fill?: boolean;
   className?: string;
 }) {
@@ -68,6 +73,9 @@ export default function SpotRoseTile({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const [showMap, setShowMap] = useState(false);
+  const fillRef = useRef<HTMLDivElement>(null);
+  const squareRef = useRef<HTMLDivElement>(null);
+  const side = useFillSide(fill && Boolean(reading), fillRef, squareRef);
 
   // The map ground loads when the tile comes near the screen, like Lage.
   useEffect(() => {
@@ -110,8 +118,15 @@ export default function SpotRoseTile({
   const chevron = "absolute top-[calc(50%+10px)] z-10 grid h-11 w-9 place-items-center text-ink transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink";
 
   return (
-    <div className={`relative min-w-0 ${fill ? "lg:flex lg:flex-col" : ""} ${className}`}>
-      <div className={`relative ${fill ? "lg:flex lg:min-h-0 lg:flex-1 lg:flex-col" : ""}`}>
+    <div ref={fillRef} className={`relative min-w-0 ${className}`}>
+      {/* Desktop fill: the square (with its legend) hangs absolutely in the
+          slot, so its own size never feeds back into the column's height. */}
+      <div
+        ref={squareRef}
+        className={`min-w-0 ${fill ? "lg:absolute lg:inset-x-0 lg:top-0 lg:mx-auto" : ""}`}
+        style={fill && side ? { width: side } : undefined}
+      >
+      <div className="relative">
       <div
         ref={scrollerRef}
         onScroll={(event) => {
@@ -119,20 +134,20 @@ export default function SpotRoseTile({
           const next = el.clientWidth ? Math.round(el.scrollLeft / el.clientWidth) : 0;
           if (next !== page) setPage(next);
         }}
-        className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${fill ? "lg:min-h-0 lg:flex-1" : ""}`}
+        className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
       >
         <Link
           to={mapHref}
           aria-label={`${roseSummary(reading, units.wind, units.wave, t)} – ${t("spot.rose.openMap")}`}
-          className={`group block h-full w-full min-w-0 shrink-0 snap-start rounded-card ${fill ? "lg:flex lg:flex-col" : ""} ${linkFocus}`}
+          className={`group block h-full w-full min-w-0 shrink-0 snap-start rounded-card ${linkFocus}`}
         >
-          <span ref={frameRef} className={`relative block aspect-square w-full overflow-hidden rounded-card bg-tile ${fill ? "lg:aspect-auto lg:min-h-0 lg:flex-1" : ""}`}>
+          <span ref={frameRef} className="swd-rose-map relative block aspect-square w-full overflow-hidden rounded-card bg-tile">
           {showMap && (
             <Suspense fallback={null}>
               <RoseMapGround lat={lat} lng={lng} />
             </Suspense>
           )}
-          <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40" />
+          <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40 dark:hidden" />
           <svg
             aria-hidden
             viewBox={`0 0 ${ROSE_SIZE} ${ROSE_SIZE}`}
@@ -183,7 +198,7 @@ export default function SpotRoseTile({
           inside them): the one that leads somewhere shows. Just under the
           rose's east–west axis, so they never sit on the E or W. */}
       {pages > 1 && page === 0 && (
-        <button type="button" onClick={() => goTo(1)} aria-label={t("spot.rose.toDay")} className={`${chevron} right-0`}>
+        <button type="button" onClick={() => goTo(1)} aria-label={t("spot.rose.toDay")} className={`swd-rose-map ${chevron} right-0`}>
           <ChevronRightIcon width={22} height={22} aria-hidden />
         </button>
       )}
@@ -195,7 +210,7 @@ export default function SpotRoseTile({
       </div>
       <div className="mt-2 flex shrink-0 items-center gap-3">
         {page === 0 ? (
-          <span aria-hidden className="flex flex-wrap items-center gap-x-3.5 gap-y-1 text-micro leading-snug text-muted">
+          <span aria-hidden className="swd-rose-map flex flex-wrap items-center gap-x-3.5 gap-y-1 text-micro leading-snug text-muted">
             <LegendSwatch className="bg-[var(--sw-rose-wind)]" label={t("spot.rose.wind")} />
             {hasGust && <LegendSwatch className="bg-[var(--sw-rose-gust)]" label={t("spot.rose.gust")} />}
             {hasWaves && <LegendSwatch className="bg-[var(--sw-rose-wave)]" label={t("spot.rose.waves")} />}
@@ -206,8 +221,49 @@ export default function SpotRoseTile({
           </span>
         )}
       </div>
+      </div>
     </div>
   );
+}
+
+/**
+ * Desktop fill (2026-12-20): the square's side is the slot's width or its
+ * height less the legend under the square, whichever is smaller. Measured,
+ * because CSS container units read 0 for this flex slot. Below `lg` the tile
+ * stays a full-width square (no side).
+ */
+function useFillSide(
+  active: boolean,
+  slotRef: RefObject<HTMLDivElement | null>,
+  squareRef: RefObject<HTMLDivElement | null>,
+): number | undefined {
+  const [side, setSide] = useState<number>();
+  useLayoutEffect(() => {
+    const slot = slotRef.current;
+    const square = squareRef.current;
+    if (!active || !slot || !square || typeof ResizeObserver === "undefined") return;
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const measure = () => {
+      if (!desktop.matches) {
+        setSide(undefined);
+        return;
+      }
+      // Everything in the square box below the tile itself is the legend.
+      const tile = square.firstElementChild as HTMLElement | null;
+      const legend = square.offsetHeight - (tile?.offsetHeight ?? 0);
+      const next = Math.floor(Math.min(slot.clientWidth, slot.clientHeight - legend));
+      setSide(next > 0 ? next : undefined);
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(slot);
+    desktop.addEventListener("change", measure);
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", measure);
+    };
+  }, [active, slotRef, squareRef]);
+  return side;
 }
 
 /** The page's name, top left in the tile, opposite the ↗. */
