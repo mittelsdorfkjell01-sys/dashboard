@@ -45,7 +45,10 @@ neue Ausrüstung. Abweichungen und Klärungen:
 - Das Profil bekommt Name, Sportarten, Gewicht, Level, Vorlieben (Stil, Wasser),
   besuchte Spots und optional ein Bild. Die Reiseart entfällt. Der Name ist nur
   dort änderbar, nicht in den Einstellungen.
-- Ausrüstung hinzufügen: Sportart, passende Art, Katalog oder eigenes Produkt
+- Die Ausrüstungsseite zeigt zuerst die Sportarten. Darin stehen die Teile,
+  gruppiert nach Art (Kites, Boards, Foils …), und dort wird hinzugefügt. Das
+  ersetzt den Filter und die Gruppierung aus 6.4.
+- Ausrüstung hinzufügen: passende Art, Katalog oder eigenes Produkt
   (bleibt privat), Größe. Ein Teil kann mehreren Sportarten dienen. Kleidung und
   Schutz sind eine eigene Kachel ohne Sportart.
 

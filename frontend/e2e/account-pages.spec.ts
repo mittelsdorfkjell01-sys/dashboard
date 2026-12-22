@@ -140,33 +140,41 @@ test("sports are picked in the profile and saved right away", async ({ page }) =
   await expect(page.getByRole("checkbox", { name: "Fortgeschritten" })).toBeVisible();
 });
 
-test("gear: sport, kind, own product; a foil can serve a second sport", async ({ page }) => {
+test("gear: first the sport, then its gear by kind; a foil can serve a second sport", async ({ page }) => {
   const { state } = await api(page, true);
   await page.goto("/konto/setup");
+  await page.getByRole("button", { name: /Wingfoilen/ }).click();
+  await expect(page.getByRole("heading", { name: "Wingfoilen" })).toBeVisible();
   await page.getByRole("button", { name: "Ausrüstung hinzufügen" }).click();
-  await page.getByRole("button", { name: "Wingfoilen" }).click();
   await page.getByRole("button", { name: "Foil", exact: true }).click();
   await page.getByLabel(/^Marke/).fill("Armstrong");
   await page.getByLabel(/^Größe/).fill("1250 cm²");
   await page.getByRole("checkbox", { name: "Kitesurfen" }).check();
   await page.getByRole("button", { name: "Hinzufügen", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Foils" })).toBeVisible();
   await expect(page.getByText("Armstrong")).toBeVisible();
+  await expect(page.getByText("1250 cm² · auch Kitesurfen")).toBeVisible();
   expect(state.gear[0]).toMatchObject({ kind: "foil", sports: ["wing", "kitesurf"], brandText: "Armstrong", sizeText: "1250 cm²" });
 
+  // Back to the sports: the foil counts for both, not for windsurfing.
+  const arrow = page.getByRole("button", { name: "Zurück" });
+  await arrow.click();
+  await expect(page.getByRole("button", { name: /Kitesurfen/ })).toContainText("1 Teil");
+  await expect(page.getByRole("button", { name: /Windsurfen/ })).toContainText("Noch nichts");
+
+  await page.getByRole("button", { name: /Kitesurfen/ }).click();
   await page.getByRole("button", { name: "Ausrüstung hinzufügen" }).click();
-  await page.getByRole("button", { name: "Kitesurfen" }).click();
   await page.getByRole("button", { name: "Kite", exact: true }).click();
   await page.getByLabel(/^Größe/).fill("groß");
   await expect(page.getByText("Bitte gib eine Zahl ein", { exact: false })).toBeVisible();
   await expect(page.getByRole("button", { name: "Hinzufügen", exact: true })).toBeDisabled();
 
   // The arrow goes back step by step, and asks before typed text is lost.
-  const arrow = page.getByRole("button", { name: "Zurück" });
   await arrow.click();
   await page.getByRole("dialog").getByRole("button", { name: "Änderungen verwerfen" }).click();
   await expect(page.getByRole("heading", { name: "Was ist es?" })).toBeVisible();
   await arrow.click();
-  await expect(page.getByRole("heading", { name: "Wofür ist es?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Kitesurfen", exact: true })).toBeVisible();
   await arrow.click();
   await expect(page.getByRole("heading", { name: "Ausrüstung", exact: true })).toBeVisible();
 });

@@ -16,7 +16,8 @@ approved.
   honeypot.
 - Gear ("Ausrüstung") replaces "Mein Setup": gear for all four sports and
   clothing, from the catalogue or typed in, with size and note; a board or foil
-  can serve several sports. Migration `0110_gear_sports_and_lists` (run before
+  can serve several sports. The page opens on the sports; each holds its gear
+  grouped by kind. Migration `0110_gear_sports_and_lists` (run before
   deploying the API; `gear_items.sport` becomes `sports`).
 
 ### Changed

@@ -19,36 +19,38 @@ import { AccountPage, useStepBack } from "./AccountLayout";
 const SPORT_ICONS = { kitesurf: KitesurfIcon, windsurf: WindsurfIcon, wing: WingIcon, surf: SurfIcon };
 const BOARD_TYPES: readonly BoardType[] = ["twintip", "bigair_twintip", "surfboard", "foil"];
 
+/** The sports, and gear that belongs to none. */
+export function AreaTiles({ hint, onPick }: { hint: (area: GearArea) => string; onPick: (area: GearArea) => void }) {
+  const { t } = useTranslation();
+  return (
+    <Tiles>
+      {SPORTS.map((sport) => {
+        const Icon = SPORT_ICONS[sport];
+        return <TileButton key={sport} icon={<Icon className="text-title" />} label={sportLabel(sport)} hint={hint(sport)} onClick={() => onPick(sport)} />;
+      })}
+      <TileButton wide icon={<GearKindIcon kind="vest" />} label={t("gear.body")} hint={hint("body")} onClick={() => onPick("body")} />
+    </Tiles>
+  );
+}
+
 /**
- * Adding gear in three short steps: which sport, which kind (only what fits),
- * then the product — from the catalogue or one's own — with its size. Editing
- * opens the last step.
+ * Adding gear to a sport in two short steps: which kind (only what fits), then
+ * the product — from the catalogue or one's own — with its size. Editing opens
+ * the last step.
  */
-export default function GearForm({ item, sortOrder, onCancel, onSaved }: {
+export default function GearForm({ item, area, sortOrder, onCancel, onSaved }: {
   item: GearItem | null;
+  area: GearArea;
   sortOrder: number;
   onCancel: () => void;
   onSaved: (item: GearItem) => void;
 }) {
   const { t } = useTranslation();
-  const [area, setArea] = useState<GearArea | null>(item ? item.sports[0] ?? "body" : null);
   const [kind, setKind] = useState<GearKind | null>(item?.kind ?? null);
 
-  if (!area)
-    return (
-      <Step title={t("gear.stepSport")} back={t("gear.title")} onBack={onCancel}>
-        <Tiles>
-          {SPORTS.map((sport) => {
-            const Icon = SPORT_ICONS[sport];
-            return <TileButton key={sport} icon={<Icon className="text-title" />} label={sportLabel(sport)} onClick={() => setArea(sport)} />;
-          })}
-          <TileButton wide icon={<GearKindIcon kind="vest" />} label={t("gear.body")} hint={t("gear.bodyHint")} onClick={() => setArea("body")} />
-        </Tiles>
-      </Step>
-    );
   if (!kind)
     return (
-      <Step title={t("gear.stepKind")} back={t("common.back")} onBack={() => setArea(null)}>
+      <Step key="kind" title={t("gear.stepKind")} back={t("common.back")} onBack={onCancel}>
         <Tiles>
           {AREA_KINDS[area].map((key) => (
             <TileButton key={key} icon={<GearKindIcon kind={key} />} label={t(`gear.kinds.${key}`)} onClick={() => setKind(key)} />
@@ -64,7 +66,7 @@ export default function GearForm({ item, sortOrder, onCancel, onSaved }: {
   );
 }
 
-function Step({ title, back, onBack, children }: { title: string; back: string; onBack: () => void; children: ReactNode }) {
+export function Step({ title, back, onBack, children }: { title: string; back: string; onBack: () => void; children: ReactNode }) {
   // Each step is a new page to a screen reader and to the eye: start at its head.
   const ref = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLButtonElement>(null);
