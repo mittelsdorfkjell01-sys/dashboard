@@ -51,7 +51,11 @@ jobs:
       - run: pip install -r requirements.txt pip-audit ruff coverage
       - run: python -m compileall -q app alembic
       - run: ruff check app tests scripts --select E9,F63,F7,F82
-      - run: python -m pip_audit -r requirements.txt
+      # CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9): Pillow ImageMath integer
+      # divide/modulo by -1 can crash. No fixed release exists yet (13.0.0 is
+      # the newest, 2026-12-22) and the app never imports ImageMath. Drop the
+      # ignore as soon as Dependabot offers a fixed Pillow.
+      - run: python -m pip_audit -r requirements.txt --ignore-vuln CVE-2026-137940
       # The DB-backed suite segfaults (exit 139) inside test_microscale on the
       # Linux runner — a native rasterio/GDAL crash that passes locally and when
       # test_microscale runs on its own. Run the raster microscale tests in a
