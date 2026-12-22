@@ -258,7 +258,7 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
             ) : !narrowed ? (
               <p className="text-ui text-muted">{t("gear.narrow")}</p>
             ) : (
-              <p className="text-ui text-muted">{t("gear.noMatch")} <button type="button" onClick={() => { setModel(query); setSource("own"); }} className="min-h-11 text-ink underline underline-offset-4">{t("gear.enterOwn")}</button></p>
+              <p className="text-ui text-muted">{t("gear.noMatch")} <button type="button" onClick={() => { setBrand(makers.find(([slug]) => slug === maker)?.[1] ?? ""); setModel(query.trim()); setSource("own"); }} className="min-h-11 text-ink underline underline-offset-4">{t("gear.enterOwn")}</button></p>
             )}
             {picked && !noSize && (
               <div role="group" aria-label={t("gear.size")}>

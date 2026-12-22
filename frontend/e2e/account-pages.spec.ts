@@ -193,3 +193,22 @@ test("gear: a wetsuit is brand, thickness and size, not a list of products", asy
   await expect(page.getByText("ION 4/3 mm")).toBeVisible();
   expect(state.gear[0]).toMatchObject({ kind: "wetsuit", sports: [], brandText: "ION", modelText: "4/3 mm", sizeText: "M", catalogSizeVariantId: null });
 });
+
+test("gear: a model missing from the catalogue keeps the brand and the word typed", async ({ page }) => {
+  await api(page, true);
+  await page.route("**/account/gear-catalog*", (route) => route.fulfill({ json: { items: ["Ozone", "Naish"].map((name, i) => ({
+    catalogSizeVariantId: `00000000-0000-4000-8000-00000000000${i}`, brand: { slug: name.toLowerCase(), name }, category: "kiteboard",
+    name: "Alpha", model: "Alpha", subtype: null, season: "Unknown", modelYear: null, identityStatus: "review",
+    size: { label: "138 x 42", value: null, unit: null }, colors: [], specifications: [], compatibility: [], useProfiles: [],
+  })) } }));
+  await page.goto("/konto/setup");
+  await page.getByRole("button", { name: /Kitesurfen/ }).click();
+  await page.getByRole("button", { name: "Ausrüstung hinzufügen" }).click();
+  await page.getByRole("button", { name: "Board", exact: true }).click();
+  await expect(page.getByRole("searchbox")).toBeVisible();
+  await page.getByLabel(/^Marke/).selectOption({ label: "Ozone" });
+  await page.getByRole("searchbox").fill("Torque V0");
+  await page.getByRole("button", { name: "Selbst eintragen" }).click();
+  await expect(page.getByLabel(/^Marke/)).toHaveValue("Ozone");
+  await expect(page.getByLabel(/^Modell/)).toHaveValue("Torque V0");
+});

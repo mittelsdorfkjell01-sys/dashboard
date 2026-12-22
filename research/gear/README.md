@@ -40,6 +40,9 @@ one request at a time per site and only where robots.txt allows it. For the
 script those pages take the same format, with our category as `product_type` and
 the page address as `url`. Where a page names no year, neither do we.
 
+`older-*.json` hold discontinued products the makers no longer list, each looked up
+by hand at a retailer or in a review.
+
 ## Property contract
 
 Claim names, value types, scopes, units and controlled vocabularies live in
