@@ -34,8 +34,15 @@ export const hasArea = (kind: GearKind) => kind === "kite" || kind === "wing" ||
 export function catalogCategories(kind: GearKind, area: GearArea): readonly string[] {
   if (kind === "board") return area === "kitesurf" ? ["kiteboard", "foil_board"] : area === "windsurf" ? ["windsurf_board"] : ["foil_board"];
   if (kind === "sail") return ["windsurf_sail"];
-  return ["kite", "bar", "wing", "foil", "surfboard", "harness", "wetsuit", "mast", "boom", "fin"].includes(kind) ? [kind] : [];
+  return ["kite", "bar", "wing", "foil", "surfboard", "harness", "mast", "boom", "fin"].includes(kind) ? [kind] : [];
 }
+
+/** Nobody remembers the model of a wetsuit: brand, thickness and size say enough. */
+export const WETSUIT_BRANDS = [
+  "Billabong", "C-Skins", "Cabrinha", "Decathlon", "GunSails", "ION", "Manera", "Mystic", "NeilPryde", "O'Neill",
+  "Patagonia", "Prolimit", "Quiksilver", "Ride Engine", "Rip Curl", "Roxy", "Vissla", "Xcel",
+] as const;
+export const WETSUIT_THICKNESSES = ["2/2 mm", "3/2 mm", "4/3 mm", "5/4 mm", "6/5 mm"] as const;
 
 /** Surf fins and windsurf fins share a category; each sport sees its own. */
 export function fitsArea(entry: Pick<GearCatalogItem, "category" | "subtype">, area: GearArea): boolean {

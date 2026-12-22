@@ -23,6 +23,7 @@ describe("gear", () => {
     expect(catalogCategories("board", "windsurf")).toEqual(["windsurf_board"]);
     expect(catalogCategories("board", "wing")).toEqual(["foil_board"]);
     expect(catalogCategories("helmet", "body")).toEqual([]);
+    expect(catalogCategories("wetsuit", "body")).toEqual([]);
   });
 
   it("offers surfers no windsurf fins and the other way round", () => {

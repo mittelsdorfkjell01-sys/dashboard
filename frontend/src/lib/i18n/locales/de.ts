@@ -441,6 +441,8 @@ export const de = {
     noMatch: "Nicht im Katalog.",
     enterOwn: "Selbst eintragen",
     allBrands: "Alle Marken",
+    narrow: "Wähle eine Marke oder tippe das Modell ein.",
+    thickness: "Dicke",
     brand: "Marke",
     model: "Modell",
     ownHint: "Eigene Einträge siehst nur du.",

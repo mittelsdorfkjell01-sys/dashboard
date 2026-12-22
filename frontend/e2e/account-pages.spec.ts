@@ -178,3 +178,18 @@ test("gear: first the sport, then its gear by kind; a foil can serve a second sp
   await arrow.click();
   await expect(page.getByRole("heading", { name: "Ausrüstung", exact: true })).toBeVisible();
 });
+
+test("gear: a wetsuit is brand, thickness and size, not a list of products", async ({ page }) => {
+  const { state } = await api(page, true);
+  await page.goto("/konto/setup");
+  await page.getByRole("button", { name: /Kleidung & Schutz/ }).click();
+  await page.getByRole("button", { name: "Ausrüstung hinzufügen" }).click();
+  await page.getByRole("button", { name: "Neopren", exact: true }).click();
+  await expect(page.getByText("Aus dem Katalog")).toHaveCount(0);
+  await page.getByLabel(/^Marke/).fill("ION");
+  await page.getByRole("checkbox", { name: "4/3 mm" }).click();
+  await page.getByLabel(/^Größe/).fill("M");
+  await page.getByRole("button", { name: "Hinzufügen", exact: true }).click();
+  await expect(page.getByText("ION 4/3 mm")).toBeVisible();
+  expect(state.gear[0]).toMatchObject({ kind: "wetsuit", sports: [], brandText: "ION", modelText: "4/3 mm", sizeText: "M", catalogSizeVariantId: null });
+});

@@ -9,7 +9,7 @@ import {
   type BoardType, type GearCatalogItem, type GearItem, type GearItemInput, type GearKind, type SportKey,
 } from "../../lib/account";
 import {
-  AREA_KINDS, catalogCategories, fitsArea, hasArea, isBodyKind, isShared, NO_SIZE, parseArea, seasonYear, SHARED_SPORTS, type GearArea,
+  AREA_KINDS, catalogCategories, fitsArea, hasArea, isBodyKind, isShared, NO_SIZE, parseArea, seasonYear, SHARED_SPORTS, WETSUIT_BRANDS, WETSUIT_THICKNESSES, type GearArea,
 } from "../../lib/gear";
 import { ChevronLeftIcon, KitesurfIcon, SurfIcon, WindsurfIcon, WingIcon } from "../../lib/icons";
 import { SPORTS, sportLabel } from "../../lib/labels";
@@ -157,7 +157,9 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
   const makers = [...new Map(catalog.map((entry) => [entry.brand.slug, entry.brand.name]))].sort((a, b) => a[1].localeCompare(b[1]));
   // Every word counts, in any order: "evo 2026" finds "Duotone Evo · 2026".
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const products = [...new Map(catalog.map((entry) => [productKey(entry), entry])).values()]
+  // Hundreds of products are no choice: the list waits for a brand or a word.
+  const narrowed = maker !== "" || words.length > 0;
+  const products = !narrowed ? (picked ? [picked] : []) : [...new Map(catalog.map((entry) => [productKey(entry), entry])).values()]
     .filter((entry) => !maker || entry.brand.slug === maker)
     .filter((entry) => { const label = productLabel(entry).toLowerCase(); return words.every((word) => label.includes(word)); })
     .sort((a, b) => a.brand.name.localeCompare(b.brand.name) || a.name.localeCompare(b.name) || (b.modelYear ?? 0) - (a.modelYear ?? 0));
@@ -253,6 +255,8 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
                   );
                 })}
               </ul>
+            ) : !narrowed ? (
+              <p className="text-ui text-muted">{t("gear.narrow")}</p>
             ) : (
               <p className="text-ui text-muted">{t("gear.noMatch")} <button type="button" onClick={() => { setModel(query); setSource("own"); }} className="min-h-11 text-ink underline underline-offset-4">{t("gear.enterOwn")}</button></p>
             )}
@@ -268,6 +272,23 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
                 </div>
               </div>
             )}
+          </>
+        ) : kind === "wetsuit" ? (
+          <>
+            <Field label={t("gear.brand")}><Input value={brand} maxLength={80} list="wetsuit-brands" autoComplete="off" onChange={(event) => setBrand(event.target.value)} /></Field>
+            <datalist id="wetsuit-brands">{WETSUIT_BRANDS.map((name) => <option key={name} value={name} />)}</datalist>
+            <div role="group" aria-label={t("gear.thickness")}>
+              <p className="text-ui font-medium text-ink">{t("gear.thickness")}</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {/* What an earlier entry says stays choosable. */}
+                {[...new Set([...WETSUIT_THICKNESSES, ...(item?.modelText ? [item.modelText] : [])])].map((value) => (
+                  <Chip key={value} className="min-h-11" active={model === value} onClick={() => setModel(model === value ? "" : value)}>{value}</Chip>
+                ))}
+              </div>
+            </div>
+            <Field label={t("gear.size")}>
+              <Input value={size} maxLength={40} placeholder={t("gear.sizeExample.wetsuit")} onChange={(event) => setSize(event.target.value)} />
+            </Field>
           </>
         ) : (
           <>

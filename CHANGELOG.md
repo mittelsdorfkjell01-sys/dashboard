@@ -22,8 +22,10 @@ approved.
 - Gear catalogue for every kind of gear, not only kites: new categories foil
   board, mast, boom and fin (migration `0111_gear_catalog_categories`, run
   before deploying the API), sizes in words, and a choice of brand in the
-  picker. The collected makers' lists in `research/gear/staging/makers-*` wait
-  for review and are not imported yet.
+  picker. The list shows only after a brand or a word; wetsuits have
+  no product list, only brand, thickness and size. The makers' lists in
+  `research/gear/staging/makers-*` are accepted except the wetsuits; import
+  them with `scripts.import_gear_staging`.
 
 ### Changed
 

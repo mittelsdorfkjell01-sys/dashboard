@@ -391,6 +391,8 @@ export const en = {
     noMatch: "Not in the catalogue.",
     enterOwn: "Enter it yourself",
     allBrands: "All brands",
+    narrow: "Choose a brand or type the model.",
+    thickness: "Thickness",
     brand: "Brand",
     model: "Model",
     ownHint: "Only you can see your own entries.",
