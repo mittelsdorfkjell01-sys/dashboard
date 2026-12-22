@@ -367,6 +367,7 @@ export const en = {
     water: "Water I like",
     weight: "Weight",
     weightLabel: "Weight in kilograms",
+    weightWhy: "We use it to work out which wind suits you and your kites.",
     saved: "Saved.",
     saveFailed: "Could not save. Please try again.",
     loadFailed: "Your details could not be loaded.",

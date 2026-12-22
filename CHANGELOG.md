@@ -21,7 +21,7 @@ approved.
 
 ### Changed
 
-- Profile holds name, sports, level, style, water, weight and visited spots.
+- Profile holds name, sports, level, style, water, weight (kitesurfing only) and visited spots.
   Settings no longer have the name, sports and wish conditions. Home location,
   travel distance, weekdays, minimum water temperature and bottom type are no
   longer asked; stored values are kept. "Favoriten" is "Gespeicherte Spots",

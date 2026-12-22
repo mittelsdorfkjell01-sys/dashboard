@@ -55,7 +55,7 @@ async function api(page: Page, signedIn: boolean) {
     if (path === "/account/submissions/similar") return json({ items: [] });
     if (path === "/account/submissions" && method === "POST") return json({ id: "sub-1", status: "pending" }, 201);
     if (path === "/regions") return json([{ id: "region-1", slug: "fehmarn", name: "Fehmarn", country: "Deutschland" }]);
-    if (path === "/account/rider-profile") return json({ weightKg: null });
+    if (path === "/account/rider-profile") return json(method === "PUT" ? { ...body, profileVersion: 2 } : { weightKg: null });
     if (path.startsWith("/account/rider-profile/"))
       return json(method === "PUT" ? body : { level: null, styleWeights: {}, preferredWaterCharacter: [] });
     // Without the catalogue the page still shows what it knows itself.
@@ -125,7 +125,17 @@ test("a guest suggests a spot without an account", async ({ page }) => {
 test("sports are picked in the profile and saved right away", async ({ page }) => {
   const { state } = await api(page, true);
   await page.goto("/konto/profil");
+  // Only kitesurfing asks for the weight, and says what for.
+  const weight = page.getByLabel("Gewicht in Kilogramm");
+  await page.getByRole("checkbox", { name: "Surfen", exact: true }).click();
+  await expect(page.getByRole("group", { name: "Surfen", exact: true })).toBeVisible();
+  await expect(weight).toHaveCount(0);
+  await page.getByRole("checkbox", { name: "Surfen", exact: true }).click();
   await page.getByRole("checkbox", { name: "Kitesurfen" }).click();
+  await expect(page.getByText("Damit berechnen wir, welcher Wind zu dir und deinen Kites passt.")).toBeVisible();
+  await weight.fill("75");
+  await page.getByRole("button", { name: "Speichern", exact: true }).click();
+  await expect(page.getByText("Gespeichert.")).toBeVisible();
   await expect.poll(() => state.user.preferences.sports).toEqual(["kitesurf"]);
   await expect(page.getByRole("checkbox", { name: "Fortgeschritten" })).toBeVisible();
 });

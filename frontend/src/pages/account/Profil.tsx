@@ -56,8 +56,7 @@ export default function Profil() {
     <div className={inPanel ? "" : "mx-auto max-w-content px-5 pb-[max(3rem,env(safe-area-inset-bottom))] pt-16"}>
       <Head onDirtyChange={setNameDirty} />
       <Counts />
-      <SportsSection />
-      <WeightSection onDirtyChange={setWeightDirty} />
+      <SportsSection onWeightDirty={setWeightDirty} />
       <VisitedSection />
       <UnsavedChangesDialog blocker={blocker} />
     </div>
@@ -130,7 +129,7 @@ function Head({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => void }) {
   );
 }
 
-function SportsSection() {
+function SportsSection({ onWeightDirty }: { onWeightDirty: (dirty: boolean) => void }) {
   const { t } = useTranslation();
   const { user, setUser } = useAuth();
   const [sports, setSports] = useState<string[]>(user?.preferences.sports ?? []);
@@ -160,7 +159,11 @@ function SportsSection() {
       {error && <p role="alert" className="mt-3 text-ui text-danger">{error}</p>}
       {sports.length > 0 && (
         <div className="mt-4 grid gap-3">
-          {sports.map((sport) => <SportCard key={sport} sport={sport as SportKey} />)}
+          {sports.map((sport) => (
+            <SportCard key={sport} sport={sport as SportKey}>
+              {sport === "kitesurf" && <WeightField onDirtyChange={onWeightDirty} />}
+            </SportCard>
+          ))}
         </div>
       )}
     </Section>
@@ -169,7 +172,7 @@ function SportsSection() {
 
 /** Level first; what one likes appears once the level is known, because the
  *  server stores both as one record that needs a level. */
-function SportCard({ sport }: { sport: SportKey }) {
+function SportCard({ sport, children }: { sport: SportKey; children?: ReactNode }) {
   const { t } = useTranslation();
   const [data, setData] = useState<RiderSportProfile | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -253,6 +256,7 @@ function SportCard({ sport }: { sport: SportKey }) {
           )}
         </>
       )}
+      {children}
     </div>
   );
 }
@@ -266,7 +270,9 @@ function Choices({ label, children }: { label: string; children: ReactNode }) {
   );
 }
 
-function WeightSection({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => void }) {
+/** Only kitesurfing uses the weight (kite size and wind), so only its card
+ *  asks for it, and says why (2026-12-22). */
+function WeightField({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => void }) {
   const { t } = useTranslation();
   const [profile, setProfile] = useState<RiderProfile | null>(null);
   const [weight, setWeight] = useState("");
@@ -274,7 +280,11 @@ function WeightSection({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => v
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const saved = profile?.weightKg == null ? "" : String(profile.weightKg);
   const dirty = profile !== null && weight !== saved;
-  useEffect(() => onDirtyChange(dirty), [dirty, onDirtyChange]);
+  useEffect(() => {
+    onDirtyChange(dirty);
+    // Deselecting the sport takes the field away, and its unsaved text with it.
+    return () => onDirtyChange(false);
+  }, [dirty, onDirtyChange]);
 
   useEffect(() => {
     let active = true;
@@ -308,11 +318,12 @@ function WeightSection({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => v
   };
 
   return (
-    <Section title={t("profile.weight")}>
-      <form onSubmit={submit} className="flex flex-wrap items-center gap-3">
+    <div className="mt-4">
+      <p className="text-caption text-muted">{t("profile.weight")}</p>
+      <form onSubmit={submit} className="mt-2 flex flex-wrap items-center gap-3">
         <div className="relative w-32">
           <Input
-            type="number" min="30" max="160" step="0.5" inputMode="decimal" aria-label={t("profile.weightLabel")}
+            type="number" min="30" max="160" step="0.5" inputMode="decimal" aria-label={t("profile.weightLabel")} aria-describedby="weight-why"
             value={weight} disabled={!profile || busy} className="pr-10"
             onChange={(event) => { setWeight(event.target.value); setNote(null); }}
           />
@@ -321,7 +332,8 @@ function WeightSection({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => v
         {dirty && <Button type="submit" loading={busy}>{t("common.save")}</Button>}
         {note && <p role={note.ok ? "status" : "alert"} className={`text-ui ${note.ok ? "text-success" : "text-danger"}`}>{note.text}</p>}
       </form>
-    </Section>
+      <p id="weight-why" className="mt-2 max-w-[42ch] text-caption text-muted">{t("profile.weightWhy")}</p>
+    </div>
   );
 }
 

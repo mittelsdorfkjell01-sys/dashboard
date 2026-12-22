@@ -30,6 +30,8 @@ neue Ausrüstung. Abweichungen und Klärungen:
 - Die Wunschbedingungen sind aus den Einstellungen heraus, die Daten bleiben.
   Offen: wie sie unter „Benachrichtigungen“ gelöst werden.
 - Fotos (Profilbild, Ausrüstung) kommen später.
+- Das Gewicht steht nur in der Kitesurfen-Karte des Profils, mit einem Satz, wozu
+  es dient. Andere Sportarten nutzen es nicht.
 - Die Vergleichstabelle auf „Gespeicherte Spots“ ist entfallen.
 
 **Die Entscheidungen dazu im Einzelnen:**

@@ -417,6 +417,7 @@ export const de = {
     water: "Dieses Wasser mag ich",
     weight: "Gewicht",
     weightLabel: "Gewicht in Kilogramm",
+    weightWhy: "Damit berechnen wir, welcher Wind zu dir und deinen Kites passt.",
     saved: "Gespeichert.",
     saveFailed: "Speichern fehlgeschlagen. Bitte versuche es erneut.",
     loadFailed: "Deine Angaben konnten nicht geladen werden.",
