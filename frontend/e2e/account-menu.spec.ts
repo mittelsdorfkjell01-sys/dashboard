@@ -30,6 +30,8 @@ async function account(page: Page, user: Record<string, unknown> | null) {
     // The session and the preferences sync both answer with the account.
     const path = new URL(route.request().url()).pathname;
     if (path === "/account/me" || path === "/account/preferences") return route.fulfill({ json: user, headers });
+    if (path.startsWith("/account/rider-profile/"))
+      return route.fulfill({ json: { level: null, styleWeights: {}, preferredWaterCharacter: [] }, headers });
     return route.fulfill({ json: { items: [], hasMore: false }, headers });
   });
 }
@@ -165,12 +167,15 @@ test.describe("phone", () => {
     expect(stored).toContain("mi");
   });
 
-  test("signed out, suggesting a spot leads through sign-in", async ({ page }) => {
+  test("signed out, suggesting a spot opens the form right away", async ({ page }) => {
     await account(page, null);
     await page.goto("/");
     const sheet = await openMenu(page);
     await sheet.getByRole("link", { name: /Spot vorschlagen/ }).click();
-    await expect(page).toHaveURL(/\/anmelden\?redirect=%2Fkonto%2Fspots/);
+    await expect(page).toHaveURL(/\/konto\/spots$/);
+    await expect(page.getByRole("heading", { name: "Spot vorschlagen" })).toBeVisible();
+    await expect(page.getByLabel(/^Name des Spots/)).toBeVisible();
+    await expect(page.getByLabel(/^E-Mail \(optional\)/)).toBeVisible();
   });
 
   test("the settings' switch thumb stretches over: leading edge first, trailing edge after", async ({ page }) => {
@@ -277,19 +282,19 @@ test.describe("desktop", () => {
     await page.goto("/");
     const sheet = await openMenu(page);
     await sheet.getByRole("button", { name: "Einstellungen" }).click();
-    await sheet.getByRole("button", { name: /Anzeigename/ }).click();
-    await sheet.getByLabel("Anzeigename").fill("Lena K.");
+    await sheet.getByRole("button", { name: /E-Mail/ }).click();
+    await sheet.getByLabel("Neue E-Mail-Adresse").fill("lena.k@example.com");
 
-    // The cross asks; "Abbrechen" keeps the menu and the typed name.
+    // The cross asks; "Abbrechen" keeps the menu and what was typed.
     await page.getByRole("button", { name: "Menü schließen" }).click();
     const ask = page.getByRole("dialog", { name: "Ungespeicherte Änderungen" });
     await expect(ask).toBeVisible();
     await ask.getByRole("button", { name: "Abbrechen" }).click();
     await expect(ask).toHaveCount(0);
-    await expect(sheet.getByLabel("Anzeigename")).toHaveValue("Lena K.");
+    await expect(sheet.getByLabel("Neue E-Mail-Adresse")).toHaveValue("lena.k@example.com");
 
     // Escape asks too.
-    await sheet.getByLabel("Anzeigename").press("Escape");
+    await sheet.getByLabel("Neue E-Mail-Adresse").press("Escape");
     await expect(ask).toBeVisible();
     await ask.getByRole("button", { name: "Abbrechen" }).click();
 

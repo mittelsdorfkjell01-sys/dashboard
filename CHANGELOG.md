@@ -6,8 +6,27 @@ approved.
 
 ## Unreleased
 
+### Added
+
+- Saving spots without an account: they stay in the browser and move into the
+  account at sign-in, lists included. The first save says where they are kept;
+  if the browser deleted them, one notice says so (marker cookie `swd_saved`,
+  no identifier). Lists of one's own for saved spots, for guests and accounts.
+- Suggesting a spot without an account, e-mail optional, with rate limit and
+  honeypot.
+- Gear ("Ausrüstung") replaces "Mein Setup": gear for all four sports and
+  clothing, from the catalogue or typed in, with size and note; a board or foil
+  can serve several sports. Migration `0110_gear_sports_and_lists` (run before
+  deploying the API; `gear_items.sport` becomes `sports`).
+
 ### Changed
 
+- Profile holds name, sports, level, style, water, weight and visited spots.
+  Settings no longer have the name, sports and wish conditions. Home location,
+  travel distance, weekdays, minimum water temperature and bottom type are no
+  longer asked; stored values are kept. "Favoriten" is "Gespeicherte Spots",
+  shown with photo and current wind; the comparison table is gone. The privacy
+  policy describes the new storage.
 - Burger menu on phones: a full-screen sheet of tiles (sign-in or greeting,
   profile, gear, saved spots, settings, dark mode, suggest a spot; the trip
   planner is announced). Each tile opens its own page, whose close control

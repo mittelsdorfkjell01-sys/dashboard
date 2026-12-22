@@ -28,6 +28,7 @@ export const HELP_ANCHOR = {
   /** Entry-level anchors, linked from outside the page or from other answers. */
   regionUnknown: "regionale-windverfuegbarkeit",
   windMonths: "windmonate-suche",
+  savedSpots: "gespeicherte-spots",
   spotSuggest: "spot-vorschlagen",
   community: "community-beitraege",
 } as const;
@@ -76,8 +77,8 @@ export const DATENSCHUTZ_SECTIONS = [
   { id: "verantwortlicher", title: "1. Verantwortlicher und Datenschutzkontakt", title_en: "1. Controller and data protection contact" },
   { id: "websiteaufruf", title: "2. Websiteaufruf, Server-Protokolle und Missbrauchsschutz", title_en: "2. Visiting the website, server logs and abuse protection" },
   { id: "konto", title: "3. Konto, Bestätigung, Anmeldung und Passwortwiederherstellung", title_en: "3. Account, confirmation, sign-in and password recovery" },
-  { id: "einstellungen", title: "4. Favoriten, Sportarten, Einheiten und persönliche Einstellungen", title_en: "4. Favourites, sports, units and personal settings" },
-  { id: "setup", title: "5. Rider- und Kite-Setup (Personalisierung)", title_en: "5. Rider and kite setup (personalisation)" },
+  { id: "einstellungen", title: "4. Gespeicherte Spots, Sportarten, Einheiten und persönliche Einstellungen", title_en: "4. Saved spots, sports, units and personal settings" },
+  { id: "setup", title: "5. Fahrprofil und Ausrüstung (Personalisierung)", title_en: "5. Riding profile and gear (personalisation)" },
   { id: "beitraege", title: "6. Spotvorschläge und Community-Beiträge", title_en: "6. Spot suggestions and community contributions" },
   { id: "reichweite", title: "7. Nutzungsereignisse und Reichweitenmessung", title_en: "7. Usage events and audience measurement" },
   { id: "cookies", title: "8. Cookies und lokale Speicherung", title_en: "8. Cookies and local storage" },

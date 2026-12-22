@@ -10,7 +10,7 @@
  *   2. Flags *leaked keys*: a catalogue key that reaches the DOM as literal
  *      text instead of being resolved. TypeScript cannot see this class of bug
  *      — the key is a valid string in a `string` slot — and it happened for
- *      real: the style/water label lists in MeinSetup carried catalogue keys
+ *      real: the style/water label lists in the former setup page carried catalogue keys
  *      while their render sites still printed the raw value, so the page would
  *      have shown "setup.styles.freeride".
  *

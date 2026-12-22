@@ -3,7 +3,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../../context/AuthContext";
 import { usePrefs } from "../../context/PrefsContext";
 import {
-  updateProfile,
   requestEmailChange,
   updatePreferences,
   changePassword,
@@ -24,7 +23,6 @@ import { ChevronRightIcon } from "../../lib/icons";
 import { useInMenuPanel } from "../../lib/menuPanel";
 import Modal from "../../components/ui/Modal";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
-import SportConditionsSection from "./SportConditionsSection";
 import { AccountPage } from "./AccountLayout";
 import UnsavedChangesDialog from "../../components/admin/UnsavedChangesDialog";
 import {
@@ -38,17 +36,12 @@ import { useTranslation } from "react-i18next";
 
 /**
  * Account settings (redesign 2026-12-10): short groups with a small caps
- * label, no hairlines and no boxes, a lot of room. Order: units, my
- * conditions, display, account, data, notifications (only where mail is set
+ * label, no hairlines and no boxes, a lot of room. Order: units, display, account, data, notifications (only where mail is set
  * up), sign out. Nothing "planned" is shown — only what works.
  */
 export default function Einstellungen() {
   const { t } = useTranslation();
   const { blocker, markDirty, markClean, setDirty } = useUnsavedChangesGuard();
-  const setProfileDirty = useCallback(
-    (value: boolean) => (value ? markDirty("profile") : markClean("profile")),
-    [markClean, markDirty]
-  );
   const setPasswordDirty = useCallback(
     (value: boolean) => (value ? markDirty("password") : markClean("password")),
     [markClean, markDirty]
@@ -57,19 +50,14 @@ export default function Einstellungen() {
     (value: boolean) => (value ? markDirty("email") : markClean("email")),
     [markClean, markDirty]
   );
-  const setConditionsDirty = useCallback(
-    (value: boolean) => (value ? markDirty("conditions") : markClean("conditions")),
-    [markClean, markDirty]
-  );
   const { user } = useAuth();
   if (!user) return <GuestSettings />;
   return (
     <AccountPage title={t("settings.pageTitle")}>
       <div className="space-y-12">
         <UnitsSection />
-        <SportConditionsSection onDirtyChange={setConditionsDirty} />
         <DisplaySection />
-        <AccountSection onProfileDirty={setProfileDirty} onEmailDirty={setEmailDirty} onPasswordDirty={setPasswordDirty} />
+        <AccountSection onEmailDirty={setEmailDirty} onPasswordDirty={setPasswordDirty} />
         <PrivacySection onDirtyChange={(dirty) => setDirty("delete-account", dirty)} />
         {user.mailAvailable && <NotificationsSection />}
         <SignOutSection />
@@ -131,7 +119,7 @@ function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   );
 }
 
-/** A row that opens its form below it (name, e-mail, password). */
+/** A row that opens its form below it (e-mail, password). */
 function DisclosureRow({ label, value, children }: { label: string; value: string; children: ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
@@ -225,14 +213,12 @@ function DisplaySection() {
   );
 }
 
-// --- Account: name, e-mail and password as rows that open their form -------
+// --- Account: e-mail and password (the name is edited in the profile) as rows that open their form -------
 
 function AccountSection({
-  onProfileDirty,
   onEmailDirty,
   onPasswordDirty,
 }: {
-  onProfileDirty: (dirty: boolean) => void;
   onEmailDirty: (dirty: boolean) => void;
   onPasswordDirty: (dirty: boolean) => void;
 }) {
@@ -240,9 +226,6 @@ function AccountSection({
   const { user } = useAuth();
   return (
     <Section title={t("settings.account.title")}>
-      <DisclosureRow label={t("settings.profile.name")} value={user?.displayName ?? ""}>
-        <ProfileForm onDirtyChange={onProfileDirty} />
-      </DisclosureRow>
       <DisclosureRow label={t("settings.rows.email")} value={user?.email ?? ""}>
         <EmailForm onDirtyChange={onEmailDirty} />
       </DisclosureRow>
@@ -250,47 +233,6 @@ function AccountSection({
         <PasswordForm onDirtyChange={onPasswordDirty} />
       </DisclosureRow>
     </Section>
-  );
-}
-
-function ProfileForm({ onDirtyChange }: { onDirtyChange: (dirty: boolean) => void }) {
-  const { t } = useTranslation();
-  const { user, setUser } = useAuth();
-  const [name, setName] = useState(user?.displayName ?? "");
-  const [note, setNote] = useState<{ kind: "ok" | "err"; msg: string } | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  useEffect(() => {
-    onDirtyChange(name !== (user?.displayName ?? ""));
-  }, [name, onDirtyChange, user?.displayName]);
-
-  const onSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    setNote(null);
-    setBusy(true);
-    try {
-      const updated = await updateProfile({ displayName: name });
-      setUser(updated);
-      setNote({ kind: "ok", msg: t("settings.profile.saved") });
-    } catch (err) {
-      setNote({ kind: "err", msg: err instanceof AccountError ? err.message : t("settings.profile.failed") });
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      <Field label={t("settings.profile.name")}>
-        <Input value={name} onChange={(e) => setName(e.target.value)} autoComplete="nickname" />
-      </Field>
-      <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" disabled={busy}>
-          {busy ? t("settings.profile.submitting") : t("settings.profile.submit")}
-        </Button>
-        {note && <Note kind={note.kind}>{note.msg}</Note>}
-      </div>
-    </form>
   );
 }
 

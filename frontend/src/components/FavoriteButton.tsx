@@ -1,21 +1,21 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import { isFavorite, toggleFavorite, FAVORITES_EVENT } from "../lib/account";
+import { AccountError, isFavorite, toggleFavorite, FAVORITES_EVENT } from "../lib/account";
+import { claimFirstSaveHint } from "../lib/guestSaved";
+import { FIRST_SAVE_EVENT } from "./SavedNotice";
 import { BookmarkIcon, BookmarkFilledIcon } from "../lib/icons";
 import type { Spot } from "../lib/types";
 import { t } from "i18next";
 
-/** Compact save/bookmark toggle (no label). Logged out → sign-in prompt;
- *  logged in → the real favorites endpoint (`/account/favorites/:id`).
+/** Compact save/bookmark toggle (no label). Signed in it writes to the
+ *  account, without an account to this browser (lib/account decides); the very
+ *  first guest save explains that once (SavedNotice).
  *  Optimistic: the mark fills the moment it is tapped (toggleFavorite flips
  *  the cache first) and drains back with one factual line if the server
  *  refuses. A second tap while a request is open is ignored, not queued. */
 export default function FavoriteButton({ spot }: { spot: Spot }) {
   const id = spot.uuid ?? spot.id;
-  const { user } = useAuth();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const { user, ready } = useAuth();
   const [fav, setFav] = useState(() => isFavorite(id));
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -27,18 +27,14 @@ export default function FavoriteButton({ spot }: { spot: Spot }) {
   }, [id]);
 
   const onClick = async () => {
-    if (!user) {
-      const here = location.pathname + location.search + location.hash;
-      navigate(`/anmelden?redirect=${encodeURIComponent(here)}`);
-      return;
-    }
     if (busy) return;
     setBusy(true);
     setError(null);
     try {
-      await toggleFavorite({ id, name: spot.name, region: spot.region, sports: spot.sports });
-    } catch {
-      setError(t("spot.favorite.failed"));
+      const saved = await toggleFavorite({ id, name: spot.name, region: spot.region, sports: spot.sports });
+      if (saved && ready && !user && claimFirstSaveHint()) window.dispatchEvent(new Event(FIRST_SAVE_EVENT));
+    } catch (reason) {
+      setError(reason instanceof AccountError && !user ? reason.message : t("spot.favorite.failed"));
     } finally {
       setBusy(false);
     }

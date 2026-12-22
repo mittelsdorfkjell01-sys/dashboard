@@ -7,12 +7,16 @@ import Footer from "../../components/Footer";
 import { useInMenuPanel } from "../../lib/menuPanel";
 import { requestAccountMenu } from "../../lib/accountMenuReturn";
 
+/** What works without an account: units and display, saved spots (both kept in
+ *  the browser) and suggesting a spot. */
+const GUEST_PAGES = new Set(["/konto/einstellungen", "/konto/favoriten", "/konto/spots"]);
+
 /**
  * Full-screen shell for the signed-in account area. Every sub-page is its own
- * full-bleed screen opened from the account menu, including Mein Setup; a single close affordance in
+ * full-bleed screen opened from the account menu, including Ausrüstung; a single close affordance in
  * the top-right corner steps back to wherever the visitor came from (the menu,
- * a spot, the landing page). Redirects to /anmelden when signed out — except
- * the settings, whose units a guest can set too.
+ * a spot, the landing page). Redirects to /anmelden when signed out, except on
+ * the GUEST_PAGES.
  *
  * The old brand bar + tab rail were dropped: the account areas are now reached
  * from the burger menu (see AccountMenu / Figma Frame 76/77), not a tab shell.
@@ -33,10 +37,7 @@ export default function AccountLayout() {
         <button type="button" onClick={() => void refreshSession()} className="mt-6 min-h-11 rounded-card bg-ink px-5 text-ui font-semibold text-surface">{t("common.retry")}</button>
       </main>
     );
-  // The settings open for guests too: their units live in the browser
-  // (PrefsContext), the account parts ask to sign in (2026-11-27).
-  const guestPage = location.pathname === "/konto/einstellungen";
-  if (!user && !guestPage) {
+  if (!user && !GUEST_PAGES.has(location.pathname)) {
     const redirect = encodeURIComponent(location.pathname + location.search + location.hash);
     return <Navigate to={`/anmelden?redirect=${redirect}`} replace />;
   }
@@ -72,7 +73,7 @@ export default function AccountLayout() {
 
 /**
  * Shared padded container + title for the plain account sub-pages (Saved,
- * Spots besucht, Spots hinzufügen, Mein Setup, Einstellungen). Profil brings its own
+ * Spots besucht, Spot vorschlagen, Ausrüstung, Einstellungen). Profil brings its own
  * full-bleed hero instead of this header.
  */
 export function AccountPage({

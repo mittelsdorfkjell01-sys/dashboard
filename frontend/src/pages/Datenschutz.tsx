@@ -110,9 +110,15 @@ function PrivacyDe({ controller }: { controller: Controller }) {
 
             <Section id="einstellungen">
               <p>
-                In Ihrem Konto speichern wir Ihre Favoriten, bevorzugte Sportarten, Anzeigeeinheiten und
-                vergleichbare persönliche Einstellungen, damit die Plattform für Sie nutzbar und
-                vorkonfiguriert bleibt.
+                In Ihrem Konto speichern wir Ihre gespeicherten Spots und die Listen, in die Sie sie
+                sortieren, Ihre Anzeigeeinheiten und vergleichbare persönliche Einstellungen, damit die
+                Plattform für Sie nutzbar und vorkonfiguriert bleibt.
+              </p>
+              <p>
+                Ohne Konto liegen gespeicherte Spots und Listen ausschließlich in Ihrem Browser
+                (localStorage). Wenn Sie sich anmelden, übernehmen wir sie in Ihr Konto und entfernen sie
+                aus dem Browser. Sie können sie jederzeit selbst entfernen; manche Browser löschen sie nach
+                einiger Zeit ohne Besuch von sich aus.
               </p>
               <p>
                 Auf der Karte eines Spots können Sie einen eigenen Standort festlegen, entweder über die
@@ -136,9 +142,12 @@ function PrivacyDe({ controller }: { controller: Controller }) {
 
             <Section id="setup">
               <p>
-                Wenn Sie „Mein Setup" ausfüllen, verarbeiten wir freiwillige Angaben wie Gewicht, Level,
-                Ausrüstung, Fahrvorlieben und optional einen ungefähren Heimatort. Diese Angaben dienen der
-                persönlichen Spot-Auswahl und sind jederzeit änder- oder löschbar.
+                In „Profil" und „Ausrüstung" können Sie freiwillige Angaben machen: Sportarten, Level,
+                Gewicht, Fahrvorlieben und Ihr Material einschließlich eigener Notizen. Sie sind nur für Sie
+                sichtbar, dienen Ihrer Übersicht und der persönlichen Spot-Auswahl und sind jederzeit änder-
+                oder löschbar. Haben Sie früher unter „Mein Setup" weitere Angaben gemacht, etwa einen
+                ungefähren Heimatort, bleiben diese in Ihrem Konto gespeichert, bis Sie das Konto löschen
+                oder uns um die Löschung bitten; sie sind im Datenexport enthalten.
               </p>
               <p>Rechtsgrundlage: Vertragserfüllung bzw. Ihre Einwilligung bei freiwilligen Angaben.</p>
             </Section>
@@ -150,13 +159,18 @@ function PrivacyDe({ controller }: { controller: Controller }) {
                 sein. Für Fotos bestätigen Sie vor dem Hochladen eine Rechte- und Einwilligungserklärung.
                 Beiträge werden vor einer Veröffentlichung bzw. im laufenden Betrieb redaktionell moderiert.
               </p>
+              <p>
+                Einen Spot können Sie auch ohne Konto vorschlagen. Eine E-Mail-Adresse ist dabei freiwillig;
+                wir verwenden sie nur für Rückfragen zu diesem Vorschlag und veröffentlichen sie nicht. Zum
+                Schutz vor Missbrauch speichern wir zum Vorschlag einen Hashwert Ihrer IP-Adresse.
+              </p>
               <p>Rechtsgrundlage: Ihre Einwilligung für freiwillige Veröffentlichungen.</p>
             </Section>
 
             <Section id="reichweite">
               <p>
                 Zur Verbesserung und Qualitätsmessung erfassen wir Nutzungsereignisse (zum Beispiel
-                Ansichten, Klicks, Suchen und Favoriten-Aktionen). Dafür wird im Browser eine zufällige,
+                Ansichten, Klicks, Suchen und das Speichern von Spots). Dafür wird im Browser eine zufällige,
                 nicht an Ihren Namen gebundene Kennung gespeichert. Angemeldeten Konten zugeordnete
                 Ereignisse sind im Datenexport enthalten und werden mit dem Konto gelöscht; anonyme
                 Ereignisse werden standardmäßig nach 180 Tagen gelöscht.
@@ -178,8 +192,13 @@ function PrivacyDe({ controller }: { controller: Controller }) {
                 </li>
                 <li>
                   lokale Speicherung im Browser (localStorage) für funktionale Zwecke wie Ihr Farbschema,
-                  Ihre Anzeigeeinheiten/Einstellungen, zuletzt gesuchte Spots und einen von Ihnen
-                  gesetzten Kartenstandort (siehe Punkt 4);
+                  Ihre Anzeigeeinheiten/Einstellungen, zuletzt gesuchte Spots, ohne Konto gespeicherte
+                  Spots und Listen sowie einen von Ihnen gesetzten Kartenstandort (siehe Punkt 4);
+                </li>
+                <li>
+                  wenn Sie ohne Konto einen Spot speichern, ein funktionales Cookie (swd_saved, höchstens
+                  1 Jahr). Es enthält keine Kennung, sondern nur die Angabe, dass etwas gespeichert wurde.
+                  Damit können wir Ihnen sagen, wenn Ihr Browser die gespeicherten Spots entfernt hat;
                 </li>
                 <li>
                   eine zufällige, nicht namensbezogene Kennung für die unter Punkt 7 beschriebene
@@ -326,8 +345,13 @@ function PrivacyEn({ controller }: { controller: Controller }) {
 
       <Section id="einstellungen">
         <p>
-          In your account we store your favourites, preferred sports, display units and similar personal
-          settings so that the platform stays usable and set up for you.
+          In your account we store your saved spots and the lists you sort them into, your display units
+          and similar personal settings so that the platform stays usable and set up for you.
+        </p>
+        <p>
+          Without an account, saved spots and lists are kept only in your browser (localStorage). When you
+          sign in, we move them into your account and remove them from the browser. You can remove them
+          yourself at any time; some browsers delete them on their own after a while without a visit.
         </p>
         <p>
           On a spot’s map you can set your own location, either through your browser’s location sharing
@@ -349,9 +373,12 @@ function PrivacyEn({ controller }: { controller: Controller }) {
 
       <Section id="setup">
         <p>
-          If you fill in “My setup”, we process voluntary details such as weight, level, equipment,
-          riding preferences and, optionally, an approximate home location. These details are used for
-          your personal spot selection and can be changed or deleted at any time.
+          Under “Profile” and “Gear” you can enter voluntary details: sports, level, weight, riding
+          preferences and your equipment including your own notes. They are visible only to you, serve
+          your own overview and your personal spot selection, and can be changed or deleted at any time.
+          If you previously entered further details under “My setup”, such as an approximate home location,
+          they stay in your account until you delete the account or ask us to delete them; they are
+          included in the data export.
         </p>
         <p>Legal basis: performance of a contract, or your consent for voluntary details.</p>
       </Section>
@@ -363,13 +390,18 @@ function PrivacyEn({ controller }: { controller: Controller }) {
           declaration before uploading. Contributions are moderated editorially before publication or
           during operation.
         </p>
+        <p>
+          You can also suggest a spot without an account. An email address is optional; we use it only for
+          questions about that suggestion and do not publish it. To prevent abuse we store a hash of your
+          IP address with the suggestion.
+        </p>
         <p>Legal basis: your consent for voluntary publications.</p>
       </Section>
 
       <Section id="reichweite">
         <p>
           To improve the service and measure quality we record usage events (for example views, clicks,
-          searches and favourite actions). For this a random identifier that is not linked to your name
+          searches and saving spots). For this a random identifier that is not linked to your name
           is stored in the browser. Events linked to signed-in accounts are included in the data export
           and deleted with the account; anonymous events are deleted after 180 days by default.
         </p>
@@ -387,8 +419,13 @@ function PrivacyEn({ controller }: { controller: Controller }) {
           </li>
           <li>
             local storage in the browser (localStorage) for functional purposes such as your colour
-            scheme, your display units and settings, recently searched spots and a map location you have
-            set (see section 4);
+            scheme, your display units and settings, recently searched spots, spots and lists saved
+            without an account, and a map location you have set (see section 4);
+          </li>
+          <li>
+            if you save a spot without an account, a functional cookie (swd_saved, at most 1 year). It
+            contains no identifier, only the information that something was saved, so that we can tell you
+            when your browser has removed your saved spots;
           </li>
           <li>a random identifier not linked to your name for the audience measurement described in section 7.</li>
         </ul>

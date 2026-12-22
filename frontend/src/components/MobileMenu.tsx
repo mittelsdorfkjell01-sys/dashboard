@@ -52,13 +52,11 @@ export default function MobileMenu({
   const { user } = useAuth();
   const location = useLocation();
   const signInHref = `/anmelden?redirect=${encodeURIComponent(location.pathname + location.search)}`;
-  const savedCount = useSavedCount(Boolean(user));
+  const savedCount = useSavedCount();
   const sports = (user?.preferences.sports ?? []).map(sportLabel).join(" · ");
-  const savedHint = !user
-    ? t("menu.tiles.savedGuest")
-    : savedCount === null
-      ? t("menu.tiles.savedHint")
-      : t("menu.tiles.savedCount", { count: savedCount });
+  const savedHint = savedCount === null || (!user && savedCount === 0)
+    ? t("menu.tiles.savedHint")
+    : t("menu.tiles.savedCount", { count: savedCount });
 
   return (
     <div className="flex min-h-full flex-col gap-3">
@@ -203,20 +201,19 @@ function DarkModeRow() {
   );
 }
 
-/** How many spots the account has saved; null until that is known. */
-function useSavedCount(signedIn: boolean): number | null {
+/** How many spots are saved (account or browser); null until that is known. */
+function useSavedCount(): number | null {
   const read = () => {
     const state = getFavoritesState();
     return state.status === "ready" ? state.items.length : null;
   };
   const [count, setCount] = useState<number | null>(read);
   useEffect(() => {
-    if (!signedIn) return;
     const update = () => setCount(read());
     window.addEventListener(FAVORITES_EVENT, update);
     if (getFavoritesState().status === "idle") void refreshFavorites();
     else update();
     return () => window.removeEventListener(FAVORITES_EVENT, update);
-  }, [signedIn]);
+  }, []);
   return count;
 }

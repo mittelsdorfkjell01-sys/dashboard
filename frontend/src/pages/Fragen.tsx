@@ -252,7 +252,11 @@ const SECTIONS: Section[] = [
         ],
       },
       { q: "help.account.setup.q", blocks: [p("help.account.setup.p1")] },
-      { q: "help.account.home.q", blocks: [p("help.account.home.p1")] },
+      {
+        q: "help.account.saved.q",
+        anchor: ANCHOR.savedSpots,
+        blocks: [p("help.account.saved.p1"), p("help.account.saved.p2")],
+      },
       { q: "help.account.profile.q", blocks: [rich("help.account.profile.p1")] },
       {
         q: "help.account.exportDelete.q",

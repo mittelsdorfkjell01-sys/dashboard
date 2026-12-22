@@ -20,10 +20,21 @@ https://claude.ai/artifact/CzW6Fq4hL6VRB8rQSKR54N
   Kontakt). Das ersetzt 2.3.
 - Der Dunkelmodus-Schalter steht im Menü und zusätzlich in den Einstellungen.
 
-**Entschieden, noch nicht umgesetzt:**
+**Ebenfalls umgesetzt (Seiten hinter dem Menü, Branch `feat/menu-pages`):**
+Speichern und Vorschlagen ohne Konto, eigene Listen, das neue Profil und die
+neue Ausrüstung. Abweichungen und Klärungen:
 
-- Gespeicherte Spots und „Spot vorschlagen“ für Gäste (2.4 und 3). Bis dahin
-  führen beide Kacheln einen Gast zur Anmeldung.
+- Die alten Setup-Felder (Heimatort, Entfernung, Wochentage, Mindesttemperatur
+  des Wassers, Untergrund) sind ausgeblendet, die Daten bleiben. Später
+  entscheiden, ob die Funktion zurückkommt.
+- Die Wunschbedingungen sind aus den Einstellungen heraus, die Daten bleiben.
+  Offen: wie sie unter „Benachrichtigungen“ gelöst werden.
+- Fotos (Profilbild, Ausrüstung) kommen später.
+- Die Vergleichstabelle auf „Gespeicherte Spots“ ist entfallen.
+
+**Die Entscheidungen dazu im Einzelnen:**
+
+- Gespeicherte Spots und „Spot vorschlagen“ für Gäste (2.4 und 3).
 - Gespeicherte Spots zeigen Name, Bild und aktuellen Wind. Neben „Alle
   gespeicherten“ gibt es freiwillige eigene Listen, auch für Gäste.
 - Safari löscht die Liste wirklich (am iPhone getestet). Deshalb ein Hinweis

@@ -18,6 +18,7 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import RouteError from "./components/RouteError";
 import { ADMIN_DEPLOY } from "./lib/target";
 import { AuthProvider } from "./context/AuthContext";
+import SavedNotice from "./components/SavedNotice";
 import { PrefsProvider } from "./context/PrefsContext";
 import { SpotOriginProvider } from "./context/SpotOriginContext";
 import { initializeTheme } from "./lib/theme";
@@ -76,7 +77,7 @@ const Favoriten = React.lazy(() => import("./pages/account/Favoriten"));
 const BesuchteSpots = React.lazy(() => import("./pages/account/BesuchteSpots"));
 const MeineSpots = React.lazy(() => import("./pages/account/MeineSpots"));
 const Einstellungen = React.lazy(() => import("./pages/account/Einstellungen"));
-const MeinSetup = React.lazy(() => import("./pages/account/MeinSetup"));
+const Ausruestung = React.lazy(() => import("./pages/account/Ausruestung"));
 
 function RouteFallback() {
   const { t } = useTranslation();
@@ -178,7 +179,7 @@ async function bootstrap() {
         { path: "besucht", element: <BesuchteSpots /> },
         { path: "spots", element: <MeineSpots /> },
         { path: "einstellungen", element: <Einstellungen /> },
-        { path: "setup", element: <MeinSetup /> },
+        { path: "setup", element: <Ausruestung /> },
       ],
     },
   ];
@@ -206,6 +207,7 @@ async function bootstrap() {
         <SpotOriginProvider>
           <>
             <ScrollManager />
+            <SavedNotice />
             <Suspense fallback={<RouteFallback />}>
               <LocaleOutlet />
             </Suspense>

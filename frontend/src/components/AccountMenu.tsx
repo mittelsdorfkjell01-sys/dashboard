@@ -30,7 +30,7 @@ interface NavItem {
  *  same components as the /konto/* routes, loaded on first use. */
 const SCREENS = {
   profile: lazy(() => import("../pages/account/Profil")),
-  setup: lazy(() => import("../pages/account/MeinSetup")),
+  setup: lazy(() => import("../pages/account/Ausruestung")),
   saved: lazy(() => import("../pages/account/Favoriten")),
   settings: lazy(() => import("../pages/account/Einstellungen")),
 } satisfies Record<string, ComponentType>;
@@ -38,8 +38,8 @@ type Screen = keyof typeof SCREENS;
 const isScreen = (value: string): value is Screen => value in SCREENS;
 
 /**
- * The large rows, in the order the user set on 2026-12-10: Profil, Mein
- * Setup, Gespeicherte Spots, and Einstellungen last. Each opens its page in
+ * The large rows, in the order the user set on 2026-12-10: Profil,
+ * Ausrüstung, Gespeicherte Spots, and Einstellungen last. Each opens its page in
  * the panel. Visited spots live in the profile only.
  */
 const NAV: (Omit<NavItem, "to"> & { screen: Screen })[] = [
@@ -66,7 +66,7 @@ const SMALL: NavItem[] = [
  * is a sheet that rises from the bottom with tiles and a cross of its own
  * (components/MobileMenu, 2026-12-22). The panel holds:
  *
- *   1. the large rows (Profil, Mein Setup, Gespeicherte Spots, Einstellungen),
+ *   1. the large rows (Profil, Ausrüstung, Gespeicherte Spots, Einstellungen),
  *   2. at the foot, small: Kontakt · Daten & Fragen · Fehler melden,
  *   3. a photo tile to suggest a spot, nearly to the panel's edges.
  *
@@ -517,7 +517,7 @@ function MenuRows({
       </nav>
 
       {/* Suggesting a spot: a photo tile that runs nearly to the panel's
-          edges (2026-12-10). Signed out it leads through sign-in. */}
+          edges (2026-12-10). Works without an account. */}
       <Link
         to="/konto/spots"
         onClick={onClose}

@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
  * *valid* catalogue key that reaches the DOM as literal text because its render
  * site printed the raw value instead of passing it through `t()`.
  *
- * It happened for real — the style and water label lists in MeinSetup carried
+ * It happened for real — the style and water label lists in the former setup page carried
  * catalogue keys while their rows still rendered the tuple value, so the page
  * would have read "setup.styles.freeride". The key is a plain `string` in a
  * `string` slot, so the compiler is satisfied and the lint guard (which looks
