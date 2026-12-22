@@ -3,7 +3,6 @@ import { Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
 import { ChevronLeftIcon, CloseIcon } from "../../lib/icons";
-import Footer from "../../components/Footer";
 import { useInMenuPanel } from "../../lib/menuPanel";
 import { requestAccountMenu } from "../../lib/accountMenuReturn";
 
@@ -107,9 +106,6 @@ export default function AccountLayout() {
       <StepBack.Provider value={stepBack}>
         <Outlet />
       </StepBack.Provider>
-      {/* The info and legal pages are linked from the footer only; the
-          account area keeps it so the Impressum is one tap away here too. */}
-      <Footer />
     </div>
   );
 }

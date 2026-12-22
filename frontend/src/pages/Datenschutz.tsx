@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import LandingHeader from "../components/LandingHeader";
-import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
 import LegalLanguageNote from "../components/LegalLanguageNote";
 import { pick } from "../lib/i18n/locale";
@@ -44,7 +43,6 @@ export default function Datenschutz() {
           {english ? <PrivacyEn controller={controller} /> : <PrivacyDe controller={controller} />}
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

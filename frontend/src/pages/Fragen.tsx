@@ -11,7 +11,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 
 import LandingHeader from "../components/LandingHeader";
-import Footer from "../components/Footer";
 import { ChevronDownIcon, MenuIcon, SafetyIcon } from "../lib/icons";
 import { getLenis } from "../lib/lenis";
 import PageBackLink from "../components/PageBackLink";
@@ -579,7 +578,6 @@ export default function Fragen() {
         </div>
       </main>
       <JumpMenu active={active} onJump={jumpTo} />
-      <Footer />
     </div>
   );
 }

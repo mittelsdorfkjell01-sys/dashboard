@@ -409,7 +409,37 @@ test.describe("desktop", () => {
   });
 });
 
-test("the sign-in page and the footer still link the Impressum", async ({ page }) => {
-  await page.goto("/anmelden");
-  await expect(page.getByRole("contentinfo").getByRole("link", { name: "Impressum" })).toBeVisible();
+test("the info and legal links stand at the end of the homepage and nowhere else", async ({ page }) => {
+  await account(page, null);
+  await page.goto("/");
+  const footer = page.getByRole("contentinfo");
+  for (const name of ["Daten & Fragen", "Kontakt", "Nutzungsbedingungen", "Impressum", "Datenschutz"])
+    await expect(footer.getByRole("link", { name })).toBeVisible();
+  for (const path of ["/anmelden", "/konto/favoriten", "/konto/einstellungen", "/konto/spots", "/kontakt", "/impressum", "/search?q=Tarifa"]) {
+    await page.goto(path);
+    await expect(page.locator("main, h1").first()).toBeVisible();
+    await expect(page.getByText("404")).toHaveCount(0);
+    await expect(page.getByRole("contentinfo")).toHaveCount(0);
+  }
+});
+
+test("the settings switch the theme with the same wave as the menu", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+  await account(page, null);
+  await page.goto("/konto/einstellungen");
+  const root = page.locator("html");
+  await page.evaluate(() => {
+    const seen: string[] = [];
+    (window as unknown as { waves: string[] }).waves = seen;
+    new MutationObserver(() => {
+      const wave = document.documentElement.dataset.themeWave;
+      if (wave) seen.push(wave);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme-wave"] });
+  });
+  for (const [label, theme] of [["Darkmode aktivieren", "dark"], ["Whitemode aktivieren", "light"]]) {
+    await page.getByRole("switch", { name: label }).click();
+    await expect(root).toHaveAttribute("data-theme", theme);
+    await expect(root).not.toHaveAttribute("data-theme-wave", /./);
+  }
+  expect(await page.evaluate(() => (window as unknown as { waves: string[] }).waves)).toEqual(["rise", "fall"]);
 });

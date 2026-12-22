@@ -29,6 +29,9 @@ approved.
 
 ### Changed
 
+- The footer with the info and legal links stands at the end of the homepage
+  only; no other page carries it. The theme switch in the settings plays the
+  same wave as the one in the burger menu.
 - Profile holds name, sports, level, style, water, weight (kitesurfing only) and visited spots.
   Settings no longer have the name, sports and wish conditions. Home location,
   travel distance, weekdays, minimum water temperature and bottom type are no

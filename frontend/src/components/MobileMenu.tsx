@@ -39,7 +39,7 @@ const PRESS = "transition-opacity hover:opacity-80 active:opacity-70";
  *      Einstellungen; the trip planner announced, not tappable,
  *   3. at the foot: dark mode, then suggesting a spot.
  *
- * Contact, help and the legal pages are in the footer.
+ * Contact, help and the legal pages are in the homepage's footer.
  */
 export default function MobileMenu({
   onClose,

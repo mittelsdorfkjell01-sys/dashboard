@@ -3,7 +3,6 @@ import { Link, useSearchParams } from "react-router-dom";
 import SpotTabs from "../components/SpotTabs";
 import RegionWindView from "../components/search/RegionWindView";
 import ResultsHeader from "../components/ResultsHeader";
-import Footer from "../components/Footer";
 import SpotCard from "../components/SpotCard";
 import RegionTile from "../components/RegionTile";
 import { ErrorBanner, EmptyState } from "../components/AsyncStates";
@@ -152,11 +151,10 @@ function RegionRow({
  * flush with the first result row, and the map sticks exactly where it first
  * stands (measured, not a fixed `top-24`): it never moves while the results
  * scroll — before, it slid up the few pixels between its place and `top-24`.
- * Only once the results end does it leave with the page, so the footer stays
- * reachable. The map is the Spots map without mode switch, list, layers or
+ * Only once the results end does it leave with the page. The map is the Spots map without mode switch, list, layers or
  * spot bar; a spot chosen on it appears as the first tile of the column.
  */
-export const RESULTS_COLUMN = "mx-auto w-full max-w-[1180px] px-4 pt-2 pb-16 sm:px-8";
+export const RESULTS_COLUMN = "mx-auto w-full max-w-[1180px] px-4 pt-2 pb-24 sm:px-8";
 
 function ResultsLayout({
   children,
@@ -199,7 +197,7 @@ function ResultsLayout({
     height: `max(420px, min(720px, calc(100vh - ${stickyTop}px - 1.5rem)))`,
   };
   return (
-    <div className="mx-auto w-full max-w-[1570px] px-4 pt-2 pb-16 sm:px-8">
+    <div className="mx-auto w-full max-w-[1570px] px-4 pt-2 pb-24 sm:px-8">
       {head}
       <div ref={gridRef} className={`mt-8${mapColumn ? " lg:grid lg:grid-cols-[1fr_minmax(360px,40%)] lg:items-start lg:gap-8" : ""}`}>
         <div className="min-w-0 space-y-10">{children}</div>
@@ -563,7 +561,7 @@ export default function SearchResults() {
         {/* The loading state takes the results' own shape — same column,
             same map column, same card grid, and room for the view tabs a
             place search gets — so the arriving results do not shove the
-            heading, the cards and the footer around (CLS, F12). */}
+            heading and the cards around (CLS, F12). */}
         {pageLoading && (
           <>
             {showSearch && <div aria-hidden="true" className="h-16" />}
@@ -642,8 +640,6 @@ export default function SearchResults() {
           </ResultsLayout>
         )}
       </main>
-
-      <Footer />
     </div>
   );
 }

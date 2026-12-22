@@ -556,8 +556,11 @@ html { -webkit-tap-highlight-color: transparent; }
     padding-top: env(safe-area-inset-top);
   }
 
-  .spot-detail-page > footer {
-    padding-bottom: env(safe-area-inset-bottom);
+  /* These pages end with their content (the footer is on the homepage only):
+     room for the floating "Karte" pill and the home indicator. */
+  .spot-detail-page > main,
+  .region-detail-page > main {
+    padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
   }
 
   @media (min-width: 1024px) {

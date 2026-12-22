@@ -1,5 +1,4 @@
 import LandingHeader from "../components/LandingHeader";
-import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
 import LegalLanguageNote from "../components/LegalLanguageNote";
 import { IMPRESSUM_SECTIONS, legalTitle } from "../lib/infoSections";
@@ -54,7 +53,6 @@ export default function Impressum() {
           <p>{legal.responsible}, {legal.street}, {legal.postalCity}</p>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }
