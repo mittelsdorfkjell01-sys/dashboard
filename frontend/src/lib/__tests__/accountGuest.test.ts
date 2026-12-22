@@ -76,3 +76,12 @@ describe("saving without an account", () => {
     expect(stored().spots).toHaveLength(1);
   });
 });
+
+describe("signing in", () => {
+  it("says so when the browser did not keep the session cookie", async () => {
+    fetchMock.mockImplementation(async (input: string | URL | Request) =>
+      String(input).includes("/account/login") ? json({ id: "u", preferences: {} }) : json({ detail: "Nicht angemeldet." }, 401));
+    await expect(account.login({ email: "a@example.com", password: "x" })).rejects.toThrow();
+    expect(fetchMock.mock.calls.map(([url]) => String(url)).some((url) => url.includes("/account/favorites"))).toBe(false);
+  });
+});

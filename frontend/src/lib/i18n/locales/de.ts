@@ -1480,6 +1480,7 @@ export const de = {
     linkMissing: "Der Bestätigungslink fehlt.",
     toSignIn: "Zur Anmeldung",
     sessionFailed: "Dein Kontostatus konnte nicht geladen werden. Prüfe die Verbindung und versuche es erneut.",
+    cookieBlocked: "Dein Browser hat die Anmeldung nicht behalten. Bitte erlaube Cookies für diese Seite oder öffne sie in einem normalen Browserfenster.",
     favoritesFailed: "Gespeicherte Spots konnten nicht geladen werden.",
     submissionsFailed: "Vorschläge konnten nicht geladen werden.",
     visitsFailed: "Besuchte Spots konnten nicht geladen werden.",

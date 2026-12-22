@@ -1271,6 +1271,7 @@ export const en = {
     linkMissing: "The confirmation link is missing.",
     toSignIn: "To sign-in",
     sessionFailed: "Your account status could not be loaded. Check your connection and try again.",
+    cookieBlocked: "Your browser did not keep the sign-in. Please allow cookies for this site or open it in a normal browser window.",
     favoritesFailed: "Saved spots could not be loaded.",
     submissionsFailed: "Suggestions could not be loaded.",
     visitsFailed: "Visited spots could not be loaded.",

@@ -491,6 +491,17 @@ export async function login(input: {
     method: "POST",
     body: JSON.stringify(input),
   });
+  // The password was right, but a browser that blocks the session cookie
+  // (e.g. inside an embedded window) would look signed in while every account
+  // page fails. Ask once whether the session really holds.
+  try {
+    await request<Account>("/account/me");
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      clearCaches();
+      throw new AccountError(t("auth.cookieBlocked"));
+    }
+  }
   await hydrate();
   return acc;
 }
