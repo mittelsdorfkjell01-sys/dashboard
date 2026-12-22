@@ -104,7 +104,12 @@ export default function AccountMenu({
   // lib/accountMenuReturn). The request outlives the history step; the first
   // menu to mount afterwards takes it. Any other navigation — a link inside a
   // page in the panel — closes the menu.
+  // Once per history entry: React's development double run of effects would
+  // find the request already taken and close the menu it had just opened.
+  const seenKey = useRef<string | null>(null);
   useEffect(() => {
+    if (seenKey.current === location.key) return;
+    seenKey.current = location.key;
     const request = consumeAccountMenuRequest();
     if (request === null) {
       setOpen(false);
