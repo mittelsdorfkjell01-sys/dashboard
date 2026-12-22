@@ -421,7 +421,7 @@ export default function Landing() {
                 aria-label={t("landingPages.previous")}
                 disabled={cataloguePage <= 1 || spotsLoading}
                 onClick={() => changePage(cataloguePage - 1)}
-                className="flex min-h-11 min-w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-band disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-action dark:hover:bg-band-dark"
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-band disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 <ChevronLeftIcon aria-hidden="true" />
               </button>
@@ -434,9 +434,9 @@ export default function Landing() {
                     aria-current={item === cataloguePage ? "page" : undefined}
                     disabled={spotsLoading}
                     onClick={() => changePage(item)}
-                    className={`flex min-h-11 min-w-11 items-center justify-center rounded-card px-3 text-ui font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-action ${item === cataloguePage
-                      ? "bg-ocean-action text-white dark:bg-ocean-action-dark"
-                      : "text-ink hover:bg-band dark:hover:bg-band-dark"} disabled:cursor-wait`}
+                    className={`flex min-h-11 min-w-11 items-center justify-center rounded-card px-3 text-ui font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal ${item === cataloguePage
+                      ? "bg-teal text-white"
+                      : "text-ink hover:bg-band"} disabled:cursor-wait`}
                   >
                     {item}
                   </button>
@@ -449,7 +449,7 @@ export default function Landing() {
                 aria-label={t("landingPages.next")}
                 disabled={cataloguePage >= pageCount || spotsLoading}
                 onClick={() => changePage(cataloguePage + 1)}
-                className="flex min-h-11 min-w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-band disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ocean-action dark:hover:bg-band-dark"
+                className="flex min-h-11 min-w-11 items-center justify-center rounded-card text-ink transition-colors hover:bg-band disabled:cursor-not-allowed disabled:text-muted disabled:hover:bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal"
               >
                 <ChevronRightIcon aria-hidden="true" />
               </button>
