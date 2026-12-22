@@ -874,6 +874,39 @@ test("Spot-Info führt über die schwebende Karte zur Spots-Karte mit dem Spot",
   expect(Math.abs(box!.x + box!.width / 2 - viewport.width / 2)).toBeLessThan(9);
 });
 
+test("Spot-Seite kommt im Leerlauf zur Ruhe: kein Neu-Rendern ohne Anlass", async ({ page }) => {
+  // 2026-12-22: an inline selection object kept a 300 ms debounce re-arming,
+  // so Info and Daten re-rendered the whole page three times a second forever
+  // and scrolling stuttered on phones. React reports every commit to the
+  // DevTools hook, also in production builds; a settled page commits nothing.
+  await page.addInitScript(() => {
+    const w = window as unknown as { __commits: number; __REACT_DEVTOOLS_GLOBAL_HOOK__?: unknown };
+    w.__commits = 0;
+    w.__REACT_DEVTOOLS_GLOBAL_HOOK__ = {
+      supportsFiber: true,
+      renderers: new Map(),
+      inject: () => 1,
+      onCommitFiberRoot: () => { w.__commits += 1; },
+      onCommitFiberUnmount: () => undefined,
+      onPostCommitFiberRoot: () => undefined,
+      checkDCE: () => undefined,
+    };
+  });
+  await mockApi(page);
+  const commits = () => page.evaluate(() => (window as unknown as { __commits: number }).__commits);
+  for (const path of ["/spot/test", "/spot/test/daten"]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    // Entrance fades, lazy chunks and the first data swaps settle first.
+    await page.waitForTimeout(1500);
+    const settled = await commits();
+    expect(settled, `${path}: the hook must see the page's commits`).toBeGreaterThan(0);
+    await page.waitForTimeout(1500);
+    expect(await commits(), `${path}: commits while idle`).toBe(settled);
+  }
+});
+
 test("Meteogramm zeigt Temperatur nur als Zahl ohne Balken", async ({ page }) => {
   await mockApi(page);
   await page.goto("/spot/test/daten");

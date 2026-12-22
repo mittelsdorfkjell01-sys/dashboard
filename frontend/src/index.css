@@ -886,6 +886,27 @@ html { -webkit-tap-highlight-color: transparent; }
   .swd-img-reveal[data-reveal="loaded"] { transition: opacity var(--sw-dur-fast) var(--sw-ease); }
 }
 
+/* Hero scroll drift (EditorialHero, 2026-12-22): the photo slides -60 → 60px
+   over the first 600px of page scroll, the headline 0 → -40px over 400px.
+   Scroll-driven, so the compositor plays it with the page and no script runs
+   per frame. `animation-timeline`/`-range` come after the shorthand, which
+   resets them. Browsers without scroll timelines never get these classes
+   (EditorialHero checks CSS.supports and drifts with framer instead). */
+@supports (animation-timeline: scroll()) {
+  .swd-drift-image {
+    animation: swd-drift-image linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 600px;
+  }
+  .swd-drift-title {
+    animation: swd-drift-title linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 400px;
+  }
+}
+@keyframes swd-drift-image { from { transform: translateY(-60px); } to { transform: translateY(60px); } }
+@keyframes swd-drift-title { from { transform: none; } to { transform: translateY(-40px); } }
+
 /* Edge entrances (chosen 2026-11-24, "Vom Rand herein"): the scroll-back
    arrow slides in from the left edge when it appears and back out when it
    goes; the map pill rises from the bottom edge once, when its page opens.
