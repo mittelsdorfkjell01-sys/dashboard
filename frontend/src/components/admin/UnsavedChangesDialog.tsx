@@ -1,3 +1,4 @@
+import { consumeAccountMenuRequest } from "../../lib/accountMenuReturn";
 import type { useBlocker } from "react-router-dom";
 import ConfirmDialog from "../ui/ConfirmDialog";
 
@@ -16,7 +17,11 @@ export default function UnsavedChangesDialog({
       confirmText="Änderungen verwerfen"
       variant="danger"
       onConfirm={() => blocker.proceed?.()}
-      onCancel={() => blocker.reset?.()}
+      onCancel={() => {
+        // Staying: a pending "back into the menu" must not open it later.
+        consumeAccountMenuRequest();
+        blocker.reset?.();
+      }}
     />
   );
 }

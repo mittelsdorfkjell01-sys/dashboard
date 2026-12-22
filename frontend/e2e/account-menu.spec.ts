@@ -1,17 +1,13 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
 
 /**
- * The burger menu (redesign 2026-12-10):
- *  • on phones a sheet that rises from the bottom over the whole screen; from
- *    640px a panel over the right half that grows out of the burger,
- *  • the burger turns into a cross in its own place; the cross, Escape or a
- *    tap outside close it,
- *  • large rows: Profil, Mein Setup, Gespeicherte Spots (signed in),
- *    Einstellungen last (everyone); signed out a sign-in row instead,
- *  • small links at the foot: Kontakt, Daten & Fragen, Fehler melden,
- *  • a photo tile to suggest a spot, nearly to the panel's edges, with the
- *    rows aligned to its left edge,
- *  • dark mode and language live in the settings now, not in the menu.
+ * The burger menu:
+ *  • on phones (2026-12-22) a sheet of tiles over the whole screen, with its
+ *    own cross; every tile opens a page of its own, which leads back into the
+ *    menu; dark mode is switched here,
+ *  • from 640px (2026-12-10) a panel over the right half that grows out of the
+ *    burger, which turns into a cross in its own place; the pages open inside
+ *    the panel; small links and a photo tile sit at its foot.
  */
 
 const OPEN = /Kontomenü/;
@@ -65,37 +61,177 @@ test.describe("phone", () => {
     await page.setViewportSize({ width: 390, height: 780 });
   });
 
-  test("signed out: sign-in and settings, the small links, the spot tile; no switches", async ({ page }) => {
+  test("signed out: sign-in, saved, settings, the planner announced, dark mode, suggest a spot", async ({ page }) => {
     await account(page, null);
     await page.goto("/");
     const sheet = await openMenu(page);
-
-    const signIn = await box(sheet.getByRole("link", { name: "Anmelden" }));
-    const settings = await box(sheet.getByRole("button", { name: "Einstellungen" }));
-    const contact = await box(sheet.getByRole("link", { name: "Kontakt" }));
-    const suggest = await box(sheet.getByRole("link", { name: /Spot vorschlagen/ }));
-    for (const [upper, lower] of [[signIn, settings], [settings, contact], [contact, suggest]]) {
-      expect(upper.y).toBeLessThan(lower.y);
+    const order = [
+      sheet.getByRole("link", { name: "Anmelden" }),
+      sheet.getByRole("link", { name: /Gespeichert/ }),
+      sheet.getByText("Reiseplaner"),
+      sheet.getByRole("switch", { name: "Dunkler Modus" }),
+      sheet.getByRole("link", { name: /Spot vorschlagen/ }),
+    ];
+    let last = -1;
+    for (const item of order) {
+      const { y } = await box(item);
+      expect(y).toBeGreaterThan(last);
+      last = y;
     }
-    await expect(sheet.getByRole("link", { name: "Daten & Fragen" })).toBeVisible();
-    await expect(sheet.getByRole("link", { name: "Fehler melden" })).toBeVisible();
-    // The account rows need an account.
-    for (const name of ["Profil", "Mein Setup", "Gespeicherte Spots"]) {
-      await expect(sheet.getByRole("button", { name, exact: true })).toHaveCount(0);
+    await expect(sheet.getByRole("link", { name: /Einstellungen/ })).toBeVisible();
+    // What needs an account is not there; contact and help are in the footer.
+    for (const name of [/Profil/, /Ausrüstung/, /Kontakt/, /Daten & Fragen/, /Fehler melden/]) {
+      await expect(sheet.getByRole("link", { name })).toHaveCount(0);
     }
-    // Dark mode and language moved to the settings.
-    await expect(sheet.getByRole("switch")).toHaveCount(0);
   });
 
-  test("signed in: the rows in order, settings last; visited spots only in the profile", async ({ page }) => {
+  test("signed in: greeting and four tiles; the planner is neither link nor button", async ({ page }) => {
     await account(page, LENA);
     await page.goto("/");
     const sheet = await openMenu(page);
-    const rows = sheet.getByRole("navigation").first().getByRole("button");
-    expect((await rows.allInnerTexts()).map((n) => n.trim())).toEqual(["Profil", "Mein Setup", "Gespeicherte Spots", "Einstellungen"]);
-    for (const name of ["Besuchte Spots", "Reiseplaner", "Anmelden"]) {
-      await expect(sheet.getByRole("link", { name, exact: true })).toHaveCount(0);
-    }
+    await expect(sheet.getByText("Hallo, Lena Kraus")).toBeVisible();
+    const tiles = sheet.getByRole("navigation").getByRole("link");
+    expect(await tiles.evaluateAll((els) => els.map((el) => el.getAttribute("href")))).toEqual([
+      "/konto/profil", "/konto/setup", "/konto/favoriten", "/konto/einstellungen",
+    ]);
+    await expect(sheet.getByRole("link", { name: /Gespeichert/ })).toContainText("0 Spots");
+    await expect(sheet.getByRole("link", { name: "Anmelden" })).toHaveCount(0);
+    await expect(sheet.getByRole("link", { name: /Reiseplaner/ })).toHaveCount(0);
+    await expect(sheet.getByRole("button", { name: /Reiseplaner/ })).toHaveCount(0);
+  });
+
+  for (const height of [780, 664]) {
+    test(`the sheet covers the screen and fits without scrolling at ${height}px`, async ({ page }) => {
+      await page.setViewportSize({ width: 390, height });
+      await account(page, LENA);
+      await page.goto("/");
+      const sheet = await openMenu(page);
+      expect(await box(sheet)).toEqual({ x: 0, y: 0, width: 390, height });
+      const over = await sheet.locator(".swd-menu-content").evaluate((el) => el.scrollHeight - el.clientHeight);
+      expect(over).toBeLessThanOrEqual(0);
+    });
+  }
+
+  test("a tile opens its own page, and the page's close leads back into the menu", async ({ page }) => {
+    await account(page, LENA);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    await sheet.getByRole("link", { name: /Einstellungen/ }).click();
+    await expect(page).toHaveURL(/\/konto\/einstellungen$/);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await page.getByRole("button", { name: "Zurück" }).first().click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("dialog").getByRole("link", { name: /Einstellungen/ })).toBeVisible();
+  });
+
+  test("the cross and Escape close the sheet; focus returns to the burger", async ({ page }) => {
+    await page.goto("/");
+    await openMenu(page);
+    await page.getByRole("button", { name: "Menü schließen" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await openMenu(page);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(page.getByRole("button", { name: OPEN }).first()).toBeFocused();
+  });
+
+  for (const motion of ["no-preference", "reduce"] as const) {
+    test(`the dark mode switch changes the theme and keeps it (motion: ${motion})`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: "light", reducedMotion: motion });
+      await account(page, null);
+      await page.goto("/");
+      const sheet = await openMenu(page);
+      const root = page.locator("html");
+      const toggle = sheet.getByRole("switch", { name: "Dunkler Modus" });
+      for (const theme of ["dark", "light", "dark"]) {
+        await toggle.click();
+        await expect(root).toHaveAttribute("data-theme", theme);
+        await expect(toggle).toHaveAttribute("aria-checked", String(theme === "dark"));
+        // The wave cleans up after itself.
+        await expect(root).not.toHaveAttribute("data-theme-wave", /./);
+      }
+      expect(await page.evaluate(() => localStorage.getItem("sw-theme"))).toBe("dark");
+    });
+  }
+
+  test("Imperial switches wave, temperature and distance at once", async ({ page }) => {
+    await page.goto("/konto/einstellungen");
+    const measures = page.getByRole("group", { name: "Maße" });
+    await measures.getByRole("button", { name: "Imperial" }).click();
+    await expect(measures.getByRole("button", { name: "Imperial" })).toHaveAttribute("aria-pressed", "true");
+    const stored = await page.evaluate(() => localStorage.getItem("swd.prefs") ?? "");
+    expect(stored).toContain("ft");
+    expect(stored).toContain("\"f\"");
+    expect(stored).toContain("mi");
+  });
+
+  test("signed out, suggesting a spot leads through sign-in", async ({ page }) => {
+    await account(page, null);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    await sheet.getByRole("link", { name: /Spot vorschlagen/ }).click();
+    await expect(page).toHaveURL(/\/anmelden\?redirect=%2Fkonto%2Fspots/);
+  });
+
+  test("the settings' switch thumb stretches over: leading edge first, trailing edge after", async ({ page }) => {
+    await page.goto("/konto/einstellungen");
+    const row = page.getByRole("switch", { name: /aktivieren/ });
+    await expect(row).toBeVisible();
+    const thumb = row.locator('[data-part="switch-thumb"]');
+    const fill = row.locator('[data-part="switch-fill"]');
+
+    // 2026-11-25 "Dehnen": both edges move on the house curve, one 70 ms late.
+    const transition = await thumb.evaluate((el) => getComputedStyle(el).transitionDelay);
+    expect(transition).toContain("0.07s");
+
+    const width = () => thumb.evaluate((el) => el.getBoundingClientRect().width);
+    const left = () => thumb.evaluate((el) => el.getBoundingClientRect().left);
+    const resting = await width();
+    const startLeft = await left();
+    const widest = thumb.evaluate((el) => new Promise<number>((resolve) => {
+      let max = 0;
+      const start = performance.now();
+      const step = () => {
+        max = Math.max(max, el.getBoundingClientRect().width);
+        if (performance.now() - start < 450) requestAnimationFrame(step); else resolve(max);
+      };
+      requestAnimationFrame(step);
+    }));
+    await row.click();
+    expect(await widest).toBeGreaterThan(resting + 2);
+    await page.waitForTimeout(200);
+    expect((await left()) - startLeft).toBeGreaterThan(12); // 40×24 track: the thumb travels 16px
+    expect(await width()).toBeCloseTo(resting, 0);
+    const fillScale = await fill.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
+    expect(fillScale).toBeCloseTo(1, 2);
+  });
+});
+
+test.describe("desktop", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+  });
+
+  test("the burger turns into a cross in its place; cross, Escape and a tap outside close it", async ({ page }) => {
+    await page.goto("/");
+    const burger = page.getByRole("button", { name: OPEN }).first();
+    const burgerGlyph = await box(burger.locator("svg").first());
+    await openMenu(page);
+
+    const cross = page.getByRole("button", { name: "Menü schließen" });
+    await expect(cross).toHaveAttribute("aria-expanded", "true");
+    await expect(cross.locator('[data-open="true"]')).toHaveCount(1);
+    const crossGlyph = await box(cross.locator("svg"));
+    expect(Math.abs(crossGlyph.x - burgerGlyph.x)).toBeLessThanOrEqual(1);
+    expect(Math.abs(crossGlyph.y - burgerGlyph.y)).toBeLessThanOrEqual(1);
+
+    await cross.click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(burger.locator('[data-open="false"]')).toHaveCount(1);
+
+    await openMenu(page);
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
   test("the pages open inside the panel, and \"Menü\" leads back to the rows", async ({ page }) => {
@@ -133,47 +269,6 @@ test.describe("phone", () => {
     await sheet.getByRole("button", { name: "Profil" }).click();
     await sheet.locator('a[href="/konto/besucht"]').first().click();
     await expect(page).toHaveURL(/\/konto\/besucht$/);
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-  });
-
-  test("the sheet covers the screen; the tile runs nearly to its edges, rows aligned with it", async ({ page }) => {
-    await account(page, LENA);
-    await page.goto("/");
-    const sheet = await openMenu(page);
-    const s = await box(sheet);
-    expect(s.x).toBe(0);
-    expect(s.y).toBe(0);
-    expect(s.width).toBe(390);
-    expect(s.height).toBe(780);
-
-    const tile = await box(sheet.getByRole("link", { name: /Spot vorschlagen/ }));
-    expect(tile.x).toBeLessThanOrEqual(14);
-    expect(390 - (tile.x + tile.width)).toBeLessThanOrEqual(14);
-    expect(780 - (tile.y + tile.height)).toBeLessThanOrEqual(14);
-    expect(tile.height).toBeGreaterThan(180);
-    const profile = await box(sheet.getByRole("button", { name: "Profil" }));
-    expect(Math.abs(profile.x - tile.x)).toBeLessThanOrEqual(1);
-  });
-
-  test("the burger turns into a cross in its place; cross, Escape and a tap outside close it", async ({ page }) => {
-    await page.goto("/");
-    const burger = page.getByRole("button", { name: OPEN }).first();
-    const burgerGlyph = await box(burger.locator("svg").first());
-    await openMenu(page);
-
-    const cross = page.getByRole("button", { name: "Menü schließen" });
-    await expect(cross).toHaveAttribute("aria-expanded", "true");
-    await expect(cross.locator('[data-open="true"]')).toHaveCount(1);
-    const crossGlyph = await box(cross.locator("svg"));
-    expect(Math.abs(crossGlyph.x - burgerGlyph.x)).toBeLessThanOrEqual(1);
-    expect(Math.abs(crossGlyph.y - burgerGlyph.y)).toBeLessThanOrEqual(1);
-
-    await cross.click();
-    await expect(page.getByRole("dialog")).toHaveCount(0);
-    await expect(burger.locator('[data-open="false"]')).toHaveCount(1);
-
-    await openMenu(page);
-    await page.keyboard.press("Escape");
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
@@ -236,25 +331,6 @@ test.describe("phone", () => {
     await expect(page.getByRole("dialog").getByRole("heading", { name: "Settings" })).toBeVisible();
   });
 
-  test("Imperial switches wave, temperature and distance at once", async ({ page }) => {
-    await page.goto("/konto/einstellungen");
-    const measures = page.getByRole("group", { name: "Maße" });
-    await measures.getByRole("button", { name: "Imperial" }).click();
-    await expect(measures.getByRole("button", { name: "Imperial" })).toHaveAttribute("aria-pressed", "true");
-    const stored = await page.evaluate(() => localStorage.getItem("swd.prefs") ?? "");
-    expect(stored).toContain("ft");
-    expect(stored).toContain("\"f\"");
-    expect(stored).toContain("mi");
-  });
-
-  test("signed out, suggesting a spot leads through sign-in", async ({ page }) => {
-    await account(page, null);
-    await page.goto("/");
-    const sheet = await openMenu(page);
-    await sheet.getByRole("link", { name: /Spot vorschlagen/ }).click();
-    await expect(page).toHaveURL(/\/anmelden\?redirect=%2Fkonto%2Fspots/);
-  });
-
   // Help and contact lead back into the menu.
   for (const [name, path] of [["Daten & Fragen", "/fragen"], ["Kontakt", "/kontakt"]] as const) {
     test(`${name} opened from the menu comes back into the menu`, async ({ page }) => {
@@ -268,45 +344,6 @@ test.describe("phone", () => {
       await expect(page.getByRole("dialog").getByRole("link", { name: "Kontakt" })).toBeVisible();
     });
   }
-
-  test("the settings' switch thumb stretches over: leading edge first, trailing edge after", async ({ page }) => {
-    await page.goto("/konto/einstellungen");
-    const row = page.getByRole("switch", { name: /aktivieren/ });
-    await expect(row).toBeVisible();
-    const thumb = row.locator('[data-part="switch-thumb"]');
-    const fill = row.locator('[data-part="switch-fill"]');
-
-    // 2026-11-25 "Dehnen": both edges move on the house curve, one 70 ms late.
-    const transition = await thumb.evaluate((el) => getComputedStyle(el).transitionDelay);
-    expect(transition).toContain("0.07s");
-
-    const width = () => thumb.evaluate((el) => el.getBoundingClientRect().width);
-    const left = () => thumb.evaluate((el) => el.getBoundingClientRect().left);
-    const resting = await width();
-    const startLeft = await left();
-    const widest = thumb.evaluate((el) => new Promise<number>((resolve) => {
-      let max = 0;
-      const start = performance.now();
-      const step = () => {
-        max = Math.max(max, el.getBoundingClientRect().width);
-        if (performance.now() - start < 450) requestAnimationFrame(step); else resolve(max);
-      };
-      requestAnimationFrame(step);
-    }));
-    await row.click();
-    expect(await widest).toBeGreaterThan(resting + 2);
-    await page.waitForTimeout(200);
-    expect((await left()) - startLeft).toBeGreaterThan(12); // 40×24 track: the thumb travels 16px
-    expect(await width()).toBeCloseTo(resting, 0);
-    const fillScale = await fill.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).a);
-    expect(fillScale).toBeCloseTo(1, 2);
-  });
-});
-
-test.describe("desktop", () => {
-  test.beforeEach(async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
-  });
 
   test("the panel covers the right half; nothing shows before it opens; a click outside closes it", async ({ page }) => {
     await account(page, LENA);

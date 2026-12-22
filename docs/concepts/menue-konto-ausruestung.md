@@ -8,6 +8,39 @@ https://claude.ai/artifact/CzW6Fq4hL6VRB8rQSKR54N
 
 ---
 
+## Nachtrag vom 22. Dezember 2026 (geht den Abschnitten unten vor)
+
+**Umgesetzt (Handy, `components/MobileMenu.tsx`):**
+
+- Das Menü ist reine Navigation. Jeder Punkt öffnet eine eigene Seite.
+- Punkte: Anmelden (Gast) · Profil und Ausrüstung (Konto) · Gespeichert ·
+  Reiseplaner (ausgegraut, „bald“) · Einstellungen · Dunkler Modus · Spot vorschlagen.
+- Kontakt, Daten & Fragen, Fehler melden, Impressum und Datenschutz stehen
+  **nicht** im Menü. Sie sind über den Footer erreichbar („Fehler melden“ über
+  Kontakt). Das ersetzt 2.3.
+- Der Dunkelmodus-Schalter steht im Menü und zusätzlich in den Einstellungen.
+
+**Entschieden, noch nicht umgesetzt:**
+
+- Gespeicherte Spots und „Spot vorschlagen“ für Gäste (2.4 und 3). Bis dahin
+  führen beide Kacheln einen Gast zur Anmeldung.
+- Gespeicherte Spots zeigen Name, Bild und aktuellen Wind. Neben „Alle
+  gespeicherten“ gibt es freiwillige eigene Listen, auch für Gäste.
+- Safari löscht die Liste wirklich (am iPhone getestet). Deshalb ein Hinweis
+  beim ersten Speichern und einmalig einer nach dem Löschen; das Merk-Cookie
+  setzt der Server.
+- Das Profil bekommt Name, Sportarten, Gewicht, Level, Vorlieben (Stil, Wasser),
+  besuchte Spots und optional ein Bild. Die Reiseart entfällt. Der Name ist nur
+  dort änderbar, nicht in den Einstellungen.
+- Ausrüstung hinzufügen: Sportart, passende Art, Katalog oder eigenes Produkt
+  (bleibt privat), Größe. Ein Teil kann mehreren Sportarten dienen. Kleidung und
+  Schutz sind eine eigene Kachel ohne Sportart.
+
+**Vertagt:** das Menü am PC, die Funktion des Reiseplaners, Produktvorschläge
+für den Katalog.
+
+---
+
 ## 0. Grundsatz
 
 > **Alles, was ohne Speichern funktioniert, geht ohne Konto. Ein Konto braucht

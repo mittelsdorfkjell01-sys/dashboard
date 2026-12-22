@@ -8,6 +8,11 @@ approved.
 
 ### Changed
 
+- Burger menu on phones: a full-screen sheet of tiles (sign-in or greeting,
+  profile, gear, saved spots, settings, dark mode, suggest a spot; the trip
+  planner is announced). Each tile opens its own page, whose close control
+  leads back into the menu. Contact, help and legal pages are in the footer
+  only. Switching dark mode there runs as a wave. The desktop menu is unchanged.
 - Spot page: the floating "Karte" pill is back at the bottom of Info (opens
   the spot map with the spot selected) and Daten (wind or wave map, following
   the Wind | Welle toggle); the map link under the spot name on Daten is gone.

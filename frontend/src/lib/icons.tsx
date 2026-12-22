@@ -431,6 +431,22 @@ export const LogoutIcon = (p: IconProps) => (
   </svg>
 );
 
+/** Menu tile · Profil — a person as an outline. */
+export const PersonLineIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" />
+  </svg>
+);
+
+/** Menu tile · Ausrüstung — a wing. */
+export const WingLineIcon = (p: IconProps) => (
+  <svg {...base} {...p}>
+    <path d="M3 15c4-9 14-11 18-10-1 4-3 12-12 16" />
+    <path d="M3 15l6 6" />
+  </svg>
+);
+
 /** Light theme — sun. */
 export const SunIcon = (p: IconProps) => (
   <svg {...base} {...p}>

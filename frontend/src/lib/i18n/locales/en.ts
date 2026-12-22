@@ -326,7 +326,16 @@ export const en = {
   menu: {
     trigger: "Account menu", account: "Account", close: "Close menu", areas: "Account sections",
     myProfile: "My profile",
-    signIn: "Sign in", planned: "Planned", signOut: "Sign out", explore: "Explore", suggestSpot: "Suggest a spot", suggestSpotHint: "Missing a spot? Send it to us.", savedSpots: "Saved spots", backToMenu: "Menu", unsaved: { title: "Unsaved changes", message: "Closing now discards the changes you have not saved yet.", confirm: "Discard changes" }, report: "Report", favorites: "Favourites", visited: "Visited spots", welcome: "Welcome", welcomeHint: "Sign in for favourites and visited spots",
+    signIn: "Sign in", planned: "Planned", signOut: "Sign out", explore: "Explore", suggestSpot: "Suggest a spot", suggestSpotHint: "Missing a spot? Send it to us.", savedSpots: "Saved spots", backToMenu: "Menu", unsaved: { title: "Unsaved changes", message: "Closing now discards the changes you have not saved yet.", confirm: "Discard changes" }, report: "Report",
+    tiles: {
+      hello: "Hello, {{name}}", guestHint: "An account keeps everything safe.",
+      profileHint: "Visited spots", gear: "Gear", gearHint: "Equipment, level",
+      saved: "Saved", savedHint: "Your spots", savedGuest: "With an account",
+      savedCount_one: "{{count}} spot", savedCount_other: "{{count}} spots",
+      settingsHint: "Units, language", planner: "Trip planner", soon: "soon",
+      darkMode: "Dark mode", suggestHint: "Know a spot that is missing?",
+    },
+    favorites: "Favourites", visited: "Visited spots", welcome: "Welcome", welcomeHint: "Sign in for favourites and visited spots",
     search: {
       label: "Search the menu", clear: "Clear search", results: "Results",
       empty: "Nothing found for “{{query}}”.", feature: "Feature", page: "Page", map: "Wind map",

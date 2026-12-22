@@ -10,6 +10,7 @@ import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { CONTACT_TOPICS_ANCHOR } from "../lib/infoSections";
 import { InMenuPanel, MenuPanelDirty } from "../lib/menuPanel";
 import ConfirmDialog from "./ui/ConfirmDialog";
+import MobileMenu from "./MobileMenu";
 import type { PlainTranslationKey } from "../lib/i18n";
 
 /** The panel grows out of the burger (index.css `.swd-menu-panel`, 560ms) or
@@ -61,8 +62,9 @@ const SMALL: NavItem[] = [
  * The burger menu shared by every public header (redesign 2026-12-10).
  *
  * From 640px it is a panel over the right half of the page that grows out of
- * the burger; on phones a sheet that rises from the bottom. Either way the
- * burger turns into a cross in its own place, and the cross closes it again.
+ * the burger, and the burger turns into a cross in its own place. On phones it
+ * is a sheet that rises from the bottom with tiles and a cross of its own
+ * (components/MobileMenu, 2026-12-22). The panel holds:
  *
  *   1. the large rows (Profil, Mein Setup, Gespeicherte Spots, Einstellungen),
  *   2. at the foot, small: Kontakt · Daten & Fragen · Fehler melden,
@@ -383,15 +385,22 @@ function MenuPanel({
         data-leaving={leaving}
         style={origin}
         // right: over the page's scrollbar gutter too, to the screen's edge.
-        className={`fixed inset-y-0 right-[calc(100%-100vw)] z-menu bg-surface text-ink ${
-          desktop ? "swd-menu-panel w-[min(100vw,max(26rem,50vw))]" : "swd-menu-sheet left-0"
+        className={`fixed inset-y-0 right-[calc(100%-100vw)] z-menu text-ink ${
+          desktop ? "swd-menu-panel w-[min(100vw,max(26rem,50vw))] bg-surface" : "swd-menu-sheet left-0 bg-menu-ground"
         }`}
       >
         <div
           ref={scrollRef}
-          className="swd-menu-content flex h-full flex-col overflow-y-auto overscroll-contain pl-3 pr-[calc(0.75rem+var(--menu-gutter,0px))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-24"
+          data-lenis-prevent
+          className={`swd-menu-content h-full overflow-y-auto overscroll-contain ${
+            desktop
+              ? "flex flex-col pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-3 pr-[calc(0.75rem+var(--menu-gutter,0px))] pt-24"
+              : "pb-[max(1rem,env(safe-area-inset-bottom))] pl-4 pr-[calc(1rem+var(--menu-gutter,0px))] pt-[max(0.625rem,env(safe-area-inset-top))]"
+          }`}
         >
-          {screen ? (
+          {!desktop ? (
+            <MobileMenu onClose={onClose} closeRef={crossRef} />
+          ) : screen ? (
             <MenuPanelDirty.Provider value={reportDirty}>
               <ScreenView screen={screen} anchor={anchor} onBack={() => guarded(() => setScreen(null))} />
             </MenuPanelDirty.Provider>
@@ -402,7 +411,7 @@ function MenuPanel({
       </div>
 
       {/* The cross, in the burger's own place and above the panel. */}
-      {anchor && (
+      {desktop && anchor && (
         <button
           ref={crossRef}
           type="button"

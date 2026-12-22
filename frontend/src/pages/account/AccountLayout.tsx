@@ -5,6 +5,7 @@ import { useAuth } from "../../context/AuthContext";
 import { CloseIcon } from "../../lib/icons";
 import Footer from "../../components/Footer";
 import { useInMenuPanel } from "../../lib/menuPanel";
+import { requestAccountMenu } from "../../lib/accountMenuReturn";
 
 /**
  * Full-screen shell for the signed-in account area. Every sub-page is its own
@@ -42,7 +43,10 @@ export default function AccountLayout() {
 
   // "Zurück zum Menü": the menu is a transient overlay, so step back through
   // history; fall back to the landing page when the profile was opened directly.
+  // Reached from the phone menu, the step back opens that menu again.
+  const fromMenu = Boolean((location.state as { fromMenu?: boolean } | null)?.fromMenu);
   const goBack = () => {
+    if (fromMenu) requestAccountMenu();
     if (window.history.length > 1) navigate(-1);
     else navigate("/");
   };
