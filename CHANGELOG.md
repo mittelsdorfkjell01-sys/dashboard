@@ -30,6 +30,7 @@ approved.
 
 ### Changed
 
+- On phones the menu button is a figure in a thin ring instead of three lines.
 - The footer with the info and legal links stands at the end of the homepage
   only; no other page carries it. The theme switch in the settings plays the
   same wave as the one in the burger menu.

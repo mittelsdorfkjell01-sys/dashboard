@@ -150,6 +150,15 @@ test.describe("phone", () => {
     await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
+  test("the menu's sign is the figure in a ring, not the three lines", async ({ page }) => {
+    await page.goto("/");
+    const trigger = page.getByRole("button", { name: OPEN }).first();
+    await expect(trigger.locator("[data-menu-figure]")).toBeVisible();
+    await expect(trigger.locator(".swd-burger")).toBeHidden();
+    const target = await box(trigger);
+    expect(Math.min(target.width, target.height)).toBeGreaterThanOrEqual(44);
+  });
+
   test("the cross and Escape close the sheet; focus returns to the burger", async ({ page }) => {
     await page.goto("/");
     await openMenu(page);

@@ -2,7 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ChevronLeftIcon, UserIcon } from "../lib/icons";
+import { ChevronLeftIcon, PersonIcon, UserIcon } from "../lib/icons";
 import { useAuth } from "../context/AuthContext";
 import { consumeAccountMenuRequest, hasAccountMenuRequest } from "../lib/accountMenuReturn";
 import { usePresence } from "../lib/usePresence";
@@ -174,7 +174,16 @@ export default function AccountMenu({
         aria-label={t("menu.trigger")}
         className={`flex h-11 w-11 items-center justify-center p-0 text-ink transition-opacity hover:opacity-60 sm:w-auto sm:gap-2.5 sm:px-2 ${bareOnMobile ? "max-sm:justify-end" : ""} ${onHero ? "on-hero-ink" : ""}`}
       >
-        <BurgerGlyph open={open} className="text-lead" />
+        <BurgerGlyph open={open} className="hidden text-lead sm:block" />
+        {/* Phones (2026-12-22): the figure in a thin, unfilled ring instead of
+            the three lines. The sheet covers it, so it needs no open state. */}
+        <span
+          data-menu-figure
+          aria-hidden="true"
+          className="grid h-9 w-9 place-items-center rounded-full border-[1.5px] border-current sm:hidden"
+        >
+          <PersonIcon width={18} height={18} />
+        </span>
         <span className="hidden h-7 w-7 place-items-center sm:grid">
           <UserIcon className="text-body" />
         </span>
