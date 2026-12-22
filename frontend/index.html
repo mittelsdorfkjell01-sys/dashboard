@@ -11,6 +11,9 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Allowed by its SHA-256 in the CSP (vercel.json, Caddyfile). Any edit
+         to the script changes the hash: tests/test_csp_inline_scripts.py
+         prints the new one to put there. -->
     <script>
       // Start the public Info request while the browser is still parsing HTML.
       // Landing uses landing.html and is intentionally unaffected.
