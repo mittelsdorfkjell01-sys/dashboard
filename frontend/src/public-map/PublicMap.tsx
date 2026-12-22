@@ -29,6 +29,7 @@ import { usePointForecast } from "./pointForecast";
 import { groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView } from "./mapStyle";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
+import { getLenis } from "../lib/lenis";
 import MapIsland, { IslandButton, IslandChoice, IslandDivider, IslandSwitch, LocateGlyph } from "../components/map/MapIsland";
 import { MODES } from "./mapModes";
 import Segmented from "../components/ui/Segmented";
@@ -249,6 +250,20 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         },
       });
       ground.touchZoomRotate.disableRotation();
+      // The "Ctrl + scroll" hint is for someone wheeling ON the map. A page
+      // already gliding (Lenis) carries the map under a resting pointer, and
+      // every wheel tick then flashed the dark hint on and off across the
+      // map while the page scrolled past it. While the page is in motion the
+      // tick is left to the page; a wheel that starts on the map still shows
+      // the hint once. MapLibre adds its class right after this event fires,
+      // so it is taken off again in a microtask, before anything is painted.
+      if (embeddedRef.current) {
+        ground.on("cooperativegestureprevented", (event) => {
+          if (event.gestureType !== "wheel_zoom" || !getLenis()?.isScrolling) return;
+          const hint = ground.getCanvasContainer().querySelector(".maplibregl-cooperative-gesture-screen");
+          queueMicrotask(() => hint?.classList.remove("maplibregl-show"));
+        });
+      }
     } catch (error) {
       setMapError(error instanceof Error ? error.message : t("map.startFailed"));
       return;
