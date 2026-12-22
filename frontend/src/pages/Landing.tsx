@@ -472,6 +472,8 @@ export default function Landing() {
         <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
       )}
 
+      {/* Phones have no footer: room for the pill and the home indicator. */}
+      <div aria-hidden="true" className="bg-page h-[calc(5rem+env(safe-area-inset-bottom,0px))] sm:hidden" />
       <Footer />
     </div>
   );

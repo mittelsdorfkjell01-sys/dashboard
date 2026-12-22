@@ -18,6 +18,7 @@ import {
 } from "../lib/icons";
 import { initialsOf } from "../lib/initials";
 import { sportLabel } from "../lib/labels";
+import { SITE_LINKS } from "../lib/siteLinks";
 import { useSiteTheme } from "../lib/theme";
 import { switchThemeWithWave } from "../lib/themeWave";
 import { Wordmark } from "./ui";
@@ -37,9 +38,9 @@ const PRESS = "transition-opacity hover:opacity-80 active:opacity-70";
  *   1. who is here: a greeting, or the way to sign in,
  *   2. the pages: Profil and Ausrüstung with an account, Gespeichert,
  *      Einstellungen; the trip planner announced, not tappable,
- *   3. at the foot: dark mode, then suggesting a spot.
- *
- * Contact, help and the legal pages are in the homepage's footer.
+ *   3. at the foot: dark mode, suggesting a spot, then the small links to
+ *      help, contact and the legal pages — on phones this is the one place
+ *      they stand (user's choice, 2026-12-22).
  */
 export default function MobileMenu({
   onClose,
@@ -59,8 +60,8 @@ export default function MobileMenu({
     : t("menu.tiles.savedCount", { count: savedCount });
 
   return (
-    <div className="flex min-h-full flex-col gap-3">
-      <div className="mb-2 flex h-11 shrink-0 items-center justify-between">
+    <div className="flex min-h-full flex-col gap-3 [@media(max-height:720px)]:gap-2">
+      <div className="mb-2 flex h-11 [@media(max-height:720px)]:mb-0 shrink-0 items-center justify-between">
         <Wordmark size="sm" />
         <button
           ref={closeRef}
@@ -74,7 +75,7 @@ export default function MobileMenu({
       </div>
 
       {user ? (
-        <div className={`flex shrink-0 items-center gap-3.5 p-5 ${TILE}`}>
+        <div className={`flex shrink-0 items-center gap-3.5 p-5 [@media(max-height:720px)]:py-3.5 ${TILE}`}>
           <Avatar>{initialsOf(user.displayName, user.email)}</Avatar>
           <div className="min-w-0">
             <p className="truncate text-title font-medium">{t("menu.tiles.hello", { name: user.displayName })}</p>
@@ -100,7 +101,7 @@ export default function MobileMenu({
         </div>
       )}
 
-      <nav aria-label={t("menu.areas")} className="grid shrink-0 grid-cols-2 gap-3">
+      <nav aria-label={t("menu.areas")} className="grid shrink-0 grid-cols-2 gap-3 [@media(max-height:720px)]:gap-2">
         {user && (
           <>
             <Tile to="/konto/profil" icon={PersonLineIcon} label={t("accountNav.profile")} hint={t("menu.tiles.profileHint")} onClose={onClose} />
@@ -110,20 +111,20 @@ export default function MobileMenu({
         <Tile to="/konto/favoriten" icon={BookmarkIcon} label={t("menu.tiles.saved")} hint={savedHint} onClose={onClose} />
         <Tile to="/konto/einstellungen" icon={FilterIcon} label={t("accountNav.settings")} hint={t("menu.tiles.settingsHint")} onClose={onClose} />
         {/* Announced only: no link, no button, a tap does nothing. */}
-        <p className={`col-span-2 flex h-16 items-center gap-3.5 px-[1.125rem] text-muted ${TILE}`}>
+        <p className={`col-span-2 flex h-16 [@media(max-height:720px)]:h-14 items-center gap-3.5 px-[1.125rem] text-muted ${TILE}`}>
           <MapIcon className="shrink-0" width={22} height={22} />
           <span className="flex-1 text-ui font-medium">{t("menu.tiles.planner")}</span>
           <span className="text-caption uppercase tracking-caps">{t("menu.tiles.soon")}</span>
         </p>
       </nav>
 
-      <div className="mt-auto flex shrink-0 flex-col gap-3">
+      <div className="mt-auto flex shrink-0 flex-col gap-3 [@media(max-height:720px)]:gap-2">
         <DarkModeRow />
         <Link
           to="/konto/spots"
           state={{ fromMenu: true }}
           onClick={onClose}
-          className={`flex min-h-16 items-center gap-3.5 px-[1.125rem] py-3 ${TILE} ${PRESS} ${FOCUS}`}
+          className={`flex min-h-16 items-center gap-3.5 px-[1.125rem] py-3 [@media(max-height:720px)]:min-h-14 [@media(max-height:720px)]:py-2 ${TILE} ${PRESS} ${FOCUS}`}
         >
           <PlusIcon className="shrink-0 text-accent" width={22} height={22} />
           <span className="min-w-0 flex-1">
@@ -132,6 +133,19 @@ export default function MobileMenu({
           </span>
           <ChevronRightIcon className="shrink-0 text-muted" width={16} height={16} />
         </Link>
+        <nav aria-label={t("menu.siteLinks")} className="-mb-2 -mt-1 flex flex-wrap justify-center gap-x-4">
+          {SITE_LINKS.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              state={{ fromMenu: true }}
+              onClick={onClose}
+              className={`inline-flex min-h-11 items-center text-caption text-muted ${PRESS} ${FOCUS}`}
+            >
+              {t(link.key)}
+            </Link>
+          ))}
+        </nav>
       </div>
     </div>
   );
@@ -163,8 +177,9 @@ function Tile({
       to={to}
       state={{ fromMenu: true }}
       onClick={onClose}
-      // A little lower on short screens, so the menu fits without scrolling.
-      className={`flex min-h-[clamp(5.75rem,13.5svh,7rem)] flex-col justify-between gap-2 px-[1.125rem] py-4 ${TILE} ${PRESS} ${FOCUS}`}
+      // Everything here is a little lower on short screens (max-height
+      // 720px), so the menu fits without scrolling.
+      className={`flex min-h-[clamp(5.75rem,13.5svh,7rem)] flex-col justify-between gap-2 px-[1.125rem] py-4 [@media(max-height:720px)]:py-3 ${TILE} ${PRESS} ${FOCUS}`}
     >
       <Icon className="text-accent" width={22} height={22} />
       <span>
@@ -189,7 +204,7 @@ function DarkModeRow() {
       role="switch"
       aria-checked={dark}
       onClick={() => switchThemeWithWave(dark ? "light" : "dark", () => flushSync(() => setDark(!dark)))}
-      className={`flex min-h-[3.75rem] items-center gap-3.5 px-[1.125rem] text-left ${TILE} ${FOCUS}`}
+      className={`flex min-h-[3.75rem] [@media(max-height:720px)]:min-h-[3.25rem] items-center gap-3.5 px-[1.125rem] text-left ${TILE} ${FOCUS}`}
     >
       <Icon className="shrink-0 text-accent" width={22} height={22} />
       <span className="flex-1 text-ui font-medium">{t("menu.tiles.darkMode")}</span>

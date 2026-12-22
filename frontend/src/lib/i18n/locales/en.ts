@@ -437,7 +437,7 @@ export const en = {
   account: { loading: "Loading account …", unavailableTitle: "Account currently unavailable" },
   accountNav: { profile: "Profile", setup: "Gear", saved: "Saved spots", visited: "Spots visited", addSpots: "Suggest a spot", settings: "Settings" },
   menu: {
-    trigger: "Account menu", account: "Account", close: "Close menu", areas: "Account sections",
+    trigger: "Account menu", account: "Account", close: "Close menu", areas: "Account sections", siteLinks: "Help, contact and legal",
     myProfile: "My profile",
     signIn: "Sign in", planned: "Planned", signOut: "Sign out", explore: "Explore", suggestSpot: "Suggest a spot", suggestSpotHint: "Missing a spot? Send it to us.", savedSpots: "Saved spots", backToMenu: "Menu", unsaved: { title: "Unsaved changes", message: "Closing now discards the changes you have not saved yet.", confirm: "Discard changes" }, report: "Report",
     tiles: {

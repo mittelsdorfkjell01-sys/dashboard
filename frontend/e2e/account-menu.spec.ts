@@ -11,6 +11,7 @@ import { expect, test, type Locator, type Page } from "@playwright/test";
  */
 
 const OPEN = /Kontomenü/;
+const SITE_LINK_NAMES = ["Daten & Fragen", "Kontakt", "Nutzungsbedingungen", "Impressum", "Datenschutz"];
 
 /** Answer the account API as a signed-in rider, or signed out with null.
  *  Match the API path only: a glob like `**\/account/**` also catches the dev
@@ -81,10 +82,27 @@ test.describe("phone", () => {
       last = y;
     }
     await expect(sheet.getByRole("link", { name: /Einstellungen/ })).toBeVisible();
-    // What needs an account is not there; contact and help are in the footer.
-    for (const name of [/Profil/, /Ausrüstung/, /Kontakt/, /Daten & Fragen/, /Fehler melden/]) {
+    // What needs an account is not there.
+    for (const name of [/Profil/, /Ausrüstung/, /Fehler melden/]) {
       await expect(sheet.getByRole("link", { name })).toHaveCount(0);
     }
+    // Help, contact and the legal pages stand under "Spot vorschlagen", here only.
+    for (const name of SITE_LINK_NAMES) {
+      const link = await box(sheet.getByRole("link", { name, exact: true }));
+      expect(link.y).toBeGreaterThan(last);
+      expect(link.height).toBeGreaterThanOrEqual(44);
+    }
+    await expect(page.locator("footer")).toBeHidden();
+  });
+
+  test("a small link at the menu's foot opens its page, whose arrow leads back into the menu", async ({ page }) => {
+    await account(page, null);
+    await page.goto("/");
+    const sheet = await openMenu(page);
+    await sheet.getByRole("link", { name: "Impressum" }).click();
+    await expect(page).toHaveURL(/\/impressum$/);
+    await page.getByRole("button", { name: /Zurück/ }).first().click();
+    await expect(page.getByRole("dialog").getByRole("link", { name: "Impressum" })).toBeVisible();
   });
 
   test("signed in: greeting and four tiles; the planner is neither link nor button", async ({ page }) => {
@@ -92,7 +110,7 @@ test.describe("phone", () => {
     await page.goto("/");
     const sheet = await openMenu(page);
     await expect(sheet.getByText("Hallo, Lena Kraus")).toBeVisible();
-    const tiles = sheet.getByRole("navigation").getByRole("link");
+    const tiles = sheet.getByRole("navigation", { name: "Konto-Bereiche" }).getByRole("link");
     expect(await tiles.evaluateAll((els) => els.map((el) => el.getAttribute("href")))).toEqual([
       "/konto/profil", "/konto/setup", "/konto/favoriten", "/konto/einstellungen",
     ]);
@@ -418,11 +436,11 @@ test.describe("desktop", () => {
   });
 });
 
-test("the info and legal links stand at the end of the homepage and nowhere else", async ({ page }) => {
+test("on wide screens the info and legal links stand at the end of the homepage only", async ({ page }) => {
   await account(page, null);
   await page.goto("/");
   const footer = page.getByRole("contentinfo");
-  for (const name of ["Daten & Fragen", "Kontakt", "Nutzungsbedingungen", "Impressum", "Datenschutz"])
+  for (const name of SITE_LINK_NAMES)
     await expect(footer.getByRole("link", { name })).toBeVisible();
   for (const path of ["/anmelden", "/konto/favoriten", "/konto/einstellungen", "/konto/spots", "/kontakt", "/impressum", "/search?q=Tarifa"]) {
     await page.goto(path);

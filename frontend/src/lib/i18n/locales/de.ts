@@ -501,6 +501,7 @@ export const de = {
     account: "Konto",
     close: "Menü schließen",
     areas: "Konto-Bereiche",
+    siteLinks: "Hilfe, Kontakt und Rechtliches",
     myProfile: "Mein Profil",
     signIn: "Anmelden",
     planned: "Geplant",
