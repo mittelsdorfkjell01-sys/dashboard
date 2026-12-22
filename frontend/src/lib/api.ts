@@ -631,6 +631,9 @@ declare global {
 export const getSpot = (id: string): Promise<SpotRead> => {
   const initial = typeof window !== "undefined" ? window.__SWD_INITIAL_SPOT__ : undefined;
   if (initial?.slug === id) {
+    // The early request from index.html answers the first load only. Kept,
+    // every later revalidation of this spot would get that same old answer.
+    delete window.__SWD_INITIAL_SPOT__;
     return initial.promise.then((spot) =>
       spot ?? request<SpotRead>(`/spots/${id}`, { auth: "omit" }),
     );
