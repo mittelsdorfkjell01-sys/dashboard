@@ -213,23 +213,6 @@ export function useRecommendations(
   return { ...state, data };
 }
 
-export function useRiderSetupComplete(enabled: boolean): AsyncStateReloadable<boolean> {
-  const state = useSwr(enabled ? "rider-setup-complete:kitesurf" : null, async () => {
-    const account = await import("./account");
-    const [profile, sport, gear] = await Promise.all([
-      account.getRiderProfile(),
-      account.getRiderSportProfile("kitesurf"),
-      account.getGear("kitesurf"),
-    ]);
-    return Boolean(
-      profile.weightKg != null &&
-      sport.level &&
-      gear.some((item) => item.active && item.kind === "kite" && item.size != null),
-    );
-  });
-  return state;
-}
-
 /** A single spot (full record) + its region, adapted. */
 export function useSpot(id?: string): AsyncStateReloadable<Spot> {
   const spot = useSwr(id ? `spot:${id}` : null, () => api.getSpot(id!), {
@@ -402,6 +385,23 @@ export function useSpotLive(id?: string): AsyncStateReloadable<api.LiveCondition
       refreshIntervalMs: 5 * 60_000, jitterRatio: 0.15,
       refreshOnFocus: true, refreshOnReconnect: true, maxAgeMs: 10 * 60_000,
     } : {});
+}
+
+/** Tiles for exactly these spots → Map by id. Spots that are not (or no
+ *  longer) public are missing from it. */
+export function useSpotCards(ids: string[]): AsyncStateReloadable<Map<string, Spot>> {
+  const sortedIds = [...new Set(ids)].sort();
+  const key = sortedIds.length ? `spot-cards:${sortedIds.join(",")}` : null;
+  const state = useSwr(key, async () => {
+    const chunks: string[][] = [];
+    for (let i = 0; i < sortedIds.length; i += 100) chunks.push(sortedIds.slice(i, i + 100));
+    return (await Promise.all(chunks.map((chunk) => api.getSpots({ ids: chunk.join(","), limit: 100 })))).flat();
+  });
+  const data = useMemo(
+    () => (state.data ? new Map(adaptSpots(state.data, new Map()).map((spot) => [spot.id, spot])) : null),
+    [state.data],
+  );
+  return { ...state, data };
 }
 
 /** Batch live conditions for several spots → Map by spot_id. One request per

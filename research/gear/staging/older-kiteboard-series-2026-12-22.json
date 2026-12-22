@@ -1,0 +1,2389 @@
+{
+ "reviewStatus": "accepted_for_import",
+ "checkedAt": "2026-12-22T20:00:00Z",
+ "rights": "Facts only (brand, model, season, sizes) from makers, retailers and reviews of older models; no imagery or texts copied.",
+ "records": [
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime",
+   "season": "2019",
+   "modelYear": 2019,
+   "sizes": [
+    {
+     "label": "130"
+    },
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/jaime-3-44900-3420",
+    "title": "Duotone Jaime 2019",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime Textreme",
+   "season": "2019",
+   "modelYear": 2019,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/jaime-textreme-1-44900-3421",
+    "title": "Duotone Jaime Textreme 2019",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select",
+   "season": "2019",
+   "modelYear": 2019,
+   "sizes": [
+    {
+     "label": "132"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/select-2-44900-3425",
+    "title": "Duotone Select 2019",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select Textreme",
+   "season": "2019",
+   "modelYear": 2019,
+   "sizes": [
+    {
+     "label": "132"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/select-textreme-1-44900-3426",
+    "title": "Duotone Select Textreme 2019",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "130"
+    },
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/jaime-2-44200-3420",
+    "title": "Duotone Jaime 2020",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime Textreme",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/jaime-textreme-44200-3421",
+    "title": "Duotone Jaime Textreme 2020",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "132"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/select-1-44200-3425",
+    "title": "Duotone Select 2020",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select Textreme",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "132"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/select-textreme-44200-3426",
+    "title": "Duotone Select Textreme 2020",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "128"
+    },
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/jaime-1-44210-3420",
+    "title": "Duotone Jaime 2021",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime SLS",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/jaime-sls-1-44210-3421",
+    "title": "Duotone Jaime SLS 2021",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select SLS",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "132"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-select-sls-2022-44220-3426",
+    "title": "Duotone Select SLS 2022",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/jaime-44230-3420",
+    "title": "Duotone Jaime 2023",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime SLS",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/jaime-sls-44230-3421",
+    "title": "Duotone Jaime SLS 2023",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/select-44230-3425",
+    "title": "Duotone Select 2023",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select SLS",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/select-sls-44230-3426",
+    "title": "Duotone Select SLS 2023",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-jaime-2024-44240-3420",
+    "title": "Duotone Jaime 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime SLS",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-jaime-sls-2024-44240-3421",
+    "title": "Duotone Jaime SLS 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select Concept Blue",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-select-2024-44240-3425",
+    "title": "Duotone Select Concept Blue 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select SLS",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-select-sls-2024-44240-3426",
+    "title": "Duotone Select SLS 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime Concept Blue",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-twintip-jaime-concept-blue-2025-44250-3420",
+    "title": "Duotone Jaime Concept Blue 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime SLS",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-twintip-jaime-sls-2025-44250-3421",
+    "title": "Duotone Jaime SLS 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select Concept Blue",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-twintip-select-concept-blue-2025-44250-3425",
+    "title": "Duotone Select Concept Blue 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select SLS",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-twintip-select-sls-2025-44250-3426",
+    "title": "Duotone Select SLS 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime Concept Blue",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-jaime-concept-blue-2026-44260-3420",
+    "title": "Duotone Jaime Concept Blue 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime SLS",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-jaime-sls-2026-44260-3421",
+    "title": "Duotone Jaime SLS 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select Concept Blue",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-select-concept-blue-2026-44260-3425",
+    "title": "Duotone Select Concept Blue 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select SLS",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-select-sls-2026-44260-3426",
+    "title": "Duotone Select SLS 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "128"
+    },
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://easy-surfshop.com/do/item/N-DTK-44220-3420/",
+    "title": "Duotone Jaime 2022",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Jaime SLS",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "139"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://easy-surfshop.com/do/item/N-DTK-44220-3421/",
+    "title": "Duotone Jaime SLS 2022",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "132"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/uk/products/duotone-select-2022-44220-3425",
+    "title": "Duotone Select 2022",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kiteboard",
+   "name": "Select SLS",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/us/products/duotone-select-sls-2021-44210-3426",
+    "title": "Duotone Select SLS 2021",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Jaime",
+   "season": "2018",
+   "modelYear": 2018,
+   "sizes": [
+    {
+     "label": "130 x 39"
+    },
+    {
+     "label": "133 x 40"
+    },
+    {
+     "label": "136 x 41"
+    },
+    {
+     "label": "139 x 42"
+    },
+    {
+     "label": "142 x 43"
+    }
+   ],
+   "source": {
+    "url": "https://easy-surfshop.com/do/item/N-NKB-2018-BOARD-JAIME/",
+    "title": "North Jaime 2018",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kiteboard",
+   "name": "Fusion 3",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "133 x 39"
+    },
+    {
+     "label": "135 x 40"
+    },
+    {
+     "label": "137 x 41"
+    },
+    {
+     "label": "139 x 41.5"
+    },
+    {
+     "label": "141 x 42"
+    },
+    {
+     "label": "144 x 43"
+    },
+    {
+     "label": "147 x 44"
+    },
+    {
+     "label": "152 x 46"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/core-kiteboarding-fusion-3-139-x-41-5cm-2018/",
+    "title": "CORE Fusion 3",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kiteboard",
+   "name": "Fusion 4",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "133 x 39"
+    },
+    {
+     "label": "135 x 40"
+    },
+    {
+     "label": "137 x 41"
+    },
+    {
+     "label": "139 x 41.5"
+    },
+    {
+     "label": "141 x 42"
+    },
+    {
+     "label": "144 x 43"
+    },
+    {
+     "label": "147 x 44"
+    },
+    {
+     "label": "152 x 46"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/core-kiteboarding-fusion-4-137-x-41cm-2020/",
+    "title": "CORE Fusion 4",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kiteboard",
+   "name": "Fusion 5",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "129 x 38"
+    },
+    {
+     "label": "133 x 39"
+    },
+    {
+     "label": "135 x 40"
+    },
+    {
+     "label": "137 x 41"
+    },
+    {
+     "label": "139 x 41.5"
+    },
+    {
+     "label": "141 x 42"
+    },
+    {
+     "label": "144 x 43"
+    },
+    {
+     "label": "154 x 46"
+    },
+    {
+     "label": "159 x 47"
+    }
+   ],
+   "source": {
+    "url": "https://powerkiteshop.com/products/core-fusion-5",
+    "title": "CORE Fusion 5",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kiteboard",
+   "name": "Fusion 6",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "133 x 39"
+    },
+    {
+     "label": "135 x 40"
+    },
+    {
+     "label": "137 x 41"
+    },
+    {
+     "label": "139 x 41.5"
+    },
+    {
+     "label": "141 x 42"
+    },
+    {
+     "label": "144 x 43"
+    },
+    {
+     "label": "154 x 46"
+    },
+    {
+     "label": "159 x 47"
+    }
+   ],
+   "source": {
+    "url": "https://www.realwatersports.com/products/core-fusion-6-kiteboard",
+    "title": "CORE Fusion 6",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kiteboard",
+   "name": "Choice 3",
+   "season": "Unknown",
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/core-kiteboarding-choice-3-137-x-41-5cm-2019/",
+    "title": "CORE Choice 3",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kiteboard",
+   "name": "Choice 4",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "133 x 40"
+    },
+    {
+     "label": "135 x 41"
+    },
+    {
+     "label": "137 x 41.5"
+    },
+    {
+     "label": "139 x 42"
+    },
+    {
+     "label": "141 x 42.5"
+    },
+    {
+     "label": "144 x 43.5"
+    }
+   ],
+   "source": {
+    "url": "https://www.thekitemag.com/products/core-choice-4/",
+    "title": "CORE Choice 4",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kiteboard",
+   "name": "Choice 5",
+   "season": "Unknown",
+   "source": {
+    "url": "https://www.realwatersports.com/products/core-choice-5-kiteboard",
+    "title": "CORE Choice 5",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kiteboard",
+   "name": "Choice 6",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "134 x 40.5"
+    },
+    {
+     "label": "136 x 41"
+    },
+    {
+     "label": "138 x 41.5"
+    },
+    {
+     "label": "140 x 42"
+    },
+    {
+     "label": "142 x 42.5"
+    }
+   ],
+   "source": {
+    "url": "https://ridecore.com/us/newsroom/2024/core-choice-6",
+    "title": "CORE Choice 6",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Carbon",
+   "season": "2020",
+   "modelYear": 2020,
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/north-kiteboarding-atmos-carbon-138-x-41cm-2019/",
+    "title": "North Atmos Carbon 2020",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Hybrid",
+   "season": "2020",
+   "modelYear": 2020,
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/north-kiteboarding-atmos-hybrid-138-x-41cm-2020/",
+    "title": "North Atmos Hybrid 2020",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Hybrid",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://elitewatersports.com/blogs/reviews/north-2021-atmos-hybrid-board-review",
+    "title": "North Atmos Hybrid 2021",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Carbon",
+   "season": "2021",
+   "modelYear": 2021,
+   "source": {
+    "url": "https://northactionsports.com/blogs/all/review-by-the-kiteboarder-atmos-carbon",
+    "title": "North Atmos Carbon 2021",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Hybrid",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "133 x 39"
+    },
+    {
+     "label": "136 x 40"
+    },
+    {
+     "label": "138 x 41"
+    },
+    {
+     "label": "141 x 42"
+    },
+    {
+     "label": "144 x 43"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/north-kiteboarding-atmos-138-x-41cm-2022/",
+    "title": "North Atmos Hybrid 2022",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Hybrid",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "136 x 40"
+    },
+    {
+     "label": "138 x 41"
+    },
+    {
+     "label": "141 x 42"
+    },
+    {
+     "label": "144 x 43"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2023-north-atmos-hybrid-twintip-kiteboard/",
+    "title": "North Atmos Hybrid 2023",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Carbon",
+   "season": "2023",
+   "modelYear": 2023,
+   "source": {
+    "url": "https://www.mackiteboarding.com/2023-north-atmos-carbon-twintip-kiteboard/",
+    "title": "North Atmos Carbon 2023",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Hybrid",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "136"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2024-north-atmos-hybrid-twintip-kiteboard/",
+    "title": "North Atmos Hybrid 2024",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Pro",
+   "season": "2024",
+   "modelYear": 2024,
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/north-kiteboarding-atmos-pro-2024/",
+    "title": "North Atmos Pro 2024",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos Pro",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "136"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "144"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2025-north-atmos-pro-carbon-twintip-kiteboard/",
+    "title": "North Atmos Pro 2025",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "136 x 40"
+    },
+    {
+     "label": "138 x 41"
+    },
+    {
+     "label": "141 x 42"
+    },
+    {
+     "label": "144 x 43"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2026-north-atmos-twintip-kiteboard/",
+    "title": "North Atmos 2026",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kiteboard",
+   "name": "Atmos",
+   "season": "2027",
+   "modelYear": 2027,
+   "sizes": [
+    {
+     "label": "134"
+    },
+    {
+     "label": "136"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2027-north-atmos-twintip-kiteboard/",
+    "title": "North Atmos 2027",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kiteboard",
+   "name": "Ace Carbon",
+   "season": "2019",
+   "modelYear": 2019,
+   "sizes": [
+    {
+     "label": "135 x 40"
+    },
+    {
+     "label": "138 x 41.5"
+    },
+    {
+     "label": "141 x 43"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/cabrinha-ace-carbon-141-x-43cm-2019/",
+    "title": "Cabrinha Ace Carbon 2019",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kiteboard",
+   "name": "Ace Hybrid",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "135 x 40"
+    },
+    {
+     "label": "138 x 41.5"
+    },
+    {
+     "label": "141 x 43"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/cabrinha-ace-hybrid-138-x-41-5cm-2020/",
+    "title": "Cabrinha Ace Hybrid 2020",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kiteboard",
+   "name": "Ace Hybrid",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    }
+   ],
+   "source": {
+    "url": "https://foiloutlet.com/?p=13805",
+    "title": "Cabrinha Ace Hybrid 2021",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kiteboard",
+   "name": "Ace Hybrid",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "135 x 40"
+    },
+    {
+     "label": "138 x 41.5"
+    },
+    {
+     "label": "141 x 43"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2022-cabrinha-02-ace-hybrid-kiteboard/",
+    "title": "Cabrinha Ace Hybrid 2022",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kiteboard",
+   "name": "Ace Hybrid",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "135 x 40"
+    },
+    {
+     "label": "138 x 41.5"
+    },
+    {
+     "label": "141 x 43"
+    },
+    {
+     "label": "145 x 44.5"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2023-cabrinha-03-ace-hybrid-twintip-kiteboard/",
+    "title": "Cabrinha Ace Hybrid 2023",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kiteboard",
+   "name": "Ace Hybrid",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "135 x 40"
+    },
+    {
+     "label": "138 x 41.5"
+    },
+    {
+     "label": "141 x 43"
+    },
+    {
+     "label": "145 x 44.5"
+    }
+   ],
+   "source": {
+    "url": "https://h2o-sports.co.uk/products/k3ttacehd/cabrinha-ace-hybrid-kiteboard-2024",
+    "title": "Cabrinha Ace Hybrid 2024",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kiteboard",
+   "name": "Ace Wood",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "133"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "141"
+    },
+    {
+     "label": "145"
+    }
+   ],
+   "source": {
+    "url": "https://www.hang-loose-surfshop.com/Cabrinha-Kiteboard-Ace-Wood-23?curr=DKK",
+    "title": "Cabrinha Ace Wood 2023",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "F-One",
+   "category": "kiteboard",
+   "name": "Trax HRD Lite Tech",
+   "season": "2018",
+   "modelYear": 2018,
+   "sizes": [
+    {
+     "label": "135 x 39"
+    },
+    {
+     "label": "136 x 40.5"
+    },
+    {
+     "label": "137 x 42"
+    },
+    {
+     "label": "140 x 45"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/f-one-kiteboarding-trax-hrd-lite-tech-137-x-42cm-2018/",
+    "title": "F-One Trax HRD Lite Tech 2018",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "F-One",
+   "category": "kiteboard",
+   "name": "Trax HRD Lite Tech",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "135 x 39"
+    },
+    {
+     "label": "136 x 40.5"
+    },
+    {
+     "label": "137 x 42"
+    },
+    {
+     "label": "140 x 45"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/f-one-kiteboarding-trax-hrd-lite-tech-137-x-42cm-2021/",
+    "title": "F-One Trax HRD Lite Tech 2021",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "F-One",
+   "category": "kiteboard",
+   "name": "Trax HRD Lite Tech",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "135 x 39"
+    },
+    {
+     "label": "136 x 40.5"
+    },
+    {
+     "label": "137 x 42"
+    },
+    {
+     "label": "140 x 45"
+    }
+   ],
+   "source": {
+    "url": "https://easy-surfshop.com/do/item/N-FO-77213-0112/",
+    "title": "F-One Trax HRD Lite Tech 2022",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "F-One",
+   "category": "kiteboard",
+   "name": "Trax",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "132 x 37"
+    },
+    {
+     "label": "133 x 38"
+    },
+    {
+     "label": "136 x 40.5"
+    },
+    {
+     "label": "137 x 42"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/boards/twin-tips/f-one-kiteboarding-trax-137-x-42cm-2021/",
+    "title": "F-One Trax 2021",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "F-One",
+   "category": "kiteboard",
+   "name": "Trax",
+   "season": "2022",
+   "modelYear": 2022,
+   "source": {
+    "url": "https://easy-surfshop.com/do/item/N-FO-77213-0114/",
+    "title": "F-One Trax 2022",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "F-One",
+   "category": "kiteboard",
+   "name": "Trax HRD Carbon",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "135 x 39"
+    },
+    {
+     "label": "136 x 40.5"
+    },
+    {
+     "label": "137 x 42"
+    },
+    {
+     "label": "140 x 45"
+    }
+   ],
+   "source": {
+    "url": "https://easy-surfshop.com/do/item/N-FO-2121-TRAXHDR/",
+    "title": "F-One Trax HRD Carbon 2021",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "F-One",
+   "category": "kiteboard",
+   "name": "Trax HRD Carbon",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "135 x 39"
+    },
+    {
+     "label": "136 x 40.5"
+    },
+    {
+     "label": "137 x 42"
+    },
+    {
+     "label": "140 x 45"
+    }
+   ],
+   "source": {
+    "url": "https://easy-surfshop.com/do/item/N-FO-77223-0101/",
+    "title": "F-One Trax HRD Carbon 2022",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "F-One",
+   "category": "kiteboard",
+   "name": "Trax HRD Carbon",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "135 x 39"
+    },
+    {
+     "label": "136 x 40.5"
+    },
+    {
+     "label": "137 x 42"
+    },
+    {
+     "label": "140 x 45"
+    }
+   ],
+   "source": {
+    "url": "https://www.f-one.world/?p=30961",
+    "title": "F-One Trax HRD Carbon 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "F-One",
+   "category": "kiteboard",
+   "name": "Trax",
+   "season": "2027",
+   "modelYear": 2027,
+   "source": {
+    "url": "https://www.mackiteboarding.com/2027-f-one-trax-twintip/",
+    "title": "F-One Trax 2027",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Naish",
+   "category": "kiteboard",
+   "name": "Monarch",
+   "season": "2017",
+   "modelYear": 2017,
+   "sizes": [
+    {
+     "label": "132 x 41"
+    },
+    {
+     "label": "135 x 41.5"
+    },
+    {
+     "label": "138 x 42"
+    },
+    {
+     "label": "142 x 42.5"
+    }
+   ],
+   "source": {
+    "url": "https://naish.com/blogs/blog/monarch-pro-performance-freestyle",
+    "title": "Naish Monarch 2017",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Naish",
+   "category": "kiteboard",
+   "name": "Monarch",
+   "season": "2018",
+   "modelYear": 2018,
+   "source": {
+    "url": "https://www.naish.com/blogs/blog/tagged/pro-twin-tip",
+    "title": "Naish Monarch 2018",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Naish",
+   "category": "kiteboard",
+   "name": "Monarch",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "132"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.nauticexpo.com/ja/prod/naish-kiteboarding/product-22094-383183.html",
+    "title": "Naish Monarch 2020",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Naish",
+   "category": "kiteboard",
+   "name": "Monarch S26",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "132"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.naish.com/products/s26-monarch",
+    "title": "Naish Monarch S26 2022",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Naish",
+   "category": "kiteboard",
+   "name": "Monarch",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "132 x 41"
+    },
+    {
+     "label": "135 x 41.5"
+    },
+    {
+     "label": "138 x 42"
+    },
+    {
+     "label": "142 x 42.5"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2024-naish-monarch-twintip-kiteboard/",
+    "title": "Naish Monarch 2024",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Naish",
+   "category": "kiteboard",
+   "name": "Monarch",
+   "season": "2025",
+   "modelYear": 2025,
+   "source": {
+    "url": "https://www.naish.com/products/monarch-2025",
+    "title": "Naish Monarch 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Naish",
+   "category": "kiteboard",
+   "name": "Monarch",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "132"
+    },
+    {
+     "label": "135"
+    },
+    {
+     "label": "138"
+    },
+    {
+     "label": "142"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2026-naish-monarch-twintip/",
+    "title": "Naish Monarch 2026",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  }
+ ]
+}

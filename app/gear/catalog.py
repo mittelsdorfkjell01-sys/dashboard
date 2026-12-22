@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import uuid
 from collections import defaultdict
 from typing import Any
@@ -26,8 +27,25 @@ from app.gear.properties import PROPERTY_REGISTRY
 CATEGORIES = {
     "kite", "surfboard", "kiteboard", "bar", "line_set", "harness", "wetsuit",
     "wing", "windsurf", "windsurf_sail", "windsurf_board", "foil",
-    "foil_component", "pump", "accessory",
+    "foil_component", "pump", "accessory", "foil_board", "mast", "boom", "fin",
 }
+_LETTER_SIZES = {
+    "xxs": 0, "2xs": 0, "xs": 1, "s": 2, "m": 3, "l": 4, "xl": 5, "xxl": 6, "2xl": 6, "xxxl": 7, "3xl": 7,
+}
+
+
+def _size_order(size: GearSizeVariant) -> tuple:
+    """Smallest first, also for sizes that are words or feet and inches."""
+    if size.numeric_value is not None:
+        return (0, float(size.numeric_value), size.label)
+    label = size.label.lower()
+    if label in _LETTER_SIZES:
+        return (1, _LETTER_SIZES[label], label)
+    if feet := re.match(r"(\d+)'\s?(\d*)", label):
+        return (2, int(feet[1]) * 12 + int(feet[2] or 0), label)
+    if number := re.search(r"\d+(?:\.\d+)?", label):
+        return (3, float(number[0]), label)
+    return (4, 0, label)
 
 
 def _claim_payload(claim: GearClaim, source: GearSource) -> dict[str, Any]:
@@ -60,22 +78,39 @@ def _source_payload(source: GearSource) -> dict[str, Any]:
     }
 
 
-def list_catalog(db: Session, category: str = "kite") -> list[dict[str, Any]]:
+def list_catalog(
+    db: Session, category: str = "kite", *,
+    details: bool = True, size_variant_id: uuid.UUID | None = None,
+) -> list[dict[str, Any]]:
+    """The products of a category, one entry per size.
+
+    `details=False` leaves out claims, colours and relations: a picker needs only
+    names and sizes, and a category can hold thousands of them.
+    """
     if category not in CATEGORIES:
         raise ValueError("invalid gear category")
 
-    rows = db.execute(
+    query = (
         select(GearSizeVariant, GearProductVersion, GearProduct, GearBrand)
         .join(GearProductVersion, GearSizeVariant.product_version_id == GearProductVersion.id)
         .join(GearProduct, GearProductVersion.product_id == GearProduct.id)
         .join(GearBrand, GearProduct.brand_id == GearBrand.id)
         .where(GearProduct.category == category, GearBrand.active.is_(True))
-        .order_by(GearBrand.name, GearProduct.model_name, GearProductVersion.model_year, GearSizeVariant.numeric_value)
-    ).all()
+    )
+    if size_variant_id is not None:
+        query = query.where(GearSizeVariant.id == size_variant_id)
+    rows = sorted(
+        db.execute(query).all(),
+        key=lambda row: (
+            row[3].name.lower(), row[2].model_name.lower(), row[1].model_year or 0,
+            row[1].season_label, _size_order(row[0]),
+        ),
+    )
     if not rows:
         return []
 
-    version_ids = {version.id for _, version, _, _ in rows}
+    # Without details no version is looked up, and the lists below stay empty.
+    version_ids = {version.id for _, version, _, _ in rows} if details else set()
     claim_rows = db.execute(
         select(GearClaim, GearSource)
         .join(GearSource, GearClaim.source_id == GearSource.id)
@@ -214,7 +249,7 @@ def selection_payload(
     )
     if category is None:
         raise ValueError("catalog size variant not found")
-    options = list_catalog(db, category)
+    options = list_catalog(db, category, size_variant_id=size_variant_id)
     selected = next(
         (item for item in options if item["catalogSizeVariantId"] == str(size_variant_id)), None
     )

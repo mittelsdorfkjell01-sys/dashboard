@@ -41,7 +41,7 @@ def resolve_rider(db: Any, app_user: AppUser | None, sport: str) -> RiderContext
 
     gear = db.scalars(
         select(GearItem)
-        .where(GearItem.rider_profile_id == base.id, GearItem.sport == sport)
+        .where(GearItem.rider_profile_id == base.id, GearItem.sports.any(sport))
         .order_by(GearItem.sort_order, GearItem.created_at)
     ).all()
     home_location = None

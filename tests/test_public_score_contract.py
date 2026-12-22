@@ -110,7 +110,7 @@ def test_private_account_rider_serializers_do_not_expose_personal_band(db):
         preferred_water_character=["flach"],
     )
     gear = GearItem(
-        id=uuid.uuid4(), sport="kitesurf", kind="kite", size=9,
+        id=uuid.uuid4(), sports=["kitesurf"], kind="kite", size=9,
         board_type=None, active=True, sort_order=0,
     )
     payloads = (

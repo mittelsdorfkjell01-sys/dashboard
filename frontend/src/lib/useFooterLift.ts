@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
  * How far the footer reaches into the viewport, in px. A pill pinned to the
  * bottom edge adds this to its resting place and so rides above the footer
  * instead of covering its last row (Impressum / Datenschutz). Used by the
- * "Karte" pill and by the help page's "Abschnitte" pill.
+ * "Karte" pill; since 2026-12-22 only the homepage has a footer.
  */
 export function useFooterLift(): number {
   const [lift, setLift] = useState(0);

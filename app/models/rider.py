@@ -145,9 +145,18 @@ class GearItem(Base, TimestampMixin):
     rider_profile_id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True), ForeignKey("rider_profiles.id", ondelete="CASCADE"), nullable=False
     )
-    sport: Mapped[str] = mapped_column(String(40), nullable=False)
+    # Every sport the item is used for; empty only for clothing and protection.
+    sports: Mapped[list[str]] = mapped_column(
+        ARRAY(String), nullable=False, server_default=text("'{}'::varchar[]")
+    )
     kind: Mapped[str] = mapped_column(String(20), nullable=False)
+    # A product that is not in the catalogue: free text, visible to its owner only.
+    brand_text: Mapped[str | None] = mapped_column(String(80))
+    model_text: Mapped[str | None] = mapped_column(String(120))
+    # Area in m² (kite, wing, sail); every other size is text ("138 × 41", "M").
     size: Mapped[Decimal | None] = mapped_column(Numeric(6, 2))
+    size_text: Mapped[str | None] = mapped_column(String(40))
+    note: Mapped[str | None] = mapped_column(String(500))
     board_type: Mapped[str | None] = mapped_column(String(30))
     catalog_size_variant_id: Mapped[uuid.UUID | None] = mapped_column(
         UUID(as_uuid=True), ForeignKey("gear_size_variants.id", ondelete="SET NULL")
@@ -160,10 +169,16 @@ class GearItem(Base, TimestampMixin):
 
     __table_args__ = (
         CheckConstraint(
-            "sport IN ('kitesurf','windsurf','wing','surf')", name="ck_gear_items_sport"
+            "sports <@ ARRAY['kitesurf','windsurf','wing','surf']::varchar[]",
+            name="ck_gear_items_sports",
         ),
         CheckConstraint(
-            "kind IN ('kite','board','foil','surfboard','kiteboard','bar','harness','wetsuit','windsurf','foil_component')",
+            "cardinality(sports) > 0 OR kind IN ('harness','wetsuit','helmet','vest','shoes','other')",
+            name="ck_gear_items_sports_required",
+        ),
+        CheckConstraint(
+            "kind IN ('kite','board','foil','surfboard','kiteboard','bar','harness','wetsuit','windsurf','foil_component',"
+            "'wing','sail','mast','boom','fin','helmet','vest','shoes','other')",
             name="ck_gear_items_kind",
         ),
         CheckConstraint("size IS NULL OR size > 0", name="ck_gear_items_size"),
@@ -175,7 +190,7 @@ class GearItem(Base, TimestampMixin):
             name="ck_gear_items_board_type",
         ),
         CheckConstraint("sort_order >= 0", name="ck_gear_items_sort_order"),
-        Index("ix_gear_items_profile_sport", "rider_profile_id", "sport", "sort_order"),
+        Index("ix_gear_items_profile", "rider_profile_id", "sort_order"),
         Index("ix_gear_items_catalog_size", "catalog_size_variant_id"),
     )
 

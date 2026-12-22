@@ -14,7 +14,6 @@ import SpotTitle from "../components/SpotTitle";
 import SpotGalleryTile from "../components/SpotGalleryTile";
 import PhotoGalleryOverlay from "../components/PhotoGalleryOverlay";
 import SpotCommentBox from "../components/SpotCommentBox";
-import Footer from "../components/Footer";
 import SimilarSpots from "../components/SimilarSpots";
 import { SpotOriginLine } from "../components/SpotOriginMark";
 import { SpotFacilities, SpotFacts } from "../components/SpotProfileCard";
@@ -611,8 +610,6 @@ export default function SpotDetail() {
         </AnimatePresence>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

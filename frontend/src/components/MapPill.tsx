@@ -11,7 +11,7 @@ import { t } from "i18next";
  * of three hand-copied links, so the fixes below hold everywhere:
  *
  *  - 44px tall (`min-h-11`): it was 37px, under the touch-target floor.
- *  - It rides above the footer once the footer scrolls into view. Pinned at
+ *  - On the homepage, the one page with a footer, it rides above it once the footer scrolls into view. Pinned at
  *    `bottom-6` it otherwise sat on the last footer row (Impressum /
  *    Datenschutz), where it covered links that have no other way in. Until
  *    2026-11-23 it faded out there instead, which on a short page (a few

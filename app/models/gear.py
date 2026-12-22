@@ -57,7 +57,8 @@ class GearProduct(Base, TimestampMixin):
         UniqueConstraint("brand_id", "category", "model_name", name="uq_gear_product_identity"),
         CheckConstraint(
             "category IN ('kite','surfboard','kiteboard','bar','line_set','harness','wetsuit',"
-            "'wing','windsurf','windsurf_sail','windsurf_board','foil','foil_component','pump','accessory')",
+            "'wing','windsurf','windsurf_sail','windsurf_board','foil','foil_component','pump','accessory',"
+            "'foil_board','mast','boom','fin')",
             name="ck_gear_products_category",
         ),
         Index("ix_gear_products_category", "category", "brand_id"),

@@ -12,6 +12,10 @@
 import { API_BASE, ApiError, request } from "./api";
 import { hasSessionHint } from "./api/client";
 import { trackEvent } from "./events";
+import {
+  deletesUnvisitedStorage, GUEST_LIMIT, GUEST_LIST_LIMIT, hasSavedMarker, isGuestSavedKey,
+  newLocalId, readGuestSaved, writeGuestSaved, type GuestSaved,
+} from "./guestSaved";
 import { t } from "i18next";
 
 export interface Account {
@@ -58,6 +62,13 @@ export interface FavoriteSpot {
   levels?: string[];
   waterCharacter?: string[];
   addedAt: string;
+  /** The visitor's own lists this spot is in. */
+  listIds?: string[];
+}
+/** A list the visitor named; "all saved spots" is not one of them. */
+export interface FavoriteList {
+  id: string;
+  name: string;
 }
 export interface VisitedSpot {
   id: string;
@@ -107,7 +118,8 @@ export type TravelMode = "day_trip" | "weekend" | "trip" | "camper";
 export type BoardType = "twintip" | "surfboard" | "foil" | "bigair_twintip";
 export type GearKind =
   | "kite" | "board" | "foil" | "surfboard" | "kiteboard" | "bar"
-  | "harness" | "wetsuit" | "windsurf" | "foil_component";
+  | "harness" | "wetsuit" | "windsurf" | "foil_component"
+  | "wing" | "sail" | "mast" | "boom" | "fin" | "helmet" | "vest" | "shoes" | "other";
 
 export interface RiderProfile {
   weightKg: number | null;
@@ -130,9 +142,16 @@ export interface RiderSportProfile {
 
 export interface GearItem {
   id: string;
-  sport: SportKey;
+  /** Every sport it is used for; empty for clothing and protection. */
+  sports: SportKey[];
   kind: GearKind;
+  /** A product of one's own, when it is not from the catalogue. */
+  brandText: string | null;
+  modelText: string | null;
+  /** Area in m² (kite, wing, sail); every other size is text. */
   size: number | null;
+  sizeText: string | null;
+  note: string | null;
   boardType: BoardType | null;
   catalogSizeVariantId: string | null;
   catalogColorVariantId: string | null;
@@ -216,13 +235,6 @@ export interface GearCatalogItem {
 }
 
 export type GearItemInput = Omit<GearItem, "id" | "profileVersion" | "catalogItem">;
-export type GearSetupItemInput = GearItemInput & { id?: string };
-
-export interface RiderSetupResult {
-  profile: RiderProfile;
-  sportProfile: RiderSportProfile;
-  gear: GearItem[];
-}
 
 /** Thrown for expected, user-facing failures (duplicate email, bad password …).
  *  `status` is the HTTP status, for the few callers that branch on it (428 on
@@ -251,6 +263,10 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 // --- in-memory caches ------------------------------------------------------
 
 let favCache: FavoriteSpot[] = [];
+let listCache: FavoriteList[] = [];
+/** Signed in, the account holds the saved spots; signed out, this browser. */
+let signedIn: boolean | null = null; // null: the session has not been looked up yet
+const isGuest = () => !(signedIn ?? hasSessionHint());
 let subsCache: MySubmission[] = [];
 let visitsCache: VisitedSpot[] = [];
 let favoritesStatus: CollectionStatus = "idle";
@@ -265,11 +281,13 @@ function emit(name: string): void {
   window.dispatchEvent(new CustomEvent(name));
 }
 
+/** Signed out: nothing of the account stays, the browser's own list shows. */
 function clearCaches(): void {
-  favCache = [];
+  signedIn = false;
+  showGuestSaved(readGuestSaved(), false);
   subsCache = [];
   visitsCache = [];
-  favoritesStatus = submissionsStatus = visitsStatus = "idle";
+  submissionsStatus = visitsStatus = "idle";
   favoritesError = submissionsError = visitsError = null;
   submissionsHasMore = false;
   emit(FAVORITES_EVENT);
@@ -280,12 +298,15 @@ function clearCaches(): void {
 /** Load the signed-in user's favourites + submissions into the cache. Called
  *  after a session is confirmed; failures remain visible for explicit retry. */
 export async function refreshFavorites(): Promise<void> {
+  if (isGuest()) {
+    showGuestSaved(readGuestSaved());
+    return;
+  }
   favoritesStatus = "loading";
   favoritesError = null;
   emit(FAVORITES_EVENT);
   try {
-    favCache = (await call<{ items: FavoriteSpot[] }>("/account/favorites")).items;
-    favoritesStatus = "ready";
+    showAccountSaved(await call<SavedResponse>("/account/favorites"));
   } catch (error) {
     favoritesStatus = "error";
     favoritesError = error instanceof Error ? error.message : t("auth.favoritesFailed");
@@ -323,8 +344,80 @@ export async function refreshVisits(): Promise<void> {
   emit(VISITS_EVENT);
 }
 
+interface SavedResponse { items: FavoriteSpot[]; lists?: FavoriteList[] }
+
+function showAccountSaved(saved: SavedResponse): void {
+  favCache = saved.items;
+  listCache = saved.lists ?? [];
+  favoritesStatus = "ready";
+}
+
+function showGuestSaved(saved: GuestSaved, announce = true): void {
+  favCache = saved.spots;
+  listCache = saved.lists;
+  favoritesStatus = "ready";
+  favoritesError = null;
+  if (announce) emit(FAVORITES_EVENT);
+}
+
+// Another tab saved something.
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (isGuest() && isGuestSavedKey(event.key)) showGuestSaved(readGuestSaved());
+  });
+}
+
+/** Store a guest's change, then show it. Where the browser deletes unvisited
+ *  storage, the server's marker cookie follows; it is only a reminder, so a
+ *  failed request changes nothing. */
+function saveGuest(change: (saved: GuestSaved) => GuestSaved): void {
+  const next = change(readGuestSaved());
+  try {
+    writeGuestSaved(next);
+  } catch {
+    throw new AccountError(t("favorites.storageFailed"));
+  }
+  showGuestSaved(next);
+  syncSavedMarker(next.spots.length > 0);
+}
+
+export function syncSavedMarker(hasSpots: boolean): void {
+  if (hasSavedMarker() === hasSpots || (hasSpots && !deletesUnvisitedStorage())) return;
+  void request<void>("/account/saved-marker", { method: hasSpots ? "PUT" : "DELETE" }).catch(() => undefined);
+}
+
+let merging: Promise<void> | null = null;
+
+/** Move what was saved without an account into it, then empty the browser's
+ *  copy. If the server refuses, the copy stays and the next visit tries again. */
+async function takeOverGuestSaved(): Promise<void> {
+  const local = readGuestSaved();
+  if (local.spots.length === 0 && local.lists.length === 0) return refreshFavorites();
+  try {
+    showAccountSaved(await call<SavedResponse>("/account/favorites/merge", {
+      method: "POST",
+      body: JSON.stringify({
+        spots: local.spots.slice(0, GUEST_LIMIT).map(({ id, addedAt }) => ({ id, addedAt })),
+        lists: local.lists.slice(0, GUEST_LIST_LIMIT).map((list) => ({
+          name: list.name,
+          spotIds: local.spots.filter((spot) => spot.listIds?.includes(list.id)).map((spot) => spot.id),
+        })),
+      }),
+    }));
+  } catch {
+    return refreshFavorites();
+  }
+  try {
+    writeGuestSaved({ spots: [], lists: [] });
+  } catch { /* merging again later adds nothing twice */ }
+  syncSavedMarker(false);
+  emit(FAVORITES_EVENT);
+}
+
 async function hydrate(): Promise<void> {
-  await Promise.all([refreshFavorites(), refreshSubmissions(), refreshVisits()]);
+  signedIn = true;
+  merging ??= takeOverGuestSaved().finally(() => { merging = null; });
+  await Promise.all([merging, refreshSubmissions(), refreshVisits()]);
 }
 
 // --- auth / session --------------------------------------------------------
@@ -398,6 +491,17 @@ export async function login(input: {
     method: "POST",
     body: JSON.stringify(input),
   });
+  // The password was right, but a browser that blocks the session cookie
+  // (e.g. inside an embedded window) would look signed in while every account
+  // page fails. Ask once whether the session really holds.
+  try {
+    await request<Account>("/account/me");
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 401) {
+      clearCaches();
+      throw new AccountError(t("auth.cookieBlocked"));
+    }
+  }
   await hydrate();
   return acc;
 }
@@ -476,6 +580,83 @@ export async function deleteAccount(password: string): Promise<void> {
 
 export function listFavorites(): FavoriteSpot[] {
   return favCache;
+}
+
+export function getFavoriteLists(): FavoriteList[] {
+  return listCache;
+}
+
+/** Same rule as the server: names differ by more than case and spaces. */
+function checkedListName(name: string, except?: string): string {
+  const clean = name.split(/\s+/).filter(Boolean).join(" ").slice(0, 60);
+  if (!clean) throw new AccountError(t("favorites.lists.nameMissing"));
+  if (listCache.some((list) => list.id !== except && list.name.toLowerCase() === clean.toLowerCase()))
+    throw new AccountError(t("favorites.lists.nameTaken"));
+  return clean;
+}
+
+export async function createFavoriteList(name: string): Promise<FavoriteList> {
+  const clean = checkedListName(name);
+  if (listCache.length >= GUEST_LIST_LIMIT) throw new AccountError(t("favorites.lists.limit", { count: GUEST_LIST_LIMIT }));
+  if (isGuest()) {
+    const list = { id: newLocalId(), name: clean };
+    saveGuest((saved) => ({ ...saved, lists: [...saved.lists, list] }));
+    return list;
+  }
+  const list = await call<FavoriteList>("/account/favorites/lists", {
+    method: "POST", body: JSON.stringify({ name: clean }),
+  });
+  listCache = [...listCache, list];
+  emit(FAVORITES_EVENT);
+  return list;
+}
+
+export async function renameFavoriteList(id: string, name: string): Promise<void> {
+  const clean = checkedListName(name, id);
+  const rename = (lists: FavoriteList[]) => lists.map((list) => (list.id === id ? { ...list, name: clean } : list));
+  if (isGuest()) {
+    saveGuest((saved) => ({ ...saved, lists: rename(saved.lists) }));
+    return;
+  }
+  await call<FavoriteList>(`/account/favorites/lists/${id}`, { method: "PATCH", body: JSON.stringify({ name: clean }) });
+  listCache = rename(listCache);
+  emit(FAVORITES_EVENT);
+}
+
+/** Only the list goes; its spots stay saved. */
+export async function deleteFavoriteList(id: string): Promise<void> {
+  const without = ({ spots, lists }: GuestSaved): GuestSaved => ({
+    lists: lists.filter((list) => list.id !== id),
+    spots: spots.map((spot) => ({ ...spot, listIds: spot.listIds?.filter((listId) => listId !== id) })),
+  });
+  if (isGuest()) {
+    saveGuest(without);
+    return;
+  }
+  await call<void>(`/account/favorites/lists/${id}`, { method: "DELETE" });
+  const next = without({ spots: favCache, lists: listCache });
+  favCache = next.spots;
+  listCache = next.lists;
+  emit(FAVORITES_EVENT);
+}
+
+/** Put a saved spot into exactly these lists. */
+export async function setSpotLists(spotId: string, listIds: string[]): Promise<void> {
+  const assign = (spots: FavoriteSpot[]) => spots.map((spot) => (spot.id === spotId ? { ...spot, listIds } : spot));
+  if (isGuest()) {
+    saveGuest((saved) => ({ ...saved, spots: assign(saved.spots) }));
+    return;
+  }
+  const previous = favCache.find((spot) => spot.id === spotId)?.listIds ?? [];
+  favCache = assign(favCache);
+  emit(FAVORITES_EVENT);
+  try {
+    await call<void>(`/account/favorites/${spotId}/lists`, { method: "PUT", body: JSON.stringify({ listIds }) });
+  } catch (error) {
+    favCache = favCache.map((spot) => (spot.id === spotId ? { ...spot, listIds: previous } : spot));
+    emit(FAVORITES_EVENT);
+    throw error;
+  }
 }
 
 export function getVisitsState(): CollectionState<VisitedSpot> {
@@ -572,8 +753,9 @@ export const putRiderSportProfile = (
 export const getGear = async (sport?: SportKey) =>
   (await call<{ items: GearItem[] }>(`/account/gear${sport ? `?sport=${sport}` : ""}`)).items;
 
+/** Names and sizes only: a category can hold thousands of sizes. */
 export const getGearCatalog = async (category = "kite") =>
-  (await call<{ items: GearCatalogItem[] }>(`/account/gear-catalog?category=${encodeURIComponent(category)}`)).items;
+  (await call<{ items: GearCatalogItem[] }>(`/account/gear-catalog?category=${encodeURIComponent(category)}&details=false`)).items;
 
 export const createGearItem = (item: GearItemInput) =>
   call<GearItem>("/account/gear", { method: "POST", body: JSON.stringify(item) });
@@ -583,17 +765,6 @@ export const updateGearItem = (id: string, item: GearItemInput) =>
 
 export const deleteGearItem = (id: string) =>
   call<void>(`/account/gear/${id}`, { method: "DELETE" });
-
-export const putRiderSetup = (
-  sport: SportKey,
-  setup: {
-    profile: Omit<RiderProfile, "profileVersion">;
-    sportProfile: Pick<RiderSportProfile, "level" | "styleWeights" | "preferredWaterCharacter">;
-    gear: GearSetupItemInput[];
-  },
-) => call<RiderSetupResult>(`/account/rider-setup/${sport}`, {
-  method: "PUT", body: JSON.stringify(setup),
-});
 
 export function getFavoritesState(): CollectionState<FavoriteSpot> {
   return { items: favCache, status: favoritesStatus, error: favoritesError };
@@ -622,7 +793,14 @@ export async function toggleFavorite(spot: {
     region: spot.region ?? null,
     sports: spot.sports ?? [],
     addedAt: new Date().toISOString(),
+    listIds: [],
   };
+  if (isGuest()) {
+    if (favCache.length >= GUEST_LIMIT) throw new AccountError(t("favorites.guestLimit", { count: GUEST_LIMIT }));
+    saveGuest((saved) => ({ ...saved, spots: [entry, ...saved.spots.filter((f) => f.id !== entry.id)] }));
+    trackEvent("favorite_add", { spotId: spot.id, surface: "spot" });
+    return true;
+  }
   favCache = [entry, ...favCache];
   emit(FAVORITES_EVENT);
   try {
@@ -637,6 +815,11 @@ export async function toggleFavorite(spot: {
 }
 
 export async function removeFavorite(spotId: string): Promise<void> {
+  if (isGuest()) {
+    saveGuest((saved) => ({ ...saved, spots: saved.spots.filter((f) => f.id !== spotId) }));
+    trackEvent("favorite_remove", { spotId, surface: "spot" });
+    return;
+  }
   const index = favCache.findIndex((f) => f.id === spotId);
   const removed = index >= 0 ? favCache[index] : null;
   favCache = favCache.filter((f) => f.id !== spotId);
@@ -682,17 +865,22 @@ export async function loadMoreSubmissions(): Promise<void> {
   emit(SUBMISSIONS_EVENT);
 }
 
-/** Propose a spot by name. POSTs to the server, then prepends the stored row to
- *  the cache and notifies the list. */
+/** Propose a spot, with or without an account. With one, the stored row joins
+ *  the visitor's own list; without one there is no list to join. */
 export async function addSubmission(input: {
   name: string; regionId?: string; lat?: number; lon?: number; sports?: string[];
+  /** Without an account: an optional address for questions, and the hidden
+   *  field that only bots fill in. */
+  email?: string; website?: string;
 }): Promise<MySubmission> {
   const sub = await call<MySubmission>("/account/submissions", {
     method: "POST",
     body: JSON.stringify(input),
   });
-  subsCache = [sub, ...subsCache];
-  emit(SUBMISSIONS_EVENT);
+  if (!isGuest()) {
+    subsCache = [sub, ...subsCache];
+    emit(SUBMISSIONS_EVENT);
+  }
   return sub;
 }
 

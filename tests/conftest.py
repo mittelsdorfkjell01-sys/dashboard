@@ -27,6 +27,10 @@ def _validate_test_database_url(raw_url: str) -> None:
 
 
 _validate_test_database_url(_TEST_URL)
+# The test client speaks plain http, where a Secure cookie is never sent back:
+# a developer's local cookie settings must not reach the tests.
+os.environ["COOKIE_SECURE"] = "false"
+os.environ["COOKIE_SAMESITE"] = "lax"
 os.environ["DATABASE_URL"] = _TEST_URL
 os.environ["APP_ENV"] = "test"
 os.environ["DEPLOYMENT_MODE"] = "admin"

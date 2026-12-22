@@ -1040,10 +1040,10 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   // The five actions: one copy, under the sports, above the description;
   // none in the profile column or under the gallery.
   const grid = page.locator(".spot-detail-content-grid");
-  const favorite = grid.getByRole("button", { name: "Zu Favoriten hinzufügen" });
+  const favorite = grid.getByRole("button", { name: "Spot speichern" });
   await expect(favorite).toHaveCount(1);
-  await expect(profile.getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
-  await expect(page.locator(".spot-gallery-compact").getByRole("button", { name: "Zu Favoriten hinzufügen" })).toHaveCount(0);
+  await expect(profile.getByRole("button", { name: "Spot speichern" })).toHaveCount(0);
+  await expect(page.locator(".spot-gallery-compact").getByRole("button", { name: "Spot speichern" })).toHaveCount(0);
   // Not visited and in no trip: no status line at all.
   await expect(grid.getByText("Besucht", { exact: true })).toHaveCount(0);
 
@@ -1141,7 +1141,7 @@ test("Handy: Aktionen, Kacheln, ganze Beschreibung, Sicherheit, Rose, Fotos, Win
   await page.goto("/spot/test/info");
   const grid = page.locator(".spot-detail-content-grid");
   const profile = page.getByRole("complementary", { name: "Spotprofil" });
-  const favorite = grid.getByRole("button", { name: "Zu Favoriten hinzufügen" });
+  const favorite = grid.getByRole("button", { name: "Spot speichern" });
   await expect(favorite).toHaveCount(1);
   const details = page.getByRole("region", { name: "Spotbeschreibung" });
   // Phones show the whole description: no clamp, so no toggle.

@@ -9,7 +9,6 @@ import SpotCard from "../components/SpotCard";
 import RecommendationRow from "../components/RecommendationRow";
 import SimilarRegions from "../components/SimilarRegions";
 import SortDropdown from "../components/SortDropdown";
-import Footer from "../components/Footer";
 import { EditorialHero, SectionBand, Lede } from "../components/editorial";
 import { fromImageRecord } from "../lib/imageCredit";
 import { EmptyState, ErrorBanner, SpotGridSkeleton } from "../components/AsyncStates";
@@ -267,8 +266,6 @@ export default function RegionDetail() {
           className="text-ink lg:hidden"
         />
       )}
-
-      <Footer />
     </div>
   );
 }

@@ -23,13 +23,14 @@ from sqlalchemy.orm import Session
 from app.account import oauth
 from app.account import service
 from app.account.email import MailUnavailable, send_account_link, send_account_notice
-from app.account.deps import current_account
+from app.account.deps import current_account, optional_account
 from app.account.security import create_app_session_token
 from app.account.service import AuthError, EmailExistsError, PasswordRequiredError
 from app.config import get_settings
 from app.db.session import get_db
 from app.models import AppUser, Spot
 from app.community.ratelimit import RateLimiter, enforce, get_rate_limiter
+from app.community.security import check_honeypot, ip_hash
 from app.csrf import clear_csrf_cookie, set_csrf_cookie
 
 router = APIRouter(prefix="/account", tags=["account"])
@@ -159,6 +160,10 @@ class SubmissionRequest(BaseModel):
     lat: float | None = Field(default=None, ge=-90, le=90)
     lon: float | None = Field(default=None, ge=-180, le=180)
     sports: list[Literal["surf", "windsurf", "kitesurf", "wing"]] = Field(default_factory=list, max_length=4)
+    # Only for a proposal without an account: an optional address for questions,
+    # and the hidden field that only bots fill in.
+    email: EmailStr | None = None
+    website: str | None = Field(default=None, max_length=200)
 
 
 class DeleteAccountRequest(BaseModel):
@@ -223,12 +228,17 @@ class RiderSportProfilePut(BaseModel):
 
 
 class GearItemPut(BaseModel):
-    sport: Literal["surf", "windsurf", "kitesurf", "wing"]
+    sports: list[SportKey] = Field(default_factory=list, max_length=4)
     kind: Literal[
         "kite", "board", "foil", "surfboard", "kiteboard", "bar", "harness", "wetsuit",
-        "windsurf", "foil_component",
+        "windsurf", "foil_component", "wing", "sail", "mast", "boom", "fin", "helmet",
+        "vest", "shoes", "other",
     ]
+    brand_text: str | None = Field(default=None, alias="brandText", max_length=80)
+    model_text: str | None = Field(default=None, alias="modelText", max_length=120)
     size: float | None = Field(default=None, gt=0, le=500, allow_inf_nan=False)
+    size_text: str | None = Field(default=None, alias="sizeText", max_length=40)
+    note: str | None = Field(default=None, max_length=500)
     board_type: Literal["twintip", "surfboard", "foil", "bigair_twintip"] | None = Field(default=None, alias="boardType")
     catalog_size_variant_id: uuid.UUID | None = Field(default=None, alias="catalogSizeVariantId")
     catalog_color_variant_id: uuid.UUID | None = Field(default=None, alias="catalogColorVariantId")
@@ -244,16 +254,39 @@ class GearItemPut(BaseModel):
         return self
 
 
-class GearSetupItemPut(GearItemPut):
-    id: uuid.UUID | None = None
+class FavoriteListName(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+
+    model_config = {"extra": "forbid"}
 
 
-class RiderSetupPut(BaseModel):
-    profile: RiderProfilePut
-    sport_profile: RiderSportProfilePut = Field(alias="sportProfile")
-    gear: list[GearSetupItemPut] = Field(default_factory=list, max_length=100)
+class FavoriteListMembership(BaseModel):
+    list_ids: list[uuid.UUID] = Field(alias="listIds", max_length=30)
 
     model_config = {"populate_by_name": True, "extra": "forbid"}
+
+
+class GuestSavedSpot(BaseModel):
+    id: uuid.UUID
+    added_at: dt.datetime | None = Field(default=None, alias="addedAt")
+
+    model_config = {"populate_by_name": True, "extra": "ignore"}
+
+
+class GuestSavedList(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    spot_ids: list[uuid.UUID] = Field(default_factory=list, alias="spotIds", max_length=200)
+
+    model_config = {"populate_by_name": True, "extra": "ignore"}
+
+
+class FavoritesMerge(BaseModel):
+    """What a guest saved in the browser, sent once after signing in."""
+
+    spots: list[GuestSavedSpot] = Field(default_factory=list, max_length=200)
+    lists: list[GuestSavedList] = Field(default_factory=list, max_length=30)
+
+    model_config = {"extra": "forbid"}
 
 
 class AccountOut(BaseModel):
@@ -815,42 +848,6 @@ def put_rider_sport_profile(
     return result
 
 
-@router.put("/rider-setup/{sport}")
-def put_rider_setup(
-    sport: str,
-    body: RiderSetupPut,
-    user: AppUser = Depends(current_account),
-    db: Session = Depends(get_db),
-) -> dict:
-    """Save profile, sport preferences and quiver as one database transaction."""
-    from app.account import rider as rider_service
-
-    try:
-        rider_service.put_profile(db, user, body.profile.model_dump(by_alias=False))
-        rider_service.put_sport_profile(
-            db, user, sport, body.sport_profile.model_dump(by_alias=False)
-        )
-        rider_service.replace_gear(
-            db,
-            user,
-            sport,
-            [item.model_dump(by_alias=False) for item in body.gear],
-        )
-        result = {
-            "profile": rider_service.get_profile(db, user),
-            "sportProfile": rider_service.get_sport_profile(db, user, sport),
-            "gear": rider_service.list_gear(db, user, sport),
-        }
-    except LookupError as exc:
-        db.rollback()
-        raise HTTPException(status_code=404, detail=str(exc)) from exc
-    except ValueError as exc:
-        db.rollback()
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
-    db.commit()
-    return result
-
-
 @router.get("/gear")
 def get_gear(
     sport: str | None = None,
@@ -868,13 +865,14 @@ def get_gear(
 @router.get("/gear-catalog")
 def get_gear_catalog(
     category: str = "kite",
+    details: bool = True,
     _user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
     from app.gear.catalog import list_catalog
 
     try:
-        return {"items": list_catalog(db, category)}
+        return {"items": list_catalog(db, category, details=details)}
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
@@ -976,7 +974,102 @@ def remove_visit(
 def list_favorites(
     user: AppUser = Depends(current_account), db: Session = Depends(get_db)
 ) -> dict:
-    return {"items": service.list_favorites(db, user)}
+    return {"items": service.list_favorites(db, user), "lists": service.list_favorite_lists(db, user)}
+
+
+# The marker says "this browser had saved spots" (guests only). Safari deletes
+# script-written storage after seven days without a visit, but keeps a cookie
+# the server set — so the page can tell a wiped list from an empty one. It
+# holds no identifier.
+SAVED_MARKER_COOKIE = "swd_saved"
+
+
+@router.put("/saved-marker", status_code=204)
+def set_saved_marker(response: Response) -> None:
+    settings = get_settings()
+    response.set_cookie(
+        SAVED_MARKER_COOKIE, "1", max_age=365 * 24 * 3600, httponly=False,
+        secure=settings.cookie_secure, samesite=settings.cookie_samesite, path="/",
+    )
+
+
+@router.delete("/saved-marker", status_code=204)
+def clear_saved_marker(response: Response) -> None:
+    response.delete_cookie(SAVED_MARKER_COOKIE, path="/")
+
+
+@router.post("/favorites/merge")
+def merge_favorites(
+    body: FavoritesMerge,
+    user: AppUser = Depends(current_account),
+    db: Session = Depends(get_db),
+) -> dict:
+    """Take over a guest's saved spots and lists. Safe to repeat."""
+    service.merge_guest_favorites(
+        db, user,
+        spots=[(item.id, item.added_at) for item in body.spots],
+        lists=[(item.name, item.spot_ids) for item in body.lists],
+    )
+    db.commit()
+    return {"items": service.list_favorites(db, user), "lists": service.list_favorite_lists(db, user)}
+
+
+@router.post("/favorites/lists", status_code=201)
+def create_favorite_list(
+    body: FavoriteListName,
+    user: AppUser = Depends(current_account),
+    db: Session = Depends(get_db),
+) -> dict:
+    try:
+        result = service.create_favorite_list(db, user, body.name)
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    db.commit()
+    return result
+
+
+@router.patch("/favorites/lists/{list_id}")
+def rename_favorite_list(
+    list_id: uuid.UUID,
+    body: FavoriteListName,
+    user: AppUser = Depends(current_account),
+    db: Session = Depends(get_db),
+) -> dict:
+    try:
+        result = service.rename_favorite_list(db, user, list_id, body.name)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except ValueError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    db.commit()
+    return result
+
+
+@router.delete("/favorites/lists/{list_id}", status_code=204)
+def delete_favorite_list(
+    list_id: uuid.UUID,
+    user: AppUser = Depends(current_account),
+    db: Session = Depends(get_db),
+) -> Response:
+    service.delete_favorite_list(db, user, list_id)
+    db.commit()
+    return Response(status_code=204)
+
+
+@router.put("/favorites/{spot_id}/lists", status_code=204)
+def set_favorite_lists(
+    spot_id: uuid.UUID,
+    body: FavoriteListMembership,
+    user: AppUser = Depends(current_account),
+    db: Session = Depends(get_db),
+) -> Response:
+    """The lists a saved spot is in — exactly these, no others."""
+    try:
+        service.set_favorite_lists(db, user, spot_id, body.list_ids)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    db.commit()
+    return Response(status_code=204)
 
 
 @router.put("/favorites/{spot_id}", status_code=204)
@@ -1020,8 +1113,10 @@ def list_submissions(
 
 @router.get("/submissions/similar")
 def similar_spots(
-    q: str = "", user: AppUser = Depends(current_account), db: Session = Depends(get_db)
+    request: Request, q: str = "", db: Session = Depends(get_db),
+    limiter: RateLimiter = Depends(get_rate_limiter),
 ) -> dict:
+    enforce(limiter, request, "submission-similar", limit=120, window=900)
     term = " ".join(q.split())[:80]
     if len(term) < 3:
         return {"items": []}
@@ -1036,15 +1131,19 @@ def similar_spots(
 def create_submission(
     body: SubmissionRequest,
     request: Request,
-    user: AppUser = Depends(current_account),
+    user: AppUser | None = Depends(optional_account),
     db: Session = Depends(get_db),
     limiter: RateLimiter = Depends(get_rate_limiter),
 ) -> dict:
+    """Propose a spot, with or without an account."""
+    check_honeypot(body.website)
     enforce(limiter, request, "account-submission", limit=5, window=86400)
     try:
         result = service.create_named_submission(
             db, user, body.name, region_id=body.regionId, lat=body.lat, lon=body.lon,
             sports=body.sports,
+            guest_email=None if user else body.email,
+            ip_hash=None if user else ip_hash(request),
         )
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc

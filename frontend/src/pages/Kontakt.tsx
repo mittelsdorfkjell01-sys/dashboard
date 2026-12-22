@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 
 import LandingHeader from "../components/LandingHeader";
-import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
 import { CONTACT_TOPICS_ANCHOR } from "../lib/infoSections";
 import type { PlainTranslationKey, TranslationKey } from "../lib/i18n";
@@ -105,7 +104,6 @@ export default function Kontakt() {
           </Link>
         </p>
       </main>
-      <Footer />
     </div>
   );
 }

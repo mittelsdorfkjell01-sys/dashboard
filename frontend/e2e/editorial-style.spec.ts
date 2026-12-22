@@ -73,9 +73,10 @@ test("results keep their editorial page structure on mobile", async ({ page }) =
   expect(breadcrumb).not.toBeNull();
   expect(header!.y + header!.height).toBeLessThanOrEqual(breadcrumb!.y);
 
-  const footer = await page.locator("footer").boundingBox();
-  expect(footer).not.toBeNull();
-  expect(Math.round(footer!.y + footer!.height)).toBeGreaterThanOrEqual(851);
+  // The page fills the screen on its own; the footer is on the homepage only.
+  await expect(page.locator("footer")).toHaveCount(0);
+  const main = await page.locator("main").boundingBox();
+  expect(Math.round(main!.y + main!.height)).toBeGreaterThanOrEqual(851);
 });
 
 test("the results page docks a minimal Spots map that stays put and hands a chosen spot to the column", async ({ page, browserName }) => {

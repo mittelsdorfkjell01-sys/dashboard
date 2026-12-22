@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { Trans, useTranslation } from "react-i18next";
 import LandingHeader from "../components/LandingHeader";
-import Footer from "../components/Footer";
 import PageBackLink from "../components/PageBackLink";
 import LegalLanguageNote from "../components/LegalLanguageNote";
 import { TERMS_ACCESSIBILITY_ANCHOR, TERMS_SECTIONS, legalTitle, type TermsSectionId } from "../lib/infoSections";
@@ -61,7 +60,6 @@ export default function Nutzungsbedingungen() {
           </Section>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

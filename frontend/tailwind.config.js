@@ -24,6 +24,13 @@ export default {
         // The one tile ground — see --sw-tile in index.css. Not a card surface:
         // it exists so a tile can separate from the page WITHOUT a stroke.
         tile: "var(--sw-tile)",
+        // The phone menu's own tones (see --sw-menu-* in index.css).
+        menu: {
+          ground: "var(--sw-menu-ground)",
+          tile: "var(--sw-menu-tile)",
+          avatar: "var(--sw-menu-avatar)",
+          outline: "var(--sw-menu-outline)",
+        },
         // Page/body background — cards sit on this as surface.
         page: "var(--sw-page)",
         // Restricted action accent. Product direction keeps this blue only on

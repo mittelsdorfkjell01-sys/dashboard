@@ -51,6 +51,7 @@ STATE: frozenset[str] = frozenset(
         "decision_support_gates", "forecast_providers",
         # accounts and user content (bounded by users, removed with the account)
         "app_users", "app_user_identities", "admin_users", "favorites",
+        "favorite_lists", "favorite_list_items",
         "watches", "spot_visits", "rider_profiles", "rider_sport_profiles",
         "spot_ratings", "local_tips", "spot_submissions",
         "community_upvotes",

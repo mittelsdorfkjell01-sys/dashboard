@@ -408,14 +408,6 @@ export default function Auth() {
           </SmoothHeight>
         </div>
       </main>
-
-      <footer className="mt-auto px-4 py-3 text-center text-caption text-on-photo-muted">
-        <Link to="/impressum" className="inline-flex min-h-11 items-center px-1 text-on-photo hover:underline">{t("siteLinks.imprint")}</Link>
-        <span aria-hidden> · </span>
-        <Link to="/datenschutz" className="inline-flex min-h-11 items-center px-1 text-on-photo hover:underline">{t("siteLinks.privacy")}</Link>
-        <span aria-hidden> · </span>
-        <Link to="/nutzungsbedingungen" className="inline-flex min-h-11 items-center px-1 text-on-photo hover:underline">{t("siteLinks.terms")}</Link>
-      </footer>
     </div>
   );
 }

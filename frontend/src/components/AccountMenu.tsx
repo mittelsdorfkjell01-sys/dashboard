@@ -2,14 +2,15 @@ import { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useSta
 import { createPortal } from "react-dom";
 import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { ChevronLeftIcon, UserIcon } from "../lib/icons";
+import { ChevronLeftIcon, PersonIcon, UserIcon } from "../lib/icons";
 import { useAuth } from "../context/AuthContext";
-import { consumeAccountMenuRequest } from "../lib/accountMenuReturn";
+import { consumeAccountMenuRequest, hasAccountMenuRequest } from "../lib/accountMenuReturn";
 import { usePresence } from "../lib/usePresence";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { CONTACT_TOPICS_ANCHOR } from "../lib/infoSections";
 import { InMenuPanel, MenuPanelDirty } from "../lib/menuPanel";
 import ConfirmDialog from "./ui/ConfirmDialog";
+import MobileMenu from "./MobileMenu";
 import type { PlainTranslationKey } from "../lib/i18n";
 
 /** The panel grows out of the burger (index.css `.swd-menu-panel`, 560ms) or
@@ -29,7 +30,7 @@ interface NavItem {
  *  same components as the /konto/* routes, loaded on first use. */
 const SCREENS = {
   profile: lazy(() => import("../pages/account/Profil")),
-  setup: lazy(() => import("../pages/account/MeinSetup")),
+  setup: lazy(() => import("../pages/account/Ausruestung")),
   saved: lazy(() => import("../pages/account/Favoriten")),
   settings: lazy(() => import("../pages/account/Einstellungen")),
 } satisfies Record<string, ComponentType>;
@@ -37,8 +38,8 @@ type Screen = keyof typeof SCREENS;
 const isScreen = (value: string): value is Screen => value in SCREENS;
 
 /**
- * The large rows, in the order the user set on 2026-12-10: Profil, Mein
- * Setup, Gespeicherte Spots, and Einstellungen last. Each opens its page in
+ * The large rows, in the order the user set on 2026-12-10: Profil,
+ * Ausrüstung, Gespeicherte Spots, and Einstellungen last. Each opens its page in
  * the panel. Visited spots live in the profile only.
  */
 const NAV: (Omit<NavItem, "to"> & { screen: Screen })[] = [
@@ -61,10 +62,11 @@ const SMALL: NavItem[] = [
  * The burger menu shared by every public header (redesign 2026-12-10).
  *
  * From 640px it is a panel over the right half of the page that grows out of
- * the burger; on phones a sheet that rises from the bottom. Either way the
- * burger turns into a cross in its own place, and the cross closes it again.
+ * the burger, and the burger turns into a cross in its own place. On phones it
+ * is a sheet that rises from the bottom with tiles and a cross of its own
+ * (components/MobileMenu, 2026-12-22). The panel holds:
  *
- *   1. the large rows (Profil, Mein Setup, Gespeicherte Spots, Einstellungen),
+ *   1. the large rows (Profil, Ausrüstung, Gespeicherte Spots, Einstellungen),
  *   2. at the foot, small: Kontakt · Daten & Fragen · Fehler melden,
  *   3. a photo tile to suggest a spot, nearly to the panel's edges.
  *
@@ -88,7 +90,9 @@ export default function AccountMenu({
 }) {
   const { t } = useTranslation();
   const location = useLocation();
-  const [open, setOpen] = useState(false);
+  // Coming back from a page on a phone, the menu is simply there again: rising
+  // once more would show the page below first (2026-12-22).
+  const [open, setOpen] = useState(() => hasAccountMenuRequest() && !window.matchMedia("(min-width: 640px)").matches);
   const [startScreen, setStartScreen] = useState<Screen | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -102,7 +106,12 @@ export default function AccountMenu({
   // lib/accountMenuReturn). The request outlives the history step; the first
   // menu to mount afterwards takes it. Any other navigation — a link inside a
   // page in the panel — closes the menu.
+  // Once per history entry: React's development double run of effects would
+  // find the request already taken and close the menu it had just opened.
+  const seenKey = useRef<string | null>(null);
   useEffect(() => {
+    if (seenKey.current === location.key) return;
+    seenKey.current = location.key;
     const request = consumeAccountMenuRequest();
     if (request === null) {
       setOpen(false);
@@ -130,7 +139,7 @@ export default function AccountMenu({
   useEffect(() => {
     if (!open) dirtyRef.current = false;
   }, [open]);
-  const panel = usePresence(open, MENU_CLOSE_MS);
+  const panel = usePresence(open, MENU_CLOSE_MS, open);
 
   // A tap or click anywhere outside the panel and the cross closes the menu.
   useEffect(() => {
@@ -165,7 +174,16 @@ export default function AccountMenu({
         aria-label={t("menu.trigger")}
         className={`flex h-11 w-11 items-center justify-center p-0 text-ink transition-opacity hover:opacity-60 sm:w-auto sm:gap-2.5 sm:px-2 ${bareOnMobile ? "max-sm:justify-end" : ""} ${onHero ? "on-hero-ink" : ""}`}
       >
-        <BurgerGlyph open={open} className="text-lead" />
+        <BurgerGlyph open={open} className="hidden text-lead sm:block" />
+        {/* Phones (2026-12-22): the figure in a thin, unfilled ring instead of
+            the three lines. The sheet covers it, so it needs no open state. */}
+        <span
+          data-menu-figure
+          aria-hidden="true"
+          className="grid h-9 w-9 place-items-center rounded-full border-[1.5px] border-current sm:hidden"
+        >
+          <PersonIcon width={18} height={18} />
+        </span>
         <span className="hidden h-7 w-7 place-items-center sm:grid">
           <UserIcon className="text-body" />
         </span>
@@ -383,15 +401,22 @@ function MenuPanel({
         data-leaving={leaving}
         style={origin}
         // right: over the page's scrollbar gutter too, to the screen's edge.
-        className={`fixed inset-y-0 right-[calc(100%-100vw)] z-menu bg-surface text-ink ${
-          desktop ? "swd-menu-panel w-[min(100vw,max(26rem,50vw))]" : "swd-menu-sheet left-0"
+        className={`fixed inset-y-0 right-[calc(100%-100vw)] z-menu text-ink ${
+          desktop ? "swd-menu-panel w-[min(100vw,max(26rem,50vw))] bg-surface" : "swd-menu-sheet left-0 bg-menu-ground"
         }`}
       >
         <div
           ref={scrollRef}
-          className="swd-menu-content flex h-full flex-col overflow-y-auto overscroll-contain pl-3 pr-[calc(0.75rem+var(--menu-gutter,0px))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-24"
+          data-lenis-prevent
+          className={`swd-menu-content h-full overflow-y-auto overscroll-contain ${
+            desktop
+              ? "flex flex-col pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-3 pr-[calc(0.75rem+var(--menu-gutter,0px))] pt-24"
+              : "pb-[max(1rem,env(safe-area-inset-bottom))] pl-4 pr-[calc(1rem+var(--menu-gutter,0px))] pt-[max(0.625rem,env(safe-area-inset-top))]"
+          }`}
         >
-          {screen ? (
+          {!desktop ? (
+            <MobileMenu onClose={onClose} closeRef={crossRef} />
+          ) : screen ? (
             <MenuPanelDirty.Provider value={reportDirty}>
               <ScreenView screen={screen} anchor={anchor} onBack={() => guarded(() => setScreen(null))} />
             </MenuPanelDirty.Provider>
@@ -402,7 +427,7 @@ function MenuPanel({
       </div>
 
       {/* The cross, in the burger's own place and above the panel. */}
-      {anchor && (
+      {desktop && anchor && (
         <button
           ref={crossRef}
           type="button"
@@ -503,7 +528,7 @@ function MenuRows({
       </nav>
 
       {/* Suggesting a spot: a photo tile that runs nearly to the panel's
-          edges (2026-12-10). Signed out it leads through sign-in. */}
+          edges (2026-12-10). Works without an account. */}
       <Link
         to="/konto/spots"
         onClick={onClose}

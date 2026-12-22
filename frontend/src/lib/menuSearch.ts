@@ -15,7 +15,7 @@ import {
  *
  * It covers the features (account areas, the wind map) and the sections of
  * the five info and legal pages, which left the menu and are otherwise only
- * linked from the footer. Spots and regions are deliberately not in it: that
+ * linked from the phone menu's foot and the homepage's footer. Spots and regions are deliberately not in it: that
  * is the main search's job, and a second spot search in the menu would only
  * compete with it.
  */

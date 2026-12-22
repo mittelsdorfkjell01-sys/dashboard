@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
 import LandingHeader from "../components/LandingHeader";
 import PageBackLink from "../components/PageBackLink";
-import Footer from "../components/Footer";
 import { t } from "i18next";
 
 /** 404 page for unmatched routes — replaces the previous silent redirect home,
@@ -37,7 +36,6 @@ export default function NotFound() {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

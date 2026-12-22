@@ -6,8 +6,45 @@ approved.
 
 ## Unreleased
 
+### Added
+
+- Saving spots without an account: they stay in the browser and move into the
+  account at sign-in, lists included. The first save says where they are kept;
+  if the browser deleted them, one notice says so (marker cookie `swd_saved`,
+  no identifier). Lists of one's own for saved spots, for guests and accounts.
+- Suggesting a spot without an account, e-mail optional, with rate limit and
+  honeypot.
+- Gear ("Ausrüstung") replaces "Mein Setup": gear for all four sports and
+  clothing, from the catalogue or typed in, with size and note; a board or foil
+  can serve several sports. The page opens on the sports; each holds its gear
+  grouped by kind. Migration `0110_gear_sports_and_lists` (run before
+  deploying the API; `gear_items.sport` becomes `sports`).
+- Gear catalogue for every kind of gear, not only kites: new categories foil
+  board, mast, boom and fin (migration `0111_gear_catalog_categories`, run
+  before deploying the API), sizes in words, and a choice of brand in the
+  picker. The list shows only after a brand or a word; wetsuits have
+  no product list, only brand, thickness and size. The makers' lists in
+  `research/gear/staging/makers-*` are accepted except the wetsuits; import
+  them with `scripts.import_gear_staging`. `older-*.json` add older
+  years of popular kite and board series, imported the same way.
+
 ### Changed
 
+- On phones the menu button is a figure in a thin ring instead of three lines.
+- The info and legal links stand in a footer at the end of the homepage, on no
+  other page, and on phones also at the foot of the menu. The theme switch in
+  the settings plays the same wave as the one in the burger menu.
+- Profile holds name, sports, level, style, water, weight (kitesurfing only) and visited spots.
+  Settings no longer have the name, sports and wish conditions. Home location,
+  travel distance, weekdays, minimum water temperature and bottom type are no
+  longer asked; stored values are kept. "Favoriten" is "Gespeicherte Spots",
+  shown with photo and current wind; the comparison table is gone. The privacy
+  policy describes the new storage.
+- Burger menu on phones: a full-screen sheet of tiles (sign-in or greeting,
+  profile, gear, saved spots, settings, dark mode, suggest a spot; the trip
+  planner is announced). Each tile opens its own page: the arrow at the top
+  left goes one step back (into the menu, which is simply there again), the
+  cross at the top right leaves to the page underneath. Switching dark mode there runs as a wave. The desktop menu is unchanged.
 - Spot page: the floating "Karte" pill is back at the bottom of Info (opens
   the spot map with the spot selected) and Daten (wind or wave map, following
   the Wind | Welle toggle); the map link under the spot name on Daten is gone.

@@ -8,6 +8,55 @@ https://claude.ai/artifact/CzW6Fq4hL6VRB8rQSKR54N
 
 ---
 
+## Nachtrag vom 22. Dezember 2026 (geht den Abschnitten unten vor)
+
+**Umgesetzt (Handy, `components/MobileMenu.tsx`):**
+
+- Das Menü ist reine Navigation. Jeder Punkt öffnet eine eigene Seite.
+- Punkte: Anmelden (Gast) · Profil und Ausrüstung (Konto) · Gespeichert ·
+  Reiseplaner (ausgegraut, „bald“) · Einstellungen · Dunkler Modus · Spot vorschlagen.
+- Kontakt, Daten & Fragen, Fehler melden, Impressum und Datenschutz stehen
+  **nicht** im Menü. Sie sind über den Footer erreichbar („Fehler melden“ über
+  Kontakt). Das ersetzt 2.3.
+- Der Dunkelmodus-Schalter steht im Menü und zusätzlich in den Einstellungen.
+
+**Ebenfalls umgesetzt (Seiten hinter dem Menü, Branch `feat/menu-pages`):**
+Speichern und Vorschlagen ohne Konto, eigene Listen, das neue Profil und die
+neue Ausrüstung. Abweichungen und Klärungen:
+
+- Die alten Setup-Felder (Heimatort, Entfernung, Wochentage, Mindesttemperatur
+  des Wassers, Untergrund) sind ausgeblendet, die Daten bleiben. Später
+  entscheiden, ob die Funktion zurückkommt.
+- Die Wunschbedingungen sind aus den Einstellungen heraus, die Daten bleiben.
+  Offen: wie sie unter „Benachrichtigungen“ gelöst werden.
+- Fotos (Profilbild, Ausrüstung) kommen später.
+- Das Gewicht steht nur in der Kitesurfen-Karte des Profils, mit einem Satz, wozu
+  es dient. Andere Sportarten nutzen es nicht.
+- Die Vergleichstabelle auf „Gespeicherte Spots“ ist entfallen.
+
+**Die Entscheidungen dazu im Einzelnen:**
+
+- Gespeicherte Spots und „Spot vorschlagen“ für Gäste (2.4 und 3).
+- Gespeicherte Spots zeigen Name, Bild und aktuellen Wind. Neben „Alle
+  gespeicherten“ gibt es freiwillige eigene Listen, auch für Gäste.
+- Safari löscht die Liste wirklich (am iPhone getestet). Deshalb ein Hinweis
+  beim ersten Speichern und einmalig einer nach dem Löschen; das Merk-Cookie
+  setzt der Server.
+- Das Profil bekommt Name, Sportarten, Gewicht, Level, Vorlieben (Stil, Wasser),
+  besuchte Spots und optional ein Bild. Die Reiseart entfällt. Der Name ist nur
+  dort änderbar, nicht in den Einstellungen.
+- Die Ausrüstungsseite zeigt zuerst die Sportarten. Darin stehen die Teile,
+  gruppiert nach Art (Kites, Boards, Foils …), und dort wird hinzugefügt. Das
+  ersetzt den Filter und die Gruppierung aus 6.4.
+- Ausrüstung hinzufügen: passende Art, Katalog oder eigenes Produkt
+  (bleibt privat), Größe. Ein Teil kann mehreren Sportarten dienen. Kleidung und
+  Schutz sind eine eigene Kachel ohne Sportart.
+
+**Vertagt:** das Menü am PC, die Funktion des Reiseplaners, Produktvorschläge
+für den Katalog.
+
+---
+
 ## 0. Grundsatz
 
 > **Alles, was ohne Speichern funktioniert, geht ohne Konto. Ein Konto braucht

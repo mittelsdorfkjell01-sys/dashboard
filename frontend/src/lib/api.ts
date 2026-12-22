@@ -540,6 +540,8 @@ export interface Readiness {
 // --- public endpoints ------------------------------------------------------
 
 export interface SpotQuery {
+  /** Only these spots: comma-separated ids, at most 100. */
+  ids?: string;
   region_id?: string;
   sport?: string;
   level?: string;

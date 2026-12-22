@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import { SunIcon, MoonIcon } from "../lib/icons";
-import { applyTheme, resolveInitialTheme, type Theme } from "../lib/theme";
+import { useSiteTheme } from "../lib/theme";
+import { switchThemeWithWave } from "../lib/themeWave";
 import { SwitchTrack } from "./ui/Switch";
 
 type Variant = "icon" | "menu" | "switch";
@@ -24,14 +26,17 @@ export default function ThemeToggle({
   menuItem?: boolean;
   variant?: Variant;
 }) {
-  const [theme, setTheme] = useState<Theme>(resolveInitialTheme);
+  // Own state, set in the same step as the theme: the picture the wave
+  // uncovers already shows the switch in its new position.
+  const siteTheme = useSiteTheme();
+  const [theme, setTheme] = useState(siteTheme);
+  useEffect(() => setTheme(siteTheme), [siteTheme]);
   const dark = theme === "dark";
 
-  useEffect(() => {
-    applyTheme(theme);
-  }, [theme]);
-
-  const toggle = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  const toggle = () => {
+    const next = dark ? "light" : "dark";
+    switchThemeWithWave(next, () => flushSync(() => setTheme(next)));
+  };
   // The label names the mode you switch *to*: dark active → "Whitemode", light
   // active → "Darkmode".
   const targetLabel = dark ? "Whitemode" : "Darkmode";
@@ -47,7 +52,7 @@ export default function ThemeToggle({
         aria-checked={dark}
         aria-label={label}
         className={`group flex w-full items-center justify-between px-3 text-ink transition-opacity active:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
-          sheet ? "min-h-11 text-body font-medium" : "min-h-11 text-caption hover:opacity-70"
+          sheet ? "min-h-11 text-body font-medium" : "min-h-11 text-ui hover:opacity-70"
         }`}
       >
         <span>{targetLabel}</span>

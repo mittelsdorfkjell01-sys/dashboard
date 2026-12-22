@@ -13,6 +13,7 @@ from urllib.parse import urlparse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.gear.catalog import CATEGORIES
 from app.gear.properties import PropertyScope, ValidatedProperty, validate_property
 from app.models import (
     GearBrand,
@@ -30,11 +31,6 @@ from app.models import (
 ACCEPTED_REVIEW_STATUSES = {"accepted_for_import", "accepted_for_initial_migration"}
 VERIFICATION_STATUSES = {"unverified", "review", "verified", "conflict"}
 SOURCE_TYPES = {"manufacturer_page", "manufacturer_manual", "manufacturer_catalog", "retailer", "other"}
-CATEGORIES = {
-    "kite", "surfboard", "kiteboard", "bar", "line_set", "harness", "wetsuit",
-    "wing", "windsurf", "windsurf_sail", "windsurf_board", "foil",
-    "foil_component", "pump", "accessory",
-}
 RELATION_TYPES = {"requires", "compatible", "recommended", "incompatible"}
 SPORTS = {"kitesurf", "windsurf", "wingfoil", "surfing"}
 DISCIPLINES = {"all_round", "freeride", "big_air", "wave", "freestyle", "foil", "race", "school"}
@@ -168,6 +164,11 @@ def _size(record: dict[str, Any]) -> tuple[str | None, float | None, str | None]
         label, value, unit = raw.strip(), float(match.group(1).replace(",", ".")), match.group(2)
     else:
         raise GearImportError("size must be a string or object")
+    if isinstance(raw, dict) and isinstance(label, str) and label.strip() and value is None and unit is None:
+        # "M", "5'6 x 19" or "160–210 cm" are sizes without one number.
+        if len(label.strip()) > 60:
+            raise GearImportError("size label is too long")
+        return label.strip(), None, None
     if not isinstance(label, str) or not label.strip() or not isinstance(value, (int, float)) or value <= 0:
         raise GearImportError("size needs a label and positive numeric value")
     if not isinstance(unit, str) or not unit:
@@ -186,10 +187,21 @@ def validate_staging_document(document: dict[str, Any]) -> tuple[StagedRecord, .
     if not isinstance(raw_records, list) or not raw_records:
         raise GearImportError("records must be a non-empty list")
 
-    records: list[StagedRecord] = []
+    # A record may list its sizes; it then stands for one record per size.
+    expanded: list[tuple[int, Any]] = []
     for index, raw in enumerate(raw_records):
         if not isinstance(raw, dict):
             raise GearImportError(f"records[{index}] must be an object")
+        sizes = raw.get("sizes")
+        if sizes is None:
+            expanded.append((index, raw))
+        elif "size" in raw or not isinstance(sizes, list) or not sizes:
+            raise GearImportError(f"records[{index}] needs either size or a non-empty list of sizes")
+        else:
+            expanded.extend((index, {**raw, "size": size}) for size in sizes)
+
+    records: list[StagedRecord] = []
+    for index, raw in expanded:
         brand, model, season = raw.get("brand"), raw.get("name", raw.get("model")), raw.get("season")
         if not all(isinstance(value, str) and value.strip() for value in (brand, model, season)):
             raise GearImportError(f"records[{index}] needs brand, model and season")
@@ -403,7 +415,10 @@ def import_staging_records(db: Session, records: tuple[StagedRecord, ...]) -> Im
                 db.add(size)
                 db.flush()
                 summary.created["sizes"] += 1
-            elif float(size.numeric_value) != record.size_value or size.unit != record.size_unit:
+            elif (
+                (float(size.numeric_value) if size.numeric_value is not None else None) != record.size_value
+                or size.unit != record.size_unit
+            ):
                 raise GearImportError(
                     f"conflicting size definition for {record.brand} {record.model} {record.size_label}"
                 )

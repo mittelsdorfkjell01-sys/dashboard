@@ -12,9 +12,10 @@ import { useEffect, useState } from "react";
  *
  * Style the panel from `data-shown={shown}`.
  */
-export function usePresence(open: boolean, exitMs: number): { mounted: boolean; shown: boolean } {
+export function usePresence(open: boolean, exitMs: number, startsShown = false): { mounted: boolean; shown: boolean } {
   const [mounted, setMounted] = useState(open);
-  const [shown, setShown] = useState(false);
+  // `startsShown`: open from the first render on, without the way in.
+  const [shown, setShown] = useState(startsShown);
 
   useEffect(() => {
     if (open) {
