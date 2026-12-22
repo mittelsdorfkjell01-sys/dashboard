@@ -86,13 +86,12 @@ test.describe("phone", () => {
     for (const name of [/Profil/, /Ausrüstung/, /Fehler melden/]) {
       await expect(sheet.getByRole("link", { name })).toHaveCount(0);
     }
-    // Help, contact and the legal pages stand under "Spot vorschlagen", here only.
+    // Help, contact and the legal pages stand under "Spot vorschlagen".
     for (const name of SITE_LINK_NAMES) {
       const link = await box(sheet.getByRole("link", { name, exact: true }));
       expect(link.y).toBeGreaterThan(last);
       expect(link.height).toBeGreaterThanOrEqual(44);
     }
-    await expect(page.locator("footer")).toBeHidden();
   });
 
   test("a small link at the menu's foot opens its page, whose arrow leads back into the menu", async ({ page }) => {
@@ -436,7 +435,8 @@ test.describe("desktop", () => {
   });
 });
 
-test("on wide screens the info and legal links stand at the end of the homepage only", async ({ page }) => {
+for (const width of [390, 1280]) test(`at ${width}px the footer with the info and legal links stands on the homepage only`, async ({ page }) => {
+  await page.setViewportSize({ width, height: 800 });
   await account(page, null);
   await page.goto("/");
   const footer = page.getByRole("contentinfo");

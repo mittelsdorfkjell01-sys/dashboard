@@ -31,9 +31,9 @@ approved.
 ### Changed
 
 - On phones the menu button is a figure in a thin ring instead of three lines.
-- On phones the info and legal links stand at the foot of the menu only; on
-  wider screens in a footer at the end of the homepage, on no other page. The theme switch in the settings plays the
-  same wave as the one in the burger menu.
+- The info and legal links stand in a footer at the end of the homepage, on no
+  other page, and on phones also at the foot of the menu. The theme switch in
+  the settings plays the same wave as the one in the burger menu.
 - Profile holds name, sports, level, style, water, weight (kitesurfing only) and visited spots.
   Settings no longer have the name, sports and wish conditions. Home location,
   travel distance, weekdays, minimum water temperature and bottom type are no

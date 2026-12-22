@@ -39,8 +39,8 @@ const PRESS = "transition-opacity hover:opacity-80 active:opacity-70";
  *   2. the pages: Profil and Ausrüstung with an account, Gespeichert,
  *      Einstellungen; the trip planner announced, not tappable,
  *   3. at the foot: dark mode, suggesting a spot, then the small links to
- *      help, contact and the legal pages — on phones this is the one place
- *      they stand (user's choice, 2026-12-22).
+ *      help, contact and the legal pages, which the homepage's footer
+ *      shows as well (user's choice, 2026-12-22).
  */
 export default function MobileMenu({
   onClose,

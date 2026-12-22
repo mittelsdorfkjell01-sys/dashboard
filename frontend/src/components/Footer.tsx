@@ -8,15 +8,15 @@ import { SITE_LINKS } from "../lib/siteLinks";
  * viewports the links wrap (flex-wrap) and the column stacks instead of being
  * cut off; min-h-11 keeps every target comfortably tappable.
  *
- * On the homepage only, at its very end, and only from 640px (2026-12-22): on
- * phones the menu carries these links at its foot (components/MobileMenu). The
- * desktop menu does not list the legal pages, so the footer stays there.
+ * On the homepage only, at its very end (2026-12-22): no other
+ * page carries it. The phone menu shows the same links at its foot
+ * (components/MobileMenu); the desktop menu reaches them through its search.
  */
 export default function Footer() {
   const { t } = useTranslation();
   const year = new Date().getFullYear();
   return (
-    <footer className="hidden bg-page sm:block">
+    <footer className="bg-page">
       <div className="mx-auto flex max-w-page flex-col items-center justify-between gap-3 px-4 py-6 text-ui text-muted sm:flex-row sm:px-8">
         <span>{t("footer.copyright", { year })}</span>
         <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">

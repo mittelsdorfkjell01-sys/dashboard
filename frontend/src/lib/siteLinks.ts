@@ -1,7 +1,7 @@
 /**
  * The five info and legal links, in the order they are shown.
  *
- * Rendered at the foot of the phone menu and, from 640px, by the homepage's footer. The burger menu dropped them as rows (Nov
+ * Rendered at the foot of the phone menu and by the homepage's footer. The burger menu dropped them as rows (Nov
  * 2026); its search reaches the pages and their sections instead, through
  * lib/menuSearch.ts and the section lists in lib/infoSections.ts.
  *

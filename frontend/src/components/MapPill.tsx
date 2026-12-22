@@ -44,9 +44,7 @@ export default function MapPill({
     let frame = 0;
     const measure = () => {
       frame = 0;
-      // Phones hide the footer: a box without a height has no place to avoid.
-      const box = footer.getBoundingClientRect();
-      const reach = box.height > 0 ? window.innerHeight - box.top : 0;
+      const reach = window.innerHeight - footer.getBoundingClientRect().top;
       setLift(reach > 0 ? Math.round(reach) : 0);
     };
     const schedule = () => {
