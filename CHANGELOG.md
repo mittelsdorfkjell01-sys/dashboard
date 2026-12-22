@@ -25,7 +25,8 @@ approved.
   picker. The list shows only after a brand or a word; wetsuits have
   no product list, only brand, thickness and size. The makers' lists in
   `research/gear/staging/makers-*` are accepted except the wetsuits; import
-  them with `scripts.import_gear_staging`.
+  them with `scripts.import_gear_staging`. `older-*.json` add older
+  years of popular kite and board series, imported the same way.
 
 ### Changed
 

@@ -1,0 +1,5239 @@
+{
+ "reviewStatus": "accepted_for_import",
+ "checkedAt": "2026-12-22T20:00:00Z",
+ "rights": "Facts only (brand, model, season, sizes) from makers, retailers and reviews of older models; no imagery or texts copied.",
+ "records": [
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo",
+   "season": "2019",
+   "modelYear": 2019,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-2019-2019-44900-3003",
+    "title": "Duotone Evo 2019",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo",
+   "season": "2019",
+   "modelYear": 2019,
+   "sizes": [
+    {
+     "label": "3 m²",
+     "value": 3.0,
+     "unit": "m²"
+    },
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-neo-2019-2019-44900-3004",
+    "title": "Duotone Neo 2019",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-2021-2021-44200-3003",
+    "title": "Duotone Evo 2020",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-2021-2021-44200-3003",
+    "title": "Duotone Evo 2021",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "3 m²",
+     "value": 3.0,
+     "unit": "m²"
+    },
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/neo-1-44200-3004",
+    "title": "Duotone Neo 2020",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "3 m²",
+     "value": 3.0,
+     "unit": "m²"
+    },
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/neo-1-44200-3004",
+    "title": "Duotone Neo 2021",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo SLS",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/evo-sls-2-44210-3013",
+    "title": "Duotone Evo SLS 2021",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/evo-44220-3003",
+    "title": "Duotone Evo 2022",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/evo-44220-3003",
+    "title": "Duotone Evo 2023",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "3 m²",
+     "value": 3.0,
+     "unit": "m²"
+    },
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/neo-44220-3004",
+    "title": "Duotone Neo 2022",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "3 m²",
+     "value": 3.0,
+     "unit": "m²"
+    },
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/neo-44220-3004",
+    "title": "Duotone Neo 2023",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel SLS",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    },
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/rebel-sls-1-44220-3010",
+    "title": "Duotone Rebel SLS 2022",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo SLS",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/evo-sls-1-44220-3013",
+    "title": "Duotone Evo SLS 2022",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo SLS",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/neo-sls-1-44220-3014",
+    "title": "Duotone Neo SLS 2022",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel SLS",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    },
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-rebel-sls-2023-44230-3010",
+    "title": "Duotone Rebel SLS 2023",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo SLS",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/evo-sls-44230-3013",
+    "title": "Duotone Evo SLS 2023",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo SLS",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/neo-sls-44230-3014",
+    "title": "Duotone Neo SLS 2023",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo D/LAB",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/evo-d-lab-44230-3023",
+    "title": "Duotone Evo D/LAB 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo D/LAB",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/neo-d-lab-44230-3024",
+    "title": "Duotone Neo D/LAB 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-2024-44240-3003",
+    "title": "Duotone Evo 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "3 m²",
+     "value": 3.0,
+     "unit": "m²"
+    },
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-neo-2024-44240-3004",
+    "title": "Duotone Neo 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel SLS",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-rebel-sls-2024-44240-3010",
+    "title": "Duotone Rebel SLS 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo SLS",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-sls-2024-44240-3013",
+    "title": "Duotone Evo SLS 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo SLS",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-neo-sls-2024-44240-3014",
+    "title": "Duotone Neo SLS 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo Concept Blue",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-concept-blue-2024-44240-3033",
+    "title": "Duotone Evo Concept Blue 2024",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo Concept Blue",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-neo-concept-blue-2024-44240-3034",
+    "title": "Duotone Neo Concept Blue 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-2025-44250-3003",
+    "title": "Duotone Evo 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel SLS",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-kite-rebel-sls-2025-44250-3010",
+    "title": "Duotone Rebel SLS 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo SLS",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-sls-2025-44250-3013",
+    "title": "Duotone Evo SLS 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo SLS",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-kite-neo-sls-2025-44250-3014",
+    "title": "Duotone Neo SLS 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel D/LAB",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-kite-rebel-d-lab-2025-44250-3021",
+    "title": "Duotone Rebel D/LAB 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo D/LAB",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-kite-neo-d-lab-2025-44250-3024",
+    "title": "Duotone Neo D/LAB 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo Concept Blue",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-concept-blue-2025-44250-3033",
+    "title": "Duotone Evo Concept Blue 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-2026-44260-3003",
+    "title": "Duotone Evo 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "3 m²",
+     "value": 3.0,
+     "unit": "m²"
+    },
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-neo-2026-44260-3004",
+    "title": "Duotone Neo 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel SLS",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-rebel-sls-2026-44260-3010",
+    "title": "Duotone Rebel SLS 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo SLS",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-sls-2026-44260-3013",
+    "title": "Duotone Evo SLS 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo SLS",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-neo-sls-2026-44260-3014",
+    "title": "Duotone Neo SLS 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel D/LAB",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-rebel-d-lab-2026-44260-3021",
+    "title": "Duotone Rebel D/LAB 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo D/LAB",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-d-lab-2026-44260-3023",
+    "title": "Duotone Evo D/LAB 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo D/LAB",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-neo-d-lab-2026-44260-3024",
+    "title": "Duotone Neo D/LAB 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Evo Concept Blue",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-evo-concept-blue-2026-44260-3033",
+    "title": "Duotone Evo Concept Blue 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo Concept Blue",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-neo-concept-blue-2026-44260-3034",
+    "title": "Duotone Neo Concept Blue 2026",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel",
+   "season": "2019",
+   "modelYear": 2019,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    },
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/duotone-rebel-2019-2019-44900-3000",
+    "title": "Duotone Rebel 2019",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    },
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/rebel-44200-3000",
+    "title": "Duotone Rebel 2020",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Rebel",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    },
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.duotonesports.com/en/products/rebel-44200-3000",
+    "title": "Duotone Rebel 2021",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Duotone",
+   "category": "kite",
+   "name": "Neo",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "3 m²",
+     "value": 3.0,
+     "unit": "m²"
+    },
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2024-25-duotone-neo-kiteboarding-kite/",
+    "title": "Duotone Neo 2024",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kite",
+   "name": "XR5",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13.5 m²",
+     "value": 13.5,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/core-kiteboarding-xr5-12m-2018/",
+    "title": "CORE XR5",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kite",
+   "name": "XR5 LW",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    },
+    {
+     "label": "17 m²",
+     "value": 17.0,
+     "unit": "m²"
+    },
+    {
+     "label": "19 m²",
+     "value": 19.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/core-kiteboarding-xr5-12m-2018/",
+    "title": "CORE XR5 LW",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kite",
+   "name": "XR6",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13.5 m²",
+     "value": 13.5,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://kitesurfingmag.com/core-starship-xr6-review/",
+    "title": "CORE XR6",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kite",
+   "name": "XR6 LW",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    },
+    {
+     "label": "17 m²",
+     "value": 17.0,
+     "unit": "m²"
+    },
+    {
+     "label": "19 m²",
+     "value": 19.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://kitesurfingmag.com/core-starship-xr6-review/",
+    "title": "CORE XR6 LW",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kite",
+   "name": "XR7",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13.5 m²",
+     "value": 13.5,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/core-kiteboarding-xr7-8m-2021/",
+    "title": "CORE XR7",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kite",
+   "name": "XR7 LW",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    },
+    {
+     "label": "17 m²",
+     "value": 17.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/core-kiteboarding-xr7-8m-2021/",
+    "title": "CORE XR7 LW",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kite",
+   "name": "XR8",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13.5 m²",
+     "value": 13.5,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://powerkiteshop.com/products/core-xr8",
+    "title": "CORE XR8",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "CORE",
+   "category": "kite",
+   "name": "XR8 LW",
+   "season": "Unknown",
+   "sizes": [
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    },
+    {
+     "label": "17 m²",
+     "value": 17.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://powerkiteshop.com/products/core-xr8",
+    "title": "CORE XR8 LW",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/north-kiteboarding-orbit-9m-2020/",
+    "title": "North Orbit 2020",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/north-kiteboarding-orbit-9m-2021/",
+    "title": "North Orbit 2021",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/north-kiteboarding-orbit-9m-2022/",
+    "title": "North Orbit 2022",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/north-kiteboarding-orbit-9m-2023/",
+    "title": "North Orbit 2023",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/news/2024-north-orbit-kite-overview/",
+    "title": "North Orbit 2024",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit",
+   "season": "2025",
+   "modelYear": 2025,
+   "source": {
+    "url": "https://northactionsports.com/products/orbit-kite-2025",
+    "title": "North Orbit 2025",
+    "type": "manufacturer_page"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit",
+   "season": "2026",
+   "modelYear": 2026,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2026-north-orbit-kiteboarding-kite/",
+    "title": "North Orbit 2026",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit",
+   "season": "2027",
+   "modelYear": 2027,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2027-north-orbit-kiteboarding-kite/",
+    "title": "North Orbit 2027",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit Pro",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/north-kiteboarding-orbit-pro-9m-2024/",
+    "title": "North Orbit Pro 2024",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit Pro",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "5.9 m²",
+     "value": 5.9,
+     "unit": "m²"
+    },
+    {
+     "label": "6.6 m²",
+     "value": 6.6,
+     "unit": "m²"
+    },
+    {
+     "label": "7.3 m²",
+     "value": 7.3,
+     "unit": "m²"
+    },
+    {
+     "label": "8.1 m²",
+     "value": 8.1,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2025-north-orbit-pro-kiteboarding-kite/",
+    "title": "North Orbit Pro 2025",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "North",
+   "category": "kite",
+   "name": "Orbit Ultra",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "5.9 m²",
+     "value": 5.9,
+     "unit": "m²"
+    },
+    {
+     "label": "6.6 m²",
+     "value": 6.6,
+     "unit": "m²"
+    },
+    {
+     "label": "7.3 m²",
+     "value": 7.3,
+     "unit": "m²"
+    },
+    {
+     "label": "8.1 m²",
+     "value": 8.1,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.mackiteboarding.com/2025-north-orbit-ultra-kiteboarding-kite/",
+    "title": "North Orbit Ultra 2025",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kite",
+   "name": "Switchblade",
+   "season": "2017",
+   "modelYear": 2017,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/cabrinha-switchblade-12m-2017/",
+    "title": "Cabrinha Switchblade 2017",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kite",
+   "name": "Switchblade",
+   "season": "2018",
+   "modelYear": 2018,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/cabrinha-switchblade-10m-2018/",
+    "title": "Cabrinha Switchblade 2018",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kite",
+   "name": "Switchblade",
+   "season": "2019",
+   "modelYear": 2019,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.kitemana.com/en-us/cabrinha/switchblade-2019-kite-74186",
+    "title": "Cabrinha Switchblade 2019",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kite",
+   "name": "Switchblade",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://foiloutlet.com/?p=11196",
+    "title": "Cabrinha Switchblade 2020",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kite",
+   "name": "Switchblade",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/cabrinha-switchblade-10m-2021/",
+    "title": "Cabrinha Switchblade 2021",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kite",
+   "name": "Switchblade",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/cabrinha-switchblade-9m-2022/",
+    "title": "Cabrinha Switchblade 2022",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kite",
+   "name": "Switchblade",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.kitepower.com.au/products/cabrinha-2023-switchblade-kite-only",
+    "title": "Cabrinha Switchblade 2023",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Cabrinha",
+   "category": "kite",
+   "name": "Switchblade",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/cabrinha-switchblade-9m-2024/",
+    "title": "Cabrinha Switchblade 2024",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Ozone",
+   "category": "kite",
+   "name": "Edge V9",
+   "season": "2017",
+   "modelYear": 2017,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    },
+    {
+     "label": "17 m²",
+     "value": 17.0,
+     "unit": "m²"
+    },
+    {
+     "label": "19 m²",
+     "value": 19.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/ozone-edge-v9-13m-2017/",
+    "title": "Ozone Edge V9 2017",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Ozone",
+   "category": "kite",
+   "name": "Edge V10",
+   "season": "2020",
+   "modelYear": 2020,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    },
+    {
+     "label": "17 m²",
+     "value": 17.0,
+     "unit": "m²"
+    },
+    {
+     "label": "19 m²",
+     "value": 19.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/ozone-edge-v10-10m-2020/",
+    "title": "Ozone Edge V10 2020",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Ozone",
+   "category": "kite",
+   "name": "Edge V12",
+   "season": "2024",
+   "modelYear": 2024,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    },
+    {
+     "label": "17 m²",
+     "value": 17.0,
+     "unit": "m²"
+    },
+    {
+     "label": "19 m²",
+     "value": 19.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/ozone-edge-v12-8m-2024/",
+    "title": "Ozone Edge V12 2024",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Ozone",
+   "category": "kite",
+   "name": "Enduro V2",
+   "season": "2018",
+   "modelYear": 2018,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/ozone-enduro-v2-9m-2018/",
+    "title": "Ozone Enduro V2 2018",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Ozone",
+   "category": "kite",
+   "name": "Enduro V3",
+   "season": "2021",
+   "modelYear": 2021,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/ozone-enduro-v3-7m-2021/",
+    "title": "Ozone Enduro V3 2021",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Ozone",
+   "category": "kite",
+   "name": "Enduro V4",
+   "season": "2023",
+   "modelYear": 2023,
+   "sizes": [
+    {
+     "label": "4 m²",
+     "value": 4.0,
+     "unit": "m²"
+    },
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/ozone-enduro-v4-9m-2023/",
+    "title": "Ozone Enduro V4 2023",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Ozone",
+   "category": "kite",
+   "name": "Enduro V5",
+   "season": "2025",
+   "modelYear": 2025,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "12 m²",
+     "value": 12.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "14 m²",
+     "value": 14.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://www.iksurfmag.com/reviews/kites/ozone-enduro-7m-2025/",
+    "title": "Ozone Enduro V5 2025",
+    "type": "other"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  },
+  {
+   "brand": "Ozone",
+   "category": "kite",
+   "name": "Edge V11",
+   "season": "2022",
+   "modelYear": 2022,
+   "sizes": [
+    {
+     "label": "5 m²",
+     "value": 5.0,
+     "unit": "m²"
+    },
+    {
+     "label": "6 m²",
+     "value": 6.0,
+     "unit": "m²"
+    },
+    {
+     "label": "7 m²",
+     "value": 7.0,
+     "unit": "m²"
+    },
+    {
+     "label": "8 m²",
+     "value": 8.0,
+     "unit": "m²"
+    },
+    {
+     "label": "9 m²",
+     "value": 9.0,
+     "unit": "m²"
+    },
+    {
+     "label": "10 m²",
+     "value": 10.0,
+     "unit": "m²"
+    },
+    {
+     "label": "11 m²",
+     "value": 11.0,
+     "unit": "m²"
+    },
+    {
+     "label": "13 m²",
+     "value": 13.0,
+     "unit": "m²"
+    },
+    {
+     "label": "15 m²",
+     "value": 15.0,
+     "unit": "m²"
+    },
+    {
+     "label": "17 m²",
+     "value": 17.0,
+     "unit": "m²"
+    },
+    {
+     "label": "19 m²",
+     "value": 19.0,
+     "unit": "m²"
+    }
+   ],
+   "source": {
+    "url": "https://thewatersportscentre.com/?p=9647",
+    "title": "Ozone Edge V11 2022",
+    "type": "retailer"
+   },
+   "claims": [
+    {
+     "field": "catalogue_presence",
+     "value": "listed",
+     "status": "review"
+    }
+   ]
+  }
+ ]
+}

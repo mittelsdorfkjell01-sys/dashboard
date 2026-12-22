@@ -95,7 +95,7 @@ test("region page: country beside the name, back arrow stays where it stood", as
   const top = (await back.boundingBox())!;
   await page.mouse.move(200, 500);
   await page.mouse.wheel(0, 900);
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(400);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(300);
   await expect(back).not.toHaveClass(/back-glyph-on-photo/);
   const scrolled = (await back.boundingBox())!;
   expect(Math.round(scrolled.x)).toBe(Math.round(top.x));

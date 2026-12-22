@@ -41,7 +41,8 @@ script those pages take the same format, with our category as `product_type` and
 the page address as `url`. Where a page names no year, neither do we.
 
 `older-*.json` hold discontinued products the makers no longer list, each looked up
-by hand at a retailer or in a review.
+on the maker's old product page, at a retailer or in a review. A model whose sizes
+no source gives has none here and does not show in the picker; it can be typed in.
 
 ## Property contract
 
