@@ -1,8 +1,42 @@
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import type { ReactNode } from "react";
+import type { CSSProperties, MouseEventHandler, ReactNode } from "react";
 import HeroImage from "../HeroImage";
 import ImageCredit from "../ImageCredit";
 import { hasCredit, type CreditSource } from "../../lib/imageCredit";
+
+// Scroll drift of the hero photo and title. Where the browser runs scroll-
+// driven animations (Chrome/Edge, Safari 26) it is plain CSS (`.swd-drift-*`
+// in index.css) that the compositor plays with the page. Before (until
+// 2026-12-22) a framer motion value wrote a new transform on every scroll
+// frame, and each write re-layerized the whole page: up to ~1.3 s of main-
+// thread work per scroll on the Daten tab. Other browsers keep that framer
+// drift. Same ranges either way.
+const DRIFT = {
+  image: { range: 600, from: -60, to: 60, css: "swd-drift-image" },
+  title: { range: 400, from: 0, to: -40, css: "swd-drift-title" },
+} as const;
+const CSS_SCROLL_DRIFT =
+  typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("animation-timeline: scroll()");
+
+type DriftProps = {
+  kind: keyof typeof DRIFT;
+  className?: string;
+  style?: CSSProperties;
+  onClick?: MouseEventHandler<HTMLDivElement>;
+  children?: ReactNode;
+};
+
+function ScrollDrift({ kind, className = "", ...rest }: DriftProps) {
+  if (CSS_SCROLL_DRIFT) return <div className={`${className} ${DRIFT[kind].css}`} {...rest} />;
+  return <FramerDrift kind={kind} className={className} {...rest} />;
+}
+
+function FramerDrift({ kind, className, style, onClick, children }: DriftProps) {
+  const { scrollY } = useScroll();
+  const { range, from, to } = DRIFT[kind];
+  const y = useTransform(scrollY, [0, range], [from, to]);
+  return <motion.div className={className} style={{ ...style, y }} onClick={onClick}>{children}</motion.div>;
+}
 
 /**
  * Full-bleed editorial hero. Two states, both deliberately designed:
@@ -65,7 +99,6 @@ export default function EditorialHero({
   onImageClick?: (event: React.MouseEvent<HTMLDivElement>) => void;
 }) {
   const reduce = useReducedMotion();
-  const { scrollY } = useScroll();
   const nativeTouch =
     typeof window !== "undefined" &&
     window.matchMedia("(pointer: coarse) and (hover: none)").matches;
@@ -75,31 +108,41 @@ export default function EditorialHero({
   // (60px top + 60px bottom = the 120px range the spec calls for) so the
   // translate never uncovers the dark background at the top edge — a literal
   // [0,120] range would open exactly that gap, since the image sits flush
-  // with the container at rest.
-  const imageY = useTransform(scrollY, [0, 600], [-60, 60]);
-  const titleY = useTransform(scrollY, [0, 400], [0, -40]);
+  // with the container at rest. Still: a plain frame, no drift.
+  const imageFrameClass = `absolute inset-x-0 ${onImageClick ? "cursor-crosshair" : ""}`;
+  const photo = image ? (
+    <HeroImage
+      src={image}
+      fallbackSrc={fallbackImage}
+      alt={alt}
+      focal={focal}
+      focalMobile={focalMobile}
+      rotation={rotation}
+      width={imageWidth}
+      delivery={delivery}
+      provider={credit?.provider}
+      className="h-full w-full object-cover"
+    />
+  ) : null;
+  const headline = (
+    <>
+      {title && <h1 className="text-hero font-bold text-white text-balance">{title}</h1>}
+      {meta && <div className="mt-3 text-body font-medium text-on-photo">{meta}</div>}
+    </>
+  );
 
   return (
     <section className={`${frameClassName} relative w-full overflow-hidden bg-ink`}>
-      {image ? (
-        <motion.div
-          className={`absolute inset-x-0 ${onImageClick ? "cursor-crosshair" : ""}`}
-          style={{ top: still ? 0 : -60, bottom: still ? 0 : -60, y: still ? 0 : imageY }}
-          onClick={onImageClick}
-        >
-          <HeroImage
-            src={image}
-            fallbackSrc={fallbackImage}
-            alt={alt}
-            focal={focal}
-            focalMobile={focalMobile}
-            rotation={rotation}
-            width={imageWidth}
-            delivery={delivery}
-            provider={credit?.provider}
-            className="h-full w-full object-cover"
-          />
-        </motion.div>
+      {photo ? (
+        still ? (
+          <div className={imageFrameClass} style={{ top: 0, bottom: 0 }} onClick={onImageClick}>
+            {photo}
+          </div>
+        ) : (
+          <ScrollDrift kind="image" className={imageFrameClass} style={{ top: -60, bottom: -60 }} onClick={onImageClick}>
+            {photo}
+          </ScrollDrift>
+        )
       ) : (
         <div className="editorial-hero-fallback absolute inset-0" role="img" aria-label={alt}>
           <div aria-hidden className="pointer-events-none absolute inset-0 opacity-60">
@@ -149,10 +192,7 @@ export default function EditorialHero({
               {kicker}
             </div>
           )}
-          <motion.div style={{ y: still ? 0 : titleY }}>
-            {title && <h1 className="text-hero font-bold text-white text-balance">{title}</h1>}
-            {meta && <div className="mt-3 text-body font-medium text-on-photo">{meta}</div>}
-          </motion.div>
+          {still || !(title || meta) ? <div>{headline}</div> : <ScrollDrift kind="title">{headline}</ScrollDrift>}
         </div>
       </div>
 
