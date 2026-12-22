@@ -14,6 +14,7 @@ import LandingHeader from "../components/LandingHeader";
 import Footer from "../components/Footer";
 import { ChevronDownIcon, MenuIcon, SafetyIcon } from "../lib/icons";
 import { getLenis } from "../lib/lenis";
+import { useFooterLift } from "../lib/useFooterLift";
 import PageBackLink from "../components/PageBackLink";
 import type { PlainTranslationKey, TranslationKey } from "../lib/i18n";
 import { HELP_ANCHOR, HELP_JUMP } from "../lib/infoSections";
@@ -698,6 +699,7 @@ function Entry({ item, openTarget }: { item: Item; openTarget: string }) {
 const JUMP_MENU_MS = 440; // longer than --sw-dur-slow on purpose: see the panel's note
 
 function JumpMenu({ active, onJump }: { active: string; onJump: (id: string) => void }) {
+  const lift = useFooterLift();
   const { t } = useTranslation();
   // `mounted` = in the DOM, `shown` = at rest. The two are separate so the
   // panel can animate in from its closed state and animate out before it goes.
@@ -866,7 +868,7 @@ function JumpMenu({ active, onJump }: { active: string; onJump: (id: string) => 
           {/* The outer box owns the position, the inner panel the motion: a
               Tailwind `-translate-x-1/2` on the moving element would be
               overwritten by every frame of the drag. */}
-          <div className="fixed bottom-24 left-1/2 z-overlay -translate-x-1/2">
+          <div style={{ bottom: `calc(6rem + ${lift}px)` }} className="fixed left-1/2 z-overlay -translate-x-1/2">
             <div
               ref={panelRef}
               tabIndex={-1}
@@ -945,7 +947,10 @@ function JumpMenu({ active, onJump }: { active: string; onJump: (id: string) => 
         aria-label={t("help.jump.menuOpen")}
         aria-expanded={mounted}
         aria-controls={JUMP_MENU_ID}
-        className="fixed bottom-6 left-1/2 z-overlay flex min-h-11 -translate-x-1/2 items-center gap-1.5 rounded-card bg-page px-4 py-2 text-ui font-normal text-ink shadow-float"
+        // Above the footer once it scrolls into view, like the "Karte" pill:
+        // at the page's end it lay on Impressum and Datenschutz (2026-12-22).
+        style={{ bottom: `calc(1.5rem + env(safe-area-inset-bottom, 0px) + ${lift}px)` }}
+        className="fixed left-1/2 z-overlay flex min-h-11 -translate-x-1/2 items-center gap-1.5 rounded-card bg-page px-4 py-2 text-ui font-normal text-ink shadow-float"
       >
         {t("help.jump.menu")} <MenuIcon className="text-body" />
       </button>
