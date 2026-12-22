@@ -78,11 +78,11 @@ def test_rider_profile_auth_validation_csrf_and_crud(db, rider_account):
     }).status_code == 422
 
     kite = client.post("/account/gear", json={
-        "sport": "kitesurf", "kind": "kite", "size": 9,
+        "sports": ["kitesurf"], "kind": "kite", "size": 9,
         "active": True, "sortOrder": 0,
     })
     board = client.post("/account/gear", json={
-        "sport": "kitesurf", "kind": "board", "boardType": "foil",
+        "sports": ["kitesurf"], "kind": "board", "boardType": "foil",
         "active": True, "sortOrder": 1,
     })
     assert kite.status_code == board.status_code == 201
@@ -92,7 +92,7 @@ def test_rider_profile_auth_validation_csrf_and_crud(db, rider_account):
     assert items[-1]["profileVersion"] > base.json()["profileVersion"]
 
     changed = client.put(f"/account/gear/{kite.json()['id']}", json={
-        "sport": "kitesurf", "kind": "kite", "size": 10,
+        "sports": ["kitesurf"], "kind": "kite", "size": 10,
         "active": True, "sortOrder": 0,
     })
     assert changed.status_code == 200
@@ -160,7 +160,7 @@ def test_gear_catalog_selection_is_auditable_and_size_safe(rider_account):
     assert weight["source"]["publisher"] == "CORE"
 
     created = client.post("/account/gear", json={
-        "sport": "kitesurf",
+        "sports": ["kitesurf"],
         "kind": "kite",
         "size": 11,
         "catalogSizeVariantId": core["catalogSizeVariantId"],
@@ -171,7 +171,7 @@ def test_gear_catalog_selection_is_auditable_and_size_safe(rider_account):
     assert created.json()["catalogItem"]["model"] == "XR8"
 
     mismatch = client.post("/account/gear", json={
-        "sport": "kitesurf",
+        "sports": ["kitesurf"],
         "kind": "kite",
         "size": 12,
         "catalogSizeVariantId": core["catalogSizeVariantId"],
@@ -180,36 +180,27 @@ def test_gear_catalog_selection_is_auditable_and_size_safe(rider_account):
     assert "does not match" in mismatch.json()["detail"]
 
 
-def test_rider_setup_saves_atomically_and_rolls_back_on_invalid_gear(rider_account):
+def test_gear_for_several_sports_own_products_and_protection(rider_account):
     client, _, _ = rider_account
-    payload = {
-        "profile": {"weightKg": 81, "travelMode": "weekend"},
-        "sportProfile": {
-            "level": "advanced",
-            "styleWeights": {"freeride": 3},
-            "preferredWaterCharacter": ["chop"],
-        },
-        "gear": [{
-            "sport": "kitesurf", "kind": "kite", "size": 9,
-            "active": True, "sortOrder": 0,
-        }],
-    }
-    saved = client.put("/account/rider-setup/kitesurf", json=payload)
-    assert saved.status_code == 200, saved.text
-    assert saved.json()["profile"]["weightKg"] == 81
-    assert [item["size"] for item in saved.json()["gear"]] == [9]
+    foil = client.post("/account/gear", json={
+        "sports": ["kitesurf", "wing", "kitesurf"], "kind": "foil",
+        "brandText": "  Eigen  Bau ", "modelText": "Mk 2", "sizeText": "1250 cm²",
+        "note": "Mast 85 cm",
+    })
+    assert foil.status_code == 201, foil.text
+    item = foil.json()
+    assert item["sports"] == ["kitesurf", "wing"]
+    assert item["brandText"] == "Eigen Bau"
+    assert item["note"] == "Mast 85 cm"
+    # One item, listed under each of its sports and under no other.
+    for sport, expected in (("kitesurf", 1), ("wing", 1), ("windsurf", 0)):
+        assert len(client.get(f"/account/gear?sport={sport}").json()["items"]) == expected
 
-    invalid = {
-        **payload,
-        "profile": {"weightKg": 95, "travelMode": "trip"},
-        "gear": [{
-            "sport": "kitesurf", "kind": "kite", "size": 12,
-            "catalogSizeVariantId": str(uuid.uuid4()),
-            "active": True, "sortOrder": 0,
-        }],
-    }
-    failed = client.put("/account/rider-setup/kitesurf", json=invalid)
-    assert failed.status_code == 422
-    assert "catalog size" in failed.json()["detail"]
-    assert client.get("/account/rider-profile").json()["weightKg"] == 81
-    assert [item["size"] for item in client.get("/account/gear?sport=kitesurf").json()["items"]] == [9]
+    helmet = client.post("/account/gear", json={"sports": [], "kind": "helmet", "sizeText": "M"})
+    assert helmet.status_code == 201, helmet.text
+    # A kite needs a sport, a sail is not for surfing, a kite needs its size.
+    assert client.post("/account/gear", json={"sports": [], "kind": "bar"}).status_code == 422
+    assert client.post("/account/gear", json={"sports": ["surf"], "kind": "sail"}).status_code == 422
+    assert client.post("/account/gear", json={"sports": ["kitesurf"], "kind": "kite"}).status_code == 422
+
+

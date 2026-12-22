@@ -12,7 +12,7 @@ from sqlalchemy import select
 
 from app.config import get_settings
 from app.main import app
-from app.models import Favorite, Region, Spot, SpotSubmission
+from app.models import AppUser, Favorite, FavoriteList, Region, Spot, SpotSubmission
 from app.api import account as account_api
 
 ACCT_COOKIE = get_settings().app_auth_cookie_name
@@ -500,8 +500,130 @@ def test_submission_create_and_list(acct, db):
     db.commit()
 
 
-def test_submission_requires_auth(anon_client):
-    assert anon_client.post("/account/submissions", json={"name": "x"}).status_code == 401
+def test_guest_proposal_needs_no_account(anon_client, spot_id, db):
+    spot = db.get(Spot, uuid.UUID(spot_id))
+    db.get(Region, spot.region_id).status = "published"
+    db.commit()
+    body = {
+        "name": f"Gastvorschlag {uuid.uuid4().hex[:8]}", "regionId": str(spot.region_id),
+        "lat": 54.45, "lon": 10.25, "sports": ["wing"],
+    }
+    # A name alone is only enough with an account; a filled hidden field is a bot.
+    assert anon_client.post("/account/submissions", json={"name": "x"}).status_code == 409
+    assert anon_client.post("/account/submissions", json={**body, "website": "x"}).status_code == 400
+    created = anon_client.post("/account/submissions", json={**body, "email": "gast@example.com"})
+    assert created.status_code == 201, created.text
+    assert "gast@example.com" not in created.text
+    row = db.get(SpotSubmission, uuid.UUID(created.json()["id"]))
+    assert row.app_user_id is None and row.status == "pending"
+    assert row.submitter_email == "gast@example.com" and row.ip_hash
+    assert anon_client.post("/account/submissions", json=body).status_code == 409
+    # The list of proposals stays private.
+    assert anon_client.get("/account/submissions").status_code == 401
+    db.delete(row)
+    db.commit()
+
+
+def test_similar_spots_are_open_to_guests(anon_client, spot_id, db):
+    spot = db.get(Spot, uuid.UUID(spot_id))
+    spot.status = "published"
+    db.commit()
+    found = anon_client.get("/account/submissions/similar", params={"q": spot.name}).json()["items"]
+    assert spot_id in [item["id"] for item in found]
+
+
+# --- lists of saved spots and the guest's hand-over -------------------------
+
+def _publish(db, spot_id):
+    db.get(Spot, uuid.UUID(spot_id)).status = "published"
+    db.commit()
+
+
+def test_favorite_lists_crud_and_membership(acct, spot_id, db):
+    _publish(db, spot_id)
+    c = acct["client"]
+    created = c.post("/account/favorites/lists", json={"name": " Ostsee  Sommer "})
+    assert created.status_code == 201, created.text
+    list_id = created.json()["id"]
+    assert created.json()["name"] == "Ostsee Sommer"
+    assert c.post("/account/favorites/lists", json={"name": "ostsee sommer"}).status_code == 409
+
+    # Only a saved spot can be put into a list, and only into one's own.
+    assert c.put(f"/account/favorites/{spot_id}/lists", json={"listIds": [list_id]}).status_code == 404
+    c.put(f"/account/favorites/{spot_id}")
+    assert c.put(f"/account/favorites/{spot_id}/lists", json={"listIds": [str(uuid.uuid4())]}).status_code == 404
+    assert c.put(f"/account/favorites/{spot_id}/lists", json={"listIds": [list_id]}).status_code == 204
+    body = c.get("/account/favorites").json()
+    assert body["items"][0]["listIds"] == [list_id]
+    assert body["lists"] == [{"id": list_id, "name": "Ostsee Sommer"}]
+    assert c.get("/account/export").json()["favorite_lists"][0]["spot_ids"] == [spot_id]
+
+    assert c.patch(f"/account/favorites/lists/{list_id}", json={"name": "Herbst"}).json()["name"] == "Herbst"
+    # Deleting the list keeps the spot.
+    assert c.delete(f"/account/favorites/lists/{list_id}").status_code == 204
+    body = c.get("/account/favorites").json()
+    assert body["lists"] == [] and [i["id"] for i in body["items"]] == [spot_id]
+    assert body["items"][0]["listIds"] == []
+
+
+def test_favorite_lists_belong_to_one_account(acct, db):
+    guest = TestClient(app)
+    assert guest.post("/account/favorites/merge", json={}).status_code == 401
+    assert guest.post("/account/favorites/lists", json={"name": "x"}).status_code == 401
+
+    c = acct["client"]
+    other = AppUser(email=f"other-{uuid.uuid4().hex[:8]}@example.com", password_hash="x", display_name="Other")
+    db.add(other)
+    db.flush()
+    foreign = FavoriteList(app_user_id=other.id, name="Fremd")
+    db.add(foreign)
+    db.commit()
+    foreign_id = foreign.id
+    assert c.patch(f"/account/favorites/lists/{foreign_id}", json={"name": "Meins"}).status_code == 404
+    c.delete(f"/account/favorites/lists/{foreign_id}")
+    db.expire_all()
+    assert db.get(FavoriteList, foreign_id).name == "Fremd"
+    db.delete(other)
+    db.commit()
+
+
+def test_guest_spots_merge_into_the_account_once(acct, spot_id, db):
+    _publish(db, spot_id)
+    c = acct["client"]
+    gone = str(uuid.uuid4())
+    body = {
+        "spots": [
+            {"id": spot_id, "addedAt": "2026-10-01T10:00:00Z", "name": "ignored"},
+            {"id": gone, "addedAt": "2026-10-01T10:00:00Z"},
+        ],
+        "lists": [{"name": "Urlaub", "spotIds": [spot_id, gone]}, {"name": "Leer", "spotIds": []}],
+    }
+    first = c.post("/account/favorites/merge", json=body)
+    assert first.status_code == 200, first.text
+    second = c.post("/account/favorites/merge", json={**body, "lists": [{"name": "URLAUB", "spotIds": [spot_id]}]})
+    assert second.json() == first.json()
+    result = first.json()
+    assert [item["id"] for item in result["items"]] == [spot_id]
+    assert result["items"][0]["addedAt"].startswith("2026-10-01")
+    assert sorted(row["name"] for row in result["lists"]) == ["Leer", "Urlaub"]
+    urlaub = next(row["id"] for row in result["lists"] if row["name"] == "Urlaub")
+    assert result["items"][0]["listIds"] == [urlaub]
+
+
+def test_saved_marker_is_set_and_cleared_without_an_account(anon_client):
+    response = anon_client.put("/account/saved-marker")
+    assert response.status_code == 204
+    assert "swd_saved=1" in response.headers["set-cookie"]
+    assert "HttpOnly" not in response.headers["set-cookie"]
+    cleared = anon_client.delete("/account/saved-marker")
+    assert cleared.status_code == 204 and "Max-Age=0" in cleared.headers["set-cookie"]
+
+
+def test_public_spots_by_ids(anon_client, spot_id, db):
+    _publish(db, spot_id)
+    rows = anon_client.get("/spots", params={"ids": f"{spot_id},{uuid.uuid4()},x"}).json()
+    assert [row["id"] for row in rows] == [spot_id]
+    assert anon_client.get("/spots", params={"ids": "x"}).json() == []
 
 
 def test_proposal_stores_location_and_rejects_existing_spot(acct, spot_id, db):

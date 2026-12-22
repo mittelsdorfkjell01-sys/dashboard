@@ -2,5 +2,5 @@
 
 from hashlib import sha256
 
-EXPECTED_DB_REVISION = "0109_remove_manual_trips"
+EXPECTED_DB_REVISION = "0110_gear_sports_and_lists"
 EXPECTED_DB_FINGERPRINT = sha256(EXPECTED_DB_REVISION.encode("utf-8")).hexdigest()[:12]

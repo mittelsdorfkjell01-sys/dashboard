@@ -14,6 +14,8 @@ import uuid
 from datetime import date, datetime, timezone
 
 from sqlalchemy import delete, exists, func, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.account.security import (
@@ -22,7 +24,7 @@ from app.account.security import (
 )
 from app.config import get_settings
 from app.password_policy import ensure_password_safe
-from app.models import AppUser, AppUserIdentity, CommunityUpvote, Favorite, LocalTip, RecommendationLog, Region, Spot, SpotImage, SpotRating, SpotSubmission, SpotVisit, UserEvent
+from app.models import AppUser, AppUserIdentity, CommunityUpvote, Favorite, FavoriteList, FavoriteListItem, LocalTip, RecommendationLog, Region, Spot, SpotImage, SpotRating, SpotSubmission, SpotVisit, UserEvent
 from app.models.app_user import normalize_email
 
 
@@ -443,6 +445,21 @@ def export_account_data(db: Session, user: AppUser) -> dict:
             for row in recommendation_rows
         ],
         "favorites": [{**stamp(row), "spot_id": str(row.spot_id)} for row in favorites],
+        "favorite_lists": [
+            {
+                **stamp(row), "name": row.name,
+                "spot_ids": [str(value) for value in db.scalars(
+                    select(Favorite.spot_id)
+                    .join(FavoriteListItem, FavoriteListItem.favorite_id == Favorite.id)
+                    .where(FavoriteListItem.list_id == row.id)
+                    .order_by(Favorite.created_at)
+                )],
+            }
+            for row in db.scalars(
+                select(FavoriteList).where(FavoriteList.app_user_id == user.id)
+                .order_by(FavoriteList.created_at)
+            )
+        ],
         "visits": [
             {**stamp(row), "spot_id": str(row.spot_id), "visited_at": row.visited_at.isoformat(),
              "outcome": row.outcome, "notes": row.notes}
@@ -522,7 +539,7 @@ def delete_account(db: Session, user: AppUser, password: str) -> None:
 def list_favorites(db: Session, user: AppUser) -> list[dict]:
     """The user's favourites, newest first, resolved against the live spot.
 
-    Each row is ``{id, name, region, sports, addedAt}`` (the shape the frontend
+    Each row is ``{id, name, region, sports, addedAt, listIds, …}`` (the shape the frontend
     account layer expects). A favourite whose spot was deleted is skipped — the
     cascade normally removes it, so this only guards a race.
     """
@@ -532,6 +549,13 @@ def list_favorites(db: Session, user: AppUser) -> list[dict]:
         .where(Favorite.app_user_id == user.id, Spot.status == "published")
         .order_by(Favorite.created_at.desc())
     ).all()
+    list_ids: dict[uuid.UUID, list[str]] = {}
+    for favorite_id, list_id in db.execute(
+        select(FavoriteListItem.favorite_id, FavoriteListItem.list_id)
+        .join(FavoriteList, FavoriteList.id == FavoriteListItem.list_id)
+        .where(FavoriteList.app_user_id == user.id)
+    ):
+        list_ids.setdefault(favorite_id, []).append(str(list_id))
     out: list[dict] = []
     for fav, spot in rows:
         region = spot.region
@@ -550,6 +574,7 @@ def list_favorites(db: Session, user: AppUser) -> list[dict]:
                 "levels": list(spot.level or []),
                 "waterCharacter": list(spot.water_character or []),
                 "addedAt": fav.created_at.isoformat(),
+                "listIds": list_ids.get(fav.id, []),
             }
         )
     return out
@@ -578,6 +603,145 @@ def remove_favorite(db: Session, user: AppUser, spot_id: uuid.UUID) -> None:
             Favorite.app_user_id == user.id, Favorite.spot_id == spot_id
         )
     )
+    db.flush()
+
+
+# --- lists of saved spots ---------------------------------------------------
+
+MAX_FAVORITE_LISTS = 30
+
+
+def _list_payload(row: FavoriteList) -> dict:
+    return {"id": str(row.id), "name": row.name}
+
+
+def _list_name(name: str) -> str:
+    clean = " ".join(name.split())
+    if not clean:
+        raise ValueError("Bitte gib der Liste einen Namen.")
+    return clean
+
+
+def list_favorite_lists(db: Session, user: AppUser) -> list[dict]:
+    rows = db.scalars(select(FavoriteList).where(
+        FavoriteList.app_user_id == user.id
+    ).order_by(FavoriteList.created_at, FavoriteList.name))
+    return [_list_payload(row) for row in rows]
+
+
+def _flush_list(db: Session) -> None:
+    """Names are unique per account whatever the case; the index decides."""
+    try:
+        db.flush()
+    except IntegrityError as exc:
+        db.rollback()
+        raise ValueError("Eine Liste mit diesem Namen gibt es schon.") from exc
+
+
+def create_favorite_list(db: Session, user: AppUser, name: str) -> dict:
+    clean = _list_name(name)
+    count = db.scalar(select(func.count()).select_from(FavoriteList).where(
+        FavoriteList.app_user_id == user.id
+    ))
+    if (count or 0) >= MAX_FAVORITE_LISTS:
+        raise ValueError(f"Mehr als {MAX_FAVORITE_LISTS} Listen sind nicht möglich.")
+    row = FavoriteList(app_user_id=user.id, name=clean)
+    db.add(row)
+    _flush_list(db)
+    return _list_payload(row)
+
+
+def rename_favorite_list(db: Session, user: AppUser, list_id: uuid.UUID, name: str) -> dict:
+    row = db.scalar(select(FavoriteList).where(
+        FavoriteList.id == list_id, FavoriteList.app_user_id == user.id
+    ))
+    if row is None:
+        raise LookupError("Liste nicht gefunden.")
+    row.name = _list_name(name)
+    _flush_list(db)
+    return _list_payload(row)
+
+
+def delete_favorite_list(db: Session, user: AppUser, list_id: uuid.UUID) -> None:
+    """Only the list goes; its spots stay saved."""
+    db.execute(delete(FavoriteList).where(
+        FavoriteList.id == list_id, FavoriteList.app_user_id == user.id
+    ))
+    db.flush()
+
+
+def set_favorite_lists(
+    db: Session, user: AppUser, spot_id: uuid.UUID, list_ids: list[uuid.UUID]
+) -> None:
+    favorite_id = db.scalar(select(Favorite.id).where(
+        Favorite.app_user_id == user.id, Favorite.spot_id == spot_id
+    ))
+    if favorite_id is None:
+        raise LookupError("Dieser Spot ist nicht gespeichert.")
+    wanted = set(list_ids)
+    owned = set(db.scalars(select(FavoriteList.id).where(
+        FavoriteList.app_user_id == user.id, FavoriteList.id.in_(wanted)
+    ))) if wanted else set()
+    if owned != wanted:
+        raise LookupError("Liste nicht gefunden.")
+    db.execute(delete(FavoriteListItem).where(FavoriteListItem.favorite_id == favorite_id))
+    if wanted:
+        db.execute(pg_insert(FavoriteListItem).values(
+            [{"list_id": list_id, "favorite_id": favorite_id} for list_id in wanted]
+        ).on_conflict_do_nothing())
+    db.flush()
+
+
+def merge_guest_favorites(
+    db: Session,
+    user: AppUser,
+    *,
+    spots: list[tuple[uuid.UUID, datetime | None]],
+    lists: list[tuple[str, list[uuid.UUID]]],
+) -> None:
+    """Add what the browser held to the account.
+
+    Nothing is ever removed, so repeating the call changes nothing. Spots that
+    are gone or unpublished are skipped, a list whose name exists is topped up.
+    """
+    db.refresh(user, with_for_update=True)  # two tabs signing in at once
+    wanted = {spot_id for spot_id, _ in spots} | {i for _, ids in lists for i in ids}
+    published = set(db.scalars(select(Spot.id).where(
+        Spot.id.in_(wanted), Spot.status == "published"
+    ))) if wanted else set()
+    now = datetime.now(timezone.utc)
+    added_at = {
+        spot_id: min(at if at.tzinfo else at.replace(tzinfo=timezone.utc), now) if at else now
+        for spot_id, at in spots
+    }
+    if published:
+        db.execute(pg_insert(Favorite).values([
+            {"app_user_id": user.id, "spot_id": spot_id, "created_at": added_at.get(spot_id, now)}
+            for spot_id in published
+        ]).on_conflict_do_nothing())
+    favorite_ids = dict(db.execute(select(Favorite.spot_id, Favorite.id).where(
+        Favorite.app_user_id == user.id
+    )).tuples().all())
+    known = {row.name.lower(): row.id for row in db.scalars(
+        select(FavoriteList).where(FavoriteList.app_user_id == user.id)
+    )}
+    for name, spot_ids in lists:
+        clean = " ".join(name.split())
+        if not clean:
+            continue
+        list_id = known.get(clean.lower())
+        if list_id is None:
+            if len(known) >= MAX_FAVORITE_LISTS:
+                continue
+            row = FavoriteList(app_user_id=user.id, name=clean)
+            db.add(row)
+            db.flush()
+            list_id = known[clean.lower()] = row.id
+        members = {favorite_ids[i] for i in spot_ids if i in favorite_ids}
+        if members:
+            db.execute(pg_insert(FavoriteListItem).values(
+                [{"list_id": list_id, "favorite_id": i} for i in members]
+            ).on_conflict_do_nothing())
     db.flush()
 
 
@@ -668,10 +832,11 @@ def list_my_submissions(db: Session, user: AppUser, *, limit: int = 50, offset: 
 
 
 def create_named_submission(
-    db: Session, user: AppUser, name: str, *, region_id: uuid.UUID | None = None,
+    db: Session, user: AppUser | None, name: str, *, region_id: uuid.UUID | None = None,
     lat: float | None = None, lon: float | None = None, sports: list[str] | None = None,
+    guest_email: str | None = None, ip_hash: str | None = None,
 ) -> dict:
-    """Store an account-owned proposal for editorial review."""
+    """Store a proposal for editorial review, owned by the account if there is one."""
     clean = " ".join((name or "").split())
     if not clean:
         raise ValueError("Bitte gib einen Spotnamen ein.")
@@ -688,8 +853,10 @@ def create_named_submission(
     ).limit(1))
     if existing:
         raise ValueError("Diesen Spot gibt es bereits. Bitte suche ihn zuerst im Katalog.")
+    if user is None and region_id is None:
+        raise ValueError("Bitte gib Region und Kartenposition an.")
     previous = db.scalar(select(SpotSubmission.id).where(
-        SpotSubmission.app_user_id == user.id,
+        SpotSubmission.app_user_id == user.id if user else SpotSubmission.ip_hash == ip_hash,
         SpotSubmission.status == "pending",
         func.lower(SpotSubmission.payload["name"].astext) == clean.lower(),
     ).limit(1))
@@ -704,12 +871,16 @@ def create_named_submission(
         payload["sports"] = sports
     sub = SpotSubmission(
         payload=payload,
-        submitter_name=user.display_name,
-        submitter_email=user.email,
-        app_user_id=user.id,
+        submitter_name=user.display_name if user else "Anonym",
+        submitter_email=user.email if user else guest_email,
+        ip_hash=ip_hash,
+        app_user_id=user.id if user else None,
         status="pending",
     )
     db.add(sub)
+    from app.admin.notifications import notify
+
+    notify(db, type="submission", message=f"Neuer Spot-Vorschlag: {clean}")
     db.flush()
     db.refresh(sub)  # load server_default created_at / status
     return {

@@ -81,9 +81,9 @@ def _account(db, style_weights: dict[str, int]) -> AppUser:
         preferred_water_character=[],
     ))
     db.add_all([
-        GearItem(rider_profile_id=profile.id, sport="kitesurf", kind="kite", size=9, active=True),
-        GearItem(rider_profile_id=profile.id, sport="kitesurf", kind="kite", size=12, active=True),
-        GearItem(rider_profile_id=profile.id, sport="kitesurf", kind="board", board_type="twintip", active=True),
+        GearItem(rider_profile_id=profile.id, sports=["kitesurf"], kind="kite", size=9, active=True),
+        GearItem(rider_profile_id=profile.id, sports=["kitesurf"], kind="kite", size=12, active=True),
+        GearItem(rider_profile_id=profile.id, sports=["kitesurf"], kind="board", board_type="twintip", active=True),
     ])
     db.commit()
     return user

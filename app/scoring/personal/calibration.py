@@ -39,7 +39,7 @@ def default_rider_proposal(db, *, minimum_profiles: int) -> dict:
     gear = list(db.scalars(
         select(GearItem).where(
             GearItem.rider_profile_id.in_(profile_ids),
-            GearItem.sport == "kitesurf",
+            GearItem.sports.any("kitesurf"),
             GearItem.active.is_(True),
         )
     )) if profile_ids else []
@@ -185,7 +185,7 @@ def checkin_band_samples(db, *, days: int = 180) -> list[dict]:
             continue
         gear = list(db.scalars(select(GearItem).where(
             GearItem.rider_profile_id == profile.id,
-            GearItem.sport == "kitesurf",
+            GearItem.sports.any("kitesurf"),
             GearItem.active.is_(True),
         )))
         kites = [item for item in gear if item.kind == "kite" and item.size]

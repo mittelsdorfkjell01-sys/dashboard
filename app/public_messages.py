@@ -48,6 +48,13 @@ EN: dict[str, str] = {
     "Diese Anmeldung ist nicht eingerichtet.": "This sign-in method is not set up.",
     "Diese E-Mail-Adresse ist nicht verfügbar.": "This email address is not available.",
     "Diesen Spot gibt es bereits. Bitte suche ihn zuerst im Katalog.": "This spot already exists. Please look for it in the catalogue first.",
+    "Bitte gib Region und Kartenposition an.": "Please give the region and the position on the map.",
+    "Bitte gib der Liste einen Namen.": "Please give the list a name.",
+    "Eine Liste mit diesem Namen gibt es schon.": "There is already a list with this name.",
+    "Liste nicht gefunden.": "List not found.",
+    # Built with MAX_FAVORITE_LISTS in app/account/service.py.
+    "Mehr als 30 Listen sind nicht möglich.": "You can have at most 30 lists.",
+    "Dieser Spot ist nicht gespeichert.": "This spot is not saved.",
     "Dieses Konto ist nicht aktiv.": "This account is not active.",
     "Dieses Passwort ist aus einem Datenleck bekannt. Bitte wähle ein anderes.": "This password is known from a data breach. Please choose another one.",
     "Dieses Passwort ist zu häufig. Bitte wähle ein anderes.": "This password is too common. Please choose another one.",

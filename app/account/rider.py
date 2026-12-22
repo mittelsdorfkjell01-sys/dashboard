@@ -7,7 +7,7 @@ from typing import Any, Mapping
 
 from geoalchemy2.elements import WKTElement
 from geoalchemy2.shape import to_shape
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.admin.constants import (
@@ -21,10 +21,31 @@ from app.models import AppUser, GearItem, RiderProfile, RiderSportProfile
 from app.gear import catalog as gear_catalog
 
 TRAVEL_MODES = ("day_trip", "weekend", "trip", "camper")
-GEAR_KINDS = (
-    "kite", "board", "foil", "surfboard", "kiteboard", "bar", "harness", "wetsuit",
-    "windsurf", "foil_component",
-)
+# Which sports a kind can be used for. Clothing and protection belong to no
+# sport and may have none.
+GEAR_KIND_SPORTS: dict[str, frozenset[str]] = {
+    "kite": frozenset({"kitesurf"}),
+    "bar": frozenset({"kitesurf"}),
+    "kiteboard": frozenset({"kitesurf"}),
+    "wing": frozenset({"wing"}),
+    "sail": frozenset({"windsurf"}),
+    "mast": frozenset({"windsurf"}),
+    "boom": frozenset({"windsurf"}),
+    "windsurf": frozenset({"windsurf"}),
+    "fin": frozenset({"windsurf", "surf"}),
+    "board": frozenset(SPORTS),
+    "surfboard": frozenset(SPORTS),
+    "foil": frozenset(SPORTS),
+    "foil_component": frozenset(SPORTS),
+}
+BODY_KINDS = ("harness", "wetsuit", "helmet", "vest", "shoes", "other")
+GEAR_KINDS = (*GEAR_KIND_SPORTS, *BODY_KINDS)
+# The catalogue names some categories differently from the setup's kinds.
+CATALOG_CATEGORIES: dict[str, tuple[str, ...]] = {
+    "board": ("board", "kiteboard", "windsurf_board"),
+    "sail": ("windsurf_sail",),
+}
+MAX_GEAR_ITEMS = 200
 BOARD_TYPES = ("twintip", "surfboard", "foil", "bigair_twintip")
 
 
@@ -171,9 +192,13 @@ def put_sport_profile(
 def gear_payload(db: Session, item: GearItem, profile_version: int) -> dict[str, Any]:
     return {
         "id": str(item.id),
-        "sport": item.sport,
+        "sports": list(item.sports or []),
         "kind": item.kind,
+        "brandText": item.brand_text,
+        "modelText": item.model_text,
         "size": float(item.size) if item.size is not None else None,
+        "sizeText": item.size_text,
+        "note": item.note,
         "boardType": item.board_type,
         "catalogSizeVariantId": (
             str(item.catalog_size_variant_id) if item.catalog_size_variant_id else None
@@ -198,17 +223,24 @@ def list_gear(db: Session, user: AppUser, sport: str | None = None) -> list[dict
         return []
     stmt = select(GearItem).where(GearItem.rider_profile_id == profile.id)
     if sport is not None:
-        stmt = stmt.where(GearItem.sport == sport)
+        stmt = stmt.where(GearItem.sports.any(sport))
     rows = db.scalars(stmt.order_by(GearItem.sort_order, GearItem.created_at)).all()
     return [gear_payload(db, row, profile.profile_version) for row in rows]
 
 
+def _clean(value: Any) -> str | None:
+    return " ".join(str(value or "").split()) or None
+
+
 def _validated_gear(data: Mapping[str, Any]) -> dict[str, Any]:
-    sport, kind = str(data.get("sport") or ""), str(data.get("kind") or "")
-    if sport not in SPORTS:
-        raise ValueError("invalid sport")
+    kind = str(data.get("kind") or "")
     if kind not in GEAR_KINDS:
         raise ValueError("invalid gear kind")
+    sports = list(dict.fromkeys(data.get("sports") or []))
+    if set(sports) - GEAR_KIND_SPORTS.get(kind, frozenset(SPORTS)):
+        raise ValueError("this kind of gear does not belong to that sport")
+    if not sports and kind not in BODY_KINDS:
+        raise ValueError("at least one sport is required")
     size = data.get("size")
     if size is not None and not 0 < float(size) <= 500:
         raise ValueError("gear size must be between 0 and 500")
@@ -221,7 +253,11 @@ def _validated_gear(data: Mapping[str, Any]) -> dict[str, Any]:
     if sort_order < 0:
         raise ValueError("sort_order must be non-negative")
     return {
-        "sport": sport, "kind": kind, "size": size,
+        "sports": sports, "kind": kind, "size": size,
+        "brand_text": _clean(data.get("brand_text")),
+        "model_text": _clean(data.get("model_text")),
+        "size_text": _clean(data.get("size_text")),
+        "note": (str(data.get("note") or "").strip() or None),
         "board_type": board_type, "active": bool(data.get("active", True)),
         "sort_order": sort_order,
         "catalog_size_variant_id": data.get("catalog_size_variant_id"),
@@ -239,11 +275,15 @@ def _validate_catalog_selection(db: Session, values: dict[str, Any]) -> None:
         if values.get("catalog_color_variant_id") is not None:
             raise ValueError("a catalog color requires a catalog size")
         return
-    if values["kind"] != selected["category"]:
+    if selected["category"] not in CATALOG_CATEGORIES.get(values["kind"], (values["kind"],)):
         raise ValueError("gear kind does not match the selected catalogue item")
     canonical_size = selected["size"]["value"]
+    # The catalogue names the product; free text next to it could contradict it.
+    values["brand_text"] = values["model_text"] = None
+    values["size_text"] = None
     if canonical_size is None:
-        raise ValueError("catalog size has no numeric value")
+        values["size"], values["size_text"] = None, selected["size"]["label"][:40]
+        return
     if values["size"] is not None and abs(float(values["size"]) - canonical_size) > 0.001:
         raise ValueError("gear size does not match the selected catalogue variant")
     values["size"] = canonical_size
@@ -253,6 +293,11 @@ def create_gear(db: Session, user: AppUser, data: Mapping[str, Any]) -> dict[str
     values = _validated_gear(data)
     _validate_catalog_selection(db, values)
     profile = ensure_profile(db, user, lock=True)
+    count = db.scalar(select(func.count()).select_from(GearItem).where(
+        GearItem.rider_profile_id == profile.id
+    ))
+    if (count or 0) >= MAX_GEAR_ITEMS:
+        raise ValueError(f"at most {MAX_GEAR_ITEMS} gear items")
     item = GearItem(rider_profile_id=profile.id, **values)
     db.add(item)
     _bump(profile)
@@ -290,57 +335,3 @@ def delete_gear(db: Session, user: AppUser, item_id: uuid.UUID) -> None:
     db.delete(item)
     _bump(profile)
     db.flush()
-
-
-def replace_gear(
-    db: Session,
-    user: AppUser,
-    sport: str,
-    items: list[Mapping[str, Any]],
-) -> list[dict[str, Any]]:
-    """Replace one sport's complete quiver inside the caller's transaction."""
-    if sport not in SPORTS:
-        raise ValueError("invalid sport")
-
-    validated: list[tuple[uuid.UUID | None, dict[str, Any]]] = []
-    seen_ids: set[uuid.UUID] = set()
-    for item in items:
-        values = _validated_gear(item)
-        if values["sport"] != sport:
-            raise ValueError("gear sport does not match setup sport")
-        _validate_catalog_selection(db, values)
-        item_id = item.get("id")
-        if item_id is not None:
-            item_id = uuid.UUID(str(item_id))
-            if item_id in seen_ids:
-                raise ValueError("duplicate gear item id")
-            seen_ids.add(item_id)
-        validated.append((item_id, values))
-
-    profile = ensure_profile(db, user, lock=True)
-    existing = db.scalars(
-        select(GearItem).where(
-            GearItem.rider_profile_id == profile.id,
-            GearItem.sport == sport,
-        ).with_for_update()
-    ).all()
-    existing_by_id = {item.id: item for item in existing}
-    unknown_ids = seen_ids - set(existing_by_id)
-    if unknown_ids:
-        raise LookupError("gear item not found")
-
-    for item in existing:
-        if item.id not in seen_ids:
-            db.delete(item)
-
-    for item_id, values in validated:
-        if item_id is None:
-            db.add(GearItem(rider_profile_id=profile.id, **values))
-            continue
-        row = existing_by_id[item_id]
-        for key, value in values.items():
-            setattr(row, key, value)
-
-    _bump(profile)
-    db.flush()
-    return list_gear(db, user, sport)

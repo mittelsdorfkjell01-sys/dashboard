@@ -382,6 +382,10 @@ def list_spots(
     bottom_type: list[str] | None = Query(
         default=None, description="Filter to spots matching any selected bottom type"
     ),
+    ids: str | None = Query(
+        default=None, max_length=4000,
+        description="Only these spots: comma-separated UUIDs (max 100), unknown ones are skipped",
+    ),
     limit: int = Query(default=100, ge=1, le=500),
     offset: int = Query(default=0, ge=0),
     catalog_version: str | None = Query(
@@ -453,6 +457,16 @@ def list_spots(
             relationship_option,
         )
     )
+    if ids is not None:
+        wanted: set[uuid.UUID] = set()
+        for token in ids.split(","):
+            try:
+                wanted.add(uuid.UUID(token.strip()))
+            except ValueError:
+                continue
+        if len(wanted) > 100:
+            raise HTTPException(status_code=400, detail="Too many ids (max 100)")
+        stmt = stmt.where(Spot.id.in_(wanted))
     if region_id is not None:
         stmt = stmt.where(Spot.region_id == region_id)
     if sport is not None:

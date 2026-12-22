@@ -15,7 +15,7 @@ from app.models.required_fields import RequiredField
 from app.models.admin_user import AdminUser
 from app.models.app_user import AppUser
 from app.models.app_user_identity import AppUserIdentity
-from app.models.favorite import Favorite
+from app.models.favorite import Favorite, FavoriteList, FavoriteListItem
 from app.models.spot_visit import SpotVisit
 from app.models.decision_support_gate import DecisionSupportGate
 from app.models.rider import GearItem, RiderProfile, RiderSportProfile, UserEvent
@@ -136,6 +136,8 @@ __all__ = [
     "AppUser",
     "AppUserIdentity",
     "Favorite",
+    "FavoriteList",
+    "FavoriteListItem",
     "RiderProfile",
     "RiderSportProfile",
     "GearItem",
