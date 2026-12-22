@@ -19,6 +19,11 @@ approved.
   can serve several sports. The page opens on the sports; each holds its gear
   grouped by kind. Migration `0110_gear_sports_and_lists` (run before
   deploying the API; `gear_items.sport` becomes `sports`).
+- Gear catalogue for every kind of gear, not only kites: new categories foil
+  board, mast, boom and fin (migration `0111_gear_catalog_categories`, run
+  before deploying the API), sizes in words, and a choice of brand in the
+  picker. The collected makers' lists in `research/gear/staging/makers-*` wait
+  for review and are not imported yet.
 
 ### Changed
 

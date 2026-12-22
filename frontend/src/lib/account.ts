@@ -753,8 +753,9 @@ export const putRiderSportProfile = (
 export const getGear = async (sport?: SportKey) =>
   (await call<{ items: GearItem[] }>(`/account/gear${sport ? `?sport=${sport}` : ""}`)).items;
 
+/** Names and sizes only: a category can hold thousands of sizes. */
 export const getGearCatalog = async (category = "kite") =>
-  (await call<{ items: GearCatalogItem[] }>(`/account/gear-catalog?category=${encodeURIComponent(category)}`)).items;
+  (await call<{ items: GearCatalogItem[] }>(`/account/gear-catalog?category=${encodeURIComponent(category)}&details=false`)).items;
 
 export const createGearItem = (item: GearItemInput) =>
   call<GearItem>("/account/gear", { method: "POST", body: JSON.stringify(item) });

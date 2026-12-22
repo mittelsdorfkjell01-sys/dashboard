@@ -9,7 +9,7 @@ import {
   type BoardType, type GearCatalogItem, type GearItem, type GearItemInput, type GearKind, type SportKey,
 } from "../../lib/account";
 import {
-  AREA_KINDS, catalogCategory, hasArea, isBodyKind, isShared, parseArea, SHARED_SPORTS, type GearArea,
+  AREA_KINDS, catalogCategories, fitsArea, hasArea, isBodyKind, isShared, NO_SIZE, parseArea, seasonYear, SHARED_SPORTS, type GearArea,
 } from "../../lib/gear";
 import { ChevronLeftIcon, KitesurfIcon, SurfIcon, WindsurfIcon, WingIcon } from "../../lib/icons";
 import { SPORTS, sportLabel } from "../../lib/labels";
@@ -110,8 +110,11 @@ function TileButton({ icon, label, hint, wide, onClick }: { icon: ReactNode; lab
   );
 }
 
-const productKey = (entry: GearCatalogItem) => `${entry.brand.slug}|${entry.name}|${entry.season}`;
-const productLabel = (entry: GearCatalogItem) => `${entry.brand.name} ${entry.name}${entry.season ? ` · ${entry.season}` : ""}`;
+const productKey = (entry: GearCatalogItem) => `${entry.category}|${entry.brand.slug}|${entry.name}|${entry.season}`;
+const productLabel = (entry: GearCatalogItem) => {
+  const year = seasonYear(entry.season);
+  return `${entry.brand.name} ${entry.name}${year ? ` · ${year}` : ""}`;
+};
 
 function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
   item: GearItem | null;
@@ -124,10 +127,10 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
   const { t } = useTranslation();
   const { blocker, dirty, setDirty } = useUnsavedChangesGuard();
   const [asking, setAsking] = useState(false);
-  const category = catalogCategory(kind, area);
   const [catalog, setCatalog] = useState<GearCatalogItem[]>(item?.catalogItem ? [item.catalogItem] : []);
   const [source, setSource] = useState<"catalog" | "own">(item && !item.catalogItem ? "own" : "catalog");
   const [query, setQuery] = useState("");
+  const [maker, setMaker] = useState("");
   const [picked, setPicked] = useState<GearCatalogItem | null>(item?.catalogItem ?? null);
   const [brand, setBrand] = useState(item?.brandText ?? "");
   const [model, setModel] = useState(item?.modelText ?? "");
@@ -139,18 +142,29 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!category) return;
+    const categories = catalogCategories(kind, area);
+    if (categories.length === 0) return;
     let active = true;
     // Without the catalogue one's own product still works, so no error shows.
-    getGearCatalog(category).then((entries) => { if (active && entries.length > 0) setCatalog(entries); }).catch(() => undefined);
+    Promise.all(categories.map(getGearCatalog)).then((lists) => {
+      const entries = lists.flat().filter((entry) => fitsArea(entry, area));
+      if (active && entries.length > 0) setCatalog(entries);
+    }).catch(() => undefined);
     return () => { active = false; };
-  }, [category]);
+  }, [kind, area]);
 
   const fromCatalog = source === "catalog" && catalog.length > 0;
+  const makers = [...new Map(catalog.map((entry) => [entry.brand.slug, entry.brand.name]))].sort((a, b) => a[1].localeCompare(b[1]));
+  // Every word counts, in any order: "evo 2026" finds "Duotone Evo · 2026".
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
   const products = [...new Map(catalog.map((entry) => [productKey(entry), entry])).values()]
-    .filter((entry) => productLabel(entry).toLowerCase().includes(query.trim().toLowerCase()));
+    .filter((entry) => !maker || entry.brand.slug === maker)
+    .filter((entry) => { const label = productLabel(entry).toLowerCase(); return words.every((word) => label.includes(word)); })
+    .sort((a, b) => a.brand.name.localeCompare(b.brand.name) || a.name.localeCompare(b.name) || (b.modelYear ?? 0) - (a.modelYear ?? 0));
   const sizes = picked ? catalog.filter((entry) => productKey(entry) === productKey(picked)) : [];
   const [sizeId, setSizeId] = useState<string | null>(item?.catalogSizeVariantId ?? null);
+
+  const noSize = sizes.length === 1 && sizes[0].size.label === NO_SIZE;
 
   const measured = hasArea(kind);
   const parsed = measured ? parseArea(size) : null;
@@ -174,7 +188,7 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
       sports, kind,
       brandText: fromCatalog ? null : brand.trim() || null,
       modelText: fromCatalog ? null : model.trim() || null,
-      size: fromCatalog ? variant?.size.value ?? null : parsed,
+      size: fromCatalog ? (measured ? variant?.size.value ?? null : null) : parsed,
       sizeText: fromCatalog || measured ? null : size.trim() || null,
       note: note.trim() || null,
       boardType: boardQuestion ? boardType || null : null,
@@ -205,6 +219,14 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
 
         {fromCatalog ? (
           <>
+            {makers.length > 1 && (
+              <Field label={t("gear.brand")}>
+                <Select value={maker} onChange={(event) => setMaker(event.target.value)}>
+                  <option value="">{t("gear.allBrands")}</option>
+                  {makers.map(([slug, name]) => <option key={slug} value={slug}>{name}</option>)}
+                </Select>
+              </Field>
+            )}
             <Field label={t("gear.search")}>
               <Input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={t("gear.searchPlaceholder")} />
             </Field>
@@ -216,7 +238,13 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
                     <li key={productKey(entry)}>
                       <button
                         type="button" aria-pressed={active}
-                        onClick={() => { if (!active) { setPicked(entry); setSizeId(null); } }}
+                        onClick={() => {
+                          if (active) return;
+                          setPicked(entry);
+                          // With one size there is nothing to choose.
+                          const own = catalog.filter((other) => productKey(other) === productKey(entry));
+                          setSizeId(own.length === 1 ? own[0].catalogSizeVariantId : null);
+                        }}
                         className={`min-h-11 w-full rounded-card px-4 py-2 text-left text-ui transition-colors ${active ? "bg-teal text-white" : "text-ink hover:bg-tile"}`}
                       >
                         {productLabel(entry)}
@@ -228,7 +256,7 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
             ) : (
               <p className="text-ui text-muted">{t("gear.noMatch")} <button type="button" onClick={() => { setModel(query); setSource("own"); }} className="min-h-11 text-ink underline underline-offset-4">{t("gear.enterOwn")}</button></p>
             )}
-            {picked && (
+            {picked && !noSize && (
               <div role="group" aria-label={t("gear.size")}>
                 <p className="text-ui font-medium text-ink">{t("gear.size")}</p>
                 <div className="mt-2 flex flex-wrap gap-2">

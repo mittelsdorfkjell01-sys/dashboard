@@ -390,6 +390,7 @@ export const en = {
     searchPlaceholder: "Brand or model",
     noMatch: "Not in the catalogue.",
     enterOwn: "Enter it yourself",
+    allBrands: "All brands",
     brand: "Brand",
     model: "Model",
     ownHint: "Only you can see your own entries.",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { AREA_KINDS, catalogCategory, gearName, inArea, KIND_ORDER, parseArea } from "../gear";
+import { AREA_KINDS, catalogCategories, fitsArea, gearName, inArea, KIND_ORDER, parseArea, seasonYear } from "../gear";
 import { de } from "../i18n/locales/de";
 import { en } from "../i18n/locales/en";
 
@@ -19,10 +19,20 @@ describe("gear", () => {
   });
 
   it("looks a board up in the catalogue of its sport", () => {
-    expect(catalogCategory("board", "kitesurf")).toBe("kiteboard");
-    expect(catalogCategory("board", "windsurf")).toBe("windsurf_board");
-    expect(catalogCategory("board", "wing")).toBeNull();
-    expect(catalogCategory("helmet", "body")).toBeNull();
+    expect(catalogCategories("board", "kitesurf")).toEqual(["kiteboard", "foil_board"]);
+    expect(catalogCategories("board", "windsurf")).toEqual(["windsurf_board"]);
+    expect(catalogCategories("board", "wing")).toEqual(["foil_board"]);
+    expect(catalogCategories("helmet", "body")).toEqual([]);
+  });
+
+  it("offers surfers no windsurf fins and the other way round", () => {
+    const fin = { category: "fin", subtype: "surf" };
+    expect([fitsArea(fin, "surf"), fitsArea(fin, "windsurf"), fitsArea({ category: "foil", subtype: null }, "wing")]).toEqual([true, false, true]);
+  });
+
+  it("shows a season only where it is a year", () => {
+    expect(["2026", "2025/2026", "S27"].map(seasonYear)).toEqual(["2026", "2025/2026", "S27"]);
+    expect(["Unknown", "Current catalogue (checked 2026-10-24)"].map(seasonYear)).toEqual([null, null]);
   });
 
   it("shows shared gear under each of its sports, clothing only under its own filter", () => {

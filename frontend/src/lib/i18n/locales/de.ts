@@ -440,6 +440,7 @@ export const de = {
     searchPlaceholder: "Marke oder Modell",
     noMatch: "Nicht im Katalog.",
     enterOwn: "Selbst eintragen",
+    allBrands: "Alle Marken",
     brand: "Marke",
     model: "Modell",
     ownHint: "Eigene Einträge siehst nur du.",

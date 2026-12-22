@@ -865,13 +865,14 @@ def get_gear(
 @router.get("/gear-catalog")
 def get_gear_catalog(
     category: str = "kite",
+    details: bool = True,
     _user: AppUser = Depends(current_account),
     db: Session = Depends(get_db),
 ) -> dict:
     from app.gear.catalog import list_catalog
 
     try:
-        return {"items": list_catalog(db, category)}
+        return {"items": list_catalog(db, category, details=details)}
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 

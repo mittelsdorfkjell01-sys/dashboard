@@ -42,7 +42,7 @@ BODY_KINDS = ("harness", "wetsuit", "helmet", "vest", "shoes", "other")
 GEAR_KINDS = (*GEAR_KIND_SPORTS, *BODY_KINDS)
 # The catalogue names some categories differently from the setup's kinds.
 CATALOG_CATEGORIES: dict[str, tuple[str, ...]] = {
-    "board": ("board", "kiteboard", "windsurf_board"),
+    "board": ("board", "kiteboard", "windsurf_board", "foil_board"),
     "sail": ("windsurf_sail",),
 }
 MAX_GEAR_ITEMS = 200
@@ -281,8 +281,10 @@ def _validate_catalog_selection(db: Session, values: dict[str, Any]) -> None:
     # The catalogue names the product; free text next to it could contradict it.
     values["brand_text"] = values["model_text"] = None
     values["size_text"] = None
-    if canonical_size is None:
-        values["size"], values["size_text"] = None, selected["size"]["label"][:40]
+    if canonical_size is None or selected["size"]["unit"] != "m²":
+        # Only areas are numbers; "Standard" means the maker names no size.
+        label = selected["size"]["label"]
+        values["size"], values["size_text"] = None, None if label == "Standard" else label[:40]
         return
     if values["size"] is not None and abs(float(values["size"]) - canonical_size) > 0.001:
         raise ValueError("gear size does not match the selected catalogue variant")

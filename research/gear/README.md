@@ -23,6 +23,22 @@ Research is not production-ready merely because it is present here.
    with the qualitative use-profile conditions such as `light_wind`,
    `strong_wind` or `waves` and retain the supporting source.
 
+## Makers' product lists
+
+`makers-*.json` come from the public product lists of the makers' own shops
+(Shopify `/products.json`, only where robots.txt allows it), turned into records
+by `scripts/build_gear_staging.py`. They hold brand, model, season and sizes,
+nothing else; bags, spare parts, packages, used and single custom boards are
+left out. `season` is `Unknown` where the maker names no year. A record may
+carry `sizes`, a list, instead of one `size`; a size without one number and unit
+is only a `label` (`M`, `5'6 x 19`), and `Standard` means the maker names none.
+The files start as `needs_review`, which the importer refuses.
+
+Makers without such a list (`PAGE_BRANDS` in the script) were read page by page,
+one request at a time per site and only where robots.txt allows it. For the
+script those pages take the same format, with our category as `product_type` and
+the page address as `url`. Where a page names no year, neither do we.
+
 ## Property contract
 
 Claim names, value types, scopes, units and controlled vocabularies live in

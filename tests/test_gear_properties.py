@@ -1,4 +1,5 @@
 import json
+import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,8 +12,9 @@ from app.gear.importer import (
     load_staging_file,
     validate_staging_document,
 )
-from app.gear.catalog import _claim_payload, list_catalog
+from app.gear.catalog import _claim_payload, list_catalog, selection_payload
 from app.gear.properties import PROPERTY_REGISTRY, PropertyValidationError, validate_property
+from scripts.build_gear_staging import build
 
 
 def test_property_registry_validates_units_values_and_scope():
@@ -215,3 +217,104 @@ def test_staging_rejects_numeric_wind_ranges():
     }
     with pytest.raises(GearImportError, match="must not define windRangeKn"):
         validate_staging_document(document)
+
+
+def _makers_document(records, status="accepted_for_import"):
+    return {
+        "reviewStatus": status, "checkedAt": "2026-12-22T12:00:00Z", "rights": "Facts only.",
+        "records": [{
+            "season": "Unknown", "source": f"https://example.com/{index}",
+            "claims": [{"field": "catalogue_presence", "value": "listed", "status": "review"}],
+            **record,
+        } for index, record in enumerate(records)],
+    }
+
+
+def test_sizes_may_be_words_and_a_record_may_list_several(db):
+    document = _makers_document([
+        {"brand": "Size Example", "name": "Seat", "category": "harness",
+         "sizes": [{"label": "XL"}, {"label": "S"}, {"label": "M"}]},
+        {"brand": "Size Example", "name": "Fish", "category": "foil_board",
+         "sizes": [{"label": "5'10 - 60 L"}, {"label": "5'2 - 45 L"}]},
+    ])
+    records = validate_staging_document(document)
+    assert len(records) == 5
+    try:
+        assert import_staging_records(db, records).created["sizes"] == 5
+        # Importing the same batch twice adds nothing.
+        assert import_staging_records(db, records).created["sizes"] == 0
+        own = lambda category: [  # noqa: E731
+            item for item in list_catalog(db, category, details=False)
+            if item["brand"]["name"] == "Size Example"
+        ]
+        assert [item["size"]["label"] for item in own("harness")] == ["S", "M", "XL"]
+        assert [item["size"]["label"] for item in own("foil_board")] == ["5'2 - 45 L", "5'10 - 60 L"]
+        entry = own("harness")[0]
+        assert entry["size"] == {"label": "S", "value": None, "unit": None}
+        assert entry["specifications"] == []
+        chosen = selection_payload(db, uuid.UUID(entry["catalogSizeVariantId"]))
+        assert chosen["size"]["label"] == "S"
+        assert chosen["specifications"][0]["field"] == "catalogue_presence"
+    finally:
+        db.rollback()
+
+
+@pytest.mark.parametrize("sizes", [[], "M", [{"label": ""}], [{"label": "9 m²", "unit": "m²"}]])
+def test_incomplete_sizes_are_refused(sizes):
+    document = _makers_document([{"brand": "B", "name": "N", "category": "kite", "sizes": sizes}])
+    with pytest.raises(GearImportError):
+        validate_staging_document(document)
+
+
+def test_collected_products_wait_for_review():
+    paths = sorted(Path("research/gear/staging").glob("makers-*.json"))
+    assert paths
+    for path in paths:
+        document = json.loads(path.read_text(encoding="utf-8"))
+        accepted = {**document, "reviewStatus": "accepted_for_import"}
+        assert len(validate_staging_document(accepted)) >= len(document["records"])
+        if document["reviewStatus"] == "needs_review":
+            with pytest.raises(GearImportError, match="not been accepted"):
+                validate_staging_document(document)
+
+
+def _product(title, kind="Boards", options=(), tags=(), key=1):
+    return {
+        "id": key, "title": title, "product_type": kind, "tags": list(tags), "handle": f"p{key}",
+        "options": [{"name": name, "values": list(values)} for name, values in options],
+    }
+
+
+def test_product_lists_become_models_with_sizes_and_without_parts():
+    shops = {
+        "loftsails.com": {
+            1: _product("Skyblade 5.0 White 2027", "Sail"),
+            2: _product("Skyblade 4.3 Orange 2027", "Sail", key=2),
+        },
+        "airush.com": {
+            1: _product("Airush Session v2", "Kites", [("Size", ["5m - Teal & Gray", "5m - Yellow", "7m - Yellow"])]),
+            2: _product("Kite Bladder Repair Kit", "Kites", key=2),
+        },
+    }
+    result, dropped = build(shops, set())
+    sail, = result["windsurf_sail"]
+    assert (sail["brand"], sail["name"], sail["season"]) == ("Loftsails", "Skyblade", "2027")
+    assert [size["value"] for size in sail["sizes"]] == [4.3, 5.0]
+    kite, = result["kite"]
+    assert (kite["name"], [size["label"] for size in kite["sizes"]]) == ("Session v2", ["5 m²", "7 m²"])
+    assert sum(dropped.values()) == 1
+
+
+def test_pages_read_one_by_one_keep_their_category_and_address():
+    product = {
+        "id": "a", "title": "Dice SLS 2027", "handle": "dice", "url": "https://maker.example/dice-2027",
+        "product_type": "kite", "tags": [], "options": [{"name": "Size", "values": ["7.0", "9.5"]}],
+    }
+    records, _ = build({"www.duotonesports.com": {"a": product}}, set())
+    [record] = records["kite"]
+    assert (record["brand"], record["name"], record["modelYear"]) == ("Duotone", "Dice SLS", 2027)
+    assert [size["value"] for size in record["sizes"]] == [7, 9.5]
+    assert record["source"]["url"] == "https://maker.example/dice-2027"
+
+    # The same season researched by hand before is not entered twice.
+    assert build({"www.duotonesports.com": {"a": product}}, {("Duotone", "kite", "dice sls", "2027")})[0] == {}

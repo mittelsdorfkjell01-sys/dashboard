@@ -1,7 +1,7 @@
 // The kinds of gear, which sport they belong to, and how their size is given.
 // The server checks the same rules (app/account/rider.py GEAR_KIND_SPORTS).
 
-import type { GearItem, GearKind, SportKey } from "./account";
+import type { GearCatalogItem, GearItem, GearKind, SportKey } from "./account";
 
 /** What the first question offers: a sport, or gear that belongs to none. */
 export type GearArea = SportKey | "body";
@@ -30,12 +30,25 @@ export const SHARED_SPORTS: readonly SportKey[] = ["kitesurf", "wing", "windsurf
 /** An area in m², stored as a number; every other size is text. */
 export const hasArea = (kind: GearKind) => kind === "kite" || kind === "wing" || kind === "sail";
 
-/** The catalogue category behind a kind, or null where it has none. */
-export function catalogCategory(kind: GearKind, area: GearArea): string | null {
-  if (kind === "board") return area === "kitesurf" ? "kiteboard" : area === "windsurf" ? "windsurf_board" : null;
-  if (kind === "sail") return "windsurf_sail";
-  return ["kite", "bar", "wing", "foil", "surfboard", "harness", "wetsuit"].includes(kind) ? kind : null;
+/** The catalogue categories behind a kind; none where products are only typed in. */
+export function catalogCategories(kind: GearKind, area: GearArea): readonly string[] {
+  if (kind === "board") return area === "kitesurf" ? ["kiteboard", "foil_board"] : area === "windsurf" ? ["windsurf_board"] : ["foil_board"];
+  if (kind === "sail") return ["windsurf_sail"];
+  return ["kite", "bar", "wing", "foil", "surfboard", "harness", "wetsuit", "mast", "boom", "fin"].includes(kind) ? [kind] : [];
 }
+
+/** Surf fins and windsurf fins share a category; each sport sees its own. */
+export function fitsArea(entry: Pick<GearCatalogItem, "category" | "subtype">, area: GearArea): boolean {
+  return entry.category !== "fin" || entry.subtype === null || entry.subtype === area;
+}
+
+/** The season behind a name, only where the maker states a year. */
+export function seasonYear(season: string): string | null {
+  return /^20\d\d(\/20\d\d)?$/.test(season) || /^S2\d$/.test(season) ? season : null;
+}
+
+/** The size label of products whose maker names no size. */
+export const NO_SIZE = "Standard";
 
 /** "9,5" and "9.5" both count; null when it is no size. */
 export function parseArea(value: string): number | null {
