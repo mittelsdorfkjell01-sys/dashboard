@@ -114,16 +114,40 @@ test.describe("phone", () => {
     });
   }
 
-  test("a tile opens its own page, and the page's close leads back into the menu", async ({ page }) => {
+  test("a tile opens its own page; the arrow leads back into the menu without a slide, the cross leaves", async ({ page }) => {
     await account(page, LENA);
     await page.goto("/");
     const sheet = await openMenu(page);
     await sheet.getByRole("link", { name: /Einstellungen/ }).click();
     await expect(page).toHaveURL(/\/konto\/einstellungen$/);
     await expect(page.getByRole("dialog")).toHaveCount(0);
-    await page.getByRole("button", { name: "Zurück" }).first().click();
+    // Where the sheet stands in every frame from the tap on.
+    await page.evaluate(() => {
+      const tops: number[] = [];
+      (window as unknown as { tops: number[] }).tops = tops;
+      const look = () => {
+        const sheet = document.querySelector(".swd-menu-sheet");
+        if (sheet) tops.push(Math.round(sheet.getBoundingClientRect().top));
+        if (tops.length < 30) requestAnimationFrame(look);
+      };
+      look();
+    });
+    await page.getByRole("button", { name: "Zurück" }).click();
     await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole("dialog").getByRole("link", { name: /Einstellungen/ })).toBeVisible();
+    await expect.poll(() => page.evaluate(() => (window as unknown as { tops: number[] }).tops.length)).toBe(30);
+    expect(await page.evaluate(() => Math.max(...(window as unknown as { tops: number[] }).tops))).toBe(0);
+
+    // The cross leaves to the page below, also from a page further in.
+    await page.getByRole("dialog").getByRole("link", { name: /Profil/ }).click();
+    await page.locator('a[href="/konto/besucht"]').first().click();
+    await expect(page).toHaveURL(/\/konto\/besucht$/);
+    await page.getByRole("button", { name: "Zurück" }).click();
+    await expect(page).toHaveURL(/\/konto\/profil$/);
+    await page.locator('a[href="/konto/besucht"]').first().click();
+    await page.getByRole("button", { name: "Schließen" }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.getByRole("dialog")).toHaveCount(0);
   });
 
   test("the cross and Escape close the sheet; focus returns to the burger", async ({ page }) => {

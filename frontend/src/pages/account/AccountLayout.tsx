@@ -1,8 +1,8 @@
-import { type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
-import { CloseIcon } from "../../lib/icons";
+import { ChevronLeftIcon, CloseIcon } from "../../lib/icons";
 import Footer from "../../components/Footer";
 import { useInMenuPanel } from "../../lib/menuPanel";
 import { requestAccountMenu } from "../../lib/accountMenuReturn";
@@ -11,11 +11,31 @@ import { requestAccountMenu } from "../../lib/accountMenuReturn";
  *  the browser) and suggesting a spot. */
 const GUEST_PAGES = new Set(["/konto/einstellungen", "/konto/favoriten", "/konto/spots"]);
 
+const historyIndex = () => (window.history.state as { idx?: number } | null)?.idx ?? 0;
+
+/** A page with steps of its own (adding gear) hands the arrow its step back. */
+const StepBack = createContext<{ current: (() => void) | null } | null>(null);
+
+/** While mounted, the arrow at the top runs `step`. False inside the desktop
+ *  menu's panel, which has no such arrow: show a back link there. */
+export function useStepBack(step: () => void): boolean {
+  const slot = useContext(StepBack);
+  useEffect(() => {
+    if (!slot) return;
+    slot.current = step;
+    return () => {
+      if (slot.current === step) slot.current = null;
+    };
+  }, [slot, step]);
+  return slot !== null;
+}
+
 /**
  * Full-screen shell for the signed-in account area. Every sub-page is its own
- * full-bleed screen opened from the account menu, including Ausrüstung; a single close affordance in
- * the top-right corner steps back to wherever the visitor came from (the menu,
- * a spot, the landing page). Redirects to /anmelden when signed out, except on
+ * full-bleed screen opened from the account menu, including Ausrüstung; the arrow at the
+ * top left goes one step back (into the menu, to the previous page or step),
+ * the cross at the top right leaves the area for the page underneath
+ * (2026-12-22; before, a lone cross did the arrow's job). Redirects to /anmelden when signed out, except on
  * the GUEST_PAGES.
  *
  * The old brand bar + tab rail were dropped: the account areas are now reached
@@ -26,6 +46,9 @@ export default function AccountLayout() {
   const { user, ready, sessionError, refreshSession } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
+  const stepBack = useRef<(() => void) | null>(null);
+  // Where in the history this area was entered; the cross leaves to before it.
+  const [entered] = useState(historyIndex);
 
   if (!ready)
     return <main role="status" className="mx-auto max-w-lg px-4 py-20 text-center text-ui text-muted">{t("account.loading")}</main>;
@@ -42,13 +65,23 @@ export default function AccountLayout() {
     return <Navigate to={`/anmelden?redirect=${redirect}`} replace />;
   }
 
-  // "Zurück zum Menü": the menu is a transient overlay, so step back through
-  // history; fall back to the landing page when the profile was opened directly.
-  // Reached from the phone menu, the step back opens that menu again.
+  // The menu is a transient overlay, so step back through history; a page
+  // opened directly falls back to the landing page. Reached from the menu, the
+  // step back opens that menu again.
   const fromMenu = Boolean((location.state as { fromMenu?: boolean } | null)?.fromMenu);
   const goBack = () => {
+    if (stepBack.current) {
+      stepBack.current();
+      return;
+    }
     if (fromMenu) requestAccountMenu();
-    if (window.history.length > 1) navigate(-1);
+    if (historyIndex() > 0) navigate(-1);
+    else navigate("/");
+  };
+  const leave = () => {
+    const now = historyIndex();
+    const before = Math.min(entered, now) - 1;
+    if (before >= 0) navigate(before - now);
     else navigate("/");
   };
 
@@ -59,11 +92,21 @@ export default function AccountLayout() {
         onClick={goBack}
         aria-label={t("common.back")}
         // The disc like every back and close control (2026-11-29).
-        className="back-glyph fixed right-2 top-[max(0.75rem,env(safe-area-inset-top))] z-50 sm:right-4"
+        className="back-glyph fixed left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 sm:left-4"
+      >
+        <ChevronLeftIcon width={24} height={24} />
+      </button>
+      <button
+        type="button"
+        onClick={leave}
+        aria-label={t("common.close")}
+        className="back-glyph fixed right-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 sm:right-4"
       >
         <CloseIcon width={24} height={24} />
       </button>
-      <Outlet />
+      <StepBack.Provider value={stepBack}>
+        <Outlet />
+      </StepBack.Provider>
       {/* The info and legal pages are linked from the footer only; the
           account area keeps it so the Impressum is one tap away here too. */}
       <Footer />

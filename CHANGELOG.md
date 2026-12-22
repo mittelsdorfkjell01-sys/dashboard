@@ -29,8 +29,9 @@ approved.
   policy describes the new storage.
 - Burger menu on phones: a full-screen sheet of tiles (sign-in or greeting,
   profile, gear, saved spots, settings, dark mode, suggest a spot; the trip
-  planner is announced). Each tile opens its own page, whose close control
-  leads back into the menu. Contact, help and legal pages are in the footer
+  planner is announced). Each tile opens its own page: the arrow at the top
+  left goes one step back (into the menu, which is simply there again), the
+  cross at the top right leaves to the page underneath. Contact, help and legal pages are in the footer
   only. Switching dark mode there runs as a wave. The desktop menu is unchanged.
 - Spot page: the floating "Karte" pill is back at the bottom of Info (opens
   the spot map with the spot selected) and Daten (wind or wave map, following

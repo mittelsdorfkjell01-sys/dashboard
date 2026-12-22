@@ -149,4 +149,14 @@ test("gear: sport, kind, own product; a foil can serve a second sport", async ({
   await page.getByLabel(/^Größe/).fill("groß");
   await expect(page.getByText("Bitte gib eine Zahl ein", { exact: false })).toBeVisible();
   await expect(page.getByRole("button", { name: "Hinzufügen", exact: true })).toBeDisabled();
+
+  // The arrow goes back step by step, and asks before typed text is lost.
+  const arrow = page.getByRole("button", { name: "Zurück" });
+  await arrow.click();
+  await page.getByRole("dialog").getByRole("button", { name: "Änderungen verwerfen" }).click();
+  await expect(page.getByRole("heading", { name: "Was ist es?" })).toBeVisible();
+  await arrow.click();
+  await expect(page.getByRole("heading", { name: "Wofür ist es?" })).toBeVisible();
+  await arrow.click();
+  await expect(page.getByRole("heading", { name: "Ausrüstung", exact: true })).toBeVisible();
 });

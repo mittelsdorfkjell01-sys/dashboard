@@ -25,6 +25,15 @@ export function requestAccountMenu(screen: string = ""): void {
   }
 }
 
+/** Is a request waiting? Reads only, so it may run while rendering. */
+export function hasAccountMenuRequest(): boolean {
+  try {
+    return sessionStorage.getItem(KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 /** Take the pending request, if any: `null` for none, `""` for the menu's
  *  rows, else the sub-page to open on. Reading it clears it. */
 export function consumeAccountMenuRequest(): string | null {

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import GearKindIcon from "../../components/GearKindIcon";
+import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import UnsavedChangesDialog from "../../components/admin/UnsavedChangesDialog";
 import { Button, Checkbox, Chip, Field, Input, Segmented, Select, Textarea } from "../../components/ui";
 import {
@@ -13,7 +14,7 @@ import {
 import { ChevronLeftIcon, KitesurfIcon, SurfIcon, WindsurfIcon, WingIcon } from "../../lib/icons";
 import { SPORTS, sportLabel } from "../../lib/labels";
 import { useUnsavedChangesGuard } from "../../lib/useUnsavedChangesGuard";
-import { AccountPage } from "./AccountLayout";
+import { AccountPage, useStepBack } from "./AccountLayout";
 
 const SPORT_ICONS = { kitesurf: KitesurfIcon, windsurf: WindsurfIcon, wing: WingIcon, surf: SurfIcon };
 const BOARD_TYPES: readonly BoardType[] = ["twintip", "bigair_twintip", "surfboard", "foil"];
@@ -67,16 +68,18 @@ function Step({ title, back, onBack, children }: { title: string; back: string; 
   // Each step is a new page to a screen reader and to the eye: start at its head.
   const ref = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLButtonElement>(null);
+  // On a page of its own the arrow at the top does it; the panel gets a link.
+  const arrow = useStepBack(onBack);
   useEffect(() => {
-    // The button sits at the head of the page, so centring it means the top —
-    // of the window or of the desktop panel, whichever scrolls.
-    top.current?.scrollIntoView({ block: "center" });
+    // In the panel the link sits at its head, so centring it means the top.
+    if (top.current) top.current.scrollIntoView({ block: "center" });
+    else window.scrollTo(0, 0);
     ref.current?.focus({ preventScroll: true });
   }, []);
   return (
     <AccountPage
       title={title}
-      intro={
+      intro={arrow ? undefined :
         <button ref={top} type="button" onClick={onBack} className="-ml-1 inline-flex min-h-11 items-center gap-1 text-ui text-muted transition-colors hover:text-ink">
           <ChevronLeftIcon />{back}
         </button>
@@ -117,7 +120,8 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
   onSaved: (item: GearItem) => void;
 }) {
   const { t } = useTranslation();
-  const { blocker, setDirty } = useUnsavedChangesGuard();
+  const { blocker, dirty, setDirty } = useUnsavedChangesGuard();
+  const [asking, setAsking] = useState(false);
   const category = catalogCategory(kind, area);
   const [catalog, setCatalog] = useState<GearCatalogItem[]>(item?.catalogItem ? [item.catalogItem] : []);
   const [source, setSource] = useState<"catalog" | "own">(item && !item.catalogItem ? "own" : "catalog");
@@ -188,7 +192,7 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
   };
 
   return (
-    <Step title={item ? t("gear.editTitle") : t(`gear.kinds.${kind}`)} back={item ? t("gear.title") : t("common.back")} onBack={onBack}>
+    <Step title={item ? t("gear.editTitle") : t(`gear.kinds.${kind}`)} back={item ? t("gear.title") : t("common.back")} onBack={() => (dirty ? setAsking(true) : onBack())}>
       <form onSubmit={submit} className="space-y-6" noValidate>
         {catalog.length > 0 && (
           <Segmented<"catalog" | "own">
@@ -284,6 +288,15 @@ function Details({ item, area, kind, sortOrder, onBack, onSaved }: {
         <Button type="submit" loading={busy} disabled={!ready}>{item ? t("common.save") : t("gear.submit")}</Button>
       </form>
       <UnsavedChangesDialog blocker={blocker} />
+      <ConfirmDialog
+        open={asking}
+        title={t("menu.unsaved.title")}
+        message={t("menu.unsaved.message")}
+        confirmText={t("menu.unsaved.confirm")}
+        variant="danger"
+        onCancel={() => setAsking(false)}
+        onConfirm={onBack}
+      />
     </Step>
   );
 }

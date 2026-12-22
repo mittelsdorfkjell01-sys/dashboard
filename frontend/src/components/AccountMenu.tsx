@@ -4,7 +4,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { ChevronLeftIcon, UserIcon } from "../lib/icons";
 import { useAuth } from "../context/AuthContext";
-import { consumeAccountMenuRequest } from "../lib/accountMenuReturn";
+import { consumeAccountMenuRequest, hasAccountMenuRequest } from "../lib/accountMenuReturn";
 import { usePresence } from "../lib/usePresence";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { CONTACT_TOPICS_ANCHOR } from "../lib/infoSections";
@@ -90,7 +90,9 @@ export default function AccountMenu({
 }) {
   const { t } = useTranslation();
   const location = useLocation();
-  const [open, setOpen] = useState(false);
+  // Coming back from a page on a phone, the menu is simply there again: rising
+  // once more would show the page below first (2026-12-22).
+  const [open, setOpen] = useState(() => hasAccountMenuRequest() && !window.matchMedia("(min-width: 640px)").matches);
   const [startScreen, setStartScreen] = useState<Screen | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -137,7 +139,7 @@ export default function AccountMenu({
   useEffect(() => {
     if (!open) dirtyRef.current = false;
   }, [open]);
-  const panel = usePresence(open, MENU_CLOSE_MS);
+  const panel = usePresence(open, MENU_CLOSE_MS, open);
 
   // A tap or click anywhere outside the panel and the cross closes the menu.
   useEffect(() => {
