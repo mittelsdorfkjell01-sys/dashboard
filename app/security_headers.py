@@ -10,7 +10,7 @@ CONTENT_SECURITY_POLICY = (
     "font-src 'self' data: https://fonts.gstatic.com; "
     "img-src 'self' data: blob: https:; "
     "connect-src 'self' https://api.maptiler.com https://*.maptiler.com https://*.cartocdn.com https://tiles.openfreemap.org "
-    "https://s3.amazonaws.com https://server.arcgisonline.com; "
+    "https://tiles.mapterhorn.com https://s3.amazonaws.com https://server.arcgisonline.com; "
     "worker-src 'self' blob:; manifest-src 'self'"
 )
 
