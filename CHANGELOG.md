@@ -44,8 +44,7 @@ approved.
   profile, gear, saved spots, settings, dark mode, suggest a spot; the trip
   planner is announced). Each tile opens its own page: the arrow at the top
   left goes one step back (into the menu, which is simply there again), the
-  cross at the top right leaves to the page underneath. Contact, help and legal pages are in the footer
-  only. Switching dark mode there runs as a wave. The desktop menu is unchanged.
+  cross at the top right leaves to the page underneath. Switching dark mode there runs as a wave. The desktop menu is unchanged.
 - Spot page: the floating "Karte" pill is back at the bottom of Info (opens
   the spot map with the spot selected) and Daten (wind or wave map, following
   the Wind | Welle toggle); the map link under the spot name on Daten is gone.
