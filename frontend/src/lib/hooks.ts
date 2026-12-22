@@ -269,7 +269,9 @@ export function useWindClimatology(
 }
 
 /** Debounces a fast-changing value (e.g. a slider being dragged). The
- *  returned value only catches up `delayMs` after the input stops changing. */
+ *  returned value only catches up `delayMs` after the input stops changing.
+ *  Compared by identity: pass a primitive or a memoised object, never an
+ *  inline literal, or the timer re-arms on every render and never settles. */
 export function useDebouncedValue<T>(value: T, delayMs: number): T {
   const [debounced, setDebounced] = useState(value);
   useEffect(() => {
@@ -319,7 +321,17 @@ export function useWindClimatologyV3(
   enabled: boolean,
   window?: { fromYear: number; toYear: number } | null,
 ): WindClimatologyV3State {
-  const committed = useDebouncedValue(selection, V3_DEBOUNCE_MS);
+  // Debounce one object that only changes when a bound changes. Callers pass
+  // inline literals (useSpotBestSeason), and a fresh object every render kept
+  // the debounce firing forever: every 300 ms it set state, re-rendered the
+  // whole spot page and armed the next timer, so the page never went idle
+  // and scrolling stuttered (2026-12-22).
+  const { minWindKn, maxWindKn, directionMode } = selection;
+  const stableSelection = useMemo(
+    () => ({ minWindKn, maxWindKn, directionMode }),
+    [minWindKn, maxWindKn, directionMode],
+  );
+  const committed = useDebouncedValue(stableSelection, V3_DEBOUNCE_MS);
   const fromYear = useDebouncedValue(window?.fromYear, V3_DEBOUNCE_MS);
   const toYear = useDebouncedValue(window?.toYear, V3_DEBOUNCE_MS);
   const windowed = fromYear != null && toYear != null;

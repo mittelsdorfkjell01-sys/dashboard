@@ -250,3 +250,21 @@ test("a scrolled help page keeps its back arrow where it first stood", async ({ 
   await back.click();
   await expect(page).toHaveURL(/\/impressum$/);
 });
+
+test("at the page's end the jump pill rides above the footer, clear of the legal links", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.goto("/fragen");
+  const pill = page.getByRole("button", { name: "Abschnitte öffnen" });
+  await expect(pill).toBeVisible();
+  const footer = page.getByRole("contentinfo");
+  await expect(async () => {
+    await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
+    const [p, f] = [(await pill.boundingBox())!, (await footer.boundingBox())!];
+    expect(f.y + f.height).toBeLessThanOrEqual(665);
+    expect(p.y + p.height).toBeLessThanOrEqual(f.y);
+  }).toPass();
+  for (const [name, path] of [["Impressum", "/impressum"], ["Datenschutz", "/datenschutz"]] as const) {
+    await footer.getByRole("link", { name, exact: true }).click({ trial: true });
+    await expect(footer.getByRole("link", { name, exact: true })).toHaveAttribute("href", path);
+  }
+});

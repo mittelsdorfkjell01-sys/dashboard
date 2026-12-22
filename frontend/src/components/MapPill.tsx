@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, type LinkProps } from "react-router-dom";
 import { MapIcon } from "../lib/icons";
+import { useFooterLift } from "../lib/useFooterLift";
 import { t } from "i18next";
 
 /**
@@ -34,34 +34,7 @@ export default function MapPill({
   className?: string;
   ground?: "page" | "band";
 }) {
-  // How far the footer reaches into the viewport. The pill rides that far
-  // above its resting place instead of disappearing.
-  const [lift, setLift] = useState(0);
-
-  useEffect(() => {
-    const footer = document.querySelector("footer");
-    if (!footer) return;
-    let frame = 0;
-    const measure = () => {
-      frame = 0;
-      const reach = window.innerHeight - footer.getBoundingClientRect().top;
-      setLift(reach > 0 ? Math.round(reach) : 0);
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(measure);
-    };
-    measure();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
-    const observer = "ResizeObserver" in window ? new ResizeObserver(schedule) : null;
-    observer?.observe(document.body);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      observer?.disconnect();
-    };
-  }, []);
+  const lift = useFooterLift();
 
   // Portalled to <body> (2026-12-19): on the spot page the pill is rendered
   // inside the animated tab panel, whose transform would turn `fixed` into
@@ -71,8 +44,14 @@ export default function MapPill({
       to={to}
       state={state}
       aria-label={t("map.openMap")}
-      // Clear of the iPhone home indicator as well (safe-area inset).
-      style={{ bottom: `calc(1.5rem + env(safe-area-inset-bottom, 0px) + ${lift}px)` }}
+      // Clear of the iPhone home indicator as well (safe-area inset). The
+      // ride above the footer is a transform, not `bottom`: it changes on
+      // every scroll frame while the footer is in view, and a transform
+      // moves the pill without laying out the page each time.
+      style={{
+        bottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))",
+        transform: lift ? `translateY(-${lift}px)` : undefined,
+      }}
       // Centred by margin, not translate(-50%) — no half-pixel offset, so the
       // label stays sharp. Rises in from the bottom edge once (.swd-pill-rise).
       className={`swd-pill-rise fixed inset-x-0 z-sticky mx-auto flex min-h-11 w-max items-center gap-1.5 rounded-card px-4 py-2 text-ui font-normal shadow-float ${

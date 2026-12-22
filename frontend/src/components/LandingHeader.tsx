@@ -232,6 +232,10 @@ export default function LandingHeader({
   // The frosted surface: desktop ramps with `progress`; mobile is a 0/1 driven
   // by `docked` and eased by the touch-only CSS transition on the element.
   const surfaceOpacity = desktop ? Math.min(1, progress * 3) : docked ? 1 : 0;
+  // The frost only shows while the surface is still see-through. Once it is
+  // opaque the blur is invisible, yet the browser would keep re-blurring the
+  // page under the bar on every scroll frame, so it is dropped there.
+  const surfaceBlur = desktop && surfaceOpacity > 0 && surfaceOpacity < 1 ? `blur(${surfaceOpacity * 12}px)` : undefined;
 
   // On the landing the bar starts out on the hero photo and only later hardens
   // into the opaque surface. While it is on the photo, its ink is theme-fixed
@@ -268,8 +272,8 @@ export default function LandingHeader({
           className="absolute inset-0 bg-surface"
           style={{
             opacity: surfaceOpacity,
-            backdropFilter: desktop ? `blur(${surfaceOpacity * 12}px)` : undefined,
-            WebkitBackdropFilter: desktop ? `blur(${surfaceOpacity * 12}px)` : undefined,
+            backdropFilter: surfaceBlur,
+            WebkitBackdropFilter: surfaceBlur,
           }}
           data-mobile-solid-header
         />
