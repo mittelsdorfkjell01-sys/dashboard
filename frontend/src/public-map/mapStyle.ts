@@ -57,6 +57,25 @@ export const PAPER_GROUND = {
   satellite: "#2A3A44",
 } as const;
 
+/**
+ * Close to a spot, N05 "Gelände 3D" (chosen 2026-12-22 from the round-5 spot
+ * maps): the ground gains landcover, small roads, tracks and buildings, and
+ * the view tilts over real terrain (`terrainFor`). The detail fades in over
+ * one zoom step from `DETAIL_FROM`, so the overview stays as calm as before.
+ */
+export const DETAIL_FROM = 10.5;
+const DETAIL = {
+  light: { grass: "#E0E8CF", scrub: "#D6E0C5", farm: "#EAE7D3", sand: "#F0DFB0", wet: "#D3E3DD", rock: "#DDD8CC", urban: "#E4DED2", building: "#D6CEC1", buildingLine: "#C8BFB0", road: "#FFFFFF", roadCase: "#D3CBBE", track: "#B3A58C" },
+  dark: { grass: "#B6B59E", scrub: "#B0AE98", farm: "#C2BBAC", sand: "#CFC3A0", wet: "#AEB8B2", rock: "#B5AFA3", urban: "#B3AB9C", building: "#A79F90", buildingLine: "#9A9283", road: "#D6D0C3", roadCase: "#A89F90", track: "#8F877A" },
+} as const;
+const fadeIn = (from: number, to = 1): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], from, 0, from + 1, to];
+
+/** Terrain exaggeration of the tilted spot view (N05). */
+export const TERRAIN_EXAGGERATION = 1.5;
+/** The tilted spot view's terrain source: its own copy of the relief, so
+ *  hillshade and terrain do not share one source. */
+export const TERRAIN_SOURCE = "terrain";
+
 const RELIEF = {
   dark: { shadow: "rgba(70,56,36,0.42)", highlight: "rgba(255,255,255,0.26)" },
   light: { shadow: "rgba(70,56,36,0.3)", highlight: "rgba(255,255,255,0.4)" },
@@ -123,12 +142,31 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }, 
     // the depth tint from the Mapzen tiles, coarse and only out to zoom 10.
     sources.dem = { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: 11 };
     sources.depth = { type: "raster-dem", tiles: [DEPTH_URL], tileSize: 256, encoding: "terrarium", maxzoom: DEPTH_MAXZOOM };
+    const d = DETAIL[theme];
+    const cover = (id: string, classes: string[], color: string, layer = "landcover"): LayerSpecification => ({
+      id, type: "fill", source: "base", "source-layer": layer, minzoom: DETAIL_FROM, filter: classIn(...classes), paint: { "fill-color": color, "fill-opacity": fadeIn(DETAIL_FROM) },
+    });
+    const street = (id: string, classes: string[], color: string, width: ExpressionSpecification, extra: Record<string, unknown> = {}): LayerSpecification => ({
+      id, type: "line", source: "base", "source-layer": "transportation", minzoom: DETAIL_FROM, filter: classIn(...classes), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": color, "line-width": width, "line-opacity": fadeIn(DETAIL_FROM), ...extra },
+    } as LayerSpecification);
     layers.push(
       { id: "land", type: "background", paint: { "background-color": G.land } },
       // Relief under the water fill, so it shapes the land only.
       { id: "relief", type: "hillshade", source: "dem", paint: { "hillshade-exaggeration": 0.55, "hillshade-shadow-color": relief.shadow, "hillshade-highlight-color": relief.highlight, "hillshade-accent-color": "rgba(0,0,0,0)" } },
+      cover("farm", ["farmland"], d.farm),
+      cover("grass", ["grass"], d.grass),
+      cover("scrub", ["scrub"], d.scrub),
+      cover("wet", ["wetland"], d.wet),
+      cover("rock", ["rock", "bare_rock", "scree"], d.rock),
+      cover("sand", ["sand", "beach"], d.sand),
+      cover("urban", ["residential", "suburb", "neighbourhood", "commercial", "industrial", "retail"], d.urban, "landuse"),
       { id: "green", type: "fill", source: "base", "source-layer": "landcover", filter: classIn("wood", "forest"), paint: { "fill-color": G.wood, "fill-opacity": 0.6 } },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": G.water } },
+      street("path", ["path"], d.track, ["interpolate", ["linear"], ["zoom"], 12, 0.6, 14, 1], { "line-dasharray": [1.5, 2] }),
+      street("track", ["track"], d.track, ["interpolate", ["linear"], ["zoom"], 12, 0.7, 14, 1.1], { "line-dasharray": [3, 2] }),
+      street("minor-case", ["minor", "service", "tertiary"], d.roadCase, roadWidth(1.2, 9)),
+      street("minor", ["minor", "service", "tertiary"], d.road, roadWidth(0.6, 7)),
+      { id: "building", type: "fill", source: "base", "source-layer": "building", minzoom: 12, paint: { "fill-color": d.building, "fill-outline-color": d.buildingLine, "fill-opacity": fadeIn(12) } },
       { id: "depth", type: "color-relief", source: "depth", maxzoom: DEPTH_LAYER_MAXZOOM, paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
       { id: "coast", type: "line", source: "base", "source-layer": "water", paint: { "line-color": G.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 1] } },
       { id: "road", type: "line", source: "base", "source-layer": "transportation", minzoom: 8, filter: classIn("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": G.road, "line-width": roadWidth(0.6, 8) } },
@@ -136,6 +174,8 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }, 
     );
   }
   layers.push(...nameLayers(view, theme));
+  // The relief once more, for the tilted spot view's terrain (N05).
+  if (!view.globe) sources[TERRAIN_SOURCE] = { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: 11 };
   const style: StyleSpecification = { version: 8, glyphs: GLYPHS_URL, sources, layers };
   if (view.globe) style.sky = { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] };
   return projection(style, view);
@@ -221,4 +261,44 @@ export function isHidden(map: MapLibreMap, longitude: number, latitude: number):
   // `transform` is public at runtime but not in the Map typings.
   const transform = (map as unknown as { transform?: { isLocationOccluded?: (at: LngLat) => boolean } }).transform;
   return transform?.isLocationOccluded?.(new LngLat(longitude, latitude)) ?? false;
+}
+
+/** How far the spot view tilts (N05 "Gelände 3D"). */
+export const SPOT_PITCH = 55;
+
+/** WebGL drawn by the CPU (SwiftShader, llvmpipe, …): no GPU to carry it. */
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+const softwareCanvases = new WeakMap<HTMLCanvasElement, boolean>();
+
+/** Whether the map's WebGL runs without a GPU. Asked once per canvas: the
+ *  context already exists, so `getContext` hands back that same one. */
+export function isSoftwareRendered(map: MapLibreMap): boolean {
+  const canvas = map.getCanvas();
+  const known = softwareCanvases.get(canvas);
+  if (known !== undefined) return known;
+  let software = false;
+  try {
+    const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+    if (gl) {
+      const info = gl.getExtension("WEBGL_debug_renderer_info");
+      software = SOFTWARE_RENDERER.test(`${gl.getParameter(gl.RENDERER)} ${info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : ""}`);
+    }
+  } catch {
+    software = false;
+  }
+  softwareCanvases.set(canvas, software);
+  return software;
+}
+
+/** Tilted, the ground stands on real terrain; flat it carries none, so the
+ *  overview costs nothing extra. The globe never tilts.
+ *  Without a GPU the view still tilts, but flat: the terrain mesh made every
+ *  frame about ten times slower there (a 400 ms zoom took 4.4 s in
+ *  SwiftShader, single frames over a second; measured 2026-12-23), which
+ *  froze the page for seconds on machines without hardware WebGL. */
+export function syncTerrain(map: MapLibreMap, tilted = map.getPitch() > 1) {
+  const want = tilted && map.getProjection()?.type !== "globe" && Boolean(map.getSource(TERRAIN_SOURCE)) && !isSoftwareRendered(map);
+  const has = Boolean(map.getTerrain());
+  if (want && !has) map.setTerrain({ source: TERRAIN_SOURCE, exaggeration: TERRAIN_EXAGGERATION });
+  else if (!want && has) map.setTerrain(null);
 }

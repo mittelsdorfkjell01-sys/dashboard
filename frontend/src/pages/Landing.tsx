@@ -38,46 +38,7 @@ function isoWeek(date: Date): number {
 
 const SearchBar = lazy(() => import("../components/SearchBar"));
 const SearchPanel = lazy(() => import("../components/search/SearchPanel"));
-const PublicMap = lazy(() => import("../public-map/PublicMap"));
 
-/**
- * The site's one map, embedded on the landing page (2026-12-02): all spots,
- * Spots only and without the mode switch since 2026-12-06 (before Spots /
- * Wind / Wellen). MapLibre and its tiles are heavy, so the map
- * only mounts once its frame comes near the viewport; until then the frame
- * holds its height, so nothing below jumps.
- */
-function LandingMap({ title }: { title: string }) {
-  const frameRef = useRef<HTMLDivElement | null>(null);
-  const [near, setNear] = useState(false);
-  useEffect(() => {
-    const frame = frameRef.current;
-    if (!frame || near) return;
-    if (!("IntersectionObserver" in window)) { setNear(true); return; }
-    const observer = new IntersectionObserver((entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) { setNear(true); observer.disconnect(); }
-    }, { rootMargin: "400px 0px" });
-    observer.observe(frame);
-    return () => observer.disconnect();
-  }, [near]);
-  return (
-    <section className="mx-auto w-full max-w-page px-4 pt-12 sm:px-8" aria-label={title}>
-      <h2 className="text-lead font-semibold text-ink">{title}</h2>
-      <div
-        ref={frameRef}
-        className="relative mt-6 h-[440px] overflow-hidden rounded-card border border-line sm:h-[560px]"
-      >
-        {near ? (
-          <Suspense fallback={<div className="h-full w-full animate-pulse bg-band" />}>
-            <PublicMap embedded={{ spotsOnly: true }} />
-          </Suspense>
-        ) : (
-          <div className="h-full w-full bg-band" />
-        )}
-      </div>
-    </section>
-  );
-}
 type LandingPageItem = number | "leading-gap" | "trailing-gap";
 
 function landingPageItems(current: number, total: number): LandingPageItem[] {
@@ -372,8 +333,6 @@ export default function Landing() {
           )}
         </div>
 
-        <LandingMap title={t("recommendations.map")} />
-
         <div className="mx-auto max-w-page px-4 pb-16 pt-12 sm:px-8">
           <h2
             ref={spotListHeadingRef}
@@ -461,16 +420,10 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* Mobile: floating map access, bottom-centre — mirrors the results page's
-          "Karte" pill instead of a fixed icon in the topspots row header. Its
-          semantic page colours follow the surrounding background in both
-          themes; elevation keeps the control distinct from the content.
-          It appears once the hero search has docked into the header: over
-          the hero the search is the one entry, and the pill used to sit on
-          the "Aktuelle Topspots" heading at the fold (review F5, 2026-12-05). */}
-      {heroSearchDocked && (
-        <MapPill to={spotMapHref()} state={{ from }} className="text-ink lg:hidden" />
-      )}
+      {/* The floating "Karte" pill, bottom-centre, always — on phones and
+          desktop alike, as on the spot page (2026-12-22: the map embedded
+          further down the page is gone, so this is the one way in). */}
+      <MapPill to={spotMapHref()} state={{ from }} className="text-ink" />
 
       <Footer />
     </div>
