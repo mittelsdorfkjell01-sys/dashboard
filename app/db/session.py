@@ -24,7 +24,7 @@ _engine_kwargs: dict = {
 _running_on_vercel = os.environ.get("VERCEL") == "1"
 if settings.db_serverless or _running_on_vercel:
     _engine_kwargs = {"future": True, "connect_args": {"prepare_threshold": None}}
-    if settings.db_serverless_pool_size == 0:
+    if settings.serverless_pool_size == 0:
         _engine_kwargs["poolclass"] = NullPool
     else:
         # Bound open database clients per warm serverless instance. Deployment
@@ -32,7 +32,7 @@ if settings.db_serverless or _running_on_vercel:
         # connection pooling across instances.
         _engine_kwargs.update(
             pool_pre_ping=True,
-            pool_size=settings.db_serverless_pool_size,
+            pool_size=settings.serverless_pool_size,
             max_overflow=0,
             pool_timeout=settings.db_pool_timeout_seconds,
             pool_recycle=min(settings.db_pool_recycle_seconds, 300),
