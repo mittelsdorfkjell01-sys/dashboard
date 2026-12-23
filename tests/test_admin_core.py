@@ -75,6 +75,22 @@ def test_climatology_ready_requires_persisted_weeks():
 
 # --- full checklist --------------------------------------------------------
 
+def test_checklist_uses_precomputed_climatology_flag():
+    """List callers pass the flag from SQL; the record itself is never read."""
+
+    class NoClimatology(SimpleNamespace):
+        @property
+        def climatology(self):  # pragma: no cover - must not be touched
+            raise AssertionError("climatology record loaded per spot")
+
+    base = _spot()
+    spot = NoClimatology(**{k: v for k, v in vars(base).items() if k != "climatology"})
+    ok = build_checklist(spot, REQUIRED_FIELDS_V1, climatology_ok=True)
+    missing = build_checklist(spot, REQUIRED_FIELDS_V1, climatology_ok=False)
+    assert "climatology" not in ok["gaps"]
+    assert "climatology" in missing["gaps"]
+
+
 def test_checklist_not_ready_lists_gaps():
     spot = _spot(editorial={"description": "x", "usable_wind_directions": {"min": 0, "max": 45}})
     r = build_checklist(spot, REQUIRED_FIELDS_V1, job_status=None)

@@ -131,9 +131,18 @@ def _variant_checklist(spot: Any) -> list[dict]:
 
 
 def build_checklist(
-    spot: Any, required_fields: list[dict], *, job_status: str | None = None
+    spot: Any,
+    required_fields: list[dict],
+    *,
+    job_status: str | None = None,
+    climatology_ok: bool | None = None,
 ) -> dict:
-    """Pure readiness check → ``{ready, checklist, gaps}``."""
+    """Pure readiness check → ``{ready, checklist, gaps}``.
+
+    ``climatology_ok`` lets list callers pass a value they computed in SQL for
+    the whole page. Without it the check reads ``spot.climatology``, which
+    loads the ~85 KB record: one query per spot when done for a list.
+    """
     sports = list(getattr(spot, "sports", None) or [])
     items: list[dict] = []
 
@@ -154,7 +163,12 @@ def build_checklist(
 
     items.append({
         "field": "climatology", "severity": "required",
-        "ok": climatology_ready(spot, job_status), "na": False,
+        "ok": (
+            climatology_ok
+            if climatology_ok is not None
+            else climatology_ready(spot, job_status)
+        ),
+        "na": False,
     })
     items.append({
         "field": "image", "severity": "required",

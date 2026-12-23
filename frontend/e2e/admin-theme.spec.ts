@@ -1,5 +1,5 @@
-// The admin back office ships two themes (light by default, dark on the top-bar
-// toggle). admin-workflow.spec.ts only ever exercises the default one, so a
+// The admin back office ships two themes (light by default, dark on the sidebar
+// switch). admin-workflow.spec.ts only ever exercises the default one, so a
 // token that is legible on white but not on the dark canvas — or the other way
 // round — would ship unnoticed. This spec pins both.
 
@@ -79,21 +79,30 @@ for (const theme of ["light", "dark"] as const) {
   });
 }
 
-test("the top-bar toggle switches the theme and remembers it", async ({ page }) => {
+test("the sidebar switch toggles the theme and remembers it", async ({ page }) => {
   await mockAdmin(page);
   await page.goto("/admin");
 
-  // Light is the default for a browser that has never touched the toggle.
+  // Light is the default for a browser that has never touched the switch.
   await expect(page.locator("body")).toHaveAttribute("data-admin-theme", "light");
 
-  await page.getByRole("button", { name: "Zu dunklem Design wechseln" }).click();
+  // The switch sits at the foot of the sidebar; the top bar keeps only the
+  // notifications and the signed-in user.
+  const header = page.locator("header");
+  await expect(header.getByRole("button", { name: "Abmelden" })).toHaveCount(0);
+  await expect(header.getByRole("switch")).toHaveCount(0);
+
+  const sidebarSwitch = page.locator("aside").getByRole("switch", { name: "Dark Mode" });
+  await expect(sidebarSwitch).toHaveAttribute("aria-checked", "false");
+  await sidebarSwitch.click();
   await expect(page.locator("body")).toHaveAttribute("data-admin-theme", "dark");
+  await expect(sidebarSwitch).toHaveAttribute("aria-checked", "true");
 
   // The choice survives a reload.
   await page.reload();
   await expect(page.locator("body")).toHaveAttribute("data-admin-theme", "dark");
 
-  await page.getByRole("button", { name: "Zu hellem Design wechseln" }).click();
+  await page.locator("aside").getByRole("switch", { name: "Dark Mode" }).click();
   await expect(page.locator("body")).toHaveAttribute("data-admin-theme", "light");
 });
 

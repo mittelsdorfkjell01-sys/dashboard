@@ -120,3 +120,46 @@ def test_dashboard_requires_auth(anon_client):
 def test_curator_may_read_dashboard(curator_client):
     # curators keep read access to the operator surface (not user mgmt)
     assert curator_client.get("/admin/overview").status_code == 200
+
+
+def test_list_spots_reads_climatology_readiness_in_one_query(db):
+    """The admin list (Hero tab, spot table) must not load every spot's ~85 KB
+    climatology record: that N+1 held the instance's only DB connection for
+    seconds and made saves queue into the client timeout."""
+    from sqlalchemy import event, select
+
+    from app.admin.dashboard import list_spots, ranked_spots
+    from app.admin.readiness import climatology_ready
+    from app.models import Spot
+
+    spots = db.scalars(select(Spot).order_by(Spot.name)).all()
+    assert len(spots) >= 3
+    # One spot per shape the rule has to tell apart; flushed, rolled back below.
+    spots[0].climatology = {"weeks": [{"week": 1}]}
+    spots[1].climatology = {"weeks": []}
+    spots[2].climatology = {"source": "era5"}
+    db.flush()
+    expected = {s.id: climatology_ready(s, None) for s in spots}
+    db.expire_all()
+
+    statements: list[str] = []
+
+    def count(_conn, _cursor, statement, *_args):
+        statements.append(statement)
+
+    engine = db.get_bind()
+    event.listen(engine, "before_cursor_execute", count)
+    try:
+        rows, _total, readiness = list_spots(db, limit=500)
+        ranked = ranked_spots(db, limit=None)
+    finally:
+        event.remove(engine, "before_cursor_execute", count)
+        db.rollback()
+
+    assert not [s for s in statements if "FROM spot_climatology" in s and "data_md5" in s]
+    assert len(statements) <= 20, len(statements)
+    for spot in rows:
+        assert ("climatology" not in readiness[spot.id]["gaps"]) is expected[spot.id]
+    by_id = {row["id"]: row for row in ranked}
+    for spot_id, ready in expected.items():
+        assert ("climatology" not in by_id[str(spot_id)]["gaps"]) is ready

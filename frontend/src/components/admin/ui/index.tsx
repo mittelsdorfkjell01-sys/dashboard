@@ -404,6 +404,36 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
   );
 }
 
+/** Labelled light/dark switch for the sidebar footer. The icon-only
+ *  ThemeToggle stays for screens without a sidebar (login). */
+export function ThemeSwitch({ className = "" }: { className?: string }) {
+  const { theme, toggleTheme } = useAdminTheme();
+  const dark = theme === "dark";
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={dark}
+      onClick={toggleTheme}
+      className={`flex w-full items-center justify-between gap-3 rounded-md py-1 text-label text-admin-fg2 transition-colors hover:text-admin-fg ${className}`}
+    >
+      Dark Mode
+      <span
+        aria-hidden="true"
+        className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border transition-colors ${
+          dark ? "border-admin-primary bg-admin-primary" : "border-admin-border-strong bg-admin-hover"
+        }`}
+      >
+        <span
+          className={`absolute left-0.5 h-3.5 w-3.5 rounded-full transition-transform duration-150 ${
+            dark ? "translate-x-4 bg-admin-primary-fg" : "translate-x-0 bg-admin-fg2"
+          }`}
+        />
+      </span>
+    </button>
+  );
+}
+
 /* ------------------------------------------------------------------------- */
 /* Badge / status — small indicator dot + text. Color is never the only cue: */
 /* the label always carries the meaning.                                     */

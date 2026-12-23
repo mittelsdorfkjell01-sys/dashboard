@@ -81,6 +81,17 @@ test("FES-Review-Queue erklärt den privaten Anker-Schritt", async ({ page }) =>
 
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   expect(overflow).toBeLessThanOrEqual(1);
+  // The dialog fades in. Axe measures the colour actually painted, so a check
+  // mid-fade reads the muted text as lighter than it is (#7b7b82 for #67676f,
+  // seen on a loaded CI runner). Let every finite animation settle first.
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((animation) => animation.effect?.getComputedTiming().endTime !== Infinity)
+        .map((animation) => animation.finished),
+    ),
+  );
   const axe = await new AxeBuilder({ page }).analyze();
   expect(axe.violations.filter((item) => ["serious", "critical"].includes(item.impact ?? ""))).toEqual([]);
 });

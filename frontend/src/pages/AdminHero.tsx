@@ -41,10 +41,10 @@ export default function AdminHero() {
   const [savingIds, setSavingIds] = useState<Set<string>>(() => new Set());
 
   const load = useCallback(async () => {
-    setError(null);
     try {
       const result = await getAdminSpots({ limit: 500, sort: "name" });
       setSpots(result.items.filter((spot) => spot.image?.url));
+      setError(null);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : "Laden fehlgeschlagen.");
     } finally {
@@ -63,6 +63,7 @@ export default function AdminHero() {
 
   const toggleReel = async (spot: HeroSpot, next: boolean) => {
     const previous = Boolean(spot.image?.hero_reel);
+    setError(null);
     setSavingIds((ids) => new Set(ids).add(spot.id));
     setSpots((list) => list.map((item) => item.id === spot.id
       ? { ...item, image: item.image ? { ...item.image, hero_reel: next } : item.image }
@@ -125,8 +126,10 @@ export default function AdminHero() {
         </div>
       )}
 
+      {/* A failed save or background refresh keeps the grid: the tiles already
+          on screen stay usable and the message sits above them. */}
       {error && !loading && (
-        <div role="alert" className="rounded-lg border border-admin-danger-border bg-admin-danger-bg px-4 py-3 text-label text-admin-danger">
+        <div role="alert" className="mb-4 rounded-lg border border-admin-danger-border bg-admin-danger-bg px-4 py-3 text-label text-admin-danger">
           {error}
         </div>
       )}
@@ -137,7 +140,7 @@ export default function AdminHero() {
         </div>
       )}
 
-      {!loading && !error && ordered.length > 0 && (
+      {!loading && ordered.length > 0 && (
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
           {ordered.map((spot) => {
             const on = Boolean(spot.image?.hero_reel);
