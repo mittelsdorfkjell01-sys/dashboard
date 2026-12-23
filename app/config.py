@@ -230,8 +230,19 @@ class Settings(BaseSettings):
     # Serverless functions reuse their process between requests. A very small
     # per-instance pool avoids a fresh TCP/TLS+Postgres handshake on every read;
     # set the size to zero to use NullPool and rely only on a server-side pooler.
+    # Unset = 3 for the admin deployment, 1 for the public one (see
+    # serverless_pool_size): Vercel Fluid runs concurrent requests on one
+    # instance, and the back office polls every 2 s, so a single connection
+    # let one slow list queue a save into the client timeout (2026-12-23).
     db_serverless: bool = False
-    db_serverless_pool_size: int = Field(default=1, ge=0, le=5)
+    db_serverless_pool_size: int | None = Field(default=None, ge=0, le=5)
+    @property
+    def serverless_pool_size(self) -> int:
+        """Per-instance DB connections on serverless hosts."""
+        if self.db_serverless_pool_size is not None:
+            return self.db_serverless_pool_size
+        return 3 if self.enable_admin_api else 1
+
     # Bounded SQLAlchemy pool for the persistent VPS process.
     db_pool_size: int = Field(default=10, ge=1, le=50)
     db_max_overflow: int = Field(default=10, ge=0, le=50)
