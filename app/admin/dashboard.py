@@ -11,11 +11,12 @@ import logging
 import uuid
 from typing import Any
 
-from sqlalchemy import func, or_, select
-from sqlalchemy.orm import Session, defer
+from sqlalchemy import func, or_, select, text
+from sqlalchemy.orm import Session, defer, selectinload
 
 from app.admin.readiness import build_checklist
 from app.models import Era5Job, Region, RequiredField, Spot, SpotAudit
+from app.models.spot_climatology import SpotClimatology
 from app.names import normalize_name
 
 logger = logging.getLogger(__name__)
@@ -61,9 +62,10 @@ def list_spots(
     media: str | None = None,
 ) -> tuple[list[Spot], int, dict[uuid.UUID, dict]]:
     """Filtered, sorted spot page plus readiness from the canonical rules."""
+    # The summary rows name the region; load them in one batch, not per row.
     base = _spot_filters(
-        select(Spot), status=status, region_id=region_id, sport=sport, q=q,
-        exclude_status=exclude_status,
+        select(Spot).options(selectinload(Spot.region)), status=status,
+        region_id=region_id, sport=sport, q=q, exclude_status=exclude_status,
     )
     ordered = base.order_by(_SORTS.get(sort, Spot.name.asc()))
 
@@ -164,6 +166,24 @@ def _latest_job_status_map(
     return {sid: status for sid, status in db.execute(stmt).all()}
 
 
+# Same rule as readiness.climatology_ready ("weeks" is set and not empty), run
+# in SQL so a list never loads the ~85 KB record of every spot.
+_CLIMATOLOGY_HAS_WEEKS = text(
+    "jsonb_typeof(spot_climatology.data -> 'weeks') IN ('array', 'object') "
+    "AND spot_climatology.data -> 'weeks' NOT IN ('[]'::jsonb, '{}'::jsonb)"
+)
+
+
+def _climatology_ready_ids(db: Session, spot_ids: list | None = None) -> set:
+    """Ids of spots whose stored climatology has weeks, in one query."""
+    stmt = select(SpotClimatology.spot_id).where(_CLIMATOLOGY_HAS_WEEKS)
+    if spot_ids is not None:
+        if not spot_ids:
+            return set()
+        stmt = stmt.where(SpotClimatology.spot_id.in_(spot_ids))
+    return set(db.scalars(stmt).all())
+
+
 def _required_rules(db: Session) -> list[dict]:
     return [
         {"entity": r.entity, "field": r.field, "applies_when": r.applies_when,
@@ -178,13 +198,16 @@ def not_live_gaps(db: Session, *, limit: int = 50) -> list[dict[str, Any]]:
     """Non-published spots that are not yet ready, with their missing fields."""
     rules = _required_rules(db)
     jobs = _latest_job_status_map(db)
+    climate_ok = _climatology_ready_ids(db)
     spots = db.scalars(
         select(Spot).where(Spot.status != "published").order_by(Spot.updated_at.desc())
     ).all()
     out: list[dict[str, Any]] = []
     for s in spots:
         try:
-            result = build_checklist(s, rules, job_status=jobs.get(s.id))
+            result = build_checklist(
+                s, rules, job_status=jobs.get(s.id), climatology_ok=s.id in climate_ok
+            )
         except Exception:
             logger.exception("not_live_gaps: skipping spot %s", getattr(s, "id", None))
             continue
@@ -213,6 +236,7 @@ def draft_spots(db: Session, *, limit: int = 100) -> list[dict[str, Any]]:
     straight into the editor to complete it later."""
     rules = _required_rules(db)
     jobs = _latest_job_status_map(db)
+    climate_ok = _climatology_ready_ids(db)
     spots = db.scalars(
         select(Spot)
         .where(Spot.status == "draft")
@@ -222,7 +246,9 @@ def draft_spots(db: Session, *, limit: int = 100) -> list[dict[str, Any]]:
     out: list[dict[str, Any]] = []
     for s in spots:
         try:
-            result = build_checklist(s, rules, job_status=jobs.get(s.id))
+            result = build_checklist(
+                s, rules, job_status=jobs.get(s.id), climatology_ok=s.id in climate_ok
+            )
         except Exception:
             logger.exception("draft_spots: skipping spot %s", getattr(s, "id", None))
             continue
@@ -307,13 +333,16 @@ def ranked_spots(db: Session, *, limit: int | None = 500) -> list[dict[str, Any]
 
     rules = _required_rules(db)
     jobs = _latest_job_status_map(db)
+    climate_ok = _climatology_ready_ids(db)
     spots = db.scalars(select(Spot).order_by(Spot.name)).all()
     out: list[dict[str, Any]] = []
     for s in spots:
         # One spot with malformed data (bad facilities/image shape) must never
         # 500 the whole Übersicht — skip and log it so the rest still loads.
         try:
-            result = build_checklist(s, rules, job_status=jobs.get(s.id))
+            result = build_checklist(
+                s, rules, job_status=jobs.get(s.id), climatology_ok=s.id in climate_ok
+            )
             gaps = result["gaps"]
             out.append(
                 {
@@ -371,9 +400,14 @@ def map_spots(
 def readiness_for_spots(db: Session, spots: list[Spot]) -> dict[uuid.UUID, dict]:
     """Batch readiness without per-spot queries; always delegates to build_checklist."""
     rules = _required_rules(db)
-    jobs = _latest_job_status_map(db, [spot.id for spot in spots])
+    ids = [spot.id for spot in spots]
+    jobs = _latest_job_status_map(db, ids)
+    climate_ok = _climatology_ready_ids(db, ids)
     return {
-        spot.id: build_checklist(spot, rules, job_status=jobs.get(spot.id))
+        spot.id: build_checklist(
+            spot, rules, job_status=jobs.get(spot.id),
+            climatology_ok=spot.id in climate_ok,
+        )
         for spot in spots
     }
 

@@ -1,4 +1,4 @@
-// Compact provider-budget readout for the admin header.
+// Compact provider-budget readout for the admin sidebar footer.
 //
 // Unsplash's demo tier is 50 requests/hour and there is no in-app warning
 // besides this — an operator who burns through it mid-session otherwise only
@@ -7,6 +7,7 @@
 
 import { useEffect, useState } from "react";
 import { getMediaProviders, type MediaProviderStatus } from "../../lib/api";
+import { PROVIDER_LABEL } from "../../lib/mediaPicker";
 
 const POLL_MS = 5 * 60 * 1000;
 
@@ -44,14 +45,18 @@ export default function MediaBudgetIndicator() {
       ? "text-admin-danger"
       : ratio >= 0.8
         ? "text-admin-warning"
-        : "text-admin-muted";
+        : "text-admin-fg2";
+  const label = PROVIDER_LABEL[tightest.provider] ?? tightest.provider;
 
   return (
-    <span
-      title={`${tightest.provider}: ${tightest.budget.used}/${tightest.budget.limit} Anfragen diese Stunde`}
-      className={`hidden items-center gap-1 text-caption font-medium sm:flex ${tone}`}
+    <p
+      title={`${label}: ${tightest.budget.used} von ${tightest.budget.limit} Anfragen in dieser Stunde`}
+      className="flex items-center justify-between gap-3 py-1 text-label text-admin-fg2"
     >
-      {tightest.provider} {tightest.budget.used}/{tightest.budget.limit}/h
-    </span>
+      <span>{label} pro Stunde</span>
+      <span className={`font-medium tabular-nums ${tone}`}>
+        {tightest.budget.used}/{tightest.budget.limit}
+      </span>
+    </p>
   );
 }

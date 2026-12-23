@@ -1,7 +1,8 @@
-// Admin back-office chrome: a sidebar nav + a top bar with the theme toggle,
-// the signed-in user and logout. Child routes render into <Outlet />. Styled to
-// the independent admin design system (monochrome tokens, light + dark); the
-// navigation structure, routes and behaviour are unchanged.
+// Admin back-office chrome: a sidebar nav + a top bar with the notifications
+// and the signed-in user (name + role). The dark-mode switch, the image-source
+// budget and logout sit at the foot of the sidebar (or of the mobile menu).
+// Child routes render into <Outlet />. Styled to the independent admin design
+// system (monochrome tokens, light + dark).
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
@@ -9,7 +10,7 @@ import { useAuth } from "../lib/auth";
 import { roleLabel } from "../lib/labels";
 import type { AdminRole } from "../lib/api";
 import { Wordmark } from "./ui";
-import { Button, ThemeToggle } from "./admin/ui";
+import { ThemeSwitch } from "./admin/ui";
 import NotificationBell from "./admin/NotificationBell";
 import MediaBudgetIndicator from "./admin/MediaBudgetIndicator";
 
@@ -229,7 +230,7 @@ export default function AdminShell() {
             <Wordmark size="sm" tag={user ? roleLabel(user.role) : undefined} />
           </Link>
 
-          <nav className="mt-5 flex min-h-0 flex-1 flex-col gap-8 overflow-y-auto">
+          <nav className="mt-5 flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto">
             {GROUPS.map((group) => {
               const groupItems = items.filter((item) => item.group === group);
               if (groupItems.length === 0) return null;
@@ -253,8 +254,19 @@ export default function AdminShell() {
             })}
           </nav>
 
-          <div className="mt-4 border-t border-admin-border px-2.5 pt-3">
-            <p className="text-caption text-admin-muted">surfwind data · Back office</p>
+          <div className="mt-4 flex flex-col gap-1 border-t border-admin-border px-2.5 pt-3">
+            <MediaBudgetIndicator />
+            <ThemeSwitch />
+            {user && (
+              <button
+                type="button"
+                onClick={onLogout}
+                className="py-1 text-left text-label text-admin-fg2 transition-colors hover:text-admin-fg"
+              >
+                Abmelden
+              </button>
+            )}
+            <p className="mt-1 text-caption text-admin-muted">surfwind data · Back office</p>
           </div>
         </aside>
 
@@ -272,9 +284,7 @@ export default function AdminShell() {
                 {activeItem?.label}
               </p>
               <div className="flex items-center gap-2 sm:gap-3">
-                <MediaBudgetIndicator />
                 <NotificationBell />
-                <ThemeToggle />
                 {user && (
                   <>
                     <div className="mx-0.5 hidden h-5 w-px bg-admin-border lg:block" />
@@ -291,9 +301,6 @@ export default function AdminShell() {
                         {roleLabel(user.role)}
                       </span>
                     </span>
-                    <Button variant="secondary" onClick={onLogout} className="hidden lg:inline-flex">
-                      Abmelden
-                    </Button>
                   </>
                 )}
                 <div ref={mobileMenuRef} className="lg:hidden">
@@ -347,15 +354,26 @@ export default function AdminShell() {
                 );
               })}
             </nav>
-            {user && (
-              <div className="flex items-center gap-3 border-t border-admin-border p-3">
-                <div className="min-w-0 flex-1">
+            {/* Same footer as the desktop sidebar: budget, dark mode, logout. */}
+            <div className="flex flex-col gap-1 border-t border-admin-border px-5 py-3">
+              {user && (
+                <div className="mb-1 min-w-0">
                   <p className="truncate text-sm font-medium text-admin-fg">{user.display_name}</p>
                   <p className="text-caption text-admin-muted">{roleLabel(user.role)}</p>
                 </div>
-                <Button variant="secondary" onClick={onLogout}>Abmelden</Button>
-              </div>
-            )}
+              )}
+              <MediaBudgetIndicator />
+              <ThemeSwitch className="min-h-11" />
+              {user && (
+                <button
+                  type="button"
+                  onClick={onLogout}
+                  className="min-h-11 text-left text-sm font-medium text-admin-fg2 transition-colors hover:text-admin-fg"
+                >
+                  Abmelden
+                </button>
+              )}
+            </div>
           </div>
           )}
 
