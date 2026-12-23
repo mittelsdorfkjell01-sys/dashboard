@@ -141,17 +141,19 @@ test("a tap on a group of spots flies in close, like a tap on one spot", async (
   await expect.poll(() => Number(new URL(page.url()).searchParams.get("z"))).toBeLessThanOrEqual(12);
 });
 
-test("on the wind map a spot puts \"Zum Spot\" (Daten) into the tile, and a tap on an hour moves the clock", async ({ page }) => {
+test("on the wind map a spot puts \"Zum Spot\" (Daten) into the strip, and a tap on an hour moves the clock", async ({ page }) => {
   await open(page, "mode=wind&lat=54&lon=10&z=9");
   await tapSpotA(page);
   await expect(page.locator(".swd-pm-bar")).toHaveCount(0);
-  // With a forecast the tile is the small meteogram (2026-11-25, variant A).
+  // H06 (2026-12-22): one bar per hour in a strip along the bottom edge.
   const tile = page.getByRole("region", { name: "Vorhersage und Zeit" });
   await expect(tile.getByRole("link", { name: /Zum Spot/ })).toHaveAttribute("href", /daten/);
-  const before = await tile.locator(".swd-pm-tile-head p").innerText();
-  const chosen = (await tile.locator(".swd-pm-meteo-sel").boundingBox())!;
-  await page.mouse.click(chosen.x + chosen.width / 2 + 3 * 30, chosen.y + 30);
-  await expect(tile.locator(".swd-pm-tile-head p")).not.toHaveText(before);
+  await expect(tile.locator(".swd-pm-tile-bar").first()).toBeVisible();
+  const status = tile.locator(".swd-pm-tile-head [role=status]");
+  const before = await status.innerText();
+  const band = (await tile.locator(".swd-pm-strip-band").boundingBox())!;
+  await page.mouse.click(band.x + band.width / 2 + 4 * band.width, band.y + 40);
+  await expect(status).not.toHaveText(before);
   await shot(page, "wind-spot");
 });
 
@@ -223,27 +225,30 @@ test("a tap on the wind or wave map opens that point's forecast in the time stri
   await shot(page, "waves-point");
 });
 
-test("in the forecast tile a mouse drag picks the hour and the wheel only pages", async ({ page }, testInfo) => {
+test("in the forecast strip a mouse drag and the wheel move the clock", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name.includes("mobile"), "mouse only; touch taps and pans natively");
   await open(page, "mode=wind&lat=54&lon=5&z=8", true);
   await page.mouse.click(400, 300);
   const tile = page.getByRole("region", { name: "Vorhersage und Zeit" });
-  const strip = tile.locator(".swd-pm-meteo");
-  const head = tile.locator(".swd-pm-tile-head p");
-  const chosen = (await tile.locator(".swd-pm-meteo-sel").boundingBox())!;
-  const y = chosen.y + 30;
-  const before = await head.innerText();
-  await page.mouse.move(chosen.x + chosen.width / 2, y);
+  await expect(tile.locator(".swd-pm-tile-bar").first()).toBeVisible();
+  const strip = tile.getByRole("slider", { name: "Stunde wählen" });
+  const status = tile.locator(".swd-pm-tile-head [role=status]");
+  const band = (await tile.locator(".swd-pm-strip-band").boundingBox())!;
+  const y = band.y + 40;
+  const before = await status.innerText();
+  // Dragging the strip to the left brings later hours under the band.
+  await page.mouse.move(band.x + 300, y);
   await page.mouse.down();
-  await page.mouse.move(chosen.x + chosen.width / 2 + 4 * 30, y, { steps: 8 });
+  await page.mouse.move(band.x + 300 - 4 * band.width, y, { steps: 8 });
   await page.mouse.up();
-  await expect(head).not.toHaveText(before);
-  // The wheel pages through the hours without touching the clock.
-  const picked = await head.innerText();
+  await expect(status).not.toHaveText(before);
+  // The strip IS the clock: the wheel moves it, and the time with it.
+  const dragged = await status.innerText();
   const start = await strip.evaluate((element) => element.scrollLeft);
+  await strip.hover();
   await page.mouse.wheel(0, 120);
   await expect.poll(() => strip.evaluate((element) => element.scrollLeft)).toBeGreaterThan(start + 60);
-  await expect(head).toHaveText(picked);
+  await expect(status).not.toHaveText(dragged);
 });
 
 test("Ebenen switches Karte and Luftbild and turns either into a globe", async ({ page }) => {
@@ -273,27 +278,26 @@ test("Ebenen switches Karte and Luftbild and turns either into a globe", async (
   expect(errors).toEqual([]);
 });
 
-// 2026-11-28: the forecast tile is minimal — no coordinates, no spelled-out
-// reading; the time sits under the columns; "Jetzt" always jumps back.
-test("the forecast tile shows no coordinates or reading line and Jetzt jumps back to now", async ({ page }) => {
+// 2026-11-28: the forecast strip is minimal — no coordinates, no spelled-out
+// reading. Since H06 (2026-12-22) "Jetzt" shows only once the clock has left
+// the current hour, and jumps back.
+test("the forecast strip shows no coordinates and Jetzt appears away from now and jumps back", async ({ page }) => {
   await open(page, "mode=wind&lat=54&lon=5&z=8", true);
   await page.mouse.click(400, 300);
   const tile = page.getByRole("region", { name: "Vorhersage und Zeit" });
   await expect(tile.locator(".swd-pm-tile-bar").first()).toBeVisible();
   await expect(tile).not.toContainText("° N");
-  await expect(tile.locator(".swd-pm-tile-read")).toHaveCount(0);
   const now = tile.getByRole("button", { name: "Jetzt" });
-  await expect(now).toHaveAttribute("aria-pressed", "true");
+  await expect(now).toHaveCount(0);
   const status = tile.locator(".swd-pm-tile-head [role=status]");
   const atNow = await status.innerText();
-  await page.keyboard.press("Tab");
-  await tile.locator(".swd-pm-meteo").focus();
-  for (let step = 0; step < 5; step += 1) await page.keyboard.press("ArrowRight");
+  await tile.getByRole("slider", { name: "Stunde wählen" }).focus();
+  for (let step = 0; step < 2; step += 1) await page.keyboard.press("ArrowRight");
   await expect(status).not.toHaveText(atNow);
-  await expect(now).toHaveAttribute("aria-pressed", "false");
+  await expect(now).toBeVisible();
   await now.click();
   await expect(status).toHaveText(atNow);
-  await expect(now).toHaveAttribute("aria-pressed", "true");
+  await expect(now).toHaveCount(0);
 });
 
 // A spot's Daten tab opens Wind and Wellen only. `only=spots` (what landing
@@ -329,4 +333,25 @@ test("the water mask map exists only once the wave map has been opened", async (
   await page.getByRole("button", { name: "Spots", exact: true }).click();
   await page.getByRole("button", { name: "Wellen", exact: true }).click();
   await expect(mask).toHaveCount(1);
+});
+
+// N05 "Gelände 3D" (2026-12-22): a tapped spot is shown close to the beach and
+// tilted over the terrain; zoomed back out the view straightens itself.
+// CI draws WebGL in software (SwiftShader), where the view tilts but stays
+// off the terrain mesh (syncTerrain, 2026-12-23): with it every frame took
+// up to a second and the page froze. On Spots, the cheapest map, for the rest.
+test("a tapped spot tilts the view over the terrain, zooming out straightens it", async ({ page }) => {
+  const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
+  const ground = page.locator(".swd-pm-ground");
+  await expect(ground).not.toHaveAttribute("data-tilted", "true");
+  await tapSpotA(page);
+  await expect(ground).toHaveAttribute("data-tilted", "true", { timeout: 20_000 });
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get("z")), { timeout: 20_000 }).toBeGreaterThanOrEqual(13);
+  const zoomOut = page.getByRole("button", { name: "Verkleinern" });
+  for (let step = 0; step < 4; step += 1) {
+    await zoomOut.click();
+    await page.waitForTimeout(450);
+  }
+  await expect(ground).not.toHaveAttribute("data-tilted", "true", { timeout: 20_000 });
+  expect(errors).toEqual([]);
 });

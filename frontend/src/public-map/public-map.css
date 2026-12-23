@@ -25,6 +25,17 @@
   --pm-glass: rgb(255 255 255 / 86%);
   --pm-tick: #CFC8BE;
   --pm-gap: calc(12px + env(safe-area-inset-bottom, 0px));
+  /* The site theme's panel tokens, captured here: the island re-declares the
+     --sw-* tokens dark for itself, and docked onto the forecast strip it
+     takes these back. */
+  --pm-c-surface: var(--sw-surface);
+  --pm-c-ink: var(--sw-ink);
+  --pm-c-soft: var(--sw-ink-soft);
+  --pm-c-muted: var(--sw-muted);
+  --pm-c-line: var(--sw-line);
+  --pm-c-band: var(--sw-band);
+  --pm-c-accent: var(--sw-accent);
+  --pm-c-teal: var(--sw-teal);
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -213,58 +224,6 @@
 .swd-pm-icon-gap { display: inline-block; width: 14px; flex: none; }
 @keyframes swd-pm-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
-/* The forecast tile: the strip IS the clock. With a place selected
-   (2026-11-21, simplified) the forecast sits in the strip's own hour columns
-   — wind bar + value + direction, wave height + direction — instead of a
-   meteogram above it. Opaque on purpose: micro figures over moving particles
-   would not stay readable through a translucent tile. */
-.swd-pm-tile-source { padding: 0 14px 8px; }
-.swd-pm-tile.has-forecast .swd-pm-tile-col { animation: swd-pm-rise 0.2s var(--sw-ease, ease); }
-/* Row key, pinned left: values scroll underneath behind a surface fade. */
-.swd-pm-tile-legend {
-  position: absolute;
-  top: 0;
-  bottom: 8px;
-  left: 0;
-  width: 34px;
-  pointer-events: none;
-  color: var(--sw-muted);
-  background: linear-gradient(90deg, var(--sw-surface) 60%, transparent);
-}
-.swd-pm-tile-legend svg { position: absolute; left: 9px; width: 14px; height: 14px; }
-.swd-pm-tile-legend-wind { top: 22px; }
-.swd-pm-tile-legend-wave { top: 76px; }
-/* Wave layout (2026-11-25): wave on top, then period, the wind last. */
-.swd-pm-tile-legend.is-wave .swd-pm-tile-legend-wave { top: 22px; }
-.swd-pm-tile-legend.is-wave .swd-pm-tile-legend-period { top: 76px; }
-.swd-pm-tile-legend.is-wave .swd-pm-tile-legend-wind { top: 98px; }
-.swd-pm-tile {
-  overflow: hidden;
-  border-radius: var(--sw-radius, 14px);
-  background: var(--sw-surface);
-  box-shadow: var(--sw-shadow-float);
-}
-.swd-pm-tile-head { display: flex; min-height: 44px; align-items: center; gap: 8px; padding: 4px 4px 0 14px; }
-.swd-pm-tile-spot { max-width: 40vw; margin-right: 6px; font-weight: 500; }
-.swd-pm-play { display: grid; flex: none; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: var(--sw-ink); color: var(--sw-surface); }
-.swd-pm-play:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 2px; }
-.swd-pm-tile-strip-wrap { position: relative; }
-.swd-pm-tile-strip { display: flex; overflow-x: auto; overscroll-behavior-x: contain; touch-action: pan-x; cursor: grab; padding-bottom: 8px; }
-.swd-pm-tile-strip.is-dragging { cursor: grabbing; user-select: none; }
-.swd-pm-tile-strip:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: -2px; }
-.swd-pm-tile-pad { flex: none; width: calc(50% - 15px); }
-.swd-pm-tile-col { position: relative; display: flex; flex: none; width: 30px; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-top: 2px; }
-.swd-pm-tile-col > .font-num { height: 13px; line-height: 13px; white-space: nowrap; }
-.swd-pm-tile-col.is-midnight { box-shadow: inset 1px 0 0 var(--sw-line); }
-.swd-pm-tile-col.is-now::after { content: ""; position: absolute; bottom: -5px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 999px; background: var(--sw-accent); }
-.swd-pm-tile-bars { position: relative; display: flex; width: 16px; height: 28px; align-items: flex-end; justify-content: center; }
-.swd-pm-tile-bar { position: relative; width: 16px; border-radius: 3px; }
-.swd-pm-tile-gust { position: absolute; bottom: 0; width: 16px; border-radius: 3px; opacity: 0.35; }
-.swd-pm-tile-dir { display: grid; height: 13px; place-items: center; }
-.swd-pm-tile-tick { width: 1px; height: 10px; margin-top: 2px; background: var(--pm-tick); }
-.swd-pm-tile-col.is-midnight .swd-pm-tile-tick { height: 16px; width: 1.5px; background: var(--sw-muted); }
-.swd-pm-tile-needle { position: absolute; top: 0; bottom: 6px; left: 50%; width: 2px; margin-left: -1px; border-radius: 2px; background: var(--sw-ink); opacity: 0.75; pointer-events: none; }
-
 @media (max-width: 350px) {
   .swd-pm-bar-link-text { display: none; }
 }
@@ -278,41 +237,162 @@
   .swd-pm *::after { animation: none !important; transition: none !important; }
 }
 
-/* Forecast tile as a meteogram (2026-11-25, variant A): row symbols pinned
-   left, one 30px column per hour, the chosen hour tinted. No needle — a tap
-   or a mouse drag picks the hour, swiping only pages. */
-/* "Jetzt" (2026-11-28): a quiet text button that always jumps to the current
-   hour; accent while the map shows now, muted once the clock has moved. */
-.swd-pm-now { min-height: 44px; padding: 0 2px; color: var(--sw-muted); }
-.swd-pm-now[aria-pressed="true"] { color: var(--sw-accent); }
-.swd-pm-now:hover { color: var(--sw-ink); }
-.swd-pm-meteo { cursor: default; padding-bottom: 6px; }
-.swd-pm-meteo-labels {
-  position: sticky;
-  left: 0;
-  z-index: 2;
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  width: 30px;
-  padding-top: 2px;
-  color: var(--sw-muted);
-  background: linear-gradient(90deg, var(--sw-surface) 75%, transparent);
+/* --- forecast strip (H04/H06, reworked 2026-12-22) ----------------------
+   On the wind and wave map the strip floats above the bottom edge with room
+   left and right, 168 px high, and the island is docked onto it: one shape
+   in the strip's colour, the island a tab with rounded-out corners ("Eine
+   Fläche", M1). On the spot map the island drops back to the bottom as the
+   dark pill. The strip IS the clock: the column under the fixed reading band
+   (a sixth in from the left) is the instant the map shows. Opaque on
+   purpose: figures over moving particles would not stay readable through a
+   translucent strip. */
+.swd-pm.has-tile .swd-pm-dock {
+  gap: 0;
+  width: calc(100% - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
 }
-.swd-pm-meteo-labels span { display: grid; place-items: center; margin-bottom: 2px; }
-.swd-pm-meteo-labels svg { width: 14px; height: 14px; }
-.swd-pm-meteo-cols { position: relative; display: flex; padding-right: 14px; cursor: pointer; }
-.swd-pm-meteo-cols .swd-pm-tile-col { justify-content: flex-start; }
-.swd-pm-meteo-cell { display: grid; place-items: end center; }
-.swd-pm-meteo-sel {
+@media (max-width: 639px) {
+  .swd-pm.has-tile .swd-pm-dock { width: calc(100% - 16px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)); }
+}
+.swd-pm-strip {
+  --pm-strip-surf: color-mix(in srgb, var(--sw-ink) 4.5%, transparent);
+  --pm-strip-band: color-mix(in srgb, var(--sw-ink) 7%, transparent);
+  --pm-strip-arrow: var(--sw-ink);
+  /* Waves in the Daten tab's slate (daten-theme.css --sw-data-swell). */
+  --pm-strip-sea: #4A6378;
+  position: relative;
+  overflow: hidden;
+  padding: 8px 0 4px;
+  border-radius: var(--sw-radius, 14px);
+  background: var(--sw-surface);
+  box-shadow: var(--sw-shadow-float);
+  animation: swd-pm-rise 0.2s var(--sw-ease, ease);
+}
+.swd-pm.is-dark .swd-pm-strip { --pm-strip-sea: #5C7488; }
+.swd-pm-strip-sea { fill: var(--pm-strip-sea); }
+
+/* The island docked onto the strip: the strip's colour and tokens, a tab
+   with square feet whose outer corners round out into the strip. */
+.swd-pm .swd-island.is-docked {
+  --island-ground: var(--pm-c-surface);
+  --sw-surface: var(--pm-c-surface);
+  --sw-ink: var(--pm-c-ink);
+  --sw-ink-soft: var(--pm-c-soft);
+  --sw-muted: var(--pm-c-muted);
+  --sw-line: var(--pm-c-line);
+  --sw-band: var(--pm-c-band);
+  --sw-accent: var(--pm-c-accent);
+  --sw-teal: var(--pm-c-teal);
+  z-index: 1;
+  margin-bottom: -1px;
+  color: var(--sw-ink);
+  color-scheme: inherit;
+}
+.swd-pm .swd-island.is-docked .swd-island-bar { border-radius: 26px 26px 0 0; box-shadow: 0 -12px 24px -18px rgb(0 0 0 / 45%); }
+.swd-pm .swd-island.is-docked .swd-island-bar::before,
+.swd-pm .swd-island.is-docked .swd-island-bar::after { content: ""; position: absolute; bottom: 0; width: 14px; height: 14px; pointer-events: none; }
+.swd-pm .swd-island.is-docked .swd-island-bar::before { left: -14px; background: radial-gradient(circle at 0 0, transparent 13.5px, var(--island-ground) 14px); }
+.swd-pm .swd-island.is-docked .swd-island-bar::after { right: -14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--island-ground) 14px); }
+.swd-pm .swd-island.is-docked .swd-island-btn { color: var(--sw-ink); }
+.swd-pm .swd-island.is-docked .swd-island-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--sw-ink) 8%, transparent); }
+.swd-pm .swd-island.is-docked .swd-island-seg { color: var(--sw-muted); }
+.swd-pm .swd-island.is-docked .swd-island-seg:not([aria-pressed="true"]):hover { color: var(--sw-ink); }
+.swd-pm .swd-island.is-docked .swd-island-seg[aria-pressed="true"] { color: var(--sw-surface); }
+.swd-pm .swd-island.is-docked .swd-island-pill { background: var(--sw-ink); }
+.swd-pm .swd-island.is-docked .swd-island-sep { background: var(--sw-line); }
+.swd-pm .swd-island.is-docked .swd-island-btn:focus-visible,
+.swd-pm .swd-island.is-docked .swd-island-seg:focus-visible,
+.swd-pm .swd-island.is-docked .swd-island-choice:focus-visible { outline-color: var(--sw-ink); }
+.swd-pm .swd-island.is-docked .swd-island-choice,
+.swd-pm .swd-island.is-docked .swd-island-body .swd-island-choice[aria-pressed="true"],
+.swd-pm .swd-island.is-docked .swd-island-body [aria-pressed="true"] { color: var(--sw-ink); }
+.swd-pm .swd-island.is-docked .swd-island-divider { background: var(--sw-line); }
+.swd-pm .swd-island.is-docked .swd-island-thumb { box-shadow: 0 0 0 1px var(--sw-line); }
+.swd-pm-strip-box { position: relative; }
+.swd-pm-strip-band { position: absolute; top: 22px; border-radius: 8px; background: var(--pm-strip-band); pointer-events: none; }
+.swd-pm-strip-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 26px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 26px), transparent 100%);
+}
+.swd-pm-strip-scroll.is-dragging { cursor: grabbing; user-select: none; }
+.swd-pm-strip-scroll:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: -2px; }
+.swd-pm-strip-svg { display: block; overflow: visible; }
+.swd-pm-strip-surf { fill: var(--pm-strip-surf); }
+.swd-pm-strip-dayhead { cursor: pointer; }
+.swd-pm-strip-dayhead text { font-family: inherit; }
+.swd-pm-strip-wd { font-weight: 600; fill: var(--sw-ink); color: var(--sw-ink); }
+.swd-pm-strip-dt { fill: var(--sw-muted); color: var(--sw-muted); }
+.swd-pm-strip-gust { font-weight: 700; fill: var(--sw-muted); }
+.swd-pm-strip-value { fill: var(--sw-ink); }
+.swd-pm-strip-arrow { stroke: var(--pm-strip-arrow); }
+.swd-pm-strip-hour { fill: var(--sw-muted); }
+.swd-pm-strip-hour.is-hidden { visibility: hidden; }
+.swd-pm-strip-tick { fill: var(--pm-tick); }
+.swd-pm-strip-tick.is-midnight { fill: var(--sw-muted); }
+/* The day at the left edge, pinned; the next day's name pushes it out. */
+.swd-pm-strip-day {
   position: absolute;
   top: 0;
-  bottom: 0;
   left: 0;
-  width: 30px;
-  border-radius: 8px;
-  background: color-mix(in srgb, var(--sw-ink) 8%, transparent);
+  display: flex;
+  height: 22px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px 0 14px;
+  font-size: 12px;
+  background: var(--sw-surface);
   pointer-events: none;
-  transition: transform var(--sw-dur-fast) var(--sw-ease);
 }
-@media (prefers-reduced-motion: reduce) { .swd-pm-meteo-sel { transition: none; } }
+@media (max-width: 639px) { .swd-pm-strip-day { padding-left: 12px; } }
+/* Right of the top line: source, "Jetzt", the spot, close. */
+.swd-pm-strip .swd-pm-tile-head {
+  position: absolute;
+  top: -2px;
+  right: 8px;
+  display: flex;
+  max-width: 70%;
+  align-items: center;
+  gap: 6px;
+  padding-left: 16px;
+  background: linear-gradient(90deg, transparent, var(--sw-surface) 16px);
+}
+.swd-pm-strip .swd-pm-tile-source { max-width: 22rem; }
+@media (max-width: 639px) { .swd-pm-strip .swd-pm-tile-source { display: none; } }
+.swd-pm-now {
+  display: flex;
+  height: 28px;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 0 12px 0 8px;
+  border-radius: 999px;
+  background: var(--sw-ink);
+  color: var(--sw-surface);
+  font-size: 12px;
+  font-weight: 600;
+}
+.swd-pm-now:focus-visible,
+.swd-pm-strip-link:focus-visible,
+.swd-pm-strip-close:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 2px; }
+.swd-pm-strip-link { display: flex; min-width: 0; height: 28px; align-items: center; gap: 2px; padding: 0 2px 0 6px; color: var(--sw-ink); }
+.swd-pm-strip-link > span { max-width: 30vw; }
+.swd-pm-strip-link:hover > span { text-decoration: underline; }
+.swd-pm-strip-close {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  place-items: center;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--sw-ink) 10%, transparent);
+  color: var(--sw-ink);
+}
+/* 44px targets around the 28px discs. */
+.swd-pm-now, .swd-pm-strip-link, .swd-pm-strip-close { position: relative; }
+.swd-pm-now::before, .swd-pm-strip-link::before, .swd-pm-strip-close::before { content: ""; position: absolute; inset: -8px -2px; }
