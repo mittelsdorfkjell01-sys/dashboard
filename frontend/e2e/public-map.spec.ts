@@ -337,17 +337,21 @@ test("the water mask map exists only once the wave map has been opened", async (
 
 // N05 "Gelände 3D" (2026-12-22): a tapped spot is shown close to the beach and
 // tilted over the terrain; zoomed back out the view straightens itself.
+// On Spots, not Wind: the tilt is the same, but terrain AND particles in
+// software WebGL starved the page for seconds on CI (2026-12-23), so React
+// committed the tilt late and the zoom buttons never became clickable.
 test("a tapped spot tilts the view over the terrain, zooming out straightens it", async ({ page }) => {
-  const errors = await open(page, "mode=wind&lat=54&lon=10&z=9");
+  const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
   const ground = page.locator(".swd-pm-ground");
   await expect(ground).not.toHaveAttribute("data-tilted", "true");
   await tapSpotA(page);
-  await expect(ground).toHaveAttribute("data-tilted", "true", { timeout: 8000 });
-  await expect.poll(() => Number(new URL(page.url()).searchParams.get("z")), { timeout: 8000 }).toBeGreaterThanOrEqual(13);
+  await expect(ground).toHaveAttribute("data-tilted", "true", { timeout: 20_000 });
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get("z")), { timeout: 20_000 }).toBeGreaterThanOrEqual(13);
+  const zoomOut = page.getByRole("button", { name: "Verkleinern" });
   for (let step = 0; step < 4; step += 1) {
-    await page.getByRole("button", { name: "Verkleinern" }).click();
+    await zoomOut.click();
     await page.waitForTimeout(450);
   }
-  await expect(ground).not.toHaveAttribute("data-tilted", "true", { timeout: 8000 });
+  await expect(ground).not.toHaveAttribute("data-tilted", "true", { timeout: 20_000 });
   expect(errors).toEqual([]);
 });
