@@ -337,9 +337,9 @@ test("the water mask map exists only once the wave map has been opened", async (
 
 // N05 "Gelände 3D" (2026-12-22): a tapped spot is shown close to the beach and
 // tilted over the terrain; zoomed back out the view straightens itself.
-// On Spots, not Wind: the tilt is the same, but terrain AND particles in
-// software WebGL starved the page for seconds on CI (2026-12-23), so React
-// committed the tilt late and the zoom buttons never became clickable.
+// CI draws WebGL in software (SwiftShader), where the view tilts but stays
+// off the terrain mesh (syncTerrain, 2026-12-23): with it every frame took
+// up to a second and the page froze. On Spots, the cheapest map, for the rest.
 test("a tapped spot tilts the view over the terrain, zooming out straightens it", async ({ page }) => {
   const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
   const ground = page.locator(".swd-pm-ground");
