@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
 import "../lib/imageryProtocol";
@@ -26,7 +26,7 @@ import { ParticleLayer } from "./ParticleLayer";
 import ForecastTile, { type TileHour } from "./ForecastTile";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView } from "./mapStyle";
+import { DETAIL_FROM, groundStyle, NAMES_FROM, showCoastline, SPOT_PITCH, syncTerrain, waterMaskStyle, type GroundView } from "./mapStyle";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
 import { getLenis } from "../lib/lenis";
@@ -51,6 +51,8 @@ import { intlLocale } from "../lib/i18n/locale";
 const toCanvasZoom = (shared: number) => shared - 1;
 const toSharedZoom = (canvas: number) => canvas + 1;
 const MAX_ZOOM = 13;
+/** A tapped or searched spot: close to the beach (N05, 2026-12-22). */
+const SPOT_CLOSE_ZOOM = 12.5;
 const HOUR_MS = 3_600_000;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const hourKey = (at: number) => Math.floor(at / HOUR_MS) * HOUR_MS;
@@ -222,6 +224,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
   const [viewport, setViewport] = useState<{ center: [number, number]; bounds: FieldViewportBounds }>();
+  /** The spot view tilted over the terrain (N05), for tests and debugging. */
+  const [tilted, setTilted] = useState(false);
   const layersRef = useRef<{ field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; mask?: MapLibreMap; waterMask?: WaterMaskTexture }>({});
   /** Creates the hidden water mask on first use (set by the map effect). */
   const ensureMaskRef = useRef<() => MapLibreMap | undefined>(() => undefined);
@@ -329,6 +333,16 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       });
     };
     ground.on("style.load", installSpots);
+    // N05 "Gelände 3D" (2026-12-22): close to a spot the view tilts over real
+    // terrain. Every style load starts without terrain, so it goes in again;
+    // zoomed back out of the spot range, the view straightens itself.
+    const keepTerrain = () => { syncTerrain(ground); setTilted(ground.getPitch() > 1); };
+    const straighten = () => {
+      if (ground.getPitch() > 1 && ground.getZoom() < DETAIL_FROM - 0.5 && !ground.isMoving()) ground.easeTo({ pitch: 0, duration: reducedMotion() ? 0 : 400 });
+    };
+    ground.on("style.load", keepTerrain);
+    ground.on("pitchend", keepTerrain);
+    ground.on("zoomend", straighten);
     // Start once the STYLE is ready, not on "load": "load" also waits for
     // every first tile, and a height tile that never answers (blocked
     // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
@@ -354,7 +368,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       // brought to the camera when the wave map opens. The padding travels
       // too (2026-11-21): `easeTo({ padding })` on a spot tap keeps it on the
       // ground map, and without it the mask sat offset from the ground.
-      if (modeRef.current === "waves") layersRef.current.mask?.jumpTo({ center: ground.getCenter(), zoom: ground.getZoom(), padding: ground.getPadding() });
+      if (modeRef.current === "waves") layersRef.current.mask?.jumpTo({ center: ground.getCenter(), zoom: ground.getZoom(), pitch: ground.getPitch(), bearing: ground.getBearing(), padding: ground.getPadding() });
     });
     const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); layersRef.current.mask?.resize(); }));
     resize.observe(groundRef.current);
@@ -365,6 +379,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       stopWarming();
       stopSpotImages();
       ground.off("style.load", installSpots);
+      ground.off("style.load", keepTerrain);
+      ground.off("pitchend", keepTerrain);
+      ground.off("zoomend", straighten);
       ground.off("style.load", installWeather);
       resize.disconnect();
       layersRef.current.particles?.destroy();
@@ -553,7 +570,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const mask = ensureMaskRef.current();
     const { waterMask } = layersRef.current;
     if (!mask) return;
-    mask.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), padding: map.getPadding() });
+    mask.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), padding: map.getPadding() });
     // Whatever it last drew belongs to an older camera.
     waterMask?.markDirty();
   }, [map, mode]);
@@ -642,7 +659,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const duration = reducedMotion() ? 0 : 1600;
     const floor = next.globe ? 0.6 : 1.5;
     for (const target of [map, mask]) target?.setMinZoom(floor);
-    if (next.globe && map.getZoom() > 2.6) map.flyTo({ zoom: 1.6, duration });
+    if (next.globe && map.getZoom() > 2.6) map.flyTo({ zoom: 1.6, pitch: 0, duration });
     else if (!next.globe && map.getZoom() < 3) map.flyTo({ zoom: 4, duration });
   }, [map]);
 
@@ -696,8 +713,12 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       endBloom();
       const center: [number, number] = [spot.coords[1], spot.coords[0]];
       // A tap on a spot always zooms in to it (2026-11-28). Wind/Wellen open
-      // the forecast strip, so the spot sits a little higher.
-      const zoom = Math.max(map.getZoom(), toCanvasZoom(SPOT_FOCUS_ZOOM) + 1);
+      // the forecast strip, so the spot sits a little higher. Since N05
+      // (2026-12-22) close to the beach and tilted over the terrain, as the
+      // spot is what matters; the globe stays upright.
+      const zoom = Math.max(map.getZoom(), SPOT_CLOSE_ZOOM);
+      const tilt = viewRef.current.globe ? undefined : SPOT_PITCH;
+      if (tilt) syncTerrain(map, true);
       const padding = { bottom: minimal ? 0 : mode === "spots" ? 200 : 260, top: 0, left: 0, right: 0 };
       const duration = reducedMotion() ? 0 : undefined;
       // Other names step back during the flight and fade in once it lands;
@@ -710,8 +731,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       // A spot already in view (typically after a bloom) is reached with the
       // bloom's own calm curve; a distant one by a real flight out, across and
       // down (2026-11-28).
-      if (map.getBounds().contains(center)) map.easeTo({ center, zoom, padding, duration: duration ?? 1100, easing: houseEase });
-      else map.flyTo({ center, zoom, padding, duration: duration ?? 1400, curve: 1.5 });
+      if (map.getBounds().contains(center)) map.easeTo({ center, zoom, pitch: tilt, padding, duration: duration ?? 1100, easing: houseEase });
+      else map.flyTo({ center, zoom, pitch: tilt, padding, duration: duration ?? 1400, curve: 1.5 });
     }
   }, [map, mode, minimal, endBloom]);
 
@@ -828,7 +849,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const spot = picked?.kind === "spot" && picked.id
       ? spots.find((candidate) => candidate.id === picked.id)
       : !picked && needle ? spots.find((candidate) => candidate.name.toLowerCase() === needle) : undefined;
-    if (spot?.coords) { selectSpot(spot); map.easeTo({ center: [spot.coords[1], spot.coords[0]], zoom: toCanvasZoom(SPOT_FOCUS_ZOOM), duration: reducedMotion() ? 0 : 650 }); return; }
+    if (spot?.coords) { selectSpot(spot); return; }
     const region = picked?.kind === "region" && picked.id
       ? regions?.find((candidate) => candidate.id === picked.id)
       : !picked && needle ? regions?.find((candidate) => candidate.name.toLowerCase() === needle) : undefined;
@@ -860,6 +881,28 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setLayersOpen(false); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // The island docks onto the forecast strip on Wind/Wellen and drops back
+  // to the bottom as the pill on Spots (2026-12-22): it slides between the
+  // two places instead of jumping, and with the strip as it grows.
+  const dockRef = useRef<HTMLDivElement>(null);
+  const islandTop = useRef<number | null>(null);
+  const hasForecast = Boolean(tileHours);
+  const hasSelection = Boolean(selection);
+  useLayoutEffect(() => {
+    const island = dockRef.current?.querySelector<HTMLElement>(".swd-island");
+    if (!island) return;
+    const top = island.getBoundingClientRect().top;
+    const before = islandTop.current;
+    islandTop.current = top;
+    if (before == null || reducedMotion() || Math.abs(before - top) < 1) return;
+    island.animate([{ transform: `translateY(${before - top}px)` }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+  }, [mode, hasForecast, hasSelection]);
+  useEffect(() => {
+    const remember = () => { islandTop.current = dockRef.current?.querySelector<HTMLElement>(".swd-island")?.getBoundingClientRect().top ?? null; };
+    window.addEventListener("resize", remember);
+    return () => window.removeEventListener("resize", remember);
   }, []);
 
   // --- render ---------------------------------------------------------------------------
@@ -898,6 +941,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         aria-describedby="public-map-help"
         data-map-ready={map ? "true" : undefined}
         data-layers={drawnLayers}
+        data-tilted={tilted ? "true" : undefined}
       />
       <div ref={maskRef} className="swd-pm-mask" aria-hidden="true" />
       <div ref={bloomRef} className="swd-pm-bloom" aria-hidden="true" />
@@ -921,8 +965,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       )}
       {notice && <p className="swd-pm-notice text-caption" role="status">{notice}</p>}
 
-      <div className="swd-pm-dock">
+      <div ref={dockRef} className="swd-pm-dock">
         <MapIsland<ExplorerMode>
+          className={weather ? "is-docked" : ""}
           label={t("map.controls")}
           touchZoom={Boolean(embedded)}
           // A map opened from a spot (`toggle=0`) offers the weather only;

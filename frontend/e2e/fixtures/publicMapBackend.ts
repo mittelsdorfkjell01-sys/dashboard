@@ -79,7 +79,7 @@ export async function mockBackend(
     } });
     }
     if (withWindField && windOptions.withWaves && url.pathname === "/weather-fields/waves") {
-      return route.fulfill({ json: waveFieldResponse(windOptions.freshness) });
+      return route.fulfill({ json: waveFieldResponse(windOptions.freshness, windOptions.validTimes) });
     }
     if (withWindField && windOptions.withWaves && url.pathname === "/weather-fields/waves/sample/series") {
       return route.fulfill({ json: { samples: waveSampleSeries() } });

@@ -188,7 +188,9 @@ export class FieldLayer implements CustomLayerInterface {
     // mesh of projected points, so the colour bends with the sphere; cells
     // behind the planet are left out.
     const globe = this.map.getProjection()?.type === "globe";
-    const cells = globe ? 8 : 1;
+    // Tilted over the terrain (N05) the flat rectangle would warp too; the
+    // mesh follows the perspective and the ground.
+    const cells = globe || this.map.getPitch() > 1 ? 8 : 1;
     for (const tile of tiles) {
       const n = 2 ** tile.header.z;
       const overlap = tile.header.overlap ?? 0;
