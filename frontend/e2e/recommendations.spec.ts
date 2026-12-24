@@ -52,6 +52,19 @@ async function mockPublicApi(page: Page, failingSurfaces: string[] = []) {
       const data = surface === "season" ? orders[profile].slice(1) : orders[profile];
       return route.fulfill({ json: data });
     }
+    if (url.pathname === "/spots/landing/facets") {
+      // Counts for the filter panel: one Wave spot only, so it narrows to 1.
+      const style = url.searchParams.get("style");
+      return route.fulfill({ json: {
+        total: style === "wave_riding" ? 1 : 3,
+        groups: {
+          sport: { all: 3, kitesurf: 3, windsurf: 0, wing: 0, surf: 0 },
+          level: { all: 3, beginner: 0, advanced: 3, expert: 0, competition: 0 },
+          classification: { all: 3, world_class: 1, worth_trip: 2 },
+          style: { all: 3, freeride: 1, freestyle: 1, big_air: 1, wave_riding: 1 },
+        },
+      } });
+    }
     if (url.pathname === "/spots/landing") {
       return route.fulfill({ json: { spots: orders[profile], total: orders[profile].length, version: "e2e" } });
     }
@@ -134,49 +147,49 @@ test("landing hides recommendation categories that cannot be loaded", async ({ p
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
 });
 
-test("landing filter grows out of its icon into the centre, without Land", async ({ page }, testInfo) => {
+test("landing filter slides in as layers with live counts; order rolls out beside it", async ({ page }, testInfo) => {
   await mockPublicApi(page);
   await page.goto("/");
+  const desktop = !testInfo.project.name.includes("mobile");
   const trigger = page.getByRole("button", { name: "Filter" });
   await trigger.scrollIntoViewIfNeeded();
-  await page.mouse.wheel(0, 200);
-  await trigger.click();
 
+  // Order is no longer in the panel: it rolls out next to the filter icon.
+  const sort = page.getByRole("button", { name: "Reihenfolge: Empfohlen, ändern" });
+  await sort.click();
+  const order = page.getByRole("group", { name: "Reihenfolge" });
+  await expect(order.getByRole("button", { name: "Empfohlen" })).toHaveAttribute("aria-pressed", "true");
+  await order.getByRole("button", { name: "A–Z" }).click();
+  await expect(page.getByRole("button", { name: "Reihenfolge: A–Z, ändern" })).toBeFocused();
+
+  await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Filter" });
   await expect(dialog).toBeVisible();
-  // Grows out of the icon (2026-12-06, before a plain fade): the resting
-  // card carries the offset back to the icon's centre for its start and end.
-  await expect(page.locator(".swd-modal")).toHaveAttribute("data-motion", "origin");
+  // Desktop: panel from the right edge; phone: sheet from the bottom.
+  await expect(page.locator(".swd-modal")).toHaveAttribute("data-motion", desktop ? "drawer" : "sheet");
   await expect(dialog).toHaveCSS("transform", "none");
-  const from = (await trigger.boundingBox())!;
-  const offset = await dialog.evaluate((node) => {
-    const card = node as HTMLElement;
-    return {
-      x: parseFloat(card.style.getPropertyValue("--swd-origin-x")),
-      y: parseFloat(card.style.getPropertyValue("--swd-origin-y")),
-      s: parseFloat(card.style.getPropertyValue("--swd-origin-s")),
-    };
-  });
-  // Order: Reihenfolge → Sportart → Level; Land is gone.
-  await expect(dialog.locator("legend")).toHaveText(["Reihenfolge", "Sportart", "Level"]);
+  const box = (await dialog.boundingBox())!;
+  // The fixed overlay is the visible area (it already excludes the scrollbar gutter).
+  const area = (await page.locator(".swd-modal").boundingBox())!;
+  if (desktop) expect(Math.abs(box.x + box.width - (area.x + area.width))).toBeLessThan(2);
+  else expect(Math.abs(box.y + box.height - (area.y + area.height))).toBeLessThan(2);
+
+  // Layers: Sportart → Level → Einordnung → Stil; no order, no Land.
+  await expect(dialog.locator("[data-filter-row]")).toHaveCount(4);
+  await expect(dialog.locator("[data-filter-row] > span:first-child")).toHaveText(["Sportart", "Level", "Einordnung", "Stil"]);
+  await expect(dialog.getByText("Reihenfolge")).toHaveCount(0);
   await expect(dialog.getByText("Land", { exact: true })).toHaveCount(0);
 
-  // Centred in the visible screen, whatever the scroll position: the fixed
-  // overlay is the visible area (it already excludes the scrollbar gutter).
-  const area = (await page.locator(".swd-modal").boundingBox())!;
-  const viewportHeight = page.viewportSize()!.height;
-  const box = (await dialog.boundingBox())!;
-  expect(area.height).toBe(viewportHeight);
-  expect(Math.abs(box.x + box.width / 2 - (area.x + area.width / 2))).toBeLessThan(2);
-  expect(Math.abs(box.y + box.height / 2 - viewportHeight / 2)).toBeLessThan(2);
-  expect(Math.abs(box.x + box.width / 2 + offset.x - (from.x + from.width / 2))).toBeLessThan(2);
-  expect(Math.abs(box.y + box.height / 2 + offset.y - (from.y + from.height / 2))).toBeLessThan(2);
-  expect(offset.s).toBeGreaterThan(0);
-  expect(offset.s).toBeLessThan(0.3);
-
-  await dialog.getByRole("button", { name: "A – Z" }).click();
-  await expect(dialog.getByRole("button", { name: "A – Z" })).toHaveAttribute("aria-pressed", "true");
-  await expect(dialog.getByRole("button", { name: /Spots? zeigen|Fertig/ })).toBeVisible();
+  // A group opens as its own layer with counts; empty options are disabled.
+  await dialog.locator('[data-filter-row="sport"]').click();
+  await expect(dialog.getByRole("radio", { name: /Windsurfen/ })).toBeDisabled();
+  await dialog.getByRole("button", { name: "Zurück: Sportart" }).click();
+  await dialog.locator('[data-filter-row="style"]').click();
+  await expect(dialog.getByRole("radio", { name: /Wave/ })).toContainText("1");
+  await dialog.getByRole("radio", { name: /Wave/ }).click();
+  await expect(dialog.locator('[data-filter-row="style"]')).toContainText("Wave");
+  await expect(dialog.locator('[data-filter-row="style"]')).toBeFocused();
+  await expect(dialog.getByRole("button", { name: "1 Spot zeigen" })).toBeVisible();
 
   const shots = path.join("test-results", "landing-filter");
   mkdirSync(shots, { recursive: true });
@@ -185,7 +198,35 @@ test("landing filter grows out of its icon into the centre, without Land", async
   await page.keyboard.press("Escape");
   await expect(dialog).toHaveCount(0);
   await expect(trigger).toBeFocused();
+  // The badge counts filters only, not the order.
   await expect(trigger.locator("span")).toHaveText("1");
+});
+
+test("the phone filter sheet closes when dragged down by its top", async ({ page }, testInfo) => {
+  test.skip(!testInfo.project.name.includes("mobile"), "The sheet only exists on phones");
+  await mockPublicApi(page);
+  await page.goto("/");
+  const trigger = page.getByRole("button", { name: "Filter" });
+  await trigger.scrollIntoViewIfNeeded();
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Filter" });
+  await expect(dialog).toHaveCSS("transform", "none");
+
+  // A short pull springs back; a long one lets the sheet go.
+  const title = (await dialog.getByRole("heading", { name: "Filter" }).boundingBox())!;
+  const x = title.x + title.width + 40;
+  const y = title.y + title.height / 2;
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 40, { steps: 4 });
+  await page.mouse.up();
+  await expect(dialog).toHaveCSS("transform", "none");
+  await page.mouse.move(x, y);
+  await page.mouse.down();
+  await page.mouse.move(x, y + 220, { steps: 8 });
+  await page.mouse.up();
+  await expect(dialog).toHaveCount(0);
+  await expect(trigger).toBeFocused();
 });
 
 test("a rider profile switch changes the server search order", async ({ page }) => {

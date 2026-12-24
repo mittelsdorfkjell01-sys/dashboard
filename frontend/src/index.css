@@ -883,9 +883,41 @@ html { -webkit-tap-highlight-color: transparent; }
   transform-origin: center;
 }
 .swd-modal[data-motion="origin"][data-shown="true"] > [role="dialog"] { transform: none; }
+/* Edge panels (Modal motion="drawer" / "sheet", the landing filter since
+   2026-12-24): the overlay stays opaque and only its scrim fades, so the
+   panel itself slides in solid — from the right edge on wide screens, from
+   the bottom on phones (the sheet on the iOS deceleration curve, as the
+   photo overlays). A dragged sheet is moved inline by its caller. */
+.swd-modal[data-motion="drawer"], .swd-modal[data-motion="sheet"] {
+  opacity: 1;
+  background-color: rgb(14 17 20 / 0);
+  transition: background-color 320ms var(--sw-ease);
+}
+.swd-modal[data-motion="drawer"][data-shown="true"], .swd-modal[data-motion="sheet"][data-shown="true"] { background-color: rgb(14 17 20 / 0.32); }
+.swd-modal[data-motion="drawer"] > [role="dialog"] { transform: translateX(100%); transition: transform 320ms var(--sw-ease); }
+.swd-modal[data-motion="sheet"] > [role="dialog"] { transform: translateY(100%); transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1); }
+.swd-modal[data-motion="drawer"][data-shown="true"] > [role="dialog"],
+.swd-modal[data-motion="sheet"][data-shown="true"] > [role="dialog"] { transform: none; }
+/* One step deeper or back in the filter panel ("Ebenen"): the new list
+   slides in a short way from the side it comes from. */
+.swd-filter-step { animation: swd-filter-step var(--sw-dur-base) var(--sw-ease); }
+.swd-filter-step[data-dir="back"] { animation-name: swd-filter-step-back; }
+@keyframes swd-filter-step { from { opacity: 0; transform: translateX(14px); } }
+@keyframes swd-filter-step-back { from { opacity: 0; transform: translateX(-14px); } }
+/* Sort control "Ausrollen" (2026-12-24, variant E): the word rolls out
+   sideways into both choices and back. */
+.swd-sort-roll { animation: swd-sort-roll var(--sw-dur-base) var(--sw-ease); }
+@keyframes swd-sort-roll { from { opacity: 0; transform: translateX(10px); } }
 @media (prefers-reduced-motion: reduce) {
   .swd-modal > [role="dialog"],
-  .swd-modal[data-motion="origin"] > [role="dialog"] { transform: none; }
+  .swd-modal[data-motion="origin"] > [role="dialog"],
+  .swd-modal[data-motion="drawer"] > [role="dialog"],
+  .swd-modal[data-motion="sheet"] > [role="dialog"] { transform: none; }
+  .swd-modal[data-motion="drawer"] > [role="dialog"],
+  .swd-modal[data-motion="sheet"] > [role="dialog"] { opacity: 0; transition: opacity var(--sw-dur-fast) linear; }
+  .swd-modal[data-motion="drawer"][data-shown="true"] > [role="dialog"],
+  .swd-modal[data-motion="sheet"][data-shown="true"] > [role="dialog"] { opacity: 1; }
+  .swd-filter-step, .swd-sort-roll { animation: none; }
 }
 
 /* Photo reveal (lib/useImageReveal): fades in and settles from 1.04 once

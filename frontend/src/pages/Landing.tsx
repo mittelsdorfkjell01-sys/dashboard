@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LandingHeader from "../components/LandingHeader";
 import LandingHero from "../components/LandingHero";
 import MobileSearchTrigger from "../components/MobileSearchTrigger";
@@ -7,7 +7,8 @@ import RecommendationRow from "../components/RecommendationRow";
 import SpotCard from "../components/SpotCard";
 import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
-import LandingFilters from "../components/LandingFilters";
+import LandingFilters, { landingSelection, type LandingFilterGroup } from "../components/LandingFilters";
+import LandingSortControl, { type LandingSort } from "../components/LandingSort";
 import { useLandingSpotPage, useLandingSpots } from "../lib/hooks";
 import LazySearchPanel, { preloadSearchPanel } from "../components/search/LazySearchPanel";
 import { prefetchPublicMap } from "../lib/mapPrefetch";
@@ -21,7 +22,7 @@ import { useSetLandingSpotOriginsMixed } from "../context/SpotOriginContext";
 import { useTranslation } from "react-i18next";
 import { ChevronLeftIcon, ChevronRightIcon } from "../lib/icons";
 
-type SortMode = "recommended" | "az";
+type SortMode = LandingSort;
 
 // The recommendation surfaces serve every sport plus the cross-sport aggregate;
 // "all" (no sport filter) ranks each spot by the single sport it is best for.
@@ -76,6 +77,9 @@ export default function Landing() {
   // returns to the same page and filters (2026-12-10), a new visit starts fresh.
   const [filterSport, setFilterSport] = useHistoryEntryState<string>("landing.sport", "");
   const [filterLevel, setFilterLevel] = useHistoryEntryState<string>("landing.level", "");
+  // Einordnung + Stil joined the panel on 2026-12-24.
+  const [filterClassification, setFilterClassification] = useHistoryEntryState<string>("landing.classification", "");
+  const [filterStyle, setFilterStyle] = useHistoryEntryState<string>("landing.style", "");
   const [sortMode, setSortMode] = useHistoryEntryState<SortMode>("landing.sort", "recommended");
   // Signed-in only: rank like a logged-out visitor (ignore the rider profile).
   const [ignorePersonalization, setIgnorePersonalization] = useHistoryEntryState("landing.ignorePersonalization", false);
@@ -190,15 +194,31 @@ export default function Landing() {
       setLandingOriginsMixed(Boolean(landing.data.origins_mixed));
     }
   }, [landing.data?.version, landing.data?.origins_mixed, setLandingOriginsMixed]);
-  const anyFilterActive = Boolean(filterSport) || Boolean(filterLevel);
+  const filterValues = useMemo(
+    () => ({ sport: filterSport, level: filterLevel, classification: filterClassification, style: filterStyle }),
+    [filterSport, filterLevel, filterClassification, filterStyle],
+  );
+  const anyFilterActive = Object.values(filterValues).some(Boolean);
+  const handleFilterChange = useCallback(
+    (group: LandingFilterGroup, value: string) => {
+      const setters = {
+        sport: setFilterSport,
+        level: setFilterLevel,
+        classification: setFilterClassification,
+        style: setFilterStyle,
+      } as const;
+      setters[group](value);
+      setCataloguePage(1);
+    },
+    [setFilterSport, setFilterLevel, setFilterClassification, setFilterStyle, setCataloguePage],
+  );
   const filteredCatalogue = anyFilterActive || sortMode === "az";
   const landingPageQuery = filteredCatalogue
     ? {
         page: cataloguePage,
         version: landing.data?.version,
         sort: sortMode,
-        ...(filterSport ? { sport: filterSport } : {}),
-        ...(filterLevel ? { level: filterLevel } : {}),
+        ...landingSelection(filterValues),
       }
     : cataloguePage > 1
       ? { page: cataloguePage, version: landing.data?.version, sort: "recommended" as const }
@@ -308,12 +328,14 @@ export default function Landing() {
       <section className="relative z-10 -mt-5 rounded-t-card bg-page">
         <div className="mx-auto w-full max-w-page px-4 pt-10 sm:px-10">
           {/* Header row: the first-row heading (recommended mode) on the left
-              and the filter icon on the right, on the same line. In A–Z mode the
-              ranked rows are hidden, so only the filter icon remains. The single
-              "Filter" button opens a centred dialog with sort + sport + level (+ a
-              personalization toggle when signed in). Sport applies to the rows
-              and the "Alle Spots" grid; level narrows the grid. */}
-          <div className="mb-6 flex min-h-11 items-center justify-between gap-4">
+              and order + filter on the right, on the same line. In A–Z mode the
+              ranked rows are hidden, so only those two remain. The order rolls
+              out beside the icon (2026-12-24); the icon opens the layered panel
+              (right edge on desktop, a sheet on phones) with sport, level,
+              Einordnung and Stil plus live counts (+ a personalization toggle
+              when signed in). Sport applies to the rows and the "Alle Spots"
+              grid; the other groups narrow the grid. */}
+          <div className="mb-6 flex min-h-11 items-center justify-between gap-3 sm:gap-4">
             {showRows && firstRow ? (
               <h2 className="text-lead font-semibold text-ink">
                 {rowTitles[firstRow]}
@@ -321,32 +343,30 @@ export default function Landing() {
             ) : (
               <span aria-hidden />
             )}
-            <LandingFilters
-              sort={sortMode}
-              onSort={(value) => {
-                setSortMode(value);
-                setCataloguePage(1);
-              }}
-              sport={filterSport}
-              onSport={(value) => {
-                setFilterSport(value);
-                setCataloguePage(1);
-              }}
-              level={filterLevel}
-              onLevel={(value) => {
-                setFilterLevel(value);
-                setCataloguePage(1);
-              }}
-              resultCount={filterResultCount}
-              showPersonalization={Boolean(user)}
-              ignorePersonalization={ignorePersonalization}
-              onIgnorePersonalization={setIgnorePersonalization}
-              onReset={() => {
-                setSortMode("recommended");
-                setFilterSport("");
-                setFilterLevel("");
-              }}
-            />
+            <div className="flex items-center gap-1">
+              <LandingSortControl
+                value={sortMode}
+                onChange={(value) => {
+                  setSortMode(value);
+                  setCataloguePage(1);
+                }}
+              />
+              <LandingFilters
+                values={filterValues}
+                onChange={handleFilterChange}
+                resultCount={filterResultCount}
+                showPersonalization={Boolean(user)}
+                ignorePersonalization={ignorePersonalization}
+                onIgnorePersonalization={setIgnorePersonalization}
+                onReset={() => {
+                  setFilterSport("");
+                  setFilterLevel("");
+                  setFilterClassification("");
+                  setFilterStyle("");
+                  setCataloguePage(1);
+                }}
+              />
+            </div>
           </div>
 
           {showRows && (

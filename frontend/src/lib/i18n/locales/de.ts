@@ -60,7 +60,8 @@ export const de = {
   },
   dataHelp: { label: "Erklärung öffnen", suffix: "Mehr unter Daten & Fragen", explain: "Erklärung unter Daten & Fragen" },
   recommendations: { currentTitle: "Aktuelle Topspots", nextWeekTitle: "Für nächste Woche vormerken", seasonTitle: "Saisonale Spot-Auswahl", allSpots: "Alle Spots entdecken" },
-  landingFilters: { open: "Filter", title: "Filter", close: "Schließen", order: "Reihenfolge", recommended: "Empfohlen", az: "A – Z", sport: "Sportart", level: "Level", all: "Alle", ignorePersonalization: "Personalisierung ignorieren", reset: "Zurücksetzen", done: "Fertig", showSpots_one: "{{count}} Spot zeigen", showSpots_other: "{{count}} Spots zeigen" },
+  landingFilters: { open: "Filter", title: "Filter", close: "Schließen", back: "Zurück", sport: "Sportart", level: "Level", classification: "Einordnung", style: "Stil", all: "Alle", classifications: { world_class: "World Class", worth_trip: "Eine Reise wert" }, styles: { wave_riding: "Wave" }, ignorePersonalization: "Personalisierung ignorieren", reset: "Zurücksetzen", done: "Fertig", showSpots_one: "{{count}} Spot zeigen", showSpots_other: "{{count}} Spots zeigen" },
+  landingSort: { label: "Reihenfolge", recommended: "Empfohlen", az: "A–Z", change: "Reihenfolge: {{current}}, ändern" },
   landingPages: { label: "Seiten der Spotliste", previous: "Vorherige Seite", next: "Nächste Seite", page: "Seite {{page}}", status: "Seite {{current}} von {{total}}" },
   // --- Daten & Fragen -------------------------------------------------------
   // One public page carries help, project background and contact (see
