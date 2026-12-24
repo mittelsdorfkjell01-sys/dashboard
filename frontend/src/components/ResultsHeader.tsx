@@ -5,9 +5,9 @@ import AccountMenu from "./AccountMenu";
 import { SearchIcon } from "../lib/icons";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { t } from "i18next";
+import LazySearchPanel from "./search/LazySearchPanel";
 
 const SearchBar = lazy(() => import("./SearchBar"));
-const SearchPanel = lazy(() => import("./search/SearchPanel"));
 
 /**
  * Header for the search results page: logo left, search pill centred, account
@@ -73,13 +73,11 @@ export default function ResultsHeader() {
       </div>
     </header>
     {mobileSearchLoaded && (
-      <Suspense fallback={null}>
-        <SearchPanel
-          open={mobileSearchOpen}
-          onClose={() => setMobileSearchOpen(false)}
-          returnFocusRef={mobileSearchTriggerRef}
-        />
-      </Suspense>
+      <LazySearchPanel
+        open={mobileSearchOpen}
+        onClose={() => setMobileSearchOpen(false)}
+        returnFocusRef={mobileSearchTriggerRef}
+      />
     )}
     </>
   );

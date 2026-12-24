@@ -618,6 +618,23 @@ html { -webkit-tap-highlight-color: transparent; }
   .hero-reel-gradient {
     background-image: linear-gradient(to bottom, #2A2420 0%, #241C17 50%, #161210 100%);
   }
+  /* Landing hero height (2026-12-24). Phones and desktops stop short of the
+     full screen by exactly the first tile row below the photo: the sheet's
+     lip (-20px) + its top padding (40) + the heading row (44 + 24 gap) = 88,
+     then one tile (16:9 image, plus its three text lines = 76) and a margin.
+     Phones: two columns in a 16px gutter; desktop: five columns of the page
+     width less padding and gaps. Tablets keep the full screen. Never lower
+     than 360px, so the search keeps air on short windows. The same
+     expressions are LANDING_HERO_MOBILE_HEIGHT / LANDING_HERO_DESKTOP_HEIGHT
+     (lib/landingHeroSeed.ts), which size the pre-React boot photo; a test
+     keeps them identical. */
+  .landing-hero { min-height: max(360px,calc(100svh - 88px - (100vw - 48px) / 2 * 0.5625 - 76px - 16px)); }
+  @media (min-width: 640px) {
+    .landing-hero { min-height: 100svh; }
+  }
+  @media (min-width: 1024px) {
+    .landing-hero { min-height: max(360px,calc(100svh - 88px - (min(100vw,1570px) - 208px) / 5 * 0.5625 - 76px - 24px)); }
+  }
   /* White fade across the top of the hero, under the header bar (restored
      2026-12-06 after its removal on 2026-12-05). The landing header's ink is
      brand-dark on every photo (`.on-hero-ink`); this keeps a light field
@@ -1092,8 +1109,8 @@ html[data-theme-wave="fall"]::view-transition-old(root) { z-index: 1; }
 /* Landing hero search entries: the search panel, folded shut (2026-12-21,
    "Maske, zugeklappt"; replaces the 45 % smoky glass, which read grey on a
    bright sky). It wears the open panel's colours in each theme: light = the
-   white panel at 94 % with the lupe in an ink disc, dark = the dark panel at
-   92 % with the lupe in a light disc. No rim. The example pills share the
+   white panel at 94 % with an ink lupe, dark = the dark panel at 92 % with a
+   white lupe. The lupe stands bare, no disc (2026-12-24). No rim. The example pills share the
    surface. Literals, not tokens: the landing root re-tints `--sw-ink` to
    petrol, but the panel (portalled to <body>) keeps the plain ink, and the
    bar must match the panel it opens into. */
@@ -1105,10 +1122,10 @@ html[data-theme-wave="fall"]::view-transition-old(root) { z-index: 1; }
   backdrop-filter: blur(20px);
 }
 .hero-glass-hint { color: #6B625B; }
-.hero-glass-disc { background: #241C17; color: #FFFFFF; }
+.hero-glass-lupe { color: #241C17; }
 html[data-theme="dark"] .hero-glass { background: rgba(26, 31, 36, 0.92); color: #F1EDE7; }
 html[data-theme="dark"] .hero-glass-hint { color: #C7BFB6; }
-html[data-theme="dark"] .hero-glass-disc { background: #F1EDE7; color: #1A1F24; }
+html[data-theme="dark"] .hero-glass-lupe { color: #FFFFFF; }
 
 /* The search panel over the page: frosted surface, works in both themes. */
 .search-glass-panel {

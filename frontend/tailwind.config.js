@@ -314,6 +314,10 @@ export default {
       "2xl": "1.25rem",
       "3xl": "1.25rem",
       card: "1.25rem", // 20px — canonical (Vexto-Kachel, 2026-12-15; vorher 14px)
+      // 12px — the search: hero bar, the open panel's field and its rows
+      // (2026-12-24, "wie früher, ein bisschen eckiger"). The panel itself is
+      // this plus its 16px padding (28px), so the corners run concentric.
+      search: "0.75rem",
       full: "9999px",
     },
   },

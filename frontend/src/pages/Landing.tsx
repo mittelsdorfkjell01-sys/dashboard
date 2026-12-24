@@ -9,6 +9,9 @@ import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
 import LandingFilters from "../components/LandingFilters";
 import { useLandingSpotPage, useLandingSpots } from "../lib/hooks";
+import LazySearchPanel, { preloadSearchPanel } from "../components/search/LazySearchPanel";
+import { prefetchPublicMap } from "../lib/mapPrefetch";
+import { readSiteTheme } from "../lib/theme";
 import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
@@ -26,6 +29,8 @@ const AGGREGATE_SPORT = "all";
 // "Aktuelle Topspots" and "Für nächste Woche vormerken" list every qualifying
 // spot up to three full rows of the five-column grid, strongest first.
 const LANDING_ROW_TILES = 15;
+const ROW_ORDER = ["now", "next_week", "season"] as const;
+type LandingRow = (typeof ROW_ORDER)[number];
 
 /** ISO week (1-53) for a date, used to build the climatology "next weeks" window. */
 function isoWeek(date: Date): number {
@@ -37,7 +42,6 @@ function isoWeek(date: Date): number {
 }
 
 const SearchBar = lazy(() => import("../components/SearchBar"));
-const SearchPanel = lazy(() => import("../components/search/SearchPanel"));
 
 type LandingPageItem = number | "leading-gap" | "trailing-gap";
 
@@ -87,7 +91,33 @@ export default function Landing() {
   const personalized = Boolean(user) && !ignorePersonalization;
   // The three recommendation rows only make sense in "recommended" order.
   const showRows = sortMode === "recommended";
-  const [currentRecommendationsVisible, setCurrentRecommendationsVisible] = useState(true);
+  // Which recommendation rows still have (or may still get) spots. The first
+  // of them lends its title to the heading beside the filter icon and drops
+  // its own, so the first tile row always starts at the same height, the one
+  // the desktop hero leaves room for (2026-12-24). A row that settles empty
+  // hands that place on to the next one.
+  const [rowVisible, setRowVisible] = useState<Record<LandingRow, boolean>>({
+    now: true,
+    next_week: true,
+    season: true,
+  });
+  const rowVisibility = useMemo(
+    () =>
+      Object.fromEntries(
+        ROW_ORDER.map((row) => [
+          row,
+          (visible: boolean) =>
+            setRowVisible((current) => (current[row] === visible ? current : { ...current, [row]: visible })),
+        ]),
+      ) as Record<LandingRow, (visible: boolean) => void>,
+    [],
+  );
+  const firstRow = ROW_ORDER.find((row) => rowVisible[row]) ?? null;
+  const rowTitles: Record<LandingRow, string> = {
+    now: t("recommendations.currentTitle"),
+    next_week: t("recommendations.nextWeekTitle"),
+    season: t("recommendations.seasonTitle"),
+  };
   // Remember where the map is opened from, so its close button can return here.
   const from = location.pathname + location.search;
   const [cataloguePage, setCataloguePage] = useHistoryEntryState("landing.page", 1);
@@ -116,7 +146,7 @@ export default function Landing() {
   // the docked header lupe — opens instantly, with no lazy-chunk stall before
   // the slide-up begins.
   useEffect(() => {
-    const preload = () => void import("../components/search/SearchPanel");
+    const preload = () => void preloadSearchPanel().catch(() => undefined);
     const idle = window as typeof window & {
       requestIdleCallback?: (cb: () => void) => number;
       cancelIdleCallback?: (id: number) => void;
@@ -127,6 +157,28 @@ export default function Landing() {
     }
     const timer = window.setTimeout(preload, 1200);
     return () => window.clearTimeout(timer);
+  }, []);
+
+  // Warm /map behind the Karte pill once the landing has settled (2026-12-24,
+  // "die Karte soll so fertig geladen sein wie ganz rausgezoomt"): its code,
+  // the floor's sea, the overview depth and the relief of its opening view,
+  // at low priority and never on Save-Data or 2G (lib/mapPrefetch.ts). The
+  // pill warms it at once on intent.
+  const warmMap = () => void prefetchPublicMap(readSiteTheme());
+  useEffect(() => {
+    const idle = window as typeof window & {
+      requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    let idleId = 0;
+    const timer = window.setTimeout(() => {
+      if (idle.requestIdleCallback) idleId = idle.requestIdleCallback(warmMap, { timeout: 4000 });
+      else warmMap();
+    }, 2500);
+    return () => {
+      window.clearTimeout(timer);
+      if (idleId) idle.cancelIdleCallback?.(idleId);
+    };
   }, []);
 
   // First paint is a bounded bundle: 24 alphabetic cards plus any curated hero
@@ -196,28 +248,28 @@ export default function Landing() {
           object-cover crop does NOT rescale — the photo stays steady (no
           zoom-in) and the page stops reflowing every scroll frame (no stutter).
           The old `dvh` recalculated continuously as the chrome animated. */}
-      <section className="relative flex min-h-[92svh] flex-col overflow-hidden sm:min-h-[100svh]">
+      <section className="landing-hero relative flex flex-col overflow-hidden">
         <LandingHero spots={landing.data?.spots ?? []} />
 
         <h1 className="sr-only">
           {t("search.landingH1")}
         </h1>
 
-        <div className="flex-1" />
-
-        {/* Search — low in the hero on phones, vertically centred on larger
-            screens (restored 2026-12-20, as before the tabbed panel). On
-            mobile it is the search entry and docks into the header once
-            scrolled (see LandingHeader). */}
-        <div className="flex justify-center px-4 pb-32 sm:pointer-events-none sm:absolute sm:inset-0 sm:items-center sm:px-6 sm:pb-0">
+        {/* Search — vertically centred in the photo below the header row
+            (desktop restored 2026-12-20; phones too since 2026-12-24, so the
+            first tile row fits under the photo). The 64px keeps the taller bar
+            clear of the header's receding zone (LandingHeader: sentinel above
+            180px) on short windows. On mobile it is the search entry and docks
+            into the header once scrolled (see LandingHeader). */}
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4 pt-16 sm:px-6">
           <div id="landing-search" className="pointer-events-auto relative z-modal w-full max-w-content">
             <span data-landing-header-sentinel aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" />
-            {/* Mobile pill; hidden (kept in layout) while the sheet is open. At
+            {/* Mobile pill; the panel hides it while it is up. At
                 the header line it disappears at once and the header lupe fades
                 in (no fold on phones since 2026-12-06 — desktop only). */}
             <div
               data-landing-search-fold
-              className={`sm:hidden ${searchOpen ? "invisible" : ""} ${
+              className={`sm:hidden ${
                 heroSearchDocked
                   ? "invisible pointer-events-none opacity-0"
                   : "opacity-100 transition-opacity duration-base"
@@ -233,7 +285,7 @@ export default function Landing() {
               }`}
             >
               {desktopSearch && (
-                <Suspense fallback={<div aria-hidden className="hero-glass h-11 w-full rounded-full" />}>
+                <Suspense fallback={<div aria-hidden className="hero-glass h-14 w-full rounded-search" />}>
                   <SearchBar />
                 </Suspense>
               )}
@@ -243,13 +295,11 @@ export default function Landing() {
       </section>
 
       {mobileSearchLoaded && (
-        <Suspense fallback={null}>
-          <SearchPanel
-            open={searchOpen}
-            onClose={() => setSearchOpen(false)}
-            returnFocusRef={mobileSearchTriggerRef}
-          />
-        </Suspense>
+        <LazySearchPanel
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          returnFocusRef={mobileSearchTriggerRef}
+        />
       )}
 
       {/* 2 — Extended white section: aktuelle Top Spots (moved here onto the
@@ -264,9 +314,9 @@ export default function Landing() {
               personalization toggle when signed in). Sport applies to the rows
               and the "Alle Spots" grid; level narrows the grid. */}
           <div className="mb-6 flex min-h-11 items-center justify-between gap-4">
-            {showRows && currentRecommendationsVisible ? (
+            {showRows && firstRow ? (
               <h2 className="text-lead font-semibold text-ink">
-                {t("recommendations.currentTitle")}
+                {rowTitles[firstRow]}
               </h2>
             ) : (
               <span aria-hidden />
@@ -302,32 +352,36 @@ export default function Landing() {
           {showRows && (
             <>
               <RecommendationRow
-                title={t("recommendations.currentTitle")}
+                title={rowTitles.now}
                 surface="now"
                 sport={rowSport}
                 personalized={personalized}
                 hideHeader
                 defer
                 maxTiles={LANDING_ROW_TILES}
-                onVisibilityChange={setCurrentRecommendationsVisible}
+                onVisibilityChange={rowVisibility.now}
               />
               <RecommendationRow
-                title={t("recommendations.nextWeekTitle")}
+                title={rowTitles.next_week}
                 surface="next_week"
                 sport={rowSport}
                 personalized={personalized}
-                className="mt-12"
+                hideHeader={firstRow === "next_week"}
+                className={firstRow === "next_week" ? "" : "mt-12"}
                 defer
                 maxTiles={LANDING_ROW_TILES}
+                onVisibilityChange={rowVisibility.next_week}
               />
               <RecommendationRow
-                title={t("recommendations.seasonTitle")}
+                title={rowTitles.season}
                 surface="season"
                 sport={rowSport}
                 personalized={personalized}
                 weeks={nextWeeks}
-                className="mt-12"
+                hideHeader={firstRow === "season"}
+                className={firstRow === "season" ? "" : "mt-12"}
                 defer
+                onVisibilityChange={rowVisibility.season}
               />
             </>
           )}
@@ -423,7 +477,7 @@ export default function Landing() {
       {/* The floating "Karte" pill, bottom-centre, always — on phones and
           desktop alike, as on the spot page (2026-12-22: the map embedded
           further down the page is gone, so this is the one way in). */}
-      <MapPill to={spotMapHref()} state={{ from }} className="text-ink" />
+      <MapPill to={spotMapHref()} state={{ from }} className="text-ink" onIntent={warmMap} />
 
       <Footer />
     </div>

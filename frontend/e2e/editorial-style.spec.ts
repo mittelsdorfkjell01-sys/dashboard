@@ -211,7 +211,7 @@ test("search is the filled-action exception and loads no regions on the landing"
   // fetched on load.
   const heroSearch = page
     .locator("#landing-search")
-    .getByRole("button", { name: "Spot, Region, Land oder Ort" });
+    .getByRole("button", { name: "Jetzt suchen" });
   await expect(heroSearch).toBeVisible();
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
   await expect(page.getByRole("link", { name: "Karte öffnen" })).toBeVisible();
