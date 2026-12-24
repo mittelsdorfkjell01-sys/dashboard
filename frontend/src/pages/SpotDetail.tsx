@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import LandingHeader from "../components/LandingHeader";
 import { PinnedPageBack } from "../components/ScrollBackButton";
 import SpotTabs from "../components/SpotTabs";
+import SpotPageSkeleton from "../components/SpotPageSkeleton";
 import DatenPage from "../components/data/daten/DatenPage";
 import MapPill from "../components/MapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
@@ -304,18 +305,7 @@ export default function SpotDetail() {
     );
   }
 
-  if (loading) {
-    return (
-      <div className="relative min-h-screen bg-page">
-        <LandingHeader />
-        <div className="hero-h w-full animate-pulse bg-ink-soft" />
-        <div className="mx-auto max-w-page px-4 pt-16 sm:px-8">
-          <div className="h-8 w-2/3 animate-pulse rounded-card bg-line" />
-          <div className="mt-4 h-4 w-full animate-pulse rounded-card bg-line" />
-        </div>
-      </div>
-    );
-  }
+  if (loading) return <SpotPageSkeleton />;
 
   if (error || !spot) {
     const notFound = errorStatus === 404 || (!error && !spot);
