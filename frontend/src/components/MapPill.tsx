@@ -28,11 +28,14 @@ export default function MapPill({
   state,
   className = "",
   ground = "page",
+  onIntent,
 }: {
   to: LinkProps["to"];
   state?: LinkProps["state"];
   className?: string;
   ground?: "page" | "band";
+  /** Hover, focus or touch: the page may warm the map before the tap. */
+  onIntent?: () => void;
 }) {
   const lift = useFooterLift();
 
@@ -44,6 +47,9 @@ export default function MapPill({
       to={to}
       state={state}
       aria-label={t("map.openMap")}
+      onPointerEnter={onIntent}
+      onFocus={onIntent}
+      onTouchStart={onIntent}
       // Clear of the iPhone home indicator as well (safe-area inset). The
       // ride above the footer is a transform, not `bottom`: it changes on
       // every scroll frame while the footer is in view, and a transform

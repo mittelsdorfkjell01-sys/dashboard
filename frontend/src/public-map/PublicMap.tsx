@@ -41,7 +41,8 @@ import { clusterFocus, houseEase } from "./clusterFocus";
 import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_FONT } from "./spotImages";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
 import MapPins from "./MapPins";
-import { warmCoarserTiles } from "./tileWarmup";
+import { ALL_LEVELS, warmCoarserTiles } from "./tileWarmup";
+import { FLOOR_DEPTH, FLOOR_OVERVIEW } from "../lib/mapFloor";
 import { allowsPrefetch } from "../lib/mapPrefetch";
 import "./public-map.css";
 import { t } from "i18next";
@@ -372,9 +373,18 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     });
     const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); layersRef.current.mask?.resize(); }));
     resize.observe(groundRef.current);
-    // Coarser ground and relief tiles are fetched ahead while the map idles,
-    // so zooming out finds them in the cache (2026-12-02).
-    const stopWarming = warmCoarserTiles(ground, ["base", "dem", "depth", "imagery"], allowsPrefetch);
+    // Coarser tiles are fetched ahead while the map idles, so zooming out
+    // finds them in the cache (2026-12-02). Sea and deep water need none:
+    // the floor carries them (lib/mapFloor.ts). The relief goes all the way
+    // out, land detail and the tiled depth a few levels (2026-12-21).
+    const stopWarming = warmCoarserTiles(ground, [
+      { id: "dem", levels: ALL_LEVELS, budget: 300 },
+      { id: "base", levels: 4, budget: 80 },
+      { id: "depth", levels: 4, budget: 80 },
+      { id: FLOOR_DEPTH, levels: ALL_LEVELS, budget: 100 },
+      { id: FLOOR_OVERVIEW, levels: ALL_LEVELS, budget: 100 },
+      { id: "imagery", levels: 3 },
+    ], allowsPrefetch);
     return () => {
       stopWarming();
       stopSpotImages();

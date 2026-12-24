@@ -9,6 +9,8 @@
  *   once opens at once, also after a restart.
  * - The OpenFreeMap TileJSON (/planet) names the current dated build: network
  *   first, the cached copy only offline — new builds arrive on their own.
+ * - The maps' floor (/map-floor/vN/, 2026-12-21) is versioned by its folder:
+ *   cache first.
  * - Esri imagery is NOT stored: its terms restrict keeping tiles. It stays in
  *   the ordinary browser cache.
  * - At most MAX_ENTRIES tiles (~150–250 MB); the oldest go first.
@@ -35,6 +37,7 @@ function kindOf(url) {
   if (url.hostname === "tiles.openfreemap.org") return /^\/planet\/?$/.test(url.pathname) ? "index" : "tile";
   if (url.hostname === "s3.amazonaws.com" && url.pathname.startsWith("/elevation-tiles-prod/terrarium/")) return "tile";
   if (url.hostname === "tiles.mapterhorn.com" && !url.pathname.startsWith("/imagery/") && url.pathname.endsWith(".webp")) return "tile";
+  if (url.origin === self.location.origin && url.pathname.startsWith("/map-floor/")) return "tile";
   return null;
 }
 

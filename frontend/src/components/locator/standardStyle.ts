@@ -1,5 +1,6 @@
 import type { ExpressionSpecification, LayerSpecification, SkySpecification, StyleSpecification } from "maplibre-gl";
 import type { Theme } from "../../lib/theme";
+import { floorDepthLayer, floorOverviewLayer, floorSeaLayer, floorSources, TILED_DEPTH_FROM, TILED_DEPTH_OPACITY } from "../../lib/mapFloor";
 import { DEPTH_LAYER_MAXZOOM, DEPTH_MAXZOOM, DEPTH_URL, GLYPHS_URL, IMAGERY_URL, RELIEF_MAXZOOM, RELIEF_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../../lib/mapTileSources";
 
 /**
@@ -95,7 +96,8 @@ const SEA_DEPTH: ExpressionSpecification = ["interpolate", ["linear"], ["elevati
 /** The same depth steps, lighter, for the Papier sea. */
 const SEA_DEPTH_PAPER: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
   -6000, "#7FA5BC", -2000, "#8FB4CC", -200, "#A2C2D6", -60, "#B4CFDF", -20, "rgba(198,220,232,0)"];
-const SEA_DEPTH_OPACITY: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 7, 1, 10, 0];
+// In from the floor's overview at zoom 5, out again from 7 to 10 (lib/mapFloor.ts).
+const SEA_DEPTH_OPACITY = TILED_DEPTH_OPACITY;
 
 const roadWidth = (base: number, z18: number): ExpressionSpecification =>
   ["interpolate", ["exponential", 1.6], ["zoom"], 10, base, 18, z18];
@@ -200,6 +202,9 @@ function groundStyle(theme: Theme): StyleSpecification {
       base: { type: "vector", url: TILES_URL },
       relief: { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: RELIEF_MAXZOOM },
       depth: { type: "raster-dem", tiles: [DEPTH_URL], tileSize: 256, encoding: "terrarium", maxzoom: DEPTH_MAXZOOM },
+      // The floor (lib/mapFloor.ts, 2026-12-21): sea and deep water resident
+      // from the start, under the tiles' exact water and depth.
+      ...floorSources(theme),
     },
     layers: [
       { id: "land", type: "background", paint: { "background-color": C.land } },
@@ -235,8 +240,11 @@ function groundStyle(theme: Theme): StyleSpecification {
         filter: roadClass("pitch", "stadium", "playground", "cemetery", "garden"),
         paint: { "fill-color": C.park, "fill-opacity": 0.7 },
       },
+      floorSeaLayer(C.water),
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": C.water } },
-      { id: "sea-depth", type: "color-relief", source: "depth", maxzoom: DEPTH_LAYER_MAXZOOM, paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
+      floorDepthLayer(),
+      floorOverviewLayer(),
+      { id: "sea-depth", type: "color-relief", source: "depth", minzoom: TILED_DEPTH_FROM, maxzoom: DEPTH_LAYER_MAXZOOM, paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
       {
         id: "waterway", type: "line", source: "base", "source-layer": "waterway",
         paint: { "line-color": C.waterLine, "line-width": ["interpolate", ["linear"], ["zoom"], 10, 0.6, 16, 2.5] },
