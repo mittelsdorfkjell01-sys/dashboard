@@ -1,15 +1,14 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { t } from "i18next";
 import { SearchIcon } from "../lib/icons";
 import type { WhereSelection } from "../lib/searchSubmit";
-
-const SearchPanel = lazy(() => import("./search/SearchPanel"));
+import LazySearchPanel, { preloadSearchPanel } from "./search/LazySearchPanel";
 
 /**
  * Desktop search entry: the large bar in the landing hero, or the compact pill
  * docked in the header once scrolled. Tapping either grows the one search
  * panel out of it (see SearchPanel); phones use MobileSearchTrigger, which
- * opens the same panel.
+ * opens the same panel. The panel hides the entry while it is up.
  */
 export default function SearchBar({
   variant = "hero",
@@ -29,7 +28,7 @@ export default function SearchBar({
     setOpen(true);
   };
   // Warm the panel's chunk on intent, so the first open does not wait for it.
-  const warm = () => void import("./search/SearchPanel");
+  const warm = () => void preloadSearchPanel().catch(() => undefined);
 
   return (
     <>
@@ -40,9 +39,7 @@ export default function SearchBar({
           onClick={() => show()}
           onPointerEnter={warm}
           onFocus={warm}
-          className={`flex min-h-11 max-w-full items-center gap-2.5 rounded-card border border-line bg-surface py-1 pl-4 pr-1 text-ui font-medium text-ink shadow-card transition-shadow hover:shadow-float ${
-            open ? "invisible" : ""
-          }`}
+          className="flex min-h-11 max-w-full items-center gap-2.5 rounded-card border border-line bg-surface py-1 pl-4 pr-1 text-ui font-medium text-ink shadow-card transition-shadow hover:shadow-float"
         >
           <span data-fold-label className="truncate">{t("search.searchVerb")}</span>
           <span className="grid h-7 w-7 shrink-0 place-items-center text-ink">
@@ -51,35 +48,35 @@ export default function SearchBar({
         </button>
       ) : (
         <div className="relative">
+          {/* The bar is the panel folded shut: "Jetzt suchen" and the bare
+              lupe in the bar's own ink (white on the dark bar, ink on the
+              light one). Since 2026-12-24 as before the pill: 56px tall, the
+              content width, 12px corners, no disc behind the lupe. */}
           <button
             ref={triggerRef}
             type="button"
             onClick={() => show()}
             onPointerEnter={warm}
             onFocus={warm}
-            className={`hero-glass flex h-11 w-full items-center gap-2.5 rounded-full py-1.5 pl-5 pr-1.5 text-left ${
-              open ? "invisible" : ""
-            }`}
+            className="hero-glass flex h-14 w-full items-center gap-3 rounded-search pl-[1.375rem] pr-4 text-left"
           >
-            <span data-fold-label className="hero-glass-hint flex-1 truncate text-ui">
-              {t("search.panel.fieldLabel")}
+            <span data-fold-label className="hero-glass-hint flex-1 truncate text-body">
+              {t("search.searchNow")}
             </span>
-            <span className="hero-glass-disc grid h-8 w-8 shrink-0 place-items-center rounded-full">
-              <SearchIcon className="text-ui" />
+            <span className="hero-glass-lupe grid h-8 w-8 shrink-0 place-items-center">
+              <SearchIcon className="text-lead" />
             </span>
           </button>
         </div>
       )}
       {loaded && (
-        <Suspense fallback={null}>
-          <SearchPanel
-            open={open}
-            onClose={() => setOpen(false)}
-            returnFocusRef={triggerRef}
-            onResolve={onResolve}
-            initialText={initialText}
-          />
-        </Suspense>
+        <LazySearchPanel
+          open={open}
+          onClose={() => setOpen(false)}
+          returnFocusRef={triggerRef}
+          onResolve={onResolve}
+          initialText={initialText}
+        />
       )}
     </>
   );

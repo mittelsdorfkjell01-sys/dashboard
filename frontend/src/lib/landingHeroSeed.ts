@@ -146,6 +146,17 @@ function focalPosition(focal?: { x: number; y: number } | null): string {
     : "50% 50%";
 }
 
+/** The phone (<640px) hero height: the first row of tiles stays in view
+ *  under the photo. `.landing-hero` in index.css carries the same expression
+ *  (a test keeps the two identical). */
+export const LANDING_HERO_MOBILE_HEIGHT =
+  "max(360px,calc(100svh - 88px - (100vw - 48px) / 2 * 0.5625 - 76px - 16px))";
+
+/** The desktop (≥1024px) hero height; `.landing-hero` in index.css carries
+ *  the same expression (a test keeps the two identical). */
+export const LANDING_HERO_DESKTOP_HEIGHT =
+  "max(360px,calc(100svh - 88px - (min(100vw,1570px) - 208px) / 5 * 0.5625 - 76px - 24px))";
+
 /**
  * Paint the chosen photo before the app bundle has loaded. It mirrors the
  * landing hero (section height, object-cover crop, focal point, rotation, the
@@ -162,11 +173,12 @@ function paintBootHero(pick: HeroSeedSpot, srcset: string): HTMLImageElement | n
     : "none";
   const style = document.createElement("style");
   style.textContent = `
-#${BOOT_HERO_ID}{position:absolute;inset:0 0 auto 0;height:92svh;overflow:hidden;background:#161210;pointer-events:none}
+#${BOOT_HERO_ID}{position:absolute;inset:0 0 auto 0;height:${LANDING_HERO_MOBILE_HEIGHT};overflow:hidden;background:#161210;pointer-events:none}
 #${BOOT_HERO_ID} img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:${focalPosition(image.focal_mobile ?? image.focal)};transform:${transform}}
 #${BOOT_HERO_ID} .tint{position:absolute;inset:0;background:linear-gradient(to bottom,transparent,transparent,rgba(36,28,23,.35))}
 #${BOOT_HERO_ID} .wash{position:absolute;inset:0 0 auto 0;height:9rem;background:linear-gradient(to bottom,rgba(255,255,255,.82) 0%,rgba(255,255,255,.62) 38%,rgba(255,255,255,.28) 70%,rgba(255,255,255,0) 100%)}
-@media (min-width:640px){#${BOOT_HERO_ID}{height:100svh}#${BOOT_HERO_ID} img{object-position:${focalPosition(image.focal)}}#${BOOT_HERO_ID} .wash{height:11rem}}`;
+@media (min-width:640px){#${BOOT_HERO_ID}{height:100svh}#${BOOT_HERO_ID} img{object-position:${focalPosition(image.focal)}}#${BOOT_HERO_ID} .wash{height:11rem}}
+@media (min-width:1024px){#${BOOT_HERO_ID}{height:${LANDING_HERO_DESKTOP_HEIGHT}}}`;
   const layer = document.createElement("div");
   layer.id = BOOT_HERO_ID;
   layer.setAttribute("aria-hidden", "true");

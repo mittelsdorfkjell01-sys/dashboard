@@ -1026,7 +1026,7 @@ export const en = {
   },
   search: {
     panel: {
-      fieldLabel: "Spot, region, country or place",
+      fieldLabel: "Spots, regions or places",
       examples: "For example",
       suggestions: "Suggestions",
       popular: "Popular",

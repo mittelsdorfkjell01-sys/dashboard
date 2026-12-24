@@ -1,6 +1,7 @@
 import { LngLat } from "maplibre-gl";
 import type { ExpressionSpecification, LayerSpecification, Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import type { Theme } from "../lib/theme";
+import { floorDepthLayer, floorOverviewLayer, floorSeaLayer, floorSources, TILED_DEPTH_FROM, TILED_DEPTH_OPACITY } from "../lib/mapFloor";
 import { DEPTH_LAYER_MAXZOOM, DEPTH_MAXZOOM, DEPTH_URL, GLYPHS_URL, IMAGERY_URL, RELIEF_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../lib/mapTileSources";
 
 /**
@@ -97,7 +98,8 @@ const SEA_DEPTH: ExpressionSpecification = ["interpolate", ["linear"], ["elevati
 /** The same depth steps, lighter, for the Papier sea. */
 const SEA_DEPTH_PAPER: ExpressionSpecification = ["interpolate", ["linear"], ["elevation"],
   -6000, "#7FA5BC", -2000, "#8FB4CC", -200, "#A2C2D6", -60, "#B4CFDF", -20, "rgba(198,220,232,0)"];
-const SEA_DEPTH_OPACITY: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], 7, 1, 10, 0];
+// In from the floor's overview at zoom 5, out again from 7 to 10 (lib/mapFloor.ts).
+const SEA_DEPTH_OPACITY = TILED_DEPTH_OPACITY;
 
 const NAMES = {
   map: { water: "#21425A", country: "#4F4940", town: "#2B2722", village: "#4F4940", halo: "rgba(0,0,0,0)", haloWidth: 0, coast: "rgba(43,39,34,0.3)" },
@@ -142,6 +144,9 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }, 
     // the depth tint from the Mapzen tiles, coarse and only out to zoom 10.
     sources.dem = { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: 11 };
     sources.depth = { type: "raster-dem", tiles: [DEPTH_URL], tileSize: 256, encoding: "terrarium", maxzoom: DEPTH_MAXZOOM };
+    // The floor (lib/mapFloor.ts, 2026-12-21): sea and deep water resident
+    // from the start, under the tiles' exact water and depth.
+    Object.assign(sources, floorSources(theme));
     const d = DETAIL[theme];
     const cover = (id: string, classes: string[], color: string, layer = "landcover"): LayerSpecification => ({
       id, type: "fill", source: "base", "source-layer": layer, minzoom: DETAIL_FROM, filter: classIn(...classes), paint: { "fill-color": color, "fill-opacity": fadeIn(DETAIL_FROM) },
@@ -161,13 +166,16 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }, 
       cover("sand", ["sand", "beach"], d.sand),
       cover("urban", ["residential", "suburb", "neighbourhood", "commercial", "industrial", "retail"], d.urban, "landuse"),
       { id: "green", type: "fill", source: "base", "source-layer": "landcover", filter: classIn("wood", "forest"), paint: { "fill-color": G.wood, "fill-opacity": 0.6 } },
+      floorSeaLayer(G.water),
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": G.water } },
+      floorDepthLayer(),
+      floorOverviewLayer(),
       street("path", ["path"], d.track, ["interpolate", ["linear"], ["zoom"], 12, 0.6, 14, 1], { "line-dasharray": [1.5, 2] }),
       street("track", ["track"], d.track, ["interpolate", ["linear"], ["zoom"], 12, 0.7, 14, 1.1], { "line-dasharray": [3, 2] }),
       street("minor-case", ["minor", "service", "tertiary"], d.roadCase, roadWidth(1.2, 9)),
       street("minor", ["minor", "service", "tertiary"], d.road, roadWidth(0.6, 7)),
       { id: "building", type: "fill", source: "base", "source-layer": "building", minzoom: 12, paint: { "fill-color": d.building, "fill-outline-color": d.buildingLine, "fill-opacity": fadeIn(12) } },
-      { id: "depth", type: "color-relief", source: "depth", maxzoom: DEPTH_LAYER_MAXZOOM, paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
+      { id: "depth", type: "color-relief", source: "depth", minzoom: TILED_DEPTH_FROM, maxzoom: DEPTH_LAYER_MAXZOOM, paint: { "color-relief-color": theme === "dark" ? SEA_DEPTH : SEA_DEPTH_PAPER, "color-relief-opacity": SEA_DEPTH_OPACITY } },
       { id: "coast", type: "line", source: "base", "source-layer": "water", paint: { "line-color": G.coast, "line-width": ["interpolate", ["linear"], ["zoom"], 4, 0.4, 10, 1] } },
       { id: "road", type: "line", source: "base", "source-layer": "transportation", minzoom: 8, filter: classIn("motorway", "trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": G.road, "line-width": roadWidth(0.6, 8) } },
       { id: "boundary", type: "line", source: "base", "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": G.border, "line-width": 0.8, "line-dasharray": [3, 2] } },

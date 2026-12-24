@@ -24,6 +24,9 @@ import { GLOBE_SKY, setGround, standardStyle, type MapGround, type MapView } fro
 import { t } from "i18next";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
 import { useSiteTheme } from "../lib/theme";
+import { ALL_LEVELS, warmCoarserTiles } from "../public-map/tileWarmup";
+import { allowsPrefetch } from "../lib/mapPrefetch";
+import { FLOOR_DEPTH, FLOOR_OVERVIEW } from "../lib/mapFloor";
 import MapIsland, { IslandButton, IslandSwitch, LocateGlyph, RouteGlyph } from "./map/MapIsland";
 
 /** Exactly where parking, cafés, restaurants, campsites and surf schools
@@ -155,6 +158,9 @@ export default function LocatorMap({
 
   const [active, setActive] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
+  /** Tapped to use or opened full-screen: zooming out is warmed all the way. */
+  const engagedRef = useRef(false);
+  engagedRef.current = active || fullscreen;
   /** The map stands full-screen: the island fades in only then (Morph). */
   const [settled, setSettled] = useState(false);
   const [poisShown, setPoisShown] = useState(true);
@@ -415,8 +421,22 @@ export default function LocatorMap({
     const resizeObserver = new ResizeObserver(() => map.resize({ fromResize: true }));
     resizeObserver.observe(container);
     map.once("load", () => setReady(true));
+    // Coarser tiles are fetched ahead while the map idles, so zooming out
+    // finds the relief already there (2026-12-21); sea and deep water come
+    // with the floor (lib/mapFloor.ts). Only once the map is in use — tapped
+    // or full-screen — not on every spot visit, where most never zoom.
+    const reach = (levels: number) => () => (engagedRef.current ? levels : 0);
+    const stopWarming = warmCoarserTiles(map, [
+      { id: "relief", levels: reach(ALL_LEVELS), budget: 300 },
+      { id: "base", levels: reach(4), budget: 80 },
+      { id: "depth", levels: reach(4), budget: 80 },
+      { id: FLOOR_DEPTH, levels: reach(ALL_LEVELS), budget: 100 },
+      { id: FLOOR_OVERVIEW, levels: reach(ALL_LEVELS), budget: 100 },
+      { id: "imagery", levels: reach(3) },
+    ], allowsPrefetch);
 
     return () => {
+      stopWarming();
       window.clearTimeout(errorTimer);
       cancelAnimationFrame(layoutFrame);
       resizeObserver.disconnect();
@@ -683,6 +703,8 @@ export default function LocatorMap({
     const map = mapRef.current;
     if (!map || !ready) return;
     setInteractive(map, active);
+    // A fresh idle starts the warm-up's wider reach without a camera move.
+    if (active || fullscreen) map.triggerRepaint();
     // Fullscreen hands focus to its close button (effect below). When the map
     // finished loading only after the tap — the production build, 2026-11-23 —
     // this used to pull focus back onto the canvas.

@@ -1,5 +1,8 @@
-import { viewAround, viewTileUrls } from "../public-map/tileWarmup";
+import { viewAround, viewTileUrls, type TileView } from "../public-map/tileWarmup";
+import { parseFieldUrlState } from "../weather-map/fieldUrlState";
+import { FLOOR_DEPTH_MAXZOOM, FLOOR_OVERVIEW_MAXZOOM, FLOOR_SEA_URL, floorDepthUrl, floorOverviewUrl } from "./mapFloor";
 import { RELIEF_URL, VECTOR_TILEJSON_URL } from "./mapTileSources";
+import type { Theme } from "./theme";
 
 /**
  * Warming the maps a spot page leads to (2026-12-03, "wenn man einen Spot
@@ -8,6 +11,7 @@ import { RELIEF_URL, VECTOR_TILEJSON_URL } from "./mapTileSources";
  * when they open: the Lage map on Spot-Info and /map from the Daten tab.
  * With the tile cache (public/tile-sw.js) they then stay for later visits.
  * Only what opening needs (~25 tiles); zooming out on /map is warmed there.
+ * The landing warms /map's opening view the same way (`prefetchPublicMap`).
  * Never on Save-Data or 2G.
  */
 
@@ -59,10 +63,13 @@ export function spotMapTileUrls(vector: string | null, lng: number, lat: number,
 /** Fetches the opening tiles of both maps around a spot, a few at a time. */
 export async function prefetchSpotMaps(lng: number, lat: number): Promise<void> {
   if (!allowsPrefetch()) return;
-  const urls = spotMapTileUrls(await vectorTiles(), lng, lat, { width: window.innerWidth, height: window.innerHeight })
-    .filter((url) => !requested.has(url));
-  for (const url of urls) requested.add(url);
-  const queue = [...urls];
+  await fetchAhead(spotMapTileUrls(await vectorTiles(), lng, lat, { width: window.innerWidth, height: window.innerHeight }));
+}
+
+/** Fetches `urls` not asked for yet, four at a time, at low priority. */
+async function fetchAhead(urls: string[]): Promise<void> {
+  const queue = urls.filter((url) => !requested.has(url));
+  for (const url of queue) requested.add(url);
   const worker = async () => {
     for (let url = queue.shift(); url; url = queue.shift()) {
       // A miss is harmless: the map asks for the tile itself when needed.
@@ -70,4 +77,45 @@ export async function prefetchSpotMaps(lng: number, lat: number): Promise<void> 
     }
   };
   await Promise.all([worker(), worker(), worker(), worker()]);
+}
+
+/** MapLibre rounds the zoom for raster tiles where vector ones floor it: the
+ *  same view at the zoom the raster level is chosen by. */
+const rasterLevelView = (view: TileView): TileView => ({ ...view, zoom: Math.round(view.zoom) });
+
+/**
+ * What /map, opened bare from the landing's Karte pill, needs to show its
+ * whole picture at once (2026-12-24, "die Karte soll so fertig geladen sein
+ * wie ganz rausgezoomt, sodass man Höhen und Tiefen gut sieht"): the floor's
+ * sea, the depth of the overview and the relief of the opening view. Not the
+ * vector tiles: at that zoom they weigh ~9 MB, too much to fetch for every
+ * landing visit; they add names, borders and lakes once the map is open.
+ * Exported for tests.
+ */
+export function publicMapStartUrls(theme: Theme, viewport: { width: number; height: number }): string[] {
+  // /map without a camera in its address: fieldUrlState's default, in the
+  // map's canvas zoom (shared zoom − 1, as public-map/PublicMap).
+  const { center, zoom } = parseFieldUrlState("");
+  const view = rasterLevelView(viewAround(center[0], center[1], zoom - 1, viewport.width, viewport.height));
+  return [
+    FLOOR_SEA_URL,
+    ...viewTileUrls(floorOverviewUrl(theme), view, { tileSize: 256, maxzoom: FLOOR_OVERVIEW_MAXZOOM }, 64),
+    ...viewTileUrls(floorDepthUrl(theme), view, { tileSize: 256, maxzoom: FLOOR_DEPTH_MAXZOOM }, 64),
+    ...viewTileUrls(RELIEF_URL, view, { tileSize: 512, maxzoom: 11 }, 64),
+  ];
+}
+
+let publicMapWarmed = false;
+
+/** Warms /map while the landing idles: its code, then its opening picture. */
+export async function prefetchPublicMap(theme: Theme): Promise<void> {
+  if (publicMapWarmed || !allowsPrefetch()) return;
+  publicMapWarmed = true;
+  // The same specifier as the /map route (main.tsx), so it is the same chunk.
+  await import("../public-map/PublicMap").catch(() => undefined);
+  // MapLibre's worker script is only asked for when the map is created, and
+  // the map draws nothing before it runs (~0.5 MB; lib/maplibreWorker.ts).
+  const worker = await import("maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url").catch(() => null);
+  if (worker) await fetchAhead([worker.default]);
+  await fetchAhead(publicMapStartUrls(theme, { width: window.innerWidth, height: window.innerHeight }));
 }

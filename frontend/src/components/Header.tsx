@@ -1,9 +1,9 @@
-import { lazy, Suspense, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import MobileSearchTrigger from "./MobileSearchTrigger";
 import type { WhereSelection } from "../lib/searchSubmit";
 
-const SearchPanel = lazy(() => import("./search/SearchPanel"));
+import LazySearchPanel from "./search/LazySearchPanel";
 
 /**
  * The public map's search entry: the magnifier glyph alone, sized to sit in
@@ -41,14 +41,12 @@ export default function Header({
         <MobileSearchTrigger onClick={openMobileSearch} label={t("header.searchPlaceholder")} iconOnly />
       </div>
       {mobileSearchLoaded && (
-        <Suspense fallback={null}>
-          <SearchPanel
-            open={mobileSearchOpen}
-            onClose={() => setMobileSearchOpen(false)}
-            returnFocusRef={mobileSearchTriggerRef}
-            onResolve={onResolve}
-          />
-        </Suspense>
+        <LazySearchPanel
+          open={mobileSearchOpen}
+          onClose={() => setMobileSearchOpen(false)}
+          returnFocusRef={mobileSearchTriggerRef}
+          onResolve={onResolve}
+        />
       )}
     </>
   );

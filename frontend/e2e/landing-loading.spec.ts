@@ -87,12 +87,12 @@ test("hero search remains fully visible when opened after scrolling", async ({ p
   const sentinelBox = await page.locator("[data-landing-header-sentinel]").boundingBox();
   expect(sentinelBox).not.toBeNull();
   await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 120));
-  await page.locator("#landing-search").getByRole("button", { name: "Spot, Region, Land oder Ort" }).click();
+  await page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" }).click();
 
   // The panel grows out of the bar (same top edge) and stays on screen.
   const panel = page.getByTestId("search-panel");
   await expect(panel).toBeVisible();
-  await expect(page.getByRole("combobox", { name: "Spot, Region, Land oder Ort" })).toBeFocused();
+  await expect(page.getByRole("combobox", { name: "Spots, Regionen oder Orte" })).toBeFocused();
   // One field, no tabs (Entdecken removed 2026-12-20).
   await expect(panel.getByRole("tab")).toHaveCount(0);
 
@@ -125,7 +125,7 @@ test("mobile search closes on Escape and returns focus to its trigger", async ({
 
   const dialog = page.getByRole("dialog", { name: "Suche" });
   await expect(dialog).toBeVisible();
-  await expect(dialog.getByRole("combobox", { name: "Spot, Region, Land oder Ort" })).toBeVisible();
+  await expect(dialog.getByRole("combobox", { name: "Spots, Regionen oder Orte" })).toBeVisible();
 
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("search-panel-root")).toHaveCount(0);
@@ -184,7 +184,7 @@ test("desktop hero search folds into the header pill", async ({ page }, testInfo
   });
 
   await page.goto("/");
-  const heroTrigger = page.locator("#landing-search").getByRole("button", { name: "Spot, Region, Land oder Ort" });
+  const heroTrigger = page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" });
   await expect(heroTrigger).toBeVisible();
   const sentinelBox = await page.locator("[data-landing-header-sentinel]").boundingBox();
   expect(sentinelBox).not.toBeNull();

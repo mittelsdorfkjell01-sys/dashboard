@@ -425,7 +425,7 @@ test.describe("desktop", () => {
 
   test("the landing search keeps its place while the menu is open", async ({ page }) => {
     await page.goto("/");
-    const search = page.getByText("Spot, Region, Land oder Ort").filter({ visible: true }).first();
+    const search = page.getByText("Jetzt suchen").filter({ visible: true }).first();
     await expect(search).toBeVisible();
     const before = await box(search);
     await openMenu(page);

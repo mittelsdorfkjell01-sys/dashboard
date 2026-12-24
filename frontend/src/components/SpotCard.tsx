@@ -122,19 +122,17 @@ export default function SpotCard({
       </div>
 
       <div className={`flex flex-1 flex-col ${compact ? "gap-0 pt-1.5" : "gap-0 pt-1.5 sm:pt-2"}`}>
-        {/* The name owns the whole first line (2026-12-19). Beside the wind
-            figure it had half a phone tile, and a single long word broke mid-
-            letter ("Valdevaquer|os", "Brouwersda|m"). Now it wraps at spaces
-            over up to two lines; `break-words` is only the last resort for a
-            word wider than the whole tile. The figures moved one line down,
-            to the right of region (wind) and sports (wave). The compact map
-            tile has no second line, so its wind keeps its place beside the
-            name. */}
+        {/* The name owns the whole first line (2026-12-19) and stays on it:
+            a name wider than the tile ends in an ellipsis instead of wrapping
+            onto a second line (2026-12-24), so every tile in a row has the
+            same foot. The figures sit one line down, to the right of region
+            (wind) and sports (wave). The compact map tile has no second line,
+            so its wind keeps its place beside the name. */}
         <div className="flex items-baseline justify-between gap-3">
           <p
             className={`flex min-w-0 items-baseline gap-1.5 font-semibold text-ink ${compact ? "text-ui" : "text-body"}`}
           >
-            <span className="line-clamp-2 min-w-0 break-words hyphens-auto">{spot.name}</span>
+            <span className="min-w-0 truncate" title={spot.name}>{spot.name}</span>
             <SpotOriginMark origin={spot.origin} />
           </p>
           {compact && !mapRail && windValue != null && (
@@ -166,7 +164,9 @@ export default function SpotCard({
         )}
 
         {!compact && !mapRail && (sports || waveValue != null) && (
-          <div className="mt-auto flex min-w-0 items-baseline justify-between gap-3 pt-1">
+          // Directly under region and country (2026-12-24), not pushed to the
+          // tile's foot.
+          <div className="flex min-w-0 items-baseline justify-between gap-3">
             {/* `block` so `truncate` actually clips: an inline <span> ignores
                 overflow, letting a full sports list spill past the card edge. */}
             <span className="block min-w-0 truncate text-caption text-muted sm:text-caption">{sports}</span>

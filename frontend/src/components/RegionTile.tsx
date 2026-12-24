@@ -69,7 +69,7 @@ export default function RegionTile({
         {geography && <p className="truncate text-caption text-muted sm:text-caption">{geography}</p>}
 
         {sportsLine && (
-          <p className="mt-auto truncate pt-1 text-caption text-muted sm:text-caption">{sportsLine}</p>
+          <p className="truncate text-caption text-muted sm:text-caption">{sportsLine}</p>
         )}
       </div>
     </Link>
