@@ -12,6 +12,7 @@ import {
 import "./index.css";
 import { LenisProvider } from "./lib/lenis";
 import ScrollManager from "./components/ScrollManager";
+import SpotPageSkeleton from "./components/SpotPageSkeleton";
 import Landing from "./pages/Landing";
 import NotFound from "./pages/NotFound";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -23,6 +24,7 @@ import { PrefsProvider } from "./context/PrefsContext";
 import { SpotOriginProvider } from "./context/SpotOriginContext";
 import { initializeTheme } from "./lib/theme";
 import { registerTileCache } from "./lib/tileCache";
+import { allowsPrefetch } from "./lib/mapPrefetch";
 import { loadSpotDetailPage, prefetchSpotDetail } from "./lib/spotDetailPrefetch";
 // Side-effect import: initialises i18next before the first component renders.
 import { DEFAULT_LOCALE, preferredLocale } from "./lib/i18n";
@@ -39,6 +41,13 @@ if (initialSpotMatch) {
   } catch {
     // A malformed encoded slug should fall through to normal route handling.
   }
+} else if (!ADMIN_DEPLOY && allowsPrefetch()) {
+  // Anywhere else on the public site, fetch the Info page's code once the
+  // page is idle (2026-12-24): the first tap on a spot then shows its preview
+  // at once instead of waiting for the chunk. About 40 KB compressed.
+  const warmSpotPage = () => void loadSpotDetailPage().catch(() => undefined);
+  if (typeof window.requestIdleCallback === "function") window.requestIdleCallback(warmSpotPage, { timeout: 4000 });
+  else window.setTimeout(warmSpotPage, 2000);
 }
 
 type FrontendBootstrapState = {
@@ -61,7 +70,16 @@ const frontendRoot = (bootstrapState.root ??= ReactDOM.createRoot(rootElement));
 // /map is the site's one public map (public-map/, 2026-11-19). The old
 // two-engine page (pages/MapView.tsx) and wind map were deleted 2026-11-28.
 const MapView = React.lazy(() => import("./public-map/PublicMap"));
-const SpotDetail = React.lazy(loadSpotDetailPage);
+const SpotDetailPage = React.lazy(loadSpotDetailPage);
+/** Until its code is in, a spot page shows its own grey placeholders, not
+ *  the generic loading line (2026-12-24). */
+function SpotDetail() {
+  return (
+    <Suspense fallback={<SpotPageSkeleton />}>
+      <SpotDetailPage />
+    </Suspense>
+  );
+}
 const RegionDetail = React.lazy(() => import("./pages/RegionDetail"));
 const SearchResults = React.lazy(() => import("./pages/SearchResults"));
 const Impressum = React.lazy(() => import("./pages/Impressum"));
