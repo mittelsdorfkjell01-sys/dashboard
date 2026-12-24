@@ -336,6 +336,13 @@ async function mockMapTiles(page: Page, options: { failTiles?: () => boolean } =
   // Luftbild is the spot map's default ground since 2026-12-12; any PNG
   // stands in for the imagery.
   await page.route(/server\.arcgisonline\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
+  // The maps' own floor (public/map-floor, 2026-12-24) is empty here like every
+  // other map content: the real world sea and tints made the fly-out to the
+  // globe too slow for software WebGL on CI runners (each frame ~250 ms).
+  await page.route(/\/map-floor\//, (route) =>
+    route.request().url().endsWith(".json")
+      ? route.fulfill({ json: { type: "FeatureCollection", features: [] } })
+      : route.abort("failed"));
   await page.route(/https:\/\/tiles\.openfreemap\.org\/.*/, async (route) => {
     const path = new URL(route.request().url()).pathname;
     if (path === "/planet") {
