@@ -582,7 +582,6 @@ export const en = {
       present: "Available",
       absent: "Not available",
       unknown: "Unknown",
-      unknownGroup: "No details:",
       onSite: "On site",
     },
     tabsLabel: "Spot view",

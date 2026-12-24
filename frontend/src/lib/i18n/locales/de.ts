@@ -792,7 +792,6 @@ export const de = {
       present: "Vorhanden",
       absent: "Nicht vorhanden",
       unknown: "Unbekannt",
-      unknownGroup: "Keine Angaben:",
       onSite: "Vor Ort",
     },
     tabsLabel: "Spot-Ansicht",

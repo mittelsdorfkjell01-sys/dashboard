@@ -1089,12 +1089,15 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   await expect(windMonths).toBeVisible();
   await expect(windMonths).toHaveAttribute("href", /\/daten#windmonate$/);
   await expect(windMonths.getByText(/Anteil Stunden mit 15–20 kn/)).toBeVisible();
-  // Facilities (2026-12-20): in the profile column under Windmonate; the two
-  // unchecked ones (toilet, changing room) share one "Keine Angaben" row.
+  // Facilities (2026-12-20): in the profile column under Windmonate. Since
+  // 2026-12-24 every amenity has its own row with a glyph — the unchecked
+  // ones (toilet, changing room) end in ✗ like an absent one, labelled
+  // "Unbekannt" for screen readers; no "Keine Angaben" summary row.
   const facilityTable = grid.getByRole("table", { name: "Ausstattung am Spot" });
-  await expect(facilityTable.getByRole("row")).toHaveCount(6);
-  await expect(facilityTable.getByRole("rowheader", { name: "Keine Angaben:" })).toBeVisible();
+  await expect(facilityTable.getByRole("row")).toHaveCount(7);
+  await expect(facilityTable.getByRole("rowheader", { name: "Keine Angaben:" })).toHaveCount(0);
   await expect(facilityTable.getByText("Unbekannt", { exact: true })).toHaveCount(0);
+  await expect(facilityTable.getByRole("row", { name: /Toilette/ }).getByRole("img", { name: "Unbekannt" })).toBeVisible();
   const [monthsBox, tableBox] = await Promise.all([windMonths.boundingBox(), facilityTable.boundingBox()]);
   expect(roseBox!.y + roseBox!.height).toBeLessThanOrEqual(monthsBox!.y);
   expect(monthsBox!.y + monthsBox!.height).toBeLessThanOrEqual(tableBox!.y);
