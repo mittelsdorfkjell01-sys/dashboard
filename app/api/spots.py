@@ -49,7 +49,7 @@ from app.live.weather_contract import (
 from app.models import AppUser, Spot, SpotWeatherProfile, SpotWeatherSector, WindClimatologyRun
 from app.names import normalize_name, slugify
 from app.public_catalog import PUBLISHED, get_published_spot, published_spot_exists
-from app.schemas import LandingSpots, SpotRead, SpotSummary
+from app.schemas import LandingFacets, LandingSpots, SpotRead, SpotSummary
 from app.schemas.common import GeoPoint
 from app.schemas.live import ForecastSeriesRead, ForecastSummaryRead, LiveConditionsRead
 from app.similarity import service as similarity_service
@@ -217,12 +217,93 @@ def _summary_options(*, load_region: bool = True):
     return options
 
 
+LandingClassification = Literal["world_class", "worth_trip"]
+LandingStyle = Literal["freeride", "freestyle", "big_air", "wave_riding"]
+
+# The landing filter panel's groups and their options, in panel order. The
+# facet counts below are computed for exactly these (decided 2026-12-24:
+# Einordnung + Stil joined Sportart and Level). Sports and levels mirror
+# app.admin.constants SPORTS / LEVELS; they are spelled out here because
+# importing app.admin pulls the whole admin package into the public cold start
+# (tests/test_landing_facets.py keeps the copies in step).
+LANDING_FACET_OPTIONS: dict[str, tuple[str, ...]] = {
+    "sport": ("kitesurf", "windsurf", "wing", "surf"),
+    "level": ("beginner", "advanced", "expert", "competition"),
+    "classification": ("world_class", "worth_trip"),
+    "style": ("freeride", "freestyle", "big_air", "wave_riding"),
+}
+
+
+def _landing_condition(group: str, value: str):
+    """SQL condition: a spot matches one landing filter option."""
+    if group == "sport":
+        return Spot.sports.any(value)
+    if group == "level":
+        return Spot.level.any(value)
+    if group == "classification":
+        return Spot.editorial_classification == value
+    if group == "style":
+        return Spot.style.any(value)
+    raise ValueError(group)
+
+
+def _landing_filters(selection: dict[str, str | None], *, skip: str | None = None) -> list:
+    """Published + every chosen landing option, except the group `skip`."""
+    filters = [Spot.status == PUBLISHED]
+    for group, value in selection.items():
+        if value is not None and group != skip:
+            filters.append(_landing_condition(group, value))
+    return filters
+
+
+@router.get("/landing/facets", response_model=LandingFacets)
+def landing_facets(
+    db: Session = Depends(get_db),
+    sport: str | None = Query(default=None),
+    level: str | None = Query(default=None),
+    classification: LandingClassification | None = Query(default=None),
+    style: LandingStyle | None = Query(default=None),
+) -> Response:
+    """Spot counts for every landing filter option under the current selection.
+
+    Each option counts the spots it would yield together with the choices in
+    the OTHER groups (a group's own choice is left out, so its options stay
+    comparable). One aggregate query over the published catalogue: the count
+    columns are `FILTER` clauses, so the table is read once however many
+    options there are.
+    """
+    selection = {"sport": sport, "level": level, "classification": classification, "style": style}
+    columns = [func.count(Spot.id).filter(*_landing_filters(selection)[1:] or [true()]).label("total")]
+    keys: list[tuple[str, str]] = []
+    for group, options in LANDING_FACET_OPTIONS.items():
+        others = _landing_filters(selection, skip=group)[1:]
+        columns.append(func.count(Spot.id).filter(*others or [true()]).label(f"{group}__all"))
+        keys.append((group, "all"))
+        for option in options:
+            columns.append(
+                func.count(Spot.id)
+                .filter(*others, _landing_condition(group, option))
+                .label(f"{group}__{option}")
+            )
+            keys.append((group, option))
+    row = db.execute(select(*columns).where(Spot.status == PUBLISHED)).one()
+    groups: dict[str, dict[str, int]] = {group: {} for group in LANDING_FACET_OPTIONS}
+    for index, (group, option) in enumerate(keys, start=1):
+        groups[group][option] = int(row[index] or 0)
+    payload = LandingFacets(total=int(row[0] or 0), groups=groups)
+    response = Response(content=payload.model_dump_json(), media_type="application/json")
+    set_landing_cache(response)
+    return response
+
+
 @router.get("/landing", response_model=LandingSpots)
 def landing_spots(
     db: Session = Depends(get_db),
     page: int = Query(default=1, ge=1, le=10_000),
     sport: str | None = Query(default=None),
     level: str | None = Query(default=None),
+    classification: LandingClassification | None = Query(default=None),
+    style: LandingStyle | None = Query(default=None),
     sort: Literal["recommended", "az"] = Query(default="recommended"),
 ) -> Response:
     """Return one landing catalogue page without loading the full catalogue.
@@ -252,11 +333,9 @@ def landing_spots(
     selected_ids = union(
         select(initial_ids.c.id), select(hero_ids.c.id)
     ).cte("landing_spot_ids")
-    published_filters = [Spot.status == PUBLISHED]
-    if sport is not None:
-        published_filters.append(Spot.sports.any(sport))
-    if level is not None:
-        published_filters.append(Spot.level.any(level))
+    selection = {"sport": sport, "level": level, "classification": classification, "style": style}
+    published_filters = _landing_filters(selection)
+    filtered = any(value is not None for value in selection.values())
 
     catalogue_stats = (
         select(
@@ -274,7 +353,7 @@ def landing_spots(
         .where(*published_filters)
         .cte("landing_filtered_stats")
     )
-    if sport is not None or level is not None or sort == "az":
+    if filtered or sort == "az":
         page_ids = (
             select(Spot.id.label("id"))
             .where(*published_filters)

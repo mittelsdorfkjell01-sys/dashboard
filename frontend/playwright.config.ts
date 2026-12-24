@@ -56,6 +56,7 @@ export default defineConfig({
         "**/landing-loading.spec.ts",
         "**/public-core.spec.ts",
         "**/public-resilience.spec.ts",
+        "**/recommendations.spec.ts",
         "**/search.spec.ts",
         "**/wind-climatology-v3-public.spec.ts",
       ],

@@ -125,6 +125,19 @@ export function useLandingSpotPage(
   return { ...state, data };
 }
 
+/** Facet counts for the landing filter panel. `selection` null → nothing is
+ *  fetched (the panel is closed). Each selection is cached on its own, so
+ *  stepping back to an earlier choice shows its counts at once. */
+export function useLandingFacets(
+  selection: api.LandingFilterSelection | null,
+): AsyncStateReloadable<api.LandingFacets> {
+  const key = selection ? `spots:landing-facets:${JSON.stringify(selection)}` : null;
+  return useSwr(key, () => api.getLandingFacets(selection!), {
+    maxAgeMs: 5 * 60_000,
+    revalidateOnMount: "stale",
+  });
+}
+
 /** Spots (+ their regions), adapted. Regions come from the shared cache, so a
  *  spot list never re-fetches the region catalogue from scratch. */
 export function useSpots(

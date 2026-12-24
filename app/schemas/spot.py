@@ -111,6 +111,17 @@ class LandingSpots(BaseModel):
     origins_mixed: bool = False
 
 
+class LandingFacets(BaseModel):
+    """Spot counts behind every landing filter option (GET /spots/landing/facets).
+
+    `groups[group]["all"]` is the group's "Alle" row; every other key is one
+    option. Each count already applies the choices of the other groups.
+    """
+
+    total: int
+    groups: dict[str, dict[str, int]]
+
+
 class SpotRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
