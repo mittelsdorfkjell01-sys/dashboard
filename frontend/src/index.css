@@ -80,6 +80,8 @@
   --sw-rose-gust: #CBD6DF;
   --sw-rose-wave: #2F475A;
   --sw-rose-ring: rgba(47, 71, 90, 0.26);
+  /* Degree ticks of the compass wreath (2026-12-24). */
+  --sw-rose-tick: rgba(47, 71, 90, 0.55);
   --sw-rose-label: #3D332C;
   --sw-danger-border: #FCA5A5;
   --sw-success: #15803D;
@@ -154,6 +156,7 @@ html[data-theme="dark"] {
   --sw-rose-gust: #3E4D59;
   --sw-rose-wave: #C8D5E0;
   --sw-rose-ring: rgba(162, 180, 196, 0.32);
+  --sw-rose-tick: rgba(162, 180, 196, 0.6);
   --sw-rose-label: #E5DED6;
   --sw-danger-border: #7F1D1D;
   --sw-success: #4ADE80;
@@ -181,6 +184,7 @@ html[data-theme="dark"] .swd-rose-map {
   --sw-rose-gust: #CBD6DF;
   --sw-rose-wave: #2F475A;
   --sw-rose-ring: rgba(47, 71, 90, 0.4);
+  --sw-rose-tick: rgba(47, 71, 90, 0.6);
   --sw-rose-label: #241C17;
 }
 

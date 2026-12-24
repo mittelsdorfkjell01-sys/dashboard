@@ -498,17 +498,16 @@ export default function SpotDetail() {
                 {/* Desktop: the profile column is as tall as the gallery
                     and holds all four (2026-12-20): facts, the rose,
                     Windmonate, the facilities, which end on the gallery's
-                    lower edge. The rose takes the height left over and is a
-                    square exactly that size (the map only under the rose).
-                    Should the four ever not fit, the column grows rather
-                    than squeeze the rose below 11rem. */}
-                <div className="contents lg:order-3 lg:flex lg:min-h-[var(--spot-gallery-height,630px)] lg:min-w-0 lg:flex-col lg:gap-6 lg:self-start">
+                    lower edge. Since 2026-12-24 the rose is a flat 2:1 strip
+                    of its own height; the free space is shared between the
+                    four blocks. Should they ever not fit, the column grows. */}
+                <div className="contents lg:order-3 lg:flex lg:min-h-[var(--spot-gallery-height,630px)] lg:min-w-0 lg:flex-col lg:justify-between lg:gap-6 lg:self-start">
                   <aside
                     aria-label={t("spot.profileSection")}
-                    className="contents lg:flex lg:min-h-0 lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-6"
+                    className="contents lg:flex lg:min-w-0 lg:flex-col lg:justify-between lg:gap-6"
                   >
                     <SpotFacts spot={spot} className="order-2 lg:order-none lg:shrink-0" />
-                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} dayHours={todayHours} fill className="order-4 lg:order-none lg:min-h-[11rem] lg:flex-1" />}
+                    {spot.coords && <SpotRoseTile coords={spot.coords} hours={roseHours} dayHours={todayHours} className="order-4 lg:order-none lg:shrink-0" />}
                   </aside>
                   <div className="order-6 min-w-0 lg:order-none lg:shrink-0">
                     <SpotWindMonthsTile spot={spot} spotId={spotId} bestSeason={bestSeason} />

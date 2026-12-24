@@ -1102,10 +1102,11 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   expect(roseBox!.y + roseBox!.height).toBeLessThanOrEqual(monthsBox!.y);
   expect(monthsBox!.y + monthsBox!.height).toBeLessThanOrEqual(tableBox!.y);
   // The profile column is as tall as the gallery: the facilities end on its
-  // lower edge, the rose takes the height left over as a square — the map
-  // only as large as the rose.
+  // lower edge. Since 2026-12-24 the rose tile is a flat 2:1 strip, the
+  // free height shared between the blocks.
   expect(Math.abs(tableBox!.y + tableBox!.height - galleryBottom)).toBeLessThanOrEqual(2);
-  expect(Math.abs(roseBox!.width - roseBox!.height)).toBeLessThanOrEqual(1);
+  const roseFrameBox = await rose.locator(".swd-rose-map").first().boundingBox();
+  expect(Math.abs(roseFrameBox!.width - 2 * roseFrameBox!.height)).toBeLessThanOrEqual(2);
   expect(roseBox!.x + roseBox!.width).toBeLessThanOrEqual(monthsBox!.x + monthsBox!.width + 1);
   // The rose is never cut off: its frame ends inside the swipe track.
   const [roseFrame, roseTrack] = await Promise.all([

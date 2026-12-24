@@ -5,11 +5,11 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { standardStyle } from "../locator/standardStyle";
 import { useSiteTheme } from "../../lib/theme";
 
-/** Close in on the spot (2026-12-18, a step closer in the second round):
- *  the shore line and the beach read clearly, so the bars show which way
- *  the wind meets the coast. 17 since 2026-12-20: the tile is only as large
- *  as the rose now, so it shows just the beach around the spot. */
-const ROSE_ZOOM = 17;
+/** How far the map stands back from the spot. 14 since 2026-12-24 (user
+ *  decision, after zoom 17 showed only water and sand): the whole bay is in
+ *  the picture, so the strip says where the spot lies on the coast and which
+ *  way the wind meets it. */
+const ROSE_ZOOM = 14;
 
 /**
  * The fixed map under the wind-and-waves rose: the Lage map's look, no

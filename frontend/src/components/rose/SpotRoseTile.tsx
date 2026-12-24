@@ -1,14 +1,14 @@
-import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import type { ForecastHour } from "../../lib/api";
 import type { NormalizedForecastHour } from "../../lib/forecastNormalization";
 import { useOptionalUnits } from "../../context/PrefsContext";
-import { formatWave, formatWind, windValue } from "../../lib/units";
+import { formatWave, formatWind } from "../../lib/units";
 import { directionName } from "../../lib/spotConditionHints";
 import {
-  ROSE_CENTER, ROSE_RINGS_KN, ROSE_SIZE, ringRadius, roseBars, roseReading,
+  ROSE_CENTER, ROSE_SIZE, ringRadius, roseBars, roseReading,
   type RoseBarKind, type RoseReading,
 } from "../../lib/spotRose";
 import { ChevronLeftIcon, ChevronRightIcon } from "../../lib/icons";
@@ -27,6 +27,26 @@ const BAR_CLASS: Record<RoseBarKind, string> = {
   sea: "fill-[var(--sw-rose-wave)] opacity-70",
 };
 
+/** The compass wreath (design 8, 2026-12-24): one circle just outside the
+ *  30 kn reach, a tick every 5°, longer ones at 30° and the cardinal points;
+ *  north carries its letter instead of a tick. */
+const WREATH_R = ringRadius(30) + 7;
+const WREATH_TICKS = (() => {
+  let minor = "";
+  let major = "";
+  for (let deg = 5; deg < 360; deg += 5) {
+    const cardinal = deg % 90 === 0;
+    const len = cardinal ? 15 : deg % 30 === 0 ? 10 : 6;
+    const a = (deg * Math.PI) / 180;
+    const [x0, y0] = [ROSE_CENTER + WREATH_R * Math.sin(a), ROSE_CENTER - WREATH_R * Math.cos(a)];
+    const [x1, y1] = [ROSE_CENTER + (WREATH_R + len) * Math.sin(a), ROSE_CENTER - (WREATH_R + len) * Math.cos(a)];
+    const d = `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`;
+    if (cardinal) major += d;
+    else minor += d;
+  }
+  return { minor, major };
+})();
+
 /**
  * "Wind & Wellen jetzt" as one tile (2026-12-17): a fixed map of the spot,
  * the rose over it, a three-word legend under it; the whole first page opens
@@ -42,9 +62,11 @@ const BAR_CLASS: Record<RoseBarKind, string> = {
  * pale wind bars readable on pale water — in light mode only: on the dark
  * page the same veil turned the sand ground into a dark khaki (2026-12-20).
  *
- * Since 2026-12-20 the desktop tile is exactly the rose: a square as large
- * as the column's leftover height allows (measured), centred, no map
- * running on beside it.
+ * Since 2026-12-24 (user decision, canvas "Karte & Windrose", variant A with
+ * design 8): the tile is a flat 2:1 strip at every width, the rose 84 % of
+ * its height in the middle, so the facilities under it always have room.
+ * The rose is a compass wreath — degree ticks round the 30 kn reach, only N
+ * named — instead of rings with figures; the map stands back at zoom 14.
  *
  * Renders nothing without a wind reading: an empty rose would claim calm.
  */
@@ -52,7 +74,6 @@ export default function SpotRoseTile({
   coords,
   hours,
   dayHours = [],
-  fill = false,
   className = "",
 }: {
   coords: [number, number];
@@ -60,9 +81,6 @@ export default function SpotRoseTile({
   hours: ForecastHour[];
   /** Today's hours for the second page; empty hides it. */
   dayHours?: NormalizedForecastHour[];
-  /** Desktop: take the height the column leaves and size the square tile
-   *  (map and rose alike) to it, the legend under it. */
-  fill?: boolean;
   className?: string;
 }) {
   const { t } = useTranslation();
@@ -73,9 +91,6 @@ export default function SpotRoseTile({
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const [showMap, setShowMap] = useState(false);
-  const fillRef = useRef<HTMLDivElement>(null);
-  const squareRef = useRef<HTMLDivElement>(null);
-  const side = useFillSide(fill && Boolean(reading), fillRef, squareRef);
 
   // The map ground loads when the tile comes near the screen, like Lage.
   useEffect(() => {
@@ -107,25 +122,13 @@ export default function SpotRoseTile({
   };
   const hasGust = bars.some((bar) => bar.kind === "gust");
   const hasWaves = reading.waves.length > 0;
-  const compass = [
-    { label: t("spot.rose.north"), x: ROSE_CENTER, y: 20 },
-    { label: t("spot.rose.east"), x: ROSE_SIZE - 14, y: ROSE_CENTER + 4 },
-    { label: t("spot.rose.south"), x: ROSE_CENTER, y: ROSE_SIZE - 8 },
-    { label: t("spot.rose.west"), x: 14, y: ROSE_CENTER + 4 },
-  ];
   const mapHref = windMapHref([lng, lat], SPOT_FOCUS_ZOOM, { toggle: false });
   const linkFocus = "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent";
   const chevron = "absolute top-[calc(50%+10px)] z-10 grid h-11 w-9 place-items-center text-ink transition-opacity hover:opacity-70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-ink";
 
   return (
-    <div ref={fillRef} className={`relative min-w-0 ${className}`}>
-      {/* Desktop fill: the square (with its legend) hangs absolutely in the
-          slot, so its own size never feeds back into the column's height. */}
-      <div
-        ref={squareRef}
-        className={`min-w-0 ${fill ? "lg:absolute lg:inset-x-0 lg:top-0 lg:mx-auto" : ""}`}
-        style={fill && side ? { width: side } : undefined}
-      >
+    <div className={`relative min-w-0 ${className}`}>
+      <div className="min-w-0">
       <div className="relative">
       <div
         ref={scrollerRef}
@@ -141,41 +144,35 @@ export default function SpotRoseTile({
           aria-label={`${roseSummary(reading, units.wind, units.wave, t)} – ${t("spot.rose.openMap")}`}
           className={`group block h-full w-full min-w-0 shrink-0 snap-start rounded-card ${linkFocus}`}
         >
-          <span ref={frameRef} className="swd-rose-map relative block aspect-square w-full overflow-hidden rounded-card bg-tile">
+          <span ref={frameRef} className="swd-rose-map relative block aspect-[2/1] w-full overflow-hidden rounded-card bg-tile">
           {showMap && (
             <Suspense fallback={null}>
               <RoseMapGround lat={lat} lng={lng} />
             </Suspense>
           )}
-          <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40 dark:hidden" />
+          <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-[0.15] dark:hidden" />
+          <span aria-hidden className="absolute inset-0 flex items-center justify-center">
           <svg
-            aria-hidden
             viewBox={`0 0 ${ROSE_SIZE} ${ROSE_SIZE}`}
-            className="absolute inset-0 h-full w-full"
+            className="aspect-square h-[84%] w-auto overflow-visible"
           >
-            <g fill="none" className="stroke-[var(--sw-rose-ring)]" strokeWidth={1}>
-              {ROSE_RINGS_KN.map((kn) => <circle key={kn} cx={ROSE_CENTER} cy={ROSE_CENTER} r={ringRadius(kn)} />)}
-              <line x1={ROSE_CENTER} y1={30} x2={ROSE_CENTER} y2={ROSE_SIZE - 30} />
-              <line x1={30} y1={ROSE_CENTER} x2={ROSE_SIZE - 30} y2={ROSE_CENTER} />
-            </g>
+            <circle cx={ROSE_CENTER} cy={ROSE_CENTER} r={WREATH_R} fill="none" className="stroke-[var(--sw-rose-ring)]" strokeWidth={1.5} />
+            <path d={WREATH_TICKS.minor} fill="none" className="stroke-[var(--sw-rose-tick)]" strokeWidth={1.4} />
+            <path d={WREATH_TICKS.major} fill="none" className="stroke-[var(--sw-rose-tick)]" strokeWidth={2.4} />
             {bars.map((bar, index) => (
               <path
                 key={`${bar.kind}-${index}`}
                 d={bar.d}
-                className={`${BAR_CLASS[bar.kind]} ${bar.kind === "gust" || bar.kind === "wind" ? "stroke-[var(--sw-rose-wave)] [stroke-opacity:0.45]" : ""}`}
+                className={`${BAR_CLASS[bar.kind]} ${bar.kind === "gust" || bar.kind === "wind" ? "stroke-[var(--sw-rose-wave)] [stroke-opacity:0.6]" : ""}`}
                 strokeWidth={1}
               />
             ))}
-            <g className="fill-[var(--sw-rose-label)] font-figures" fontSize={10}>
-              {ROSE_RINGS_KN.map((kn) => (
-                <text key={kn} x={ROSE_CENTER + ringRadius(kn) - 14} y={ROSE_CENTER - 4}>{windValue(kn, units.wind)}</text>
-              ))}
-            </g>
-            <g className="fill-[var(--sw-rose-label)]" fontSize={11} fontWeight={700} textAnchor="middle">
-              {compass.map((c) => <text key={c.label} x={c.x} y={c.y}>{c.label}</text>)}
-            </g>
-          <circle cx={ROSE_CENTER} cy={ROSE_CENTER} r={6} className="fill-[var(--sw-page)] stroke-[var(--sw-rose-wave)]" strokeWidth={3} />
+            <text x={ROSE_CENTER} y={ROSE_CENTER - WREATH_R - 8} textAnchor="middle" fontSize={26} fontWeight={700} className="fill-[var(--sw-rose-label)]">
+              {t("spot.rose.north")}
+            </text>
+            <circle cx={ROSE_CENTER} cy={ROSE_CENTER} r={6} className="fill-[var(--sw-page)] stroke-[var(--sw-rose-wave)]" strokeWidth={3} />
           </svg>
+          </span>
           {pages > 1 && <PageName>{t("spot.rose.pageNow")}</PageName>}
           <CornerArrow className="absolute right-3.5 top-3.5" />
         </span>
@@ -184,12 +181,12 @@ export default function SpotRoseTile({
           <Link
             to={mapHref}
             aria-label={`${t("spot.rose.dayTitle")}: ${t("spot.rose.dayMain", { count: day.count, total: day.total, direction: day.direction })} – ${t("spot.rose.openMap")}`}
-            className={`group relative flex w-full min-w-0 shrink-0 snap-start flex-col rounded-card bg-tile px-10 pb-4 pt-10 ${linkFocus}`}
+            className={`group relative flex aspect-[2/1] w-full min-w-0 shrink-0 snap-start flex-col rounded-card bg-tile px-10 py-3 ${linkFocus}`}
           >
             <PageName>{t("spot.rose.pageDay")}</PageName>
             <CornerArrow className="absolute right-3.5 top-3.5" />
-            <span className="flex min-h-0 flex-1 items-center justify-center">
-              <DayDirectionRose hours={dayHours} className="h-full max-h-[22rem] w-full max-w-[22rem]" />
+            <span className="flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+              <DayDirectionRose hours={dayHours} className="aspect-square h-full w-auto" />
             </span>
           </Link>
         )}
@@ -224,46 +221,6 @@ export default function SpotRoseTile({
       </div>
     </div>
   );
-}
-
-/**
- * Desktop fill (2026-12-20): the square's side is the slot's width or its
- * height less the legend under the square, whichever is smaller. Measured,
- * because CSS container units read 0 for this flex slot. Below `lg` the tile
- * stays a full-width square (no side).
- */
-function useFillSide(
-  active: boolean,
-  slotRef: RefObject<HTMLDivElement | null>,
-  squareRef: RefObject<HTMLDivElement | null>,
-): number | undefined {
-  const [side, setSide] = useState<number>();
-  useLayoutEffect(() => {
-    const slot = slotRef.current;
-    const square = squareRef.current;
-    if (!active || !slot || !square || typeof ResizeObserver === "undefined") return;
-    const desktop = window.matchMedia("(min-width: 1024px)");
-    const measure = () => {
-      if (!desktop.matches) {
-        setSide(undefined);
-        return;
-      }
-      // Everything in the square box below the tile itself is the legend.
-      const tile = square.firstElementChild as HTMLElement | null;
-      const legend = square.offsetHeight - (tile?.offsetHeight ?? 0);
-      const next = Math.floor(Math.min(slot.clientWidth, slot.clientHeight - legend));
-      setSide(next > 0 ? next : undefined);
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
-    observer.observe(slot);
-    desktop.addEventListener("change", measure);
-    return () => {
-      observer.disconnect();
-      desktop.removeEventListener("change", measure);
-    };
-  }, [active, slotRef, squareRef]);
-  return side;
 }
 
 /** The page's name, top left in the tile, opposite the ↗. */
