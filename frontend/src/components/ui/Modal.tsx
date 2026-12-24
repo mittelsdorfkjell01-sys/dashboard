@@ -64,6 +64,10 @@ function popModalLock(): void {
  * only fades. `motion="origin"` with an `origin` element (the landing filter
  * since 2026-12-06, before "fade"): the card grows out of that element into
  * the centre, over it, and shrinks back into it on close.
+ * `motion="drawer"` and `motion="sheet"` (the landing filter since
+ * 2026-12-24): the card is placed by `cardClassName` against the right edge
+ * or the bottom of the screen and slides in from there over a fading scrim;
+ * `dialogRef` lets a sheet follow the finger while it is dragged down.
  */
 export default function Modal({
   open,
@@ -74,6 +78,7 @@ export default function Modal({
   cardClassName = "max-w-md rounded-lg bg-surface p-6",
   motion = "grow",
   origin,
+  dialogRef,
 }: {
   open: boolean;
   onClose: () => void;
@@ -88,15 +93,20 @@ export default function Modal({
    *  background, scroll lock — is shared. */
   cardClassName?: string;
   /** "grow" (default): card grows from 0.96 while fading; "fade": opacity
-   *  only; "origin": grows out of `origin` into the centre. */
-  motion?: "grow" | "fade" | "origin";
+   *  only; "origin": grows out of `origin` into the centre; "drawer": slides
+   *  in from the right edge; "sheet": rises from the bottom edge. */
+  motion?: "grow" | "fade" | "origin" | "drawer" | "sheet";
   /** The element the card grows out of with motion="origin" — the trigger. */
   origin?: RefObject<HTMLElement | null>;
+  /** The dialog element itself, for callers that move it (a dragged sheet). */
+  dialogRef?: RefObject<HTMLDivElement | null>;
 }) {
   // A dialog opened from a page in the burger menu's panel must sit above
   // the menu, not under it.
   const inMenu = useInMenuPanel();
-  const cardRef = useRef<HTMLDivElement>(null);
+  const ownCardRef = useRef<HTMLDivElement>(null);
+  const cardRef = dialogRef ?? ownCardRef;
+  const edge = motion === "drawer" || motion === "sheet";
   const overlayRef = useRef<HTMLDivElement>(null);
   const restoreRef = useRef<HTMLElement | null>(null);
   // Hold the latest onClose without it being an effect dependency — otherwise a
@@ -105,7 +115,8 @@ export default function Modal({
   // field after each keystroke.
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
-  const presence = usePresence(open, 150);
+  // Edge panels travel further, so their way out takes longer (index.css).
+  const presence = usePresence(open, motion === "sheet" ? 420 : motion === "drawer" ? 320 : 150);
 
   useEffect(() => {
     if (!open) return;
@@ -145,7 +156,7 @@ export default function Modal({
       popModalLock();
       restoreRef.current?.focus();
     };
-  }, [open]);
+  }, [open, cardRef]);
 
   // motion="origin": where the card sits relative to the trigger — measured
   // when it mounts and again when it closes (the window may have changed in
@@ -164,7 +175,7 @@ export default function Modal({
     card.style.setProperty("--swd-origin-x", `${Math.round(x)}px`);
     card.style.setProperty("--swd-origin-y", `${Math.round(y)}px`);
     card.style.setProperty("--swd-origin-s", scale.toFixed(3));
-  }, [motion, origin, open, presence.mounted]);
+  }, [motion, origin, open, presence.mounted, cardRef]);
 
   // Rendered while open, and for the 150ms of the closing animation after.
   if (!open && !presence.mounted) return null;
@@ -174,7 +185,9 @@ export default function Modal({
       ref={overlayRef}
       data-shown={open && presence.shown}
       data-motion={motion}
-      className={`swd-modal fixed inset-0 ${inMenu ? "z-menu-dialog" : "z-modal"} grid place-items-center bg-black/30 p-4`}
+      className={`swd-modal fixed inset-0 ${inMenu ? "z-menu-dialog" : "z-modal"} ${
+        edge ? "" : "grid place-items-center bg-black/30 p-4"
+      }`}
       onClick={open ? onClose : undefined}
     >
       <div
@@ -186,7 +199,7 @@ export default function Modal({
         tabIndex={-1}
         onClick={(e) => e.stopPropagation()}
         data-lenis-prevent
-        className={`w-full shadow-float outline-none ${cardClassName}`}
+        className={`${edge ? "" : "w-full "}shadow-float outline-none ${cardClassName}`}
       >
         {children}
       </div>

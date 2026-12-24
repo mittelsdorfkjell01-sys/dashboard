@@ -565,12 +565,26 @@ export interface LandingSpotsResponse {
   origins_mixed: boolean;
 }
 
-export interface LandingSpotPageQuery {
-  page: number;
-  version?: string;
+/** Landing filter choices ("" / absent = no constraint on that group). */
+export interface LandingFilterSelection {
   sport?: string;
   level?: string;
+  classification?: "world_class" | "worth_trip";
+  style?: "freeride" | "freestyle" | "big_air" | "wave_riding";
+}
+
+export interface LandingSpotPageQuery extends LandingFilterSelection {
+  page: number;
+  version?: string;
   sort?: "recommended" | "az";
+}
+
+/** GET /spots/landing/facets — spot count behind every filter option. Each
+ *  group's counts already apply the choices of the other groups; `all` is the
+ *  group's "Alle" row. */
+export interface LandingFacets {
+  total: number;
+  groups: Record<"sport" | "level" | "classification" | "style", Record<string, number>>;
 }
 
 export const getLandingSpots = (version?: string) =>
@@ -579,6 +593,12 @@ export const getLandingSpots = (version?: string) =>
 export const getLandingSpotPage = (query: LandingSpotPageQuery) =>
   request<LandingSpotsResponse>(
     `/spots/landing${qs(query as unknown as Record<string, unknown>)}`,
+    { auth: "omit" },
+  );
+
+export const getLandingFacets = (selection: LandingFilterSelection) =>
+  request<LandingFacets>(
+    `/spots/landing/facets${qs(selection as unknown as Record<string, unknown>)}`,
     { auth: "omit" },
   );
 
