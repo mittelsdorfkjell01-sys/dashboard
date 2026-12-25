@@ -3,7 +3,7 @@ import * as maplibregl from "maplibre-gl";
 import "../../lib/maplibreWorker";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { standardStyle } from "../locator/standardStyle";
-import { useSiteTheme } from "../../lib/theme";
+import { useMapTheme } from "../../lib/mapTheme";
 
 /** Close in on the spot (2026-12-18, a step closer in the second round):
  *  the shore line and the beach read clearly, so the bars show which way
@@ -13,13 +13,13 @@ const ROSE_ZOOM = 17;
 
 /**
  * The fixed map under the wind-and-waves rose: the Lage map's look, no
- * controls, no gestures, no markers — the rose draws the spot on top. It
- * follows the site theme like every other map ground.
+ * controls, no gestures, no markers — the rose draws the spot on top. Karte,
+ * light or dark as the maps' own switch says (lib/mapTheme.ts).
  */
 export default function RoseMapGround({ lat, lng }: { lat: number; lng: number }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<maplibregl.Map | null>(null);
-  const theme = useSiteTheme();
+  const theme = useMapTheme();
   const themeRef = useRef(theme);
 
   useEffect(() => {
