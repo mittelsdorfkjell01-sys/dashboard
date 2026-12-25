@@ -24,6 +24,7 @@ import { ArrowLayer, type ArrowTransition } from "./ArrowLayer";
 import { FieldLayer } from "./FieldLayer";
 import { ParticleLayer } from "./ParticleLayer";
 import ForecastTile, { type TileHour } from "./ForecastTile";
+import { playDockMorph, snapshotDock, type DockSnapshot } from "./dockMorph";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
 import { groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView } from "./mapStyle";
@@ -889,25 +890,30 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }, []);
 
   // The island docks onto the forecast strip on Wind/Wellen and drops back
-  // to the bottom as the pill on Spots (2026-12-22): it slides between the
-  // two places instead of jumping, and with the strip as it grows.
+  // to the bottom as the pill on Spots (2026-12-22). Between Spots and the
+  // weather the strip morphs out of the pill and back (M1, 2026-12-25,
+  // dockMorph); otherwise the island slides with the strip as it grows.
   const dockRef = useRef<HTMLDivElement>(null);
-  const islandTop = useRef<number | null>(null);
+  const dockSnapshot = useRef<DockSnapshot | null>(null);
+  const stopMorph = useRef<() => void>(() => {});
   const hasForecast = Boolean(tileHours);
   const hasSelection = Boolean(selection);
+  const docked = mode !== "spots";
   useLayoutEffect(() => {
-    const island = dockRef.current?.querySelector<HTMLElement>(".swd-island");
-    if (!island) return;
-    const top = island.getBoundingClientRect().top;
-    const before = islandTop.current;
-    islandTop.current = top;
-    if (before == null || reducedMotion() || Math.abs(before - top) < 1) return;
-    island.animate([{ transform: `translateY(${before - top}px)` }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-  }, [mode, hasForecast, hasSelection]);
+    const dock = dockRef.current;
+    if (!dock) return;
+    stopMorph.current();
+    stopMorph.current = () => {};
+    const now = snapshotDock(dock, docked);
+    const before = dockSnapshot.current;
+    dockSnapshot.current = now;
+    if (!before || !now || reducedMotion()) return;
+    stopMorph.current = playDockMorph(dock, before, now);
+  }, [docked, mode, hasForecast, hasSelection]);
   useEffect(() => {
-    const remember = () => { islandTop.current = dockRef.current?.querySelector<HTMLElement>(".swd-island")?.getBoundingClientRect().top ?? null; };
+    const remember = () => { if (dockRef.current) dockSnapshot.current = snapshotDock(dockRef.current, dockSnapshot.current?.docked ?? false); };
     window.addEventListener("resize", remember);
-    return () => window.removeEventListener("resize", remember);
+    return () => { window.removeEventListener("resize", remember); stopMorph.current(); };
   }, []);
 
   // --- render ---------------------------------------------------------------------------

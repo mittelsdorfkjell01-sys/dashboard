@@ -5,8 +5,22 @@
    re-declared here so Segmented and SwitchTrack read on the dark ground.
    ========================================================================== */
 
+/* The island's colours are registered so a map can morph them (the /map
+   wave dock, 2026-12-25: dark pill ⇄ the strip's colour, M1). */
+@property --island-ground { syntax: "<color>"; inherits: true; initial-value: #1E2429; }
+@property --island-fg { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --island-fg-soft { syntax: "<color>"; inherits: true; initial-value: rgb(255 255 255 / 78%); }
+@property --island-pill { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --island-pill-fg { syntax: "<color>"; inherits: true; initial-value: #241C17; }
+@property --island-sep { syntax: "<color>"; inherits: true; initial-value: rgb(255 255 255 / 22%); }
+
 .swd-island {
   --island-ground: #1E2429;
+  --island-fg: #FFFFFF;
+  --island-fg-soft: rgb(255 255 255 / 78%);
+  --island-pill: #FFFFFF;
+  --island-pill-fg: #241C17;
+  --island-sep: rgb(255 255 255 / 22%);
   --island-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --sw-band: #2B333A;
   --sw-surface: #F1EDE7;
@@ -41,7 +55,7 @@
   background: var(--island-ground);
   box-shadow: 0 12px 28px -12px rgb(0 0 0 / 55%);
 }
-.swd-island-sep { width: 1px; height: 24px; margin: 0 4px; flex: none; background: rgb(255 255 255 / 22%); }
+.swd-island-sep { width: 1px; height: 24px; margin: 0 4px; flex: none; background: var(--island-sep); }
 .swd-island-zoom { display: contents; }
 /* Touch-only full-screen maps pinch; − and + only where a pointer hovers. */
 @media (hover: none) { .swd-island:not(.has-touch-zoom) .swd-island-zoom { display: none; } }
@@ -56,7 +70,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: #FFFFFF;
+  color: var(--island-fg);
   cursor: pointer;
   transition: background-color var(--sw-dur-fast, 120ms) var(--island-ease);
 }
@@ -88,7 +102,7 @@
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: rgb(255 255 255 / 78%);
+  color: var(--island-fg-soft);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 500;
@@ -97,9 +111,9 @@
   transition: color var(--sw-dur-fast, 120ms) var(--island-ease);
 }
 .swd-island-seg svg { display: none; width: 16px; height: 16px; flex: none; }
-.swd-island-seg:not([aria-pressed="true"]):hover { color: #FFFFFF; }
-.swd-island-seg[aria-pressed="true"] { color: #241C17; }
-.swd-island-pill { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: #FFFFFF; opacity: 0; pointer-events: none; }
+.swd-island-seg:not([aria-pressed="true"]):hover { color: var(--island-fg); }
+.swd-island-seg[aria-pressed="true"] { color: var(--island-pill-fg); }
+.swd-island-pill { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--island-pill); opacity: 0; pointer-events: none; }
 @media (min-width: 640px) {
   .swd-island-toggle { grid-auto-columns: 96px; }
   .swd-island-seg svg { display: block; }

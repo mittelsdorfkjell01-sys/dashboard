@@ -168,6 +168,28 @@
 /* The controls are the map island (components/map/MapIsland, 2026-12-20):
    it heads the bottom dock. Either/or choices in its layer field
    (particles | arrows, wave parts) are the site's Segmented, full width. */
+/* Smaller here than on the spot page (2026-12-25): on the phone narrower
+   toggles without icons, on the desktop smaller toggles and buttons. */
+.swd-pm {
+  --pm-island-h: 40px;
+  --pm-island-btn: 32px;
+  /* The wave's shoulders either side of the docked island. */
+  --pm-shoulder: 36px;
+}
+@media (min-width: 640px) { .swd-pm { --pm-island-h: 42px; --pm-island-btn: 34px; --pm-shoulder: 64px; } }
+.swd-pm .swd-island-bar { height: var(--pm-island-h); }
+.swd-pm .swd-island-btn { width: var(--pm-island-btn); height: var(--pm-island-btn); }
+.swd-pm .swd-island-btn svg { width: 18px; height: 18px; }
+.swd-pm .swd-island-sep { height: 20px; margin: 0 3px; }
+.swd-pm .swd-island-toggle { grid-auto-columns: 54px; }
+.swd-pm .swd-island-seg { height: var(--pm-island-btn); gap: 5px; font-size: 0.75rem; }
+.swd-pm .swd-island-panel { right: 4px; bottom: 4px; width: var(--pm-island-btn); height: var(--pm-island-btn); border-radius: calc(var(--pm-island-btn) / 2); }
+.swd-pm .swd-island.is-open .swd-island-panel { right: 0; bottom: calc(var(--pm-island-h) + 8px); }
+@media (min-width: 640px) {
+  .swd-pm .swd-island-toggle { grid-auto-columns: 80px; }
+  .swd-pm .swd-island-seg { font-size: 0.8125rem; }
+  .swd-pm .swd-island-seg svg { width: 14px; height: 14px; }
+}
 .swd-pm-segment { margin: 4px 0; }
 .swd-pm-segment > button { flex: 1; }
 .swd-pm-credit { margin-top: 6px; }
@@ -307,10 +329,19 @@
 .swd-pm.is-dark .swd-pm-strip { --pm-strip-sea: #5C7488; }
 .swd-pm-strip-sea { fill: var(--pm-strip-sea); }
 
-/* The island docked onto the strip: the strip's colour and tokens, a tab
-   with square feet whose outer corners round out into the strip. */
+/* The island docked onto the strip (2026-12-25, user choice M1 "Aus der
+   Pille"): the strip rises in a soft S-curve to a flat crest the island
+   lies on and runs down mirrored, one surface in the strip's colour. The
+   shoulders are always there and grow out of the pill's top corners; on
+   the spot map they are folded to nothing and the island is the dark pill.
+   PublicMap morphs the strip out of the pill and back (same 560 ms). */
 .swd-pm .swd-island.is-docked {
   --island-ground: var(--pm-c-surface);
+  --island-fg: var(--pm-c-ink);
+  --island-fg-soft: var(--pm-c-muted);
+  --island-pill: var(--pm-c-ink);
+  --island-pill-fg: var(--pm-c-surface);
+  --island-sep: var(--pm-c-line);
   --sw-surface: var(--pm-c-surface);
   --sw-ink: var(--pm-c-ink);
   --sw-ink-soft: var(--pm-c-soft);
@@ -324,18 +355,43 @@
   color: var(--sw-ink);
   color-scheme: inherit;
 }
-.swd-pm .swd-island.is-docked .swd-island-bar { border-radius: 26px 26px 0 0; box-shadow: 0 -12px 24px -18px rgb(0 0 0 / 45%); }
+.swd-pm .swd-island-bar { border-radius: calc(var(--pm-island-h) / 2); transition: border-radius 560ms cubic-bezier(0.65, 0, 0.35, 1); }
+.swd-pm .swd-island-bar::before,
+.swd-pm .swd-island-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  /* 1px into the pill, so no hairline shows where they meet. */
+  width: calc(var(--pm-shoulder) + 1px);
+  height: 100%;
+  background: var(--island-ground);
+  pointer-events: none;
+  transform: scale(0);
+  transition: transform 560ms cubic-bezier(0.65, 0, 0.35, 1);
+  -webkit-mask: var(--pm-shoulder-mask) center / 100% 100% no-repeat;
+  mask: var(--pm-shoulder-mask) center / 100% 100% no-repeat;
+}
+.swd-pm .swd-island-bar::before {
+  right: calc(100% - 1px);
+  transform-origin: 100% 0;
+  --pm-shoulder-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42' preserveAspectRatio='none'%3E%3Cpath d='M0 42C32 42 32 0 64 0V42Z'/%3E%3C/svg%3E");
+}
+.swd-pm .swd-island-bar::after {
+  left: calc(100% - 1px);
+  transform-origin: 0 0;
+  --pm-shoulder-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42' preserveAspectRatio='none'%3E%3Cpath d='M64 42C32 42 32 0 0 0V42Z'/%3E%3C/svg%3E");
+}
+.swd-pm .swd-island.is-docked .swd-island-bar {
+  border-radius: 0;
+  box-shadow: none;
+  /* One soft shadow round crest and shoulders, cut at the strip's top edge
+     so no seam shows where the two meet. */
+  filter: drop-shadow(0 -2px 8px rgb(36 28 23 / 10%));
+  clip-path: inset(-400px -120px 0 -120px);
+}
 .swd-pm .swd-island.is-docked .swd-island-bar::before,
-.swd-pm .swd-island.is-docked .swd-island-bar::after { content: ""; position: absolute; bottom: 0; width: 14px; height: 14px; pointer-events: none; }
-.swd-pm .swd-island.is-docked .swd-island-bar::before { left: -14px; background: radial-gradient(circle at 0 0, transparent 13.5px, var(--island-ground) 14px); }
-.swd-pm .swd-island.is-docked .swd-island-bar::after { right: -14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--island-ground) 14px); }
-.swd-pm .swd-island.is-docked .swd-island-btn { color: var(--sw-ink); }
+.swd-pm .swd-island.is-docked .swd-island-bar::after { transform: none; }
 .swd-pm .swd-island.is-docked .swd-island-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--sw-ink) 8%, transparent); }
-.swd-pm .swd-island.is-docked .swd-island-seg { color: var(--sw-muted); }
-.swd-pm .swd-island.is-docked .swd-island-seg:not([aria-pressed="true"]):hover { color: var(--sw-ink); }
-.swd-pm .swd-island.is-docked .swd-island-seg[aria-pressed="true"] { color: var(--sw-surface); }
-.swd-pm .swd-island.is-docked .swd-island-pill { background: var(--sw-ink); }
-.swd-pm .swd-island.is-docked .swd-island-sep { background: var(--sw-line); }
 .swd-pm .swd-island.is-docked .swd-island-btn:focus-visible,
 .swd-pm .swd-island.is-docked .swd-island-seg:focus-visible,
 .swd-pm .swd-island.is-docked .swd-island-choice:focus-visible { outline-color: var(--sw-ink); }
@@ -344,6 +400,8 @@
 .swd-pm .swd-island.is-docked .swd-island-body [aria-pressed="true"] { color: var(--sw-ink); }
 .swd-pm .swd-island.is-docked .swd-island-divider { background: var(--sw-line); }
 .swd-pm .swd-island.is-docked .swd-island-thumb { box-shadow: 0 0 0 1px var(--sw-line); }
+/* The strip leaving: a copy shrinks back into the pill (PublicMap). */
+.swd-pm-strip.is-leaving { position: absolute; z-index: -1; margin: 0; pointer-events: none; animation: none; }
 .swd-pm-strip-box { position: relative; }
 .swd-pm-strip-band { position: absolute; top: 22px; border-radius: 8px; background: var(--pm-strip-band); pointer-events: none; }
 .swd-pm-strip-scroll {
