@@ -33,7 +33,7 @@ import { getLenis } from "../lib/lenis";
 import MapIsland, { IslandButton, IslandChoice, IslandDivider, IslandSwitch, LocateGlyph } from "../components/map/MapIsland";
 import { MODES } from "./mapModes";
 import Segmented from "../components/ui/Segmented";
-import SpotBar from "./SpotBar";
+import SpotCallout from "./SpotCallout";
 import SpotKeyList from "./SpotKeyList";
 import { clusterLeaves, heldMarks, installSpotLayers, showSpotNames, spotMarkAt, updateSpotLayers, whenSpotsDrawn, whenSpotsReady, type SpotLayerState, type SpotMark } from "./spotLayers";
 import { ClusterBloom } from "./clusterBloom";
@@ -722,7 +722,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       // the forecast strip, so the spot sits a little higher. Close to the
       // beach (N05, 2026-12-22), seen straight from above (2026-12-25).
       const zoom = Math.max(map.getZoom(), SPOT_CLOSE_ZOOM);
-      const padding = { bottom: minimal ? 0 : mode === "spots" ? 200 : 260, top: 0, left: 0, right: 0 };
+      // On Spots the card stands above the spot, so the spot sits a little
+      // below the middle (2026-12-25; before 200px up for the bottom bar).
+      const padding = minimal ? { bottom: 0, top: 0, left: 0, right: 0 } : mode === "spots" ? { bottom: 40, top: 160, left: 0, right: 0 } : { bottom: 260, top: 0, left: 0, right: 0 };
       const duration = reducedMotion() ? 0 : undefined;
       // Other names step back during the flight and fade in once it lands;
       // the chosen spot keeps its own (2026-12-04).
@@ -912,7 +914,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const fieldOn = mode === "wind" ? layers.wind.field : mode === "waves" ? layers.waves.field : false;
   const unavailable = mode !== "spots" && !manifest && manifestState.status !== "loading";
   const weather = mode !== "spots";
-  const barOpen = !minimal && mode === "spots" && Boolean(selectedSpot);
+  const calloutOpen = !minimal && mode === "spots" && Boolean(selectedSpot);
   // Which weather layers are switched on, for tests and debugging: since
   // stage 2 they are layers inside the map, not elements on the page.
   const drawnLayers = (mode === "wind"
@@ -927,7 +929,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const Title = embedded ? "h2" : "h1";
 
   return (
-    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
+    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}`} aria-labelledby="swd-pm-title">
       <Title id="swd-pm-title" className="sr-only">{t("map.title")}</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
@@ -952,6 +954,17 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         <SpotKeyList map={map} spots={spots} selectedId={selectedSpot?.id} originsMixed={originsMixed} onSpot={selectSpot} onCluster={(mark) => void zoomToCluster(mark)} />
       )}
       {map && <MapPins map={map} user={user} tapped={selectedPoint} />}
+      {/* The tapped spot's card sits on the spot (2026-12-25, variant 1); on
+          Wind/Wellen the forecast strip carries the way to the spot. */}
+      {map && calloutOpen && selectedSpot && (
+        <SpotCallout
+          map={map}
+          spot={selectedSpot}
+          editorial={originsMixed && selectedSpot.origin !== "community"}
+          meta={[selectedSpot.regionName ?? selectedSpot.region, countryName(selectedSpot.regionCountry ?? undefined)].filter(Boolean).join(" · ")}
+          href={spotPath(selectedSpot)}
+        />
+      )}
 
       {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label={t("map.back")} onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
       {!embedded && <div className="swd-pm-search"><Header onResolve={resolvePlace} /></div>}
@@ -1032,14 +1045,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
             ),
           }}
         />
-        {barOpen && selectedSpot && (
-          <SpotBar
-            title={selectedSpot.name}
-            editorial={originsMixed && selectedSpot.origin !== "community"}
-            meta={[selectedSpot.regionName ?? selectedSpot.region, countryName(selectedSpot.regionCountry ?? undefined)].filter(Boolean).join(" · ")}
-            href={spotPath(selectedSpot)}
-          />
-        )}
         {weather && (
           <ForecastTile
             hours={hours}

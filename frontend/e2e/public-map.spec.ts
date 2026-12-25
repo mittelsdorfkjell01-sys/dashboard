@@ -101,7 +101,7 @@ test("on the Spots map a spot shows only name, region and the way to the spot", 
   await expect(link).not.toHaveAttribute("href", /daten/);
   // The in-view list is gone (2026-12-04, user decision): the map itself is the overview.
   await expect(page.getByRole("button", { name: "Spots im Ausschnitt" })).toHaveCount(0);
-  await shot(page, "spots-bar");
+  await shot(page, "spots-callout");
 });
 
 test("the drawn spots are reachable by keyboard through a list that shows only on focus", async ({ page }) => {
@@ -365,5 +365,26 @@ test("the centred search finds a spot on the flat map, back sits where the spot 
   await expect(page).toHaveURL(/\/map/);
   await expect.poll(() => Number(new URL(page.url()).searchParams.get("z")), { timeout: 20_000 }).toBeGreaterThanOrEqual(13);
   await expect.poll(() => Number(new URL(page.url()).searchParams.get("lat"))).toBeCloseTo(54, 0);
+  expect(errors).toEqual([]);
+});
+
+// 2026-12-25, variant 1 "Sprechblase mit Foto": the tapped spot's card sits on
+// the spot itself, above it with its tip on it, and leads to the spot; the
+// bar at the bottom of the map is gone.
+test("a tapped spot shows its card on the spot, not at the bottom", async ({ page }) => {
+  const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
+  await tapSpotA(page);
+  const card = page.getByRole("link", { name: "Zum Spot Spot A" });
+  await expect(card).toBeVisible();
+  await expect(page.locator(".swd-pm-dock a")).toHaveCount(0);
+  // Once the flight has landed the card stands right above the spot.
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get("z")), { timeout: 20_000 }).toBeGreaterThanOrEqual(13);
+  await page.waitForTimeout(600);
+  const anchor = (await page.locator(".swd-pm-callout").boundingBox())!;
+  const box = (await card.boundingBox())!;
+  expect(box.x + box.width / 2).toBeCloseTo(anchor.x, 0);
+  expect(anchor.y - (box.y + box.height)).toBeCloseTo(24, 0);
+  await card.click();
+  await expect(page).toHaveURL(/\/spot\/|\/spots\//);
   expect(errors).toEqual([]);
 });
