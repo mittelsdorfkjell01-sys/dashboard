@@ -70,8 +70,14 @@ Ankommen müssen die Mails über GitHub: Settings → Notifications → „Parti
 6. In `vercel.json` vor der letzten Weiterleitung `"/(.*)"` eintragen:
    `{"source":"/forecast-files/:path*","destination":"https://pub-<id>.r2.dev/:path*"}`.
    Im `buildCommand` `VITE_FORECAST_R2_ENABLED=true` setzen.
-7. Die Verbindung prüfen:
-   `python -m scripts.forecast_r2_bootstrap https://pub-<id>.r2.dev`.
-   Wenn beide Zeilen „OK“ zeigen, liest die Seite aus R2.
+7. Die Verbindung prüfen: Actions → **Forecast R2 check** → „Run workflow“
+   (oder lokal `python -m scripts.forecast_r2_bootstrap https://pub-<id>.r2.dev`).
+   Wenn beide Zeilen „OK“ zeigen, kann die Seite aus R2 lesen.
+
+**Stand 2026-12-26:** Bucket `surfwinddata-forecast`, öffentlicher Link
+`https://pub-7a9c45d26b2f4d1aafb00e3687952a73.r2.dev`, Weiterleitung eingetragen.
+`VITE_FORECAST_R2_ENABLED` bleibt aus, bis der erste Vorhersage-Lauf Dateien
+geschrieben hat (frühestens 1.1.2027, solange Neon im Dezember gesperrt ist).
+Sonst würde jede Spot-Seite erst eine fehlende Datei anfragen und dann die API.
 
 Ohne die Schritte 5 und 6 läuft alles wie bisher über die API.
