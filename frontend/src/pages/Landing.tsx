@@ -3,7 +3,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import LandingHeader from "../components/LandingHeader";
 import LandingHero from "../components/LandingHero";
 import MobileSearchTrigger from "../components/MobileSearchTrigger";
-import RecommendationRow from "../components/RecommendationRow";
+import RecommendationRow, { SWIPE_ROW_TITLE } from "../components/RecommendationRow";
 import SpotCard from "../components/SpotCard";
 import Footer from "../components/Footer";
 import { ErrorBanner } from "../components/AsyncStates";
@@ -117,10 +117,12 @@ export default function Landing() {
     [],
   );
   const firstRow = ROW_ORDER.find((row) => rowVisible[row]) ?? null;
+  const desktopSearch = useDesktopViewport();
+  // Phones carry short titles, one line each (2026-12-26).
   const rowTitles: Record<LandingRow, string> = {
     now: t("recommendations.currentTitle"),
-    next_week: t("recommendations.nextWeekTitle"),
-    season: t("recommendations.seasonTitle"),
+    next_week: t(desktopSearch ? "recommendations.nextWeekTitle" : "recommendations.nextWeekShort"),
+    season: t(desktopSearch ? "recommendations.seasonTitle" : "recommendations.seasonShort"),
   };
   // Remember where the map is opened from, so its close button can return here.
   const from = location.pathname + location.search;
@@ -139,7 +141,6 @@ export default function Landing() {
   const [heroSearchDocked, setHeroSearchDocked] = useState(false);
   const [mobileSearchLoaded, setMobileSearchLoaded] = useState(false);
   const mobileSearchTriggerRef = useRef<HTMLButtonElement | null>(null);
-  const desktopSearch = useDesktopViewport();
   const openSearch = (trigger: HTMLButtonElement) => {
     mobileSearchTriggerRef.current = trigger;
     setMobileSearchLoaded(true);
@@ -335,22 +336,25 @@ export default function Landing() {
               Einordnung and Stil plus live counts (+ a personalization toggle
               when signed in). Sport applies to the rows and the "Alle Spots"
               grid; the other groups narrow the grid. */}
-          <div className="relative mb-6 flex min-h-11 items-center justify-between gap-3 sm:gap-4">
+          <div className="relative mb-4 flex min-h-11 items-center justify-between gap-3 sm:mb-6 sm:gap-4">
             {showRows && firstRow ? (
-              <h2 className="text-lead font-semibold text-ink">
+              <h2 className={SWIPE_ROW_TITLE}>
                 {rowTitles[firstRow]}
               </h2>
             ) : (
               <span aria-hidden />
             )}
-            <div className="flex items-center gap-1">
-              <LandingSortControl
-                value={sortMode}
-                onChange={(value) => {
-                  setSortMode(value);
-                  setCataloguePage(1);
-                }}
-              />
+            <div className="flex shrink-0 items-center gap-1">
+              {/* Phones: the order is the first row of the filter panel. */}
+              {desktopSearch && (
+                <LandingSortControl
+                  value={sortMode}
+                  onChange={(value) => {
+                    setSortMode(value);
+                    setCataloguePage(1);
+                  }}
+                />
+              )}
               <LandingFilters
                 values={filterValues}
                 onChange={handleFilterChange}
@@ -358,6 +362,13 @@ export default function Landing() {
                 showPersonalization={Boolean(user)}
                 ignorePersonalization={ignorePersonalization}
                 onIgnorePersonalization={setIgnorePersonalization}
+                sort={desktopSearch ? undefined : {
+                  value: sortMode,
+                  onChange: (value) => {
+                    setSortMode(value);
+                    setCataloguePage(1);
+                  },
+                }}
                 onReset={() => {
                   setFilterSport("");
                   setFilterLevel("");
@@ -389,6 +400,7 @@ export default function Landing() {
                 personalized={personalized}
                 hideHeader
                 defer
+                swipeOnPhone
                 maxTiles={LANDING_ROW_TILES}
                 onVisibilityChange={rowVisibility.now}
               />
@@ -398,8 +410,9 @@ export default function Landing() {
                 sport={rowSport}
                 personalized={personalized}
                 hideHeader={firstRow === "next_week"}
-                className={firstRow === "next_week" ? "" : "mt-12"}
+                className={firstRow === "next_week" ? "" : "mt-10 sm:mt-12"}
                 defer
+                swipeOnPhone
                 maxTiles={LANDING_ROW_TILES}
                 onVisibilityChange={rowVisibility.next_week}
               />
@@ -410,8 +423,9 @@ export default function Landing() {
                 personalized={personalized}
                 weeks={nextWeeks}
                 hideHeader={firstRow === "season"}
-                className={firstRow === "season" ? "" : "mt-12"}
+                className={firstRow === "season" ? "" : "mt-10 sm:mt-12"}
                 defer
+                swipeOnPhone
                 onVisibilityChange={rowVisibility.season}
               />
             </>

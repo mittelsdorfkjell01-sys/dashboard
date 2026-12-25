@@ -226,8 +226,12 @@ test("hero search morphs into the header with the scroll and stays clickable", a
   expect(rest).not.toBeNull();
   expect(sentinelBox).not.toBeNull();
 
-  // Half way: the sentinel sits 70px below the end of the morph (84 + 70).
-  await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 154));
+  // Half way through the adaptive range: the morph spans at most 140px and
+  // never more than the distance from rest to the header line (84px), so a
+  // short phone hero morphs over a shorter stretch.
+  const range = Math.max(1, Math.min(140, sentinelBox!.y - 84));
+  const midScroll = Math.max(0, sentinelBox!.y - (84 + range / 2));
+  await page.evaluate((scrollY) => window.scrollTo(0, scrollY), midScroll);
   await expect.poll(async () => (await trigger.boundingBox())?.width ?? 0).toBeLessThan(rest!.width - 20);
   const mid = await trigger.boundingBox();
   expect(mid!.height).toBeLessThan(rest!.height);
@@ -242,7 +246,7 @@ test("hero search morphs into the header with the scroll and stays clickable", a
 
   if (!testInfo.project.name.includes("mobile")) {
     // Clickable mid-morph: the panel opens from the moving bar.
-    await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 154));
+    await page.evaluate((scrollY) => window.scrollTo(0, scrollY), midScroll);
     await trigger.click();
     await expect(page.getByTestId("search-panel")).toBeVisible();
   }

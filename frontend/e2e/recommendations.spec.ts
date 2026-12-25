@@ -106,7 +106,13 @@ async function mockPublicApi(page: Page, failingSurfaces: string[] = []) {
   });
 }
 
-test("landing renders all non-empty recommendation surfaces without scoring copy", async ({ page }) => {
+// Phones carry short one-line titles (2026-12-26); desktop keeps the full ones.
+const nextWeekTitle = (mobile: boolean) => (mobile ? "Nächste Woche" : "Für nächste Woche vormerken");
+const seasonTitle = (mobile: boolean) => (mobile ? "Saisonale Spots" : "Saisonale Spot-Auswahl");
+const isMobile = (name: string) => name.includes("mobile");
+
+test("landing renders all non-empty recommendation surfaces without scoring copy", async ({ page }, testInfo) => {
+  const mobile = isMobile(testInfo.project.name);
   await page.addInitScript(() => {
     (window as Window & { __recommendationCls?: number }).__recommendationCls = 0;
     new PerformanceObserver((entries) => {
@@ -124,8 +130,8 @@ test("landing renders all non-empty recommendation surfaces without scoring copy
   // The three surfaces as the landing names them: the "now" row's own header is
   // hidden and carried by the section heading beside the filter icon.
   await expect(page.getByRole("heading", { name: "Aktuelle Topspots", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Für nächste Woche vormerken" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Saisonale Spot-Auswahl" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: nextWeekTitle(mobile), exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: seasonTitle(mobile), exact: true })).toBeVisible();
   const markup = await page.locator("body").evaluate((node) => node.outerHTML.toLowerCase());
   for (const forbidden of ["top-match", "match-prozent", "rank_score", "gut_anteil", "weil du", "passt zu"]) {
     expect(markup).not.toContain(forbidden);
@@ -136,13 +142,14 @@ test("landing renders all non-empty recommendation surfaces without scoring copy
   expect(cls).toBeLessThan(0.1);
 });
 
-test("landing hides recommendation categories that cannot be loaded", async ({ page }) => {
+test("landing hides recommendation categories that cannot be loaded", async ({ page }, testInfo) => {
+  const mobile = isMobile(testInfo.project.name);
   await mockPublicApi(page, ["now", "next_week"]);
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: "Saisonale Spot-Auswahl" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: seasonTitle(mobile), exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Aktuelle Topspots", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: "Für nächste Woche vormerken" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: nextWeekTitle(mobile), exact: true })).toHaveCount(0);
   await expect(page.getByText("Empfehlungen konnten nicht geladen werden.")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
 });
@@ -154,13 +161,18 @@ test("landing filter slides in as layers with live counts; order rolls out besid
   const trigger = page.getByRole("button", { name: "Filter" });
   await trigger.scrollIntoViewIfNeeded();
 
-  // Order is no longer in the panel: it rolls out next to the filter icon.
-  const sort = page.getByRole("button", { name: "Reihenfolge: Empfohlen, ändern" });
-  await sort.click();
-  const order = page.getByRole("group", { name: "Reihenfolge" });
-  await expect(order.getByRole("button", { name: "Empfohlen" })).toHaveAttribute("aria-pressed", "true");
-  await order.getByRole("button", { name: "A–Z" }).click();
-  await expect(page.getByRole("button", { name: "Reihenfolge: A–Z, ändern" })).toBeFocused();
+  // Desktop: order rolls out next to the filter icon. Phone: it is the
+  // panel's first row instead (2026-12-26), so the row header stays short.
+  if (desktop) {
+    const sort = page.getByRole("button", { name: "Reihenfolge: Empfohlen, ändern" });
+    await sort.click();
+    const order = page.getByRole("group", { name: "Reihenfolge" });
+    await expect(order.getByRole("button", { name: "Empfohlen" })).toHaveAttribute("aria-pressed", "true");
+    await order.getByRole("button", { name: "A–Z" }).click();
+    await expect(page.getByRole("button", { name: "Reihenfolge: A–Z, ändern" })).toBeFocused();
+  } else {
+    await expect(page.getByRole("button", { name: /^Reihenfolge:/ })).toHaveCount(0);
+  }
 
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Filter" });
@@ -174,10 +186,22 @@ test("landing filter slides in as layers with live counts; order rolls out besid
   if (desktop) expect(Math.abs(box.x + box.width - (area.x + area.width))).toBeLessThan(2);
   else expect(Math.abs(box.y + box.height - (area.y + area.height))).toBeLessThan(2);
 
-  // Layers: Sportart → Level → Einordnung → Stil; no order, no Land.
-  await expect(dialog.locator("[data-filter-row]")).toHaveCount(4);
-  await expect(dialog.locator("[data-filter-row] > span:first-child")).toHaveText(["Sportart", "Level", "Einordnung", "Stil"]);
-  await expect(dialog.getByText("Reihenfolge")).toHaveCount(0);
+  // Layers: (phone: Reihenfolge →) Sportart → Level → Einordnung → Stil; no Land.
+  const rows = ["Sportart", "Level", "Einordnung", "Stil"];
+  if (desktop) {
+    await expect(dialog.locator("[data-filter-row]")).toHaveCount(4);
+    await expect(dialog.locator("[data-filter-row] > span:first-child")).toHaveText(rows);
+    await expect(dialog.getByText("Reihenfolge")).toHaveCount(0);
+  } else {
+    await expect(dialog.locator("[data-filter-row]")).toHaveCount(5);
+    await expect(dialog.locator("[data-filter-row] > span:first-child")).toHaveText(["Reihenfolge", ...rows]);
+    const sortRow = dialog.locator('[data-filter-row="sort"]');
+    await expect(sortRow).toContainText("Empfohlen");
+    await sortRow.click();
+    await dialog.getByRole("radio", { name: "A–Z" }).click();
+    await expect(sortRow).toContainText("A–Z");
+    await expect(sortRow).toBeFocused();
+  }
   await expect(dialog.getByText("Land", { exact: true })).toHaveCount(0);
 
   // A group opens as its own layer with counts; empty options are disabled.

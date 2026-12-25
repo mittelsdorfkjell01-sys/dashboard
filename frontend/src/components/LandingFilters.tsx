@@ -7,6 +7,7 @@ import { LEVELS, SPORTS, levelLabel, sportLabel, styleLabel } from "../lib/label
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import Modal from "./ui/Modal";
 import { SwitchTrack } from "./ui/Switch";
+import type { LandingSort } from "./LandingSort";
 
 export type LandingFilterGroup = "sport" | "level" | "classification" | "style";
 export type LandingFilterValues = Record<LandingFilterGroup, string>;
@@ -14,6 +15,9 @@ export type LandingFilterValues = Record<LandingFilterGroup, string>;
 export const EMPTY_LANDING_FILTERS: LandingFilterValues = { sport: "", level: "", classification: "", style: "" };
 
 const GROUPS: LandingFilterGroup[] = ["sport", "level", "classification", "style"];
+const SORTS: LandingSort[] = ["recommended", "az"];
+/** A step of the panel: a filter group, or the order (phones, 2026-12-26). */
+type Step = LandingFilterGroup | "sort";
 const OPTIONS: Record<LandingFilterGroup, readonly string[]> = {
   sport: SPORTS,
   level: LEVELS,
@@ -45,6 +49,9 @@ interface LandingFiltersProps {
   ignorePersonalization: boolean;
   onIgnorePersonalization: (next: boolean) => void;
   onReset: () => void;
+  /** Phones (2026-12-26): the order moves in here, as the first row above
+   *  Sportart, instead of rolling out beside the icon. */
+  sort?: { value: LandingSort; onChange: (next: LandingSort) => void };
 }
 
 /**
@@ -53,7 +60,8 @@ interface LandingFiltersProps {
  * with its current value. A row opens its options one level deeper, each
  * with the number of spots it would yield together with the other choices
  * (GET /spots/landing/facets); a pick returns to the list. The sort order is
- * no longer in here (LandingSort sits beside the icon).
+ * not in here on wide screens (LandingSort sits beside the icon); on phones it
+ * is the first row (`sort`), above Sportart, since 2026-12-26.
  *
  * Wide screens: a panel slides in from the right edge. Phones: a sheet rises
  * from the bottom and can be dragged back down by its top. One surface at a
@@ -66,7 +74,7 @@ export default function LandingFilters(props: LandingFiltersProps) {
   const { values, onChange, onReset } = props;
   const desktop = useDesktopViewport();
   const [open, setOpen] = useState(false);
-  const [step, setStep] = useState<{ group: LandingFilterGroup | null; dir: "in" | "back" }>({ group: null, dir: "in" });
+  const [step, setStep] = useState<{ group: Step | null; dir: "in" | "back" }>({ group: null, dir: "in" });
   const triggerRef = useRef<HTMLButtonElement>(null);
   const sheetRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -102,7 +110,7 @@ export default function LandingFilters(props: LandingFiltersProps) {
 
   // Moving between the list and a group: focus lands on the first control of
   // the new step (the back row), and back on the group's row on return.
-  const returnTo = useRef<LandingFilterGroup | null>(null);
+  const returnTo = useRef<Step | null>(null);
   useEffect(() => {
     if (!open) return;
     const list = listRef.current;
@@ -116,7 +124,8 @@ export default function LandingFilters(props: LandingFiltersProps) {
     list.scrollTo?.({ top: 0 });
   }, [step, open]);
 
-  const enter = (group: LandingFilterGroup) => setStep({ group, dir: "in" });
+  const enter = (group: Step) => setStep({ group, dir: "in" });
+  const sortLabel = (sort: LandingSort) => t(sort === "az" ? "landingSort.az" : "landingSort.recommended");
   const back = () => {
     returnTo.current = step.group;
     setStep({ group: null, dir: "back" });
@@ -219,6 +228,20 @@ export default function LandingFilters(props: LandingFiltersProps) {
         >
           {step.group === null ? (
             <div key="list" data-dir={step.dir} className="swd-filter-step">
+              {props.sort && (
+                <button
+                  type="button"
+                  data-filter-row="sort"
+                  onClick={() => enter("sort")}
+                  className="flex min-h-[3.375rem] w-full items-center justify-between gap-3 text-left text-body text-ink"
+                >
+                  <span>{t("landingSort.label")}</span>
+                  <span className="flex min-w-0 items-center gap-2.5 text-ui text-muted">
+                    <span className="truncate">{sortLabel(props.sort.value)}</span>
+                    <ChevronRightIcon aria-hidden className="h-3.5 w-3.5 shrink-0 text-muted" />
+                  </span>
+                </button>
+              )}
               {GROUPS.map((group) => {
                 const value = values[group];
                 return (
@@ -251,7 +274,41 @@ export default function LandingFilters(props: LandingFiltersProps) {
                 </button>
               )}
             </div>
-          ) : (
+          ) : step.group === "sort" && props.sort ? (
+            <div key="sort" data-dir={step.dir} className="swd-filter-step">
+              <button
+                type="button"
+                data-filter-back
+                onClick={back}
+                className="-ml-1 flex min-h-[3.375rem] items-center gap-2.5 pl-1 pr-2 text-body font-semibold text-ink"
+              >
+                <ChevronLeftIcon aria-hidden className="h-3.5 w-3.5" />
+                <span className="sr-only">{t("landingFilters.back")}: </span>
+                {t("landingSort.label")}
+              </button>
+              <div role="radiogroup" aria-label={t("landingSort.label")}>
+                {SORTS.map((sort) => {
+                  const active = props.sort?.value === sort;
+                  return (
+                    <button
+                      key={sort}
+                      type="button"
+                      role="radio"
+                      aria-checked={active}
+                      onClick={() => {
+                        if (!active) props.sort?.onChange(sort);
+                        back();
+                      }}
+                      className={`flex min-h-11 w-full items-center justify-between gap-3 text-left text-body ${active ? "font-semibold text-ink" : "text-ink"}`}
+                    >
+                      <span>{sortLabel(sort)}</span>
+                      <CheckGlyph active={active} />
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : step.group !== null && step.group !== "sort" ? (
             <div key={step.group} data-dir={step.dir} className="swd-filter-step">
               <button
                 type="button"
@@ -289,27 +346,14 @@ export default function LandingFilters(props: LandingFiltersProps) {
                         {n !== undefined && (
                           <span className="text-ui font-normal tabular-nums text-muted">{n}</span>
                         )}
-                        <svg
-                          aria-hidden
-                          width="16"
-                          height="16"
-                          viewBox="0 0 16 16"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          className={`text-accent ${active ? "" : "invisible"}`}
-                        >
-                          <path d="M3 8.5l3.2 3L13 4.5" />
-                        </svg>
+                        <CheckGlyph active={active} />
                       </span>
                     </button>
                   );
                 })}
               </div>
             </div>
-          )}
+          ) : null}
         </div>
 
         <div className={`flex items-center justify-between gap-4 ${desktop ? "px-8 pb-7" : "px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]"} pt-3`}>
@@ -336,5 +380,24 @@ export default function LandingFilters(props: LandingFiltersProps) {
         </div>
       </Modal>
     </>
+  );
+}
+
+function CheckGlyph({ active }: { active: boolean }) {
+  return (
+    <svg
+      aria-hidden
+      width="16"
+      height="16"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={`text-accent ${active ? "" : "invisible"}`}
+    >
+      <path d="M3 8.5l3.2 3L13 4.5" />
+    </svg>
   );
 }
