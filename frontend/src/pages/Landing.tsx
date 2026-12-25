@@ -13,7 +13,7 @@ import { useLandingSpotPage, useLandingSpots } from "../lib/hooks";
 import LazySearchPanel, { preloadSearchPanel } from "../components/search/LazySearchPanel";
 import { prefetchPublicMap } from "../lib/mapPrefetch";
 import { readSiteTheme } from "../lib/theme";
-import MapPill from "../components/MapPill";
+import LandingMapPill from "../components/LandingMapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { useAuth } from "../context/AuthContext";
@@ -133,9 +133,9 @@ export default function Landing() {
   // scrolling from that same point.
   const [searchOpen, setSearchOpen] = useState(false);
   // Once the hero search reaches the header line it hands over to the header:
-  // it folds into the lupe (mobile) / compact pill (desktop) instead of
-  // scrolling up over the fixed bar. The header reports its single dock point
-  // (`onDockedChange`), so the hide and the fold start in the same commit.
+  // it has morphed into the lupe (mobile) / compact pill (desktop) on the way
+  // (lib/searchMorph) instead of scrolling up over the fixed bar. The header
+  // reports its single dock point (`onDockedChange`), where the hand-off is.
   const [heroSearchDocked, setHeroSearchDocked] = useState(false);
   const [mobileSearchLoaded, setMobileSearchLoaded] = useState(false);
   const mobileSearchTriggerRef = useRef<HTMLButtonElement | null>(null);
@@ -335,7 +335,7 @@ export default function Landing() {
               Einordnung and Stil plus live counts (+ a personalization toggle
               when signed in). Sport applies to the rows and the "Alle Spots"
               grid; the other groups narrow the grid. */}
-          <div className="mb-6 flex min-h-11 items-center justify-between gap-3 sm:gap-4">
+          <div className="relative mb-6 flex min-h-11 items-center justify-between gap-3 sm:gap-4">
             {showRows && firstRow ? (
               <h2 className="text-lead font-semibold text-ink">
                 {rowTitles[firstRow]}
@@ -366,7 +366,18 @@ export default function Landing() {
                   setCataloguePage(1);
                 }}
               />
+              {/* Phones: the "Karte" disc right of the filter (2026-12-25). */}
+              {!desktopSearch && (
+                <LandingMapPill to={spotMapHref()} state={{ from }} onIntent={warmMap} discAtRest />
+              )}
             </div>
+            {/* Desktop: the "Karte" pill centred over the first spot row. It
+                drops to the bottom edge on the first scroll ("Tropfen"). */}
+            {desktopSearch && (
+              <span className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex h-full w-max items-center [&>*]:pointer-events-auto">
+                <LandingMapPill to={spotMapHref()} state={{ from }} onIntent={warmMap} />
+              </span>
+            )}
           </div>
 
           {showRows && (
@@ -494,10 +505,9 @@ export default function Landing() {
         </div>
       </section>
 
-      {/* The floating "Karte" pill, bottom-centre, always — on phones and
-          desktop alike, as on the spot page (2026-12-22: the map embedded
-          further down the page is gone, so this is the one way in). */}
-      <MapPill to={spotMapHref()} state={{ from }} className="text-ink" onIntent={warmMap} />
+      {/* The "Karte" pill lives in the first row's heading line above and
+          drops to its floating place, bottom-centre, on scroll (LandingMapPill)
+          — on phones and desktop alike; it is the one way into the map. */}
 
       <Footer />
     </div>

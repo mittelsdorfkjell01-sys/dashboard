@@ -162,14 +162,12 @@ test("mobile hero search disappears at the header boundary", async ({ page }, te
   await expect(wordmark).toHaveCSS("transform", "none");
   await expect(wordmark.locator(".wordmark").first()).toHaveCSS("font-size", "19px");
 
-  // Mobile has no fold (desktop only since 2026-12-06): the header lupe fades
-  // in and no temporary copy is ever created.
+  // The hero pill has morphed into the lupe on the way; the lupe takes over.
   await expect(page.getByRole("button", { name: "Suche öffnen" })).toHaveCSS("opacity", "1");
-  await expect(page.locator("[data-landing-search-fold-ghost]")).toHaveCount(0);
 });
 
-test("desktop hero search folds into the header pill", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name.includes("mobile"), "Desktop folds into the compact header pill");
+test("desktop hero search hands over to the header pill", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes("mobile"), "Desktop lands on the compact header pill");
 
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
@@ -194,14 +192,105 @@ test("desktop hero search folds into the header pill", async ({ page }, testInfo
   const headerPill = page.locator("header").getByRole("button", { name: "Suchen", exact: true });
   await expect(headerPill).toBeVisible();
   await expect(headerPill.locator("xpath=..")).toHaveCSS("opacity", "1");
-  await expect(page.locator("[data-landing-search-fold-ghost]")).toHaveCount(0);
-  // The pill's label only appears once the fold has landed.
   await expect(headerPill.locator("[data-fold-label]")).toHaveCSS("opacity", "1");
 
   // Back on the hero: the bar returns at once and the header pill unmounts.
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(heroTrigger).toBeVisible();
   await expect(headerPill).toHaveCount(0);
+});
+
+async function mockLanding(page: import("@playwright/test").Page) {
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/spots/landing") {
+      return route.fulfill({ json: { spots: spots.slice(0, 24), total: spots.length, version: "t-1" } });
+    }
+    if (url.pathname === "/spots") return route.fulfill({ json: spots });
+    if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
+      return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
+    }
+    return route.fulfill({ json: [] });
+  });
+}
+
+test("hero search morphs into the header with the scroll and stays clickable", async ({ page }, testInfo) => {
+  // Scroll-Morph (2026-12-25): over the last 140px before the header line the
+  // real hero trigger narrows and rises with the finger, then hands over.
+  await mockLanding(page);
+  await page.goto("/");
+  const trigger = page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" });
+  await expect(trigger).toBeVisible();
+  const rest = await trigger.boundingBox();
+  const sentinelBox = await page.locator("[data-landing-header-sentinel]").boundingBox();
+  expect(rest).not.toBeNull();
+  expect(sentinelBox).not.toBeNull();
+
+  // Half way: the sentinel sits 70px below the end of the morph (84 + 70).
+  await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 154));
+  await expect.poll(async () => (await trigger.boundingBox())?.width ?? 0).toBeLessThan(rest!.width - 20);
+  const mid = await trigger.boundingBox();
+  expect(mid!.height).toBeLessThan(rest!.height);
+  await expect(trigger).toHaveCSS("position", "fixed");
+  // The wordmark rides the same progress: scaled, not at its hero centre.
+  await expect(page.locator("[data-landing-wordmark-glider]")).not.toHaveCSS("transform", "none");
+
+  // Back at the top the trigger is the plain in-flow bar again.
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(trigger).toHaveCSS("position", "relative");
+  await expect.poll(async () => Math.round((await trigger.boundingBox())?.width ?? 0)).toBe(Math.round(rest!.width));
+
+  if (!testInfo.project.name.includes("mobile")) {
+    // Clickable mid-morph: the panel opens from the moving bar.
+    await page.evaluate((scrollY) => window.scrollTo(0, scrollY), Math.max(0, sentinelBox!.y - 154));
+    await trigger.click();
+    await expect(page.getByTestId("search-panel")).toBeVisible();
+  }
+});
+
+test("map pill sits over the first spot row, then drops to the bottom without a shadow", async ({ page }, testInfo) => {
+  await mockLanding(page);
+  await page.goto("/");
+  const pill = page.locator("[data-landing-map-pill]");
+  await expect(pill).toHaveCount(1);
+  await expect(pill).toHaveAttribute("data-landing-map-pill", "rest");
+  await expect(pill).toHaveAttribute("href", /\/map/);
+  await expect(pill).toHaveCSS("box-shadow", "none");
+  const restBox = await pill.boundingBox();
+  const viewport = page.viewportSize()!;
+  expect(restBox).not.toBeNull();
+  if (testInfo.project.name.includes("mobile")) {
+    // Phones: the round disc right of the filter.
+    expect(Math.round(restBox!.width)).toBe(44);
+    expect(restBox!.x + restBox!.width).toBeGreaterThan(viewport.width - 80);
+  } else {
+    // Desktop: the full pill, centred in the heading line.
+    const row = await pill.locator("xpath=ancestor::div[contains(@class,'mb-6')][1]").boundingBox();
+    expect(row).not.toBeNull();
+    expect(Math.abs(restBox!.x + restBox!.width / 2 - (row!.x + row!.width / 2))).toBeLessThan(2);
+    await expect(pill).toContainText("Karte");
+  }
+  // In the heading line of the first row: level with the filter button.
+  const filterBox = await page.getByRole("button", { name: "Filter" }).boundingBox();
+  expect(filterBox).not.toBeNull();
+  expect(Math.abs(restBox!.y + restBox!.height / 2 - (filterBox!.y + filterBox!.height / 2))).toBeLessThan(4);
+
+  await page.evaluate(() => window.scrollTo(0, 200));
+  await expect(pill).toHaveAttribute("data-landing-map-pill", "dropped");
+  await expect.poll(async () => {
+    const box = await pill.boundingBox();
+    return box ? Math.round(viewport.height - (box.y + box.height)) : -1;
+  }).toBeGreaterThanOrEqual(24);
+  await expect.poll(async () => {
+    const box = await pill.boundingBox();
+    return box ? Math.round(viewport.height - (box.y + box.height)) : -1;
+  }).toBeLessThan(60);
+  await expect(pill).toContainText("Karte");
+  await expect.poll(async () => Math.round((await pill.boundingBox())?.width ?? 0)).toBeGreaterThan(60);
+  await expect(pill).toHaveCSS("box-shadow", "none");
+
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(pill).toHaveAttribute("data-landing-map-pill", "rest");
 });
 
 test("back from a spot returns to the same catalogue page and scroll position", async ({ page }) => {
