@@ -190,6 +190,52 @@ def _active_sector_versions(db, spot_id) -> list[int]:
     return sorted({int(row.version) for row in rows if is_forecast_sector(row)})
 
 
+def _landing_runs(db, spot_id, payload) -> dict | None:
+    """The landing rule's good hours for this snapshot (None when it cannot run).
+
+    Stored with the snapshot so the landing rows never read hourly series from
+    the database; a failure here must not block the forecast itself.
+    """
+    from app.recommendations.landing import landing_document
+    from app.recommendations.service import _spot_coords
+    from app.scoring.context import spot_editorial
+    from app.scoring.params import get_params
+
+    try:
+        spot = db.scalar(
+            select(Spot)
+            .where(Spot.id == spot_id)
+            .options(
+                load_only(
+                    Spot.id, Spot.location, Spot.sports, Spot.editorial,
+                    Spot.facing, Spot.season_inputs_md5,
+                ),
+                noload(Spot.weather_profile),
+                noload(Spot.content_sources),
+            )
+        )
+        if spot is None:
+            return None
+        sports = list(dict.fromkeys(spot.sports or []))
+        params = {}
+        for sport in sports:
+            try:
+                params[sport] = get_params(sport, db)
+            except KeyError:
+                continue
+        return landing_document(
+            payload.get("days") or [],
+            coords=_spot_coords(spot),
+            editorial=spot_editorial(spot),
+            sports=sports,
+            params_by_sport=params,
+            inputs_md5=spot.season_inputs_md5,
+        )
+    except Exception:
+        logger.exception("landing runs failed for spot %s", spot_id)
+        return None
+
+
 def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
     started_at = datetime.now(timezone.utc)
     job = db.scalar(
@@ -306,6 +352,9 @@ def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
             "active_sector_versions": _active_sector_versions(db, target_spot_id),
             "weather_serving_context": context_before,
         }
+        landing = _landing_runs(db, target_spot_id, payload)
+        if landing is not None:
+            internal_weather["landing"] = landing
         snapshot = ForecastSnapshot(
             spot_id=target_spot_id,
             generated_at=generated,
@@ -419,12 +468,20 @@ def run_job(db, job_id, *, client=None, cache=None, field_storage=None):
                 generation=cached_generation,
             )
             if bucket := os.environ.get("FORECAST_R2_BUCKET"):
-                from app.forecast.r2_summary import publish_summary
+                from app.forecast.r2_summary import publish_forecast, publish_summary
 
                 try:
                     publish_summary(bucket, cached_public_payload, cached_spot_id, generated, cached_valid_until)
                 except Exception:
                     logger.exception("R2 summary upload failed for spot %s", cached_spot_id)
+                try:
+                    # Exactly what GET /spots/{id}/forecast serves for this snapshot.
+                    document = ForecastSeriesRead.model_validate(
+                        cached_public_payload
+                    ).model_dump(mode="json")
+                    publish_forecast(bucket, document, cached_spot_id, generated, cached_valid_until)
+                except Exception:
+                    logger.exception("R2 forecast upload failed for spot %s", cached_spot_id)
         logger.info(
             "weather_forecast_publisher_succeeded",
             extra={

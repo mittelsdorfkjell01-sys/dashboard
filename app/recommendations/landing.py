@@ -34,16 +34,20 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from datetime import datetime, timezone
+import hashlib
+import json
 from typing import Sequence
 import uuid
 
-from sqlalchemy import select
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy import bindparam, select, text
+from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.orm import Session, load_only, noload, selectinload
 
 from app.live.cache import Cache
 from app.live.client import OpenMeteoClient
 from app.models import Spot
 from app.public_catalog import PUBLISHED
+from app.forecast.publisher import MAX_PUBLIC_STALE
 from app.recommendations.forecast_data import (
     persisted_forecast_days,
     provider_fallback_allowed,
@@ -233,6 +237,104 @@ def day_qualifies(day: dict, sport: str, editorial: dict, params: dict) -> bool:
     return day_result(day, sport, editorial, params) is not None
 
 
+# --- precomputed good hours (written by the forecast publisher) ------------
+#
+# Ranking 800 spots from their forecasts would pull every spot's hourly series
+# out of Neon on each row refresh (~36 KB per spot, several GB a day). The
+# publisher instead evaluates the rule once per snapshot and stores only the
+# good runs in ``forecast_snapshots.internal['landing']``; a row refresh then
+# reads a few hundred bytes per spot. Past hours are still dropped at request
+# time, so the result equals ``day_result`` over ``upcoming_hours``.
+
+LANDING_RUNS_VERSION = 1
+
+
+def params_fingerprint(params: dict) -> str:
+    """Stable hash of one sport's scoring parameters (a changed row invalidates)."""
+    encoded = json.dumps(params, sort_keys=True, default=str, separators=(",", ":"))
+    return hashlib.md5(encoded.encode(), usedforsecurity=False).hexdigest()
+
+
+def good_runs(days: Sequence[dict], sport: str, editorial: dict, params: dict) -> list[list]:
+    """Runs of consecutive good hours: ``[day_index, start_epoch, [strength, …]]``.
+
+    Hours inside a run are one hour apart. Runs shorter than the window are
+    dropped: removing past hours can only shorten a run, never lengthen it.
+    """
+    runs: list[list] = []
+    for index, day in enumerate(days):
+        start: int | None = None
+        strengths: list[float] = []
+
+        def close() -> None:
+            if start is not None and len(strengths) >= MIN_WINDOW_HOURS:
+                runs.append([index, start, list(strengths)])
+            strengths.clear()
+
+        for hour in day.get("hours") or []:
+            strength = (
+                hour_strength(hour, sport, editorial, params) if isinstance(hour, dict) else None
+            )
+            begins = _hour_start(hour) if isinstance(hour, dict) else None
+            if strength is None or begins is None:
+                close()
+                start = None
+                continue
+            if not strengths:
+                start = int(begins.timestamp())
+            strengths.append(round(strength, 3))
+        close()
+    return runs
+
+
+def landing_document(
+    days: Sequence[dict],
+    *,
+    coords: tuple[float, float] | None,
+    editorial: dict,
+    sports: Sequence[str],
+    params_by_sport: dict[str, dict],
+    inputs_md5: str | None,
+) -> dict:
+    """What the publisher stores for one snapshot (sports without params are skipped)."""
+    prepared = _with_daylight(list(days)[:FORECAST_DAYS], coords)
+    return {
+        "v": LANDING_RUNS_VERSION,
+        "rule": RULE_VERSION,
+        "inputs": inputs_md5,
+        "params": {
+            sport: params_fingerprint(params) for sport, params in params_by_sport.items()
+        },
+        "sports": {
+            sport: runs
+            for sport in sports
+            if sport in params_by_sport
+            and (runs := good_runs(prepared, sport, editorial, params_by_sport[sport]))
+        },
+    }
+
+
+def day_results_from_runs(runs: Sequence[Sequence], now: datetime) -> dict[int, DayResult]:
+    """``day_result`` per day, rebuilt from stored runs without the past hours."""
+    cutoff = now.timestamp()
+    best: dict[int, float] = {}
+    hours: dict[int, int] = {}
+    for day, start, strengths in runs:
+        kept = [
+            value for offset, value in enumerate(strengths)
+            if start + offset * 3600 + 3600 > cutoff
+        ]
+        if len(kept) < MIN_WINDOW_HOURS:
+            continue
+        peak = max(
+            sum(kept[i:i + MIN_WINDOW_HOURS]) / MIN_WINDOW_HOURS
+            for i in range(len(kept) - MIN_WINDOW_HOURS + 1)
+        )
+        best[day] = max(best.get(day, peak), peak)
+        hours[day] = hours.get(day, 0) + len(kept)
+    return {day: DayResult(strength=best[day], hours=hours[day]) for day in best}
+
+
 @dataclass(frozen=True, slots=True)
 class SpotWindows:
     """Per good forecast day of a spot: the best result over its sports."""
@@ -272,15 +374,141 @@ def _spot_days(
     return _with_daylight(days[:FORECAST_DAYS], _spot_coords(spot))
 
 
+_LANDING_RUNS = text(
+    """
+    SELECT DISTINCT ON (s.spot_id)
+           s.spot_id,
+           jsonb_build_object(
+               'v', s.internal -> 'landing' -> 'v',
+               'rule', s.internal -> 'landing' -> 'rule',
+               'inputs', s.internal -> 'landing' -> 'inputs',
+               'params', s.internal -> 'landing' -> 'params',
+               'sports', coalesce((
+                   SELECT jsonb_object_agg(e.key, e.value)
+                     FROM jsonb_each(
+                              CASE WHEN jsonb_typeof(s.internal -> 'landing' -> 'sports') = 'object'
+                                   THEN s.internal -> 'landing' -> 'sports'
+                                   ELSE '{}'::jsonb END) AS e(key, value)
+                    WHERE e.key = ANY(CAST(:sports AS text[]))
+               ), '{}'::jsonb)
+           ) AS landing
+      FROM forecast_snapshots AS s
+     WHERE s.spot_id IN :ids
+       AND s.active IS TRUE
+       AND s.valid_until >= :cutoff
+     ORDER BY s.spot_id, s.generated_at DESC
+    """
+).bindparams(bindparam("ids", expanding=True, type_=UUID(as_uuid=True)))
+
+
+def _light_candidates(db: Session, sports: Sequence[str]):
+    """Only the columns ranking needs: no descriptions, images or editorial."""
+    return db.execute(
+        select(Spot.id, Spot.name, Spot.sports, Spot.season_inputs_md5)
+        .where(Spot.status == PUBLISHED, Spot.sports.overlap(list(sports)))
+    ).all()
+
+
+def _stored_windows(
+    db: Session,
+    sports: Sequence[str],
+    params: dict[str, dict],
+) -> tuple[dict[uuid.UUID, SpotWindows], list[uuid.UUID]]:
+    """Windows from the publisher's stored runs, plus the spots that need a rebuild.
+
+    A spot needs a rebuild when its active snapshot predates the stored runs or
+    its rule inputs (editorial, facing, variants) or scoring params changed
+    since the snapshot was published. Spots without a usable snapshot have no
+    forecast at all and are skipped, as before.
+    """
+    candidates = _light_candidates(db, sports)
+    if not candidates:
+        return {}, []
+    fingerprints = {sport: params_fingerprint(value) for sport, value in params.items()}
+    now = datetime.now(timezone.utc)
+    rows = db.execute(
+        _LANDING_RUNS,
+        {
+            "ids": [row.id for row in candidates],
+            "sports": list(sports),
+            "cutoff": now - MAX_PUBLIC_STALE,
+        },
+    ).all()
+    stored = {spot_id: landing for spot_id, landing in rows}
+    windows: dict[uuid.UUID, SpotWindows] = {}
+    rebuild: list[uuid.UUID] = []
+    for row in candidates:
+        if row.id not in stored:
+            continue
+        landing = stored[row.id] or {}
+        spot_sports = [sport for sport in sports if sport in (row.sports or [])]
+        current = (
+            landing.get("v") == LANDING_RUNS_VERSION
+            and landing.get("rule") == RULE_VERSION
+            and landing.get("inputs") == row.season_inputs_md5
+            and all(
+                (landing.get("params") or {}).get(sport) == fingerprints[sport]
+                for sport in spot_sports
+            )
+        )
+        if not current:
+            rebuild.append(row.id)
+            continue
+        good: dict[int, DayResult] = {}
+        for sport in spot_sports:
+            for day, result in day_results_from_runs(
+                (landing.get("sports") or {}).get(sport) or [], now,
+            ).items():
+                if day not in good or (result.strength, result.hours) > (
+                    good[day].strength, good[day].hours,
+                ):
+                    good[day] = result
+        windows[row.id] = SpotWindows(spot_id=row.id, name=row.name, days=good)
+    return windows, rebuild
+
+
 def _compute_windows(
     db: Session,
-    spots: Sequence[Spot],
     sports: Sequence[str],
     *,
     client: OpenMeteoClient,
     cache: Cache,
 ) -> dict[uuid.UUID, SpotWindows]:
     params = {sport: get_params(sport, db) for sport in sports}
+    if provider_fallback_allowed():
+        # Local development without the publisher: rank from live forecasts.
+        return _rebuild_windows(
+            db, _candidates(db, sports), sports, params, client=client, cache=cache,
+        )
+    windows, rebuild = _stored_windows(db, sports, params)
+    if rebuild:
+        spots = list(db.scalars(
+            select(Spot)
+            .where(Spot.id.in_(rebuild))
+            .options(
+                load_only(
+                    Spot.id, Spot.name, Spot.sports, Spot.location,
+                    Spot.editorial, Spot.facing,
+                ),
+                noload(Spot.weather_profile),
+                noload(Spot.content_sources),
+            )
+        ))
+        windows.update(
+            _rebuild_windows(db, spots, sports, params, client=client, cache=cache)
+        )
+    return windows
+
+
+def _rebuild_windows(
+    db: Session,
+    spots: Sequence[Spot],
+    sports: Sequence[str],
+    params: dict[str, dict],
+    *,
+    client: OpenMeteoClient,
+    cache: Cache,
+) -> dict[uuid.UUID, SpotWindows]:
     stored = persisted_forecast_days(db, (spot.id for spot in spots))
     now = datetime.now(timezone.utc)
     result: dict[uuid.UUID, SpotWindows] = {}
@@ -335,7 +563,7 @@ def forecast_windows(
             }
         except (AttributeError, IndexError, KeyError, TypeError, ValueError):
             pass  # an older cache shape: recompute below
-    windows = _compute_windows(db, _candidates(db, sports), sports, client=client, cache=cache)
+    windows = _compute_windows(db, sports, client=client, cache=cache)
     cache.set(
         key,
         [

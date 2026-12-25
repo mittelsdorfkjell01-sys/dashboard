@@ -18,25 +18,46 @@ Scheduled by .github/workflows/forecast-refresh.yml.
 from __future__ import annotations
 
 import json
+import math
 from typing import Callable
 
 from app.db.session import SessionLocal
 
-# 46 published spots at three jobs per cycle need 16 cycles; the cap leaves
-# room for growth while bounding one run if a provider keeps failing.
-MAX_CYCLES = 60
+# The cycle cap follows the catalogue: every due spot needs one slot in a
+# ``forecast_job_batch_size`` batch, plus headroom for retries. It still bounds
+# one run if a provider keeps failing (~800 spots at launch = ~280 cycles).
+MIN_CYCLES = 60
+MAX_CYCLES = 600
 SNAPSHOT_KEEP_DAYS = 2
+# Two provider requests per spot: room for ~2,500 spots in the single enqueue.
+ENQUEUE_REQUEST_BUDGET = 5000
 
 
-def drain(run_cycle: Callable[[object], dict], *, max_cycles: int = MAX_CYCLES) -> dict:
+def cycle_cap(due: int, batch_size: int) -> int:
+    """Enough cycles for every due spot, with 10 % headroom for retries."""
+    needed = math.ceil(max(due, 0) * 1.1 / max(batch_size, 1)) + 5
+    return max(MIN_CYCLES, min(MAX_CYCLES, needed))
+
+
+def drain(
+    run_cycle: Callable[[object], dict],
+    *,
+    max_cycles: int | None = None,
+    batch_size: int = 3,
+) -> dict:
     """Run refresh cycles until one processes nothing (or the cap is hit)."""
     succeeded = failed = cycles = 0
     first_due: int | None = None
-    for cycles in range(1, max_cycles + 1):
+    cap = max_cycles or MIN_CYCLES
+    cycles = 0
+    while cycles < cap:
+        cycles += 1
         with SessionLocal() as db:
             report = run_cycle(db)
         if first_due is None:
             first_due = int((report.get("enqueue") or {}).get("due") or 0)
+            if max_cycles is None:
+                cap = cycle_cap(first_due, batch_size)
         processed = report.get("processed") or []
         if not processed:
             break
@@ -75,7 +96,21 @@ def prune() -> dict:
 def main() -> dict:
     from app.forecast.refresh_worker import run_refresh_cycle
 
-    result = drain(run_refresh_cycle)
+    from app.config import get_settings
+
+    settings = get_settings()
+    first = True
+
+    def cycle(db) -> dict:
+        # Enqueue every due spot once (two provider requests each), then only
+        # process: the plan is not re-read on every cycle.
+        nonlocal first
+        enqueue, first = first, False
+        return run_refresh_cycle(
+            db, enqueue=enqueue, request_budget=ENQUEUE_REQUEST_BUDGET,
+        )
+
+    result = drain(cycle, batch_size=settings.forecast_job_batch_size)
     result["pruned"] = prune()
     print(json.dumps(result))
     # A few provider failures are retried on the next run; only a run that

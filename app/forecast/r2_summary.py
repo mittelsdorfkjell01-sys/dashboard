@@ -1,4 +1,15 @@
-"""Publish the currently usable hours of a committed public snapshot to R2 Standard."""
+"""Publish committed public forecasts to R2 Standard as static files.
+
+Two files per spot, served same-origin at https://surfwinddata.com/forecast-files/
+(a vercel.json rewrite to the public bucket; see docs/ops/forecast-r2.md):
+
+* ``v1/{spot}.json``: the currently usable hours (spot hints on cards);
+* ``v2/{spot}.json``: the complete public 10-day forecast, byte-for-byte the
+  document ``GET /spots/{id}/forecast`` serves for that snapshot.
+
+Visitors read these files instead of the API, so the forecast never leaves
+Neon on the request path (Neon Free bills every byte read; R2 bills no egress).
+"""
 
 from datetime import datetime, timedelta, timezone
 from functools import lru_cache
@@ -7,8 +18,10 @@ import logging
 import os
 
 
-# 46 spots per scheduled batch today; allow retries and manual runs.
-R2_ATTEMPTS_PER_HOUR = 250
+# Two files per spot and run (~800 spots at launch), plus retries and manual
+# runs. Four runs a day stay far below R2's free 1M writes a month:
+# 800 spots x 2 files x 4 runs x 31 days = ~200k.
+R2_ATTEMPTS_PER_HOUR = int(os.environ.get("FORECAST_R2_ATTEMPTS_PER_HOUR") or 2500)
 
 
 def _reserve_attempt():
@@ -64,16 +77,20 @@ def summary_document(payload, spot_id, generated, valid_until):
     }
 
 
-def publish_summary(bucket, payload, spot_id, generated, valid_until):
+def _publish(bucket, key, build, generated, *, cache_control):
+    """Write ``build()`` unless R2 already holds this or a newer generation.
+
+    The document is built only once an attempt is reserved, so an exhausted
+    budget costs neither R2 operations nor serialization.
+    """
     from botocore.exceptions import ClientError
 
-    if valid_until <= datetime.now(timezone.utc):
-        return
-    client = _client()
-    key = f"v1/{spot_id}.json"
+    client = None
+    body = None
     for attempt in range(3):
         if not _reserve_attempt():
             return
+        client = client or _client()
         try:
             current = client.head_object(Bucket=bucket, Key=key)
         except ClientError as exc:
@@ -85,16 +102,39 @@ def publish_summary(bucket, payload, spot_id, generated, valid_until):
             if previous and datetime.fromisoformat(previous) >= generated:
                 return
             condition = {"IfMatch": current["ETag"]}
-        document = summary_document(payload, spot_id, generated, valid_until)
+        if body is None:
+            body = json.dumps(build(), allow_nan=False, separators=(",", ":")).encode()
         try:
             client.put_object(
                 Bucket=bucket, Key=key, ContentType="application/json",
-                CacheControl="public, max-age=60, must-revalidate",
+                CacheControl=cache_control,
                 Metadata={"snapshot": generated.isoformat()},
-                Body=json.dumps(document, allow_nan=False, separators=(",", ":")).encode(),
+                Body=body,
                 **condition,
             )
             return
         except ClientError as exc:
             if attempt == 2 or exc.response["ResponseMetadata"]["HTTPStatusCode"] not in (409, 412):
                 raise
+
+
+def publish_summary(bucket, payload, spot_id, generated, valid_until):
+    if valid_until <= datetime.now(timezone.utc):
+        return
+    _publish(
+        bucket, f"v1/{spot_id}.json",
+        lambda: summary_document(payload, spot_id, generated, valid_until), generated,
+        cache_control="public, max-age=60, s-maxage=60, must-revalidate",
+    )
+
+
+def publish_forecast(bucket, document, spot_id, generated, valid_until):
+    """The complete public forecast; the browser applies the stale rules itself."""
+    if valid_until <= datetime.now(timezone.utc):
+        return
+    _publish(
+        bucket, f"v2/{spot_id}.json", lambda: document, generated,
+        # Five minutes at Vercel's edge and in the browser: a new snapshot lands
+        # every few hours, and the edge cache keeps most reads off R2.
+        cache_control="public, max-age=300, s-maxage=300",
+    )

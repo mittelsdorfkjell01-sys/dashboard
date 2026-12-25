@@ -153,20 +153,31 @@ def enqueue_due(
     return report
 
 
-def run_refresh_cycle(db, *, settings=None, now=None) -> dict:
+def run_refresh_cycle(
+    db, *, settings=None, now=None, enqueue=True, request_budget=None,
+) -> dict:
     """Queue all due public spots, then process one bounded worker batch.
 
-    Enqueueing the complete due set is cheap and idempotent. Provider work remains
+    Enqueueing the complete due set is idempotent. Provider work remains
     bounded by ``forecast_job_batch_size`` so repeated maintenance ticks drain a
     larger catalogue without one long-running scheduler invocation.
+
+    A worker that drains the whole catalogue in one run enqueues once
+    (``request_budget`` large enough for every due spot) and then passes
+    ``enqueue=False``: re-reading the plan for 800 spots on every one of ~280
+    cycles would move tens of GB a month out of Neon.
     """
     configured = settings or get_settings()
-    enqueue_report = enqueue_due(
-        db,
-        dry_run=False,
-        run_request_budget=configured.forecast_refresh_request_budget,
-        now=now,
-        settings=configured,
+    enqueue_report = (
+        enqueue_due(
+            db,
+            dry_run=False,
+            run_request_budget=request_budget or configured.forecast_refresh_request_budget,
+            now=now,
+            settings=configured,
+        )
+        if enqueue
+        else None
     )
     queued_job_ids = list(
         db.scalars(
