@@ -354,10 +354,15 @@ test("the centred search finds a spot on the flat map, back sits where the spot 
   // On the back disc's row, with the landing bar's 12px corners.
   expect(bar.y + bar.height / 2).toBeCloseTo(back.y + back.height / 2, 0);
   await expect(entry).toHaveCSS("border-top-left-radius", "12px");
+  // Folded it is a slim bar (2026-12-26), as tall as the back disc and far
+  // narrower than the landing bar; the panel it opens into is full size.
+  expect(Math.round(bar.height)).toBe(44);
+  expect(bar.width).toBeLessThanOrEqual(desktop ? 320 : 220);
 
   await entry.click();
   const panel = page.getByRole("dialog", { name: "Suche" });
   await expect(panel).toBeVisible();
+  await expect.poll(async () => (await panel.boundingBox())?.width ?? 0).toBeGreaterThan(bar.width + 100);
   await panel.getByRole("combobox").fill("Spot A");
   await panel.getByRole("option", { name: /Spot A/ }).first().click();
 
@@ -387,4 +392,44 @@ test("a tapped spot shows its card on the spot, not at the bottom", async ({ pag
   await card.click();
   await expect(page).toHaveURL(/\/spot\/|\/spots\//);
   expect(errors).toEqual([]);
+});
+
+// 2026-12-26: a tapped spot is zoomed onto in a straight line ("einfach
+// straight ranzoomen"): before, easeTo let it drift outward first and the
+// animated padding bent its way. Its card rides on it, frame by frame.
+test("a tapped spot is zoomed onto in a straight line", async ({ page }) => {
+  await open(page, "mode=spots&lat=53.6&lon=9.2&z=7");
+  const list = page.getByRole("group", { name: "Spots auf der Karte" });
+  await expect(list.getByRole("button", { name: "Spot A" })).toHaveCount(1, SPOTS_DRAWN);
+  await page.evaluate(() => {
+    const track: { x: number; y: number }[] = [];
+    (window as unknown as { __track: typeof track }).__track = track;
+    const sample = () => {
+      const anchor = document.querySelector(".swd-pm-callout");
+      if (anchor) { const box = anchor.getBoundingClientRect(); track.push({ x: box.left, y: box.top }); }
+      if (track.length < 400) requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
+  await list.getByRole("button", { name: "Spot A" }).focus();
+  await page.keyboard.press("Enter");
+  await page.waitForTimeout(1600);
+  const track = await page.evaluate(() => (window as unknown as { __track: { x: number; y: number }[] }).__track);
+  expect(track.length).toBeGreaterThan(20);
+  const start = track[0];
+  const end = track[track.length - 1];
+  const length = Math.hypot(end.x - start.x, end.y - start.y);
+  let off = 0;
+  let back = 0;
+  let last = Infinity;
+  for (const point of track) {
+    // Distance from the straight line start → end, and steps away from the end.
+    off = Math.max(off, Math.abs((end.x - start.x) * (start.y - point.y) - (start.x - point.x) * (end.y - start.y)) / Math.max(length, 1));
+    const left = Math.hypot(end.x - point.x, end.y - point.y);
+    back = Math.max(back, left - last);
+    last = Math.min(last, left);
+  }
+  console.log(`zoom path: ${track.length} frames, ${length.toFixed(0)} px, off ${off.toFixed(1)} px, back ${back.toFixed(1)} px`);
+  expect(off).toBeLessThan(4);
+  expect(back).toBeLessThan(2);
 });

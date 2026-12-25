@@ -57,6 +57,24 @@ const MAX_ZOOM = 13;
 const SPOT_CLOSE_ZOOM = 12.5;
 const HOUR_MS = 3_600_000;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+type CameraPadding = { top: number; bottom: number; left: number; right: number };
+/** Applies a new padding without moving the view: the place at the new
+ *  padded centre becomes the centre. Animating the padding in a zoom made
+ *  the target swerve (2026-12-25). */
+function padInPlace(map: MapLibreMap, padding: CameraPadding) {
+  const canvas = map.getCanvas();
+  const x = padding.left + (canvas.clientWidth - padding.left - padding.right) / 2;
+  const y = padding.top + (canvas.clientHeight - padding.top - padding.bottom) / 2;
+  map.jumpTo({ padding, center: map.unproject([x, y]) });
+}
+/** Zooms straight onto a place (2026-12-25, "einfach straight ranzoomen"):
+ *  the place travels in a straight line to its spot while the zoom changes.
+ *  easeTo let a zooming target drift outward first and come back; flyTo
+ *  with its peak pinned to the start zoom never zooms out on the way. */
+function zoomStraight(map: MapLibreMap, center: maplibregl.LngLatLike, zoom: number, duration: number) {
+  map.flyTo({ center, zoom, duration, easing: houseEase, minZoom: Math.min(map.getZoom(), zoom), essential: true });
+}
 const hourKey = (at: number) => Math.floor(at / HOUR_MS) * HOUR_MS;
 /** A spot, or (wind/waves, 2026-11-21) any tapped point on the map. */
 type Selection = { kind: "spot"; id: string } | { kind: "point"; lng: number; lat: number };
@@ -727,6 +745,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       // below the middle (2026-12-25; before 200px up for the bottom bar).
       const padding = minimal ? { bottom: 0, top: 0, left: 0, right: 0 } : mode === "spots" ? { bottom: 40, top: 160, left: 0, right: 0 } : { bottom: 260, top: 0, left: 0, right: 0 };
       const duration = reducedMotion() ? 0 : undefined;
+      // Before any listener: this jump ends at once with its own "moveend".
+      padInPlace(map, padding);
       // Other names step back during the flight and fade in once it lands;
       // the chosen spot keeps its own (2026-12-04).
       if (duration !== 0) {
@@ -737,8 +757,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       // A spot already in view (typically after a bloom) is reached with the
       // bloom's own calm curve; a distant one by a real flight out, across and
       // down (2026-11-28).
-      if (map.getBounds().contains(center)) map.easeTo({ center, zoom, padding, duration: duration ?? 1100, easing: houseEase });
-      else map.flyTo({ center, zoom, padding, duration: duration ?? 1400, curve: 1.5 });
+      if (map.getBounds().contains(center)) zoomStraight(map, center, zoom, duration ?? 1100);
+      else map.flyTo({ center, zoom, duration: duration ?? 1400, curve: 1.5 });
     }
   }, [map, mode, minimal, endBloom]);
 
@@ -791,7 +811,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     };
     // Listen only after starting: easeTo first stops any running camera
     // move, and that move's own "moveend" must not count as landing.
-    map.easeTo({ center, zoom: focus.zoom, duration: 700, easing: houseEase });
+    zoomStraight(map, center, focus.zoom, 700);
     map.on("moveend", land);
     window.setTimeout(() => void land(), 1000);
   }, [map, endBloom, holdSpots]);
@@ -859,7 +879,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const region = picked?.kind === "region" && picked.id
       ? regions?.find((candidate) => candidate.id === picked.id)
       : !picked && needle ? regions?.find((candidate) => candidate.name.toLowerCase() === needle) : undefined;
-    if (region?.center) map.easeTo({ center: [region.center.lon, region.center.lat], zoom: toCanvasZoom(REGION_FOCUS_ZOOM), duration: reducedMotion() ? 0 : 650 });
+    if (region?.center) zoomStraight(map, [region.center.lon, region.center.lat], toCanvasZoom(REGION_FOCUS_ZOOM), reducedMotion() ? 0 : 650);
   };
 
   const [user, setUser] = useState<[number, number] | null>(null);
@@ -876,7 +896,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       (position) => {
         const at: [number, number] = [position.coords.longitude, position.coords.latitude];
         setUser(at);
-        map?.easeTo({ center: at, zoom: Math.max(map.getZoom(), toCanvasZoom(9)), duration: reducedMotion() ? 0 : 650 });
+        if (map) zoomStraight(map, at, Math.max(map.getZoom(), toCanvasZoom(9)), reducedMotion() ? 0 : 650);
       },
       () => setNotice(t("map.locationUnavailable")),
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 300_000 },

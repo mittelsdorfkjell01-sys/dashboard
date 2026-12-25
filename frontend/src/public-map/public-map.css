@@ -138,13 +138,17 @@
 .swd-pm {
   --pm-top: 36px;
   --pm-edge: 16px;
-  --pm-search-h: 3.25rem;
+  /* Folded, the search is a slim bar as tall as the back disc (2026-12-26:
+     "deutlich kleiner und schmaler" than the landing bar); the panel it
+     opens into is the landing page's, unchanged. */
+  --pm-search-h: 44px;
+  --pm-search-w: 220px;
 }
 @media (min-width: 640px) {
   .swd-pm {
     --pm-top: 48px;
     --pm-edge: max(32px, (100% - 1570px) / 2 + 32px);
-    --pm-search-h: 3.5rem;
+    --pm-search-w: 320px;
   }
 }
 .swd-pm-back {
@@ -162,8 +166,12 @@
   right: 0;
   margin-inline: auto;
   /* Clear of the back disc on both sides, so it stays centred. */
-  width: min(560px, calc(100% - 2 * (var(--pm-edge) + 44px + 8px)));
+  width: min(var(--pm-search-w), calc(100% - 2 * (var(--pm-edge) + 44px + 8px)));
 }
+.swd-pm-search .hero-glass { height: var(--pm-search-h); gap: 8px; padding-left: 16px; padding-right: 10px; }
+.swd-pm-search .hero-glass-hint { font-size: 0.875rem; }
+.swd-pm-search .hero-glass-lupe { width: 28px; height: 28px; }
+.swd-pm-search .hero-glass-lupe svg { font-size: 1.125rem; }
 
 /* The controls are the map island (components/map/MapIsland, 2026-12-20):
    it heads the bottom dock. Either/or choices in its layer field
