@@ -853,8 +853,16 @@ export const publishRegion = (id: string) =>
 export const unpublishRegion = (id: string) =>
   request<Region>(`/admin/regions/${id}/unpublish`, { method: "POST" });
 
-export const getSpotForecast = (id: string, days?: number) =>
-  request<ForecastSeries>(`/spots/${id}/forecast${qs({ days })}`).then(normalizeForecast) as Promise<NormalizedForecastSeries>;
+export async function getSpotForecast(id: string, days?: number): Promise<NormalizedForecastSeries> {
+  // The static R2 file keeps the forecast off the database (Neon Free); the
+  // API stays the fallback for a missing, foreign or too old file.
+  if (import.meta.env.VITE_FORECAST_R2_ENABLED === "true") {
+    const { readR2Forecast } = await import("./r2Summary");
+    const file = await readR2Forecast(id, days);
+    if (file) return normalizeForecast(file);
+  }
+  return request<ForecastSeries>(`/spots/${id}/forecast${qs({ days })}`).then(normalizeForecast);
+}
 
 export async function getSpotForecastSummary(id: string): Promise<ForecastSummaryRead> {
   if (import.meta.env.VITE_FORECAST_R2_ENABLED === "true") {
