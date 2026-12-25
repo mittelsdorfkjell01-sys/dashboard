@@ -135,10 +135,13 @@ def _check_forecast_runs(now: datetime | None = None) -> str:
     now = now or datetime.now(timezone.utc)
     if last is not None and now - last < timedelta(hours=FORECAST_STALE_HOURS):
         return alert("resolve", STALE_TITLE, f"Wieder in Ordnung: letzter erfolgreicher Lauf {last:%Y-%m-%d %H:%M} UTC.")
-    since = f"seit {last:%Y-%m-%d %H:%M} UTC" if last else "noch nie"
+    status = (
+        f"war seit {last:%Y-%m-%d %H:%M} UTC nicht mehr erfolgreich"
+        if last else "war noch nie erfolgreich"
+    )
     return alert(
         "open", STALE_TITLE,
-        f"Der Job „Spot Forecast Refresh“ war {since} nicht mehr erfolgreich. "
+        f"Der Job „Spot Forecast Refresh“ {status}. "
         "Die Reihen „Aktuelle Topspots“ und „Für nächste Woche vormerken“ leeren sich, "
         "sobald die Snapshots älter als 12 Stunden sind. Häufigste Ursache: der Neon-"
         "Schutz (Datenverkehr über 4,5 GB) oder ein Fehler beim Wetteranbieter.",
