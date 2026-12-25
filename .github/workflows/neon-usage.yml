@@ -7,6 +7,10 @@ on:
 
 permissions:
   contents: read
+  # Alerts become issues that mention the owner (scripts/ops_alert.py): at 75 %
+  # and 90 % of a Free-plan limit, and when the forecast refresh went stale.
+  issues: write
+  actions: read
 
 jobs:
   usage:
@@ -21,4 +25,5 @@ jobs:
           NEON_BUDGET_DATA_TRANSFER_BYTES: ${{ vars.NEON_BUDGET_DATA_TRANSFER_BYTES }}
           NEON_BUDGET_COMPUTE_TIME_SECONDS: ${{ vars.NEON_BUDGET_COMPUTE_TIME_SECONDS }}
           NEON_BUDGET_SYNTHETIC_STORAGE_SIZE: ${{ vars.NEON_BUDGET_SYNTHETIC_STORAGE_SIZE }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 -m scripts.neon_usage_monitor
