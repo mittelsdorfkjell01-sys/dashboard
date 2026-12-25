@@ -2,7 +2,7 @@ import { viewAround, viewTileUrls, type TileView } from "../public-map/tileWarmu
 import { parseFieldUrlState } from "../weather-map/fieldUrlState";
 import { FLOOR_DEPTH_MAXZOOM, FLOOR_OVERVIEW_MAXZOOM, FLOOR_SEA_URL, floorDepthUrl, floorOverviewUrl } from "./mapFloor";
 import { RELIEF_URL, VECTOR_TILEJSON_URL } from "./mapTileSources";
-import type { Theme } from "./theme";
+import type { MapTheme } from "./mapTheme";
 
 /**
  * Warming the maps a spot page leads to (2026-12-03, "wenn man einen Spot
@@ -92,7 +92,7 @@ const rasterLevelView = (view: TileView): TileView => ({ ...view, zoom: Math.rou
  * landing visit; they add names, borders and lakes once the map is open.
  * Exported for tests.
  */
-export function publicMapStartUrls(theme: Theme, viewport: { width: number; height: number }): string[] {
+export function publicMapStartUrls(theme: MapTheme, viewport: { width: number; height: number }): string[] {
   // /map without a camera in its address: fieldUrlState's default, in the
   // map's canvas zoom (shared zoom − 1, as public-map/PublicMap).
   const { center, zoom } = parseFieldUrlState("");
@@ -108,7 +108,7 @@ export function publicMapStartUrls(theme: Theme, viewport: { width: number; heig
 let publicMapWarmed = false;
 
 /** Warms /map while the landing idles: its code, then its opening picture. */
-export async function prefetchPublicMap(theme: Theme): Promise<void> {
+export async function prefetchPublicMap(theme: MapTheme): Promise<void> {
   if (publicMapWarmed || !allowsPrefetch()) return;
   publicMapWarmed = true;
   // The same specifier as the /map route (main.tsx), so it is the same chunk.

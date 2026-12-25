@@ -44,6 +44,8 @@ export interface RoseBar {
   fromDeg: number;
   /** SVG path of the wedge. */
   d: string;
+  /** SVG path of the wedge's outer edge, drawn as a darker rim (2026-12-25). */
+  rim: string;
 }
 
 export interface RoseWind {
@@ -86,6 +88,13 @@ export function wedgePath(deg: number, rIn: number, rOut: number, half: number):
   const [cx, cy] = point(deg + half, rOut);
   const [dx, dy] = point(deg + half, rIn);
   return `M${fmt(ax)} ${fmt(ay)}L${fmt(bx)} ${fmt(by)}A${fmt(rOut)} ${fmt(rOut)} 0 0 1 ${fmt(cx)} ${fmt(cy)}L${fmt(dx)} ${fmt(dy)}A${fmt(rIn)} ${fmt(rIn)} 0 0 0 ${fmt(ax)} ${fmt(ay)}Z`;
+}
+
+/** The outer edge of a wedge alone: the rim that ends a bar. */
+export function rimPath(deg: number, rOut: number, half: number): string {
+  const [bx, by] = point(deg - half, rOut);
+  const [cx, cy] = point(deg + half, rOut);
+  return `M${fmt(bx)} ${fmt(by)}A${fmt(rOut)} ${fmt(rOut)} 0 0 1 ${fmt(cx)} ${fmt(cy)}`;
 }
 
 const radiusFor = (px: number) => Math.min(ROSE_OUTER, ROSE_INNER + px);
@@ -147,12 +156,13 @@ export function roseBars(reading: RoseReading): RoseBar[] {
     const rWind = radiusFor(wind.kn * ROSE_PX_PER_KN);
     if (wind.gustKn != null && wind.gustKn > wind.kn) {
       const rGust = radiusFor(wind.gustKn * ROSE_PX_PER_KN);
-      if (rGust > rWind + 0.5) bars.push({ kind: "gust", fromDeg: wind.fromDeg, d: wedgePath(wind.fromDeg, rWind, rGust, WIND_HALF_DEG) });
+      if (rGust > rWind + 0.5) bars.push({ kind: "gust", fromDeg: wind.fromDeg, d: wedgePath(wind.fromDeg, rWind, rGust, WIND_HALF_DEG), rim: rimPath(wind.fromDeg, rGust, WIND_HALF_DEG) });
     }
-    bars.push({ kind: "wind", fromDeg: wind.fromDeg, d: wedgePath(wind.fromDeg, ROSE_INNER, rWind, WIND_HALF_DEG) });
+    bars.push({ kind: "wind", fromDeg: wind.fromDeg, d: wedgePath(wind.fromDeg, ROSE_INNER, rWind, WIND_HALF_DEG), rim: rimPath(wind.fromDeg, rWind, WIND_HALF_DEG) });
   }
   for (const wave of reading.waves) {
-    bars.push({ kind: wave.kind, fromDeg: wave.fromDeg, d: wedgePath(wave.fromDeg, ROSE_INNER, radiusFor(wave.heightM * ROSE_PX_PER_M), WAVE_HALF_DEG) });
+    const rWave = radiusFor(wave.heightM * ROSE_PX_PER_M);
+    bars.push({ kind: wave.kind, fromDeg: wave.fromDeg, d: wedgePath(wave.fromDeg, ROSE_INNER, rWave, WAVE_HALF_DEG), rim: rimPath(wave.fromDeg, rWave, WAVE_HALF_DEG) });
   }
   return bars;
 }

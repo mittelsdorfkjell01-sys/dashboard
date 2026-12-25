@@ -156,7 +156,7 @@ function IslandToggle<T extends string>({ label, value, options, onChange }: {
 /** A layer row in the field: a small picture of the ground, its name and a
  *  check when chosen. */
 export function IslandChoice({ label, thumb, selected, onSelect }: {
-  label: string; thumb: "map" | "satellite"; selected: boolean; onSelect: () => void;
+  label: string; thumb: "terrain" | "map" | "satellite"; selected: boolean; onSelect: () => void;
 }) {
   return (
     <button type="button" className="swd-island-choice" aria-pressed={selected} onClick={onSelect}>
