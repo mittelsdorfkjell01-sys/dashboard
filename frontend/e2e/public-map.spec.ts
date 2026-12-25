@@ -335,23 +335,35 @@ test("the water mask map exists only once the wave map has been opened", async (
   await expect(mask).toHaveCount(1);
 });
 
-// N05 "Gelände 3D" (2026-12-22): a tapped spot is shown close to the beach and
-// tilted over the terrain; zoomed back out the view straightens itself.
-// CI draws WebGL in software (SwiftShader), where the view tilts but stays
-// off the terrain mesh (syncTerrain, 2026-12-23): with it every frame took
-// up to a second and the page froze. On Spots, the cheapest map, for the rest.
-test("a tapped spot tilts the view over the terrain, zooming out straightens it", async ({ page }) => {
-  const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
-  const ground = page.locator(".swd-pm-ground");
-  await expect(ground).not.toHaveAttribute("data-tilted", "true");
-  await tapSpotA(page);
-  await expect(ground).toHaveAttribute("data-tilted", "true", { timeout: 20_000 });
+// 2026-12-25: the map looks straight down (no more tilt over 3D terrain), the
+// back disc sits where the spot page has it, and the search is the landing
+// page's bar, centred at the top: a pick flies to the spot on the map.
+test("the centred search finds a spot on the flat map, back sits where the spot page has it", async ({ page }) => {
+  const errors = await open(page, "mode=spots&lat=48&lon=2&z=5");
+  // Measured against the map itself (a page scrollbar narrows it).
+  const viewport = (await page.locator(".swd-pm").boundingBox())!;
+  const desktop = viewport.width >= 640;
+
+  const back = (await page.getByRole("button", { name: "Zurück" }).first().boundingBox())!;
+  expect(back.x - viewport.x).toBeCloseTo(desktop ? Math.max(32, (viewport.width - 1570) / 2 + 32) : 16, 0);
+  expect(back.y).toBeCloseTo(desktop ? 48 : 36, 0);
+
+  const entry = page.getByRole("button", { name: "Jetzt suchen" });
+  const bar = (await entry.boundingBox())!;
+  expect(bar.x + bar.width / 2).toBeCloseTo(viewport.x + viewport.width / 2, 0);
+  // On the back disc's row, with the landing bar's 12px corners.
+  expect(bar.y + bar.height / 2).toBeCloseTo(back.y + back.height / 2, 0);
+  await expect(entry).toHaveCSS("border-top-left-radius", "12px");
+
+  await entry.click();
+  const panel = page.getByRole("dialog", { name: "Suche" });
+  await expect(panel).toBeVisible();
+  await panel.getByRole("combobox").fill("Spot A");
+  await panel.getByRole("option", { name: /Spot A/ }).first().click();
+
+  // Stays on the map and flies close to the spot, seen from above.
+  await expect(page).toHaveURL(/\/map/);
   await expect.poll(() => Number(new URL(page.url()).searchParams.get("z")), { timeout: 20_000 }).toBeGreaterThanOrEqual(13);
-  const zoomOut = page.getByRole("button", { name: "Verkleinern" });
-  for (let step = 0; step < 4; step += 1) {
-    await zoomOut.click();
-    await page.waitForTimeout(450);
-  }
-  await expect(ground).not.toHaveAttribute("data-tilted", "true", { timeout: 20_000 });
+  await expect.poll(() => Number(new URL(page.url()).searchParams.get("lat"))).toBeCloseTo(54, 0);
   expect(errors).toEqual([]);
 });

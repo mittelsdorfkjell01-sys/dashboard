@@ -24,7 +24,8 @@
   --pm-mark-halo: 0 1px 4px rgb(15 25 25 / 35%);
   --pm-glass: rgb(255 255 255 / 86%);
   --pm-tick: #CFC8BE;
-  --pm-gap: calc(12px + env(safe-area-inset-bottom, 0px));
+  /* The dock floats clear of the bottom edge (2026-12-25; 12px before). */
+  --pm-gap: calc(32px + env(safe-area-inset-bottom, 0px));
   /* The site theme's panel tokens, captured here: the island re-declares the
      --sw-* tokens dark for itself, and docked onto the forecast strip it
      takes these back. */
@@ -54,7 +55,11 @@
 }
 
 /* Docked in a page (results, 2026-11-28): fills its frame instead of the window. */
-.swd-pm.is-embedded { position: absolute; }
+.swd-pm.is-embedded {
+  position: absolute;
+  /* A map inside a page keeps its island close to its own bottom edge. */
+  --pm-gap: calc(12px + env(safe-area-inset-bottom, 0px));
+}
 .swd-pm.is-dark { --pm-ground: #BDB6A8; }
 .swd-pm.is-ground-satellite { --pm-ground: #2A3A44; --pm-name-ink: #FFFFFF; }
 /* Behind the globe: a pale sky in the map's own mid tone. */
@@ -124,22 +129,41 @@
   box-shadow: var(--sw-shadow-card);
 }
 
-/* --- back and search: bare glyphs in the top corners ------------------ */
-.swd-pm-back { position: absolute; z-index: 8; top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); }
+/* --- back and search ---------------------------------------------------
+   The back disc sits exactly where the spot page's does (LandingHeader, not
+   sticky: px-4 / sm:px-8 inside the 1570px page column, pt-9 / sm:pt-12, a
+   44px row), so stepping from a spot to its map does not move it
+   (2026-12-25; before 8px from the corner). The search is the landing
+   page's bar, centred on the same row (components/Header). */
+.swd-pm {
+  --pm-top: 36px;
+  --pm-edge: 16px;
+  --pm-search-h: 3.25rem;
+}
+@media (min-width: 640px) {
+  .swd-pm {
+    --pm-top: 48px;
+    --pm-edge: max(32px, (100% - 1570px) / 2 + 32px);
+    --pm-search-h: 3.5rem;
+  }
+}
+.swd-pm-back {
+  position: absolute;
+  z-index: 8;
+  top: max(var(--pm-top), env(safe-area-inset-top, 0px));
+  left: max(var(--pm-edge), env(safe-area-inset-left, 0px));
+}
 .swd-pm-search {
   position: absolute;
   z-index: 8;
-  top: calc(8px + env(safe-area-inset-top, 0px));
-  right: calc(8px + env(safe-area-inset-right, 0px));
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--pm-spot);
-  filter: var(--pm-glyph-halo);
+  /* Centred on the back disc's row (44px tall). */
+  top: calc(max(var(--pm-top), env(safe-area-inset-top, 0px)) + 22px - var(--pm-search-h) / 2);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  /* Clear of the back disc on both sides, so it stays centred. */
+  width: min(560px, calc(100% - 2 * (var(--pm-edge) + 44px + 8px)));
 }
-.swd-pm-search .swd-inline-search button { width: 44px; height: 44px; border: 0; background: transparent; box-shadow: none; color: inherit; }
-.swd-pm-search .swd-inline-search button svg { width: 22px; height: 22px; }
 
 /* The controls are the map island (components/map/MapIsland, 2026-12-20):
    it heads the bottom dock. Either/or choices in its layer field
@@ -151,7 +175,7 @@
 .swd-pm-message {
   position: absolute;
   z-index: 9;
-  top: calc(68px + env(safe-area-inset-top, 0px));
+  top: calc(max(var(--pm-top), env(safe-area-inset-top, 0px)) + 64px);
   left: 0;
   right: 0;
   margin-inline: auto;
@@ -170,7 +194,7 @@
 .swd-pm-notice {
   position: absolute;
   z-index: 9;
-  top: calc(68px + env(safe-area-inset-top, 0px));
+  top: calc(max(var(--pm-top), env(safe-area-inset-top, 0px)) + 64px);
   left: 0;
   right: 0;
   width: max-content;

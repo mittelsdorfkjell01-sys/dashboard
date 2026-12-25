@@ -1,6 +1,11 @@
 import { expect, test } from "@playwright/test";
 import { gzipSync } from "node:zlib";
 
+/** Two published hours from the current one: the map treats a publication
+ *  that ended hours ago as expired (2026-12-25), so fixed dates would age out. */
+const DEFAULT_HOUR = Math.floor(Date.now() / 3_600_000) * 3_600_000;
+const DEFAULT_TIMES = [0, 1].map((step) => new Date(DEFAULT_HOUR + step * 3_600_000).toISOString().replace(".000Z", "Z"));
+
 const TRANSPARENT_PNG = Buffer.from(
   "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=",
   "base64",
@@ -125,7 +130,7 @@ function windFieldResponse(
     manifest: {
       contract_version: "weather-field-v2", publication_id: "publication-test", provider: "dwd", model: "icon-eu",
       model_run: "2026-10-03T12:00:00Z", published_at: "2026-10-03T13:00:00Z",
-      valid_times: validTimes ?? ["2026-10-03T12:00:00Z", "2026-10-03T13:00:00Z"],
+      valid_times: validTimes ?? DEFAULT_TIMES,
       coverage: { west: -23.5, south: 29.5, east: 45, north: 70.5 },
       variables: [
         { name: "wind_u", unit: "m/s", semantic: "eastward", height_m: 10 },
@@ -149,15 +154,15 @@ function windFieldResponse(
         key: "icon-d2", name: "ICON-D2", provider: "dwd", primary: false, priority: 5, freshness: "fresh",
         covers_point: true, covers_viewport: true, model_run: "2026-10-03T12:00:00Z",
         coverage: { west: -23.5, south: 29.5, east: 45, north: 70.5 },
-        valid_from: (validTimes ?? ["2026-10-03T12:00:00Z"])[0],
-        valid_to: (validTimes ?? ["2026-10-03T13:00:00Z"]).slice(-1)[0],
+        valid_from: (validTimes ?? DEFAULT_TIMES)[0],
+        valid_to: (validTimes ?? DEFAULT_TIMES).slice(-1)[0],
       },
       ...(longRangeTo
         ? [{
             key: "icon-eu", name: "ICON-EU", provider: "dwd", primary: true, priority: 10, freshness: "fresh",
             covers_point: true, covers_viewport: true, model_run: "2026-10-03T12:00:00Z",
             coverage: { west: -23.5, south: 29.5, east: 45, north: 70.5 },
-            valid_from: (validTimes ?? ["2026-10-03T12:00:00Z"])[0],
+            valid_from: (validTimes ?? DEFAULT_TIMES)[0],
             valid_to: longRangeTo,
           }]
         : []),
@@ -172,7 +177,7 @@ function waveFieldResponse(freshness: "fresh" | "delayed" | "stale" | "expired" 
     manifest: {
       contract_version: "weather-field-v2", publication_id: "wave-publication-test", provider: "dwd", model: "dwd-ewam",
       model_run: "2026-10-03T12:00:00Z", published_at: "2026-10-03T13:00:00Z",
-      valid_times: validTimes ?? ["2026-10-03T12:00:00Z", "2026-10-03T13:00:00Z"],
+      valid_times: validTimes ?? DEFAULT_TIMES,
       coverage: { west: -23.5, south: 29.5, east: 45, north: 70.5 },
       variables: [
         { name: "wave_u", unit: "m", semantic: "wave_eastward", height_m: null },

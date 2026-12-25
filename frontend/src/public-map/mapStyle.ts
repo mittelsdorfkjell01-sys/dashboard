@@ -60,8 +60,8 @@ export const PAPER_GROUND = {
 
 /**
  * Close to a spot, N05 "Gelände 3D" (chosen 2026-12-22 from the round-5 spot
- * maps): the ground gains landcover, small roads, tracks and buildings, and
- * the view tilts over real terrain (`terrainFor`). The detail fades in over
+ * maps): the ground gains landcover, small roads, tracks and buildings (the
+ * tilt over 3D terrain went on 2026-12-25: the map stays flat). The detail fades in over
  * one zoom step from `DETAIL_FROM`, so the overview stays as calm as before.
  */
 export const DETAIL_FROM = 10.5;
@@ -71,11 +71,6 @@ const DETAIL = {
 } as const;
 const fadeIn = (from: number, to = 1): ExpressionSpecification => ["interpolate", ["linear"], ["zoom"], from, 0, from + 1, to];
 
-/** Terrain exaggeration of the tilted spot view (N05). */
-export const TERRAIN_EXAGGERATION = 1.5;
-/** The tilted spot view's terrain source: its own copy of the relief, so
- *  hillshade and terrain do not share one source. */
-export const TERRAIN_SOURCE = "terrain";
 
 const RELIEF = {
   dark: { shadow: "rgba(70,56,36,0.42)", highlight: "rgba(255,255,255,0.26)" },
@@ -182,8 +177,6 @@ export function groundStyle(view: GroundView = { ground: "map", globe: false }, 
     );
   }
   layers.push(...nameLayers(view, theme));
-  // The relief once more, for the tilted spot view's terrain (N05).
-  if (!view.globe) sources[TERRAIN_SOURCE] = { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: 11 };
   const style: StyleSpecification = { version: 8, glyphs: GLYPHS_URL, sources, layers };
   if (view.globe) style.sky = { "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] };
   return projection(style, view);
@@ -269,44 +262,4 @@ export function isHidden(map: MapLibreMap, longitude: number, latitude: number):
   // `transform` is public at runtime but not in the Map typings.
   const transform = (map as unknown as { transform?: { isLocationOccluded?: (at: LngLat) => boolean } }).transform;
   return transform?.isLocationOccluded?.(new LngLat(longitude, latitude)) ?? false;
-}
-
-/** How far the spot view tilts (N05 "Gelände 3D"). */
-export const SPOT_PITCH = 55;
-
-/** WebGL drawn by the CPU (SwiftShader, llvmpipe, …): no GPU to carry it. */
-const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
-const softwareCanvases = new WeakMap<HTMLCanvasElement, boolean>();
-
-/** Whether the map's WebGL runs without a GPU. Asked once per canvas: the
- *  context already exists, so `getContext` hands back that same one. */
-export function isSoftwareRendered(map: MapLibreMap): boolean {
-  const canvas = map.getCanvas();
-  const known = softwareCanvases.get(canvas);
-  if (known !== undefined) return known;
-  let software = false;
-  try {
-    const gl = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
-    if (gl) {
-      const info = gl.getExtension("WEBGL_debug_renderer_info");
-      software = SOFTWARE_RENDERER.test(`${gl.getParameter(gl.RENDERER)} ${info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : ""}`);
-    }
-  } catch {
-    software = false;
-  }
-  softwareCanvases.set(canvas, software);
-  return software;
-}
-
-/** Tilted, the ground stands on real terrain; flat it carries none, so the
- *  overview costs nothing extra. The globe never tilts.
- *  Without a GPU the view still tilts, but flat: the terrain mesh made every
- *  frame about ten times slower there (a 400 ms zoom took 4.4 s in
- *  SwiftShader, single frames over a second; measured 2026-12-23), which
- *  froze the page for seconds on machines without hardware WebGL. */
-export function syncTerrain(map: MapLibreMap, tilted = map.getPitch() > 1) {
-  const want = tilted && map.getProjection()?.type !== "globe" && Boolean(map.getSource(TERRAIN_SOURCE)) && !isSoftwareRendered(map);
-  const has = Boolean(map.getTerrain());
-  if (want && !has) map.setTerrain({ source: TERRAIN_SOURCE, exaggeration: TERRAIN_EXAGGERATION });
-  else if (!want && has) map.setTerrain(null);
 }
