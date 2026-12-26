@@ -21,7 +21,9 @@ from app.terrain_flow.tiles import PRODUCTS, ensure_tile, in_europe, tile_path
 
 router = APIRouter(prefix="/terrain-flow", tags=["map"])
 
-IMMUTABLE = "public, max-age=31536000, immutable"
+# s-maxage lets the Vercel edge keep a computed tile, so each is computed
+# about once per region and not per visitor.
+IMMUTABLE = "public, max-age=31536000, s-maxage=31536000, immutable"
 
 
 @lru_cache(maxsize=1)

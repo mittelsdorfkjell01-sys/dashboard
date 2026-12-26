@@ -103,11 +103,20 @@ umlenkt, beschleunigt und abschattet und wie geschlossene Buchten Wellen dämpfe
   Simulation.
 - **Keine Forecast-Zahl ändert sich.** Wo Partikel in einer Bucht langsamer laufen,
   zeigt der angetippte Punkt weiterhin den rohen Wert (bewusst, Testphase).
-- **Produktion:** Die Funktion ist aus. Zum Einschalten gehören:
-  - Kacheln vorrechnen und z. B. auf R2 legen (geschätzt wenige GB);
-  - `VITE_TERRAIN_FLOW_URL` setzen;
-  - CSP `connect-src` um den Kachel-Host erweitern;
-  - die Rechnen-bei-Bedarf-Route nicht auf Vercel laufen lassen.
+- **Produktion (Entscheidung 2026-12-26: „Vercel rechnet bei Bedarf“):**
+  - Projekt surfwinddata: `TERRAIN_FLOW_ENABLED=true`,
+    `TERRAIN_FLOW_DIR=/tmp/terrain-flow` (nur `/tmp` ist auf Vercel beschreibbar),
+    `VITE_TERRAIN_FLOW_URL=/api/terrain-flow/tf1` (gleicher Ursprung, keine CSP-Änderung).
+  - Eine Kachel kostet ca. 4 s CPU (DEM laden + rechnen) und wird nur ab Kartenzoom 8,5
+    angefragt. `s-maxage` hält sie am Vercel-Edge, `/tmp` je Instanz.
+  - Grenze: Bei echtem Verkehr frisst das das freie CPU-Kontingent. Dann vorrechnen
+    (`scripts/build_terrain_flow.py`, ca. 3,5 h, wenige GB) und auf R2 legen
+    (CSP `connect-src` erweitern).
+- **Simulierter Wind (Entscheidung 2026-12-26):** Solange Neon aus ist, zeigt /map
+  für alle Besucher ein simuliertes Windfeld (`app/spatial_fields/simulated.py`,
+  `WEATHER_FIELD_SIMULATED=true`), ohne Hinweis auf der Seite. Es braucht weder
+  Datenbank noch Speicher. Sobald `WEATHER_FIELD_PUBLIC_ENABLED` an ist, gilt wieder
+  das echte Feld; dann `WEATHER_FIELD_SIMULATED` entfernen.
 - **Backtest danach:** Korrekturfaktor am Spot × roher Forecast gegen Stationen
   (WP1-Harness, Spalte `variant` ist dafür reserviert). Erst wenn die Abweichung
   sinkt, ist eine Rückwirkung auf den Forecast eine neue Entscheidung des Nutzers.
