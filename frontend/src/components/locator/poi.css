@@ -88,56 +88,70 @@
 }
 .swd-poi.is-entering .swd-poi-disc { animation: swd-poi-enter var(--sw-dur-base) var(--sw-ease) both; }
 
-/* The places as a row of cards (Variante B, 2026-12-13, after komoot and
-   AllTrails): one card in front, the next peeking in from the right; swiping
-   snaps card by card and selects that place on the map. */
+/* The places as a row of cards (Variante C "Eine Kachel im Fokus",
+   2026-12-26): the chosen card in the middle, a touch larger, its
+   neighbours paler and smaller; the track glides slowly between them.
+   Arrows at both ends sit under the map's back disc and its search: the
+   map sets --poi-row-edge to its own edge. Flat on the map, no shadow. */
 .swd-poi-row {
+  --poi-row-edge: 12px;
   position: absolute;
-  right: 0;
+  right: max(var(--poi-row-edge), env(safe-area-inset-right, 0px));
   bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  left: 0;
+  left: max(var(--poi-row-edge), env(safe-area-inset-left, 0px));
   z-index: 600;
   display: flex;
+  align-items: center;
   gap: 8px;
-  padding: 4px 12px 8px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-padding-inline: 12px;
-  scroll-snap-type: x mandatory;
-  scrollbar-width: none;
   animation: swd-poi-row-in var(--sw-dur-slow) var(--sw-ease) both;
 }
-.swd-poi-row::-webkit-scrollbar { display: none; }
+.swd-poi-arrow:disabled { opacity: .4; cursor: default; }
+.swd-poi-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding: 6px 0;
+  touch-action: pan-y;
+}
+.swd-poi-track {
+  display: flex;
+  gap: 8px;
+  transition: transform 760ms cubic-bezier(.3, .6, .2, 1);
+}
+.swd-poi-track.is-dragging { transition: none; }
 .swd-poi-card {
   display: flex;
   flex: none;
-  width: min(20rem, calc(100% - 40px));
+  box-sizing: border-box;
+  width: var(--poi-card-w, 20rem);
   align-items: center;
-  gap: 12px;
-  padding: 12px;
+  gap: 10px;
+  padding: 10px;
   border: 1px solid var(--sw-line);
   border-radius: var(--sw-radius);
   background: var(--sw-surface);
-  box-shadow: var(--sw-shadow-float);
   cursor: pointer;
-  scroll-snap-align: start;
+  opacity: .55;
+  transform: scale(.94);
+  transition: opacity 620ms cubic-bezier(.3, .6, .2, 1), transform 620ms cubic-bezier(.3, .6, .2, 1);
 }
-.swd-poi-card[aria-current="true"] { cursor: default; }
+.swd-poi-card[aria-current="true"] { cursor: default; opacity: 1; transform: scale(1.03); }
+.swd-poi-card-title { font-size: 0.9375rem; }
 .swd-poi-tile {
   display: grid;
-  width: 52px;
-  height: 52px;
+  width: 44px;
+  height: 44px;
   flex: none;
   place-items: center;
   border-radius: 10px;
   background: var(--poi-color);
   color: #fff;
 }
-.swd-poi-tile svg { width: 28px; height: 28px; fill: currentColor; fill-rule: evenodd; }
+.swd-poi-tile svg { width: 24px; height: 24px; fill: currentColor; fill-rule: evenodd; }
 .swd-poi-go {
   display: grid;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   flex: none;
   place-items: center;
   border-radius: 50%;
@@ -147,7 +161,11 @@
 }
 .swd-poi-go:active { transform: scale(.94); }
 @media (min-width: 640px) {
-  .swd-poi-card { width: 20rem; }
+  .swd-poi-card { gap: 12px; padding: 12px; }
+  .swd-poi-card-title { font-size: 1rem; }
+  .swd-poi-tile { width: 52px; height: 52px; }
+  .swd-poi-tile svg { width: 28px; height: 28px; }
+  .swd-poi-go { width: 44px; height: 44px; }
 }
 @keyframes swd-poi-row-in {
   from { opacity: 0; transform: translateY(12px); }
@@ -156,6 +174,8 @@
 @media (prefers-reduced-motion: reduce) {
   .swd-poi-row,
   .swd-poi.is-entering .swd-poi-disc { animation: none; }
+  .swd-poi-track,
+  .swd-poi-card { transition: none; }
   .swd-poi-go { transition: none; }
   .swd-poi-disc { transition: none; }
 }
