@@ -5,22 +5,19 @@ import SpotCard from "./SpotCard";
 
 const GRID =
   "grid auto-rows-fr grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5";
-/** Landing on phones (`swipeOnPhone`, 2026-12-26): one swipe row from edge to
- *  edge, narrow upright cards, the third one peeking in. From `sm` the grid. */
-const SWIPE_GRID =
-  "swd-swipe-row -mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 sm:mx-0 sm:grid sm:auto-rows-fr sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 sm:overflow-visible sm:px-0 lg:grid-cols-5";
-const CELL = "w-[38vw] shrink-0 snap-start sm:w-auto";
-/** Landing row titles: on phones one line in the tab labels' size. */
+/** Landing row titles: on phones one line in the tab labels' size. The
+ *  phone swipe row of upright 2:3 cards (2026-12-26 morning) is gone again
+ *  the same day: phones show the 2-column 16:9 grid (user decision). */
 export const SWIPE_ROW_TITLE = "min-w-0 truncate whitespace-nowrap text-ui font-semibold text-ink sm:text-lead";
 /** One full row of the widest (five-column) grid. */
 const ROW_TILES = 5;
 
-function RowSkeleton({ swipe }: { swipe: boolean }) {
+function RowSkeleton() {
   return (
-    <div className={swipe ? SWIPE_GRID : GRID} aria-hidden>
+    <div className={GRID} aria-hidden>
       {Array.from({ length: ROW_TILES }).map((_, index) => (
-        <div key={index} className={swipe ? CELL : undefined}>
-          <div className={`${swipe ? "aspect-[2/3] sm:aspect-video" : "aspect-video"} animate-pulse rounded-card bg-band`} />
+        <div key={index}>
+          <div className="aspect-video animate-pulse rounded-card bg-band" />
           <div className="space-y-2 pt-3">
             <div className="h-3.5 w-2/3 animate-pulse rounded-card bg-band" />
             <div className="h-2 w-1/3 animate-pulse rounded-card bg-band" />
@@ -43,7 +40,7 @@ export default function RecommendationRow({
   className = "",
   defer = false,
   hideHeader = false,
-  swipeOnPhone = false,
+  shortTitleOnPhone = false,
   maxTiles = ROW_TILES,
   onVisibilityChange,
 }: {
@@ -63,8 +60,8 @@ export default function RecommendationRow({
   defer?: boolean;
   /** Suppress the row's own title/action header (rendered by the parent instead). */
   hideHeader?: boolean;
-  /** Landing: a swipe row of upright cards and a one-line small title on phones. */
-  swipeOnPhone?: boolean;
+  /** Landing: a one-line small title on phones. */
+  shortTitleOnPhone?: boolean;
   /** Most spots to show. Above five the grid wraps into further rows, in the
    *  order the backend ranks them (strongest first, left to right). */
   maxTiles?: number;
@@ -142,11 +139,11 @@ export default function RecommendationRow({
       <section ref={sectionRef} className={className} data-recommendation-surface={surface}>
         {!hideHeader && (
           <div className="mb-4 flex min-h-11 items-center justify-between gap-4">
-            <h2 className={swipeOnPhone ? SWIPE_ROW_TITLE : "text-lead font-semibold text-ink"}>{title}</h2>
+            <h2 className={shortTitleOnPhone ? SWIPE_ROW_TITLE : "text-lead font-semibold text-ink"}>{title}</h2>
             {action}
           </div>
         )}
-        <RowSkeleton swipe={swipeOnPhone} />
+        <RowSkeleton />
       </section>
     );
   }
@@ -161,19 +158,15 @@ export default function RecommendationRow({
           twice as soon as the data arrived. */}
       {!hideHeader && (
         <div className="mb-4 flex min-h-11 items-center justify-between gap-4">
-          <h2 className={swipeOnPhone ? `${SWIPE_ROW_TITLE} sm:text-title` : "text-title font-semibold text-ink"}>{title}</h2>
+          <h2 className={shortTitleOnPhone ? `${SWIPE_ROW_TITLE} sm:text-title` : "text-title font-semibold text-ink"}>{title}</h2>
           {action}
         </div>
       )}
       {loading ? (
-        <RowSkeleton swipe={swipeOnPhone} />
+        <RowSkeleton />
       ) : (
-        <div className={swipeOnPhone ? SWIPE_GRID : GRID}>
-          {spots.map((spot) => swipeOnPhone ? (
-            <div key={spot.id} className={CELL}>
-              <SpotCard spot={spot} live={live?.get(spot.id)} surface={surface} eager={false} portraitOnPhone />
-            </div>
-          ) : (
+        <div className={GRID}>
+          {spots.map((spot) => (
             <SpotCard key={spot.id} spot={spot} live={live?.get(spot.id)} surface={surface} eager={false} />
           ))}
         </div>

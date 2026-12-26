@@ -150,7 +150,7 @@ function focalPosition(focal?: { x: number; y: number } | null): string {
  *  under the photo. `.landing-hero` in index.css carries the same expression
  *  (a test keeps the two identical). */
 export const LANDING_HERO_MOBILE_HEIGHT =
-  "max(320px,calc(100svh - 80px - 57vw - 76px - 16px))";
+  "max(360px,calc(100svh - 80px - (100vw - 48px) / 2 * 0.5625 - 76px - 16px))";
 
 /** The desktop (≥1024px) hero height; `.landing-hero` in index.css carries
  *  the same expression (a test keeps the two identical). */

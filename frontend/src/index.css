@@ -649,14 +649,14 @@ html { -webkit-tap-highlight-color: transparent; }
      full screen by exactly the first tile row below the photo: the sheet's
      lip (-20px) + its top padding (40) + the heading row (44 + 24 gap) = 88,
      then one tile (its image, plus its three text lines = 76) and a margin.
-     Phones (2026-12-26): one swipe row of 38vw cards with upright 2:3 images
-     (57vw tall) under a 16px heading gap, so 80 above; never lower than
-     320px. Desktop: five 16:9 columns of the page width less padding and
+     Phones (2026-12-26): one row of the 2-column 16:9 grid (two columns in
+     a 16px gutter) under a 16px heading gap, so 80 above; never lower than
+     360px. Desktop: five 16:9 columns of the page width less padding and
      gaps, never lower than 360px. Tablets keep the full screen. The same
      expressions are LANDING_HERO_MOBILE_HEIGHT / LANDING_HERO_DESKTOP_HEIGHT
      (lib/landingHeroSeed.ts), which size the pre-React boot photo; a test
      keeps them identical. */
-  .landing-hero { min-height: max(320px,calc(100svh - 80px - 57vw - 76px - 16px)); }
+  .landing-hero { min-height: max(360px,calc(100svh - 80px - (100vw - 48px) / 2 * 0.5625 - 76px - 16px)); }
   @media (min-width: 640px) {
     .landing-hero { min-height: 100svh; }
   }
