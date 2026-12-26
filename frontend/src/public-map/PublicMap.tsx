@@ -174,6 +174,11 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const mapTheme = useMapTheme();
   const themeRef = useRef<MapTheme>(mapTheme);
   const embeddedRef = useRef(Boolean(embedded));
+  // The page the map was opened on. A last moveend can land after "Zurück"
+  // has already routed away; written then, the map's lat/lon/z ended up on
+  // the start page's address (/?mode=spots&…). Only write while still here.
+  const mapPathRef = useRef(window.location.pathname);
+  const writesUrl = () => !embeddedRef.current && window.location.pathname === mapPathRef.current;
   const rootRef = useRef<HTMLElement | null>(null);
   const isEmbedded = Boolean(embedded);
   // Embedded in a page, the wheel keeps scrolling the page through Lenis (an
@@ -554,7 +559,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const onMoveEnd = () => {
       const center = map.getCenter();
       setViewport({ center: [center.lng, center.lat], bounds: visibleBounds(map) });
-      if (!embeddedRef.current) updateFieldUrl({ mode, center: [center.lng, center.lat], zoom: toSharedZoom(map.getZoom()), validAt: undefined, model: undefined });
+      if (writesUrl()) updateFieldUrl({ mode, center: [center.lng, center.lat], zoom: toSharedZoom(map.getZoom()), validAt: undefined, model: undefined });
       loadRef.current();
     };
     // Mid-gesture (2026-12-02): when the tiles for the view under the finger
@@ -645,7 +650,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     setModeState(next);
     // Replace, not push (2026-11-21): a mode is a view of the same page, so
     // "Zurück" leaves the map instead of stepping through Wellen → Wind → Spots.
-    if (!embedded) updateFieldUrl({ mode: next });
+    if (writesUrl()) updateFieldUrl({ mode: next });
     // A tapped point only exists on the weather maps.
     if (next === "spots" && selection?.kind === "point") setSelection(null);
     setLayersOpen(false);

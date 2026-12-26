@@ -206,7 +206,7 @@ test("search is the filled-action exception and loads no regions on the landing"
   await page.goto("/");
 
   // The hero search entry is the landing's one filled affordance. Since
-  // 2026-12-22 the map pill sits at the bottom centre at all times (like Info)
+  // 2026-12-25 the map pill sits over the first spot row and drops on scroll
   // and the example pills under the bar are gone, so the region list is not
   // fetched on load.
   const heroSearch = page
