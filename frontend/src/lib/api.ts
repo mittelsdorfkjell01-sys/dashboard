@@ -926,6 +926,8 @@ export interface SearchSpot {
   sports: string[];
   distance_m?: number | null;
   origin?: SpotOrigin;
+  /** The query names this spot itself (not just its neighbourhood). */
+  direct_hit?: boolean;
 }
 
 export interface SearchRegionHit {

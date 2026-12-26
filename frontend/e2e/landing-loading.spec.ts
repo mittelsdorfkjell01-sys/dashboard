@@ -104,6 +104,59 @@ test("hero search remains fully visible when opened after scrolling", async ({ p
   }).toBe(true);
 });
 
+test("the page behind an open search does not scroll", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name.includes("mobile"), "The phone sheet covers the whole page");
+
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
+    const url = new URL(route.request().url());
+    if (url.pathname === "/spots/landing") {
+      return route.fulfill({ json: { spots: spots.slice(0, 24), total: spots.length, version: "t-1" } });
+    }
+    if (url.pathname === "/spots") return route.fulfill({ json: spots });
+    if (url.pathname === "/auth/me" || url.pathname === "/account/me") {
+      return route.fulfill({ status: 401, json: { detail: "not authenticated" } });
+    }
+    return route.fulfill({ json: [] });
+  });
+
+  await page.goto("/");
+  await expect(page.locator("p", { hasText: /^Spot 23$/ })).toBeAttached();
+  const viewport = page.viewportSize()!;
+  const settledScroll = async () => {
+    let last = -1;
+    await expect.poll(async () => {
+      const now = await page.evaluate(() => Math.round(window.scrollY));
+      const still = now === last;
+      last = now;
+      return still;
+    }, { intervals: [250] }).toBe(true);
+    return last;
+  };
+  // At the top, and scrolled down by wheel (there the bar has folded into the
+  // header pill, which opens the same panel).
+  for (const scrollBy of [0, 700]) {
+    await page.mouse.move(viewport.width / 2, viewport.height - 40);
+    if (scrollBy) await page.mouse.wheel(0, scrollBy);
+    const start = await settledScroll();
+    if (scrollBy) expect(start).toBeGreaterThan(300);
+    // Scrolled, the bar has docked into the header as its "Suchen" pill.
+    const trigger = scrollBy
+      ? page.getByRole("banner").getByRole("button", { name: "Suchen", exact: true })
+      : page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen", exact: true });
+    await trigger.click();
+    await expect(page.getByTestId("search-panel")).toBeVisible();
+    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(start);
+    // The wheel over the dimmed backdrop, beside the panel, both ways.
+    await page.mouse.move(12, viewport.height - 12);
+    for (const delta of [600, -600, 600]) await page.mouse.wheel(0, delta);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(start);
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("search-panel-root")).toHaveCount(0);
+    expect(await settledScroll()).toBe(start);
+  }
+});
+
 test("mobile search closes on Escape and returns focus to its trigger", async ({ page }, testInfo) => {
   test.skip(!testInfo.project.name.includes("mobile"), "Mobile search uses the full-screen sheet");
 
