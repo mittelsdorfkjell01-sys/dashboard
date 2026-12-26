@@ -27,7 +27,8 @@ import ForecastTile, { type TileHour } from "./ForecastTile";
 import { playDockMorph, snapshotDock, type DockSnapshot } from "./dockMorph";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView } from "./mapStyle";
+import { groundStyle, isSoftwareRendered, MAX_PITCH, NAMES_FROM, showCoastline, syncTerrain, waterMaskStyle, type GroundView } from "./mapStyle";
+import { TerrainFlowSource, terrainFlowBaseUrl } from "../weather-map/terrainFlow";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
 import { setMapTheme, useMapTheme, type MapTheme } from "../lib/mapTheme";
@@ -271,6 +272,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
 
   // --- ground: Gelände (default since 2026-12-25), Karte or Satellit, flat or as a globe
   const [view, setView] = useState<GroundView>({ ground: "terrain", globe: false });
+  /** Tilt and compass of the view, for tests and debugging. */
+  const [camera, setCamera] = useState({ tilted: false, bearing: 0 });
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -295,10 +298,14 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     try {
       ground = new maplibregl.Map({
         container: groundRef.current, style: groundStyle(viewRef.current, themeRef.current), ...camera,
-        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, dragRotate: false, pitchWithRotate: false, maxPitch: 0,
+        // Tilting (2026-12-26): two fingers on a phone, right-click and drag
+        // on a computer; never turning. Not inside a page, not on the globe.
+        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false,
+        dragRotate: !embeddedRef.current, pitchWithRotate: !embeddedRef.current,
+        maxPitch: embeddedRef.current || viewRef.current.globe ? 0 : MAX_PITCH,
         // Names fade in and out as they win or lose their place (2026-12-02;
         // before 0, so labels blinked on every zoom step).
-        touchPitch: false, renderWorldCopies: false, fadeDuration: 180,
+        touchPitch: !embeddedRef.current, renderWorldCopies: false, fadeDuration: 180,
         // Inside a page the wheel and one finger keep scrolling the page; the
         // map takes Ctrl/⌘ + wheel and two fingers (2026-11-28).
         cooperativeGestures: embeddedRef.current,
@@ -309,6 +316,10 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         },
       });
       ground.touchZoomRotate.disableRotation();
+      // Right-drag tilts only: the drag-rotate handler is two handlers, and
+      // only the turning one goes (MapLibre has no option for this).
+      (ground.dragRotate as unknown as { _mouseRotate?: { disable(): void } })._mouseRotate?.disable();
+      ground.keyboard.disableRotation();
       // The "Ctrl + scroll" hint is for someone wheeling ON the map. A page
       // already gliding (Lenis) carries the map under a resting pointer, and
       // every wheel tick then flashed the dark hint on and off across the
@@ -349,6 +360,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         return undefined;
       }
       mask.jumpTo({ padding: ground.getPadding() });
+      mask.on("style.load", () => syncTerrain(mask, ground.getPitch() > 0.5, isSoftwareRendered(ground)));
       // The mask paints a frame after the camera moved; repaint the ground
       // with its new picture, so the coast cut never trails behind a pan.
       mask.on("render", () => { waterMask.markDirty(); if (modeRef.current === "waves") ground.triggerRepaint(); });
@@ -388,17 +400,46 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       });
     };
     ground.on("style.load", installSpots);
-    // The map always looks straight down (2026-12-25, user decision): the
-    // tilted spot view over 3D terrain (N05, 2026-12-22) is gone.
+    // Tilted, the ground (and the hidden water mask) stand on real terrain;
+    // flat they carry none. A new style starts without terrain.
+    const software = () => isSoftwareRendered(ground);
+    const keepTerrain = () => {
+      syncTerrain(ground, ground.getPitch() > 0.5, software());
+      const mask = layersRef.current.mask;
+      if (mask?.isStyleLoaded()) syncTerrain(mask, ground.getPitch() > 0.5, software());
+    };
+    const terrainOnTilt = () => { if (ground.getPitch() > 0.5 && !ground.getTerrain()) keepTerrain(); };
+    ground.on("style.load", keepTerrain);
+    ground.on("pitch", terrainOnTilt);
+    ground.on("pitchend", keepTerrain);
+    const noteCamera = () => {
+      const next = { tilted: ground.getPitch() > 0.5, bearing: Math.round(ground.getBearing()) };
+      // Most moves change neither: no re-render then.
+      setCamera((current) => (current.tilted === next.tilted && current.bearing === next.bearing ? current : next));
+    };
+    ground.on("moveend", noteCamera);
     // Start once the STYLE is ready, not on "load": "load" also waits for
     // every first tile, and a height tile that never answers (blocked
     // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
     const start = () => {
       try {
         ground.getCanvas().setAttribute("aria-label", t("map.canvasLabel"));
-        layersRef.current.field = new FieldLayer(ground, waterMask);
-        layersRef.current.particles = new ParticleLayer(ground);
-        layersRef.current.arrows = new ArrowLayer(ground, waterMask);
+        const field = new FieldLayer(ground, waterMask);
+        const particles = new ParticleLayer(ground);
+        const arrows = new ArrowLayer(ground, waterMask);
+        layersRef.current.field = field;
+        layersRef.current.particles = particles;
+        layersRef.current.arrows = arrows;
+        // Terrain response (docs/terrain-flow.md): the animation only.
+        const base = terrainFlowBaseUrl();
+        if (base) {
+          const terrain = new TerrainFlowSource(base, () => { field.terrainChanged(); arrows.terrainChanged(); ground.triggerRepaint(); });
+          terrain.setMapZoom(ground.getZoom());
+          ground.on("zoom", () => terrain.setMapZoom(ground.getZoom()));
+          particles.setTerrain(terrain);
+          field.setTerrain(terrain);
+          arrows.setTerrain(terrain);
+        }
         installWeather();
         setMap(ground);
         const center = ground.getCenter();
@@ -436,6 +477,10 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       stopSpotImages();
       ground.off("style.load", installSpots);
       ground.off("style.load", installWeather);
+      ground.off("style.load", keepTerrain);
+      ground.off("pitch", terrainOnTilt);
+      ground.off("pitchend", keepTerrain);
+      ground.off("moveend", noteCamera);
       resize.disconnect();
       layersRef.current.particles?.destroy();
       layersRef.current.arrows?.destroy();
@@ -534,6 +579,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const current = tilesRef.current;
     const matches = mode !== "spots" && tilesAre(current, product);
     const on = matches && (mode === "wind" ? layers.wind.field : layers.waves.field);
+    field?.setWaveComponent(component);
     field?.setData(on ? (mode === "waves" ? tilesForComponent(current, component) : tilesForWind(current)) : [], mode === "waves" ? "waves" : "wind", mode === "waves");
   }, [mode, product, layers, component]);
 
@@ -775,6 +821,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const duration = reducedMotion() ? 0 : 1600;
     const floor = next.globe ? 0.6 : 1.5;
     for (const target of [map, mask]) target?.setMinZoom(floor);
+    // The globe never tilts; leaving it, tilting is allowed again.
+    if (!embeddedRef.current) map.setMaxPitch(next.globe ? 0 : MAX_PITCH);
     if (next.globe && map.getZoom() > 2.6) map.flyTo({ zoom: 1.6, pitch: 0, duration });
     else if (!next.globe && map.getZoom() < 3) map.flyTo({ zoom: 4, duration });
   }, [map]);
@@ -1066,6 +1114,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         aria-describedby="public-map-help"
         data-map-ready={map ? "true" : undefined}
         data-layers={drawnLayers}
+        data-tilted={camera.tilted ? "true" : undefined}
+        data-bearing={camera.bearing}
       />
       <div ref={maskRef} className="swd-pm-mask" aria-hidden="true" />
       <div ref={bloomRef} className="swd-pm-bloom" aria-hidden="true" />

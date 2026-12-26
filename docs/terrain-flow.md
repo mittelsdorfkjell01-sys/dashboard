@@ -1,0 +1,125 @@
+# Geländekorrektur der Kartenanimation (terrain flow)
+
+Stand 2026-12-26. Entscheidungen des Nutzers vom selben Tag.
+
+## Anlass
+
+Wind und Wellen auf `/map` kommen aus Modellen mit 2–25 km Gitter (ICON-D2, ICON-EU,
+GFS; EWAM/GWAM). Eine Bucht, eine Landzunge oder ein Hügel hinter dem Strand ist
+kleiner als eine Modellzelle. Bisher liefen die Partikel deshalb einfach über das
+Gelände. Die Karte soll als Hilfswerkzeug zeigen, wie das Gelände den Wind
+umlenkt, beschleunigt und abschattet und wie geschlossene Buchten Wellen dämpfen.
+
+## Entscheidungen
+
+| Frage | Entscheidung |
+|---|---|
+| Abdeckung | ganz Europa (`EUROPE_BOUNDS`: 32° W – 45° O, 27° – 72° N), überall wo die Karte Wind/Wellen zeigt |
+| Effekte | Umlenkung, Beschleunigung, Abschattung hinter Bergen (konservativ), Wellen in geschlossenen Buchten (konservativ) |
+| Modell | eigenes schnelles Strömungsmodell (lineare Theorie per FFT, Prinzip WAsP), WindNinja nur als Gegenprobe |
+| Ansicht | startet flach; Kippen nur bewusst: Handy zwei Finger, PC Rechtsklick + Ziehen; nie Drehen; Globus nie gekippt. Hebt „/map immer flach“ vom 2026-12-25 auf. |
+| Forecast | **Testphase: keine Rückwirkung.** Spot-Forecast, Datenseite und angetippter Punkt zeigen nur rohe Werte. Nur die Animation (Partikel, Pfeile, Wellenfarbe) nutzt die Korrektur. |
+| Backtest | später an einzelnen Orten |
+
+## Lösung
+
+### Modell (`app/terrain_flow/model.py`, reines numpy)
+
+1. **Umlenkung und Beschleunigung:** neutrale lineare Potentialströmung über dem
+   Gelände im Fourierraum: û' = k (k·U)/|k| · ĥ · F(k). Linear in der
+   Windrichtung, also reichen drei inverse FFTs für alle 12 Sektoren.
+   - **Kein Doppelzählen:** Hochpass bei 12 km Wellenlänge. Was das Wettermodell
+     schon auflöst (große Gebirge), bleibt ihm überlassen.
+2. **Abschattung (Lee-Regel):** Lineare Theorie kann hinter einem Rücken nicht
+   ablösen. Deshalb entscheidet der steilste Horizont in Windrichtung aufwärts:
+   Die Abschattung beginnt bei ~12,5 Hindernishöhen Abstand (tan 0,08) und ist ab
+   ~4 Höhen voll (tan 0,25). „Voll“ heißt höchstens −35 %. Derselbe Wert ist der
+   Turbulenz-Index.
+3. **Wellen-Exposition:** 5 Strahlen (±20°) über die Wassermaske gegen die
+   Dünungsrichtung, Reichweite 15 km. Daraus folgt der offene Anteil.
+   - Faktor = 0,3 + 0,7 × offen.
+   - Nur Dämpfung, nie Verstärkung.
+
+**Konservative Grenzen:**
+- Geschwindigkeitsfaktor 0,5 … 1,3
+- Drehung ±40°
+- Welle ≥ 0,3
+
+### Kacheln (`app/terrain_flow/tiles.py`)
+
+- Web-Mercator-Zoom 9, 256 px (~195 m bei 50° N), 12 „von“-Sektoren à 30°.
+- Je Kachel und Sektor zwei PNGs unter `tf1/{wind|waves}/{sektor}/9/{x}/{y}.png`:
+  - `wind` RGB:
+    - R = Faktor `1 + (R-128)/254`
+    - G = Drehung `(G-128)/127 × 45°` (im Uhrzeigersinn +)
+    - B = Turbulenz `B/255`
+  - `waves` Grau: Exposition `L/255`
+- Neutral (offenes Meer, flaches Land): 1×1-PNG, wird als „keine Korrektur“ gelesen.
+- Höhen: AWS Terrain Tiles (Terrarium, mit Bathymetrie: Meer < 0), auf Platte
+  zwischengespeichert. Fehlt eine Kachel, gilt Meereshöhe, es wird nichts erfunden.
+- Rechenzeit: ~0,65 s pro Kachel (alle 12 Sektoren); 12 320 Kacheln für Europa.
+
+### Ausliefern
+
+- `GET /terrain-flow/tf1/…` (`app/api/terrain_flow.py`), aus `TERRAIN_FLOW_DIR`,
+  `Cache-Control: immutable`.
+- Aus, solange `TERRAIN_FLOW_ENABLED` nicht gesetzt ist.
+- Lokal rechnet die Route eine fehlende Kachel beim ersten Abruf
+  (`TERRAIN_FLOW_COMPUTE_ON_DEMAND`).
+- Vorrechnen: `python scripts/build_terrain_flow.py --out data/terrain-flow --workers 8`
+  (ganz Europa, fortsetzbar) oder `--bbox=w,s,o,n`.
+
+### Karte
+
+- `weather-map/terrainFlow.ts` lädt Kacheln bei Bedarf. Sie ist erst ab Kartenzoom
+  8,5 aktiv, darunter ist der Effekt kleiner als ein Pixel. Sie mischt die beiden
+  Sektoren um die Windrichtung und liest bilinear.
+- `VITE_TERRAIN_FLOW_URL` leer = aus.
+- **Partikel** (`ParticleLayer`):
+  - Die Spuren liegen in Weltkoordinaten (Mercator + Höhe) und werden je Frame
+    mit der Kartenmatrix projiziert. Gekippt laufen sie deshalb über das Gelände;
+    beim Verschieben bleiben sie am Ort.
+  - Jeder Schritt dreht und skaliert den Modellwind.
+  - Im Lee schwanken die Striche langsam (bis ±38°, ±35 % Tempo) und leben bis
+    zu 45 % kürzer.
+  - Der Globus behält die bisherigen Bildschirm-Spuren.
+- **Pfeile** (`ArrowLayer`): Richtung und Länge mit derselben Korrektur.
+- **Wellenfarbe** (`FieldLayer`): ab Zoom 8,5 je Geländekachel 128² Zellen aus
+  Wellenhöhe × Exposition.
+  - Die Zellen werden mit 10 ms Budget pro Frame gebaut.
+  - Bis alle Kacheln im Bild fertig sind, zeigt die Karte das normale Feld:
+    nie halb gemalt und nie doppelt.
+- **Kippen** (`PublicMap`, `mapStyle.syncTerrain`):
+  - `maxPitch` 60.
+  - Gelände (Mapterhorn, Überhöhung 1,5) nur im gekippten Zustand.
+  - Ohne GPU (SwiftShader) kippt die Ansicht, aber ohne Geländenetz (gemessen
+    2026-12-23: 10× langsamer).
+  - Die Wassermaske steht gekippt auf demselben Gelände.
+
+## Auswirkungen und Grenzen
+
+- **Ehrlich:** Thermik, Seewind, Föhn, nächtliche Kaltluft und Schichtung (Fr-Zahl)
+  fehlen. Das Modell ist neutral und linear. Im Lee ist es eine Regel, keine
+  Simulation.
+- **Keine Forecast-Zahl ändert sich.** Wo Partikel in einer Bucht langsamer laufen,
+  zeigt der angetippte Punkt weiterhin den rohen Wert (bewusst, Testphase).
+- **Produktion (Entscheidung 2026-12-26: „Vercel rechnet bei Bedarf“):**
+  - Projekt surfwinddata: `TERRAIN_FLOW_ENABLED=true`,
+    `TERRAIN_FLOW_DIR=/tmp/terrain-flow` (nur `/tmp` ist auf Vercel beschreibbar),
+    `VITE_TERRAIN_FLOW_URL=/api/terrain-flow/tf1` (gleicher Ursprung, keine CSP-Änderung).
+  - Eine Kachel kostet ca. 4 s CPU (DEM laden + rechnen) und wird nur ab Kartenzoom 8,5
+    angefragt. `s-maxage` hält sie am Vercel-Edge, `/tmp` je Instanz.
+  - Grenze: Bei echtem Verkehr frisst das das freie CPU-Kontingent. Dann vorrechnen
+    (`scripts/build_terrain_flow.py`, ca. 3,5 h, wenige GB) und auf R2 legen
+    (CSP `connect-src` erweitern).
+- **Simulierter Wind (Entscheidung 2026-12-26):** Solange Neon aus ist, zeigt /map
+  für alle Besucher ein simuliertes Windfeld (`app/spatial_fields/simulated.py`,
+  `WEATHER_FIELD_SIMULATED=true`), ohne Hinweis auf der Seite. Es braucht weder
+  Datenbank noch Speicher. Sobald `WEATHER_FIELD_PUBLIC_ENABLED` an ist, gilt wieder
+  das echte Feld; dann `WEATHER_FIELD_SIMULATED` entfernen.
+- **Backtest danach:** Korrekturfaktor am Spot × roher Forecast gegen Stationen
+  (WP1-Harness, Spalte `variant` ist dafür reserviert). Erst wenn die Abweichung
+  sinkt, ist eine Rückwirkung auf den Forecast eine neue Entscheidung des Nutzers.
+- **Quellen/Lizenz:** AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1 u. a.) für das
+  Modell, Mapterhorn für das 3D-Gelände. Beide sind frei, Namensnennung ist nötig,
+  sobald es öffentlich wird.
