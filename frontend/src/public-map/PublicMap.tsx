@@ -691,6 +691,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const placeOpenRef = useRef(placeOpen);
   placeOpenRef.current = placeOpen;
   const clearPlace = places.clear;
+  const dismissPlace = places.dismiss;
   useEffect(() => { if (selection) clearPlace(); }, [clearPlace, selection]);
   const selectedSpot = selection?.kind === "spot" ? spots.find((spot) => spot.id === selection.id) ?? null : null;
   const onSpotSelectRef = useRef(onSpotSelect);
@@ -913,7 +914,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const onClick = (event: maplibregl.MapMouseEvent) => {
       setLayersOpen(false);
       // An open place card closes first, as on the spot page's map.
-      if (placeOpenRef.current) { clearPlace(); return; }
+      if (placeOpenRef.current) { dismissPlace(); return; }
       // A tap on a drawn spot or group (2026-12-03: layers, no buttons).
       const mark = spotMarkAt(map, event.point);
       if (mark?.kind === "cluster") { void zoomToCluster(mark); return; }
@@ -937,7 +938,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     };
     map.on("mousemove", onHover);
     return () => { map.off("click", onClick); map.off("mousemove", onHover); cancelAnimationFrame(frame); };
-  }, [map, selection, mode, spots, selectSpot, zoomToCluster, clearPlace]);
+  }, [map, selection, mode, spots, selectSpot, zoomToCluster, dismissPlace]);
 
   // --- the selected place's forecast (wind/waves) ----------------------------------
   const weatherMode = mode !== "spots";

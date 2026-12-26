@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
@@ -21,6 +21,8 @@ import { useMapLocation } from "../lib/useMapLocation";
 import { POI_LOAD_ZOOM } from "./locator/poiMeta";
 import { poiElement } from "./locator/poiElement";
 import { layoutPois, type Box } from "./locator/poiLayout";
+import { createPoiFocus } from "./locator/poiFocus";
+import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
 import { setGround, skyFor, standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
@@ -206,26 +208,18 @@ export default function LocatorMap({
     [poiItems, rowIds],
   );
 
-  // Keep the selected pin clear of the card row and the map's edges.
-  const revealPoi = useCallback((poi: MapPoi) => {
-    requestAnimationFrame(() => {
-      const map = mapRef.current;
-      if (!map) return;
-      const canvas = map.getCanvas();
-      const row = rootRef.current?.querySelector<HTMLElement>(".swd-poi-row");
-      const rowHeight = row ? canvas.getBoundingClientRect().bottom - row.getBoundingClientRect().top : 124;
-      const point = map.project([poi.lon, poi.lat]);
-      const margin = 36;
-      const clear = point.x > margin && point.x < canvas.clientWidth - margin
-        && point.y > margin && point.y < canvas.clientHeight - rowHeight - margin;
-      if (clear) return;
-      map.easeTo({
-        center: [poi.lon, poi.lat],
-        padding: { top: 0, left: 0, right: 0, bottom: Math.max(0, rowHeight) },
-        duration: reducedMotion() ? 0 : 350,
-      });
-    });
-  }, []);
+  // The chosen place glides to the middle of the map (2026-12-26); on a
+  // desktop the first tap zooms in half a step, a tap into nothing back out.
+  const desktop = useDesktopViewport();
+  const desktopRef = useRef(desktop);
+  desktopRef.current = desktop;
+  const poiFocusRef = useRef<ReturnType<typeof createPoiFocus> | null>(null);
+  poiFocusRef.current ??= createPoiFocus();
+  const poiFocus = poiFocusRef.current;
+  const revealPoi = useCallback((poi: MapPoi, zoomIn: boolean) => {
+    const map = mapRef.current;
+    if (map) poiFocus.focus(map, [poi.lon, poi.lat], { zoomIn, desktop: desktopRef.current });
+  }, [poiFocus]);
 
   // A pin tap opens the row with the places on screen, nearest the spot first;
   // the row keeps its order while it is open, so cards never jump.
@@ -234,7 +228,7 @@ export default function LocatorMap({
     setRowIds((current) => (current.includes(id) ? current : shown.sort((a, b) => a.distance_m - b.distance_m).map((poi) => poi.id)));
     setSheet({ kind: "poi", id });
     const poi = poiItems.find((item) => item.id === id);
-    if (poi) revealPoi(poi);
+    if (poi) revealPoi(poi, true);
   }, [poiItems, revealPoi]);
   const selectFromPinRef = useRef(selectFromPin);
   selectFromPinRef.current = selectFromPin;
@@ -242,12 +236,27 @@ export default function LocatorMap({
   const selectFromRow = useCallback((id: string) => {
     setSheet({ kind: "poi", id });
     const poi = poiItems.find((item) => item.id === id);
-    if (poi) revealPoi(poi);
+    if (poi) revealPoi(poi, false);
   }, [poiItems, revealPoi]);
+  // A mouse over a pin of the open row brings its card to the middle; the
+  // map stays where it is.
+  const rowIdsRef = useRef(rowIds);
+  rowIdsRef.current = rowIds;
+  const hoverPin = useCallback((id: string) => {
+    if (selectedIdRef.current && selectedIdRef.current !== id && rowIdsRef.current.includes(id)) setSheet({ kind: "poi", id });
+  }, []);
 
   useEffect(() => {
-    if (sheet?.kind !== "poi") setRowIds((current) => (current.length ? [] : current));
-  }, [sheet]);
+    if (sheet?.kind !== "poi") {
+      setRowIds((current) => (current.length ? [] : current));
+      poiFocus.reset();
+    }
+  }, [sheet, poiFocus]);
+  /** The row closed by a tap into nothing or Escape: zoom back out first. */
+  const closeSheet = useCallback(() => {
+    if (sheet?.kind === "poi") poiFocus.release(mapRef.current);
+    setSheet(null);
+  }, [sheet, poiFocus]);
 
   const loadPois = useCallback(async () => {
     if (poiRequestedRef.current) return;
@@ -511,12 +520,15 @@ export default function LocatorMap({
         event.stopPropagation();
         selectFromPinRef.current(poi.id);
       });
+      element.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") hoverPin(poi.id);
+      });
       element.addEventListener("animationend", () => element.classList.remove("is-entering"));
       const marker = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true }).setLngLat([poi.lon, poi.lat]);
       markers.set(poi.id, { marker, element, poi, shown: false });
     }
     relayoutRef.current();
-  }, [poiItems, ready]);
+  }, [poiItems, ready, hoverPin]);
 
   useEffect(() => { relayoutRef.current(); }, [sheet, relayout]);
 
@@ -724,24 +736,24 @@ export default function LocatorMap({
     if (!map || picking || !(active || fullscreen)) return;
     // In fullscreen a plain tap on the map closes the card row (no lock).
     const lock = () => {
-      if (sheet) setSheet(null);
+      if (sheet) closeSheet();
       else if (!fullscreen) setActive(false);
     };
     map.on("click", lock);
     return () => { map.off("click", lock); };
-  }, [active, fullscreen, picking, sheet]);
+  }, [active, fullscreen, picking, sheet, closeSheet]);
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       if (layersOpen) setLayersOpen(false);
       else if (picking) setPicking(false);
-      else if (sheet) setSheet(null);
+      else if (sheet) closeSheet();
       else if (fullscreen) closeFullscreen();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [closeFullscreen, fullscreen, layersOpen, picking, sheet]);
+  }, [closeFullscreen, closeSheet, fullscreen, layersOpen, picking, sheet]);
 
   useEffect(() => {
     if (!fullscreen) return;
@@ -815,7 +827,11 @@ export default function LocatorMap({
         data-pois={poisShown ? undefined : "off"}
         data-island-frame
         // Locked: the browser keeps one-finger scrolling, the pinch is ours.
-        style={active ? undefined : { touchAction: "pan-x pan-y" }}
+        style={{
+          ...(active ? {} : { touchAction: "pan-x pan-y" }),
+          // The places' arrows line up under the ✕ and mirror it (2026-12-26).
+          ...(fullscreen && closePlace ? { "--poi-row-edge": `${closePlace.left}px` } : {}),
+        } as CSSProperties}
         className={`swd-locator-map ${
           fullscreen
             ? "fixed inset-0 z-fullscreen h-[100dvh] w-[100dvw] overflow-hidden"
