@@ -11,8 +11,9 @@
   /* the ring around a dot and the mark inside it: the ground's opposite */
   --pm-ring: #FFFFFF;
   --pm-name-halo: #FFFFFF;
-  /* Papier in light, Schiefer und Sand in dark (mapStyle.ts, 2026-12-07). */
-  --pm-ground: #F1EEE8;
+  /* The map's land before its tiles (lib/mapLook.ts): Gelände light by
+     default; Karte, Satellit and the dark map below (2026-12-25). */
+  --pm-ground: #EEF0E6;
   /* Marks belong to the map, not the chrome: they stay the same in both themes. */
   --pm-mark-surface: #FFFFFF;
   --pm-mark-ink: #241C17;
@@ -60,10 +61,14 @@
   /* A map inside a page keeps its island close to its own bottom edge. */
   --pm-gap: calc(12px + env(safe-area-inset-bottom, 0px));
 }
-.swd-pm.is-dark { --pm-ground: #BDB6A8; }
-.swd-pm.is-ground-satellite { --pm-ground: #2A3A44; --pm-name-ink: #FFFFFF; }
-/* Behind the globe: a pale sky in the map's own mid tone. */
-.swd-pm.is-globe { background: radial-gradient(110% 85% at 50% 42%, #DCE3E7 0%, #B9C6CE 60%, #9AAAB5 100%); }
+.swd-pm.is-ground-map { --pm-ground: #F6F4F1; }
+.swd-pm.is-map-dark { --pm-ground: #4B544E; --pm-name-ink: #FFFFFF; }
+.swd-pm.is-map-dark.is-ground-map { --pm-ground: #4A525D; }
+.swd-pm.is-ground-satellite { --pm-ground: #1E2A33; --pm-name-ink: #FFFFFF; }
+/* Behind the globe: pale space around the light map, night around the dark
+   map and the imagery (as `globeSky` in lib/mapLook.ts). */
+.swd-pm.is-globe { background: #E8EDF2; }
+.swd-pm.is-globe.is-map-dark, .swd-pm.is-globe.is-ground-satellite { background: #0B0F14; }
 /* `.swd-pm` in front: maplibre-gl.css (6.19) sets `.maplibregl-map
    { position: relative }` and can load after this file; at equal weight it
    won, the surfaces collapsed to no height and no spot was drawn. */

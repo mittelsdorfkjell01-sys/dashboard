@@ -179,7 +179,10 @@
 .swd-island-choice[aria-pressed="true"] .swd-island-check { opacity: 1; }
 .swd-island-choice[aria-pressed="true"] .swd-island-choice-label { font-weight: 600; }
 .swd-island-thumb { width: 32px; height: 32px; flex: none; border-radius: 8px; box-shadow: 0 0 0 1px rgb(255 255 255 / 18%); }
-.swd-island-thumb[data-ground="map"] { background: linear-gradient(135deg, #F1EEE8 0 52%, #C6DCE8 52% 100%); }
+/* The three grounds in small (2026-12-25): Gelände with a ridge and its
+   contour, Karte flat with a motorway, both meeting the sea. */
+.swd-island-thumb[data-ground="terrain"] { background: radial-gradient(ellipse 60% 38% at 32% 34%, transparent 0 46%, #BDB49E 47% 52%, transparent 53%), radial-gradient(ellipse 70% 50% at 30% 32%, #C3DFB8 0 40%, transparent 41%), linear-gradient(135deg, #EEF0E6 0 56%, #9DD0F5 56% 100%); }
+.swd-island-thumb[data-ground="map"] { background: linear-gradient(45deg, transparent 0 44%, #FAD46B 44% 50%, transparent 50%), linear-gradient(135deg, #F6F4F1 0 56%, #9DD0F5 56% 100%); }
 .swd-island-thumb[data-ground="satellite"] { background: radial-gradient(circle at 30% 30%, #6E7F52 0 22%, transparent 23%), linear-gradient(135deg, #4C5B3A 0 45%, #D8CDB0 45% 58%, #1E4E6A 58% 100%); }
 .swd-island-divider { height: 1px; margin: 6px 0; flex: none; background: rgb(255 255 255 / 16%); }
 .swd-island-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; }

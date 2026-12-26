@@ -20,10 +20,10 @@ import { POI_LOAD_ZOOM, POI_META, poiGlyphSvg, poiTitle } from "./locator/poiMet
 import { layoutPois, type Box } from "./locator/poiLayout";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
-import { GLOBE_SKY, setGround, standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
+import { setGround, skyFor, standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
 import { t } from "i18next";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
-import { useSiteTheme } from "../lib/theme";
+import { setMapTheme, useMapTheme } from "../lib/mapTheme";
 import { ALL_LEVELS, warmCoarserTiles } from "../public-map/tileWarmup";
 import { allowsPrefetch } from "../lib/mapPrefetch";
 import { FLOOR_DEPTH, FLOOR_OVERVIEW } from "../lib/mapFloor";
@@ -38,8 +38,10 @@ const INITIAL_ZOOM = POI_LOAD_ZOOM;
 const MAX_ZOOM = 18.5;
 const ZOOM_STEP = 0.75;
 
-/** The ground menu, as on /map: Karte or Luftbild, plus the globe switch. */
+/** The ground menu, as on /map: Gelände, Karte or Satellit (2026-12-25),
+ *  plus the globe and the dark map under Ebenen. */
 const GROUNDS: { id: MapGround; label: () => string }[] = [
+  { id: "terrain", label: () => t("locator.ground.terrain") },
   { id: "map", label: () => t("locator.ground.map") },
   { id: "satellite", label: () => t("locator.ground.satellite") },
 ];
@@ -136,8 +138,8 @@ export default function LocatorMap({
   // the water as they are; Karte stays one tap away in the layer menu.
   const [view, setView] = useState<MapView>({ ground: "satellite", globe: false });
   const viewRef = useRef<MapView>(view);
-  // Light mode draws the Papier ground, dark mode Schiefer und Sand (2026-12-07).
-  const theme = useSiteTheme();
+  // The map's own light or dark (2026-12-25): light unless "Karte dunkel".
+  const theme = useMapTheme();
   const themeRef = useRef(theme);
   const [layersOpen, setLayersOpen] = useState(false);
   const { location, save: saveLocation, syncError } = useMapLocation();
@@ -637,9 +639,13 @@ export default function LocatorMap({
     // A flip of layer visibility and projection: no new style, no reloaded
     // tiles, the camera stays where it is (2026-12-12).
     if (next.ground !== previous.ground) setGround(map, next.ground);
-    if (next.globe === previous.globe) return;
+    if (next.globe === previous.globe) {
+      // The globe's rim follows the ground (dark around Satellit).
+      if (next.globe) map.setSky(skyFor(next, themeRef.current));
+      return;
+    }
     map.setProjection({ type: next.globe ? "globe" : "mercator" });
-    map.setSky(next.globe ? GLOBE_SKY : {});
+    map.setSky(skyFor(next, themeRef.current));
     const duration = reducedMotion() ? 0 : 1600;
     if (next.globe) {
       map.setMinZoom(GLOBE_ZOOM - 0.6);
@@ -802,6 +808,7 @@ export default function LocatorMap({
         data-map-active={active ? "true" : "false"}
         data-fullscreen={fullscreen ? "true" : "false"}
         data-ground={view.ground}
+        data-map-theme={theme}
         data-globe={view.globe ? "true" : "false"}
         data-pois={poisShown ? undefined : "off"}
         data-island-frame
@@ -900,6 +907,7 @@ export default function LocatorMap({
                 content: (
                   <>
                     <IslandSwitch id="swd-locator-globe" label={t("locator.globe")} checked={view.globe} onChange={(on) => chooseView({ ...view, globe: on })} />
+                    <IslandSwitch id="swd-locator-dark" label={t("map.darkMap")} checked={theme === "dark"} onChange={(on) => setMapTheme(on ? "dark" : "light")} />
                     <IslandSwitch id="swd-locator-pois" label={t("locator.nearbyPlaces")} checked={poisShown} onChange={setPoisShown} />
                   </>
                 ),
@@ -948,7 +956,7 @@ export default function LocatorMap({
         {!sheet && !picking && (
           <LeafletAttributionDisclosure
             source={view.ground === "satellite" ? "esri" : "openfreemap"}
-            heights={view.ground === "map"}
+            heights={view.ground === "terrain"}
             className={fullscreen ? "!bottom-auto top-[calc(0.75rem+env(safe-area-inset-top,0px))]" : ""}
           />
         )}

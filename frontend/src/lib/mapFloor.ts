@@ -1,5 +1,5 @@
 import type { ExpressionSpecification, LayerSpecification, SourceSpecification } from "maplibre-gl";
-import type { Theme } from "./theme";
+import type { MapTheme } from "./mapTheme";
 
 /**
  * The floor of the drawn maps (2026-12-21, "Höhen und Tiefen sollen beim
@@ -13,7 +13,7 @@ import type { Theme } from "./theme";
  * - the sea is the OSM coastline SHRUNK by 3 km towards open water, so its
  *   edge never lies on land (only OSM decides where the sea is, 2026-12-03);
  *   a GeoJSON source, in memory at every zoom;
- * - the depth is baked in both themes' SEA_DEPTH colours, deep water only
+ * - the depth is baked in both map themes' SEA_DEPTH colours (lib/mapLook.ts), deep water only
  *   (clear from -100 m: the tiled tint is opaque there and covers it), cut
  *   by the same sea, and drawn only while that tint is at full strength. Its tiles stop at level 4: zoomed in, MapLibre keeps the
  *   one coarse tile under the view, which already covers the way out.
@@ -26,11 +26,12 @@ import type { Theme } from "./theme";
  * A new build gets a new version folder here and there.
  */
 
-const FLOOR = "/map-floor/v1";
+// v2 (2026-12-25): the Gelände map's sea colours, named by the map theme.
+const FLOOR = "/map-floor/v2";
 export const FLOOR_SEA_URL = `${FLOOR}/sea.json`;
-export const floorDepthUrl = (theme: Theme) => `${FLOOR}/depth-${theme === "dark" ? "dark" : "paper"}/{z}/{x}/{y}.webp`;
+export const floorDepthUrl = (theme: MapTheme) => `${FLOOR}/depth-${theme}/{z}/{x}/{y}.webp`;
 export const FLOOR_DEPTH_MAXZOOM = 4;
-export const floorOverviewUrl = (theme: Theme) => `${FLOOR}/overview-${theme === "dark" ? "dark" : "paper"}/{z}/{x}/{y}.webp`;
+export const floorOverviewUrl = (theme: MapTheme) => `${FLOOR}/overview-${theme}/{z}/{x}/{y}.webp`;
 export const FLOOR_OVERVIEW_MAXZOOM = 5;
 
 export const FLOOR_SEA = "floor-sea";
@@ -45,7 +46,7 @@ const TILED_DEPTH_FULL = 5.75;
  *  7 and 10, where its coarse blocks would show (2026-12-03). */
 export const TILED_DEPTH_OPACITY: ExpressionSpecification = ["interpolate", ["linear"], ["zoom"], TILED_DEPTH_FROM, 0, TILED_DEPTH_FULL, 1, 7, 1, 10, 0];
 
-export function floorSources(theme: Theme): Record<string, SourceSpecification> {
+export function floorSources(theme: MapTheme): Record<string, SourceSpecification> {
   return {
     // Coarse enough for the overview it carries; the tiles draw the coast.
     [FLOOR_SEA]: { type: "geojson", data: FLOOR_SEA_URL, maxzoom: 8, tolerance: 0.6, buffer: 16 },

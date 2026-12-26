@@ -12,7 +12,7 @@ floor is drawn under the tiled map, worldwide, and is always there:
   water of the tiles fills the strip at the coast once it is there (the rule
   from 2026-12-03: only OSM decides where the sea is). A GeoJSON source: in
   memory from the first frame, at every zoom.
-- ``depth-{dark,paper}/{z}/{x}/{y}.webp`` the deep water of the depth tint,
+- ``depth-{dark,light}/{z}/{x}/{y}.webp`` the deep water of the depth tint,
   baked from the terrarium heights (Mapzen/AWS open data) in the two themes'
   colours, levels 0 to ``DEPTH_MAXZOOM``, cut by the same shrunk sea. A
   raster source that stops at that level: zoomed in, MapLibre keeps the one
@@ -20,7 +20,7 @@ floor is drawn under the tiled map, worldwide, and is always there:
   holds the deep water alone (clear from -100 m), where the tiled tint is
   opaque and covers it once loaded, so the two never tint a place twice. It
   is drawn only while the tiled tint is at full strength (below zoom 7).
-- ``overview-{dark,paper}/{z}/{x}/{y}.webp`` (2026-12-24, "die Karte soll
+- ``overview-{dark,light}/{z}/{x}/{y}.webp`` (2026-12-24, "die Karte soll
   so fertig geladen sein wie ganz rausgezoomt"): the WHOLE depth tint, from
   -20 m as the tiled one, levels 0 to ``OVERVIEW_MAXZOOM``. The overview
   draws this alone, the tiled tint only joins from zoom 5 (mapFloor.ts), so
@@ -58,7 +58,7 @@ import shapely
 from PIL import Image, ImageDraw
 from shapely.geometry import MultiPolygon, Polygon, box, mapping
 
-VERSION = "v1"
+VERSION = "v2"
 OUT = Path(__file__).resolve().parents[1] / "public" / "map-floor" / VERSION
 HALF = 20037508.342789244  # Web Mercator half circumference (m)
 MAX_LAT = 85.0511
@@ -69,20 +69,22 @@ SIMPLIFY_M = 800
 MIN_AREA_KM2 = 60
 DEPTH_MAXZOOM = 4
 DEM_URL = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png"
-# SEA_DEPTH / SEA_DEPTH_PAPER (public-map/mapStyle.ts, locator/standardStyle.ts),
+# SEA_DEPTH (lib/mapLook.ts),
 # elevation (m) -> RGB, keep in step. Clear from -100 m on: the tiled tint is
 # opaque only below -60 m, and a coarse floor pixel must never reach shallower
 # water, where it would show through (2026-12-21, blotches on the North Sea).
+# v2 (2026-12-25): the Gelände map's sea, a clear blue that deepens in small
+# steps; the map theme (light/dark) is the map's own since then, not the site's.
 THEMES = {
-    "dark": [(-6000, "#3B5F7B"), (-2000, "#4A7391"), (-200, "#5F8AA6"), (-60, "#7EA6BE")],
-    "paper": [(-6000, "#7FA5BC"), (-2000, "#8FB4CC"), (-200, "#A2C2D6"), (-60, "#B4CFDF")],
+    "dark": [(-6000, "#3A6189"), (-2000, "#3E6991"), (-200, "#436F98"), (-60, "#48759F")],
+    "light": [(-6000, "#5F9DD3"), (-2000, "#6EAADE"), (-200, "#7DB7E6"), (-60, "#8DC4EE")],
 }
 OPAQUE_BELOW, CLEAR_ABOVE = -150, -100
 # The whole tint, exactly the tiled one: opaque from -60 m, clear at -20 m.
 OVERVIEW_MAXZOOM = 5
 OVERVIEW = {
-    "dark": [(-6000, "#3B5F7B"), (-2000, "#4A7391"), (-200, "#5F8AA6"), (-60, "#7EA6BE"), (-20, "#A3C2D3")],
-    "paper": [(-6000, "#7FA5BC"), (-2000, "#8FB4CC"), (-200, "#A2C2D6"), (-60, "#B4CFDF"), (-20, "#C6DCE8")],
+    "dark": [(-6000, "#3A6189"), (-2000, "#3E6991"), (-200, "#436F98"), (-60, "#48759F"), (-20, "#4D7BA5")],
+    "light": [(-6000, "#5F9DD3"), (-2000, "#6EAADE"), (-200, "#7DB7E6"), (-60, "#8DC4EE"), (-20, "#9DD0F5")],
 }
 OVERVIEW_OPAQUE_BELOW, OVERVIEW_CLEAR_ABOVE = -60, -20
 
