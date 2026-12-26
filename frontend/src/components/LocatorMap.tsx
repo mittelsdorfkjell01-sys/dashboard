@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { flushSync } from "react-dom";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
@@ -817,7 +817,11 @@ export default function LocatorMap({
         data-pois={poisShown ? undefined : "off"}
         data-island-frame
         // Locked: the browser keeps one-finger scrolling, the pinch is ours.
-        style={active ? undefined : { touchAction: "pan-x pan-y" }}
+        style={{
+          ...(active ? {} : { touchAction: "pan-x pan-y" }),
+          // The places' arrows line up under the ✕ and mirror it (2026-12-26).
+          ...(fullscreen && closePlace ? { "--poi-row-edge": `${closePlace.left}px` } : {}),
+        } as CSSProperties}
         className={`swd-locator-map ${
           fullscreen
             ? "fixed inset-0 z-fullscreen h-[100dvh] w-[100dvw] overflow-hidden"

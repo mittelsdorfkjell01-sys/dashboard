@@ -94,11 +94,10 @@
    Arrows at both ends sit under the map's back disc and its search: the
    map sets --poi-row-edge to its own edge. Flat on the map, no shadow. */
 .swd-poi-row {
-  --poi-row-edge: 12px;
   position: absolute;
-  right: max(var(--poi-row-edge), env(safe-area-inset-right, 0px));
+  right: max(var(--poi-row-edge, 12px), env(safe-area-inset-right, 0px));
   bottom: calc(12px + env(safe-area-inset-bottom, 0px));
-  left: max(var(--poi-row-edge), env(safe-area-inset-left, 0px));
+  left: max(var(--poi-row-edge, 12px), env(safe-area-inset-left, 0px));
   z-index: 600;
   display: flex;
   align-items: center;
