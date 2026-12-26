@@ -29,6 +29,7 @@ import { usePointForecast } from "./pointForecast";
 import { DETAIL_FROM, groundStyle, NAMES_FROM, showCoastline, SPOT_PITCH, syncTerrain, waterMaskStyle, type GroundView } from "./mapStyle";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
+import { setMapTheme, useMapTheme, type MapTheme } from "../lib/mapTheme";
 import { getLenis } from "../lib/lenis";
 import MapIsland, { IslandButton, IslandChoice, IslandDivider, IslandSwitch, LocateGlyph } from "../components/map/MapIsland";
 import { MODES } from "./mapModes";
@@ -145,6 +146,11 @@ function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean
  * the names. Only the hidden water mask is a second map, built on the
  * first visit to the wave map.
  */
+/** Spot names: dark on the light map, white on the dark map and on imagery. */
+function inkFor(ground: GroundView["ground"], theme: MapTheme): SpotLayerState["ink"] {
+  return ground === "satellite" || theme === "dark" ? "light" : "dark";
+}
+
 export default function PublicMap({ embedded, onSpotSelect }: {
   /** Docked inside a page (results, region, landing): Spots only, with no
    *  mode switch (2026-12-04, user decision; 2026-12-02 to 12-03 it offered
@@ -162,8 +168,11 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const goBack = useMapBack();
   const { units } = usePrefs();
   const originsMixed = useSpotOriginsMixed();
+  // The page chrome follows the site theme; the map itself its own light or
+  // dark (2026-12-25: light by default, "Karte dunkel" under Ebenen).
   const theme = useSiteTheme();
-  const themeRef = useRef(theme);
+  const mapTheme = useMapTheme();
+  const themeRef = useRef<MapTheme>(mapTheme);
   const embeddedRef = useRef(Boolean(embedded));
   // The page the map was opened on. A last moveend can land after "Zurück"
   // has already routed away; written then, the map's lat/lon/z ended up on
@@ -218,8 +227,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     waves: { field: true, arrows: true },
   }));
 
-  // --- ground (2026-11-28): Karte or Luftbild, flat or as a globe ---------------
-  const [view, setView] = useState<GroundView>({ ground: "map", globe: false });
+  // --- ground: Gelände (default since 2026-12-25), Karte or Satellit, flat or as a globe
+  const [view, setView] = useState<GroundView>({ ground: "terrain", globe: false });
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -236,7 +245,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   /** Creates the hidden water mask on first use (set by the map effect). */
   const ensureMaskRef = useRef<() => MapLibreMap | undefined>(() => undefined);
   const spotNamesRef = useRef(new Map<string, string>());
-  const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", ink: "dark" });
+  const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", ink: inkFor("terrain", themeRef.current) });
 
   useEffect(() => {
     if (!groundRef.current || !maskRef.current) return;
@@ -383,7 +392,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     // the floor carries them (lib/mapFloor.ts). The relief goes all the way
     // out, land detail and the tiled depth a few levels (2026-12-21).
     const stopWarming = warmCoarserTiles(ground, [
-      { id: "dem", levels: ALL_LEVELS, budget: 300 },
+      { id: "relief", levels: ALL_LEVELS, budget: 300 },
       { id: "base", levels: 4, budget: 80 },
       { id: "depth", levels: 4, budget: 80 },
       { id: FLOOR_DEPTH, levels: ALL_LEVELS, budget: 100 },
@@ -667,7 +676,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     viewRef.current = next;
     const { mask } = layersRef.current;
     if (!map) return;
-    spotStateRef.current = { ...spotStateRef.current, ink: next.ground === "satellite" ? "light" : "dark" };
+    spotStateRef.current = { ...spotStateRef.current, ink: inkFor(next.ground, themeRef.current) };
     map.setStyle(groundStyle(next, themeRef.current), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     if (next.globe === previous.globe) return;
@@ -678,13 +687,14 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     else if (!next.globe && map.getZoom() < 3) map.flyTo({ zoom: 4, duration });
   }, [map]);
 
-  // A theme switch restyles the ground (Papier in light, Schiefer und Sand in
-  // dark, 2026-12-07); weather layers and spots go back in on style.load.
+  // "Karte dunkel" restyles the ground; weather layers and spots go back in
+  // on style.load.
   useEffect(() => {
-    if (themeRef.current === theme) return;
-    themeRef.current = theme;
-    map?.setStyle(groundStyle(viewRef.current, theme), { diff: false });
-  }, [map, theme]);
+    if (themeRef.current === mapTheme) return;
+    themeRef.current = mapTheme;
+    spotStateRef.current = { ...spotStateRef.current, ink: inkFor(viewRef.current.ground, mapTheme) };
+    map?.setStyle(groundStyle(viewRef.current, mapTheme), { diff: false });
+  }, [map, mapTheme]);
 
   // A style still loading gets the coastline from its own style.load.
   useEffect(() => {
@@ -939,7 +949,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const Title = embedded ? "h2" : "h1";
 
   return (
-    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
+    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground} is-map-${mapTheme}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
       <Title id="swd-pm-title" className="sr-only">{t("map.title")}</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
@@ -1004,10 +1014,12 @@ export default function PublicMap({ embedded, onSpotSelect }: {
             onOpenChange: setLayersOpen,
             content: (
               <>
+                <IslandChoice label={t("map.terrain")} thumb="terrain" selected={view.ground === "terrain"} onSelect={() => { if (view.ground !== "terrain") applyView({ ...view, ground: "terrain" }); }} />
                 <IslandChoice label={t("map.mapGround")} thumb="map" selected={view.ground === "map"} onSelect={() => { if (view.ground !== "map") applyView({ ...view, ground: "map" }); }} />
                 <IslandChoice label={t("map.satellite")} thumb="satellite" selected={view.ground === "satellite"} onSelect={() => { if (view.ground !== "satellite") applyView({ ...view, ground: "satellite" }); }} />
                 <IslandDivider />
                 <IslandSwitch id="swd-pm-layer-globe" label={t("map.globe")} checked={view.globe} onChange={(on) => applyView({ ...view, globe: on })} />
+                <IslandSwitch id="swd-pm-layer-dark" label={t("map.darkMap")} checked={mapTheme === "dark"} onChange={(on) => setMapTheme(on ? "dark" : "light")} />
                 {weather && <>
                   <IslandSwitch id="swd-pm-layer-field" label={t("map.colourField")} checked={fieldOn} onChange={(on) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: on } } : { ...current, waves: { ...current.waves, field: on } })} />
                   {mode === "wind" ? (
@@ -1038,7 +1050,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                   {mode === "wind" && reducedMotion() && <p className="text-caption text-muted">{t("map.reducedMotion")}</p>}
                 </>}
                 <p className="swd-pm-credit text-micro text-muted">
-                  {view.ground === "satellite" ? t("map.creditSatellite") : t("map.creditTerrain")}
+                  {view.ground === "satellite" ? t("map.creditSatellite") : view.ground === "terrain" ? t("map.creditTerrain") : ""}
                   {t("map.creditMap")}
                 </p>
               </>

@@ -1,3 +1,4 @@
+import { readMapTheme } from "../lib/mapTheme";
 import { useLocation } from "react-router-dom";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LandingHeader from "../components/LandingHeader";
@@ -12,7 +13,6 @@ import LandingSortControl, { type LandingSort } from "../components/LandingSort"
 import { useLandingSpotPage, useLandingSpots } from "../lib/hooks";
 import LazySearchPanel, { preloadSearchPanel } from "../components/search/LazySearchPanel";
 import { prefetchPublicMap } from "../lib/mapPrefetch";
-import { readSiteTheme } from "../lib/theme";
 import LandingMapPill from "../components/LandingMapPill";
 import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
@@ -168,7 +168,8 @@ export default function Landing() {
   // the floor's sea, the overview depth and the relief of its opening view,
   // at low priority and never on Save-Data or 2G (lib/mapPrefetch.ts). The
   // pill warms it at once on intent.
-  const warmMap = () => void prefetchPublicMap(readSiteTheme());
+  // The map's own light or dark (lib/mapTheme.ts), not the site theme.
+  const warmMap = () => void prefetchPublicMap(readMapTheme());
   useEffect(() => {
     const idle = window as typeof window & {
       requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number;

@@ -16,15 +16,24 @@ import DayDirectionRose, { dayDirections } from "./DayDirectionRose";
 import { windMapHref } from "../../weather-map/fieldUrlState";
 import { SPOT_FOCUS_ZOOM } from "../../weather-map/camera";
 import CornerArrow from "./CornerArrow";
+import { useMapTheme } from "../../lib/mapTheme";
 
 const RoseMapGround = lazy(() => import("./RoseMapGround"));
 
-/** Bar colours: light wind, lighter gust, dark waves (the swell darkest). */
+/** Bar colours: light wind, lighter gust, dark waves (the swell darkest).
+ *  Since 2026-12-25 the bars are see-through and end in a thicker, darker
+ *  rim, so the map shows through and each bar's reach still reads. */
 const BAR_CLASS: Record<RoseBarKind, string> = {
-  gust: "fill-[var(--sw-rose-gust)]",
-  wind: "fill-[var(--sw-rose-wind)]",
-  swell: "fill-[var(--sw-rose-wave)]",
-  sea: "fill-[var(--sw-rose-wave)] opacity-70",
+  gust: "fill-[var(--sw-rose-gust)] [fill-opacity:0.55]",
+  wind: "fill-[var(--sw-rose-wind)] [fill-opacity:0.55]",
+  swell: "fill-[var(--sw-rose-wave)] [fill-opacity:0.5]",
+  sea: "fill-[var(--sw-rose-wave)] [fill-opacity:0.35]",
+};
+const RIM_CLASS: Record<RoseBarKind, string> = {
+  gust: "stroke-[var(--sw-rose-gust-rim)]",
+  wind: "stroke-[var(--sw-rose-wind-rim)]",
+  swell: "stroke-[var(--sw-rose-wave-rim)]",
+  sea: "stroke-[var(--sw-rose-wave-rim)] [stroke-opacity:0.7]",
 };
 
 /**
@@ -74,6 +83,8 @@ export default function SpotRoseTile({
   const [page, setPage] = useState(0);
   const [showMap, setShowMap] = useState(false);
   const fillRef = useRef<HTMLDivElement>(null);
+  // The rose's inks follow the map under it, not the page (2026-12-25).
+  const mapTheme = useMapTheme();
   const squareRef = useRef<HTMLDivElement>(null);
   const side = useFillSide(fill && Boolean(reading), fillRef, squareRef);
 
@@ -141,13 +152,13 @@ export default function SpotRoseTile({
           aria-label={`${roseSummary(reading, units.wind, units.wave, t)} – ${t("spot.rose.openMap")}`}
           className={`group block h-full w-full min-w-0 shrink-0 snap-start rounded-card ${linkFocus}`}
         >
-          <span ref={frameRef} className="swd-rose-map relative block aspect-square w-full overflow-hidden rounded-card bg-tile">
+          <span ref={frameRef} data-map-theme={mapTheme} className="swd-rose-map swd-rose-frame relative block aspect-square w-full overflow-hidden rounded-card bg-tile">
           {showMap && (
             <Suspense fallback={null}>
               <RoseMapGround lat={lat} lng={lng} />
             </Suspense>
           )}
-          <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40 dark:hidden" />
+          {mapTheme === "light" && <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40" />}
           <svg
             aria-hidden
             viewBox={`0 0 ${ROSE_SIZE} ${ROSE_SIZE}`}
@@ -158,14 +169,10 @@ export default function SpotRoseTile({
               <line x1={ROSE_CENTER} y1={30} x2={ROSE_CENTER} y2={ROSE_SIZE - 30} />
               <line x1={30} y1={ROSE_CENTER} x2={ROSE_SIZE - 30} y2={ROSE_CENTER} />
             </g>
-            {bars.map((bar, index) => (
-              <path
-                key={`${bar.kind}-${index}`}
-                d={bar.d}
-                className={`${BAR_CLASS[bar.kind]} ${bar.kind === "gust" || bar.kind === "wind" ? "stroke-[var(--sw-rose-wave)] [stroke-opacity:0.45]" : ""}`}
-                strokeWidth={1}
-              />
-            ))}
+            {bars.map((bar, index) => <path key={`${bar.kind}-${index}`} d={bar.d} className={BAR_CLASS[bar.kind]} />)}
+            <g fill="none" strokeWidth={4} strokeLinecap="butt">
+              {bars.map((bar, index) => <path key={`rim-${bar.kind}-${index}`} d={bar.rim} className={RIM_CLASS[bar.kind]} />)}
+            </g>
             <g className="fill-[var(--sw-rose-label)] font-figures" fontSize={10}>
               {ROSE_RINGS_KN.map((kn) => (
                 <text key={kn} x={ROSE_CENTER + ringRadius(kn) - 14} y={ROSE_CENTER - 4}>{windValue(kn, units.wind)}</text>
@@ -198,7 +205,7 @@ export default function SpotRoseTile({
           inside them): the one that leads somewhere shows. Just under the
           rose's east–west axis, so they never sit on the E or W. */}
       {pages > 1 && page === 0 && (
-        <button type="button" onClick={() => goTo(1)} aria-label={t("spot.rose.toDay")} className={`swd-rose-map ${chevron} right-0`}>
+        <button type="button" onClick={() => goTo(1)} aria-label={t("spot.rose.toDay")} data-map-theme={mapTheme} className={`swd-rose-map swd-rose-frame ${chevron} right-0`}>
           <ChevronRightIcon width={22} height={22} aria-hidden />
         </button>
       )}
@@ -210,7 +217,7 @@ export default function SpotRoseTile({
       </div>
       <div className="mt-2 flex shrink-0 items-center gap-3">
         {page === 0 ? (
-          <span aria-hidden className="swd-rose-map flex flex-wrap items-center gap-x-3.5 gap-y-1 text-micro leading-snug text-muted">
+          <span aria-hidden data-map-theme={mapTheme} className="swd-rose-map flex flex-wrap items-center gap-x-3.5 gap-y-1 text-micro leading-snug text-muted">
             <LegendSwatch className="bg-[var(--sw-rose-wind)]" label={t("spot.rose.wind")} />
             {hasGust && <LegendSwatch className="bg-[var(--sw-rose-gust)]" label={t("spot.rose.gust")} />}
             {hasWaves && <LegendSwatch className="bg-[var(--sw-rose-wave)]" label={t("spot.rose.waves")} />}
