@@ -46,12 +46,8 @@ export default function SpotCard({
   preferLiveWind = false,
   eager = true,
   surface,
-  portraitOnPhone = false,
 }: {
   spot: Spot;
-  /** Landing rows on phones (2026-12-26): a narrow card in a swipe row, its
-   *  image upright 2:3; from `sm` the usual 16:9 grid card. */
-  portraitOnPhone?: boolean;
   compact?: boolean;
   /** Public /map rail: the landing card's size and image, but its foot is
    *  the name and the place alone — no wind, no wave, no sports. The map
@@ -112,7 +108,7 @@ export default function SpotCard({
       }}
       className="group flex h-full flex-col rounded-card focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
     >
-      <div className={`relative overflow-hidden rounded-card ${portraitOnPhone ? "aspect-[2/3] sm:aspect-video" : "aspect-video"}`}>
+      <div className="relative overflow-hidden rounded-card aspect-video">
         <SpotImage
           src={spot.image}
           name={spot.name}
@@ -122,9 +118,6 @@ export default function SpotCard({
           rotation={spot.heroRotation}
           eager={eager}
           compact
-          // The upright crop of a landscape photo needs it ~1.5× wider than
-          // the 38vw card: it is cut from the photo's full height.
-          sizes={portraitOnPhone ? "(max-width: 639px) 100vw, (max-width: 1023px) 33vw, 20vw" : undefined}
         />
       </div>
 
