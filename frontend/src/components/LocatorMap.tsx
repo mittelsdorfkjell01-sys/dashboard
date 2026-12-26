@@ -3,6 +3,7 @@ import { flushSync } from "react-dom";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
 import "../lib/imageryProtocol";
+import { followImageryZoom, type ImageryZoom } from "../lib/imageryZoom";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "../map.css";
@@ -137,6 +138,7 @@ export default function LocatorMap({
   const selectedIdRef = useRef<string | null>(null);
   const relayoutRef = useRef<() => void>(() => {});
   const tileErrorRef = useRef(false);
+  const imageryZoomRef = useRef<ImageryZoom | null>(null);
 
   const [active, setActive] = useState(false);
   const [fullscreen, setFullscreen] = useState(false);
@@ -318,6 +320,9 @@ export default function LocatorMap({
     }
     mapRef.current = map;
     setInteractive(map, false);
+    // Satellit zooms only as deep as Esri has pictures at the spot.
+    const imageryZoom = followImageryZoom(map, { maxZoom: MAX_ZOOM, active: () => viewRef.current.ground === "satellite" });
+    imageryZoomRef.current = imageryZoom;
     const startedAt = performance.now();
     tileErrorRef.current = false;
     let errorTimer = 0;
@@ -424,6 +429,8 @@ export default function LocatorMap({
       resizeObserver.disconnect();
       poiMarkers.clear();
       userMarkerRef.current = null;
+      imageryZoom.dispose();
+      imageryZoomRef.current = null;
       map.remove();
       mapRef.current = null;
       setReady(false);
@@ -618,7 +625,10 @@ export default function LocatorMap({
     setView(next);
     // A flip of layer visibility and projection: no new style, no reloaded
     // tiles, the camera stays where it is (2026-12-12).
-    if (next.ground !== previous.ground) setGround(map, next.ground);
+    if (next.ground !== previous.ground) {
+      setGround(map, next.ground);
+      imageryZoomRef.current?.refresh();
+    }
     if (next.globe === previous.globe) {
       // The globe's rim follows the ground (dark around Satellit).
       if (next.globe) map.setSky(skyFor(next, themeRef.current));
