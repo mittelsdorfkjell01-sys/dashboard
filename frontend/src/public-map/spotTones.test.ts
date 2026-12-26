@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { windColor } from "../lib/windScale";
 import { densestCenter } from "./densestCenter";
-import { NO_TONE, sameTones, spotTones, WAVE_STEPS, wavePower, waveTone } from "./spotTones";
+import { liveTones, NO_TONE, sameTones, spotTones, WAVE_STEPS, wavePower, waveTone } from "./spotTones";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import type { Spot } from "../lib/types";
 
@@ -63,5 +63,17 @@ describe("densestCenter", () => {
   });
   it("has no centre without spots", () => {
     expect(densestCenter([])).toBeNull();
+  });
+});
+
+describe("liveTones", () => {
+  const item = (id: string, current: Record<string, unknown>) => ({ spot_id: id, model: "m", time: null, current }) as never;
+  it("colours wind from the point forecast in knots and waves by power", () => {
+    const wind = liveTones([item("a", { wind: 20 }), item("b", { wind: null })], "wind");
+    expect(wind.get("a")).toBe(windColor(20));
+    expect(wind.has("b")).toBe(false);
+    const waves = liveTones([item("a", { swell: 2, period: 10 }), item("b", { swell: 0.3, period: 4 })], "waves");
+    expect(waves.get("a")).toBe(waveTone(2, 10));
+    expect(waves.get("b")).toBe(waveTone(0.3, 4));
   });
 });

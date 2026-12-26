@@ -52,6 +52,9 @@ export interface SpotLayerState {
   ink: "dark" | "light";
   /** Spots of a blooming group, drawn by the overlay instead. */
   held?: ReadonlySet<string> | null;
+  /** The chosen spot's card carries its name (2026-12-26), so the name under
+   *  its dot steps aside; maps without the card keep it. */
+  callout?: boolean;
   /** Core colour per spot id (spotTones.ts); missing = the ink core. */
   tones?: ReadonlyMap<string, string> | null;
 }
@@ -123,7 +126,7 @@ function layers(state: SpotLayerState): LayerSpecification[] {
     },
     {
       id: SPOT_LAYER.selectedName, type: "symbol", source: SELECTED_SOURCE,
-      layout: { ...mark, "icon-image": nameImage, "icon-anchor": "top", "icon-offset": [0, 17] },
+      layout: { ...mark, visibility: state.callout ? "none" : "visible", "icon-image": nameImage, "icon-anchor": "top", "icon-offset": [0, 17] },
     },
   ] as LayerSpecification[];
 }
@@ -151,7 +154,10 @@ export function updateSpotLayers(map: MapLibreMap, state: SpotLayerState, change
     map.setFilter(SPOT_LAYER.dot, singleFilter(state) as never);
     map.setFilter(SPOT_LAYER.name, singleFilter(state) as never);
   }
-  if (changed.mode) map.setLayoutProperty(SPOT_LAYER.name, "visibility", state.spotsMode ? "visible" : "none");
+  if (changed.mode) {
+    map.setLayoutProperty(SPOT_LAYER.name, "visibility", state.spotsMode ? "visible" : "none");
+    map.setLayoutProperty(SPOT_LAYER.selectedName, "visibility", state.callout ? "none" : "visible");
+  }
 }
 
 export type SpotMark =

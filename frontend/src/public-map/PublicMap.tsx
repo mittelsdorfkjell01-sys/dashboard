@@ -41,6 +41,7 @@ import { ClusterBloom } from "./clusterBloom";
 import { clusterFocus, houseEase } from "./clusterFocus";
 import { sameTones, spotTones } from "./spotTones";
 import { densestCenter } from "./densestCenter";
+import { useLiveTones } from "./useLiveTones";
 import MapSearch from "./MapSearch";
 import { useMapPlaces } from "./useMapPlaces";
 import { PoiCarousel } from "../components/locator/LocatorSheets";
@@ -243,6 +244,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   // shared in that time.
   const weatherOnly = urlQuery.get("toggle") === "0";
   const minimal = Boolean(embedded?.minimal);
+  // The full-screen map never scrolls, so it keeps no scrollbar gutter: the
+  // site's `scrollbar-gutter: stable` left an empty grey strip on the right
+  // in Firefox on Windows (2026-12-26).
+  useLayoutEffect(() => {
+    if (embedded) return;
+    const root = document.documentElement;
+    root.dataset.fullscreenMap = "";
+    return () => { delete root.dataset.fullscreenMap; };
+  }, [embedded]);
   const spotsOnly = Boolean(embedded) || urlQuery.get("only") === "spots";
   if (spotsOnly) initialUrl.current.mode = "spots";
   const hasUrlCamera = useRef(embedded ? Boolean(embedded.center) : urlQuery.has("lat"));
@@ -274,7 +284,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   /** Creates the hidden water mask on first use (set by the map effect). */
   const ensureMaskRef = useRef<() => MapLibreMap | undefined>(() => undefined);
   const spotNamesRef = useRef(new Map<string, string>());
-  const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", ink: inkFor("terrain", themeRef.current) });
+  const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", callout: initialUrl.current.mode === "spots" && !embedded?.minimal, ink: inkFor("terrain", themeRef.current) });
 
   useEffect(() => {
     if (!groundRef.current || !maskRef.current) return;
@@ -600,6 +610,16 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     spotStateRef.current = { ...spotStateRef.current, tones: null };
     updateSpotLayers(map, spotStateRef.current, { spots: true });
   }, [map, product]);
+  // Without a public field the colours come from the spots' point
+  // forecasts (user decision 2026-12-26); the field takes over once it is live.
+  const liveToneMap = useLiveTones(map, spots, product, !minimal && manifestState.status !== "loading" && !source);
+  useEffect(() => {
+    if (!map || source || !liveToneMap.size) return;
+    const current = spotStateRef.current.tones;
+    if (current && sameTones(current, liveToneMap)) return;
+    spotStateRef.current = { ...spotStateRef.current, tones: liveToneMap };
+    updateSpotLayers(map, spotStateRef.current, { spots: true });
+  }, [map, source, liveToneMap]);
   useEffect(() => { paintRef.current(); }, [layers, component, mode, product, map, source]);
   useEffect(() => () => requestRef.current?.abort(), []);
 
@@ -684,9 +704,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     if (map) updateTonesRef.current(tilesRef.current);
   }, [map, spots, originsMixed]);
   useEffect(() => {
-    spotStateRef.current = { ...spotStateRef.current, spotsMode: mode === "spots" };
+    spotStateRef.current = { ...spotStateRef.current, spotsMode: mode === "spots", callout: mode === "spots" && !minimal };
     if (map) updateSpotLayers(map, spotStateRef.current, { mode: true });
-  }, [map, mode]);
+  }, [map, mode, minimal]);
   useEffect(() => {
     if (!selectedSpot) {
       spotStateRef.current = { ...spotStateRef.current, selected: null };
