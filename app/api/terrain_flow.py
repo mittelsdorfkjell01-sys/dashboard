@@ -21,6 +21,7 @@ from app.terrain_flow.tiles import PRODUCTS, ensure_tile, in_europe, tile_path
 
 router = APIRouter(prefix="/terrain-flow", tags=["map"])
 
+_PRODUCTS = {name: name for name in PRODUCTS}
 # s-maxage lets the Vercel edge keep a computed tile, so each is computed
 # about once per region and not per visitor.
 IMMUTABLE = "public, max-age=31536000, s-maxage=31536000, immutable"
@@ -40,10 +41,14 @@ async def terrain_flow_tile(
     y: int = PathParam(ge=0),
 ) -> Response:
     settings = get_settings()
-    if not settings.terrain_flow_enabled or product not in PRODUCTS or z != ZOOM or not in_europe(z, x, y):
+    # The product name comes from a fixed table, never from the URL itself.
+    known = _PRODUCTS.get(product)
+    if not settings.terrain_flow_enabled or known is None or z != ZOOM or not in_europe(z, x, y):
         raise HTTPException(status_code=404, detail="Not found")
-    root = Path(settings.terrain_flow_dir)
-    path = tile_path(root, product, sector, x, y)
+    root = Path(settings.terrain_flow_dir).resolve()
+    path = tile_path(root, known, sector, x, y).resolve()
+    if not path.is_relative_to(root):
+        raise HTTPException(status_code=404, detail="Not found")
     if not path.exists():
         if not settings.terrain_flow_compute_on_demand:
             raise HTTPException(status_code=404, detail="Not found")
