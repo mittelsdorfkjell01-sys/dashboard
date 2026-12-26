@@ -547,8 +547,30 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
   await expect(map.locator(".swd-poi-surf_school:not([hidden])")).toHaveCount(1);
   await expect.poll(() => visiblePins.count()).toBeGreaterThanOrEqual(2);
   await expect(map.locator(".swd-poi.has-label")).toHaveCount(0);
-  // Closer in, every place shows, restaurants included.
-  await openFullscreen(map);
+  // Closer in, every place shows, restaurants included. Frame by frame from
+  // the tap: whenever the ✕ shows at all, it is in its final place — it no
+  // longer rides along with the growing card (2026-12-26).
+  const frames = page.evaluate(() => new Promise<{ opacity: number; left: number; top: number }[]>((resolve) => {
+    const seen: { opacity: number; left: number; top: number }[] = [];
+    const start = performance.now();
+    const tick = () => {
+      const close = document.querySelector<HTMLElement>('[aria-label="Vollbild schließen"]');
+      if (close) {
+        const rect = close.getBoundingClientRect();
+        seen.push({ opacity: Number(getComputedStyle(close).opacity), left: Math.round(rect.left), top: Math.round(rect.top) });
+      }
+      if (performance.now() - start < 1_500) requestAnimationFrame(tick);
+      else resolve(seen);
+    };
+    requestAnimationFrame(tick);
+  }));
+  await map.getByRole("button", { name: "Karte im Vollbild öffnen" }).click({ position: { x: 24, y: 200 } });
+  const shown = (await frames).filter((frame) => frame.opacity > 0.01);
+  expect(shown.length).toBeGreaterThan(0);
+  const last = shown[shown.length - 1];
+  for (const frame of shown) expect([frame.left, frame.top]).toEqual([last.left, last.top]);
+  await expect(map.locator(".swd-locator-island.is-settled")).toBeVisible();
+  await expect(map.getByRole("button", { name: "Vollbild schließen" })).toHaveCSS("opacity", "1");
   await zoomTo(map, 15);
   await expect(visiblePins).toHaveCount(6);
   await expect(map.locator(".swd-poi-restaurant:not([hidden])")).toHaveCount(1);
@@ -726,6 +748,8 @@ test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced
   const close = map.getByRole("button", { name: "Vollbild schließen" });
   await expect(close).toBeVisible();
   await expect(close).toBeFocused();
+  // The ✕ appears in its place once the map stands (2026-12-26).
+  await expect(close).toHaveCSS("opacity", "1");
   // The ✕ stands where the page's back arrow stands (2026-12-26).
   const back = (await page.locator("[data-page-back]").boundingBox())!;
   const closeBox = (await close.boundingBox())!;
@@ -1591,8 +1615,13 @@ test("Ein Schalter, der in den Link schreibt, lässt die Seite an ihrer Stelle",
   await page.goto("/spot/test/daten");
   const focus = page.getByRole("group", { name: "Daten ausgelegt für" });
   await expect(focus).toBeVisible();
-  await page.evaluate(() => window.scrollTo(0, 300));
-  await expect.poll(() => page.evaluate(() => Math.round(window.scrollY))).toBe(300);
+  // Scrolled again until it holds: while the page is still filling in it
+  // can be too short for 300 px, and the browser keeps it at the top
+  // (the flake on phones under load, 2026-12-26).
+  await expect.poll(() => page.evaluate(() => {
+    window.scrollTo(0, 300);
+    return Math.round(window.scrollY);
+  })).toBe(300);
   await focus.getByRole("button", { name: "Welle" }).click();
   await expect.poll(() => new URL(page.url()).searchParams.get("fokus")).toBe("welle");
   // Only the query changed: no jump to the top.

@@ -1375,6 +1375,7 @@ export const de = {
     baseMap: "Grundkarte",
     terrain: "Gelände",
     mapGround: "Karte",
+    contours: "Höhenlinien",
     satellite: "Satellit",
     darkMap: "Karte dunkel",
     globe: "Globus",

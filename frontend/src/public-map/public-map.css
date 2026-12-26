@@ -573,3 +573,12 @@
 /* 44px targets around the 28px discs. */
 .swd-pm-now, .swd-pm-strip-link, .swd-pm-strip-close { position: relative; }
 .swd-pm-now::before, .swd-pm-strip-link::before, .swd-pm-strip-close::before { content: ""; position: absolute; inset: -8px -2px; }
+
+/* The layer field keeps its height with the added "Höhenlinien" row
+   (2026-12-26): its rows, switches and type are smaller and lower instead
+   of the field growing. */
+.swd-pm .swd-island-body .swd-island-switch { min-height: 34px; gap: 10px; font-size: 0.8125rem; }
+.swd-pm .swd-island-body .swd-island-switch > [aria-hidden="true"] { transform: scale(0.8); transform-origin: right center; }
+.swd-pm .swd-island-body .swd-island-divider { margin: 4px 0; }
+.swd-pm .swd-island-body .swd-island-ground { gap: 4px; }
+.swd-pm .swd-island-body .swd-island-ground-label { font-size: 11px; line-height: 14px; }

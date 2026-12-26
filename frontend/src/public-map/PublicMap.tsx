@@ -684,6 +684,16 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const [layersOpen, setLayersOpen] = useState(false);
   // "Orte" (2026-12-26): the spot page's places around the spots in view.
   const [placesOn, setPlacesOn] = useState(false);
+  // "Höhenlinien" (2026-12-26): Gelände without its contour lines and their
+  // heights shows the relief alone. Applied on every style load.
+  const [contoursOn, setContoursOn] = useState(true);
+  useEffect(() => {
+    if (!map) return;
+    const apply = () => showContours(map, contoursOn);
+    apply();
+    map.on("style.load", apply);
+    return () => { map.off("style.load", apply); };
+  }, [map, contoursOn]);
   const [creditOpen, setCreditOpen] = useState(false);
   const places = useMapPlaces(map, spots, placesOn && !minimal, () => setSelection(null));
   const placeOpen = Boolean(places.selected && places.row.length > 0);
@@ -1124,6 +1134,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                   ]}
                 />
                 <IslandDivider />
+                {view.ground === "terrain" && (
+                  <IslandSwitch id="swd-pm-layer-contours" label={t("map.contours")} checked={contoursOn} onChange={setContoursOn} />
+                )}
                 <IslandSwitch id="swd-pm-layer-globe" label={t("map.globe")} checked={view.globe} onChange={(on) => applyView({ ...view, globe: on })} />
                 <IslandSwitch id="swd-pm-layer-dark" label={t("map.darkMap")} checked={mapTheme === "dark"} onChange={(on) => setMapTheme(on ? "dark" : "light")} />
                 <IslandSwitch id="swd-pm-layer-places" label={t("map.places")} checked={placesOn} onChange={setPlacesOn} />
@@ -1210,3 +1223,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     </Root>
   );
 }
+
+/** The contour lines and their heights, on or off (Gelände only has them). */
+function showContours(map: maplibregl.Map, on: boolean) {
+  for (const id of CONTOUR_LAYERS) {
+    try {
+      if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
+    } catch {
+      // A style still loading applies it on its own style.load.
+    }
+  }
+}
+const CONTOUR_LAYERS = ["contour", "contour-name"];

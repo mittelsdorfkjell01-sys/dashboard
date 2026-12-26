@@ -869,7 +869,7 @@ export default function LocatorMap({
             type="button"
             aria-label={t("locator.closeFullscreen")}
             onClick={closeFullscreen}
-            className={`back-glyph absolute z-map-control ${closePlace ? "" : "left-3"}`}
+            className={`back-glyph swd-locator-close absolute z-map-control ${closePlace ? "" : "left-3"}${settled ? " is-settled" : ""}`}
             style={closePlace ? { left: closePlace.left, top: closePlace.top } : topOffset}
           >
             <CloseIcon width={18} height={18} />

@@ -557,3 +557,32 @@ test("without a public field the spot dots take the point forecast's wind colour
   await expect(page.locator("html")).toHaveCSS("scrollbar-gutter", "auto");
   await shot(page, "live-tones");
 });
+
+// Ebenen (2026-12-26): a "Höhenlinien" switch in Gelände only, the three
+// grounds as real coastal crops, and the field no taller for the new row.
+test("Ebenen offers Höhenlinien in Gelände and shows real ground crops", async ({ page }) => {
+  const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  const contours = page.getByRole("checkbox", { name: "Höhenlinien" });
+  await expect(contours).toBeChecked();
+  await page.locator("label[for=swd-pm-layer-contours]").click();
+  await expect(contours).not.toBeChecked();
+  // Each tile is a crop of its own ground, all three from one coast.
+  const thumbs = page.locator(".swd-island-ground .swd-island-thumb img");
+  await expect(thumbs).toHaveCount(3);
+  const sources = await thumbs.evaluateAll((images) => images.map((image) => (image as HTMLImageElement).getAttribute("src")));
+  const coast = sources[0]!.match(/\/map-grounds\/(\w+)-terrain\.webp$/)?.[1];
+  expect(coast).toBeTruthy();
+  expect(sources).toEqual([`/map-grounds/${coast}-terrain.webp`, `/map-grounds/${coast}-map.webp`, `/map-grounds/${coast}-satellite.webp`]);
+  await expect.poll(() => thumbs.evaluateAll((images) => images.every((image) => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
+  // Rows are lower instead of the field growing.
+  const row = await page.locator("label[for=swd-pm-layer-contours]").boundingBox();
+  expect(row!.height).toBeLessThanOrEqual(36);
+  // Karte and Satellit have no contour lines, so no switch; back in
+  // Gelände the choice is kept.
+  await page.getByRole("radio", { name: "Karte", exact: true }).click();
+  await expect(contours).toHaveCount(0);
+  await page.getByRole("radio", { name: "Gelände", exact: true }).click();
+  await expect(contours).not.toBeChecked();
+  expect(errors).toEqual([]);
+});
