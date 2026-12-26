@@ -26,7 +26,6 @@ export default function SpotImage({
   focal,
   rotation = 0,
   eager = true,
-  sizes,
 }: {
   src?: string;
   name: string;
@@ -39,8 +38,6 @@ export default function SpotImage({
   eager?: boolean;
   /** Smaller type for tight cards (map popup / strip). */
   compact?: boolean;
-  /** `sizes` for the srcset, where the card's box is not the grid default. */
-  sizes?: string;
 }) {
   const placeholderRef = useRef<HTMLDivElement | null>(null);
   const [shouldLoad, setShouldLoad] = useState(eager);
@@ -90,7 +87,7 @@ export default function SpotImage({
       <img
         src={isUnsplashUrl(src) ? unsplashSized(src, 640) : src}
         srcSet={srcSet}
-        sizes={srcSet ? sizes ?? "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 20vw" : undefined}
+        sizes={srcSet ? "(max-width: 639px) 50vw, (max-width: 1023px) 33vw, 20vw" : undefined}
         alt={name}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
