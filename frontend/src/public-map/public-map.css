@@ -173,7 +173,9 @@
   /* Clear of the back disc on both sides, so it stays centred. */
   width: min(var(--pm-search-w), calc(100% - 2 * (var(--pm-edge) + 44px + 8px)));
 }
-.swd-pm-search .hero-glass { height: var(--pm-search-h); gap: 8px; padding-left: 16px; padding-right: 10px; }
+/* The folded entry itself (desktop SearchBar, phone MobileSearchTrigger);
+   its glass is a layer inside it since the landing's scroll morph (#190). */
+.swd-pm-search button.rounded-search { height: var(--pm-search-h); gap: 8px; padding-left: 16px; padding-right: 10px; }
 .swd-pm-search .hero-glass-hint { font-size: 0.875rem; }
 .swd-pm-search .hero-glass-lupe { width: 28px; height: 28px; }
 .swd-pm-search .hero-glass-lupe svg { font-size: 1.125rem; }
