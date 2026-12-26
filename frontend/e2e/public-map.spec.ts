@@ -176,7 +176,7 @@ test("light theme draws the light Gelände ground", async ({ page }) => {
   await open(page, "mode=wind&lat=54&lon=10&z=9");
   await expect(page.locator("main.swd-pm")).not.toHaveClass(/is-dark/);
   await expect(page.locator("main.swd-pm")).toHaveClass(/is-ground-terrain/);
-  const ground = await page.locator("main.swd-pm").evaluate((element) => getComputedStyle(element).backgroundColor);
+  const ground = await page.locator("main.swd-pm .swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor);
   expect(ground).toBe("rgb(238, 240, 230)");
 });
 
@@ -190,7 +190,7 @@ test("Karte dunkel turns the map dark and keeps it on the next visit", async ({ 
   await field.getByText("Karte dunkel").click();
   await expect(page.getByRole("checkbox", { name: "Karte dunkel" })).toBeChecked();
   await expect(main).toHaveClass(/is-map-dark/);
-  expect(await main.evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgb(75, 84, 78)");
+  expect(await main.locator(".swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgb(75, 84, 78)");
   expect(await page.evaluate(() => window.localStorage.getItem("sw-map-theme"))).toBe("dark");
   await page.reload();
   await expect(page.locator("main.swd-pm")).toHaveClass(/is-map-dark/);
@@ -203,7 +203,7 @@ test("dark theme turns the panels dark but keeps the map light", async ({ page }
   await expect(page.locator("main.swd-pm")).toHaveClass(/is-dark/);
   const tile = await page.locator(".swd-pm-tile").evaluate((element) => getComputedStyle(element).backgroundColor);
   expect(tile).toBe("rgb(26, 31, 36)");
-  const ground = await page.locator("main.swd-pm").evaluate((element) => getComputedStyle(element).backgroundColor);
+  const ground = await page.locator("main.swd-pm .swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor);
   expect(ground).toBe("rgb(238, 240, 230)");
   await page.waitForTimeout(800);
   await shot(page, "dark-wind");

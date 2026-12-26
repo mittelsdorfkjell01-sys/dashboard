@@ -233,9 +233,17 @@ html { -webkit-tap-highlight-color: transparent; }
     /* On phones the surface is a 0/1 at the dock point (no per-frame React
        render for it). Without this it would pop in at the moment the search
        has morphed into the lupe; fading it reads as one smooth hand-off. */
-    transition: opacity var(--sw-dur-base) var(--sw-ease);
+    transition: opacity var(--sw-dur-base) var(--sw-ease), visibility 0s;
+  }
+  /* Fade out first, then hide (see below). */
+  [data-mobile-solid-header][data-off] {
+    transition: opacity var(--sw-dur-base) var(--sw-ease), visibility 0s linear var(--sw-dur-base);
   }
 }
+/* The landing header's surface is hidden, not only transparent, while the
+   bar sits on the photo: iOS 26 Safari tints its status bar with a fixed top
+   bar's background colour even at opacity 0 (2026-12-26). */
+[data-mobile-solid-header][data-off] { visibility: hidden; }
 
 /* Two-handle wind-window slider (Wind Climatology V3): two overlapping native
    range inputs share one track; only the thumb is interactive/visible per
@@ -640,14 +648,15 @@ html { -webkit-tap-highlight-color: transparent; }
   /* Landing hero height (2026-12-24). Phones and desktops stop short of the
      full screen by exactly the first tile row below the photo: the sheet's
      lip (-20px) + its top padding (40) + the heading row (44 + 24 gap) = 88,
-     then one tile (16:9 image, plus its three text lines = 76) and a margin.
-     Phones: two columns in a 16px gutter; desktop: five columns of the page
-     width less padding and gaps. Tablets keep the full screen. Never lower
-     than 360px, so the search keeps air on short windows. The same
+     then one tile (its image, plus its three text lines = 76) and a margin.
+     Phones (2026-12-26): one swipe row of 38vw cards with upright 2:3 images
+     (57vw tall) under a 16px heading gap, so 80 above; never lower than
+     320px. Desktop: five 16:9 columns of the page width less padding and
+     gaps, never lower than 360px. Tablets keep the full screen. The same
      expressions are LANDING_HERO_MOBILE_HEIGHT / LANDING_HERO_DESKTOP_HEIGHT
      (lib/landingHeroSeed.ts), which size the pre-React boot photo; a test
      keeps them identical. */
-  .landing-hero { min-height: max(360px,calc(100svh - 88px - (100vw - 48px) / 2 * 0.5625 - 76px - 16px)); }
+  .landing-hero { min-height: max(320px,calc(100svh - 80px - 57vw - 76px - 16px)); }
   @media (min-width: 640px) {
     .landing-hero { min-height: 100svh; }
   }

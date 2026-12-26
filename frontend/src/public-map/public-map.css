@@ -41,7 +41,10 @@
   position: fixed;
   inset: 0;
   overflow: hidden;
-  background: var(--pm-ground);
+  /* No background colour on this fixed, full-screen root (2026-12-26): iOS 26
+     Safari paints a fixed edge-to-edge element's background colour as a solid
+     band under its status bar and toolbar, which cut the map off at the top
+     and bottom. The ground colour sits on the (non-fixed) ground layer. */
   color: var(--sw-ink);
   touch-action: none;
 }
@@ -65,14 +68,16 @@
 .swd-pm.is-map-dark { --pm-ground: #4B544E; --pm-name-ink: #FFFFFF; }
 .swd-pm.is-map-dark.is-ground-map { --pm-ground: #4A525D; }
 .swd-pm.is-ground-satellite { --pm-ground: #1E2A33; --pm-name-ink: #FFFFFF; }
-/* Behind the globe: pale space around the light map, night around the dark
-   map and the imagery (as `globeSky` in lib/mapLook.ts). */
-.swd-pm.is-globe { background: #E8EDF2; }
-.swd-pm.is-globe.is-map-dark, .swd-pm.is-globe.is-ground-satellite { background: #0B0F14; }
+
 /* `.swd-pm` in front: maplibre-gl.css (6.19) sets `.maplibregl-map
    { position: relative }` and can load after this file; at equal weight it
    won, the surfaces collapsed to no height and no spot was drawn. */
-.swd-pm .swd-pm-ground { position: absolute; inset: 0; }
+.swd-pm .swd-pm-ground { position: absolute; inset: 0; background-color: var(--pm-ground); }
+/* Behind the globe: pale space around the light map, night around the dark
+   map and the imagery (as `globeSky` in lib/mapLook.ts). On the ground
+   layer, not the fixed root, for the Safari tint (see above). */
+.swd-pm.is-globe .swd-pm-ground { background-color: #E8EDF2; }
+.swd-pm.is-globe.is-map-dark .swd-pm-ground, .swd-pm.is-globe.is-ground-satellite .swd-pm-ground { background-color: #0B0F14; }
 /* The water mask renders off-screen-ish: laid out (MapLibre needs a size)
    but never seen or hit. Colour field, particles and arrows are no canvases
    of their own since stage 2 (2026-12-05): custom layers in the ground map. */
