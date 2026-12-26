@@ -231,6 +231,10 @@ export default function LandingHeader({
             backdropFilter: surfaceBlur,
             WebkitBackdropFilter: surfaceBlur,
           }}
+          // Hidden, not only transparent, while the bar is on the photo: iOS 26
+          // Safari takes a fixed top bar's background colour for its status
+          // bar, even at opacity 0, and painted a white band over the photo.
+          data-off={surfaceOpacity > 0 ? undefined : ""}
           data-mobile-solid-header
         />
       )}

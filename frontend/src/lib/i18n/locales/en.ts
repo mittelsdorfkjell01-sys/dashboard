@@ -19,7 +19,7 @@ export const en = {
     spots: "The spots", noSpots: "No spots match this selection.", map: "On the map", similar: "Similar regions",
   },
   dataHelp: { label: "Open explanation", suffix: "More under Data & questions", explain: "Explanation under Data & questions" },
-  recommendations: { currentTitle: "Current top spots", nextWeekTitle: "Save for next week", seasonTitle: "Seasonal spot selection", allSpots: "Discover all spots" },
+  recommendations: { currentTitle: "Current top spots", nextWeekTitle: "Save for next week", seasonTitle: "Seasonal spot selection", nextWeekShort: "Next week", seasonShort: "Seasonal spots", allSpots: "Discover all spots" },
   landingFilters: { open: "Filter", title: "Filter", close: "Close", back: "Back", sport: "Sport", level: "Level", classification: "Classification", style: "Style", all: "All", classifications: { world_class: "World Class", worth_trip: "Worth a trip" }, styles: { wave_riding: "Wave" }, ignorePersonalization: "Ignore personalisation", reset: "Reset", done: "Done", showSpots_one: "Show {{count}} spot", showSpots_other: "Show {{count}} spots" },
   landingSort: { label: "Order", recommended: "Recommended", az: "A–Z", change: "Order: {{current}}, change" },
   landingPages: { label: "Spot list pages", previous: "Previous page", next: "Next page", page: "Page {{page}}", status: "Page {{current}} of {{total}}" },
