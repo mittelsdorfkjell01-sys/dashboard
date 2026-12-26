@@ -8,6 +8,7 @@ first request. Off unless ``terrain_flow_enabled``. Never read by a forecast.
 from __future__ import annotations
 
 from functools import lru_cache
+import os
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Path as PathParam
@@ -17,7 +18,7 @@ from fastapi.responses import Response
 from app.config import get_settings
 from app.terrain_flow import SECTORS, VERSION, ZOOM
 from app.terrain_flow.dem import TerrariumDem
-from app.terrain_flow.tiles import PRODUCTS, ensure_tile, in_europe, tile_path
+from app.terrain_flow.tiles import PRODUCTS, ensure_tile, in_europe
 
 router = APIRouter(prefix="/terrain-flow", tags=["map"])
 
@@ -45,10 +46,12 @@ async def terrain_flow_tile(
     known = _PRODUCTS.get(product)
     if not settings.terrain_flow_enabled or known is None or z != ZOOM or not in_europe(z, x, y):
         raise HTTPException(status_code=404, detail="Not found")
-    root = Path(settings.terrain_flow_dir).resolve()
-    path = tile_path(root, known, sector, x, y).resolve()
-    if not path.is_relative_to(root):
+    root = Path(os.path.realpath(settings.terrain_flow_dir))
+    # Normalised and checked to stay inside the tile folder (CodeQL pattern).
+    normalised = os.path.normpath(os.path.join(str(root), VERSION, known, str(int(sector)), str(ZOOM), str(int(x)), f"{int(y)}.png"))
+    if not normalised.startswith(str(root) + os.sep):
         raise HTTPException(status_code=404, detail="Not found")
+    path = Path(normalised)
     if not path.exists():
         if not settings.terrain_flow_compute_on_demand:
             raise HTTPException(status_code=404, detail="Not found")
