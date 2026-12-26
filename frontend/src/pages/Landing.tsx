@@ -401,7 +401,7 @@ export default function Landing() {
                 personalized={personalized}
                 hideHeader
                 defer
-                swipeOnPhone
+                shortTitleOnPhone
                 maxTiles={LANDING_ROW_TILES}
                 onVisibilityChange={rowVisibility.now}
               />
@@ -413,7 +413,7 @@ export default function Landing() {
                 hideHeader={firstRow === "next_week"}
                 className={firstRow === "next_week" ? "" : "mt-10 sm:mt-12"}
                 defer
-                swipeOnPhone
+                shortTitleOnPhone
                 maxTiles={LANDING_ROW_TILES}
                 onVisibilityChange={rowVisibility.next_week}
               />
@@ -426,7 +426,7 @@ export default function Landing() {
                 hideHeader={firstRow === "season"}
                 className={firstRow === "season" ? "" : "mt-10 sm:mt-12"}
                 defer
-                swipeOnPhone
+                shortTitleOnPhone
                 onVisibilityChange={rowVisibility.season}
               />
             </>
