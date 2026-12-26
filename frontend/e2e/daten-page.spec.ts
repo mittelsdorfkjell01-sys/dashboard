@@ -667,6 +667,11 @@ test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced
   const close = map.getByRole("button", { name: "Vollbild schließen" });
   await expect(close).toBeVisible();
   await expect(close).toBeFocused();
+  // The ✕ stands where the page's back arrow stands (2026-12-26).
+  const back = (await page.locator("[data-page-back]").boundingBox())!;
+  const closeBox = (await close.boundingBox())!;
+  expect(Math.abs(closeBox.x - back.x)).toBeLessThanOrEqual(1);
+  expect(Math.abs(closeBox.y - back.y)).toBeLessThanOrEqual(1);
   const canvas = await map.locator(".maplibregl-canvas").boundingBox();
   expect(canvas?.x).toBeLessThanOrEqual(0);
   expect(canvas?.y).toBeLessThanOrEqual(0);

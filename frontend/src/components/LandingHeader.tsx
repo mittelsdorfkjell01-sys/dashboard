@@ -14,7 +14,7 @@ import { SearchIcon } from "../lib/icons";
 import { Wordmark } from "./ui";
 import AccountMenu from "./AccountMenu";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
-import { createSearchMorph, MORPH_RANGE, wordmarkMorphTransform } from "../lib/searchMorph";
+import { createSearchMorph, followProgress, MORPH_RANGE, WORDMARK_RANGE, WORDMARK_SMOOTH_MS, wordmarkMorphTransform } from "../lib/searchMorph";
 import { useTranslation } from "react-i18next";
 
 const SearchBar = lazy(() => import("./SearchBar"));
@@ -131,39 +131,58 @@ export default function LandingHeader({
 
     let frame = 0;
     let waits = 0;
-    const update = () => {
+    // What is drawn follows the scroll smoothly (2026-12-26): the targets
+    // come from the scroll position, the shown values glide after them.
+    let shown = -1;
+    let shownMark = -1;
+    let last = 0;
+    const update = (now = performance.now()) => {
       frame = 0;
       const top = sentinel?.getBoundingClientRect().top;
-      // On a short window the bar rests closer than MORPH_RANGE to the line:
+      const rest = top != null ? top + window.scrollY - TRIGGER_Y : 0;
+      // On a short window the bar rests closer than the range to the line:
       // the morph then spans the whole way from its resting place, so it never
       // starts out half-morphed at the top of the page.
-      const range = top != null ? Math.max(1, Math.min(MORPH_RANGE, top + window.scrollY - TRIGGER_Y)) : MORPH_RANGE;
-      const raw =
-        top != null
+      const progressOver = (span: number) => {
+        const range = top != null ? Math.max(1, Math.min(span, rest)) : span;
+        return top != null
           ? (TRIGGER_Y + range - top) / range
-          : (window.scrollY - (window.innerHeight * 0.5 - MORPH_RANGE)) / MORPH_RANGE;
-      const isDocked = top != null ? top <= TRIGGER_Y : window.scrollY > window.innerHeight * 0.5;
+          : (window.scrollY - (window.innerHeight * 0.5 - span)) / span;
+      };
+      const raw = progressOver(MORPH_RANGE);
+      const atLine = top != null ? top <= TRIGGER_Y : window.scrollY > window.innerHeight * 0.5;
       // Reduced motion: no morph, the hand-off happens in one step at the line.
-      const p = isDocked ? 1 : reduce.matches ? 0 : Math.min(1, Math.max(0, raw));
+      const target = atLine ? 1 : reduce.matches ? 0 : Math.min(1, Math.max(0, raw));
+      const markTarget = atLine ? 1 : reduce.matches ? 0 : Math.min(1, Math.max(0, progressOver(WORDMARK_RANGE)));
+      const dt = last ? now - last : 0;
+      last = now;
+      const first = shown < 0 || reduce.matches;
+      shown = first ? target : followProgress(shown, target, dt);
+      shownMark = first ? markTarget : followProgress(shownMark, markTarget, dt, WORDMARK_SMOOTH_MS);
+      const moving = shown !== target || shownMark !== markTarget;
+      // The header control takes over once the drawn morph has arrived.
+      const isDocked = shown >= 1;
       // The desktop pill mounts with the morph's first frame and its chunk
       // is lazy: until it is laid out, try again on the next frames.
-      if (top != null && !morph.apply(p, top) && waits < 60) {
+      const placed = top == null || morph.apply(shown, top);
+      if (!placed && waits < 60) {
         waits += 1;
-        schedule();
       } else {
         waits = 0;
       }
-      wordmarkProgress.current = p;
+      wordmarkProgress.current = shownMark;
       drawWordmark();
       // Only desktop renders from `progress` (surface, tagline, padding, pill
       // mount); phones re-render at the dock flip alone, not every frame.
-      if (desktopRef.current) setProgress(Math.min(1, Math.max(0, raw)));
+      if (desktopRef.current) setProgress(atLine ? 1 : shown);
       setDocked(isDocked);
+      if (moving || waits) schedule();
+      else last = 0;
     };
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
-    update();
+    update(performance.now());
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {

@@ -748,6 +748,18 @@ export default function LocatorMap({
     };
   }, [fullscreen]);
 
+  // The full-screen ✕ stands where the page's back arrow stands (2026-12-26):
+  // that arrow is fixed at its top-of-page place, so its inline left/top are
+  // viewport coordinates, the same as the full-screen map's.
+  const [closePlace, setClosePlace] = useState<{ left: number; top: number } | null>(null);
+  useLayoutEffect(() => {
+    if (!fullscreen) return;
+    const back = document.querySelector<HTMLElement>("[data-page-back]");
+    const left = Number.parseFloat(back?.style.left ?? "");
+    const top = Number.parseFloat(back?.style.top ?? "");
+    setClosePlace(Number.isFinite(left) && Number.isFinite(top) ? { left, top } : null);
+  }, [fullscreen]);
+
   if (unavailable) {
     const link = mapLinkProps(lat, lng);
     return (
@@ -841,8 +853,8 @@ export default function LocatorMap({
             type="button"
             aria-label={t("locator.closeFullscreen")}
             onClick={closeFullscreen}
-            className="back-glyph absolute left-3 z-map-control"
-            style={topOffset}
+            className={`back-glyph absolute z-map-control ${closePlace ? "" : "left-3"}`}
+            style={closePlace ? { left: closePlace.left, top: closePlace.top } : topOffset}
           >
             <CloseIcon width={18} height={18} />
           </button>

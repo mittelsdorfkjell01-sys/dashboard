@@ -17,8 +17,26 @@
  * React does not render per frame for it.
  */
 
-/** Scroll distance of the morph, ending exactly at the header line. */
-export const MORPH_RANGE = 140;
+/** Scroll distance of the morph, ending exactly at the header line. 240
+ *  since 2026-12-26 (was 140, "zu schnell"). */
+export const MORPH_RANGE = 240;
+/** The wordmark's own, longer way to the left (2026-12-26: "deutlich
+ *  langsamer"), ending at the same line. */
+export const WORDMARK_RANGE = 480;
+/** How quickly the drawn morph catches up with the scroll (ms): a wheel
+ *  notch jumps the page, the morph glides after it. The page leaves only
+ *  126–289 px between the bar and the header line (measured 2026-12-26 at
+ *  1280×720 … 1920×1080), so the ranges above alone barely slow it down. */
+export const MORPH_SMOOTH_MS = 170;
+/** The wordmark trails much longer, so it drifts left clearly slower. */
+export const WORDMARK_SMOOTH_MS = 420;
+
+/** One smoothing step from `shown` towards `target` after `dt` ms; lands
+ *  exactly on the target once within a hair of it. */
+export function followProgress(shown: number, target: number, dt: number, smoothMs = MORPH_SMOOTH_MS): number {
+  const next = shown + (target - shown) * (1 - Math.exp(-Math.max(0, dt) / smoothMs));
+  return Math.abs(target - next) < 0.002 ? target : next;
+}
 
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;

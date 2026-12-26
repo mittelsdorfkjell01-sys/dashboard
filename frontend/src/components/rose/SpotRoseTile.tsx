@@ -51,10 +51,11 @@ const RIM_CLASS: Record<RoseBarKind, string> = {
  * pale wind bars readable on pale water — in light mode only: on the dark
  * page the same veil turned the sand ground into a dark khaki (2026-12-20).
  *
- * Since 2026-12-26 the tile is a fixed 3:2 map at zoom 16 on phones and
+ * Since 2026-12-26 the tile is a fixed 3:2 map at zoom 14.5 on phones and
  * desktop; only the rose on it swipes between "Jetzt" and "Tagesverlauf",
  * so both pages stand on the spot. Desktop sizes it to the column's leftover
- * height (measured).
+ * height (measured) and centres it in the space between the profile above
+ * and the facilities below.
  *
  * Renders nothing without a wind reading: an empty rose would claim calm.
  */
@@ -135,7 +136,7 @@ export default function SpotRoseTile({
           slot, so its own size never feeds back into the column's height. */}
       <div
         ref={squareRef}
-        className={`min-w-0 ${fill ? "lg:absolute lg:inset-x-0 lg:top-0 lg:mx-auto" : ""}`}
+        className={`min-w-0 ${fill ? "lg:absolute lg:inset-0 lg:m-auto lg:h-fit" : ""}`}
         style={fill && side ? { width: side } : undefined}
       >
       {/* One fixed 3:2 map (2026-12-26): only the rose on it swipes — "Jetzt"

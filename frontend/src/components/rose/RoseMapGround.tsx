@@ -9,8 +9,9 @@ import { useMapTheme } from "../../lib/mapTheme";
  *  the shore line and the beach read clearly, so the bars show which way
  *  the wind meets the coast. 17 since 2026-12-20: the tile is only as large
  *  as the rose now, so it shows just the beach around the spot. 16 since
- *  2026-12-26 with the wider 3:2 tile: a step out, the bay around it. */
-const ROSE_ZOOM = 16;
+ *  2026-12-26 with the wider 3:2 tile: a step out, the bay around it;
+ *  14.5 the same day (user: "noch ein ganzes Stück" further out). */
+const ROSE_ZOOM = 14.5;
 
 /**
  * The fixed map under the wind-and-waves rose: the Lage map's look, no
