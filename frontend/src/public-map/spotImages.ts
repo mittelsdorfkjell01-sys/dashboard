@@ -19,17 +19,24 @@ const SPOT_INK = "#1A1F24";
 const RING = "#FFFFFF";
 const SELECTED = "#2F475A";
 const MARK_INK = "#241C17";
-const HALO = { color: "rgba(15, 25, 25, 0.35)", blur: 4, y: 1 };
+const HALO = { color: "rgba(15, 25, 25, 0.24)", blur: 3, y: 1 };
 const SELECTED_HALO = { color: "rgba(0, 0, 0, 0.35)", blur: 5, y: 1 };
 /** The house mark (lib/icons EditorialMarkIcon), 24-unit viewBox. */
 const HOUSE_MARK = "M12 2.5c4 0 6.7 2.7 6.7 7.3 0 4.7-3.4 9.9-6.7 12.7-3.3-2.8-6.7-8-6.7-12.7 0-4.6 2.7-7.3 6.7-7.3Zm0 4.8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z";
 
 export const NAME_FONT = '500 12px Poppins, system-ui, -apple-system, "Segoe UI", sans-serif';
-const COUNT_FONT = "700 13px Manrope, Poppins, system-ui, sans-serif";
+const COUNT_FONT = "700 15px Manrope, Poppins, system-ui, sans-serif";
+const COUNT_FONT_SMALL = "700 13px Manrope, Poppins, system-ui, sans-serif";
+/** The core of a dot without a value (spotTones.NO_TONE). */
+const NO_TONE = SPOT_INK;
+/** A fine dark hairline round every white ring, so it holds on light ground. */
+const HAIRLINE = "rgba(16, 24, 32, 0.28)";
+/** The cluster's inner ring (the "double circle"). */
+const INNER_RING = "rgba(26, 31, 36, 0.2)";
 
-/** Cluster discs grow in three steps, as before (30 / 36 / 42 px). */
+/** Cluster discs grow in three steps (32 / 38 / 44 px since 2026-12-26). */
 export function clusterSize(count: number): number {
-  return count < 10 ? 30 : count < 50 ? 36 : 42;
+  return count < 10 ? 32 : count < 50 ? 38 : 44;
 }
 
 function surface(width: number, height: number) {
@@ -57,6 +64,16 @@ function circle(context: CanvasRenderingContext2D, x: number, y: number, radius:
   context.restore();
 }
 
+function ring(context: CanvasRenderingContext2D, x: number, y: number, radius: number, color: string, width: number) {
+  context.save();
+  context.beginPath();
+  context.arc(x, y, radius, 0, Math.PI * 2);
+  context.strokeStyle = color;
+  context.lineWidth = width;
+  context.stroke();
+  context.restore();
+}
+
 function add(map: MapLibreMap, id: string, canvas: HTMLCanvasElement) {
   if (map.hasImage(id)) return;
   const data = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height);
@@ -66,52 +83,52 @@ function add(map: MapLibreMap, id: string, canvas: HTMLCanvasElement) {
 /** Room for the halo around a mark. */
 const PAD = 6;
 
-/** The three quiet dots: plain (14 px, white ring), editorial (16 px with the
- *  house mark), community (open: white with a dark inset ring, no outer ring). */
-function drawDot(kind: SpotKind): HTMLCanvasElement {
+/** Id of a dot image: kind and core colour (`#` dropped), drawn on demand. */
+export function dotImageId(kind: SpotKind, tone: string | undefined): string {
+  return `swd-dot:${kind}:${(tone ?? NO_TONE).replace("#", "")}`;
+}
+
+/** The dots (DESIGN.md, The Spot Mark Rule, 2026-12-26): a white ring with a
+ *  fine hairline, the core in the spot's tone — plain 20 px, editorial 22 px
+ *  with the white house mark, community open (a ring in the tone round a
+ *  white core). Before 2026-12-26 every core was ink. */
+function drawDot(kind: SpotKind, tone: string = NO_TONE): HTMLCanvasElement {
+  const outer = kind === "editorial" ? 11 : kind === "community" ? 9 : 10;
+  const size = outer * 2 + PAD * 2, c = size / 2;
+  const { canvas, context } = surface(size, size);
+  circle(context, c, c, outer, RING, HALO);
+  ring(context, c, c, outer, HAIRLINE, 0.5);
+  if (kind === "community") {
+    circle(context, c, c, outer - 2, tone);
+    circle(context, c, c, outer - 5.5, RING);
+    return canvas;
+  }
+  circle(context, c, c, outer - 2.5, tone);
   if (kind === "editorial") {
-    const size = 20 + PAD * 2, c = size / 2;
-    const { canvas, context } = surface(size, size);
-    circle(context, c, c, 10, RING, HALO);
-    circle(context, c, c, 8, SPOT_INK);
     context.save();
     context.translate(c - 5, c - 5);
     context.scale(10 / 24, 10 / 24);
     context.fillStyle = RING;
     context.fill(new Path2D(HOUSE_MARK), "evenodd");
     context.restore();
-    return canvas;
   }
-  if (kind === "community") {
-    const size = 14 + PAD * 2, c = size / 2;
-    const { canvas, context } = surface(size, size);
-    circle(context, c, c, 7, SPOT_INK, HALO);
-    circle(context, c, c, 4, RING);
-    return canvas;
-  }
-  const size = 18 + PAD * 2, c = size / 2;
-  const { canvas, context } = surface(size, size);
-  circle(context, c, c, 9, RING, HALO);
-  circle(context, c, c, 7, SPOT_INK);
   return canvas;
 }
 
-function addDots(map: MapLibreMap) {
-  add(map, "swd-dot", drawDot("plain"));
-  add(map, "swd-dot-editorial", drawDot("editorial"));
-  add(map, "swd-dot-community", drawDot("community"));
-}
-
+/** A group: a white disc with a fine inner ring and a large count, no colour. */
 function drawCluster(count: number): HTMLCanvasElement {
   const diameter = clusterSize(count);
   const size = diameter + PAD * 2, c = size / 2;
   const { canvas, context } = surface(size, size);
   circle(context, c, c, diameter / 2, RING, HALO);
-  context.font = COUNT_FONT;
+  ring(context, c, c, diameter / 2, HAIRLINE, 0.5);
+  ring(context, c, c, diameter / 2 - 3.5, INNER_RING, 1);
+  const label = String(count);
+  context.font = label.length > 3 ? COUNT_FONT_SMALL : COUNT_FONT;
   context.fillStyle = MARK_INK;
   context.textAlign = "center";
   context.textBaseline = "middle";
-  context.fillText(String(count), c, c + 0.5);
+  context.fillText(label, c, c + 0.5);
   return canvas;
 }
 
@@ -121,8 +138,8 @@ function addCluster(map: MapLibreMap, id: string, count: number) {
 
 /** A mark drawn exactly as the map draws it, as a fresh canvas for the page
  *  (the bloom overlay, 2026-12-04); `size` is its CSS size in px. */
-export function markCanvas(mark: { kind: "cluster"; count: number } | { kind: "spot"; spotKind: SpotKind }): { canvas: HTMLCanvasElement; size: number } {
-  const canvas = mark.kind === "cluster" ? drawCluster(mark.count) : drawDot(mark.spotKind);
+export function markCanvas(mark: { kind: "cluster"; count: number } | { kind: "spot"; spotKind: SpotKind; tone?: string }): { canvas: HTMLCanvasElement; size: number } {
+  const canvas = mark.kind === "cluster" ? drawCluster(mark.count) : drawDot(mark.spotKind, mark.tone);
   return { canvas, size: canvas.width / RATIO };
 }
 
@@ -186,12 +203,16 @@ export async function ensureSelectedImage(map: MapLibreMap, sports?: readonly st
   return id;
 }
 
-/** The three dots. Call after every style load: a new style has no images. */
-export const addStaticSpotImages = addDots;
+/** The plain dots without a value, ready before the first tile lays out.
+ *  Call after every style load: a new style has no images. Coloured dots are
+ *  drawn on demand (`drawSpotImagesOnDemand`). */
+export function addStaticSpotImages(map: MapLibreMap) {
+  for (const kind of ["plain", "editorial", "community"] as const) add(map, dotImageId(kind, undefined), drawDot(kind));
+}
 
 /**
  * Cluster counts and spot names are drawn when MapLibre first asks for them.
- * Ids carry what to draw: `swd-cluster:<count>`, `swd-name:<dark|light>:<spotId>`
+ * Ids carry what to draw: `swd-cluster:<count>`, `swd-dot:<kind>:<hex>`, `swd-name:<dark|light>:<spotId>`
  * — dark ink on the drawn map, white on imagery (`--pm-name-ink`). Register
  * once per map; the resolver carries over to every later style.
  *
@@ -203,6 +224,10 @@ export const addStaticSpotImages = addDots;
 export function drawSpotImagesOnDemand(map: MapLibreMap, names: () => Map<string, string>) {
   map.setMissingStyleImageResolver((id: string) => {
     if (id.startsWith("swd-cluster:")) addCluster(map, id, Number(id.slice("swd-cluster:".length)));
+    else if (id.startsWith("swd-dot:")) {
+      const [, kind, hex] = id.split(":");
+      if ((kind === "plain" || kind === "editorial" || kind === "community") && /^[0-9A-Fa-f]{6}$/.test(hex)) add(map, id, drawDot(kind, `#${hex}`));
+    }
     else if (id.startsWith("swd-name:")) {
       const [, ink, spotId] = id.split(":");
       const name = names().get(spotId);

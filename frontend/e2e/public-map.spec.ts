@@ -355,33 +355,42 @@ test("the water mask map exists only once the wave map has been opened", async (
   await expect(mask).toHaveCount(1);
 });
 
-// 2026-12-25: the map looks straight down (no more tilt over 3D terrain), the
-// back disc sits where the spot page has it, and the search is the landing
-// page's bar, centred at the top: a pick flies to the spot on the map.
-test("the centred search finds a spot on the flat map, back sits where the spot page has it", async ({ page }) => {
+// 2026-12-25: the map looks straight down (no more tilt over 3D terrain) and
+// the back disc sits where the spot page has it. 2026-12-26: folded, the search
+// is a disc on the right that mirrors the back disc; a tap rolls it to the
+// middle and opens it there ("Zur Mitte, dann auf"), then the panel grows out
+// of it. A pick flies to the spot on the map.
+test("the search disc mirrors back, opens in the middle and finds a spot on the flat map", async ({ page }) => {
   const errors = await open(page, "mode=spots&lat=48&lon=2&z=5");
   // Measured against the map itself (a page scrollbar narrows it).
   const viewport = (await page.locator(".swd-pm").boundingBox())!;
   const desktop = viewport.width >= 640;
 
   const back = (await page.getByRole("button", { name: "Zurück" }).first().boundingBox())!;
-  expect(back.x - viewport.x).toBeCloseTo(desktop ? Math.max(32, (viewport.width - 1570) / 2 + 32) : 16, 0);
+  const edge = desktop ? Math.max(32, (viewport.width - 1570) / 2 + 32) : 16;
+  expect(back.x - viewport.x).toBeCloseTo(edge, 0);
   expect(back.y).toBeCloseTo(desktop ? 48 : 36, 0);
 
   const entry = page.getByRole("button", { name: "Jetzt suchen" });
-  const bar = (await entry.boundingBox())!;
-  expect(bar.x + bar.width / 2).toBeCloseTo(viewport.x + viewport.width / 2, 0);
-  // On the back disc's row, with the landing bar's 12px corners.
-  expect(bar.y + bar.height / 2).toBeCloseTo(back.y + back.height / 2, 0);
-  await expect(entry).toHaveCSS("border-top-left-radius", "12px");
-  // Folded it is a slim bar (2026-12-26), as tall as the back disc and far
-  // narrower than the landing bar; the panel it opens into is full size.
-  expect(Math.round(bar.height)).toBe(44);
-  expect(bar.width).toBeLessThanOrEqual(desktop ? 320 : 220);
+  const disc = (await entry.boundingBox())!;
+  // The mirror image: same size, same row, same distance to its edge.
+  expect(Math.round(disc.width)).toBe(Math.round(back.width));
+  expect(Math.round(disc.height)).toBe(Math.round(back.height));
+  expect(disc.y).toBeCloseTo(back.y, 0);
+  expect(viewport.x + viewport.width - (disc.x + disc.width)).toBeCloseTo(edge, 0);
 
   await entry.click();
   const panel = page.getByRole("dialog", { name: "Suche" });
   await expect(panel).toBeVisible();
+  // Open, the entry is the slim field in the middle of the row (the panel
+  // hides it while it is up, so measured straight from the element).
+  const bar = await page.locator(".swd-pm-search-disc").evaluate((element) => {
+    const rect = element.getBoundingClientRect();
+    return { x: rect.x, width: rect.width };
+  });
+  expect(bar.width).toBeGreaterThan(150);
+  expect(bar.x + bar.width / 2).toBeCloseTo(viewport.x + viewport.width / 2, 0);
+  expect(bar.width).toBeLessThanOrEqual(desktop ? 320 : 220);
   await expect.poll(async () => (await panel.boundingBox())?.width ?? 0).toBeGreaterThan(bar.width + 100);
   await panel.getByRole("combobox").fill("Spot A");
   await panel.getByRole("option", { name: /Spot A/ }).first().click();
