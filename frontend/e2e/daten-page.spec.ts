@@ -417,7 +417,7 @@ test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({
   // Luftbild first, at the zoom where the places around the spot appear
   // (2026-12-12; zoom 14 since 2026-12-14).
   await expect(root).toHaveAttribute("data-ground", "satellite");
-  await expect(root).toHaveCSS("background-color", "rgb(42, 58, 68)");
+  await expect(root).toHaveCSS("background-color", "rgb(30, 42, 51)");
   expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(14, 1);
   // The page's own spot is the chosen-spot pin shared with /map (2026-11-28):
   // a 26px slate disc with the glyph of its sport.
@@ -435,7 +435,7 @@ test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({
   const islandBox = (await island.boundingBox())!;
   expect(Math.abs(islandBox.x + islandBox.width / 2 - 640)).toBeLessThanOrEqual(2);
   expect(islandBox.y + islandBox.height).toBeGreaterThan(900 - 60);
-  await expect(island.getByRole("group", { name: "Kartenebene" }).getByRole("button")).toHaveText(["Karte", "Luftbild"]);
+  await expect(island.getByRole("group", { name: "Kartenebene" }).getByRole("button")).toHaveText(["Gelände", "Karte", "Satellit"]);
   // Phones pinch: − and + only where a pointer hovers.
   const zoomControls = isMobile ? [] : [island.getByRole("button", { name: "Vergrößern" }), island.getByRole("button", { name: "Verkleinern" })];
   await expect(island.getByRole("button", { name: "Vergrößern" })).toHaveCount(isMobile ? 0 : 1);
@@ -693,10 +693,10 @@ test("Spot-Karte öffnet auf dem Handy im Vollbild, mit Touch-Zielen und Reduced
   const dot = map.locator(".swd-locator-spot .swd-mark-selected");
   const ring = await dot.evaluate((element) => getComputedStyle(element).backgroundColor);
   await expect(spotSheet).toHaveCSS("background-color", "rgb(255, 255, 255)");
-  await expect(mapRoot).toHaveCSS("background-color", "rgb(42, 58, 68)");
+  await expect(mapRoot).toHaveCSS("background-color", "rgb(30, 42, 51)");
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
   await expect(spotSheet).toHaveCSS("background-color", "rgb(26, 31, 36)");
-  await expect(mapRoot).toHaveCSS("background-color", "rgb(42, 58, 68)");
+  await expect(mapRoot).toHaveCSS("background-color", "rgb(30, 42, 51)");
   await expect(dot).toHaveCSS("background-color", ring);
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "light"));
 
@@ -738,7 +738,7 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
   await openFullscreen(map);
   const island = map.getByRole("toolbar", { name: "Kartensteuerung" });
   // Karte | Luftbild sit in the island itself; the layer field holds the rest.
-  const choose = async (name: "Karte" | "Luftbild") => {
+  const choose = async (name: "Gelände" | "Karte" | "Satellit") => {
     await island.getByRole("group", { name: "Kartenebene" }).getByRole("button", { name, exact: true }).click();
   };
   const field = map.getByRole("group", { name: "Kartenebene wählen" });
@@ -750,11 +750,14 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
     await expect(island.getByRole("button", { name: "Kartenebene wählen" })).toHaveAttribute("aria-expanded", "false");
   };
 
-  // Karte carries relief and sea depth, so it asks for height tiles.
+  // Gelände carries relief, contours and sea depth, so it asks for height
+  // tiles; Karte is the same map, flat.
+  await choose("Gelände");
+  await expect(root).toHaveAttribute("data-ground", "terrain");
+  await expect.poll(() => asked.dem).toBeGreaterThan(0);
   await choose("Karte");
   await expect(root).toHaveAttribute("data-ground", "map");
-  await expect.poll(() => asked.dem).toBeGreaterThan(0);
-  await choose("Luftbild");
+  await choose("Satellit");
   await expect(root).toHaveAttribute("data-ground", "satellite");
 
   // The globe works with either ground: it flies out to the whole earth, and

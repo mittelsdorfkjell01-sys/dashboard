@@ -139,13 +139,14 @@
   --map-dot-ring: #FFFFFF;
   contain: layout paint;
   isolation: isolate;
-  /* Before the first tile: the map's own land colour (PAPER.land / MID.land
-     in locator/standardStyle.ts) — Papier in light, Schiefer und Sand in
-     dark since 2026-12-07. */
-  background: #F1EEE8;
+  /* Before the first tile: the map's own land colour (lib/mapLook.ts),
+     by ground and map theme since 2026-12-25 — no longer the site theme. */
+  background: #EEF0E6;
 }
-[data-theme="dark"] .swd-locator-map { background: #BDB6A8; }
-.swd-locator-map[data-ground="satellite"] { background: #2A3A44; }
+.swd-locator-map[data-ground="map"] { background: #F6F4F1; }
+.swd-locator-map[data-map-theme="dark"] { background: #4B544E; }
+.swd-locator-map[data-map-theme="dark"][data-ground="map"] { background: #4A525D; }
+.swd-locator-map[data-ground="satellite"] { background: #1E2A33; }
 /* Since 2026-11-28 the map keeps one mid tone in both themes, so glyphs,
    the spot dot and the category names keep their light-mode inks; dark mode
    only darkens the card and sheets around it. (2026-11-22 to 11-27: a dark,

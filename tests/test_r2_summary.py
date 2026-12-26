@@ -47,3 +47,30 @@ def test_atomic_hourly_cap_warns_and_blocks_retries(db, monkeypatch, capsys):
     r2_summary.publish_summary("bucket", {}, "spot", now, now + timedelta(hours=1))
     client.head_object.assert_not_called()
     client.put_object.assert_not_called()
+
+
+def test_full_forecast_goes_to_v2_once_per_generation(monkeypatch):
+    monkeypatch.setattr(r2_summary, "_reserve_attempt", lambda: True)
+    client = Mock()
+    monkeypatch.setattr(r2_summary, "_client", lambda: client)
+    now = datetime.now(timezone.utc)
+    expires = now + timedelta(hours=3)
+    document = {"spot_id": "spot", "days": [{"hours": []}]}
+    client.head_object.side_effect = r2_summary_missing()
+    r2_summary.publish_forecast("bucket", document, "spot", now, expires)
+    args = client.put_object.call_args.kwargs
+    assert args["Key"] == "v2/spot.json"
+    assert args["IfNoneMatch"] == "*"
+    assert args["CacheControl"] == "public, max-age=300, s-maxage=300"
+    assert args["Metadata"] == {"snapshot": now.isoformat()}
+    assert b'"spot_id":"spot"' in args["Body"]
+    # An expired snapshot is never uploaded.
+    client.reset_mock()
+    r2_summary.publish_forecast("bucket", document, "spot", now, now - timedelta(seconds=1))
+    client.head_object.assert_not_called()
+
+
+def r2_summary_missing():
+    from botocore.exceptions import ClientError
+
+    return ClientError({"ResponseMetadata": {"HTTPStatusCode": 404}, "Error": {}}, "HeadObject")

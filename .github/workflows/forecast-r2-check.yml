@@ -1,0 +1,32 @@
+name: Forecast R2 check
+
+# Manual end-to-end check of the forecast file storage (docs/ops/forecast-r2.md):
+# writes a probe with the workflow's R2 key, reads it through the public bucket
+# URL and through https://surfwinddata.com/forecast-files, then deletes it.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      FORECAST_R2_BUCKET: ${{ vars.FORECAST_R2_BUCKET }}
+      FORECAST_R2_ENDPOINT: ${{ vars.FORECAST_R2_ENDPOINT }}
+      FORECAST_R2_ACCESS_KEY_ID: ${{ secrets.FORECAST_R2_ACCESS_KEY_ID }}
+      FORECAST_R2_SECRET_ACCESS_KEY: ${{ secrets.FORECAST_R2_SECRET_ACCESS_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install the S3 client only
+        run: pip install "$(grep -E '^boto3==' requirements.txt)"
+
+      - name: Write, read and delete a probe file
+        run: python -m scripts.forecast_r2_bootstrap https://pub-7a9c45d26b2f4d1aafb00e3687952a73.r2.dev

@@ -169,24 +169,42 @@ test("waves are colour plus arrows in the direction of travel, without a legend"
   await shot(page, "waves");
 });
 
-// 2026-12-07: light mode draws the Papier ground, dark mode keeps the mid
-// tone (Schiefer und Sand) of 2026-11-28.
-test("light theme draws the Papier ground", async ({ page }) => {
+// 2026-12-25: the map is light Gelände by default in both site themes; only
+// "Karte dunkel" under Ebenen turns it dark, remembered on the device.
+test("light theme draws the light Gelände ground", async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem("sw-theme", "light"));
   await open(page, "mode=wind&lat=54&lon=10&z=9");
   await expect(page.locator("main.swd-pm")).not.toHaveClass(/is-dark/);
+  await expect(page.locator("main.swd-pm")).toHaveClass(/is-ground-terrain/);
   const ground = await page.locator("main.swd-pm .swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor);
-  expect(ground).toBe("rgb(241, 238, 232)");
+  expect(ground).toBe("rgb(238, 240, 230)");
 });
 
-test("dark theme turns the panels dark but keeps the map's mid tone", async ({ page }) => {
+test("Karte dunkel turns the map dark and keeps it on the next visit", async ({ page }) => {
+  const errors = await open(page, "mode=spots&lat=54&lon=10&z=7");
+  const main = page.locator("main.swd-pm");
+  await expect(main).toHaveClass(/is-map-light/);
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  const field = page.getByRole("group", { name: "Ebenen" });
+  await expect(field.getByText("Karte dunkel")).toBeVisible();
+  await field.getByText("Karte dunkel").click();
+  await expect(page.getByRole("checkbox", { name: "Karte dunkel" })).toBeChecked();
+  await expect(main).toHaveClass(/is-map-dark/);
+  expect(await main.locator(".swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgb(75, 84, 78)");
+  expect(await page.evaluate(() => window.localStorage.getItem("sw-map-theme"))).toBe("dark");
+  await page.reload();
+  await expect(page.locator("main.swd-pm")).toHaveClass(/is-map-dark/);
+  expect(errors).toEqual([]);
+});
+
+test("dark theme turns the panels dark but keeps the map light", async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem("sw-theme", "dark"));
   await open(page, "mode=wind&lat=54&lon=10&z=9");
   await expect(page.locator("main.swd-pm")).toHaveClass(/is-dark/);
   const tile = await page.locator(".swd-pm-tile").evaluate((element) => getComputedStyle(element).backgroundColor);
   expect(tile).toBe("rgb(26, 31, 36)");
   const ground = await page.locator("main.swd-pm .swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor);
-  expect(ground).toBe("rgb(189, 182, 168)");
+  expect(ground).toBe("rgb(238, 240, 230)");
   await page.waitForTimeout(800);
   await shot(page, "dark-wind");
   await page.getByRole("button", { name: "Wellen", exact: true }).click();
@@ -251,7 +269,7 @@ test("in the forecast strip a mouse drag and the wheel move the clock", async ({
   await expect(status).not.toHaveText(dragged);
 });
 
-test("Ebenen switches Karte and Luftbild and turns either into a globe", async ({ page }) => {
+test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe", async ({ page }) => {
   const errors = await open(page, "mode=spots&lat=54&lon=10&z=7");
   const main = page.locator("main.swd-pm");
   // The ground choice is there on the spot map too, not only for the weather.
@@ -259,11 +277,13 @@ test("Ebenen switches Karte and Luftbild and turns either into a globe", async (
   // exactly as wide as the island.
   await page.getByRole("button", { name: "Ebenen" }).click();
   const ground = page.getByRole("group", { name: "Ebenen" });
-  await expect(ground.getByRole("button", { name: "Karte" })).toHaveAttribute("aria-pressed", "true");
+  await expect(ground.getByRole("button", { name: "Gelände" })).toHaveAttribute("aria-pressed", "true");
+  await expect(main).toHaveClass(/is-ground-terrain/);
+  await ground.getByRole("button", { name: "Karte" }).click();
   await expect(main).toHaveClass(/is-ground-map/);
   await expect.poll(async () => Math.round((await ground.boundingBox())!.width))
     .toBe(Math.round((await page.getByRole("toolbar", { name: "Kartensteuerung" }).boundingBox())!.width));
-  await ground.getByRole("button", { name: "Luftbild" }).click();
+  await ground.getByRole("button", { name: "Satellit" }).click();
   await expect(main).toHaveClass(/is-ground-satellite/);
   await expect(ground).toContainText("Esri");
   await page.getByRole("checkbox", { name: "Globus" }).check({ force: true });
