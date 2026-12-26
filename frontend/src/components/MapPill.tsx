@@ -6,7 +6,8 @@ import { t } from "i18next";
 
 /**
  * The floating "Karte" pill, bottom-centre, that opens the one weather map from
- * the landing (once the hero search has docked) and the results page. The
+ * the results page and the region page (the landing has its own drop-in
+ * variant since 2026-12-25, LandingMapPill). The
  * spot Daten tab carries a header link instead (2026-12-05). One component instead
  * of three hand-copied links, so the fixes below hold everywhere:
  *

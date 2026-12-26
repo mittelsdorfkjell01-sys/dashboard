@@ -51,17 +51,28 @@ export default function SearchBar({
           {/* The bar is the panel folded shut: "Jetzt suchen" and the bare
               lupe in the bar's own ink (white on the dark bar, ink on the
               light one). Since 2026-12-24 as before the pill: 56px tall, the
-              content width, 12px corners, no disc behind the lupe. */}
+              content width, 12px corners, no disc behind the lupe. The glass
+              is its own layer and the header pill's word waits, hidden, at the
+              label's place: the scroll morph into the header (lib/searchMorph)
+              fades between the two. */}
           <button
             ref={triggerRef}
             type="button"
             onClick={() => show()}
             onPointerEnter={warm}
             onFocus={warm}
-            className="hero-glass flex h-14 w-full items-center gap-3 rounded-search pl-[1.375rem] pr-4 text-left"
+            className="relative isolate flex h-14 w-full items-center gap-3 rounded-search pl-[1.375rem] pr-4 text-left"
           >
+            <span aria-hidden data-morph-chrome className="hero-glass pointer-events-none absolute inset-0 -z-10 rounded-[inherit]" />
             <span data-fold-label className="hero-glass-hint flex-1 truncate text-body">
               {t("search.searchNow")}
+            </span>
+            <span
+              aria-hidden
+              data-morph-end-label
+              className="hero-glass-lupe pointer-events-none absolute left-[1.375rem] top-1/2 -mt-2.5 whitespace-nowrap text-ui font-medium leading-5 opacity-0"
+            >
+              {t("search.searchVerb")}
             </span>
             <span className="hero-glass-lupe grid h-8 w-8 shrink-0 place-items-center">
               <SearchIcon className="text-lead" />
