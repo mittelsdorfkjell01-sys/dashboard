@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
 import "../lib/imageryProtocol";
+import { followImageryZoom, type ImageryZoom } from "../lib/imageryZoom";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useRegions, useSpotForecast, useSpots } from "../lib/hooks";
@@ -757,6 +758,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }, [map]);
 
 
+  // Satellit zooms only as deep as Esri has pictures where the map looks.
+  const imageryZoomRef = useRef<ImageryZoom | null>(null);
+  useEffect(() => {
+    if (!map) return;
+    const follow = followImageryZoom(map, { maxZoom: MAX_ZOOM, active: () => viewRef.current.ground === "satellite" });
+    imageryZoomRef.current = follow;
+    return () => { follow.dispose(); imageryZoomRef.current = null; };
+  }, [map]);
+
   // Karte / Luftbild and the globe: the map and its water mask take the new
   // style (the projection lives in it); weather layers, coastline and spots
   // go back in on its style.load. The globe flies out to the whole earth;
@@ -770,6 +780,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     spotStateRef.current = { ...spotStateRef.current, ink: inkFor(next.ground, themeRef.current) };
     map.setStyle(groundStyle(next, themeRef.current), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
+    imageryZoomRef.current?.refresh();
     if (next.globe === previous.globe) return;
     const duration = reducedMotion() ? 0 : 1600;
     const floor = next.globe ? 0.6 : 1.5;

@@ -140,9 +140,9 @@ test("results switch between the tiles and the region view with wind months", as
   const tabs = page.getByRole("tablist", { name: "Ergebnis-Ansicht" });
   await expect(tabs.getByRole("tab", { name: "Übersicht" })).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("link", { name: /Laboe/ }).first()).toBeVisible();
-  // "Direkte Treffer" is the breadcrumb's last step, not a heading over the tiles.
-  await expect(page.getByRole("heading", { level: 1, name: "Direkte Treffer" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "Direkte Treffer" })).toHaveCount(0);
+  // "Treffer" is the breadcrumb's last step, not a heading over the tiles.
+  await expect(page.getByRole("heading", { level: 1, name: "Treffer", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Treffer", exact: true })).toHaveCount(0);
 
   await tabs.getByRole("tab", { name: "Nach Region" }).click();
   await expect(page).toHaveURL(/view=regionen/);
@@ -173,4 +173,72 @@ test("results switch between the tiles and the region view with wind months", as
   await tabs.getByRole("tab", { name: "Übersicht" }).click();
   await expect(page).not.toHaveURL(/view=regionen/);
   await expect(page.getByRole("link", { name: /Laboe/ }).first()).toBeVisible();
+});
+
+/** Six spots around Laboe, `distance_m` from the searched point/spot. */
+const neighbourhood = [
+  { id: "s1", slug: "laboe", name: "Laboe", distance_m: 0, location: { lat: 54.41, lon: 10.22 } },
+  { id: "s2", slug: "stein", name: "Stein", distance_m: 4000, location: { lat: 54.42, lon: 10.27 } },
+  { id: "s3", slug: "schilksee", name: "Schilksee", distance_m: 9000, location: { lat: 54.43, lon: 10.17 } },
+  { id: "s4", slug: "heidkate", name: "Heidkate", distance_m: 7000, location: { lat: 54.44, lon: 10.32 } },
+  { id: "s5", slug: "falckenstein", name: "Falckenstein", distance_m: 6000, location: { lat: 54.40, lon: 10.19 } },
+  { id: "s6", slug: "kalifornien", name: "Kalifornien", distance_m: 12000, location: { lat: 54.43, lon: 10.38 } },
+].map((s) => ({ ...s, sports: ["windsurf"] }));
+
+async function mockNeighbourhood(page: Page, search: object) {
+  const cat = neighbourhood.map((s) => ({ ...catalogueSpot, id: s.id, slug: s.slug, name: s.name, location: s.location }));
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/(?:spots|regions|live|recommendations)(?:\/|\?|$)/, (route) => {
+    const path = new URL(route.request().url()).pathname;
+    if (path === "/spots/version") return route.fulfill({ json: { version: "test", origins_mixed: false } });
+    if (path === "/spots/landing") return route.fulfill({ json: { spots: [], total: 0, version: "test" } });
+    if (path === "/spots") return route.fulfill({ json: cat });
+    if (/^\/spots\/s\d\/similar$/.test(path)) {
+      return route.fulfill({ json: { results: [{ id: "s9", name: "Wulfen", sports: ["windsurf"], region: "Fehmarn" }] } });
+    }
+    return route.fulfill({ json: [] });
+  });
+  await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/search/, (route) => route.fulfill({ json: search }));
+}
+
+test("a direct hit leads alone, zooms the map in and the neighbourhood moves to Weitere Spots", async ({ page }) => {
+  await mockNeighbourhood(page, {
+    resolved: "entities",
+    regionen: [],
+    spots: neighbourhood.map((s, i) => (i === 0 ? { ...s, direct_hit: true } : s)),
+    treffer: neighbourhood.length,
+  });
+  await page.goto("/search?q=Laboe");
+
+  const matches = page.getByRole("region", { name: "Treffer", exact: true });
+  await expect(matches.getByRole("link", { name: /Laboe/ })).toBeVisible();
+  await expect(matches.getByRole("link")).toHaveCount(1);
+  // The breadcrumb names the row; no big heading but "Weitere Spots".
+  await expect(page.getByRole("heading", { level: 1, name: "Treffer", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2 }).filter({ hasText: /Treffer|Topspots|Auf der Karte|Die Spots/ })).toHaveCount(0);
+  const more = page.getByRole("region", { name: "Weitere Spots" });
+  // Nearest first, then the comparable profile.
+  await expect(more.getByRole("link")).toHaveText([/Stein/, /Falckenstein/, /Heidkate/, /Schilksee/, /Kalifornien/, /Wulfen/]);
+  // The map stands right on the spot.
+  await expect(page.locator('a[href^="/map?"]')).toHaveAttribute("href", /lat=54\.41000&lon=10\.22000&z=15\.00$/);
+  if (process.env.RESULTS_SHOTS) {
+    await page.waitForTimeout(1500);
+    await page.screenshot({ path: `${process.env.RESULTS_SHOTS}/direct-hit-${test.info().project.name}.png`, fullPage: true });
+  }
+});
+
+test("a place search leads with the four nearest spots", async ({ page }) => {
+  await mockNeighbourhood(page, {
+    resolved: "point",
+    regionen: [],
+    // Server order is by score, not distance.
+    spots: [...neighbourhood].reverse(),
+    treffer: neighbourhood.length,
+    geocode: { type: "point", name: "Kiel" },
+  });
+  await page.goto("/search?q=Kiel");
+
+  const matches = page.getByRole("region", { name: "Treffer", exact: true });
+  await expect(matches.getByRole("link")).toHaveText([/Laboe/, /Stein/, /Falckenstein/, /Heidkate/]);
+  const more = page.getByRole("region", { name: "Weitere Spots" });
+  await expect(more.getByRole("link")).toHaveText([/Schilksee/, /Kalifornien/, /Wulfen/]);
 });
