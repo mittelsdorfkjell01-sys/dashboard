@@ -61,15 +61,15 @@ export default function DayDirectionRose({ hours, className = "" }: { hours: Nor
   const step = (R - 4) / maxCount;
   return (
     <svg viewBox={`0 0 ${ROSE} ${ROSE}`} className={className} role="img" aria-label={t("data.dayRoseAria")}>
-      <circle cx={C} cy={C} r={R} fill="none" stroke="var(--sw-line)" />
-      <circle cx={C} cy={C} r={R / 2} fill="none" stroke="var(--sw-line)" strokeDasharray="2 4" />
+      <circle cx={C} cy={C} r={R} fill="none" stroke="var(--sw-rose-ring)" />
+      <circle cx={C} cy={C} r={R / 2} fill="none" stroke="var(--sw-rose-ring)" strokeDasharray="2 4" />
       {sectors.map((winds, i) =>
         [...winds].sort((a, b) => a - b).map((wind, k) => (
           <path
             key={`${i}-${k}`}
             d={petal(k * step, (k + 1) * step, i * SECTOR_DEG - SECTOR_DEG * 0.4, i * SECTOR_DEG + SECTOR_DEG * 0.4)}
             fill={windColor(wind)}
-            stroke="var(--sw-tile, var(--sw-page))"
+            stroke="var(--sw-page)"
             strokeWidth={1}
           />
         )),
@@ -77,7 +77,7 @@ export default function DayDirectionRose({ hours, className = "" }: { hours: Nor
       {([[0, "spot.rose.north"], [90, "spot.rose.east"], [180, "spot.rose.south"], [270, "spot.rose.west"]] as const).map(([deg, key]) => {
         const [x, y] = polar(R + 13, deg);
         return (
-          <text key={deg} x={x} y={y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--sw-muted)">
+          <text key={deg} x={x} y={y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill="var(--sw-rose-label)">
             {t(key)}
           </text>
         );

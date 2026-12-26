@@ -51,9 +51,10 @@ const RIM_CLASS: Record<RoseBarKind, string> = {
  * pale wind bars readable on pale water — in light mode only: on the dark
  * page the same veil turned the sand ground into a dark khaki (2026-12-20).
  *
- * Since 2026-12-20 the desktop tile is exactly the rose: a square as large
- * as the column's leftover height allows (measured), centred, no map
- * running on beside it.
+ * Since 2026-12-26 the tile is a fixed 3:2 map at zoom 16 on phones and
+ * desktop; only the rose on it swipes between "Jetzt" and "Tagesverlauf",
+ * so both pages stand on the spot. Desktop sizes it to the column's leftover
+ * height (measured).
  *
  * Renders nothing without a wind reading: an empty rose would claim calm.
  */
@@ -78,7 +79,7 @@ export default function SpotRoseTile({
   const units = useOptionalUnits();
   const reading = useMemo(() => roseReading(hours), [hours]);
   const day = useMemo(() => dayDirections(dayHours).summary, [dayHours]);
-  const frameRef = useRef<HTMLSpanElement>(null);
+  const frameRef = useRef<HTMLDivElement>(null);
   const scrollerRef = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState(0);
   const [showMap, setShowMap] = useState(false);
@@ -130,90 +131,88 @@ export default function SpotRoseTile({
 
   return (
     <div ref={fillRef} className={`relative min-w-0 ${className}`}>
-      {/* Desktop fill: the square (with its legend) hangs absolutely in the
+      {/* Desktop fill: the tile (with its legend) hangs absolutely in the
           slot, so its own size never feeds back into the column's height. */}
       <div
         ref={squareRef}
         className={`min-w-0 ${fill ? "lg:absolute lg:inset-x-0 lg:top-0 lg:mx-auto" : ""}`}
         style={fill && side ? { width: side } : undefined}
       >
-      <div className="relative">
-      <div
-        ref={scrollerRef}
-        onScroll={(event) => {
-          const el = event.currentTarget;
-          const next = el.clientWidth ? Math.round(el.scrollLeft / el.clientWidth) : 0;
-          if (next !== page) setPage(next);
-        }}
-        className={`flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
-      >
-        <Link
-          to={mapHref}
-          aria-label={`${roseSummary(reading, units.wind, units.wave, t)} – ${t("spot.rose.openMap")}`}
-          className={`group block h-full w-full min-w-0 shrink-0 snap-start rounded-card ${linkFocus}`}
+      {/* One fixed 3:2 map (2026-12-26): only the rose on it swipes — "Jetzt"
+          and "Tagesverlauf" both stand on the spot's map. */}
+      <div ref={frameRef} data-map-theme={mapTheme} className="swd-rose-map swd-rose-frame relative aspect-[3/2] w-full overflow-hidden rounded-card bg-tile">
+        {showMap && (
+          <Suspense fallback={null}>
+            <RoseMapGround lat={lat} lng={lng} />
+          </Suspense>
+        )}
+        {mapTheme === "light" && <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40" />}
+        <div
+          ref={scrollerRef}
+          onScroll={(event) => {
+            const el = event.currentTarget;
+            const next = el.clientWidth ? Math.round(el.scrollLeft / el.clientWidth) : 0;
+            if (next !== page) setPage(next);
+          }}
+          className="absolute inset-0 flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          <span ref={frameRef} data-map-theme={mapTheme} className="swd-rose-map swd-rose-frame relative block aspect-square w-full overflow-hidden rounded-card bg-tile">
-          {showMap && (
-            <Suspense fallback={null}>
-              <RoseMapGround lat={lat} lng={lng} />
-            </Suspense>
-          )}
-          {mapTheme === "light" && <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40" />}
-          <svg
-            aria-hidden
-            viewBox={`0 0 ${ROSE_SIZE} ${ROSE_SIZE}`}
-            className="absolute inset-0 h-full w-full"
-          >
-            <g fill="none" className="stroke-[var(--sw-rose-ring)]" strokeWidth={1}>
-              {ROSE_RINGS_KN.map((kn) => <circle key={kn} cx={ROSE_CENTER} cy={ROSE_CENTER} r={ringRadius(kn)} />)}
-              <line x1={ROSE_CENTER} y1={30} x2={ROSE_CENTER} y2={ROSE_SIZE - 30} />
-              <line x1={30} y1={ROSE_CENTER} x2={ROSE_SIZE - 30} y2={ROSE_CENTER} />
-            </g>
-            {bars.map((bar, index) => <path key={`${bar.kind}-${index}`} d={bar.d} className={BAR_CLASS[bar.kind]} />)}
-            <g fill="none" strokeWidth={4} strokeLinecap="butt">
-              {bars.map((bar, index) => <path key={`rim-${bar.kind}-${index}`} d={bar.rim} className={RIM_CLASS[bar.kind]} />)}
-            </g>
-            <g className="fill-[var(--sw-rose-label)] font-figures" fontSize={10}>
-              {ROSE_RINGS_KN.map((kn) => (
-                <text key={kn} x={ROSE_CENTER + ringRadius(kn) - 14} y={ROSE_CENTER - 4}>{windValue(kn, units.wind)}</text>
-              ))}
-            </g>
-            <g className="fill-[var(--sw-rose-label)]" fontSize={11} fontWeight={700} textAnchor="middle">
-              {compass.map((c) => <text key={c.label} x={c.x} y={c.y}>{c.label}</text>)}
-            </g>
-          <circle cx={ROSE_CENTER} cy={ROSE_CENTER} r={6} className="fill-[var(--sw-page)] stroke-[var(--sw-rose-wave)]" strokeWidth={3} />
-          </svg>
-          {pages > 1 && <PageName>{t("spot.rose.pageNow")}</PageName>}
-          <CornerArrow className="absolute right-3.5 top-3.5" />
-        </span>
-        </Link>
-        {hasDay && (
           <Link
             to={mapHref}
-            aria-label={`${t("spot.rose.dayTitle")}: ${t("spot.rose.dayMain", { count: day.count, total: day.total, direction: day.direction })} – ${t("spot.rose.openMap")}`}
-            className={`group relative flex w-full min-w-0 shrink-0 snap-start flex-col rounded-card bg-tile px-10 pb-4 pt-10 ${linkFocus}`}
+            aria-label={`${roseSummary(reading, units.wind, units.wave, t)} – ${t("spot.rose.openMap")}`}
+            className={`group flex h-full w-full min-w-0 shrink-0 snap-start items-center justify-center rounded-card ${linkFocus}`}
           >
-            <PageName>{t("spot.rose.pageDay")}</PageName>
-            <CornerArrow className="absolute right-3.5 top-3.5" />
-            <span className="flex min-h-0 flex-1 items-center justify-center">
-              <DayDirectionRose hours={dayHours} className="h-full max-h-[22rem] w-full max-w-[22rem]" />
-            </span>
+            <svg
+              aria-hidden
+              viewBox={`0 0 ${ROSE_SIZE} ${ROSE_SIZE}`}
+              className="aspect-square h-full w-auto"
+            >
+              <g fill="none" className="stroke-[var(--sw-rose-ring)]" strokeWidth={1}>
+                {ROSE_RINGS_KN.map((kn) => <circle key={kn} cx={ROSE_CENTER} cy={ROSE_CENTER} r={ringRadius(kn)} />)}
+                <line x1={ROSE_CENTER} y1={30} x2={ROSE_CENTER} y2={ROSE_SIZE - 30} />
+                <line x1={30} y1={ROSE_CENTER} x2={ROSE_SIZE - 30} y2={ROSE_CENTER} />
+              </g>
+              {bars.map((bar, index) => <path key={`${bar.kind}-${index}`} d={bar.d} className={BAR_CLASS[bar.kind]} />)}
+              <g fill="none" strokeWidth={4} strokeLinecap="butt">
+                {bars.map((bar, index) => <path key={`rim-${bar.kind}-${index}`} d={bar.rim} className={RIM_CLASS[bar.kind]} />)}
+              </g>
+              <g className="fill-[var(--sw-rose-label)] font-figures" fontSize={10}>
+                {ROSE_RINGS_KN.map((kn) => (
+                  <text key={kn} x={ROSE_CENTER + ringRadius(kn) - 14} y={ROSE_CENTER - 4}>{windValue(kn, units.wind)}</text>
+                ))}
+              </g>
+              <g className="fill-[var(--sw-rose-label)]" fontSize={11} fontWeight={700} textAnchor="middle">
+                {compass.map((c) => <text key={c.label} x={c.x} y={c.y}>{c.label}</text>)}
+              </g>
+              <circle cx={ROSE_CENTER} cy={ROSE_CENTER} r={6} className="fill-[var(--sw-page)] stroke-[var(--sw-rose-wave)]" strokeWidth={3} />
+            </svg>
           </Link>
+          {hasDay && (
+            <Link
+              to={mapHref}
+              aria-label={`${t("spot.rose.dayTitle")}: ${t("spot.rose.dayMain", { count: day.count, total: day.total, direction: day.direction })} – ${t("spot.rose.openMap")}`}
+              className={`group flex h-full w-full min-w-0 shrink-0 snap-start items-center justify-center rounded-card py-[6%] ${linkFocus}`}
+            >
+              <DayDirectionRose hours={dayHours} className="aspect-square h-full w-auto" />
+            </Link>
+          )}
+        </div>
+        {/* Name and ↗ stay put while the rose swipes; taps fall through to
+            the page's link under them. */}
+        {pages > 1 && <PageName>{t(page === 0 ? "spot.rose.pageNow" : "spot.rose.pageDay")}</PageName>}
+        <CornerArrow className="pointer-events-none absolute right-3.5 top-3.5" />
+        {/* Bare chevrons on the tile's edges (siblings of the links, never
+            inside them): the one that leads somewhere shows. Just under the
+            rose's east–west axis, so they never sit on the E or W. */}
+        {pages > 1 && page === 0 && (
+          <button type="button" onClick={() => goTo(1)} aria-label={t("spot.rose.toDay")} className={`${chevron} right-0`}>
+            <ChevronRightIcon width={22} height={22} aria-hidden />
+          </button>
         )}
-      </div>
-      {/* Bare chevrons on the tile's edges (siblings of the links, never
-          inside them): the one that leads somewhere shows. Just under the
-          rose's east–west axis, so they never sit on the E or W. */}
-      {pages > 1 && page === 0 && (
-        <button type="button" onClick={() => goTo(1)} aria-label={t("spot.rose.toDay")} data-map-theme={mapTheme} className={`swd-rose-map swd-rose-frame ${chevron} right-0`}>
-          <ChevronRightIcon width={22} height={22} aria-hidden />
-        </button>
-      )}
-      {pages > 1 && page === 1 && (
-        <button type="button" onClick={() => goTo(0)} aria-label={t("spot.rose.toNow")} className={`${chevron} left-0`}>
-          <ChevronLeftIcon width={22} height={22} aria-hidden />
-        </button>
-      )}
+        {pages > 1 && page === 1 && (
+          <button type="button" onClick={() => goTo(0)} aria-label={t("spot.rose.toNow")} className={`${chevron} left-0`}>
+            <ChevronLeftIcon width={22} height={22} aria-hidden />
+          </button>
+        )}
       </div>
       <div className="mt-2 flex shrink-0 items-center gap-3">
         {page === 0 ? (
@@ -234,8 +233,8 @@ export default function SpotRoseTile({
 }
 
 /**
- * Desktop fill (2026-12-20): the square's side is the slot's width or its
- * height less the legend under the square, whichever is smaller. Measured,
+ * Desktop fill (2026-12-20, 3:2 since 2026-12-26): the tile's width is the
+ * slot's width or 1.5 × its height less the legend, whichever is smaller. Measured,
  * because CSS container units read 0 for this flex slot. Below `lg` the tile
  * stays a full-width square (no side).
  */
@@ -258,7 +257,7 @@ function useFillSide(
       // Everything in the square box below the tile itself is the legend.
       const tile = square.firstElementChild as HTMLElement | null;
       const legend = square.offsetHeight - (tile?.offsetHeight ?? 0);
-      const next = Math.floor(Math.min(slot.clientWidth, slot.clientHeight - legend));
+      const next = Math.floor(Math.min(slot.clientWidth, (slot.clientHeight - legend) * 1.5));
       setSide(next > 0 ? next : undefined);
     };
     measure();
@@ -276,7 +275,7 @@ function useFillSide(
 /** The page's name, top left in the tile, opposite the ↗. */
 function PageName({ children }: { children: string }) {
   return (
-    <span aria-hidden className="absolute left-3.5 top-3.5 text-micro font-medium uppercase leading-[18px] tracking-caps text-ink-soft">
+    <span aria-hidden className="pointer-events-none absolute left-3.5 top-3.5 text-micro font-medium uppercase leading-[18px] tracking-caps text-ink-soft">
       {children}
     </span>
   );

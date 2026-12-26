@@ -1083,12 +1083,14 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
 
   // The rose tile: one link to the weather map at the spot, its name the
   // reading in words; no figures on the rose itself (2026-12-19); a legend of
-  // wind, gusts and waves under it; the page's name top left.
+  // wind, gusts and waves under it; the page's name top left, fixed on the
+  // map while the rose swipes (2026-12-26).
   const rose = profile.getByRole("link", { name: /Wind jetzt 9 kn aus .*Böen 14 kn.*zur Karte/ });
   await expect(rose).toBeVisible();
   await expect(rose).toHaveAttribute("href", /^\/map/);
   await expect(rose.getByText("9 / 14", { exact: true })).toHaveCount(0);
-  await expect(rose.getByText("Jetzt", { exact: true })).toBeVisible();
+  await expect(profile.getByText("Jetzt", { exact: true })).toBeVisible();
+  const roseMap = profile.locator(".swd-rose-frame").first();
   await expect(profile.getByText("Böen", { exact: true })).toBeVisible();
   await expect(profile.getByText("Wellen", { exact: true })).toBeVisible();
   const roseBox = await rose.boundingBox();
@@ -1112,10 +1114,10 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   expect(roseBox!.y + roseBox!.height).toBeLessThanOrEqual(monthsBox!.y);
   expect(monthsBox!.y + monthsBox!.height).toBeLessThanOrEqual(tableBox!.y);
   // The profile column is as tall as the gallery: the facilities end on its
-  // lower edge, the rose takes the height left over as a square — the map
-  // only as large as the rose.
+  // lower edge, the rose's map takes the height left over as a 3:2 tile
+  // (2026-12-26).
   expect(Math.abs(tableBox!.y + tableBox!.height - galleryBottom)).toBeLessThanOrEqual(2);
-  expect(Math.abs(roseBox!.width - roseBox!.height)).toBeLessThanOrEqual(1);
+  expect(Math.abs(roseBox!.width / roseBox!.height - 1.5)).toBeLessThanOrEqual(0.02);
   expect(roseBox!.x + roseBox!.width).toBeLessThanOrEqual(monthsBox!.x + monthsBox!.width + 1);
   // The rose is never cut off: its frame ends inside the swipe track.
   const [roseFrame, roseTrack] = await Promise.all([
@@ -1137,12 +1139,19 @@ test("Sicherheit unter der Beschreibung, Aktionen unter den Sportarten, Profilsp
   // Two pages: a bare chevron on the tile's edge flips to today's directions;
   // that page also leads to the map, and the other chevron leads back.
   await expect(profile.getByRole("button", { name: "Zurück zu Jetzt" })).toHaveCount(0);
+  const mapBefore = await roseMap.boundingBox();
   await profile.getByRole("button", { name: "Zum Tagesverlauf" }).click();
-  await expect(profile.getByRole("img", { name: "Windrose des gewählten Tages" })).toBeInViewport();
+  const dayRose = profile.getByRole("img", { name: "Windrose des gewählten Tages" });
+  await expect(dayRose).toBeInViewport();
+  // Only the rose changes: the day rose stands on the same, unmoved map.
+  await expect.poll(async () => {
+    const [mapNow, dayBox] = await Promise.all([roseMap.boundingBox(), dayRose.boundingBox()]);
+    return Math.abs(mapNow!.x - mapBefore!.x) <= 1 && dayBox!.x >= mapNow!.x - 1 && dayBox!.x + dayBox!.width <= mapNow!.x + mapNow!.width + 1;
+  }).toBe(true);
   await expect(profile.getByText(/\d+ von \d+ Stunden aus /)).toBeVisible();
   const dayLink = profile.getByRole("link", { name: /Richtung über den Tag.*zur Karte/ });
   await expect(dayLink).toHaveAttribute("href", /^\/map/);
-  await expect(dayLink.getByText("Tagesverlauf", { exact: true })).toBeVisible();
+  await expect(profile.getByText("Tagesverlauf", { exact: true })).toBeVisible();
   await expect(profile.getByRole("button", { name: "Zum Tagesverlauf" })).toHaveCount(0);
   await profile.getByRole("button", { name: "Zurück zu Jetzt" }).click();
   await expect(rose).toBeInViewport();
