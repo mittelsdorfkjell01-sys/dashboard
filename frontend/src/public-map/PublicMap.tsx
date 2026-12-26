@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
 import "../lib/imageryProtocol";
+import { followImageryZoom, type ImageryZoom } from "../lib/imageryZoom";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useRegions, useSpotForecast, useSpots } from "../lib/hooks";
@@ -736,6 +737,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const placeOpenRef = useRef(placeOpen);
   placeOpenRef.current = placeOpen;
   const clearPlace = places.clear;
+  const dismissPlace = places.dismiss;
   useEffect(() => { if (selection) clearPlace(); }, [clearPlace, selection]);
   const selectedSpot = selection?.kind === "spot" ? spots.find((spot) => spot.id === selection.id) ?? null : null;
   const onSpotSelectRef = useRef(onSpotSelect);
@@ -792,6 +794,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }, [map]);
 
 
+  // Satellit zooms only as deep as Esri has pictures where the map looks.
+  const imageryZoomRef = useRef<ImageryZoom | null>(null);
+  useEffect(() => {
+    if (!map) return;
+    const follow = followImageryZoom(map, { maxZoom: MAX_ZOOM, active: () => viewRef.current.ground === "satellite" });
+    imageryZoomRef.current = follow;
+    return () => { follow.dispose(); imageryZoomRef.current = null; };
+  }, [map]);
+
   // Karte / Luftbild and the globe: the map and its water mask take the new
   // style (the projection lives in it); weather layers, coastline and spots
   // go back in on its style.load. The globe flies out to the whole earth;
@@ -805,6 +816,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     spotStateRef.current = { ...spotStateRef.current, ink: inkFor(next.ground, themeRef.current) };
     map.setStyle(groundStyle(next, themeRef.current), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
+    imageryZoomRef.current?.refresh();
     if (next.globe === previous.globe) return;
     const duration = reducedMotion() ? 0 : 1600;
     const floor = next.globe ? 0.6 : 1.5;
@@ -950,7 +962,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const onClick = (event: maplibregl.MapMouseEvent) => {
       setLayersOpen(false);
       // An open place card closes first, as on the spot page's map.
-      if (placeOpenRef.current) { clearPlace(); return; }
+      if (placeOpenRef.current) { dismissPlace(); return; }
       // A tap on a drawn spot or group (2026-12-03: layers, no buttons).
       const mark = spotMarkAt(map, event.point);
       if (mark?.kind === "cluster") { void zoomToCluster(mark); return; }
@@ -974,7 +986,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     };
     map.on("mousemove", onHover);
     return () => { map.off("click", onClick); map.off("mousemove", onHover); cancelAnimationFrame(frame); };
-  }, [map, selection, mode, spots, selectSpot, zoomToCluster, clearPlace]);
+  }, [map, selection, mode, spots, selectSpot, zoomToCluster, dismissPlace]);
 
   // --- the selected place's forecast (wind/waves) ----------------------------------
   const weatherMode = mode !== "spots";
