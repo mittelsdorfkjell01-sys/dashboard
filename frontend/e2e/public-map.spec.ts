@@ -518,3 +518,42 @@ test("Ebenen shows the places around the spots in view and opens their cards", a
   await expect(pins).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+/** The colour at a viewport point, read from a screenshot in the page. */
+async function colourAt(page: Page, x: number, y: number): Promise<[number, number, number]> {
+  const png = (await page.screenshot({ clip: { x: x - 1, y: y - 1, width: 3, height: 3 } })).toString("base64");
+  return page.evaluate(async (data) => {
+    const bitmap = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const context = canvas.getContext("2d")!;
+    context.drawImage(bitmap, 0, 0);
+    const [r, g, b] = context.getImageData(Math.floor(bitmap.width / 2), Math.floor(bitmap.height / 2), 1, 1).data;
+    return [r, g, b] as [number, number, number];
+  }, png);
+}
+
+// 2026-12-26: while the map's field is not public, the spot colours come
+// from the spots' point forecasts (/spots/live), not from the field.
+test("without a public field the spot dots take the point forecast's wind colour", async ({ page }) => {
+  const asked: string[] = [];
+  await mockBackend(page);
+  await page.route(/\/spots\/live\?/, (route) => {
+    const ids = new URL(route.request().url()).searchParams.get("ids")!.split(",");
+    asked.push(...ids);
+    return route.fulfill({ json: ids.map((id) => ({ spot_id: id, model: "icon-eu", time: null, current: { wind: 20, gust: 26, dir: 250, air: 15, sst: 12, swell: 1, period: 8, swell_dir: 270 } })) });
+  });
+  await page.goto("/map?mode=spots&lat=54&lon=10&z=9");
+  await expect(page.locator(".swd-pm-ground[data-map-ready]")).toHaveCount(1);
+  await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Spot A" })).toHaveCount(1, SPOTS_DRAWN);
+  await expect.poll(() => asked).toContain("00000000-0000-4000-8000-000000000001");
+  const box = (await page.locator(".swd-pm-ground").boundingBox())!;
+  // The dot's core, no longer the ink (#1A1F24) of a spot without a value.
+  await expect.poll(async () => {
+    const [r, g, b] = await colourAt(page, box.x + box.width / 2, box.y + box.height / 2);
+    return Math.abs(r - 0x1a) + Math.abs(g - 0x1f) + Math.abs(b - 0x24) > 60;
+  }, SPOTS_DRAWN).toBe(true);
+  // The full-screen map keeps no scrollbar gutter (Firefox drew it as a
+  // grey strip on the right), and gives it back when it closes.
+  await expect(page.locator("html")).toHaveCSS("scrollbar-gutter", "auto");
+  await shot(page, "live-tones");
+});
