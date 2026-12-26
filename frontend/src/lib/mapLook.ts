@@ -84,8 +84,6 @@ const TERRAIN: Record<MapTheme, TerrainPalette> = {
 
 const SATELLITE = {
   ground: "#1E2A33",
-  /** The sea a touch lighter over the imagery (2026-12-25). */
-  seaLift: "#78B4EA",
   road: "rgba(255,255,255,0.55)",
   motorway: "rgba(250,212,107,0.85)",
   border: "rgba(255,255,255,0.6)",
@@ -211,7 +209,6 @@ function satelliteParts(): GroundParts {
     layers: [
       { id: "land", type: "background", paint: { "background-color": s.ground } },
       { id: "imagery", type: "raster", source: "imagery", paint: { "raster-brightness-min": 0.04, "raster-contrast": 0.08, "raster-saturation": 0.1 } },
-      { id: "sea-lift", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": s.seaLift, "fill-opacity": 0.5 } },
       { id: "road", type: "line", source: BASE, "source-layer": "transportation", minzoom: 10, filter: classIn("trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": s.road, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 9, 0.5, 17, 5] } },
       { id: "road-minor", type: "line", source: BASE, "source-layer": "transportation", minzoom: 12, filter: classIn("tertiary", "minor"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": s.road, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12, 0.5, 17, 4] } },
       { id: "road-motorway", type: "line", source: BASE, "source-layer": "transportation", minzoom: 7, filter: classIn("motorway"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": s.motorway, "line-width": width(0.8, 7) } },

@@ -39,7 +39,7 @@ export class ClusterBloom {
     const from = this.map.project(ghost.lngLat);
     const stagger = marks.length > 1 ? Math.min(40, SPREAD_MS / (marks.length - 1)) : 0;
     const travels = marks.map((mark, index) => {
-      const { canvas, size } = markCanvas(mark.kind === "cluster" ? { kind: "cluster", count: mark.count } : { kind: "spot", spotKind: mark.spotKind });
+      const { canvas, size } = markCanvas(mark.kind === "cluster" ? { kind: "cluster", count: mark.count } : { kind: "spot", spotKind: mark.spotKind, tone: mark.tone });
       const element = this.mount(canvas, size);
       const to = this.map.project(mark.lngLat);
       element.style.transform = `translate(${to.x - size / 2}px, ${to.y - size / 2}px)`;

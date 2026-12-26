@@ -239,6 +239,14 @@ Die Palette basiert auf warmen Off-Whites und braun getoenten Inks im Light Mode
 
 **The Explain-Elsewhere Rule.** Jede Form von Erklaerung — Legende, Methodenhinweis, Farbschluessel, Quellen- oder Einschraenkungssatz, „So liest du …“ — steht auf **Daten & Fragen** (`/fragen`), nie auf der Seite selbst. Wo es zu einem Element eine Erklaerung gibt, steht dort nur ein runder Knopf mit Ausrufezeichen (`components/ExplainLink.tsx`: Tinte auf der neutralen Scheibe `--sw-disc`, 44px Tippflaeche), der direkt zur passenden Antwort auf `/fragen#<anker>` fuehrt; die Anker stehen in `lib/infoSections.ts` und sind oeffentliche URLs. Das Ausrufezeichen ist hier nie rot: Rot bleibt allein dem Sicherheitshinweis vorbehalten. Gilt fuer jede neue und jede ueberarbeitete Oberflaeche (seit 2026-12-19; erster Fall: die Farbtiefe-Legende unter „Nach Region“ in der Suche, jetzt `#windmonate-suche`). Ausgenommen sind Achsenbeschriftungen, Einheiten und Quellenzeilen, die rechtlich oder lizenzbedingt am Inhalt stehen muessen.
 
+**The Spot Mark Rule.** (seit 2026-12-26, Nutzerentscheidung) Auf der oeffentlichen Karte (`/map`, `public-map/spotImages.ts`) ist ein Spot ein Punkt mit **weissem Ring**, innen eine Farbe, die einen Wert traegt — nie Deko:
+
+- **Spots und Wind:** der Kern hat die Windfarbe der Website (`lib/windScale.ts`, `WIND_BINS`: grau bei wenig Wind, blau, gruen, gelb, orange) fuer den Wind am Spot zur eingestellten Stunde, gelesen aus dem Windfeld der Karte. Ohne Wert bleibt der Kern Tinte wie vorher.
+- **Wellen (nur im Modus „Wellen“):** der Kern ordnet die See am Spot grob ein, in fuenf festen Stufen von Rot ueber Gelb nach Gruen (`public-map/waveTone.ts`). Mass ist die Wellenleistung P = 0,49 · H² · T in kW/m (H = signifikante Hoehe, T = Periode, aus dem Wellenfeld): unter 1 rot, 1–3 orange, 3–6 gelb, 6–12 hellgruen, ab 12 gruen. Das ist **keine Entscheidung** und keine Spot-Bewertung: Spot-Eigenschaften (Ausrichtung, Grund, Gezeiten) fliessen nicht ein, nichts wird ausgegraut oder versteckt, es gibt kein „gut fuer dich“.
+- **Gruppen:** weisse Scheibe mit feinem Innenring (Doppelkreis) und grosser Zahl, ohne Farbe.
+
+Das ist die einzige Ausnahme von Produktentscheidung E1 („kein Ampelsystem“, `docs/concepts/differenzierung-8-punkte.md`); ueberall sonst gilt E1 unveraendert. Vorher (bis 2026-12-26) waren alle Punkte Tinte mit weissem Ring und die Karte zeigte keine Einordnung. Die Erklaerung der Stufen gehoert nach der Explain-Elsewhere-Regel auf Daten & Fragen.
+
 **The Photo Contrast Rule.** Inhalte auf Bildern verwenden ausschliesslich `on-photo` und `on-photo-muted` sowie einen lokal begrenzten Scrim, wenn der Bildkontrast nicht reicht.
 
 ## Typography

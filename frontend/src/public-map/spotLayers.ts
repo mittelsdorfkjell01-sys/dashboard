@@ -1,6 +1,7 @@
 import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap, PointLike } from "maplibre-gl";
 import type { Spot } from "../lib/types";
 import { clusterSize } from "./spotImages";
+import { NO_TONE } from "./spotTones";
 
 /**
  * The spots as MapLibre layers (2026-12-03), above the colour field and
@@ -51,6 +52,8 @@ export interface SpotLayerState {
   ink: "dark" | "light";
   /** Spots of a blooming group, drawn by the overlay instead. */
   held?: ReadonlySet<string> | null;
+  /** Core colour per spot id (spotTones.ts); missing = the ink core. */
+  tones?: ReadonlyMap<string, string> | null;
 }
 
 function kindOf(spot: Spot, originsMixed: boolean): SpotKind {
@@ -62,7 +65,7 @@ function collection(state: SpotLayerState): GeoJSON.FeatureCollection<GeoJSON.Po
   return {
     type: "FeatureCollection",
     features: state.spots.flatMap((spot) => spot.coords
-      ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [spot.coords[1], spot.coords[0]] }, properties: { spotId: spot.id, kind: kindOf(spot, state.originsMixed), held: state.held?.has(spot.id) ? 1 : 0 } }]
+      ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [spot.coords[1], spot.coords[0]] }, properties: { spotId: spot.id, kind: kindOf(spot, state.originsMixed), held: state.held?.has(spot.id) ? 1 : 0, tone: (state.tones?.get(spot.id) ?? NO_TONE).replace("#", "") } }]
       : []),
   };
 }
@@ -101,7 +104,7 @@ function layers(state: SpotLayerState): LayerSpecification[] {
       // visible gap is the same ~11 px under every dot.
       layout: {
         visibility: state.spotsMode ? "visible" : "none", "icon-image": nameImage, "icon-anchor": "top", "icon-padding": 1,
-        "icon-offset": ["match", ["get", "kind"], "editorial", ["literal", [0, 18]], "community", ["literal", [0, 15]], ["literal", [0, 17]]],
+        "icon-offset": ["match", ["get", "kind"], "editorial", ["literal", [0, 19]], "community", ["literal", [0, 17]], ["literal", [0, 18]]],
       },
       paint: { "icon-opacity": 1, "icon-opacity-transition": { duration: 200, delay: 0 } },
     },
@@ -112,7 +115,7 @@ function layers(state: SpotLayerState): LayerSpecification[] {
     {
       id: SPOT_LAYER.dot, type: "symbol", source: SOURCE,
       filter: singleFilter(state),
-      layout: { ...mark, "icon-image": ["match", ["get", "kind"], "editorial", "swd-dot-editorial", "community", "swd-dot-community", "swd-dot"] },
+      layout: { ...mark, "icon-image": ["concat", "swd-dot:", ["get", "kind"], ":", ["get", "tone"]] },
     },
     {
       id: SPOT_LAYER.selected, type: "symbol", source: SELECTED_SOURCE,
@@ -249,7 +252,7 @@ export function whenSpotsDrawn(map: MapLibreMap, spotIds: ReadonlySet<string>, t
 }
 
 export type HeldMark =
-  | { kind: "spot"; spotKind: SpotKind; lngLat: [number, number] }
+  | { kind: "spot"; spotKind: SpotKind; tone?: string; lngLat: [number, number] }
   | { kind: "cluster"; count: number; lngLat: [number, number] };
 
 /** What the held spots will be at the current zoom — single dots and the
@@ -267,7 +270,7 @@ export function heldMarks(map: MapLibreMap): HeldMark[] {
     seen.add(key);
     marks.push(props.cluster
       ? { kind: "cluster", count: Number(props.point_count), lngLat }
-      : { kind: "spot", spotKind: (props.kind as SpotKind) ?? "plain", lngLat });
+      : { kind: "spot", spotKind: (props.kind as SpotKind) ?? "plain", tone: typeof props.tone === "string" ? `#${props.tone}` : undefined, lngLat });
   }
   return marks;
 }

@@ -167,23 +167,64 @@
   top: max(var(--pm-top), env(safe-area-inset-top, 0px));
   left: max(var(--pm-edge), env(safe-area-inset-left, 0px));
 }
+/* The search (MapSearch, 2026-12-26): a row across the top between the two
+   edges; folded, its disc sits at the right end and mirrors the back disc.
+   The open field is centred in the row, clear of both discs. */
 .swd-pm-search {
   position: absolute;
   z-index: 8;
-  /* Centred on the back disc's row (44px tall). */
-  top: calc(max(var(--pm-top), env(safe-area-inset-top, 0px)) + 22px - var(--pm-search-h) / 2);
-  left: 0;
-  right: 0;
-  margin-inline: auto;
-  /* Clear of the back disc on both sides, so it stays centred. */
-  width: min(var(--pm-search-w), calc(100% - 2 * (var(--pm-edge) + 44px + 8px)));
+  top: max(var(--pm-top), env(safe-area-inset-top, 0px));
+  left: max(var(--pm-edge), env(safe-area-inset-left, 0px));
+  right: max(var(--pm-edge), env(safe-area-inset-right, 0px));
+  height: 44px;
+  pointer-events: none;
 }
-/* The folded entry itself (desktop SearchBar, phone MobileSearchTrigger);
-   its glass is a layer inside it since the landing's scroll morph (#190). */
-.swd-pm-search button.rounded-search { height: var(--pm-search-h); gap: 8px; padding-left: 16px; padding-right: 10px; }
-.swd-pm-search .hero-glass-hint { font-size: 0.875rem; }
-.swd-pm-search .hero-glass-lupe { width: 28px; height: 28px; }
-.swd-pm-search .hero-glass-lupe svg { font-size: 1.125rem; }
+.swd-pm-search-disc {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: var(--pm-search-h);
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  pointer-events: auto;
+  background: none;
+  color: var(--sw-ink);
+  cursor: pointer;
+  isolation: isolate;
+}
+/* The disc / field itself: 36px inside the target like `.back-glyph::before`,
+   growing to the whole 44px row when open (MapSearch animates it). */
+.swd-pm-search-chrome {
+  position: absolute;
+  inset: 4px;
+  z-index: -1;
+  border-radius: 18px;
+  background: var(--sw-disc);
+}
+.swd-pm-search-disc:focus-visible { outline: 2px solid var(--sw-ink); outline-offset: 2px; }
+.swd-pm-search-label {
+  position: absolute;
+  left: 16px;
+  top: 0;
+  line-height: var(--pm-search-h);
+  font-size: 0.875rem;
+  color: var(--sw-muted);
+  white-space: nowrap;
+  opacity: 0;
+}
+.swd-pm-search-lupe {
+  position: absolute;
+  right: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+}
+.swd-pm-search-lupe > svg { width: 1.25rem; height: 1.25rem; transition: opacity var(--sw-dur-fast) var(--sw-ease); }
+.swd-pm-search-disc:hover .swd-pm-search-lupe > svg { opacity: 0.7; }
 
 /* The controls are the map island (components/map/MapIsland, 2026-12-20):
    it heads the bottom dock. Either/or choices in its layer field

@@ -4,7 +4,6 @@ import "../lib/maplibreWorker";
 import "../lib/imageryProtocol";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import Header from "../components/Header";
 import { useRegions, useSpotForecast, useSpots } from "../lib/hooks";
 import { useMapBack } from "../lib/mapBack";
 import { spotPath } from "../lib/spotRoutes";
@@ -40,6 +39,9 @@ import SpotKeyList from "./SpotKeyList";
 import { clusterLeaves, heldMarks, installSpotLayers, showSpotNames, spotMarkAt, updateSpotLayers, whenSpotsDrawn, whenSpotsReady, type SpotLayerState, type SpotMark } from "./spotLayers";
 import { ClusterBloom } from "./clusterBloom";
 import { clusterFocus, houseEase } from "./clusterFocus";
+import { sameTones, spotTones } from "./spotTones";
+import { densestCenter } from "./densestCenter";
+import MapSearch from "./MapSearch";
 import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_FONT } from "./spotImages";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
 import MapPins from "./MapPins";
@@ -53,7 +55,12 @@ import { intlLocale } from "../lib/i18n/locale";
 /** Shared URL zoom is Leaflet's 256px convention; MapLibre's world is 512px. */
 const toCanvasZoom = (shared: number) => shared - 1;
 const toSharedZoom = (canvas: number) => canvas + 1;
-const MAX_ZOOM = 13;
+/** Close enough for a parking place or a slipway (2026-12-26: "sehr nah
+ *  ranzoomen"; before 13). The imagery goes to 19, the drawn map overzooms. */
+const MAX_ZOOM = 18;
+/** Where a map without a shared camera opens (shared zoom). */
+const OVERVIEW_ZOOM = 8;
+
 /** A tapped or searched spot: close to the beach (N05, 2026-12-22). */
 const SPOT_CLOSE_ZOOM = 12.5;
 const HOUR_MS = 3_600_000;
@@ -503,6 +510,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
 
   // --- field tiles ------------------------------------------------------------
   const tilesRef = useRef<DecodedFieldTile[]>([]);
+  const updateTonesRef = useRef<(tiles: DecodedFieldTile[]) => void>(() => undefined);
   const requestRef = useRef<AbortController | null>(null);
   const paintRef = useRef<() => void>(() => undefined);
   const loadRef = useRef<(options?: { fromCache?: boolean }) => void>(() => undefined);
@@ -533,23 +541,40 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     if (matches) arrows?.setData(current, product, component, transitionRef.current);
   };
 
+  // Each spot's core colour (DESIGN.md, The Spot Mark Rule, 2026-12-26),
+  // read from the tiles just loaded for the clock hour.
+  const updateTones = (tiles: DecodedFieldTile[]) => {
+    if (!map || !tilesAre(tiles, product)) return;
+    const next = spotTones(spots, tiles, product);
+    const current = spotStateRef.current.tones;
+    if (current && sameTones(current, next)) return;
+    spotStateRef.current = { ...spotStateRef.current, tones: next };
+    updateSpotLayers(map, spotStateRef.current, { spots: true });
+  };
+  updateTonesRef.current = updateTones;
+
   // `fromCache`: a mid-gesture swap — only the tiles of the view itself, all
   // already decoded, and no prefetching from inside a pan.
+  // Spots loads the wind tiles too (2026-12-26): not drawn, only read for the
+  // spot colours, so it shows no loading state and no error of its own.
   loadRef.current = ({ fromCache = false } = {}) => {
-    if (!map || !source || mode === "spots" || fieldAt === undefined) return;
+    if (!map || !source || fieldAt === undefined) return;
+    const quiet = mode === "spots";
     requestRef.current?.abort();
     const controller = new AbortController();
     requestRef.current = controller;
     const validAt = new Date(fieldAt).toISOString();
     const buffer = !fromCache && allowsPrefetch() ? 1 : 0;
     const cached = source.hasViewportAt(map.getBounds(), map.getZoom(), validAt, buffer);
-    if (!cached) layersRef.current.arrows?.setLoading(true);
-    source.loadViewportAt(map.getBounds(), map.getZoom(), validAt, controller.signal, buffer)
+    if (!cached && !quiet) layersRef.current.arrows?.setLoading(true);
+    source.loadViewportAt(map.getBounds(), map.getZoom(), validAt, controller.signal, quiet ? 0 : buffer)
       .then((loaded) => {
         if (controller.signal.aborted) return;
         tilesRef.current = loaded;
         paintRef.current();
+        updateTones(loaded);
         transitionRef.current = "smooth";
+        if (quiet) return;
         setMapError(null);
         if (fromCache) return;
         const next = hours.find((hour) => hour > fieldAt);
@@ -559,13 +584,19 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         if (allowsPrefetch()) for (const step of [1, 2]) void source.prefetchViewport(widen(map.getBounds(), 2 ** step), map.getZoom() - step, validAt, 0);
       })
       .catch((error: unknown) => {
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || quiet) return;
         layersRef.current.arrows?.setLoading(false);
         setMapError(error instanceof Error ? error.message : t("map.dataFailed"));
       });
   };
 
   useEffect(() => { loadRef.current(); }, [map, source, fieldAt, mode]);
+  // Another product's colours do not carry over: ink until its tiles arrive.
+  useEffect(() => {
+    if (!map || !spotStateRef.current.tones?.size) return;
+    spotStateRef.current = { ...spotStateRef.current, tones: null };
+    updateSpotLayers(map, spotStateRef.current, { spots: true });
+  }, [map, product]);
   useEffect(() => { paintRef.current(); }, [layers, component, mode, product, map, source]);
   useEffect(() => () => requestRef.current?.abort(), []);
 
@@ -614,14 +645,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     waterMask?.markDirty();
   }, [map, mode]);
 
-  // The overview without a shared camera frames the catalogue once.
+  // The overview without a shared camera (the landing's map pill) opens close
+  // in, on the stretch of coast with the most spots (2026-12-26, shared zoom
+  // 8; before it framed the whole catalogue at most at zoom 6).
   const framed = useRef(false);
   useEffect(() => {
     if (!map || framed.current || hasUrlCamera.current || !spots.length) return;
     framed.current = true;
-    const bounds = new maplibregl.LngLatBounds();
-    for (const spot of spots) bounds.extend([spot.coords![1], spot.coords![0]]);
-    map.fitBounds(bounds, { padding: { top: 80, bottom: 160, left: 40, right: 60 }, maxZoom: 6, duration: 0 });
+    const center = densestCenter(spots);
+    if (center) map.jumpTo({ center, zoom: toCanvasZoom(OVERVIEW_ZOOM) });
   }, [map, spots]);
 
   // --- selection --------------------------------------------------------------
@@ -637,6 +669,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     spotNamesRef.current = new Map(spots.map((spot) => [spot.id, spot.name]));
     spotStateRef.current = { ...spotStateRef.current, spots, originsMixed };
     if (map) updateSpotLayers(map, spotStateRef.current, { spots: true });
+    if (map) updateTonesRef.current(tilesRef.current);
   }, [map, spots, originsMixed]);
   useEffect(() => {
     spotStateRef.current = { ...spotStateRef.current, spotsMode: mode === "spots" };
@@ -1008,7 +1041,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       )}
 
       {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label={t("map.back")} onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
-      {!embedded && <div className="swd-pm-search"><Header onResolve={resolvePlace} /></div>}
+      {!embedded && <MapSearch onResolve={resolvePlace} />}
 
       {(mapError || unavailable || (spotsError && !spots.length)) && (
         <div className="swd-pm-message" role="alert">
