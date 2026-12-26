@@ -651,9 +651,12 @@ test("Spot-Karte zeigt Orte auf dem Handy mittig, ohne zu zoomen", async ({ page
   const viewport = (await map.locator(".swd-poi-viewport").boundingBox())!;
   const card = (await row.locator('[aria-current="true"]').boundingBox())!;
   expect(card.width).toBeLessThan(viewport.width - 24);
-  const prev = (await map.getByRole("button", { name: "Vorheriger Ort" }).boundingBox())!;
-  const close = (await map.getByRole("button", { name: "Vollbild schließen" }).boundingBox())!;
-  expect(Math.abs(prev.x - close.x)).toBeLessThan(1);
+  // Measured once the row and the close disc have settled.
+  await expect.poll(async () => {
+    const prev = (await map.getByRole("button", { name: "Vorheriger Ort" }).boundingBox())!;
+    const close = (await map.getByRole("button", { name: "Vollbild schließen" }).boundingBox())!;
+    return Math.round(Math.abs(prev.x + prev.width / 2 - (close.x + close.width / 2)));
+  }, { timeout: 5_000 }).toBeLessThan(1);
   await expect(row.locator('[aria-current="true"]')).toHaveCSS("box-shadow", "none");
   if (process.env.POI_SHOTS) await page.screenshot({ path: `${process.env.POI_SHOTS}/locator-phone.png` });
   // A tap into nothing closes the row; the zoom still has not moved.
