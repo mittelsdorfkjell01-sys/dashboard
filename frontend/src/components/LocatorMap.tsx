@@ -6,6 +6,7 @@ import "../lib/imageryProtocol";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "../map.css";
+import "./locator/poi.css";
 import { directionsUrl, haversineKm, mapLinkProps, placeUrl } from "../lib/mapLinks";
 import { CloseIcon } from "../lib/icons";
 import LeafletAttributionDisclosure from "./LeafletAttributionDisclosure";
@@ -16,7 +17,8 @@ import { useOptionalUnits } from "../context/PrefsContext";
 import { getMapPois, type MapPoi, type SpotOrigin } from "../lib/api";
 import { formatDistance } from "../lib/units";
 import { useMapLocation } from "../lib/useMapLocation";
-import { POI_LOAD_ZOOM, POI_META, poiGlyphSvg, poiTitle } from "./locator/poiMeta";
+import { POI_LOAD_ZOOM } from "./locator/poiMeta";
+import { poiElement } from "./locator/poiElement";
 import { layoutPois, type Box } from "./locator/poiLayout";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
@@ -81,28 +83,6 @@ function setInteractive(map: MapLibreMap, on: boolean) {
   map.touchZoomRotate.disableRotation();
 }
 
-function poiElement(poi: MapPoi): HTMLButtonElement {
-  const meta = POI_META[poi.category];
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = `swd-poi swd-poi-${poi.category}`;
-  button.hidden = true;
-  button.setAttribute("aria-label", `${meta.label}: ${poiTitle(poi)}`);
-  button.title = `${meta.label}: ${poiTitle(poi)}`;
-  const disc = document.createElement("span");
-  disc.className = "swd-poi-disc";
-  disc.setAttribute("aria-hidden", "true");
-  disc.innerHTML = poiGlyphSvg(poi.category);
-  button.append(disc);
-  if (poi.name) {
-    const name = document.createElement("span");
-    name.className = "swd-poi-name";
-    name.setAttribute("aria-hidden", "true");
-    name.textContent = poi.name;
-    button.append(name);
-  }
-  return button;
-}
 
 /**
  * "Lage" — the spot's map, modelled on Apple Maps' standard map: a soft

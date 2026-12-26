@@ -153,17 +153,39 @@ function IslandToggle<T extends string>({ label, value, options, onChange }: {
   );
 }
 
-/** A layer row in the field: a small picture of the ground, its name and a
- *  check when chosen. */
-export function IslandChoice({ label, thumb, selected, onSelect }: {
-  label: string; thumb: "terrain" | "map" | "satellite"; selected: boolean; onSelect: () => void;
+type Ground = "terrain" | "map" | "satellite";
+
+/** The grounds side by side (2026-12-26): three picture tiles, the name
+ *  under each, the chosen one ringed. One radio group, so arrows move. */
+export function IslandGrounds({ label, value, options, onChange }: {
+  label: string; value: Ground; options: ReadonlyArray<{ id: Ground; label: string }>; onChange: (ground: Ground) => void;
 }) {
   return (
-    <button type="button" className="swd-island-choice" aria-pressed={selected} onClick={onSelect}>
-      <span className="swd-island-thumb" data-ground={thumb} aria-hidden="true" />
-      <span className="swd-island-choice-label">{label}</span>
-      <svg className="swd-island-check" aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m4 9.5 3 3 7-7" /></svg>
-    </button>
+    <div className="swd-island-grounds" role="radiogroup" aria-label={label}>
+      {options.map((option, index) => (
+        <button
+          key={option.id}
+          type="button"
+          role="radio"
+          aria-checked={option.id === value}
+          tabIndex={option.id === value ? 0 : -1}
+          className="swd-island-ground"
+          onClick={() => onChange(option.id)}
+          onKeyDown={(event) => {
+            const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
+            if (!step) return;
+            event.preventDefault();
+            const next = options[(index + step + options.length) % options.length];
+            onChange(next.id);
+            const group = event.currentTarget.parentElement;
+            requestAnimationFrame(() => group?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus());
+          }}
+        >
+          <span className="swd-island-thumb" data-ground={option.id} aria-hidden="true" />
+          <span className="swd-island-ground-label">{option.label}</span>
+        </button>
+      ))}
+    </div>
   );
 }
 

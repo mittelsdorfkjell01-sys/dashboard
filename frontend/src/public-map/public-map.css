@@ -253,7 +253,29 @@
 }
 .swd-pm-segment { margin: 4px 0; }
 .swd-pm-segment > button { flex: 1; }
-.swd-pm-credit { margin-top: 6px; }
+/* The sources behind a small "!" at the foot of the layers (2026-12-26). */
+.swd-pm-credit { display: flex; align-items: flex-start; gap: 4px; margin: 2px -12px -6px; }
+.swd-pm-credit-toggle {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: rgb(255 255 255 / 60%);
+  cursor: pointer;
+  transition: color var(--sw-dur-fast) var(--sw-ease);
+}
+.swd-pm-credit-toggle:hover,
+.swd-pm-credit-toggle[aria-expanded="true"] { color: #FFFFFF; }
+.swd-pm-credit-toggle:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -6px; }
+.swd-pm-credit p { flex: 1; min-width: 0; padding: 10px 12px 8px 0; color: rgb(255 255 255 / 75%); }
+/* A place's cards take the foot of the map; the controls step aside. */
+.swd-pm.has-place .swd-pm-dock { visibility: hidden; }
+.swd-pm .swd-poi-row { z-index: 11; }
 
 .swd-pm-message {
   position: absolute;

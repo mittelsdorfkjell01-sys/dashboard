@@ -277,19 +277,31 @@ test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe",
   // exactly as wide as the island.
   await page.getByRole("button", { name: "Ebenen" }).click();
   const ground = page.getByRole("group", { name: "Ebenen" });
-  await expect(ground.getByRole("button", { name: "Gelände" })).toHaveAttribute("aria-pressed", "true");
+  // Since 2026-12-26 the grounds are three tiles side by side, name beneath.
+  const grounds = ground.getByRole("radiogroup", { name: "Grundkarte" });
+  await expect(grounds.getByRole("radio")).toHaveText(["Gelände", "Karte", "Satellit"]);
+  await expect(grounds.getByRole("radio", { name: "Gelände" })).toHaveAttribute("aria-checked", "true");
+  const tiles = await grounds.getByRole("radio").evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
+  expect(new Set(tiles.map(Math.round)).size).toBe(1);
   await expect(main).toHaveClass(/is-ground-terrain/);
-  await ground.getByRole("button", { name: "Karte" }).click();
+  await grounds.getByRole("radio", { name: "Karte" }).click();
   await expect(main).toHaveClass(/is-ground-map/);
   await expect.poll(async () => Math.round((await ground.boundingBox())!.width))
     .toBe(Math.round((await page.getByRole("toolbar", { name: "Kartensteuerung" }).boundingBox())!.width));
-  await ground.getByRole("button", { name: "Satellit" }).click();
+  await grounds.getByRole("radio", { name: "Satellit" }).click();
   await expect(main).toHaveClass(/is-ground-satellite/);
+  // The sources sit behind a small "!" and unfold in place.
+  const sources = ground.getByRole("button", { name: "Kartenquellen" });
+  await expect(sources).toHaveAttribute("aria-expanded", "false");
+  await expect(ground).not.toContainText("Esri");
+  await sources.click();
+  await expect(sources).toHaveAttribute("aria-expanded", "true");
   await expect(ground).toContainText("Esri");
+  await expect(ground).toContainText("OpenStreetMap");
   await page.getByRole("checkbox", { name: "Globus" }).check({ force: true });
   await expect(main).toHaveClass(/is-globe/);
   await expect.poll(() => page.evaluate(() => Number(new URL(location.href).searchParams.get("z")))).toBeLessThan(4);
-  await ground.getByRole("button", { name: "Karte" }).click();
+  await grounds.getByRole("radio", { name: "Karte" }).click();
   await expect(main).toHaveClass(/is-ground-map/);
   await expect(main).toHaveClass(/is-globe/);
   await page.getByRole("checkbox", { name: "Globus" }).uncheck({ force: true });
@@ -462,4 +474,47 @@ test("a tapped spot is zoomed onto in a straight line", async ({ page }) => {
   console.log(`zoom path: ${track.length} frames, ${length.toFixed(0)} px, off ${off.toFixed(1)} px, back ${back.toFixed(1)} px`);
   expect(off).toBeLessThan(4);
   expect(back).toBeLessThan(2);
+});
+
+// "Orte an den Spots" (2026-12-26): the spot page's places around the spots
+// in view, from zoom 14, with the spot page's own request and card row.
+test("Ebenen shows the places around the spots in view and opens their cards", async ({ page }) => {
+  // Routes added later win, so the places mock comes after the backend's.
+  const errors = await open(page, "mode=spots&lat=54&lon=10&z=16");
+  const asked: string[] = [];
+  await page.route(/\/map\/pois(\?.*)?$/, (route) => {
+    asked.push(route.request().url());
+    return route.fulfill({ json: {
+      source: "OpenStreetMap", attribution: "© OpenStreetMap-Mitwirkende", incomplete: false,
+      items: [
+        { id: "node/1", category: "parking", name: "Strandparkplatz", lat: 54.0008, lon: 10.0012, distance_m: 110, osm_url: "https://www.openstreetmap.org/node/1" },
+        { id: "node/2", category: "cafe", name: "Dünen Café", lat: 53.9992, lon: 9.9985, distance_m: 160, osm_url: "https://www.openstreetmap.org/node/2" },
+      ],
+    } });
+  });
+  const pins = page.locator(".swd-pm .swd-poi:not([hidden])");
+  // Off by default: nothing asked, nothing drawn.
+  await page.waitForTimeout(400);
+  expect(asked).toEqual([]);
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  await page.locator("label[for=swd-pm-layer-places]").click();
+  await expect(page.getByRole("checkbox", { name: "Orte an den Spots" })).toBeChecked();
+  await expect(pins).toHaveCount(2);
+  expect(asked).toHaveLength(1);
+  expect(new URL(asked[0]).searchParams.get("radius_m")).toBe("3000");
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Café: Dünen Café" }).click();
+  const row = page.locator(".swd-pm .swd-poi-row");
+  await expect(row).toBeVisible();
+  await expect(row.locator(".swd-poi-card")).toHaveCount(2);
+  await expect(page.getByRole("button", { name: "Café: Dünen Café" })).toHaveAttribute("data-selected", "true");
+  await shot(page, "places");
+  // A tap on the map closes the cards; switching Orte off removes the pins.
+  const box = (await page.locator(".swd-pm-ground").boundingBox())!;
+  await page.mouse.click(box.x + 40, box.y + box.height / 2);
+  await expect(row).toHaveCount(0);
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  await page.locator("label[for=swd-pm-layer-places]").click();
+  await expect(pins).toHaveCount(0);
+  expect(errors).toEqual([]);
 });

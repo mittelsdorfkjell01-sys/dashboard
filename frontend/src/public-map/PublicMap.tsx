@@ -8,7 +8,7 @@ import { useRegions, useSpotForecast, useSpots } from "../lib/hooks";
 import { useMapBack } from "../lib/mapBack";
 import { spotPath } from "../lib/spotRoutes";
 import { countryName } from "../lib/flags";
-import { ChevronLeftIcon } from "../lib/icons";
+import { ChevronLeftIcon, ExplainIcon } from "../lib/icons";
 import type { Spot } from "../lib/types";
 import type { WhereSelection } from "../lib/searchSubmit";
 import { usePrefs } from "../context/PrefsContext";
@@ -31,7 +31,7 @@ import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
 import { setMapTheme, useMapTheme, type MapTheme } from "../lib/mapTheme";
 import { getLenis } from "../lib/lenis";
-import MapIsland, { IslandButton, IslandChoice, IslandDivider, IslandSwitch, LocateGlyph } from "../components/map/MapIsland";
+import MapIsland, { IslandButton, IslandDivider, IslandGrounds, IslandSwitch, LocateGlyph } from "../components/map/MapIsland";
 import { MODES } from "./mapModes";
 import Segmented from "../components/ui/Segmented";
 import SpotCallout from "./SpotCallout";
@@ -42,6 +42,9 @@ import { clusterFocus, houseEase } from "./clusterFocus";
 import { sameTones, spotTones } from "./spotTones";
 import { densestCenter } from "./densestCenter";
 import MapSearch from "./MapSearch";
+import { useMapPlaces } from "./useMapPlaces";
+import { PoiCarousel } from "../components/locator/LocatorSheets";
+import { placeUrl } from "../lib/mapLinks";
 import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_FONT } from "./spotImages";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
 import MapPins from "./MapPins";
@@ -659,6 +662,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   // --- selection --------------------------------------------------------------
   const [selection, setSelection] = useState<Selection | null>(() => (initialSpot.current ? { kind: "spot", id: initialSpot.current } : null));
   const [layersOpen, setLayersOpen] = useState(false);
+  // "Orte" (2026-12-26): the spot page's places around the spots in view.
+  const [placesOn, setPlacesOn] = useState(false);
+  const [creditOpen, setCreditOpen] = useState(false);
+  const places = useMapPlaces(map, spots, placesOn && !minimal, () => setSelection(null));
+  const placeOpen = Boolean(places.selected && places.row.length > 0);
+  const placeOpenRef = useRef(placeOpen);
+  placeOpenRef.current = placeOpen;
+  const clearPlace = places.clear;
+  useEffect(() => { if (selection) clearPlace(); }, [clearPlace, selection]);
   const selectedSpot = selection?.kind === "spot" ? spots.find((spot) => spot.id === selection.id) ?? null : null;
   const onSpotSelectRef = useRef(onSpotSelect);
   onSpotSelectRef.current = onSpotSelect;
@@ -869,6 +881,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     if (!map) return;
     const onClick = (event: maplibregl.MapMouseEvent) => {
       setLayersOpen(false);
+      // An open place card closes first, as on the spot page's map.
+      if (placeOpenRef.current) { clearPlace(); return; }
       // A tap on a drawn spot or group (2026-12-03: layers, no buttons).
       const mark = spotMarkAt(map, event.point);
       if (mark?.kind === "cluster") { void zoomToCluster(mark); return; }
@@ -892,7 +906,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     };
     map.on("mousemove", onHover);
     return () => { map.off("click", onClick); map.off("mousemove", onHover); cancelAnimationFrame(frame); };
-  }, [map, selection, mode, spots, selectSpot, zoomToCluster]);
+  }, [map, selection, mode, spots, selectSpot, zoomToCluster, clearPlace]);
 
   // --- the selected place's forecast (wind/waves) ----------------------------------
   const weatherMode = mode !== "spots";
@@ -1003,7 +1017,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const Title = embedded ? "h2" : "h1";
 
   return (
-    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground} is-map-${mapTheme}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}`} aria-labelledby="swd-pm-title">
+    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground} is-map-${mapTheme}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${placeOpen ? " has-place" : ""}`} aria-labelledby="swd-pm-title">
       <Title id="swd-pm-title" className="sr-only">{t("map.title")}</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
@@ -1078,12 +1092,20 @@ export default function PublicMap({ embedded, onSpotSelect }: {
             onOpenChange: setLayersOpen,
             content: (
               <>
-                <IslandChoice label={t("map.terrain")} thumb="terrain" selected={view.ground === "terrain"} onSelect={() => { if (view.ground !== "terrain") applyView({ ...view, ground: "terrain" }); }} />
-                <IslandChoice label={t("map.mapGround")} thumb="map" selected={view.ground === "map"} onSelect={() => { if (view.ground !== "map") applyView({ ...view, ground: "map" }); }} />
-                <IslandChoice label={t("map.satellite")} thumb="satellite" selected={view.ground === "satellite"} onSelect={() => { if (view.ground !== "satellite") applyView({ ...view, ground: "satellite" }); }} />
+                <IslandGrounds
+                  label={t("map.baseMap")}
+                  value={view.ground}
+                  onChange={(ground) => { if (view.ground !== ground) applyView({ ...view, ground }); }}
+                  options={[
+                    { id: "terrain", label: t("map.terrain") },
+                    { id: "map", label: t("map.mapGround") },
+                    { id: "satellite", label: t("map.satellite") },
+                  ]}
+                />
                 <IslandDivider />
                 <IslandSwitch id="swd-pm-layer-globe" label={t("map.globe")} checked={view.globe} onChange={(on) => applyView({ ...view, globe: on })} />
                 <IslandSwitch id="swd-pm-layer-dark" label={t("map.darkMap")} checked={mapTheme === "dark"} onChange={(on) => setMapTheme(on ? "dark" : "light")} />
+                <IslandSwitch id="swd-pm-layer-places" label={t("map.places")} checked={placesOn} onChange={setPlacesOn} />
                 {weather && <>
                   <IslandSwitch id="swd-pm-layer-field" label={t("map.colourField")} checked={fieldOn} onChange={(on) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: on } } : { ...current, waves: { ...current.waves, field: on } })} />
                   {mode === "wind" ? (
@@ -1113,10 +1135,26 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                   )}
                   {mode === "wind" && reducedMotion() && <p className="text-caption text-muted">{t("map.reducedMotion")}</p>}
                 </>}
-                <p className="swd-pm-credit text-micro text-muted">
-                  {view.ground === "satellite" ? t("map.creditSatellite") : view.ground === "terrain" ? t("map.creditTerrain") : ""}
-                  {t("map.creditMap")}
-                </p>
+                {/* The sources behind a small "!" (2026-12-26), unfolding in place. */}
+                <div className="swd-pm-credit">
+                  <button
+                    type="button"
+                    className="swd-pm-credit-toggle"
+                    aria-expanded={creditOpen}
+                    aria-controls="swd-pm-credit-text"
+                    aria-label={t("ui.mapSources")}
+                    title={t("ui.mapSources")}
+                    onClick={() => setCreditOpen((open) => !open)}
+                  >
+                    <ExplainIcon width={14} height={14} aria-hidden="true" />
+                  </button>
+                  {creditOpen && (
+                    <p id="swd-pm-credit-text" className="text-micro">
+                      {view.ground === "satellite" ? t("map.creditSatellite") : view.ground === "terrain" ? t("map.creditTerrain") : ""}
+                      {t("map.creditMap")}
+                    </p>
+                  )}
+                </div>
               </>
             ),
           }}
@@ -1139,6 +1177,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
           />
         )}
       </div>
+      {placeOpen && places.selected && (
+        <PoiCarousel
+          pois={places.row}
+          selectedId={places.selected.id}
+          onSelect={places.select}
+          hrefFor={(poi) => placeUrl([poi.lat, poi.lon], { label: poi.name, address: poi.address })}
+          unit={units.distance}
+        />
+      )}
     </Root>
   );
 }

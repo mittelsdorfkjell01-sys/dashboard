@@ -79,7 +79,6 @@
 .swd-island-btn:disabled { opacity: 0.45; cursor: default; }
 .swd-island-btn:focus-visible,
 .swd-island-seg:focus-visible,
-.swd-island-choice:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -2px; }
 
 /* The layer button: layers ⇄ × in one place. */
 .swd-island-layers > span { grid-area: 1 / 1; display: grid; transition: opacity 160ms, transform 220ms var(--island-ease); }
@@ -159,31 +158,39 @@
 }
 .swd-island.is-open .swd-island-body { opacity: 1; transition: opacity 220ms 180ms; }
 
-.swd-island-choice {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  width: 100%;
-  min-height: 48px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: #FFFFFF;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-.swd-island .swd-island-body .swd-island-choice[aria-pressed="true"] { color: #FFFFFF; }
-.swd-island-choice-label { flex: 1; min-width: 0; }
-.swd-island-check { opacity: 0; flex: none; }
-.swd-island-choice[aria-pressed="true"] .swd-island-check { opacity: 1; }
-.swd-island-choice[aria-pressed="true"] .swd-island-choice-label { font-weight: 600; }
 .swd-island-thumb { width: 32px; height: 32px; flex: none; border-radius: 8px; box-shadow: 0 0 0 1px rgb(255 255 255 / 18%); }
 /* The three grounds in small (2026-12-25): Gelände with a ridge and its
    contour, Karte flat with a motorway, both meeting the sea. */
 .swd-island-thumb[data-ground="terrain"] { background: radial-gradient(ellipse 60% 38% at 32% 34%, transparent 0 46%, #BDB49E 47% 52%, transparent 53%), radial-gradient(ellipse 70% 50% at 30% 32%, #C3DFB8 0 40%, transparent 41%), linear-gradient(135deg, #EEF0E6 0 56%, #9DD0F5 56% 100%); }
 .swd-island-thumb[data-ground="map"] { background: linear-gradient(45deg, transparent 0 44%, #FAD46B 44% 50%, transparent 50%), linear-gradient(135deg, #F6F4F1 0 56%, #9DD0F5 56% 100%); }
 .swd-island-thumb[data-ground="satellite"] { background: radial-gradient(circle at 30% 30%, #6E7F52 0 22%, transparent 23%), linear-gradient(135deg, #4C5B3A 0 45%, #D8CDB0 45% 58%, #1E4E6A 58% 100%); }
+/* The grounds as three tiles side by side, name beneath (2026-12-26). */
+.swd-island-grounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 4px 0 2px; }
+.swd-island-ground {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #FFFFFF;
+  font: inherit;
+  cursor: pointer;
+}
+.swd-island-ground .swd-island-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  transition: box-shadow var(--sw-dur-fast) var(--sw-ease);
+}
+.swd-island-ground[aria-checked="true"] .swd-island-thumb { box-shadow: 0 0 0 2px #FFFFFF; }
+.swd-island-ground:focus-visible { outline: none; }
+.swd-island-ground:focus-visible .swd-island-thumb { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgb(255 255 255 / 40%); }
+.swd-island-ground-label { max-width: 100%; overflow: hidden; font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; opacity: .75; }
+.swd-island-ground[aria-checked="true"] .swd-island-ground-label { font-weight: 600; opacity: 1; }
 .swd-island-divider { height: 1px; margin: 6px 0; flex: none; background: rgb(255 255 255 / 16%); }
 .swd-island-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; }
 .swd-island-switch input:focus-visible + span { outline: 2px solid #FFFFFF; outline-offset: 2px; }
