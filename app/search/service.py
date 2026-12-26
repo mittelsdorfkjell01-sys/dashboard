@@ -182,6 +182,10 @@ def _direct_hits_first(query: str, matched_spots: list[Any], spots_out: list[dic
     *around* a named spot; the named spot itself is what the visitor asked for and
     always comes first. Order among direct hits follows the entity index (exact
     before prefix). A direct hit the sport filter excluded stays excluded.
+
+    Direct hits carry ``direct_hit: True`` so the results page can lead with
+    them alone (and zoom the map onto them) instead of treating the whole
+    neighbourhood as a match.
     """
     order = {
         str(spot.id): i
@@ -190,7 +194,10 @@ def _direct_hits_first(query: str, matched_spots: list[Any], spots_out: list[dic
     }
     if not order:
         return spots_out
-    direct = sorted((s for s in spots_out if s["id"] in order), key=lambda s: order[s["id"]])
+    direct = sorted(
+        ({**s, "direct_hit": True} for s in spots_out if s["id"] in order),
+        key=lambda s: order[s["id"]],
+    )
     rest = [s for s in spots_out if s["id"] not in order]
     return direct + rest
 
