@@ -567,9 +567,13 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
     }
   }
 
+  const zoomNow = async () => Number(await root.getAttribute("data-current-zoom"));
+  const before = await zoomNow();
   await map.getByRole("button", { name: "Café: Dünen Café" }).click();
-  // The places open as a row of cards (Variante B, 2026-12-13): the tapped
-  // one in front, its neighbours beside it.
+  // On a desktop the first tap zooms in half a step (2026-12-26).
+  await expect.poll(zoomNow, { timeout: 5_000 }).toBeCloseTo(before + 0.5, 1);
+  // The places open as a row of cards (Variante C, 2026-12-26): the tapped
+  // one in the middle, its neighbours beside it.
   const row = map.getByRole("list", { name: "Orte in der Nähe" });
   const sheet = row.getByRole("listitem", { name: "Café: Dünen Café" });
   await expect(sheet).toBeVisible();
@@ -584,27 +588,82 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
   await expect(sheet.getByRole("link")).toHaveCount(1);
   await expect(sheet.getByText("Nur bar")).toHaveCount(0);
   await expect(sheet.getByText("© OpenStreetMap")).toBeVisible();
-  // Swiping to the next card selects its place on the map.
+  // The arrows step through the places (Variante C, 2026-12-26): the next
+  // card comes to the middle and its place is selected on the map, which
+  // glides to it.
   const target = await row.evaluate((element) => {
     const cards = [...element.querySelectorAll<HTMLElement>("[data-poi-id]")];
     const front = cards.findIndex((card) => card.getAttribute("aria-current") === "true");
-    const card = cards[front === 0 ? 1 : 0];
-    element.scrollTo({ left: card.offsetLeft - 12 });
-    return card.getAttribute("aria-label");
+    return { label: cards[front === cards.length - 1 ? front - 1 : front + 1].getAttribute("aria-label"), last: front === cards.length - 1 };
   });
-  await expect(row.locator('[aria-current="true"]')).toHaveAttribute("aria-label", target!);
+  await map.getByRole("button", { name: target.last ? "Vorheriger Ort" : "Nächster Ort" }).click();
+  await expect(row.locator('[aria-current="true"]')).toHaveAttribute("aria-label", target.label!);
+  // The front card sits in the middle of the row once the track has glided.
+  await expect.poll(async () => {
+    const viewport = (await map.locator(".swd-poi-viewport").boundingBox())!;
+    const card = (await row.locator('[aria-current="true"]').boundingBox())!;
+    return Math.round(Math.abs(card.x + card.width / 2 - (viewport.x + viewport.width / 2)));
+  }).toBeLessThan(3);
   const swiped = await row.locator('[aria-current="true"]').getAttribute("aria-label");
   await expect(map.locator('.swd-poi[data-selected="true"]')).toHaveAttribute("aria-label", swiped!);
   await expect(map.locator('.swd-poi[data-selected="true"]')).toHaveCount(1);
+  // Switching places keeps the zoom.
+  await page.waitForTimeout(1_600);
+  if (process.env.POI_SHOTS) await page.screenshot({ path: `${process.env.POI_SHOTS}/locator-desktop.png` });
+  expect(await zoomNow()).toBeCloseTo(before + 0.5, 1);
 
+  // Closing the row zooms back out to where it was.
   await page.keyboard.press("Escape");
   await expect(sheet).toHaveCount(0);
+  await expect.poll(zoomNow, { timeout: 5_000 }).toBeCloseTo(before, 1);
   for (let step = 0; step < 4; step += 1) await zoomStep(map, -1);
   // Zoomed out, every place steps back together with the parking
   // (2026-12-13), and at the coast's scale none is left.
   for (let step = 0; step < 4; step += 1) await zoomStep(map, -1);
   await expect.poll(async () => Number(await root.getAttribute("data-current-zoom"))).toBeLessThan(13.5);
   await expect(visiblePins).toHaveCount(0);
+});
+
+// The places' row on a phone (Variante C, 2026-12-26): a tap glides the map
+// to the place without zooming; the card is a little smaller, so both
+// neighbours peek in; the left arrow stands under the close disc.
+test("Spot-Karte zeigt Orte auf dem Handy mittig, ohne zu zoomen", async ({ page }) => {
+  test.slow();
+  await mockMapTiles(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.setFixedTime(new Date("2026-11-18T10:00:00Z"));
+  const map = await openLocator(page);
+  const root = map.locator(".swd-locator-map");
+  await openFullscreen(map);
+  await zoomTo(map, 15);
+  await page.waitForTimeout(600);
+  const zoomNow = async () => Number(await root.getAttribute("data-current-zoom"));
+  const before = await zoomNow();
+  await map.getByRole("button", { name: "Café: Dünen Café" }).click();
+  const row = map.getByRole("list", { name: "Orte in der Nähe" });
+  await expect(row.getByRole("listitem", { name: "Café: Dünen Café" })).toHaveAttribute("aria-current", "true");
+  await page.waitForTimeout(1_600);
+  expect(await zoomNow()).toBeCloseTo(before, 2);
+  // The place now sits in the middle of the map.
+  const pin = (await map.getByRole("button", { name: "Café: Dünen Café" }).boundingBox())!;
+  expect(Math.abs(pin.x + pin.width / 2 - 195)).toBeLessThan(4);
+  expect(Math.abs(pin.y + pin.height / 2 - 422)).toBeLessThan(4);
+  const viewport = (await map.locator(".swd-poi-viewport").boundingBox())!;
+  const card = (await row.locator('[aria-current="true"]').boundingBox())!;
+  expect(card.width).toBeLessThan(viewport.width - 24);
+  // Measured once the row and the close disc have settled.
+  await expect.poll(async () => {
+    const prev = (await map.getByRole("button", { name: "Vorheriger Ort" }).boundingBox())!;
+    const close = (await map.getByRole("button", { name: "Vollbild schließen" }).boundingBox())!;
+    return Math.round(Math.abs(prev.x + prev.width / 2 - (close.x + close.width / 2)));
+  }, { timeout: 5_000 }).toBeLessThan(1);
+  await expect(row.locator('[aria-current="true"]')).toHaveCSS("box-shadow", "none");
+  if (process.env.POI_SHOTS) await page.screenshot({ path: `${process.env.POI_SHOTS}/locator-phone.png` });
+  // A tap into nothing closes the row; the zoom still has not moved.
+  await page.mouse.click(195, 300);
+  await expect(row).toHaveCount(0);
+  await page.waitForTimeout(400);
+  expect(await zoomNow()).toBeCloseTo(before, 2);
 });
 
 test("Spot-Karte setzt den eigenen Standort per GPS oder auf der Karte und übergibt die Route", async ({ page, context }) => {

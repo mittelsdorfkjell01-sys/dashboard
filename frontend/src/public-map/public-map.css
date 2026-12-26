@@ -275,7 +275,7 @@
 .swd-pm-credit p { flex: 1; min-width: 0; padding: 10px 12px 8px 0; color: rgb(255 255 255 / 75%); }
 /* A place's cards take the foot of the map; the controls step aside. */
 .swd-pm.has-place .swd-pm-dock { visibility: hidden; }
-.swd-pm .swd-poi-row { z-index: 11; }
+.swd-pm .swd-poi-row { z-index: 11; --poi-row-edge: var(--pm-edge); }
 
 .swd-pm-message {
   position: absolute;
