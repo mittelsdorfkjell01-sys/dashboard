@@ -1,0 +1,161 @@
+/* The places around a spot (parking, cafés, restaurants, bars, surf
+   schools, campsites), shared by the spot's "Lage" map and /map since
+   2026-12-26: the category discs on the map and the row of cards for a
+   tapped place. Was part of map.css, which /map does not load. */
+.swd-locator-map,
+.swd-pm {
+  /* Category icons on the spot map, after Apple's standard map: a fill for
+     the disc (white glyph on it) and a darker ink for the name beneath. */
+  --map-poi-parking: #2F7BEF;
+  --map-poi-parking-ink: #1F5FC4;
+  --map-poi-cafe: #F29A2E;
+  --map-poi-cafe-ink: #B5660F;
+  --map-poi-restaurant: #E06A2C;
+  --map-poi-restaurant-ink: #A84716;
+  --map-poi-bar: #B05CD6;
+  --map-poi-bar-ink: #8B3DB0;
+  --map-poi-surf: #14A3C7;
+  --map-poi-surf-ink: #0B7894;
+  --map-poi-camp: #3FA34D;
+  --map-poi-camp-ink: #2C7C38;
+}
+
+/* Category icons at Apple's standard-map size: a 22px disc with a white
+   glyph inside an invisible 44px target, the name underneath in the
+   category's colour. Placement (locator/poiLayout.ts) keeps them apart. */
+.swd-poi {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.swd-poi[hidden] { display: none !important; }
+.swd-poi-parking { --poi-color: var(--map-poi-parking); --poi-ink: var(--map-poi-parking-ink); }
+.swd-poi-cafe { --poi-color: var(--map-poi-cafe); --poi-ink: var(--map-poi-cafe-ink); }
+.swd-poi-restaurant { --poi-color: var(--map-poi-restaurant); --poi-ink: var(--map-poi-restaurant-ink); }
+.swd-poi-bar { --poi-color: var(--map-poi-bar); --poi-ink: var(--map-poi-bar-ink); }
+.swd-poi-surf_school { --poi-color: var(--map-poi-surf); --poi-ink: var(--map-poi-surf-ink); }
+.swd-poi-campsite { --poi-color: var(--map-poi-camp); --poi-ink: var(--map-poi-camp-ink); }
+.swd-poi-disc {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--poi-color);
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 22%);
+  transition: transform var(--sw-dur-fast) var(--sw-ease), box-shadow var(--sw-dur-fast) var(--sw-ease);
+  will-change: transform;
+}
+/* Apple draws parking as a rounded square, everything else as a circle. */
+.swd-poi-disc svg { width: 13px; height: 13px; fill: currentColor; fill-rule: evenodd; }
+.swd-poi:hover .swd-poi-disc { transform: scale(1.1); }
+.swd-poi[data-selected="true"] { z-index: 2; }
+.swd-poi[data-selected="true"] .swd-poi-disc {
+  transform: scale(1.45);
+  box-shadow: 0 0 0 2px #fff, 0 2px 6px rgb(0 0 0 / 30%);
+}
+.swd-poi:focus-visible { outline: none; }
+.swd-poi:focus-visible .swd-poi-disc { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--map-selection, #F06F4F); }
+.swd-poi-name {
+  position: absolute;
+  top: calc(50% + 12px);
+  left: 50%;
+  display: none;
+  width: max-content;
+  max-width: 110px;
+  overflow: hidden;
+  transform: translateX(-50%);
+  color: var(--poi-ink);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  pointer-events: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.swd-poi[data-selected="true"] .swd-poi-name { top: calc(50% + 17px); }
+.swd-poi.has-label .swd-poi-name { display: -webkit-box; }
+@keyframes swd-poi-enter {
+  from { opacity: 0; transform: scale(.6); }
+  to { opacity: 1; transform: scale(1); }
+}
+.swd-poi.is-entering .swd-poi-disc { animation: swd-poi-enter var(--sw-dur-base) var(--sw-ease) both; }
+
+/* The places as a row of cards (Variante B, 2026-12-13, after komoot and
+   AllTrails): one card in front, the next peeking in from the right; swiping
+   snaps card by card and selects that place on the map. */
+.swd-poi-row {
+  position: absolute;
+  right: 0;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  left: 0;
+  z-index: 600;
+  display: flex;
+  gap: 8px;
+  padding: 4px 12px 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 12px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  animation: swd-poi-row-in var(--sw-dur-slow) var(--sw-ease) both;
+}
+.swd-poi-row::-webkit-scrollbar { display: none; }
+.swd-poi-card {
+  display: flex;
+  flex: none;
+  width: min(20rem, calc(100% - 40px));
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--sw-line);
+  border-radius: var(--sw-radius);
+  background: var(--sw-surface);
+  box-shadow: var(--sw-shadow-float);
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+.swd-poi-card[aria-current="true"] { cursor: default; }
+.swd-poi-tile {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex: none;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--poi-color);
+  color: #fff;
+}
+.swd-poi-tile svg { width: 28px; height: 28px; fill: currentColor; fill-rule: evenodd; }
+.swd-poi-go {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sw-teal);
+  color: #fff;
+  transition: transform var(--sw-dur-fast) var(--sw-ease);
+}
+.swd-poi-go:active { transform: scale(.94); }
+@media (min-width: 640px) {
+  .swd-poi-card { width: 20rem; }
+}
+@keyframes swd-poi-row-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swd-poi-row,
+  .swd-poi.is-entering .swd-poi-disc { animation: none; }
+  .swd-poi-go { transition: none; }
+  .swd-poi-disc { transition: none; }
+}

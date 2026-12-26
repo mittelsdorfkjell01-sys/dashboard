@@ -1166,6 +1166,7 @@ export const en = {
     satellite: "Satellite",
     darkMap: "Dark map",
     globe: "Globe",
+    places: "Places around spots",
     colourField: "Colour field",
     drawWindAs: "Draw wind as",
     particles: "Particles",

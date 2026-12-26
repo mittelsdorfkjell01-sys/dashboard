@@ -1376,6 +1376,7 @@ export const de = {
     satellite: "Satellit",
     darkMap: "Karte dunkel",
     globe: "Globus",
+    places: "Orte an den Spots",
     colourField: "Farbfläche",
     drawWindAs: "Wind zeichnen als",
     particles: "Partikel",
