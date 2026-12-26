@@ -1032,6 +1032,8 @@ export const de = {
     openingHours: "Öffnungszeiten: ",
     osmData: "Daten © OpenStreetMap-Mitwirkende",
     places: "Orte in der Nähe",
+    previousPlace: "Vorheriger Ort",
+    nextPlace: "Nächster Ort",
     osmShort: "© OpenStreetMap",
     mode: {
       car: "Auto",

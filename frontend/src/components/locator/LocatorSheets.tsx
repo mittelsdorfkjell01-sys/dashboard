@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import type { MapPoi, MapRouteResponse, RouteMode } from "../../lib/api";
 import type { MapLocation } from "../../lib/account";
-import { CloseIcon } from "../../lib/icons";
+import { ChevronLeftIcon, ChevronRightIcon, CloseIcon } from "../../lib/icons";
+import { useDesktopViewport } from "../../lib/useAutoHideHeader";
 import { mapsAppName } from "../../lib/mapLinks";
 import { formatDistance, type DistanceUnit } from "../../lib/units";
 import { openingState } from "./openingStatus";
@@ -117,11 +118,15 @@ export function PoiGlyph({ category }: { category: MapPoi["category"] }) {
 }
 
 /**
- * The places as a row of cards along the bottom edge (Variante B, 2026-12-13,
- * after komoot and AllTrails): the tapped place's card in front, its
- * neighbours peeking at the side. Swiping to a card selects its place on the
- * map; tapping a pin brings its card into view. Each card is name, category
- * and distance, today's state and hours, and the hand-off to the maps app.
+ * The places as a row of cards along the bottom edge (Variante C "Eine
+ * Kachel im Fokus", 2026-12-26; before Variante B, 2026-12-13): the chosen
+ * place's card stands in the middle, a touch larger, its neighbours paler
+ * and smaller beside it, and the row glides slowly from one to the next.
+ * Arrows at both ends step through the places; the left one sits under the
+ * map's back disc, the right one under its search (`--poi-row-edge`). A
+ * swipe steps too, a tap on a neighbour picks it. Each card is name,
+ * category and distance, today's state and hours, and the hand-off to the
+ * maps app. No shadow: the cards sit flat on the map.
  */
 export function PoiCarousel({
   pois,
@@ -134,7 +139,7 @@ export function PoiCarousel({
 }: {
   pois: MapPoi[];
   selectedId: string;
-  /** A card came into front by swiping or a tap on it. */
+  /** A card came to the middle: an arrow, a swipe or a tap on it. */
   onSelect: (id: string) => void;
   hrefFor: (poi: MapPoi) => string;
   unit: DistanceUnit;
@@ -142,103 +147,138 @@ export function PoiCarousel({
   timeZone?: string | null;
   now?: Date;
 }) {
-  const rowRef = useRef<HTMLDivElement>(null);
-  const frontRef = useRef(selectedId);
-  const settleRef = useRef<number | undefined>(undefined);
-  const programmaticRef = useRef(false);
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  const [drag, setDrag] = useState(0);
+  const dragRef = useRef<{ x: number; y: number; id: number; moved: boolean } | null>(null);
+  const suppressClickRef = useRef(false);
+  const desktop = useDesktopViewport();
 
-  // The card whose left edge is closest to the row's start is in front.
-  const frontCard = useCallback(() => {
-    const row = rowRef.current;
-    if (!row) return null;
-    const start = row.scrollLeft + Number.parseFloat(getComputedStyle(row).scrollPaddingLeft || "0");
-    let best: HTMLElement | null = null;
-    for (const card of row.querySelectorAll<HTMLElement>("[data-poi-id]")) {
-      if (!best || Math.abs(card.offsetLeft - start) < Math.abs(best.offsetLeft - start)) best = card;
-    }
-    return best;
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    const measure = () => setWidth(viewport.clientWidth);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    return () => observer.disconnect();
   }, []);
 
-  // A pin tap (or the first render) brings its card to the front.
-  useLayoutEffect(() => {
-    const row = rowRef.current;
-    if (!row || frontCard()?.dataset.poiId === selectedId) { frontRef.current = selectedId; return; }
-    const card = row.querySelector<HTMLElement>(`[data-poi-id="${CSS.escape(selectedId)}"]`);
-    if (!card) return;
-    const first = frontRef.current === selectedId;
-    frontRef.current = selectedId;
-    programmaticRef.current = true;
-    const left = card.offsetLeft - Number.parseFloat(getComputedStyle(row).scrollPaddingLeft || "0");
-    row.scrollTo({ left, behavior: first || reducedMotion() ? "auto" : "smooth" });
-    if (first) programmaticRef.current = false;
-  }, [frontCard, selectedId]);
+  const index = Math.max(0, pois.findIndex((poi) => poi.id === selectedId));
+  // The front card leaves room for its 3 % lift; on a phone it is a little
+  // smaller still, so both neighbours peek in (2026-12-26).
+  const cardWidth = width > 0 ? Math.round(desktop ? Math.min(380, width - 12) : Math.max(180, Math.min(320, width - 40))) : 0;
+  const stride = cardWidth + CARD_GAP;
+  const offset = width > 0 ? Math.round(width / 2 - (index * stride + cardWidth / 2)) + drag : 0;
 
-  useEffect(() => () => window.clearTimeout(settleRef.current), []);
+  const step = (by: number) => {
+    const next = pois[Math.max(0, Math.min(pois.length - 1, index + by))];
+    if (next && next.id !== selectedId) onSelect(next.id);
+  };
 
-  const onScroll = () => {
-    window.clearTimeout(settleRef.current);
-    settleRef.current = window.setTimeout(() => {
-      const id = frontCard()?.dataset.poiId;
-      const fromCode = programmaticRef.current;
-      programmaticRef.current = false;
-      if (fromCode || !id || id === frontRef.current) return;
-      frontRef.current = id;
-      onSelect(id);
-    }, 90);
+  const onPointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0 || (event.target as HTMLElement).closest("a")) return;
+    dragRef.current = { x: event.clientX, y: event.clientY, id: event.pointerId, moved: false };
+  };
+  const onPointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const state = dragRef.current;
+    if (!state || state.id !== event.pointerId) return;
+    const dx = event.clientX - state.x;
+    if (!state.moved) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(event.clientY - state.y)) return;
+      state.moved = true;
+      event.currentTarget.setPointerCapture(event.pointerId);
+    }
+    setDrag(dx);
+  };
+  const onPointerEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const state = dragRef.current;
+    dragRef.current = null;
+    if (!state || state.id !== event.pointerId || !state.moved) return;
+    const dx = event.clientX - state.x;
+    suppressClickRef.current = true;
+    window.setTimeout(() => { suppressClickRef.current = false; }, 0);
+    setDrag(0);
+    if (Math.abs(dx) > Math.min(48, stride / 4)) step(-Math.sign(dx) * Math.max(1, Math.round(Math.abs(dx) / stride)));
   };
 
   return (
-    <div ref={rowRef} className="swd-poi-row" role="list" aria-label={t("locator.places")} onScroll={onScroll}>
-      {pois.map((poi) => {
-        const meta = POI_META[poi.category];
-        const hours = poi.opening_hours ? readableOpeningHours(poi.opening_hours) : [];
-        const state = openingState(poi.opening_hours, now, timeZone);
-        const fee = feeWord(poi);
-        const selected = poi.id === selectedId;
-        return (
-          <section
-            key={poi.id}
-            role="listitem"
-            aria-label={`${meta.label}: ${poiTitle(poi)}`}
-            aria-current={selected || undefined}
-            data-poi-id={poi.id}
-            className="swd-poi-card"
-            onClick={() => { if (!selected) { frontRef.current = poi.id; onSelect(poi.id); } }}
-          >
-            <span aria-hidden className={`swd-poi-tile swd-poi-${poi.category}`} dangerouslySetInnerHTML={{ __html: poiGlyphSvg(poi.category) }} />
-            <div className="min-w-0 flex-1">
-              <h3 className="truncate text-body font-semibold leading-snug text-ink">{poiTitle(poi)}</h3>
-              <p className="truncate text-caption text-muted">
-                {meta.label} · {t("locator.fromSpot", { distance: formatMeters(poi.distance_m, unit) })}{fee && <> · {fee}</>}
-              </p>
-              {(state || hours.length > 0) && (
-                <p className="truncate text-caption text-ink-soft" title={hours.join("\n") || undefined}>
-                  {state && <OpeningBadge state={state} />}
-                  {state && hours.length > 0 && " · "}
-                  {hours.length > 0 && <><span className="sr-only">{t("locator.openingHours")}</span>{hours[0]}{hours.length > 1 && " …"}</>}
-                </p>
-              )}
-              <p className="truncate text-micro text-muted" title={t("locator.osmData")}>{t("locator.osmShort")}</p>
-            </div>
-            <a
-              href={hrefFor(poi)}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t("locator.openIn", { app: mapsAppName() })}
-              title={t("locator.openIn", { app: mapsAppName() })}
-              className="swd-poi-go"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <svg aria-hidden width="17" height="17" viewBox="0 0 20 20"><path d="M4 16.5 10 3l6 13.5-6-3.2-6 3.2Z" fill="currentColor" /></svg>
-            </a>
-          </section>
-        );
-      })}
+    <div className="swd-poi-row" style={{ "--poi-card-w": `${cardWidth}px` } as CSSProperties}>
+      <button type="button" className="back-glyph swd-poi-arrow" aria-label={t("locator.previousPlace")} disabled={index <= 0} onClick={() => step(-1)}>
+        <ChevronLeftIcon width={18} height={18} />
+      </button>
+      <div
+        ref={viewportRef}
+        className="swd-poi-viewport"
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+      >
+        <div
+          className={`swd-poi-track${drag ? " is-dragging" : ""}`}
+          role="list"
+          aria-label={t("locator.places")}
+          style={{ transform: `translateX(${offset}px)`, visibility: width > 0 ? undefined : "hidden" }}
+        >
+          {pois.map((poi) => {
+            const meta = POI_META[poi.category];
+            const hours = poi.opening_hours ? readableOpeningHours(poi.opening_hours) : [];
+            const state = openingState(poi.opening_hours, now, timeZone);
+            const fee = feeWord(poi);
+            const selected = poi.id === selectedId;
+            return (
+              <section
+                key={poi.id}
+                role="listitem"
+                aria-label={`${meta.label}: ${poiTitle(poi)}`}
+                aria-current={selected || undefined}
+                data-poi-id={poi.id}
+                className="swd-poi-card"
+                onClick={() => { if (!selected && !suppressClickRef.current) onSelect(poi.id); }}
+              >
+                <span aria-hidden className={`swd-poi-tile swd-poi-${poi.category}`} dangerouslySetInnerHTML={{ __html: poiGlyphSvg(poi.category) }} />
+                <div className="min-w-0 flex-1">
+                  <h3 className="swd-poi-card-title truncate font-semibold leading-snug text-ink">{poiTitle(poi)}</h3>
+                  <p className="truncate text-caption text-muted">
+                    {meta.label} · {t("locator.fromSpot", { distance: formatMeters(poi.distance_m, unit) })}{fee && <> · {fee}</>}
+                  </p>
+                  {(state || hours.length > 0) && (
+                    <p className="truncate text-caption text-ink-soft" title={hours.join("\n") || undefined}>
+                      {state && <OpeningBadge state={state} />}
+                      {state && hours.length > 0 && " · "}
+                      {hours.length > 0 && <><span className="sr-only">{t("locator.openingHours")}</span>{hours[0]}{hours.length > 1 && " …"}</>}
+                    </p>
+                  )}
+                  <p className="truncate text-micro text-muted" title={t("locator.osmData")}>{t("locator.osmShort")}</p>
+                </div>
+                <a
+                  href={hrefFor(poi)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("locator.openIn", { app: mapsAppName() })}
+                  title={t("locator.openIn", { app: mapsAppName() })}
+                  className="swd-poi-go"
+                  tabIndex={selected ? undefined : -1}
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <svg aria-hidden width="17" height="17" viewBox="0 0 20 20"><path d="M4 16.5 10 3l6 13.5-6-3.2-6 3.2Z" fill="currentColor" /></svg>
+                </a>
+              </section>
+            );
+          })}
+        </div>
+      </div>
+      <button type="button" className="back-glyph swd-poi-arrow" aria-label={t("locator.nextPlace")} disabled={index >= pois.length - 1} onClick={() => step(1)}>
+        <ChevronRightIcon width={18} height={18} />
+      </button>
     </div>
   );
 }
 
-const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Space between two cards in the row. */
+const CARD_GAP = 8;
+
 
 const modeLabel = (mode: RouteMode) => t(`locator.mode.${mode}`);
 
