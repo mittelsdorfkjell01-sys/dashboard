@@ -215,7 +215,7 @@ async function mockLanding(page: import("@playwright/test").Page) {
 }
 
 test("hero search morphs into the header with the scroll and stays clickable", async ({ page }, testInfo) => {
-  // Scroll-Morph (2026-12-25): over the last 140px before the header line the
+  // Scroll-Morph (2026-12-25): over the last 240px (140 until 2026-12-26) before the header line the
   // real hero trigger narrows and rises with the finger, then hands over.
   await mockLanding(page);
   await page.goto("/");
@@ -226,10 +226,10 @@ test("hero search morphs into the header with the scroll and stays clickable", a
   expect(rest).not.toBeNull();
   expect(sentinelBox).not.toBeNull();
 
-  // Half way through the adaptive range: the morph spans at most 140px and
+  // Half way through the adaptive range: the morph spans at most 240px and
   // never more than the distance from rest to the header line (84px), so a
   // short phone hero morphs over a shorter stretch.
-  const range = Math.max(1, Math.min(140, sentinelBox!.y - 84));
+  const range = Math.max(1, Math.min(240, sentinelBox!.y - 84));
   const midScroll = Math.max(0, sentinelBox!.y - (84 + range / 2));
   await page.evaluate((scrollY) => window.scrollTo(0, scrollY), midScroll);
   await expect.poll(async () => (await trigger.boundingBox())?.width ?? 0).toBeLessThan(rest!.width - 20);

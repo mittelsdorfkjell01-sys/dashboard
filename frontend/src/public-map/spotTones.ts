@@ -1,3 +1,5 @@
+import type { LiveConditionsRead } from "../lib/api";
+import { headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import type { Spot } from "../lib/types";
 import { windColor } from "../lib/windScale";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
@@ -53,6 +55,25 @@ export function spotTones(spots: readonly Spot[], tiles: readonly DecodedFieldTi
     } else {
       const reading = windReading(values);
       if (reading) tones.set(spot.id, windColor(reading.knots));
+    }
+  }
+  return tones;
+}
+
+/** The same colours from the spots' point forecasts (`/spots/live`), used
+ *  while the map's field is not public (user decision 2026-12-26). */
+export function liveTones(live: Iterable<LiveConditionsRead>, product: "wind" | "waves"): Map<string, string> {
+  const tones = new Map<string, string>();
+  for (const item of live) {
+    const current = item.current;
+    if (!current) continue;
+    if (product === "waves") {
+      const height = headlineWaveM(current);
+      const period = headlineWavePeriodS(current);
+      const tone = height != null && period != null ? waveTone(height, period) : null;
+      if (tone) tones.set(item.spot_id, tone);
+    } else if (current.wind != null && Number.isFinite(current.wind)) {
+      tones.set(item.spot_id, windColor(current.wind));
     }
   }
   return tones;

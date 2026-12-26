@@ -167,6 +167,7 @@ html[data-theme="dark"] {
    nudge the page — including the fixed header — sideways. */
 html { color-scheme: light dark; scrollbar-gutter: stable; transition: background-color var(--sw-dur-base) var(--sw-ease), color var(--sw-dur-base) var(--sw-ease); }
 html[data-theme="dark"] { color-scheme: dark; }
+html[data-fullscreen-map] { overflow: hidden; scrollbar-gutter: auto; }
 
 /* The rose on its map (2026-12-20, map theme since 2026-12-25): the map
    under the rose is light unless "Karte dunkel" is on, whatever the site

@@ -355,7 +355,6 @@
   transform-origin: 50% 100%;
 }
 .swd-pm-callout-card:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 2px; }
-.swd-pm-callout-card:hover .text-ink { text-decoration: underline; text-underline-offset: 2px; }
 .swd-pm-callout-photo { display: block; width: 56px; height: 56px; flex: none; overflow: hidden; border-radius: 8px; }
 .swd-pm-callout-tip {
   position: absolute;
