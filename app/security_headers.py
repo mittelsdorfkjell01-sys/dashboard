@@ -10,7 +10,10 @@ CONTENT_SECURITY_POLICY = (
     "font-src 'self' data: https://fonts.gstatic.com; "
     "img-src 'self' data: blob: https:; "
     "connect-src 'self' https://api.maptiler.com https://*.maptiler.com https://*.cartocdn.com https://tiles.openfreemap.org "
-    "https://tiles.mapterhorn.com https://s3.amazonaws.com https://server.arcgisonline.com; "
+    "https://tiles.mapterhorn.com https://s3.amazonaws.com https://server.arcgisonline.com"
+    # Wave field tiles and series live in Neon object storage (the publication
+    # manifest carries their absolute URLs); the browser fetches them directly.
+    " https://*.storage.c-3.eu-central-1.aws.neon.tech; "
     "worker-src 'self' blob:; manifest-src 'self'"
 )
 

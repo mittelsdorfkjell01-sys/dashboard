@@ -59,3 +59,14 @@ def test_api_csp_allows_every_map_tile_host():
     sources = _connect_src(CONTENT_SECURITY_POLICY)
     missing = sorted(host for host in _tile_hosts() if not _allowed(host, sources))
     assert missing == [], f"add to connect-src in app/security_headers.py: {missing}"
+
+
+# The wave map fetches its field tiles straight from Neon object storage: the
+# manifest's field_template is an absolute URL on the bucket host. Missing from
+# connect-src, every wave tile was blocked on production (found 2026-12-25).
+WEATHER_FIELD_STORAGE_HOST = "br-noisy-shape-alu26888.storage.c-3.eu-central-1.aws.neon.tech"
+
+
+def test_csp_allows_weather_field_storage():
+    for policy in (_vercel_policy(), CONTENT_SECURITY_POLICY):
+        assert _allowed(WEATHER_FIELD_STORAGE_HOST, _connect_src(policy))

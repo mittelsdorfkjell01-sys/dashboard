@@ -25,7 +25,8 @@
   --pm-mark-halo: 0 1px 4px rgb(15 25 25 / 35%);
   --pm-glass: rgb(255 255 255 / 86%);
   --pm-tick: #CFC8BE;
-  --pm-gap: calc(12px + env(safe-area-inset-bottom, 0px));
+  /* The dock floats clear of the bottom edge (2026-12-25; 12px before). */
+  --pm-gap: calc(32px + env(safe-area-inset-bottom, 0px));
   /* The site theme's panel tokens, captured here: the island re-declares the
      --sw-* tokens dark for itself, and docked onto the forecast strip it
      takes these back. */
@@ -58,7 +59,11 @@
 }
 
 /* Docked in a page (results, 2026-11-28): fills its frame instead of the window. */
-.swd-pm.is-embedded { position: absolute; }
+.swd-pm.is-embedded {
+  position: absolute;
+  /* A map inside a page keeps its island close to its own bottom edge. */
+  --pm-gap: calc(12px + env(safe-area-inset-bottom, 0px));
+}
 .swd-pm.is-ground-map { --pm-ground: #F6F4F1; }
 .swd-pm.is-map-dark { --pm-ground: #4B544E; --pm-name-ink: #FFFFFF; }
 .swd-pm.is-map-dark.is-ground-map { --pm-ground: #4A525D; }
@@ -134,26 +139,77 @@
   box-shadow: var(--sw-shadow-card);
 }
 
-/* --- back and search: bare glyphs in the top corners ------------------ */
-.swd-pm-back { position: absolute; z-index: 8; top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); }
+/* --- back and search ---------------------------------------------------
+   The back disc sits exactly where the spot page's does (LandingHeader, not
+   sticky: px-4 / sm:px-8 inside the 1570px page column, pt-9 / sm:pt-12, a
+   44px row), so stepping from a spot to its map does not move it
+   (2026-12-25; before 8px from the corner). The search is the landing
+   page's bar, centred on the same row (components/Header). */
+.swd-pm {
+  --pm-top: 36px;
+  --pm-edge: 16px;
+  /* Folded, the search is a slim bar as tall as the back disc (2026-12-26:
+     "deutlich kleiner und schmaler" than the landing bar); the panel it
+     opens into is the landing page's, unchanged. */
+  --pm-search-h: 44px;
+  --pm-search-w: 220px;
+}
+@media (min-width: 640px) {
+  .swd-pm {
+    --pm-top: 48px;
+    --pm-edge: max(32px, (100% - 1570px) / 2 + 32px);
+    --pm-search-w: 320px;
+  }
+}
+.swd-pm-back {
+  position: absolute;
+  z-index: 8;
+  top: max(var(--pm-top), env(safe-area-inset-top, 0px));
+  left: max(var(--pm-edge), env(safe-area-inset-left, 0px));
+}
 .swd-pm-search {
   position: absolute;
   z-index: 8;
-  top: calc(8px + env(safe-area-inset-top, 0px));
-  right: calc(8px + env(safe-area-inset-right, 0px));
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  color: var(--pm-spot);
-  filter: var(--pm-glyph-halo);
+  /* Centred on the back disc's row (44px tall). */
+  top: calc(max(var(--pm-top), env(safe-area-inset-top, 0px)) + 22px - var(--pm-search-h) / 2);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  /* Clear of the back disc on both sides, so it stays centred. */
+  width: min(var(--pm-search-w), calc(100% - 2 * (var(--pm-edge) + 44px + 8px)));
 }
-.swd-pm-search .swd-inline-search button { width: 44px; height: 44px; border: 0; background: transparent; box-shadow: none; color: inherit; }
-.swd-pm-search .swd-inline-search button svg { width: 22px; height: 22px; }
+/* The folded entry itself (desktop SearchBar, phone MobileSearchTrigger);
+   its glass is a layer inside it since the landing's scroll morph (#190). */
+.swd-pm-search button.rounded-search { height: var(--pm-search-h); gap: 8px; padding-left: 16px; padding-right: 10px; }
+.swd-pm-search .hero-glass-hint { font-size: 0.875rem; }
+.swd-pm-search .hero-glass-lupe { width: 28px; height: 28px; }
+.swd-pm-search .hero-glass-lupe svg { font-size: 1.125rem; }
 
 /* The controls are the map island (components/map/MapIsland, 2026-12-20):
    it heads the bottom dock. Either/or choices in its layer field
    (particles | arrows, wave parts) are the site's Segmented, full width. */
+/* Smaller here than on the spot page (2026-12-25): on the phone narrower
+   toggles without icons, on the desktop smaller toggles and buttons. */
+.swd-pm {
+  --pm-island-h: 40px;
+  --pm-island-btn: 32px;
+  /* The wave's shoulders either side of the docked island. */
+  --pm-shoulder: 36px;
+}
+@media (min-width: 640px) { .swd-pm { --pm-island-h: 42px; --pm-island-btn: 34px; --pm-shoulder: 64px; } }
+.swd-pm .swd-island-bar { height: var(--pm-island-h); }
+.swd-pm .swd-island-btn { width: var(--pm-island-btn); height: var(--pm-island-btn); }
+.swd-pm .swd-island-btn svg { width: 18px; height: 18px; }
+.swd-pm .swd-island-sep { height: 20px; margin: 0 3px; }
+.swd-pm .swd-island-toggle { grid-auto-columns: 54px; }
+.swd-pm .swd-island-seg { height: var(--pm-island-btn); gap: 5px; font-size: 0.75rem; }
+.swd-pm .swd-island-panel { right: 4px; bottom: 4px; width: var(--pm-island-btn); height: var(--pm-island-btn); border-radius: calc(var(--pm-island-btn) / 2); }
+.swd-pm .swd-island.is-open .swd-island-panel { right: 0; bottom: calc(var(--pm-island-h) + 8px); }
+@media (min-width: 640px) {
+  .swd-pm .swd-island-toggle { grid-auto-columns: 80px; }
+  .swd-pm .swd-island-seg { font-size: 0.8125rem; }
+  .swd-pm .swd-island-seg svg { width: 14px; height: 14px; }
+}
 .swd-pm-segment { margin: 4px 0; }
 .swd-pm-segment > button { flex: 1; }
 .swd-pm-credit { margin-top: 6px; }
@@ -161,7 +217,7 @@
 .swd-pm-message {
   position: absolute;
   z-index: 9;
-  top: calc(68px + env(safe-area-inset-top, 0px));
+  top: calc(max(var(--pm-top), env(safe-area-inset-top, 0px)) + 64px);
   left: 0;
   right: 0;
   margin-inline: auto;
@@ -180,7 +236,7 @@
 .swd-pm-notice {
   position: absolute;
   z-index: 9;
-  top: calc(68px + env(safe-area-inset-top, 0px));
+  top: calc(max(var(--pm-top), env(safe-area-inset-top, 0px)) + 64px);
   left: 0;
   right: 0;
   width: max-content;
@@ -213,33 +269,46 @@
 }
 .swd-pm-dock > * { pointer-events: auto; }
 
-/* The slim bar: the height of one row (2026-11-20). */
-.swd-pm-bar {
-  position: relative;
+/* The tapped spot's card, on the spot (SpotCallout, 2026-12-25, variant 1
+   "Sprechblase mit Foto"; replaces the slim bar at the bottom). The anchor
+   sits on the spot; the card stands above the selected disc (16px radius)
+   with a gap for the tip, which points at the spot. */
+.swd-pm-callout { position: absolute; left: 0; top: 0; z-index: 9; width: 0; height: 0; }
+.swd-pm-callout-card {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  display: flex;
+  width: min(280px, calc(100vw - 24px));
+  box-sizing: border-box;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px 10px 10px;
+  translate: -50% 0;
   border-radius: var(--sw-radius, 14px);
   background: var(--sw-surface);
   box-shadow: var(--sw-shadow-float);
-  animation: swd-pm-rise 0.2s var(--sw-ease, ease);
+  animation: swd-pm-callout-in 0.22s var(--sw-ease, ease) both;
+  transform-origin: 50% 100%;
 }
-.swd-pm-bar-row { display: flex; min-height: 56px; align-items: center; gap: 8px; padding: 4px 4px 4px 14px; }
-.swd-pm-bar-values { display: flex; flex: none; flex-direction: column; align-items: flex-end; gap: 1px; white-space: nowrap; }
-.swd-pm-bar-link { display: flex; height: 44px; align-items: center; gap: 2px; padding: 0 4px 0 8px; white-space: nowrap; }
-.swd-pm-bar-link:hover .swd-pm-bar-link-text { text-decoration: underline; }
-.swd-pm-bar-link:focus-visible,
-.swd-pm-hazard-btn:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: -2px; }
-.swd-pm-hazard-btn { position: relative; display: grid; place-items: center; width: 22px; height: 22px; flex: none; border-radius: 999px; }
-.swd-pm-hazard-btn::before { content: ""; position: absolute; inset: -11px; } /* 44px target */
-.swd-pm-hazard { display: grid; flex: none; place-items: center; width: 18px; height: 18px; border-radius: 999px; background: var(--sw-danger); color: var(--sw-surface); font-size: 12px; font-weight: 700; line-height: 1; }
-.swd-pm-bar-hazard { display: flex; align-items: flex-start; gap: 8px; padding: 10px 14px 0; }
-.swd-pm-icon-gap { display: inline-block; width: 14px; flex: none; }
+.swd-pm-callout-card:focus-visible { outline: 2px solid var(--sw-accent); outline-offset: 2px; }
+.swd-pm-callout-card:hover .text-ink { text-decoration: underline; text-underline-offset: 2px; }
+.swd-pm-callout-photo { display: block; width: 56px; height: 56px; flex: none; overflow: hidden; border-radius: 8px; }
+.swd-pm-callout-tip {
+  position: absolute;
+  bottom: 17px;
+  left: -7px;
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--sw-surface);
+  transform: rotate(45deg);
+  animation: swd-pm-callout-in 0.22s var(--sw-ease, ease) both;
+}
+@keyframes swd-pm-callout-in { from { opacity: 0; translate: -50% 6px; } }
+.swd-pm-callout-tip { animation-name: swd-pm-tip-in; }
+@keyframes swd-pm-tip-in { from { opacity: 0; } }
 @keyframes swd-pm-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-@media (max-width: 350px) {
-  .swd-pm-bar-link-text { display: none; }
-}
-@media (max-width: 420px) {
-  .swd-pm-bar-link-text { display: none; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .swd-pm *,
@@ -280,10 +349,19 @@
 .swd-pm.is-dark .swd-pm-strip { --pm-strip-sea: #5C7488; }
 .swd-pm-strip-sea { fill: var(--pm-strip-sea); }
 
-/* The island docked onto the strip: the strip's colour and tokens, a tab
-   with square feet whose outer corners round out into the strip. */
+/* The island docked onto the strip (2026-12-25, user choice M1 "Aus der
+   Pille"): the strip rises in a soft S-curve to a flat crest the island
+   lies on and runs down mirrored, one surface in the strip's colour. The
+   shoulders are always there and grow out of the pill's top corners; on
+   the spot map they are folded to nothing and the island is the dark pill.
+   PublicMap morphs the strip out of the pill and back (same 560 ms). */
 .swd-pm .swd-island.is-docked {
   --island-ground: var(--pm-c-surface);
+  --island-fg: var(--pm-c-ink);
+  --island-fg-soft: var(--pm-c-muted);
+  --island-pill: var(--pm-c-ink);
+  --island-pill-fg: var(--pm-c-surface);
+  --island-sep: var(--pm-c-line);
   --sw-surface: var(--pm-c-surface);
   --sw-ink: var(--pm-c-ink);
   --sw-ink-soft: var(--pm-c-soft);
@@ -297,18 +375,43 @@
   color: var(--sw-ink);
   color-scheme: inherit;
 }
-.swd-pm .swd-island.is-docked .swd-island-bar { border-radius: 26px 26px 0 0; box-shadow: 0 -12px 24px -18px rgb(0 0 0 / 45%); }
+.swd-pm .swd-island-bar { border-radius: calc(var(--pm-island-h) / 2); transition: border-radius 560ms cubic-bezier(0.65, 0, 0.35, 1); }
+.swd-pm .swd-island-bar::before,
+.swd-pm .swd-island-bar::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  /* 1px into the pill, so no hairline shows where they meet. */
+  width: calc(var(--pm-shoulder) + 1px);
+  height: 100%;
+  background: var(--island-ground);
+  pointer-events: none;
+  transform: scale(0);
+  transition: transform 560ms cubic-bezier(0.65, 0, 0.35, 1);
+  -webkit-mask: var(--pm-shoulder-mask) center / 100% 100% no-repeat;
+  mask: var(--pm-shoulder-mask) center / 100% 100% no-repeat;
+}
+.swd-pm .swd-island-bar::before {
+  right: calc(100% - 1px);
+  transform-origin: 100% 0;
+  --pm-shoulder-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42' preserveAspectRatio='none'%3E%3Cpath d='M0 42C32 42 32 0 64 0V42Z'/%3E%3C/svg%3E");
+}
+.swd-pm .swd-island-bar::after {
+  left: calc(100% - 1px);
+  transform-origin: 0 0;
+  --pm-shoulder-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42' preserveAspectRatio='none'%3E%3Cpath d='M64 42C32 42 32 0 0 0V42Z'/%3E%3C/svg%3E");
+}
+.swd-pm .swd-island.is-docked .swd-island-bar {
+  border-radius: 0;
+  box-shadow: none;
+  /* One soft shadow round crest and shoulders, cut at the strip's top edge
+     so no seam shows where the two meet. */
+  filter: drop-shadow(0 -2px 8px rgb(36 28 23 / 10%));
+  clip-path: inset(-400px -120px 0 -120px);
+}
 .swd-pm .swd-island.is-docked .swd-island-bar::before,
-.swd-pm .swd-island.is-docked .swd-island-bar::after { content: ""; position: absolute; bottom: 0; width: 14px; height: 14px; pointer-events: none; }
-.swd-pm .swd-island.is-docked .swd-island-bar::before { left: -14px; background: radial-gradient(circle at 0 0, transparent 13.5px, var(--island-ground) 14px); }
-.swd-pm .swd-island.is-docked .swd-island-bar::after { right: -14px; background: radial-gradient(circle at 100% 0, transparent 13.5px, var(--island-ground) 14px); }
-.swd-pm .swd-island.is-docked .swd-island-btn { color: var(--sw-ink); }
+.swd-pm .swd-island.is-docked .swd-island-bar::after { transform: none; }
 .swd-pm .swd-island.is-docked .swd-island-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--sw-ink) 8%, transparent); }
-.swd-pm .swd-island.is-docked .swd-island-seg { color: var(--sw-muted); }
-.swd-pm .swd-island.is-docked .swd-island-seg:not([aria-pressed="true"]):hover { color: var(--sw-ink); }
-.swd-pm .swd-island.is-docked .swd-island-seg[aria-pressed="true"] { color: var(--sw-surface); }
-.swd-pm .swd-island.is-docked .swd-island-pill { background: var(--sw-ink); }
-.swd-pm .swd-island.is-docked .swd-island-sep { background: var(--sw-line); }
 .swd-pm .swd-island.is-docked .swd-island-btn:focus-visible,
 .swd-pm .swd-island.is-docked .swd-island-seg:focus-visible,
 .swd-pm .swd-island.is-docked .swd-island-choice:focus-visible { outline-color: var(--sw-ink); }
@@ -317,6 +420,8 @@
 .swd-pm .swd-island.is-docked .swd-island-body [aria-pressed="true"] { color: var(--sw-ink); }
 .swd-pm .swd-island.is-docked .swd-island-divider { background: var(--sw-line); }
 .swd-pm .swd-island.is-docked .swd-island-thumb { box-shadow: 0 0 0 1px var(--sw-line); }
+/* The strip leaving: a copy shrinks back into the pill (PublicMap). */
+.swd-pm-strip.is-leaving { position: absolute; z-index: -1; margin: 0; pointer-events: none; animation: none; }
 .swd-pm-strip-box { position: relative; }
 .swd-pm-strip-band { position: absolute; top: 22px; border-radius: 8px; background: var(--pm-strip-band); pointer-events: none; }
 .swd-pm-strip-scroll {

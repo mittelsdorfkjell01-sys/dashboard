@@ -24,9 +24,10 @@ import { ArrowLayer, type ArrowTransition } from "./ArrowLayer";
 import { FieldLayer } from "./FieldLayer";
 import { ParticleLayer } from "./ParticleLayer";
 import ForecastTile, { type TileHour } from "./ForecastTile";
+import { playDockMorph, snapshotDock, type DockSnapshot } from "./dockMorph";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { DETAIL_FROM, groundStyle, NAMES_FROM, showCoastline, SPOT_PITCH, syncTerrain, waterMaskStyle, type GroundView } from "./mapStyle";
+import { groundStyle, NAMES_FROM, showCoastline, waterMaskStyle, type GroundView } from "./mapStyle";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
 import { setMapTheme, useMapTheme, type MapTheme } from "../lib/mapTheme";
@@ -34,7 +35,7 @@ import { getLenis } from "../lib/lenis";
 import MapIsland, { IslandButton, IslandChoice, IslandDivider, IslandSwitch, LocateGlyph } from "../components/map/MapIsland";
 import { MODES } from "./mapModes";
 import Segmented from "../components/ui/Segmented";
-import SpotBar from "./SpotBar";
+import SpotCallout from "./SpotCallout";
 import SpotKeyList from "./SpotKeyList";
 import { clusterLeaves, heldMarks, installSpotLayers, showSpotNames, spotMarkAt, updateSpotLayers, whenSpotsDrawn, whenSpotsReady, type SpotLayerState, type SpotMark } from "./spotLayers";
 import { ClusterBloom } from "./clusterBloom";
@@ -57,6 +58,24 @@ const MAX_ZOOM = 13;
 const SPOT_CLOSE_ZOOM = 12.5;
 const HOUR_MS = 3_600_000;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+type CameraPadding = { top: number; bottom: number; left: number; right: number };
+/** Applies a new padding without moving the view: the place at the new
+ *  padded centre becomes the centre. Animating the padding in a zoom made
+ *  the target swerve (2026-12-25). */
+function padInPlace(map: MapLibreMap, padding: CameraPadding) {
+  const canvas = map.getCanvas();
+  const x = padding.left + (canvas.clientWidth - padding.left - padding.right) / 2;
+  const y = padding.top + (canvas.clientHeight - padding.top - padding.bottom) / 2;
+  map.jumpTo({ padding, center: map.unproject([x, y]) });
+}
+/** Zooms straight onto a place (2026-12-25, "einfach straight ranzoomen"):
+ *  the place travels in a straight line to its spot while the zoom changes.
+ *  easeTo let a zooming target drift outward first and come back; flyTo
+ *  with its peak pinned to the start zoom never zooms out on the way. */
+function zoomStraight(map: MapLibreMap, center: maplibregl.LngLatLike, zoom: number, duration: number) {
+  map.flyTo({ center, zoom, duration, easing: houseEase, minZoom: Math.min(map.getZoom(), zoom), essential: true });
+}
 const hourKey = (at: number) => Math.floor(at / HOUR_MS) * HOUR_MS;
 /** A spot, or (wind/waves, 2026-11-21) any tapped point on the map. */
 type Selection = { kind: "spot"; id: string } | { kind: "point"; lng: number; lat: number };
@@ -72,6 +91,8 @@ interface Layers {
  *  carries — in practice the hours since the model run started. */
 const PAST_MS = 24 * HOUR_MS;
 const FUTURE_MS = 7 * 24 * HOUR_MS;
+/** A publication ending further back than this is expired, not a forecast. */
+const STALE_AFTER_MS = 6 * HOUR_MS;
 function clockTimes(times: string[], now = Date.now()): string[] {
   const ordered = [...times].sort((a, b) => Date.parse(a) - Date.parse(b));
   const inWindow = ordered.filter((time) => { const at = Date.parse(time); return at >= now - PAST_MS && at <= now + FUTURE_MS; });
@@ -239,8 +260,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
   const [viewport, setViewport] = useState<{ center: [number, number]; bounds: FieldViewportBounds }>();
-  /** The spot view tilted over the terrain (N05), for tests and debugging. */
-  const [tilted, setTilted] = useState(false);
   const layersRef = useRef<{ field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; mask?: MapLibreMap; waterMask?: WaterMaskTexture }>({});
   /** Creates the hidden water mask on first use (set by the map effect). */
   const ensureMaskRef = useRef<() => MapLibreMap | undefined>(() => undefined);
@@ -255,7 +274,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     try {
       ground = new maplibregl.Map({
         container: groundRef.current, style: groundStyle(viewRef.current, themeRef.current), ...camera,
-        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, dragRotate: false, pitchWithRotate: false,
+        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false, dragRotate: false, pitchWithRotate: false, maxPitch: 0,
         // Names fade in and out as they win or lose their place (2026-12-02;
         // before 0, so labels blinked on every zoom step).
         touchPitch: false, renderWorldCopies: false, fadeDuration: 180,
@@ -348,16 +367,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       });
     };
     ground.on("style.load", installSpots);
-    // N05 "Gelände 3D" (2026-12-22): close to a spot the view tilts over real
-    // terrain. Every style load starts without terrain, so it goes in again;
-    // zoomed back out of the spot range, the view straightens itself.
-    const keepTerrain = () => { syncTerrain(ground); setTilted(ground.getPitch() > 1); };
-    const straighten = () => {
-      if (ground.getPitch() > 1 && ground.getZoom() < DETAIL_FROM - 0.5 && !ground.isMoving()) ground.easeTo({ pitch: 0, duration: reducedMotion() ? 0 : 400 });
-    };
-    ground.on("style.load", keepTerrain);
-    ground.on("pitchend", keepTerrain);
-    ground.on("zoomend", straighten);
+    // The map always looks straight down (2026-12-25, user decision): the
+    // tilted spot view over 3D terrain (N05, 2026-12-22) is gone.
     // Start once the STYLE is ready, not on "load": "load" also waits for
     // every first tile, and a height tile that never answers (blocked
     // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
@@ -403,9 +414,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       stopWarming();
       stopSpotImages();
       ground.off("style.load", installSpots);
-      ground.off("style.load", keepTerrain);
-      ground.off("pitchend", keepTerrain);
-      ground.off("zoomend", straighten);
       ground.off("style.load", installWeather);
       resize.disconnect();
       layersRef.current.particles?.destroy();
@@ -440,6 +448,13 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const candidate = manifestResponse?.manifest;
     if (!candidate) return undefined;
     const names = new Set(candidate.variables.map((variable) => variable.name));
+    // A publication whose last hour is long past is no forecast any more
+    // (2026-12-25: the wave map still offered a run from 2026-11-19 whose
+    // tiles were gone, and said "Failed to fetch"). Then the map says the
+    // field is not available instead of showing an old clock.
+    const lastAt = Math.max(...candidate.valid_times.map((time) => Date.parse(time)));
+    // An empty list is a broken publication: its own error says so.
+    if (Number.isFinite(lastAt) && lastAt < Date.now() - STALE_AFTER_MS) return undefined;
     return (product === "waves" ? names.has("wave_u") : names.has("wind_u")) ? candidate : undefined;
   }, [manifestResponse, product]);
   const source = useMemo(() => (manifest ? new FieldSource(manifest) : null), [manifest]);
@@ -738,14 +753,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       endBloom();
       const center: [number, number] = [spot.coords[1], spot.coords[0]];
       // A tap on a spot always zooms in to it (2026-11-28). Wind/Wellen open
-      // the forecast strip, so the spot sits a little higher. Since N05
-      // (2026-12-22) close to the beach and tilted over the terrain, as the
-      // spot is what matters; the globe stays upright.
+      // the forecast strip, so the spot sits a little higher. Close to the
+      // beach (N05, 2026-12-22), seen straight from above (2026-12-25).
       const zoom = Math.max(map.getZoom(), SPOT_CLOSE_ZOOM);
-      const tilt = viewRef.current.globe ? undefined : SPOT_PITCH;
-      if (tilt) syncTerrain(map, true);
-      const padding = { bottom: minimal ? 0 : mode === "spots" ? 200 : 260, top: 0, left: 0, right: 0 };
+      // On Spots the card stands above the spot, so the spot sits a little
+      // below the middle (2026-12-25; before 200px up for the bottom bar).
+      const padding = minimal ? { bottom: 0, top: 0, left: 0, right: 0 } : mode === "spots" ? { bottom: 40, top: 160, left: 0, right: 0 } : { bottom: 260, top: 0, left: 0, right: 0 };
       const duration = reducedMotion() ? 0 : undefined;
+      // Before any listener: this jump ends at once with its own "moveend".
+      padInPlace(map, padding);
       // Other names step back during the flight and fade in once it lands;
       // the chosen spot keeps its own (2026-12-04).
       if (duration !== 0) {
@@ -756,8 +772,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       // A spot already in view (typically after a bloom) is reached with the
       // bloom's own calm curve; a distant one by a real flight out, across and
       // down (2026-11-28).
-      if (map.getBounds().contains(center)) map.easeTo({ center, zoom, pitch: tilt, padding, duration: duration ?? 1100, easing: houseEase });
-      else map.flyTo({ center, zoom, pitch: tilt, padding, duration: duration ?? 1400, curve: 1.5 });
+      if (map.getBounds().contains(center)) zoomStraight(map, center, zoom, duration ?? 1100);
+      else map.flyTo({ center, zoom, duration: duration ?? 1400, curve: 1.5 });
     }
   }, [map, mode, minimal, endBloom]);
 
@@ -810,7 +826,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     };
     // Listen only after starting: easeTo first stops any running camera
     // move, and that move's own "moveend" must not count as landing.
-    map.easeTo({ center, zoom: focus.zoom, duration: 700, easing: houseEase });
+    zoomStraight(map, center, focus.zoom, 700);
     map.on("moveend", land);
     window.setTimeout(() => void land(), 1000);
   }, [map, endBloom, holdSpots]);
@@ -878,7 +894,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const region = picked?.kind === "region" && picked.id
       ? regions?.find((candidate) => candidate.id === picked.id)
       : !picked && needle ? regions?.find((candidate) => candidate.name.toLowerCase() === needle) : undefined;
-    if (region?.center) map.easeTo({ center: [region.center.lon, region.center.lat], zoom: toCanvasZoom(REGION_FOCUS_ZOOM), duration: reducedMotion() ? 0 : 650 });
+    if (region?.center) zoomStraight(map, [region.center.lon, region.center.lat], toCanvasZoom(REGION_FOCUS_ZOOM), reducedMotion() ? 0 : 650);
   };
 
   const [user, setUser] = useState<[number, number] | null>(null);
@@ -895,7 +911,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       (position) => {
         const at: [number, number] = [position.coords.longitude, position.coords.latitude];
         setUser(at);
-        map?.easeTo({ center: at, zoom: Math.max(map.getZoom(), toCanvasZoom(9)), duration: reducedMotion() ? 0 : 650 });
+        if (map) zoomStraight(map, at, Math.max(map.getZoom(), toCanvasZoom(9)), reducedMotion() ? 0 : 650);
       },
       () => setNotice(t("map.locationUnavailable")),
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 300_000 },
@@ -909,32 +925,37 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }, []);
 
   // The island docks onto the forecast strip on Wind/Wellen and drops back
-  // to the bottom as the pill on Spots (2026-12-22): it slides between the
-  // two places instead of jumping, and with the strip as it grows.
+  // to the bottom as the pill on Spots (2026-12-22). Between Spots and the
+  // weather the strip morphs out of the pill and back (M1, 2026-12-25,
+  // dockMorph); otherwise the island slides with the strip as it grows.
   const dockRef = useRef<HTMLDivElement>(null);
-  const islandTop = useRef<number | null>(null);
+  const dockSnapshot = useRef<DockSnapshot | null>(null);
+  const stopMorph = useRef<() => void>(() => {});
   const hasForecast = Boolean(tileHours);
   const hasSelection = Boolean(selection);
+  const docked = mode !== "spots";
   useLayoutEffect(() => {
-    const island = dockRef.current?.querySelector<HTMLElement>(".swd-island");
-    if (!island) return;
-    const top = island.getBoundingClientRect().top;
-    const before = islandTop.current;
-    islandTop.current = top;
-    if (before == null || reducedMotion() || Math.abs(before - top) < 1) return;
-    island.animate([{ transform: `translateY(${before - top}px)` }, { transform: "none" }], { duration: 380, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
-  }, [mode, hasForecast, hasSelection]);
+    const dock = dockRef.current;
+    if (!dock) return;
+    stopMorph.current();
+    stopMorph.current = () => {};
+    const now = snapshotDock(dock, docked);
+    const before = dockSnapshot.current;
+    dockSnapshot.current = now;
+    if (!before || !now || reducedMotion()) return;
+    stopMorph.current = playDockMorph(dock, before, now);
+  }, [docked, mode, hasForecast, hasSelection]);
   useEffect(() => {
-    const remember = () => { islandTop.current = dockRef.current?.querySelector<HTMLElement>(".swd-island")?.getBoundingClientRect().top ?? null; };
+    const remember = () => { if (dockRef.current) dockSnapshot.current = snapshotDock(dockRef.current, dockSnapshot.current?.docked ?? false); };
     window.addEventListener("resize", remember);
-    return () => window.removeEventListener("resize", remember);
+    return () => { window.removeEventListener("resize", remember); stopMorph.current(); };
   }, []);
 
   // --- render ---------------------------------------------------------------------------
   const fieldOn = mode === "wind" ? layers.wind.field : mode === "waves" ? layers.waves.field : false;
   const unavailable = mode !== "spots" && !manifest && manifestState.status !== "loading";
   const weather = mode !== "spots";
-  const barOpen = !minimal && mode === "spots" && Boolean(selectedSpot);
+  const calloutOpen = !minimal && mode === "spots" && Boolean(selectedSpot);
   // Which weather layers are switched on, for tests and debugging: since
   // stage 2 they are layers inside the map, not elements on the page.
   const drawnLayers = (mode === "wind"
@@ -949,7 +970,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const Title = embedded ? "h2" : "h1";
 
   return (
-    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground} is-map-${mapTheme}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${barOpen ? " has-bar" : ""}`} aria-labelledby="swd-pm-title">
+    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground} is-map-${mapTheme}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}`} aria-labelledby="swd-pm-title">
       <Title id="swd-pm-title" className="sr-only">{t("map.title")}</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
@@ -966,7 +987,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         aria-describedby="public-map-help"
         data-map-ready={map ? "true" : undefined}
         data-layers={drawnLayers}
-        data-tilted={tilted ? "true" : undefined}
       />
       <div ref={maskRef} className="swd-pm-mask" aria-hidden="true" />
       <div ref={bloomRef} className="swd-pm-bloom" aria-hidden="true" />
@@ -975,6 +995,17 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         <SpotKeyList map={map} spots={spots} selectedId={selectedSpot?.id} originsMixed={originsMixed} onSpot={selectSpot} onCluster={(mark) => void zoomToCluster(mark)} />
       )}
       {map && <MapPins map={map} user={user} tapped={selectedPoint} />}
+      {/* The tapped spot's card sits on the spot (2026-12-25, variant 1); on
+          Wind/Wellen the forecast strip carries the way to the spot. */}
+      {map && calloutOpen && selectedSpot && (
+        <SpotCallout
+          map={map}
+          spot={selectedSpot}
+          editorial={originsMixed && selectedSpot.origin !== "community"}
+          meta={[selectedSpot.regionName ?? selectedSpot.region, countryName(selectedSpot.regionCountry ?? undefined)].filter(Boolean).join(" · ")}
+          href={spotPath(selectedSpot)}
+        />
+      )}
 
       {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label={t("map.back")} onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
       {!embedded && <div className="swd-pm-search"><Header onResolve={resolvePlace} /></div>}
@@ -1057,14 +1088,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
             ),
           }}
         />
-        {barOpen && selectedSpot && (
-          <SpotBar
-            title={selectedSpot.name}
-            editorial={originsMixed && selectedSpot.origin !== "community"}
-            meta={[selectedSpot.regionName ?? selectedSpot.region, countryName(selectedSpot.regionCountry ?? undefined)].filter(Boolean).join(" · ")}
-            href={spotPath(selectedSpot)}
-          />
-        )}
         {weather && (
           <ForecastTile
             hours={hours}
