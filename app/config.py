@@ -713,6 +713,12 @@ class Settings(BaseSettings):
     # Without a key the feature is off and routes are only handed to the
     # rider's maps app. The daily budget stays below the free quota.
     ors_api_key: str | None = None
+    # Terrain-aware map animation (docs/terrain-flow.md). Off by default: on
+    # demand it fetches elevation and runs numpy per tile, which is meant for
+    # local testing; production serves precomputed tiles (scripts/build_terrain_flow.py).
+    terrain_flow_enabled: bool = False
+    terrain_flow_dir: str = "data/terrain-flow"
+    terrain_flow_compute_on_demand: bool = True
     # api.openrouteservice.org answers 410 since 2026-11-24 (moved to HeiGIT).
     ors_base_url: str = "https://api.heigit.org/openrouteservice"
     route_timeout_seconds: float = Field(default=6.0, ge=2.0, le=12.0)

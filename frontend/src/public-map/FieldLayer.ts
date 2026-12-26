@@ -1,6 +1,7 @@
 import type { CustomLayerInterface, Map as MapLibreMap } from "maplibre-gl";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
-import { MS_TO_KN } from "./fieldSample";
+import { bearingOf, MS_TO_KN, sampleTiles, waveReading, type WaveComponent } from "./fieldSample";
+import { TERRAIN_ZOOM, tileXY, type TerrainFlowSource } from "../weather-map/terrainFlow";
 import { waveAlpha, waveRgb, windAlpha, windRgb } from "./fieldColors";
 import { isHidden } from "./mapStyle";
 import { linkProgram, overlayState, WEATHER_LAYER, type WaterMaskTexture } from "./overlayGl";
@@ -22,7 +23,20 @@ import { t } from "i18next";
  *
  * Since stage 2 (2026-12-05) a MapLibre custom layer in the ground map, under
  * the place names; before its own canvas and WebGL context over the map.
+ *
+ * Sheltered water (2026-12-26, docs/terrain-flow.md): close in (terrain
+ * response active), the wave colour is painted per terrain tile (~400 m
+ * cells) as height × exposure — a closed bay towards the incoming sea gets
+ * the lower colour. Built a few tiles per frame; until every tile in view is
+ * ready the plain field is drawn, so nothing is ever half-painted or doubled.
  */
+
+/** Cells per side of a sheltered-wave texture (one terrain tile, zoom 9). */
+const EXPOSED_SIZE = 128;
+/** CPU time per frame for building sheltered-wave textures. */
+const EXPOSED_BUDGET_MS = 10;
+/** More terrain tiles in view than this (a tilted view to the horizon): plain field. */
+const EXPOSED_MAX_TILES = 48;
 
 export type FieldKind = "wind" | "waves";
 
@@ -41,6 +55,39 @@ function valueAt(kind: FieldKind, arrays: Record<string, Float32Array>, index: n
   return arrays.total_wave_height?.[index];
 }
 
+function upload(gl: WebGL2RenderingContext, texture: WebGLTexture, width: number, height: number, pixels: Uint8Array) {
+  gl.bindTexture(gl.TEXTURE_2D, texture);
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+}
+
+/** Bilinear read of a grown value grid at a point, weighting only finite cells. */
+function sampleGrown(tile: DecodedFieldTile, values: Float32Array, longitude: number, latitude: number): number | undefined {
+  const z = tile.header.z;
+  const worldX = ((longitude + 180) / 360) * 2 ** z;
+  const clamped = Math.max(-85.05112878, Math.min(85.05112878, latitude));
+  const worldY = ((1 - Math.asinh(Math.tan((clamped * Math.PI) / 180)) / Math.PI) / 2) * 2 ** z;
+  if (Math.floor(worldX) !== tile.header.x || Math.floor(worldY) !== tile.header.y) return undefined;
+  const overlap = tile.header.overlap ?? 0;
+  const w = tile.header.width, h = tile.header.height, inner = w - overlap * 2;
+  const px = Math.max(0, Math.min(w - 1.001, overlap + (worldX - tile.header.x) * inner - 0.5));
+  const py = Math.max(0, Math.min(h - 1.001, overlap + (worldY - tile.header.y) * inner - 0.5));
+  const x0 = Math.floor(px), y0 = Math.floor(py), dx = px - x0, dy = py - y0;
+  let sum = 0, weight = 0;
+  const add = (x: number, y: number, wgt: number) => {
+    const v = values[y * w + x];
+    if (Number.isFinite(v)) { sum += v * (wgt + 1e-3); weight += wgt + 1e-3; }
+  };
+  add(x0, y0, (1 - dx) * (1 - dy)); add(x0 + 1, y0, dx * (1 - dy)); add(x0, y0 + 1, (1 - dx) * dy); add(x0 + 1, y0 + 1, dx * dy);
+  return weight > 0 ? sum / weight : undefined;
+}
+
 export class FieldLayer implements CustomLayerInterface {
   readonly id = WEATHER_LAYER.field;
   readonly type = "custom" as const;
@@ -53,8 +100,32 @@ export class FieldLayer implements CustomLayerInterface {
   private tiles: DecodedFieldTile[] = [];
   private kind: FieldKind = "wind";
   private masked = false;
+  private terrain: TerrainFlowSource | null = null;
+  private component: WaveComponent = "total";
+  /** Grown values per field tile (see `grown`), shared by both paint paths. */
+  private readonly grownCache = new Map<string, Float32Array>();
+  /** Sheltered-wave textures per terrain tile: the newest and its key. */
+  private readonly exposed = new Map<string, { key: string; texture: WebGLTexture }>();
+  private terrainVersion = 0;
+  private versionTimer = 0;
 
   constructor(private readonly map: MapLibreMap, private readonly mask: WaterMaskTexture) {}
+
+  /** Terrain response for sheltered water, or null for the plain field. */
+  setTerrain(terrain: TerrainFlowSource | null) { this.terrain = terrain; }
+
+  /** Which wave part the field shows: its own direction decides the exposure. */
+  setWaveComponent(component: WaveComponent) { this.component = component; }
+
+  /** A terrain tile arrived: rebuild the sheltered textures, at most a few times a second. */
+  terrainChanged() {
+    if (this.versionTimer) return;
+    this.versionTimer = window.setTimeout(() => {
+      this.versionTimer = 0;
+      this.terrainVersion += 1;
+      this.map.triggerRepaint();
+    }, 250);
+  }
 
   setDark(dark: boolean) { this.dark = dark; }
 
@@ -88,13 +159,12 @@ export class FieldLayer implements CustomLayerInterface {
     this.buffer = buffer;
   }
 
-  private texture(tile: DecodedFieldTile, kind: FieldKind, masked: boolean): WebGLTexture {
-    const key = `${tile.key}/${kind}/${this.dark ? "d" : "l"}${masked ? "/m" : ""}`;
-    const existing = this.textures.get(key);
-    if (existing) { this.textures.delete(key); this.textures.set(key, existing); return existing; }
-    const gl = this.gl!;
-    const texture = gl.createTexture();
-    if (!texture) throw new Error(t("map.fieldTexture"));
+  /** The tile's values with one-cell holes repaired and — masked — the sea
+   *  grown a few cells inland, so there is colour right up to the real coast. */
+  private grown(tile: DecodedFieldTile, kind: FieldKind, masked: boolean): Float32Array {
+    const key = `${tile.key}/${kind}${masked ? "/m" : ""}`;
+    const cached = this.grownCache.get(key);
+    if (cached) return cached;
     const { width, height } = tile.header;
     const published = (x: number, y: number) => {
       if (x < 0 || y < 0 || x >= width || y >= height) return undefined;
@@ -108,8 +178,6 @@ export class FieldLayer implements CustomLayerInterface {
       const w = published(x - 1, y), e = published(x + 1, y), n = published(x, y - 1), s = published(x, y + 1);
       values[y * width + x] = w !== undefined && e !== undefined ? (w + e) / 2 : n !== undefined && s !== undefined ? (n + s) / 2 : Number.NaN;
     }
-    // Masked (waves): grow the sea a few cells inland so there is colour right
-    // up to the real coastline; the mask removes whatever lands on land.
     if (masked) {
       for (let pass = 0; pass < 4; pass += 1) {
         const next = values.slice();
@@ -127,6 +195,24 @@ export class FieldLayer implements CustomLayerInterface {
         values = next;
       }
     }
+    this.grownCache.set(key, values);
+    while (this.grownCache.size > 96) {
+      const oldest = this.grownCache.keys().next().value as string | undefined;
+      if (oldest === undefined) break;
+      this.grownCache.delete(oldest);
+    }
+    return values;
+  }
+
+  private texture(tile: DecodedFieldTile, kind: FieldKind, masked: boolean): WebGLTexture {
+    const key = `${tile.key}/${kind}/${this.dark ? "d" : "l"}${masked ? "/m" : ""}`;
+    const existing = this.textures.get(key);
+    if (existing) { this.textures.delete(key); this.textures.set(key, existing); return existing; }
+    const gl = this.gl!;
+    const texture = gl.createTexture();
+    if (!texture) throw new Error(t("map.fieldTexture"));
+    const { width, height } = tile.header;
+    const values = this.grown(tile, kind, masked);
     const has = (x: number, y: number) => (x < 0 || y < 0 || x >= width || y >= height ? true : Number.isFinite(values[y * width + x]));
     const pixels = new Uint8Array(width * height * 4);
     for (let y = 0; y < height; y += 1) for (let x = 0; x < width; x += 1) {
@@ -146,15 +232,7 @@ export class FieldLayer implements CustomLayerInterface {
       pixels[target + 2] = Math.round(color[2] * scale);
       pixels[target + 3] = alpha;
     }
-    gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
-    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, pixels);
+    upload(gl, texture, width, height, pixels);
     this.textures.set(key, texture);
     while (this.textures.size > 320) {
       const oldest = this.textures.keys().next().value as string | undefined;
@@ -166,9 +244,105 @@ export class FieldLayer implements CustomLayerInterface {
     return texture;
   }
 
+  /** Terrain tiles in view, or null when the sheltered path does not apply. */
+  private exposedTiles(): Array<{ x: number; y: number }> | null {
+    const terrain = this.terrain;
+    if (this.kind !== "waves" || !terrain?.isActive || this.map.getProjection()?.type === "globe") return null;
+    const bounds = this.map.getBounds();
+    const nw = tileXY(bounds.getWest(), bounds.getNorth()), se = tileXY(bounds.getEast(), bounds.getSouth());
+    const count = (se.x - nw.x + 1) * (se.y - nw.y + 1);
+    if (count > EXPOSED_MAX_TILES || count <= 0) return null;
+    const list: Array<{ x: number; y: number }> = [];
+    for (let y = nw.y; y <= se.y; y += 1) for (let x = nw.x; x <= se.x; x += 1) list.push({ x, y });
+    return list;
+  }
+
+  /** The wave direction ("from") over a terrain tile: the field's, at its middle or a quarter point. */
+  private seaFrom(x: number, y: number): number | undefined {
+    const n = 2 ** TERRAIN_ZOOM;
+    for (const [fx, fy] of [[0.5, 0.5], [0.25, 0.25], [0.75, 0.25], [0.25, 0.75], [0.75, 0.75]]) {
+      const longitude = ((x + fx) / n) * 360 - 180, latitude = latitudeAt(y + fy, TERRAIN_ZOOM);
+      const reading = waveReading(sampleTiles(this.tiles, longitude, latitude, true), this.component);
+      if (reading) return (bearingOf(reading.dx, reading.dy) + 180) % 360;
+    }
+    return undefined;
+  }
+
+  /** Height × exposure for one terrain tile, as premultiplied colour. */
+  private buildExposed(x: number, y: number, from: number | undefined): Uint8Array {
+    const terrain = this.terrain!;
+    const n = 2 ** TERRAIN_ZOOM;
+    const pixels = new Uint8Array(EXPOSED_SIZE * EXPOSED_SIZE * 4);
+    const grownTiles = this.tiles.map((tile) => ({ tile, values: this.grown(tile, "waves", true) }));
+    let last = grownTiles[0];
+    for (let j = 0; j < EXPOSED_SIZE; j += 1) {
+      const latitude = latitudeAt(y + (j + 0.5) / EXPOSED_SIZE, TERRAIN_ZOOM);
+      for (let i = 0; i < EXPOSED_SIZE; i += 1) {
+        const longitude = ((x + (i + 0.5) / EXPOSED_SIZE) / n) * 360 - 180;
+        let value = last ? sampleGrown(last.tile, last.values, longitude, latitude) : undefined;
+        if (value === undefined) {
+          for (const entry of grownTiles) {
+            value = sampleGrown(entry.tile, entry.values, longitude, latitude);
+            if (value !== undefined) { last = entry; break; }
+          }
+        }
+        if (value === undefined) continue;
+        const height = from === undefined ? value : value * terrain.waves(longitude, latitude, from);
+        const color = waveRgb(height);
+        const alpha = Math.round(waveAlpha(height, this.dark));
+        const scale = alpha / 255, target = (j * EXPOSED_SIZE + i) * 4;
+        pixels[target] = Math.round(color[0] * scale);
+        pixels[target + 1] = Math.round(color[1] * scale);
+        pixels[target + 2] = Math.round(color[2] * scale);
+        pixels[target + 3] = alpha;
+      }
+    }
+    return pixels;
+  }
+
+  /** Ready textures for every terrain tile in view, building what the frame's budget allows; null = not all ready. */
+  private exposedTextures(gl: WebGL2RenderingContext, list: Array<{ x: number; y: number }>): Array<{ x: number; y: number; texture: WebGLTexture }> | null {
+    const fieldKey = this.tiles.map((tile) => tile.key).join(",");
+    const started = performance.now();
+    const ready: Array<{ x: number; y: number; texture: WebGLTexture }> = [];
+    let complete = true, pending = false;
+    for (const { x, y } of list) {
+      const cell = `${x}/${y}`;
+      const from = this.seaFrom(x, y);
+      const key = `${fieldKey}|${this.component}|${this.dark ? "d" : "l"}|${from === undefined ? "-" : Math.round(from)}|v${this.terrainVersion}`;
+      let entry = this.exposed.get(cell);
+      if (!entry || entry.key !== key) {
+        if (performance.now() - started < EXPOSED_BUDGET_MS) {
+          const texture = entry?.texture ?? gl.createTexture();
+          if (!texture) return null;
+          upload(gl, texture, EXPOSED_SIZE, EXPOSED_SIZE, this.buildExposed(x, y, from));
+          entry = { key, texture };
+          this.exposed.set(cell, entry);
+        } else {
+          pending = true;
+          // An older picture of the same place is fine meanwhile; none is not.
+          if (!entry) complete = false;
+        }
+      }
+      if (entry) ready.push({ x, y, texture: entry.texture });
+    }
+    if (pending) this.map.triggerRepaint();
+    while (this.exposed.size > EXPOSED_MAX_TILES * 2) {
+      const oldest = this.exposed.keys().next().value as string | undefined;
+      if (oldest === undefined) break;
+      const removed = this.exposed.get(oldest);
+      if (removed) gl.deleteTexture(removed.texture);
+      this.exposed.delete(oldest);
+    }
+    return complete ? ready : null;
+  }
+
   render(gl: WebGL2RenderingContext) {
     const program = this.program, tiles = this.tiles, kind = this.kind;
     if (!program || !this.buffer || !tiles.length) return;
+    // Sheltered water first: built now, drawn below with the same mesh code.
+    const exposedList = this.exposedTiles();
+    const exposed = exposedList && this.masked ? this.exposedTextures(gl, exposedList) : null;
     overlayState(gl);
     gl.useProgram(program);
     const masked = this.masked && this.mask.bind(gl, 1);
@@ -188,18 +362,16 @@ export class FieldLayer implements CustomLayerInterface {
     // mesh of projected points, so the colour bends with the sphere; cells
     // behind the planet are left out.
     const globe = this.map.getProjection()?.type === "globe";
-    // Tilted over the terrain (N05) the flat rectangle would warp too; the
-    // mesh follows the perspective and the ground.
+    // Tilted over the terrain the flat rectangle would warp too; the mesh
+    // follows the perspective and the ground.
     const cells = globe || this.map.getPitch() > 1 ? 8 : 1;
-    for (const tile of tiles) {
-      const n = 2 ** tile.header.z;
-      const overlap = tile.header.overlap ?? 0;
-      const u0 = overlap / tile.header.width, u1 = (tile.header.width - overlap) / tile.header.width;
-      const v0 = overlap / tile.header.height, v1 = (tile.header.height - overlap) / tile.header.height;
+    const draw = (z: number, x: number, y: number, uv: [number, number, number, number], texture: WebGLTexture) => {
+      const n = 2 ** z;
+      const [u0, u1, v0, v1] = uv;
       const grid: Array<{ x: number; y: number; u: number; v: number; hidden: boolean }> = [];
       for (let row = 0; row <= cells; row += 1) for (let col = 0; col <= cells; col += 1) {
         const fx = col / cells, fy = row / cells;
-        const longitude = ((tile.header.x + fx) / n) * 360 - 180, latitude = latitudeAt(tile.header.y + fy, tile.header.z);
+        const longitude = ((x + fx) / n) * 360 - 180, latitude = latitudeAt(y + fy, z);
         const point = this.map.project([longitude, latitude]);
         grid.push({
           x: (point.x * ratio / width) * 2 - 1, y: 1 - (point.y * ratio / height) * 2,
@@ -214,12 +386,24 @@ export class FieldLayer implements CustomLayerInterface {
         if (a.hidden || b.hidden || c.hidden || d.hidden) continue;
         for (const p of [a, b, c, c, b, d]) vertices.push(p.x, p.y, p.u, p.v);
       }
-      if (!vertices.length) continue;
+      if (!vertices.length) return;
       gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STREAM_DRAW);
       gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 16, 0);
       gl.vertexAttribPointer(texcoord, 2, gl.FLOAT, false, 16, 8);
-      gl.bindTexture(gl.TEXTURE_2D, this.texture(tile, kind, masked));
+      gl.bindTexture(gl.TEXTURE_2D, texture);
       gl.drawArrays(gl.TRIANGLES, 0, vertices.length / 4);
+    };
+    if (exposed && masked) {
+      for (const { x, y, texture } of exposed) draw(TERRAIN_ZOOM, x, y, [0, 1, 0, 1], texture);
+    } else {
+      for (const tile of tiles) {
+        const overlap = tile.header.overlap ?? 0;
+        const uv: [number, number, number, number] = [
+          overlap / tile.header.width, (tile.header.width - overlap) / tile.header.width,
+          overlap / tile.header.height, (tile.header.height - overlap) / tile.header.height,
+        ];
+        draw(tile.header.z, tile.header.x, tile.header.y, uv, this.texture(tile, kind, masked));
+      }
     }
     gl.disableVertexAttribArray(position);
     gl.disableVertexAttribArray(texcoord);
@@ -229,8 +413,13 @@ export class FieldLayer implements CustomLayerInterface {
   destroy() {
     const gl = this.gl;
     if (!gl) return;
+    window.clearTimeout(this.versionTimer);
+    this.versionTimer = 0;
     for (const texture of this.textures.values()) gl.deleteTexture(texture);
     this.textures.clear();
+    for (const { texture } of this.exposed.values()) gl.deleteTexture(texture);
+    this.exposed.clear();
+    this.grownCache.clear();
     if (this.buffer) gl.deleteBuffer(this.buffer);
     if (this.program) gl.deleteProgram(this.program);
     this.gl = undefined;

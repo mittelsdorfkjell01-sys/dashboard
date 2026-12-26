@@ -3,6 +3,7 @@ import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { bearingOf, sampleTiles, waveReading, windReading, type WaveComponent } from "./fieldSample";
 import { linkProgram, overlayState, QuadIndex, screenOf, WEATHER_LAYER, type WaterMaskTexture } from "./overlayGl";
+import { fromBearing, turnAndScale, type TerrainFlowSource } from "../weather-map/terrainFlow";
 import { t } from "i18next";
 
 /* ------------------------------------------------------------------------
@@ -181,6 +182,23 @@ export class ArrowLayer implements CustomLayerInterface {
     this.map.triggerRepaint();
   }
 
+  private terrain: TerrainFlowSource | null = null;
+
+  /** Terrain response (docs/terrain-flow.md): arrows show what the particles
+   *  and the wave colour show. Animation only, never a forecast number. */
+  setTerrain(terrain: TerrainFlowSource | null) { this.terrain = terrain; }
+
+  private terrainTimer = 0;
+  /** A terrain tile arrived: read the arrows again, at most a few times a second. */
+  terrainChanged() {
+    if (this.terrainTimer || !this.terrain?.isActive) return;
+    this.terrainTimer = window.setTimeout(() => {
+      this.terrainTimer = 0;
+      this.version += 1;
+      this.map.triggerRepaint();
+    }, 250);
+  }
+
   setData(tiles: DecodedFieldTile[], kind: ArrowKind, component: WaveComponent, transition: ArrowTransition) {
     if (kind !== this.kind || component !== this.component) this.arrows.clear();
     this.tiles = tiles;
@@ -236,12 +254,18 @@ export class ArrowLayer implements CustomLayerInterface {
   private read(longitude: number, latitude: number) {
     const values = sampleTiles(this.tiles, longitude, latitude);
     if (this.kind === "wind") {
-      const wind = windReading(values);
+      let wind = windReading(values);
       if (!wind) return null;
+      if (this.terrain?.isActive) {
+        const flow = this.terrain.wind(longitude, latitude, fromBearing(wind.u, wind.v));
+        const [u, v] = turnAndScale(wind.u, wind.v, flow.turnDeg, flow.speed);
+        wind = { ...wind, u, v, knots: wind.knots * flow.speed, gustKnots: wind.gustKnots };
+      }
       return { bearing: bearingOf(wind.u, wind.v), length: arrowLengthPx(wind.knots), value: wind.knots, gust: wind.gustKnots, calm: wind.knots < CALM_KN, hidden: false, period: undefined };
     }
-    const wave = waveReading(this.masked ? sampleTiles(this.tiles, longitude, latitude, true) : values, this.component);
+    let wave = waveReading(this.masked ? sampleTiles(this.tiles, longitude, latitude, true) : values, this.component);
     if (!wave) return null;
+    if (this.terrain?.isActive) wave = { ...wave, height: wave.height * this.terrain.waves(longitude, latitude, (bearingOf(wave.dx, wave.dy) + 180) % 360) };
     return { bearing: bearingOf(wave.dx, wave.dy), length: waveArrowLengthPx(wave.height), value: wave.height, gust: undefined, calm: false, hidden: wave.height < FLAT_SEA_M, period: wave.period };
   }
 
@@ -319,6 +343,8 @@ export class ArrowLayer implements CustomLayerInterface {
   }
 
   destroy() {
+    window.clearTimeout(this.terrainTimer);
+    this.terrainTimer = 0;
     const gl = this.gl;
     if (!gl) return;
     this.index.destroy(gl);
