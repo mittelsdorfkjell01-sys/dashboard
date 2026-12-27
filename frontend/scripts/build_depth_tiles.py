@@ -47,7 +47,7 @@ from PIL import Image
 from scipy.ndimage import gaussian_filter, map_coordinates, spline_filter
 
 EUROPE = (-32.0, 27.0, 43.0, 72.0)  # west, south, east, north
-MIN_ZOOM, OPEN_MAXZOOM, MAXZOOM = 5, 7, 10
+MIN_ZOOM, OPEN_MAXZOOM, MAXZOOM = 2, 7, 10  # 2-6 derived from children: the /map start view (z 4.4) asks z 3
 LINES_MAXZOOM = 9  # 512 px at zoom 9 = ~110 m, the EMODnet grid; the map overzooms the lines
 SHELF = -300.0
 SIZE = 512
@@ -92,9 +92,10 @@ def tiles_in(bbox, z):
 
 def get(url: str, tries: int = 5, valid=None, retry_404: bool = False) -> bytes | None:
     """Fetch url, retrying hiccups; with valid, a 200 whose body fails it (a service error page) is retried too.
-    A 404 means "no tile" (None) - unless retry_404, for a service whose 404 is a hiccup: then None only
-    once every try gave 404."""
+    A 404 means "no tile" (None) - unless retry_404, for a service whose 404 is sometimes a hiccup: then
+    None after three 404s (EMODnet answers 404 for good just past its east edge, 43 deg E)."""
     last = b""
+    missing = 0
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
@@ -106,12 +107,12 @@ def get(url: str, tries: int = 5, valid=None, retry_404: bool = False) -> bytes 
             if error.code == 404 and not retry_404:
                 return None
             if error.code == 404:
-                last = b"404"
+                missing += 1
+                if missing >= 3:
+                    return None
         except Exception:  # noqa: BLE001 - network hiccup, retried
             pass
         time.sleep(min(60, 3 * 2 ** attempt))
-    if last == b"404":
-        return None
     raise RuntimeError(f"failed: {url}\n{last[:300]!r}")
 
 
@@ -361,7 +362,7 @@ def build(out_dir: str, bbox, workers: int) -> None:
     def emit(key, h):
         z, x, y = key
         put("r", z, x, y, encode_terrarium(h))
-        if z <= LINES_MAXZOOM:
+        if z <= LINES_MAXZOOM and z in LEVELS:  # no lines below 5: too dense for the overview
             lt = line_tile(h, z)
             if lt:
                 put("l", z, x, y, lt)
@@ -404,7 +405,7 @@ def build(out_dir: str, bbox, workers: int) -> None:
             print(f"z{z}: {built} height tiles in {time.time() - started:.0f} s", flush=True)
             level = nxt
 
-        # Zoom 6 and 5 from their children's sea, with their own land.
+        # Zoom 6 down to 2 from their children's sea, with their own land.
         below = {(x, y): os.path.join(work, "h", f"{x}-{y}.npy") for x, y in built7}
         for z in range(OPEN_MAXZOOM - 1, MIN_ZOOM - 1, -1):
             parents = sorted({(x // 2, y // 2) for x, y in below})

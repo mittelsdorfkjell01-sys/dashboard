@@ -112,12 +112,19 @@ export function cropUp(parent: Float32Array, size: number, levels: number, fx: n
  * Sea from the scaled coarser tile, land from the relief; nothing = 0 m.
  * Land below sea level (polders) stays at 0 m: only the build's water,
  * cut to the map's own water, carries depths.
+ * Where the depths are clearly sea but the relief shows a low hump (the
+ * relief reads +1 to 2 m on wide strips off sandy coasts such as the
+ * Landes, 2026-12-27), the depths win: else those strips stood up as flat
+ * plateaus at the surface. A real cliff is higher and stays.
  */
+const CLEAR_SEA = -2;
+const LOW_HUMP = 3;
 export function mergeSeaLand(sea: Float32Array | null, land: Float32Array | null, length: number): Float32Array {
   const out = new Float32Array(length);
   for (let i = 0; i < length; i++) {
     const l = land ? land[i] : 0;
-    out[i] = sea && sea[i] < SEA && l <= 0.5 ? sea[i] : Math.max(l, 0);
+    const s = sea ? sea[i] : 0;
+    out[i] = s < SEA && (l <= 0.5 || (s < CLEAR_SEA && l < LOW_HUMP)) ? s : Math.max(l, 0);
   }
   return out;
 }
