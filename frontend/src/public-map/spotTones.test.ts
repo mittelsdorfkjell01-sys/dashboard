@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { windColor } from "../lib/windScale";
-import { densestCenter } from "./densestCenter";
+import { overviewBounds } from "./overviewBounds";
 import { liveTones, NO_TONE, sameTones, spotTones, WAVE_STEPS, wavePower, waveTone } from "./spotTones";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import type { Spot } from "../lib/types";
@@ -51,18 +51,17 @@ describe("spotTones", () => {
   });
 });
 
-describe("densestCenter", () => {
-  it("opens on the cluster with the most spots", () => {
+describe("overviewBounds", () => {
+  it("frames every European spot, the Canaries included", () => {
     const spots = [
-      { coords: [54.1, 10.1] }, { coords: [54.3, 10.4] }, { coords: [54.6, 11.2] },
-      { coords: [43.2, -2.1] },
-    ] as Array<{ coords: [number, number] }>;
-    const [lon, lat] = densestCenter(spots)!;
-    expect(lat).toBeCloseTo(54.33, 1);
-    expect(lon).toBeCloseTo(10.57, 1);
+      { coords: [54.1, 10.1] }, { coords: [28.4, -16.5] }, { coords: [43.2, 27.9] },
+      { coords: [-33.9, 18.4] }, { coords: null },
+    ] as Array<{ coords: [number, number] | null }>;
+    expect(overviewBounds(spots)).toEqual([[-16.5, 28.4], [27.9, 54.1]]);
   });
-  it("has no centre without spots", () => {
-    expect(densestCenter([])).toBeNull();
+  it("has no box without European spots", () => {
+    expect(overviewBounds([])).toBeNull();
+    expect(overviewBounds([{ coords: [-33.9, 18.4] }])).toBeNull();
   });
 });
 

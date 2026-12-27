@@ -638,6 +638,16 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
   await page.waitForTimeout(1_600);
   if (process.env.POI_SHOTS) await page.screenshot({ path: `${process.env.POI_SHOTS}/locator-desktop.png` });
   expect(await zoomNow()).toBeCloseTo(before + 0.5, 1);
+  // Only a tap moves the row (2026-12-27): a mouse over another pin leaves
+  // the chosen card where it is.
+  const other = map.locator('.swd-poi:not([hidden]):not([data-selected="true"])').first();
+  await other.hover();
+  await page.waitForTimeout(400);
+  await expect(row.locator('[aria-current="true"]')).toHaveAttribute("aria-label", swiped!);
+  // A second tap on the chosen place zooms in as far as the map goes.
+  await map.locator('.swd-poi[data-selected="true"]').click();
+  await expect.poll(zoomNow, { timeout: 6_000 }).toBeGreaterThan(Math.min(before + 2.5, 18.4));
+  await expect(row.locator('[aria-current="true"]')).toHaveAttribute("aria-label", swiped!);
 
   // Closing the row zooms back out to where it was.
   await page.keyboard.press("Escape");
@@ -652,9 +662,9 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
 });
 
 // The places' row on a phone (Variante C, 2026-12-26): a tap glides the map
-// to the place without zooming; the card is a little smaller, so both
+// to the place without zooming, a second tap zooms all the way in (2026-12-27); the card is a little smaller, so both
 // neighbours peek in; the left arrow stands under the close disc.
-test("Spot-Karte zeigt Orte auf dem Handy mittig, ohne zu zoomen", async ({ page }) => {
+test("Spot-Karte zeigt Orte auf dem Handy mittig, zoomt erst beim zweiten Tippen", async ({ page }) => {
   test.slow();
   await mockMapTiles(page);
   await page.setViewportSize({ width: 390, height: 844 });
@@ -686,11 +696,15 @@ test("Spot-Karte zeigt Orte auf dem Handy mittig, ohne zu zoomen", async ({ page
   }, { timeout: 5_000 }).toBeLessThan(1);
   await expect(row.locator('[aria-current="true"]')).toHaveCSS("box-shadow", "none");
   if (process.env.POI_SHOTS) await page.screenshot({ path: `${process.env.POI_SHOTS}/locator-phone.png` });
-  // A tap into nothing closes the row; the zoom still has not moved.
+  // A second tap on the chosen place zooms in as far as the map goes, on a
+  // phone too (2026-12-27).
+  await map.getByRole("button", { name: "Café: Dünen Café" }).click();
+  await expect.poll(zoomNow, { timeout: 8_000 }).toBeGreaterThan(Math.min(before + 2.5, 18.4));
+  await page.waitForTimeout(400);
+  // A tap into nothing closes the row and zooms back out to where it was.
   await page.mouse.click(195, 300);
   await expect(row).toHaveCount(0);
-  await page.waitForTimeout(400);
-  expect(await zoomNow()).toBeCloseTo(before, 2);
+  await expect.poll(zoomNow, { timeout: 8_000 }).toBeCloseTo(before, 1);
 });
 
 test("Spot-Karte setzt den eigenen Standort per GPS oder auf der Karte und übergibt die Route", async ({ page, context }) => {
@@ -853,18 +867,21 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
   await choose("Satellit");
   await expect(root).toHaveAttribute("data-ground", "satellite");
 
-  // The globe works with either ground: it flies out to the whole earth, and
-  // back to the spot when it is switched off.
+  // The globe works with either ground and keeps the zoom (2026-12-27;
+  // before it flew out to the whole earth and back).
+  const zoomBefore = Number(await root.getAttribute("data-current-zoom"));
   await globe();
   await expect(root).toHaveAttribute("data-globe", "true");
   await expect(root).toHaveAttribute("data-ground", "satellite");
-  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeLessThan(3);
+  await page.waitForTimeout(800);
+  expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(zoomBefore, 1);
   await choose("Karte");
   await expect(root).toHaveAttribute("data-ground", "map");
   await expect(root).toHaveAttribute("data-globe", "true");
   await globe();
   await expect(root).toHaveAttribute("data-globe", "false");
-  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeGreaterThan(13.9);
+  await page.waitForTimeout(800);
+  expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(zoomBefore, 1);
 
   // The field also closes with Escape, and the map stays full-screen.
   await island.getByRole("button", { name: "Kartenebene wählen" }).click();

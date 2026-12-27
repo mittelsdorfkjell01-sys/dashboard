@@ -22,6 +22,8 @@ import { POI_LOAD_ZOOM } from "./locator/poiMeta";
 import { poiElement } from "./locator/poiElement";
 import { layoutPois, type Box } from "./locator/poiLayout";
 import { createPoiFocus } from "./locator/poiFocus";
+import { zoomStraight } from "../lib/straightZoom";
+import { swapGround } from "../lib/groundSwap";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
@@ -220,7 +222,9 @@ export default function LocatorMap({
   );
 
   // The chosen place glides to the middle of the map (2026-12-26); on a
-  // desktop the first tap zooms in half a step, a tap into nothing back out.
+  // desktop the first tap zooms in half a step, a second tap on its pin as
+  // far as the map goes (2026-12-27), a tap into nothing back out. The row
+  // only moves on a tap — a mouse over a pin no longer picks (2026-12-27).
   const desktop = useDesktopViewport();
   const desktopRef = useRef(desktop);
   desktopRef.current = desktop;
@@ -229,7 +233,7 @@ export default function LocatorMap({
   const poiFocus = poiFocusRef.current;
   const revealPoi = useCallback((poi: MapPoi, zoomIn: boolean) => {
     const map = mapRef.current;
-    if (map) poiFocus.focus(map, [poi.lon, poi.lat], { zoomIn, desktop: desktopRef.current });
+    if (map) poiFocus.focus(map, { id: poi.id, lngLat: [poi.lon, poi.lat] }, { zoomIn, desktop: desktopRef.current });
   }, [poiFocus]);
 
   // A pin tap opens the row with the places on screen, nearest the spot first;
@@ -249,17 +253,6 @@ export default function LocatorMap({
     const poi = poiItems.find((item) => item.id === id);
     if (poi) revealPoi(poi, false);
   }, [poiItems, revealPoi]);
-  // A mouse over a pin of the open row brings its card to the middle; the
-  // map stays where it is.
-  const rowIdsRef = useRef(rowIds);
-  rowIdsRef.current = rowIds;
-  const hoverPin = useCallback((id: string) => {
-    // Only a pointer that moves picks: while the map glides, pins slide under
-    // a resting cursor and would steal the choice just made.
-    if (mapRef.current?.isMoving()) return;
-    if (selectedIdRef.current && selectedIdRef.current !== id && rowIdsRef.current.includes(id)) setSheet({ kind: "poi", id });
-  }, []);
-
   useEffect(() => {
     if (sheet?.kind !== "poi") {
       setRowIds((current) => (current.length ? [] : current));
@@ -436,8 +429,9 @@ export default function LocatorMap({
     spotElement.addEventListener("click", (event) => {
       event.stopPropagation();
       setSheet({ kind: "spot" });
-      // A tap on the spot always zooms in to it, as a real zoom (2026-11-28).
-      map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), SPOT_TAP_ZOOM), duration: reducedMotion() ? 0 : 1400, essential: false });
+      // A tap on the spot always zooms in to it, as a real zoom (2026-11-28),
+      // straight and calm (2026-12-27).
+      zoomStraight(map, [lng, lat], Math.max(map.getZoom(), SPOT_TAP_ZOOM));
     });
     new maplibregl.Marker({ element: spotElement, anchor: "center", subpixelPositioning: true }).setLngLat([lng, lat]).addTo(map);
 
@@ -548,15 +542,12 @@ export default function LocatorMap({
         event.stopPropagation();
         selectFromPinRef.current(poi.id);
       });
-      element.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "mouse") hoverPin(poi.id);
-      });
       element.addEventListener("animationend", () => element.classList.remove("is-entering"));
       const marker = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true }).setLngLat([poi.lon, poi.lat]);
       markers.set(poi.id, { marker, element, poi, shown: false });
     }
     relayoutRef.current();
-  }, [poiItems, ready, hoverPin]);
+  }, [poiItems, ready]);
 
   useEffect(() => { relayoutRef.current(); }, [sheet, relayout]);
 
@@ -655,8 +646,7 @@ export default function LocatorMap({
     map.setStyle(standardStyle(viewRef.current, themeRef.current), { diff: false });
   }, []);
 
-  // Karte or Luftbild, flat or as a globe. The globe flies out to the whole
-  // earth and back to the spot when it is switched off.
+  // Karte or Luftbild, flat or as a globe, at the same zoom.
   const chooseView = useCallback((next: MapView) => {
     const map = mapRef.current;
     const previous = viewRef.current;
@@ -665,27 +655,30 @@ export default function LocatorMap({
     setView(next);
     // A flip of layer visibility and projection: no new style, no reloaded
     // tiles, the camera stays where it is (2026-12-12).
+    // Karte ↔ Luftbild: the old ground stays as a still until the new one's
+    // tiles are in, then it grows out of the chosen button (2026-12-27,
+    // Variante C). The Wassertiefen switch alone flips at once.
     if (next.ground !== previous.ground || next.depths !== previous.depths) {
-      setGround(map, next.ground, next.depths);
-      if (next.ground !== previous.ground) terrainRef.current?.();
-      imageryZoomRef.current?.refresh();
+      const change = () => {
+        setGround(map, next.ground, next.depths);
+        if (next.ground !== previous.ground) terrainRef.current?.();
+        imageryZoomRef.current?.refresh();
+      };
+      const chosen = () => rootRef.current?.querySelector('.swd-island-seg[aria-pressed="true"]') ?? null;
+      if (next.ground !== previous.ground) swapGround(map, change, { origin: chosen, pulse: chosen });
+      else change();
     }
     if (next.globe === previous.globe) {
       // The globe's rim follows the ground (dark around Satellit).
       if (next.globe) map.setSky(skyFor(next, themeRef.current));
       return;
     }
+    // The zoom stays as it is (2026-12-27, as on /map); before, the globe
+    // flew out to the whole earth and back to the spot.
     map.setProjection({ type: next.globe ? "globe" : "mercator" });
     map.setSky(skyFor(next, themeRef.current));
-    const duration = reducedMotion() ? 0 : 1600;
-    if (next.globe) {
-      map.setMinZoom(GLOBE_ZOOM - 0.6);
-      map.flyTo({ center: [lng, lat], zoom: GLOBE_ZOOM, duration });
-    } else {
-      map.flyTo({ center: [lng, lat], zoom: INITIAL_ZOOM, duration });
-      map.once("moveend", () => map.setMinZoom(2));
-    }
-  }, [lat, lng]);
+    map.setMinZoom(next.globe ? GLOBE_ZOOM - 0.6 : 2);
+  }, []);
 
 
   const reloadPois = useCallback(() => {
