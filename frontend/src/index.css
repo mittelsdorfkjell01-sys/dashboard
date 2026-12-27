@@ -241,10 +241,16 @@ html { -webkit-tap-highlight-color: transparent; }
     transition: opacity var(--sw-dur-base) var(--sw-ease), visibility 0s linear var(--sw-dur-base);
   }
 }
+/* Desktop landing header surface: its opacity follows the scroll morph
+   (`--header-progress`, written per frame by LandingHeader, no React render);
+   frosted at one radius only while still see-through (`data-frost`). */
+.landing-header-surface { opacity: min(1, calc(var(--header-progress, 0) * 3)); }
+.landing-header-surface[data-frost] { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 /* The landing header's surface is hidden, not only transparent, while the
    bar sits on the photo: iOS 26 Safari tints its status bar with a fixed top
    bar's background colour even at opacity 0 (2026-12-26). */
-[data-mobile-solid-header][data-off] { visibility: hidden; }
+[data-mobile-solid-header][data-off],
+.landing-header-surface[data-off] { visibility: hidden; }
 
 /* Two-handle wind-window slider (Wind Climatology V3): two overlapping native
    range inputs share one track; only the thumb is interactive/visible per
@@ -1182,6 +1188,9 @@ html[data-theme-wave="fall"]::view-transition-old(root) { z-index: 1; }
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
 }
+/* While the landing's scroll morph moves the bar (lib/searchMorph) its glass
+   is not re-blurred on every frame; at 94 % white the blur is not visible. */
+[data-morphing] .hero-glass { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .hero-glass-hint { color: #6B625B; }
 .hero-glass-lupe { color: #241C17; }
 html[data-theme="dark"] .hero-glass { background: rgba(26, 31, 36, 0.92); color: #F1EDE7; }

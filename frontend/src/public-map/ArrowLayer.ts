@@ -226,11 +226,13 @@ export class ArrowLayer implements CustomLayerInterface {
     const zoom = this.map.getZoom();
     const fine = Math.floor(zoom) + 1;
     const step = (this.kind === "waves" ? WAVE_LATTICE_PX : LATTICE_PX) / (512 * 2 ** fine); // normalised mercator, finer level
-    const nw = this.map.unproject([-30, -30]), se = this.map.unproject([width + 30, height + 30]);
     const mx = (lon: number) => (lon + 180) / 360;
     const my = (lat: number) => (1 - Math.asinh(Math.tan((Math.max(-85, Math.min(85, lat)) * Math.PI) / 180)) / Math.PI) / 2;
-    const x0 = Math.floor(mx(nw.lng) / step), x1 = Math.ceil(mx(se.lng) / step);
-    const y0 = Math.floor(my(nw.lat) / step), y1 = Math.ceil(my(se.lat) / step);
+    // All four corners: on a turned map (2026-12-27) two no longer span it.
+    const corners = ([[-30, -30], [width + 30, -30], [-30, height + 30], [width + 30, height + 30]] as const).map((corner) => this.map.unproject([corner[0], corner[1]]));
+    const xs = corners.map((corner) => mx(corner.lng)), ys = corners.map((corner) => my(corner.lat));
+    const x0 = Math.floor(Math.min(...xs) / step), x1 = Math.ceil(Math.max(...xs) / step);
+    const y0 = Math.floor(Math.min(...ys) / step), y1 = Math.ceil(Math.max(...ys) / step);
     const points: Array<{ key: string; x: number; y: number; longitude: number; latitude: number; alpha: number }> = [];
     if ((x1 - x0) * (y1 - y0) > 6000) return points;
     const fade = latticeAlpha(false, zoom);
@@ -245,6 +247,7 @@ export class ArrowLayer implements CustomLayerInterface {
         const latitude = (Math.atan(Math.sinh(Math.PI * (1 - 2 * ny))) * 180) / Math.PI;
         if (isHidden(this.map, longitude, latitude)) continue;
         const p = this.map.project([longitude, latitude]);
+        if (p.x < -30 || p.y < -30 || p.x > width + 30 || p.y > height + 30) continue;
         points.push({ key: `${i * shift}:${j * shift}`, x: p.x, y: p.y, longitude, latitude, alpha });
       }
     }
@@ -282,6 +285,7 @@ export class ArrowLayer implements CustomLayerInterface {
     if (this.vertices.length < lattice.length * STRIDE * 4) this.vertices = new Float32Array(lattice.length * STRIDE * 4);
     const out = this.vertices;
     let quads = 0;
+    const bearing = this.map.getBearing();
     for (const point of lattice) {
       seen.add(point.key);
       let state = this.arrows.get(point.key);
@@ -301,7 +305,8 @@ export class ArrowLayer implements CustomLayerInterface {
       if (!done || fade < 1) animating = true;
       // Plain white, no halo (2026-11-20); half strength while the next step loads.
       const alpha = (this.loading ? 0.5 : 0.92) * fade * point.alpha;
-      const radians = (angle * Math.PI) / 180;
+      // Drawn on the screen: a turned map (2026-12-27) turns the arrows with it.
+      const radians = ((angle - bearing) * Math.PI) / 180;
       let o = quads * STRIDE * 4;
       for (const [cx, cy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
         out[o++] = point.x; out[o++] = point.y; out[o++] = cx; out[o++] = cy;

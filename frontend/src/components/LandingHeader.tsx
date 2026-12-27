@@ -38,6 +38,7 @@ export default function LandingHeader({
   onLight = false,
   showMenu = false,
   onDockedChange,
+  heroless = false,
 }: {
   left?: ReactNode;
   /** `"body"` snaps the bar to the 1180px content column (spot page). */
@@ -58,14 +59,23 @@ export default function LandingHeader({
   /** Landing only: reports the single dock point, so the page hides its hero
    *  search at the exact moment the fold into the header begins. */
   onDockedChange?: (docked: boolean) => void;
+  /** Landing pages without the hero (page 2 on, 2026-12-27): the bar is
+   *  docked from the start, as if the hero were already scrolled past. */
+  heroless?: boolean;
 }) {
   const { t } = useTranslation();
   // One scroll-linked `progress` (0 → 1 over the last MORPH_RANGE px before
   // the header line) drives the search morph, the wordmark, the surface and
   // the padding tightening. `docked` flips at the header line itself, where
   // the header controls take over from the hero search.
-  const [progress, setProgress] = useState(0);
+  // Desktop: the drawn progress goes straight to the DOM as
+  // `--header-progress` (surface, tagline, padding); React only hears whether
+  // the morph has begun (to mount the header pill), not every frame
+  // (2026-12-27: the per-frame header render made the morph stutter).
+  const [morphBegun, setMorphBegun] = useState(false);
   const [docked, setDocked] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const surfaceRef = useRef<HTMLDivElement>(null);
   const desktop = useDesktopViewport();
   // The wordmark is one element pinned to the header's left edge. Over the
   // hero it is translated right to sit centred at its large size; with the
@@ -120,7 +130,7 @@ export default function LandingHeader({
   useEffect(() => {
     if (!sticky) return;
     const TRIGGER_Y = 84; // ≈ the header bar's bottom edge in viewport px
-    const sentinel = document.querySelector<HTMLElement>("[data-landing-header-sentinel]");
+    const sentinel = heroless ? null : document.querySelector<HTMLElement>("[data-landing-header-sentinel]");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     const morph = createSearchMorph(
       () => (desktopRef.current
@@ -150,7 +160,7 @@ export default function LandingHeader({
           : (window.scrollY - (window.innerHeight * 0.5 - span)) / span;
       };
       const raw = progressOver(MORPH_RANGE);
-      const atLine = top != null ? top <= TRIGGER_Y : window.scrollY > window.innerHeight * 0.5;
+      const atLine = heroless || (top != null ? top <= TRIGGER_Y : window.scrollY > window.innerHeight * 0.5);
       // Reduced motion: no morph, the hand-off happens in one step at the line.
       const target = atLine ? 1 : reduce.matches ? 0 : Math.min(1, Math.max(0, raw));
       const markTarget = atLine ? 1 : reduce.matches ? 0 : Math.min(1, Math.max(0, progressOver(WORDMARK_RANGE)));
@@ -172,9 +182,27 @@ export default function LandingHeader({
       }
       wordmarkProgress.current = shownMark;
       drawWordmark();
-      // Only desktop renders from `progress` (surface, tagline, padding, pill
-      // mount); phones re-render at the dock flip alone, not every frame.
-      if (desktopRef.current) setProgress(atLine ? 1 : shown);
+      // Desktop draws surface, tagline and padding from `--header-progress`;
+      // React re-renders at the morph's start and the dock flip alone.
+      if (desktopRef.current) {
+        const drawn = atLine ? 1 : shown;
+        headerRef.current?.style.setProperty("--header-progress", String(drawn));
+        const surface = surfaceRef.current;
+        if (surface) {
+          // The frost only while the surface is still see-through, at one
+          // fixed radius: re-blurring at a new radius every frame is costly.
+          const frosted = drawn > 0 && drawn < 1 / 3;
+          if (frosted !== ("frost" in surface.dataset)) {
+            if (frosted) surface.dataset.frost = "";
+            else delete surface.dataset.frost;
+          }
+          if ((drawn > 0) === ("off" in surface.dataset)) {
+            if (drawn > 0) delete surface.dataset.off;
+            else surface.dataset.off = "";
+          }
+        }
+        setMorphBegun(drawn > 0);
+      }
       setDocked(isDocked);
       if (moving || waits) schedule();
       else last = 0;
@@ -191,7 +219,7 @@ export default function LandingHeader({
       if (frame) window.cancelAnimationFrame(frame);
       morph.reset();
     };
-  }, [sticky, desktop, drawWordmark]);
+  }, [sticky, desktop, drawWordmark, heroless]);
 
   useEffect(() => {
     onDockedChange?.(docked);
@@ -204,13 +232,9 @@ export default function LandingHeader({
     pointerEvents: docked ? "auto" : "none",
   });
 
-  // The frosted surface: desktop ramps with `progress`; mobile is a 0/1 driven
-  // by `docked` and eased by the touch-only CSS transition on the element.
-  const surfaceOpacity = desktop ? Math.min(1, progress * 3) : docked ? 1 : 0;
-  // The frost only shows while the surface is still see-through. Once it is
-  // opaque the blur is invisible, yet the browser would keep re-blurring the
-  // page under the bar on every scroll frame, so it is dropped there.
-  const surfaceBlur = desktop && surfaceOpacity > 0 && surfaceOpacity < 1 ? `blur(${surfaceOpacity * 12}px)` : undefined;
+  // The frosted surface: desktop ramps with `--header-progress` (written by
+  // the scroll frame, frost and `data-off` too); mobile is a 0/1 driven by
+  // `docked` and eased by the touch-only CSS transition on the element.
 
   // On the landing the bar starts out on the hero photo and only later hardens
   // into the opaque surface. While it is on the photo, its ink is theme-fixed
@@ -232,35 +256,38 @@ export default function LandingHeader({
 
   return (
     <header
+      ref={headerRef}
       className={`${sticky ? "fixed" : "absolute"} pointer-events-none inset-x-0 top-0 bg-transparent ${menuOpen ? "z-menu" : "z-header"}`}
-      // Desktop uses the CSS var (from React `progress`) only for the padding
-      // tightening; mobile doesn't need it.
-      style={sticky && desktop ? ({ "--header-progress": progress } as CSSProperties) : undefined}
     >
       {/* The hero header hardens into the same opaque material as the results
           header. Desktop ramps its opacity/blur with scroll; on touch it is a
           0/1 that the CSS transition (see index.css `[data-mobile-solid-header]`)
           eases over its own duration when `docked` flips. */}
       {sticky && (
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-surface"
-          style={{
-            opacity: surfaceOpacity,
-            backdropFilter: surfaceBlur,
-            WebkitBackdropFilter: surfaceBlur,
-          }}
-          // Hidden, not only transparent, while the bar is on the photo: iOS 26
-          // Safari takes a fixed top bar's background colour for its status
-          // bar, even at opacity 0, and painted a white band over the photo.
-          data-off={surfaceOpacity > 0 ? undefined : ""}
-          data-mobile-solid-header
-        />
+        desktop ? (
+          <div
+            ref={surfaceRef}
+            aria-hidden
+            className="landing-header-surface absolute inset-0 bg-surface"
+            data-off=""
+          />
+        ) : (
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-surface"
+            style={{ opacity: docked ? 1 : 0 }}
+            // Hidden, not only transparent, while the bar is on the photo: iOS 26
+            // Safari takes a fixed top bar's background colour for its status
+            // bar, even at opacity 0, and painted a white band over the photo.
+            data-off={docked ? undefined : ""}
+            data-mobile-solid-header
+          />
+        )
       )}
       <div
         className={`relative mx-auto px-4 ${innerWidth} ${
           sticky
-            ? "py-5 sm:pt-[calc(2rem-var(--header-progress)*0.5rem)] sm:pb-[calc(2rem-var(--header-progress)*1.5rem)]"
+            ? "py-5 sm:pt-[calc(2rem-var(--header-progress,0)*0.5rem)] sm:pb-[calc(2rem-var(--header-progress,0)*1.5rem)]"
             : "pt-9 sm:pt-12"
         }`}
       >
@@ -315,7 +342,7 @@ export default function LandingHeader({
                   } ${heroInk}`}
                   // Gone in the first stretch of the morph, before the wordmark
                   // slides left over its place.
-                  style={sticky ? { opacity: 1 - Math.min(1, progress * 2.5) } : undefined}
+                  style={sticky ? { opacity: "calc(1 - min(1, var(--header-progress, 0) * 2.5))" } : undefined}
                 >
                   {t("header.tagline")}
                 </span>
@@ -346,7 +373,7 @@ export default function LandingHeader({
                 once the morph begins (`progress > 0`), so it is not a second,
                 hidden "Suchen" control in the DOM while the hero is at rest;
                 hidden, it still gives the morph its landing box. */}
-            {sticky && desktop && progress > 0 && (
+            {sticky && desktop && morphBegun && (
               <div
                 ref={desktopTargetRef}
                 className="absolute hidden sm:block"

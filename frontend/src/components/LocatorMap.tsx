@@ -656,8 +656,8 @@ export default function LocatorMap({
     // A flip of layer visibility and projection: no new style, no reloaded
     // tiles, the camera stays where it is (2026-12-12).
     // Karte ↔ Luftbild: the old ground stays as a still until the new one's
-    // tiles are in, then it grows out of the chosen button (2026-12-27,
-    // Variante C). The Wassertiefen switch alone flips at once.
+    // tiles are in, then it wipes up over it from the bottom (2026-12-27).
+    // The Wassertiefen switch alone flips at once.
     if (next.ground !== previous.ground || next.depths !== previous.depths) {
       const change = () => {
         setGround(map, next.ground, next.depths);
@@ -665,7 +665,7 @@ export default function LocatorMap({
         imageryZoomRef.current?.refresh();
       };
       const chosen = () => rootRef.current?.querySelector('.swd-island-seg[aria-pressed="true"]') ?? null;
-      if (next.ground !== previous.ground) swapGround(map, change, { origin: chosen, pulse: chosen });
+      if (next.ground !== previous.ground) swapGround(map, change, { pulse: chosen });
       else change();
     }
     if (next.globe === previous.globe) {

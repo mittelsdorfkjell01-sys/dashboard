@@ -15,6 +15,15 @@
  * the real button that moves, not a copy, so it stays clickable throughout.
  * Everything is written straight to the DOM from the header's scroll frame;
  * React does not render per frame for it.
+ *
+ * Smoothness (2026-12-27, "ruckelt manchmal"): the lifted button stays in its
+ * slot (absolute, not fixed) and is moved by `transform`, so the page's own
+ * scroll carries it on the compositor and the script only adds the part of
+ * the way that the morph has already eased in. A fixed button had to be
+ * re-placed by the script on every frame and lagged a frame behind the
+ * scrolling photo. Its CSS transition and its backdrop blur are switched off
+ * while it moves (re-blurring a resizing glass every frame was the costliest
+ * paint); at 94 % white the blur is not visible anyway.
  */
 
 /** Scroll distance of the morph, ending exactly at the header line. 240
@@ -66,6 +75,11 @@ export function createSearchMorph(getTarget: () => HTMLElement | null, end: "gly
   let source: HTMLButtonElement | null = null;
   let slot: HTMLElement | null = null;
   let rest: Box | null = null;
+  /** Where the lifted button's origin (its offset parent) sits relative to
+   *  the slot, read once with `rest`: left in the viewport (it never scrolls
+   *  sideways) and its top below the slot's top edge. */
+  let originLeft = 0;
+  let originTop = 0;
   let active = false;
 
   const parts = (button: HTMLButtonElement) => ({
@@ -80,16 +94,20 @@ export function createSearchMorph(getTarget: () => HTMLElement | null, end: "gly
       return;
     }
     const { label, endLabel, chrome } = parts(source);
-    for (const prop of ["position", "left", "top", "width", "height", "margin", "borderRadius", "paddingLeft", "paddingRight", "columnGap"] as const) {
+    for (const prop of ["position", "left", "top", "width", "height", "margin", "transform", "transition", "willChange", "borderRadius", "paddingLeft", "paddingRight", "columnGap"] as const) {
       source.style[prop] = "";
     }
+    delete source.dataset.morphing;
     if (label) label.style.opacity = "";
     if (endLabel) {
       endLabel.style.opacity = "";
       endLabel.style.left = "";
     }
     if (chrome) chrome.style.opacity = "";
-    if (slot) slot.style.height = "";
+    if (slot) {
+      slot.style.height = "";
+      slot.style.position = "";
+    }
     active = false;
   };
 
@@ -122,6 +140,18 @@ export function createSearchMorph(getTarget: () => HTMLElement | null, end: "gly
       // The slot keeps the button's height, so nothing around it moves (the
       // header reads its dock point from a sentinel in this slot).
       slot.style.height = `${box.height}px`;
+      slot.style.position = "relative";
+      const s = source.style;
+      s.position = "absolute";
+      s.left = "0px";
+      s.top = "0px";
+      s.margin = "0";
+      s.transition = "none";
+      s.willChange = "transform";
+      source.dataset.morphing = "";
+      const origin = ((source.offsetParent as HTMLElement | null) ?? slot).getBoundingClientRect();
+      originLeft = origin.left;
+      originTop = origin.top - top;
       active = true;
     }
     if (!source || !rest) return false;
@@ -130,10 +160,12 @@ export function createSearchMorph(getTarget: () => HTMLElement | null, end: "gly
     // Phones end on a bare 44px lupe: the 36px lupe box needs 4px either side.
     const lupe = glyph ? (target.width - 36) / 2 : 0;
     const s = source.style;
-    s.position = "fixed";
-    s.margin = "0";
-    s.left = `${lerp(rest.left, target.left, e)}px`;
-    s.top = `${lerp(top, target.top, e)}px`;
+    // `top` is where the slot is now; the page scroll moves the slot (and the
+    // button with it) by itself, the transform only adds the eased way to
+    // the header.
+    const x = lerp(rest.left, target.left, e) - originLeft;
+    const y = (target.top - top) * e - originTop;
+    s.transform = `translate3d(${x}px, ${y}px, 0)`;
     s.width = `${lerp(rest.width, target.width, e)}px`;
     s.height = `${lerp(rest.height, target.height, e)}px`;
     s.borderRadius = `${lerp(rest.radius, glyph ? target.height / 2 : 14, e)}px`;

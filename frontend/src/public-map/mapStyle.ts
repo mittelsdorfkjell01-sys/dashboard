@@ -131,6 +131,32 @@ export function syncTerrain(map: MapLibreMap, tilted = map.getPitch() > 0.5, sof
 }
 
 /**
+ * 3D (2026-12-27): Gelände and Meeresboden tilt and turn (two fingers, a
+ * right-button drag), Karte and Satellit stay flat and north-up, and so does
+ * the globe. Switching to a flat ground levels the view and turns north up.
+ */
+export function groundTilts(view: GroundView): boolean {
+  return !view.globe && (view.ground === "terrain" || view.ground === "seafloor");
+}
+
+/** Allows or locks tilting and turning on `map`; a locked map is levelled
+ *  and turned north-up at once (callers bridge it with the ground still). */
+export function setGroundCamera(map: MapLibreMap, free: boolean) {
+  if (!free && (map.getPitch() > 0 || map.getBearing() !== 0)) map.jumpTo({ pitch: 0, bearing: 0 });
+  map.setMaxPitch(free ? MAX_PITCH : 0);
+  const turn = (map.dragRotate as unknown as { _mouseRotate?: { enable(): void; disable(): void } })._mouseRotate;
+  if (free) {
+    map.touchZoomRotate.enableRotation();
+    turn?.enable();
+    map.keyboard.enableRotation();
+  } else {
+    map.touchZoomRotate.disableRotation();
+    turn?.disable();
+    map.keyboard.disableRotation();
+  }
+}
+
+/**
  * Tilting with the pressed wheel too (2026-12-26, "rechtes Mausrad und
  * Ziehen"): MapLibre tilts on a right-button drag only. Up and down tilts,
  * as with the right button; nothing turns.
