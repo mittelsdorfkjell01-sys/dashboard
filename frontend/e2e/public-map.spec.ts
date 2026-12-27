@@ -300,12 +300,17 @@ test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe",
   await expect(ground).toContainText("OpenStreetMap");
   await page.getByRole("checkbox", { name: "Globus" }).check({ force: true });
   await expect(main).toHaveClass(/is-globe/);
-  await expect.poll(() => page.evaluate(() => Number(new URL(location.href).searchParams.get("z")))).toBeLessThan(4);
+  // The globe keeps the zoom (2026-12-27): no flight out first.
+  const zoomInUrl = () => page.evaluate(() => Number(new URL(location.href).searchParams.get("z")));
+  await page.waitForTimeout(1_000);
+  expect(await zoomInUrl()).toBeCloseTo(7, 1);
   await grounds.getByRole("radio", { name: "Karte" }).click();
   await expect(main).toHaveClass(/is-ground-map/);
   await expect(main).toHaveClass(/is-globe/);
   await page.getByRole("checkbox", { name: "Globus" }).uncheck({ force: true });
   await expect(main).not.toHaveClass(/is-globe/);
+  await page.waitForTimeout(1_000);
+  expect(await zoomInUrl()).toBeCloseTo(7, 1);
   await shot(page, "ground-globe");
   expect(errors).toEqual([]);
 });
@@ -490,13 +495,14 @@ test("a tapped spot is zoomed onto in a straight line", async ({ page }) => {
     const sample = () => {
       const anchor = document.querySelector(".swd-pm-callout");
       if (anchor) { const box = anchor.getBoundingClientRect(); track.push({ x: box.left, y: box.top }); }
-      if (track.length < 400) requestAnimationFrame(sample);
+      if (track.length < 600) requestAnimationFrame(sample);
     };
     requestAnimationFrame(sample);
   });
   await list.getByRole("button", { name: "Spot A" }).focus();
   await page.keyboard.press("Enter");
-  await page.waitForTimeout(1600);
+  // Slow on purpose since 2026-12-27 (up to 2.2 s).
+  await page.waitForTimeout(2600);
   const track = await page.evaluate(() => (window as unknown as { __track: { x: number; y: number }[] }).__track);
   // CI's software WebGL draws only about ten frames of the flight.
   expect(track.length).toBeGreaterThanOrEqual(6);
@@ -516,6 +522,32 @@ test("a tapped spot is zoomed onto in a straight line", async ({ page }) => {
   console.log(`zoom path: ${track.length} frames, ${length.toFixed(0)} px, off ${off.toFixed(1)} px, back ${back.toFixed(1)} px`);
   expect(off).toBeLessThan(4);
   expect(back).toBeLessThan(2);
+});
+
+// 2026-12-27: without a shared camera (the landing's map pill) the map opens
+// over Europe with every spot in view, no longer close in on one coast.
+test("without a camera in the link the map opens over Europe with every spot in view", async ({ page }) => {
+  await mockBackend(page, undefined, true, { validTimes: HOURS });
+  const at = (n: number, name: string, lat: number, lon: number) => ({
+    id: `00000000-0000-4000-8000-00000000010${n}`, slug: name.toLowerCase().replace(" ", "-"), name, region_id: null, region_name: "Region", region_country: "ES",
+    location: { lat, lon }, sports: ["kitesurf"], image: null, facing: null, water_type: [], bottom_type: [], level: [], water_character: [],
+    style: [], facilities: null, best_months: null, typical_wind_kt: 18, typical_wave_height_m: null,
+  });
+  // The Canaries are the densest coast; far-off spots do not widen the view.
+  const spots = [
+    at(1, "Lanzarote", 29.0, -13.5), at(2, "Teneriffa", 28.1, -16.5), at(3, "Fuerteventura", 28.3, -14.0),
+    at(4, "Fehmarn", 54.4, 11.2), at(5, "Naxos", 37.1, 25.4), at(6, "Kapstadt", -33.9, 18.4),
+  ];
+  await page.route(/:8000\/spots(\?.*)?$/, (route) => route.fulfill({ json: spots }));
+  await page.goto("/map?mode=spots");
+  const list = page.getByRole("group", { name: "Spots auf der Karte" });
+  await expect(list.getByRole("button", { name: "Fehmarn" })).toHaveCount(1, SPOTS_DRAWN);
+  await expect(list.getByRole("button", { name: "Naxos" })).toHaveCount(1);
+  await expect(list.getByRole("button", { name: /Lanzarote|Teneriffa|Fuerteventura|Spots\. Heranzoomen/ }).first()).toBeVisible();
+  await expect(list.getByRole("button", { name: "Kapstadt" })).toHaveCount(0);
+  const z = await page.evaluate(() => Number(new URL(location.href).searchParams.get("z")));
+  expect(z).toBeLessThanOrEqual(6);
+  await shot(page, "europe-start");
 });
 
 // "Orte an den Spots" (2026-12-26): the spot page's places around the spots

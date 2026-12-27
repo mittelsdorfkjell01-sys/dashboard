@@ -22,6 +22,7 @@ import { POI_LOAD_ZOOM } from "./locator/poiMeta";
 import { poiElement } from "./locator/poiElement";
 import { layoutPois, type Box } from "./locator/poiLayout";
 import { createPoiFocus } from "./locator/poiFocus";
+import { zoomStraight } from "../lib/straightZoom";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
@@ -209,7 +210,9 @@ export default function LocatorMap({
   );
 
   // The chosen place glides to the middle of the map (2026-12-26); on a
-  // desktop the first tap zooms in half a step, a tap into nothing back out.
+  // desktop the first tap zooms in half a step, a second tap on its pin as
+  // far as the map goes (2026-12-27), a tap into nothing back out. The row
+  // only moves on a tap — a mouse over a pin no longer picks (2026-12-27).
   const desktop = useDesktopViewport();
   const desktopRef = useRef(desktop);
   desktopRef.current = desktop;
@@ -218,7 +221,7 @@ export default function LocatorMap({
   const poiFocus = poiFocusRef.current;
   const revealPoi = useCallback((poi: MapPoi, zoomIn: boolean) => {
     const map = mapRef.current;
-    if (map) poiFocus.focus(map, [poi.lon, poi.lat], { zoomIn, desktop: desktopRef.current });
+    if (map) poiFocus.focus(map, { id: poi.id, lngLat: [poi.lon, poi.lat] }, { zoomIn, desktop: desktopRef.current });
   }, [poiFocus]);
 
   // A pin tap opens the row with the places on screen, nearest the spot first;
@@ -238,17 +241,6 @@ export default function LocatorMap({
     const poi = poiItems.find((item) => item.id === id);
     if (poi) revealPoi(poi, false);
   }, [poiItems, revealPoi]);
-  // A mouse over a pin of the open row brings its card to the middle; the
-  // map stays where it is.
-  const rowIdsRef = useRef(rowIds);
-  rowIdsRef.current = rowIds;
-  const hoverPin = useCallback((id: string) => {
-    // Only a pointer that moves picks: while the map glides, pins slide under
-    // a resting cursor and would steal the choice just made.
-    if (mapRef.current?.isMoving()) return;
-    if (selectedIdRef.current && selectedIdRef.current !== id && rowIdsRef.current.includes(id)) setSheet({ kind: "poi", id });
-  }, []);
-
   useEffect(() => {
     if (sheet?.kind !== "poi") {
       setRowIds((current) => (current.length ? [] : current));
@@ -411,8 +403,9 @@ export default function LocatorMap({
     spotElement.addEventListener("click", (event) => {
       event.stopPropagation();
       setSheet({ kind: "spot" });
-      // A tap on the spot always zooms in to it, as a real zoom (2026-11-28).
-      map.flyTo({ center: [lng, lat], zoom: Math.max(map.getZoom(), SPOT_TAP_ZOOM), duration: reducedMotion() ? 0 : 1400, essential: false });
+      // A tap on the spot always zooms in to it, as a real zoom (2026-11-28),
+      // straight and calm (2026-12-27).
+      zoomStraight(map, [lng, lat], Math.max(map.getZoom(), SPOT_TAP_ZOOM));
     });
     new maplibregl.Marker({ element: spotElement, anchor: "center", subpixelPositioning: true }).setLngLat([lng, lat]).addTo(map);
 
@@ -523,15 +516,12 @@ export default function LocatorMap({
         event.stopPropagation();
         selectFromPinRef.current(poi.id);
       });
-      element.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "mouse") hoverPin(poi.id);
-      });
       element.addEventListener("animationend", () => element.classList.remove("is-entering"));
       const marker = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true }).setLngLat([poi.lon, poi.lat]);
       markers.set(poi.id, { marker, element, poi, shown: false });
     }
     relayoutRef.current();
-  }, [poiItems, ready, hoverPin]);
+  }, [poiItems, ready]);
 
   useEffect(() => { relayoutRef.current(); }, [sheet, relayout]);
 

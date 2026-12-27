@@ -37,14 +37,14 @@ export function useMapPlaces(map: MapLibreMap | null, spots: readonly Spot[], en
   const onPickRef = useRef(onPick);
   onPickRef.current = onPick;
   // The chosen place glides to the middle (2026-12-26); a desktop zooms in
-  // half a step on the first tap and back out on a tap into nothing.
+  // half a step on the first tap, a second tap on its pin zooms in as far as
+  // the map goes (2026-12-27), a tap into nothing back out. Only a tap moves
+  // the row: a mouse over a pin no longer picks (2026-12-27).
   const desktop = useDesktopViewport();
   const desktopRef = useRef(desktop);
   desktopRef.current = desktop;
   const focusRef = useRef<ReturnType<typeof createPoiFocus> | null>(null);
   focusRef.current ??= createPoiFocus();
-  const rowIdsRef = useRef<string[]>([]);
-  rowIdsRef.current = rowIds;
 
   const items = useMemo(() => {
     const byId = new Map<string, MapPoi>();
@@ -142,7 +142,7 @@ export function useMapPlaces(map: MapLibreMap | null, spots: readonly Spot[], en
     setSelectedId(id);
     onPickRef.current();
     const poi = markersRef.current.get(id)?.poi;
-    if (map && poi) focusRef.current!.focus(map, [poi.lon, poi.lat], { zoomIn: true, desktop: desktopRef.current });
+    if (map && poi) focusRef.current!.focus(map, { id, lngLat: [poi.lon, poi.lat] }, { zoomIn: true, desktop: desktopRef.current });
   }, [map]);
   const pickRef = useRef(pick);
   pickRef.current = pick;
@@ -157,13 +157,6 @@ export function useMapPlaces(map: MapLibreMap | null, spots: readonly Spot[], en
       element.addEventListener("click", (event) => {
         event.stopPropagation();
         pickRef.current(poi.id);
-      });
-      // A mouse over a pin of the open row brings its card to the middle.
-      element.addEventListener("pointerenter", (event) => {
-        const open = selectedRef.current;
-        // Not while the map glides: pins sliding under a resting cursor
-        // would steal the choice just made.
-        if (event.pointerType === "mouse" && !map.isMoving() && open && open !== poi.id && rowIdsRef.current.includes(poi.id)) setSelectedId(poi.id);
       });
       element.addEventListener("animationend", () => element.classList.remove("is-entering"));
       const marker = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true }).setLngLat([poi.lon, poi.lat]);
@@ -210,7 +203,7 @@ export function useMapPlaces(map: MapLibreMap | null, spots: readonly Spot[], en
   const select = useCallback((id: string) => {
     setSelectedId(id);
     const poi = markersRef.current.get(id)?.poi;
-    if (map && poi) focusRef.current!.focus(map, [poi.lon, poi.lat], { zoomIn: false, desktop: desktopRef.current });
+    if (map && poi) focusRef.current!.focus(map, { id, lngLat: [poi.lon, poi.lat] }, { zoomIn: false, desktop: desktopRef.current });
   }, [map]);
   const selected = selectedId ? items.find((poi) => poi.id === selectedId) ?? null : null;
   const row = useMemo(
