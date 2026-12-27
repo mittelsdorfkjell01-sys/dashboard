@@ -43,9 +43,11 @@ import SpotCallout from "./SpotCallout";
 import SpotKeyList from "./SpotKeyList";
 import { clusterLeaves, heldMarks, installSpotLayers, showSpotNames, spotMarkAt, updateSpotLayers, whenSpotsDrawn, whenSpotsReady, type SpotLayerState, type SpotMark } from "./spotLayers";
 import { ClusterBloom } from "./clusterBloom";
-import { clusterFocus, houseEase } from "./clusterFocus";
+import { clusterFocus } from "./clusterFocus";
+import { cameraEase, padInPlace, straightZoomDuration, zoomStraight } from "../lib/straightZoom";
+import { swapGround } from "../lib/groundSwap";
 import { sameTones, spotTones } from "./spotTones";
-import { densestCenter } from "./densestCenter";
+import { overviewBounds } from "./overviewBounds";
 import { useLiveTones } from "./useLiveTones";
 import MapSearch from "./MapSearch";
 import { useMapPlaces } from "./useMapPlaces";
@@ -67,31 +69,20 @@ const toSharedZoom = (canvas: number) => canvas + 1;
 /** Close enough for a parking place or a slipway (2026-12-26: "sehr nah
  *  ranzoomen"; before 13). The imagery goes to 19, the drawn map overzooms. */
 const MAX_ZOOM = 18;
-/** Where a map without a shared camera opens (shared zoom). */
-const OVERVIEW_ZOOM = 8;
+/** A map without a shared camera frames Europe's spots (2026-12-27), never
+ *  closer than this (shared zoom), with room for the search and the controls. */
+const OVERVIEW_MAX_ZOOM = 6;
+function overviewPadding(map: MapLibreMap) {
+  const { clientWidth: width, clientHeight: height } = map.getCanvas();
+  const side = Math.min(48, width * 0.1), top = Math.min(96, height * 0.15), bottom = Math.min(120, height * 0.18);
+  return { top, bottom, left: side, right: side };
+}
 
 /** A tapped or searched spot: close to the beach (N05, 2026-12-22). */
 const SPOT_CLOSE_ZOOM = 12.5;
 const HOUR_MS = 3_600_000;
 const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-type CameraPadding = { top: number; bottom: number; left: number; right: number };
-/** Applies a new padding without moving the view: the place at the new
- *  padded centre becomes the centre. Animating the padding in a zoom made
- *  the target swerve (2026-12-25). */
-function padInPlace(map: MapLibreMap, padding: CameraPadding) {
-  const canvas = map.getCanvas();
-  const x = padding.left + (canvas.clientWidth - padding.left - padding.right) / 2;
-  const y = padding.top + (canvas.clientHeight - padding.top - padding.bottom) / 2;
-  map.jumpTo({ padding, center: map.unproject([x, y]) });
-}
-/** Zooms straight onto a place (2026-12-25, "einfach straight ranzoomen"):
- *  the place travels in a straight line to its spot while the zoom changes.
- *  easeTo let a zooming target drift outward first and come back; flyTo
- *  with its peak pinned to the start zoom never zooms out on the way. */
-function zoomStraight(map: MapLibreMap, center: maplibregl.LngLatLike, zoom: number, duration: number) {
-  map.flyTo({ center, zoom, duration, easing: houseEase, minZoom: Math.min(map.getZoom(), zoom), essential: true });
-}
 const hourKey = (at: number) => Math.floor(at / HOUR_MS) * HOUR_MS;
 /** A spot, or (wind/waves, 2026-11-21) any tapped point on the map. */
 type Selection = { kind: "spot"; id: string } | { kind: "point"; lng: number; lat: number };
@@ -724,15 +715,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     waterMask?.markDirty();
   }, [map, mode]);
 
-  // The overview without a shared camera (the landing's map pill) opens close
-  // in, on the stretch of coast with the most spots (2026-12-26, shared zoom
-  // 8; before it framed the whole catalogue at most at zoom 6).
+  // The overview without a shared camera (the landing's map pill) opens over
+  // Europe with all its spots in view (2026-12-27; 2026-12-26 it opened close
+  // in on the densest coast — the Canaries).
   const framed = useRef(false);
   useEffect(() => {
     if (!map || framed.current || hasUrlCamera.current || !spots.length) return;
     framed.current = true;
-    const center = densestCenter(spots);
-    if (center) map.jumpTo({ center, zoom: toCanvasZoom(OVERVIEW_ZOOM) });
+    const bounds = overviewBounds(spots);
+    if (bounds) map.fitBounds(bounds, { padding: overviewPadding(map), maxZoom: toCanvasZoom(OVERVIEW_MAX_ZOOM), duration: 0 });
   }, [map, spots]);
 
   // --- selection --------------------------------------------------------------
@@ -824,12 +815,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
 
   // Karte / Luftbild and the globe: the map and its water mask take the new
   // style (the projection lives in it); weather layers, coastline and spots
-  // go back in on its style.load. The globe flies out to the whole earth;
-  // leaving it flies back in to a flat map.
-  const applyView = useCallback((next: GroundView) => {
-    const previous = viewRef.current;
-    setView(next);
-    viewRef.current = next;
+  // go back in on its style.load. The globe keeps the zoom (2026-12-27).
+  const restyle = useCallback((next: GroundView, previous: GroundView) => {
     const { mask } = layersRef.current;
     if (!map) return;
     // Only the depths: their layers are in every style, a flip is enough.
@@ -842,14 +829,39 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     imageryZoomRef.current?.refresh();
     if (next.globe === previous.globe) return;
-    const duration = reducedMotion() ? 0 : 1600;
+    const duration = reducedMotion() ? 0 : 700;
     const floor = next.globe ? 0.6 : 1.5;
     for (const target of [map, mask]) target?.setMinZoom(floor);
-    // The globe never tilts; leaving it, tilting is allowed again.
-    if (!embeddedRef.current) map.setMaxPitch(next.globe ? 0 : MAX_PITCH);
-    if (next.globe && map.getZoom() > 2.6) map.flyTo({ zoom: 1.6, pitch: 0, duration });
-    else if (!next.globe && map.getZoom() < 3) map.flyTo({ zoom: 4, duration });
+    // The zoom stays as it is (2026-12-27: "bei der gleichen Zoom-Stärke
+    // bleiben"); before, the globe flew out to 1.6 and the flat map in to 4.
+    // The globe never tilts: a tilted map levels out first, then the limit
+    // holds it there; leaving the globe, tilting is allowed again.
+    const limitPitch = () => { if (!embeddedRef.current && viewRef.current.globe === next.globe) map.setMaxPitch(next.globe ? 0 : MAX_PITCH); };
+    if (next.globe && map.getPitch() > 0 && duration > 0) {
+      map.easeTo({ pitch: 0, duration, easing: cameraEase });
+      map.once("moveend", limitPitch);
+    } else limitPitch();
   }, [map]);
+  const applyView = useCallback((next: GroundView) => {
+    const previous = viewRef.current;
+    setView(next);
+    viewRef.current = next;
+    if (!map) return;
+    // The depths alone are a flip of layers, nothing to bridge.
+    if (next.ground === previous.ground && next.globe === previous.globe) {
+      restyle(next, previous);
+      return;
+    }
+    // The old ground stays as a still until the new one has loaded, then the
+    // new one grows out of the chosen button (2026-12-27, Variante C).
+    const chosen = () => rootRef.current?.querySelector(next.globe !== previous.globe
+      ? "label[for=swd-pm-layer-globe]"
+      : '.swd-island-ground[aria-checked="true"] .swd-island-thumb') ?? null;
+    swapGround(map, () => restyle(next, previous), {
+      origin: () => (chosen()?.getBoundingClientRect().width ? chosen() : rootRef.current?.querySelector(".swd-island-layers") ?? null),
+      pulse: () => (next.ground !== previous.ground ? chosen() : null),
+    });
+  }, [map, restyle]);
 
   // "Karte dunkel" restyles the ground; weather layers and spots go back in
   // on style.load.
@@ -918,11 +930,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         const run = bloomRun.current;
         map.once("moveend", () => { if (run === bloomRun.current) showSpotNames(map, true); });
       }
-      // A spot already in view (typically after a bloom) is reached with the
-      // bloom's own calm curve; a distant one by a real flight out, across and
-      // down (2026-11-28).
-      if (map.getBounds().contains(center)) zoomStraight(map, center, zoom, duration ?? 1100);
-      else map.flyTo({ center, zoom, duration: duration ?? 1400, curve: 1.5 });
+      // Straight and calm onto a spot in view (2026-12-27); one out of view
+      // is flown to.
+      zoomStraight(map, center, zoom, { duration });
     }
   }, [map, mode, minimal, endBloom]);
 
@@ -975,9 +985,10 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     };
     // Listen only after starting: easeTo first stops any running camera
     // move, and that move's own "moveend" must not count as landing.
-    zoomStraight(map, center, focus.zoom, 700);
+    const flight = straightZoomDuration(map.getZoom(), focus.zoom);
+    zoomStraight(map, center, focus.zoom, { duration: flight });
     map.on("moveend", land);
-    window.setTimeout(() => void land(), 1000);
+    window.setTimeout(() => void land(), flight + 300);
   }, [map, endBloom, holdSpots]);
 
   // --- depth at a tap (2026-12-26): with the depths on, a tap on the sea says how deep
@@ -1073,7 +1084,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const region = picked?.kind === "region" && picked.id
       ? regions?.find((candidate) => candidate.id === picked.id)
       : !picked && needle ? regions?.find((candidate) => candidate.name.toLowerCase() === needle) : undefined;
-    if (region?.center) zoomStraight(map, [region.center.lon, region.center.lat], toCanvasZoom(REGION_FOCUS_ZOOM), reducedMotion() ? 0 : 650);
+    if (region?.center) zoomStraight(map, [region.center.lon, region.center.lat], toCanvasZoom(REGION_FOCUS_ZOOM));
   };
 
   const [user, setUser] = useState<[number, number] | null>(null);
@@ -1090,7 +1101,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       (position) => {
         const at: [number, number] = [position.coords.longitude, position.coords.latitude];
         setUser(at);
-        if (map) zoomStraight(map, at, Math.max(map.getZoom(), toCanvasZoom(9)), reducedMotion() ? 0 : 650);
+        if (map) zoomStraight(map, at, Math.max(map.getZoom(), toCanvasZoom(9)));
       },
       () => setNotice(t("map.locationUnavailable")),
       { enableHighAccuracy: false, timeout: 8000, maximumAge: 300_000 },

@@ -1,0 +1,24 @@
+/* Kartenart-Wechsel, Variante C (2026-12-27): see lib/groundSwap.ts. */
+.swd-ground-swap {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.swd-ground-swap > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The chosen button pulses while its ground loads. */
+[data-ground-loading] {
+  outline: 2px solid rgb(255 255 255 / 0%);
+  animation: swd-ground-pulse 1.1s ease-out infinite;
+}
+@keyframes swd-ground-pulse {
+  0% { outline-color: rgb(255 255 255 / 75%); outline-offset: 0; }
+  100% { outline-color: rgb(255 255 255 / 0%); outline-offset: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-ground-loading] { animation: none; }
+}
