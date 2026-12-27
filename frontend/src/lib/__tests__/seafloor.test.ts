@@ -72,6 +72,9 @@ describe("terrarium heights", () => {
     expect([...mergeSeaLand(Float32Array.from([0]), Float32Array.from([-5]), 1)]).toEqual([0]);
     expect([...mergeSeaLand(null, Float32Array.from([-5]), 1)]).toEqual([0]);
     expect([...mergeSeaLand(null, null, 2)]).toEqual([0, 0]);
+    // A low relief hump over clear sea (off the Landes): the depths win;
+    // a low beach at the waterline and a cliff stay land.
+    expect([...mergeSeaLand(Float32Array.from([-6, -1, -20]), Float32Array.from([1.5, 1.5, 35]), 3)]).toEqual([-6, 1.5, 35]);
   });
 });
 
