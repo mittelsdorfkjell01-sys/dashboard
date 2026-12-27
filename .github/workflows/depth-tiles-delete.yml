@@ -1,0 +1,39 @@
+name: Depth tiles delete
+
+# Removes an old version of the depth tiles from R2 (depth/<version>/),
+# e.g. after the site moved to a newer build (docs/ocean-depth.md). The
+# script refuses the version the frontend reads. Run by hand.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Old folder in the bucket, e.g. v1"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      FORECAST_R2_BUCKET: ${{ vars.FORECAST_R2_BUCKET }}
+      FORECAST_R2_ENDPOINT: ${{ vars.FORECAST_R2_ENDPOINT }}
+      FORECAST_R2_ACCESS_KEY_ID: ${{ secrets.FORECAST_R2_ACCESS_KEY_ID }}
+      FORECAST_R2_SECRET_ACCESS_KEY: ${{ secrets.FORECAST_R2_SECRET_ACCESS_KEY }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install boto3
+        run: |
+          grep -iE '^boto3==' requirements.txt | sed -E 's/[[:space:]]*#.*$//' > "$RUNNER_TEMP/req.txt"
+          pip install -r "$RUNNER_TEMP/req.txt"
+
+      - name: Delete the version
+        run: python -m scripts.depth_tiles_delete "$VERSION"
