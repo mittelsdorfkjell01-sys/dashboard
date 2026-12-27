@@ -94,6 +94,10 @@ class Settings(BaseSettings):
     )
     weather_field_pipeline_enabled: bool = False
     weather_field_public_enabled: bool = False
+    # Until the database is back (2026-12-26): a simulated wind field for the
+    # public map, computed without database or storage. Ignored as soon as
+    # weather_field_public_enabled is on.
+    weather_field_simulated: bool = False
     weather_field_auto_activate: bool = False
     weather_field_scope_key: str = "europe-wind"
     weather_field_primary_model: str = "icon-eu"

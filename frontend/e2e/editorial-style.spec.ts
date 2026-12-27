@@ -136,8 +136,11 @@ test("the results page docks a minimal Spots map that stays put and hands a chos
   await expect(mark).toHaveCount(1, SPOTS_DRAWN);
   await mark.focus();
   await page.keyboard.press("Enter");
-  const picked = page.locator("main section").filter({ has: page.getByRole("heading", { name: "Auf der Karte gewählt" }) });
+  // Since 2026-12-26 the picked tile leads without a heading; the row is
+  // named for assistive tech only.
+  const picked = page.getByRole("region", { name: "Auf der Karte gewählt" });
   await expect(picked).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Auf der Karte gewählt" })).toHaveCount(0);
   await expect(picked.getByRole("link", { name: /^Valdevaqueros/ })).toBeVisible();
   await expect(map.locator(".swd-pm-dock a")).toHaveCount(0);
 });
