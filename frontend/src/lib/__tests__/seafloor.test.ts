@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEPTH_EDGES, groundParts, setDepths, stepsExpression, tiefseeSteps, withGround, type MapGround } from "../mapLook";
-import { cropUp, decodeTerrarium, encodeTerrarium, mergeSeaLand } from "../seafloorProtocol";
+import { cropUp, decodeTerrarium, edgeFade, encodeTerrarium, mergeSeaLand, seafloorDataEdge } from "../seafloorProtocol";
 import { hasSeafloor } from "../mapTileSources";
 import { groundStyle } from "../../public-map/mapStyle";
 import { setGround, standardStyle } from "../../components/locator/standardStyle";
@@ -64,6 +64,24 @@ describe("terrarium heights", () => {
     expect(Math.min(...child)).toBeGreaterThanOrEqual(-30);
   });
 
+  it("fades the floor into the water over the last 2° before the data ends", () => {
+    const edge = seafloorDataEdge();
+    // The build covers whole zoom-7 tiles around the bounds; EMODnet stops at 43° E.
+    expect(edge[0]).toBeLessThanOrEqual(-32);
+    expect(edge[1]).toBeLessThanOrEqual(27);
+    expect(edge[2]).toBe(43);
+    expect(edge[3]).toBeGreaterThanOrEqual(72);
+    expect(edgeFade(-5, 47, edge)).toBe(0);
+    expect(edgeFade(edge[0] + 0.001, 40, edge)).toBeGreaterThan(0.99);
+    const half = edgeFade(5, edge[1] + 1, edge);
+    expect(half).toBeGreaterThan(0.3);
+    expect(half).toBeLessThan(0.7);
+    expect(edgeFade(5, edge[1] + 2.5, edge)).toBe(0);
+    // Just past the edge still covered (the cliff to 0 m), further out not.
+    expect(edgeFade(edge[0] - 0.1, 40, edge)).toBe(1);
+    expect(edgeFade(edge[0] - 1, 40, edge)).toBe(0);
+  });
+
   it("takes the sea from the depths and the land from the relief", () => {
     const sea = Float32Array.from([-20, -20, -20, 1]);
     const land = Float32Array.from([0, 35, -4, 12]);
@@ -92,12 +110,14 @@ describe("Meeresboden and Wassertiefen in the styles", () => {
     expect(visible(false)).not.toContain("depth-line");
   });
 
-  it("puts the seafloor's colours under its relief and the 10 % water, the lines above", () => {
+  it("puts the seafloor's colours under its relief, the lines and the edge fade, then the 10 % water", () => {
     const ids = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.map((layer) => layer.id);
     expect(ids.indexOf("water-under")).toBeLessThan(ids.indexOf("seafloor-steps"));
     expect(ids.indexOf("seafloor-steps")).toBeLessThan(ids.indexOf("seafloor-relief"));
-    expect(ids.indexOf("seafloor-relief")).toBeLessThan(ids.indexOf("water-tint"));
-    expect(ids.indexOf("water-tint")).toBeLessThan(ids.indexOf("depth-line"));
+    // Since 2026-12-27 the lines sit under the edge fade, so they fade out with the floor.
+    expect(ids.indexOf("seafloor-relief")).toBeLessThan(ids.indexOf("depth-line"));
+    expect(ids.indexOf("depth-line")).toBeLessThan(ids.indexOf("seafloor-fade"));
+    expect(ids.indexOf("seafloor-fade")).toBeLessThan(ids.indexOf("water-tint"));
     const tint = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.find((layer) => layer.id === "water-tint");
     expect((tint as { paint: Record<string, unknown> }).paint["fill-opacity"]).toBe(0.1);
   });

@@ -1,6 +1,6 @@
 import { addProtocol } from "maplibre-gl";
 import { PMTiles } from "pmtiles";
-import { RELIEF_URL, SEAFLOOR_BASE_URL, SEAFLOOR_MAXZOOM, SEAFLOOR_STORED_MAXZOOM, SEAFLOOR_STORED_MINZOOM } from "./mapTileSources";
+import { RELIEF_URL, SEAFLOOR_BASE_URL, SEAFLOOR_BOUNDS, SEAFLOOR_MAXZOOM, SEAFLOOR_STORED_MAXZOOM, SEAFLOOR_STORED_MINZOOM } from "./mapTileSources";
 
 /**
  * The Meeresboden ground and the depth lines (2026-12-26, "Ocean X-Ray &
@@ -8,13 +8,17 @@ import { RELIEF_URL, SEAFLOOR_BASE_URL, SEAFLOOR_MAXZOOM, SEAFLOOR_STORED_MAXZOO
  * (frontend/scripts/build_depth_tiles.py, docs/ocean-depth.md):
  *
  * - `seafloor://z/x/y`: heights as terrarium, sea from EMODnet (smoothed),
- *   land from Mapterhorn. The file holds zoom 5–7 everywhere in Europe and
+ *   land from Mapterhorn. The file holds zoom 2–7 everywhere in Europe and
  *   8–10 only along coasts and shelves; a tile it lacks is cut from the
  *   nearest coarser one and scaled up smoothly (bilinear, in metres, so no
  *   blocks), with Mapterhorn's own land laid over it. Outside Europe the sea
  *   is 0 m, which the style leaves to the ordinary water colour.
  * - `depthlines://z/x/y`: the depth lines as vector tiles up to zoom 9; the
  *   map scales them further itself.
+ * - `seafloorfade://z/x/y?c=rrggbb`: the edge of the data, faded (2026-12-27,
+ *   user's wish): the water colour `c` over the sea, rising to full in the
+ *   last ~2° before the data ends, so the floor does not stop at a straight
+ *   line. Land and the depths themselves stay as they are.
  *
  * Import once, before a map with these tiles is created.
  */
@@ -22,6 +26,7 @@ import { RELIEF_URL, SEAFLOOR_BASE_URL, SEAFLOOR_MAXZOOM, SEAFLOOR_STORED_MAXZOO
 export const SEAFLOOR_TILES = "seafloor://{z}/{x}/{y}";
 export const DEPTH_LINES_TILES = "depthlines://{z}/{x}/{y}";
 export const DEPTH_LINES_LAYER = "depth";
+export const SEAFLOOR_FADE_TILES = "seafloorfade://{z}/{x}/{y}";
 
 const SIZE = 512;
 const SEA = -0.5;
@@ -225,6 +230,77 @@ addProtocol("seafloor", async (params) => {
     return { data: await createImageBitmap(await flat) };
   }
   return { data: await toBitmap(heights) };
+});
+
+const tileLon = (x: number, z: number) => (x / 2 ** z) * 360 - 180;
+const tileLat = (y: number, z: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / 2 ** z))) * 180) / Math.PI;
+const tileX = (lon: number, z: number) => Math.floor(((lon + 180) / 360) * 2 ** z);
+const tileY = (lat: number, z: number) => {
+  const rad = (lat * Math.PI) / 180;
+  return Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * 2 ** z);
+};
+
+/** EMODnet itself stops here: east of it the build has no depths. */
+const EMODNET_EAST = 43;
+/**
+ * Where the depths really end: the build covers whole zoom-7 tiles around
+ * SEAFLOOR_BOUNDS (so a little beyond them), EMODnet ends at 43° E.
+ */
+export function seafloorDataEdge(): [number, number, number, number] {
+  const [w, s, e, n] = SEAFLOOR_BOUNDS;
+  const z = 7;
+  return [tileLon(tileX(w, z), z), tileLat(tileY(s, z) + 1, z), Math.min(EMODNET_EAST, tileLon(tileX(e, z) + 1, z)), tileLat(tileY(n, z), z)];
+}
+
+export const FADE_DEGREES = 2;
+/** Just past the edge the drop from the floor to 0 m draws a cliff (relief shading, lines): covered too. */
+const FADE_PAST = 0.25;
+/** How much of the water colour covers the floor here: 0 inside, rising smoothly to 1 at the data's edge, 1 just past it, then 0. */
+export function edgeFade(lon: number, lat: number, edge: readonly [number, number, number, number], width = FADE_DEGREES): number {
+  const [w, s, e, n] = edge;
+  const stretch = Math.cos((lat * Math.PI) / 180);
+  const d = Math.min((lon - w) * stretch, (e - lon) * stretch, lat - s, n - lat);
+  if (d < 0) return d > -FADE_PAST ? 1 : 0;
+  if (d >= width) return 0;
+  const t = 1 - d / width;
+  return t * t * (3 - 2 * t);
+}
+
+let clear: Promise<ImageBitmap> | null = null;
+const fades = new Kept<ImageBitmap | null>(32);
+addProtocol("seafloorfade", async (params) => {
+  const [z, x, y] = parse(params.url);
+  const colour = /[?&]c=([0-9a-f]{6})/i.exec(params.url)?.[1] ?? "9dd0f5";
+  const edge = seafloorDataEdge();
+  const west = tileLon(x, z), east = tileLon(x + 1, z), north = tileLat(y, z), south = tileLat(y + 1, z);
+  const [w, s, e, n] = edge;
+  const inside = west > w + FADE_DEGREES * 2 && east < e - FADE_DEGREES * 2 && south > s + FADE_DEGREES && north < n - FADE_DEGREES;
+  const outside = east < w - FADE_PAST * 2 || west > e + FADE_PAST * 2 || north < s - FADE_PAST || south > n + FADE_PAST;
+  const bitmap = inside || outside ? null : await fades.get(`${z}/${x}/${y}/${colour}`, async () => {
+    const heights = z <= SEAFLOOR_STORED_MAXZOOM ? (await storedDecoded(z, x, y)) ?? (await synthesized(z, x, y)) : await synthesized(z, x, y);
+    const [r, g, b] = [0, 2, 4].map((at) => parseInt(colour.slice(at, at + 2), 16));
+    const rgba = new Uint8ClampedArray(SIZE * SIZE * 4);
+    let any = false;
+    for (let j = 0; j < SIZE; j++) {
+      const lat = tileLat(y + (j + 0.5) / SIZE, z);
+      for (let i = 0; i < SIZE; i++) {
+        const k = j * SIZE + i;
+        const lon = west + ((i + 0.5) / SIZE) * (east - west);
+        const beyond = lon < w || lon > e || lat < s || lat > n;
+        // Inside only over the sea; just past the edge over all but land (the floor there is 0 m, the water plain).
+        if (beyond ? heights[k] > 0.5 : !(heights[k] < SEA)) continue;
+        const a = edgeFade(lon, lat, edge);
+        if (a <= 0) continue;
+        rgba.set([r, g, b, Math.round(a * 255)], k * 4);
+        any = true;
+      }
+    }
+    return any ? createImageBitmap(new ImageData(rgba, SIZE, SIZE)) : null;
+  });
+  if (bitmap) return { data: await createImageBitmap(bitmap) };
+  clear ??= createImageBitmap(new ImageData(new Uint8ClampedArray(4), 1, 1));
+  // A fresh copy: MapLibre may close what it is handed.
+  return { data: await createImageBitmap(await clear) };
 });
 
 addProtocol("depthlines", async (params, abort) => {
