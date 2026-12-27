@@ -61,5 +61,19 @@ Die Karten zeigten bisher nur eine grobe Meerestönung (Mapzen, 1–2 km).
 - Größe für Europa geschätzt 2–4 GB, Build etwa 30–90 Minuten in GitHub Actions.
 - Quellenangabe EMODnet in beiden Karten, Datenschutz um R2 und EMODnet ergänzt.
 - Offen: Range-Abrufe durch den Vercel-Rewrite sind erst nach dem ersten Upload
-  prüfbar (`curl -H "Range: bytes=0-126" https://surfwinddata.com/map-depth/v1/seafloor.pmtiles`
+  prüfbar (`curl -H "Range: bytes=0-126" https://surfwinddata.com/map-depth/v2/seafloor.pmtiles`
   muss 206 liefern).
+
+## Nachträge 2026-12-27 (v2)
+
+- **Übersicht:** Der Build leitet jetzt auch die Stufen 2–4 aus den feineren Kacheln ab
+  (vorher erst ab 5). Grund: Die Startansicht von /map (Zoom ≈ 4,4) fordert bei
+  512er-Kacheln Stufe 3 an, Meeresboden blieb dort unsichtbar. Tiefenlinien weiter erst ab 5.
+  Ein Zusammensetzen im Browser aus Stufe-5-Kacheln wäre bis zu 17 MB gewesen.
+- **Flache Buckel vor Sandküsten:** Mapterhorn hat vor manchen Küsten (Landes) breite
+  Streifen mit +1–2 m, wo EMODnet −2 bis −10 m zeigt. Ab Zoom 11 (im Browser zusammengesetzt)
+  standen sie als Plateaus. Regel jetzt: Tiefe < −2 m und Gelände < 3 m → Tiefe gewinnt;
+  Klippen und Strände an der Wasserlinie bleiben Land.
+- **Workflow:** Python 3.12 (contourpy 1.4), Pins ohne Kommentare, EMODnet-Antworten nur als
+  TIFF gültig; EMODnet antwortet östlich von 43° O dauerhaft 404 → nach drei 404 ohne Tiefen.
+- `v1` (ohne Stufen 2–4) bleibt in R2, bis `v2` live ist; danach löschbar.

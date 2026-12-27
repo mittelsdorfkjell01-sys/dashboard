@@ -43,10 +43,10 @@ export const DEPTH_LAYER_MAXZOOM = 10;
  * `/map-depth` rewrite (vercel.json). Europe only: `SEAFLOOR_BOUNDS` is the
  * build's area (keep both in step). A new build goes to a new version folder.
  */
-export const SEAFLOOR_BASE_URL: string = import.meta.env.VITE_DEPTH_TILES_URL || "/map-depth/v1";
+export const SEAFLOOR_BASE_URL: string = import.meta.env.VITE_DEPTH_TILES_URL || "/map-depth/v2";
 /** west, south, east, north */
 export const SEAFLOOR_BOUNDS: readonly [number, number, number, number] = [-32, 27, 43, 72];
-export const SEAFLOOR_STORED_MINZOOM = 5;
+export const SEAFLOOR_STORED_MINZOOM = 2;
 export const SEAFLOOR_STORED_MAXZOOM = 10;
 /** Beyond the stored zooms the land still gains Mapterhorn's detail. */
 export const SEAFLOOR_MAXZOOM = 12;
