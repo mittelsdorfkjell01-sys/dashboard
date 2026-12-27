@@ -34,13 +34,15 @@ jobs:
 
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
       - name: Install the build tools
         run: |
-          pip install "$(grep -E '^numpy==' requirements.txt)" "$(grep -E '^scipy==' requirements.txt)" \
-            "$(grep -E '^pillow==' requirements.txt)" "$(grep -E '^rasterio==' requirements.txt)" \
-            "$(grep -E '^shapely==' requirements.txt)" "$(grep -E '^boto3==' requirements.txt)" \
+          # requirements.txt carries comments after the pins: keep the pin only.
+          grep -iE '^(numpy|scipy|pillow|rasterio|shapely|boto3)==' requirements.txt \
+            | sed -E 's/[[:space:]]*#.*$//' > "$RUNNER_TEMP/depth-requirements.txt"
+          cat "$RUNNER_TEMP/depth-requirements.txt"
+          pip install -r "$RUNNER_TEMP/depth-requirements.txt" \
             contourpy==1.4.0 mapbox-vector-tile==2.2.0 pmtiles==3.8.2
 
       - name: Check the version name
@@ -50,9 +52,9 @@ jobs:
       - name: Build the tiles
         run: |
           if [ -n "$BBOX" ]; then
-            python -W ignore frontend/scripts/build_depth_tiles.py out --bbox $BBOX --workers 32
+            python -W ignore frontend/scripts/build_depth_tiles.py out --bbox $BBOX --workers 24
           else
-            python -W ignore frontend/scripts/build_depth_tiles.py out --workers 32
+            python -W ignore frontend/scripts/build_depth_tiles.py out --workers 24
           fi
           ls -la out
 
