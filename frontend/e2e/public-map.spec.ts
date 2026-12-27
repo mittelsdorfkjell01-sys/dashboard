@@ -432,9 +432,11 @@ test("the search disc mirrors back, opens in the middle and finds a spot on the 
 });
 
 // 2026-12-26 (user decision): the map starts flat and tilts only on purpose —
-// right-click and drag on a computer (never turning), two fingers on a phone —
-// so the wind can be seen over the terrain. The globe never tilts.
-test("right-click and drag tilts the map without turning it", async ({ page }) => {
+// right-click and drag on a computer, two fingers on a phone — so the wind
+// can be seen over the terrain. The globe never tilts. Since 2026-12-27 it
+// turns too, in Gelände and Meeresboden; Karte (and Satellit) level the view
+// and turn north up again.
+test("right-click and drag tilts and turns Gelände, Karte levels it again", async ({ page }) => {
   const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
   const ground = page.locator(".swd-pm-ground");
   await expect(ground).not.toHaveAttribute("data-tilted", "true");
@@ -442,11 +444,23 @@ test("right-click and drag tilts the map without turning it", async ({ page }) =
   const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
   await page.mouse.move(cx, cy);
   await page.mouse.down({ button: "right" });
-  // Diagonal on purpose: the sideways part would turn the map if turning were on.
+  // Diagonal: up tilts, sideways turns.
   for (let step = 1; step <= 10; step += 1) await page.mouse.move(cx + step * 20, cy - step * 16);
   await page.mouse.up({ button: "right" });
   await expect(ground).toHaveAttribute("data-tilted", "true");
-  // North stays up.
+  await expect(ground).not.toHaveAttribute("data-bearing", "0");
+
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Karte", exact: true }).click();
+  await expect(ground).not.toHaveAttribute("data-tilted", "true");
+  await expect(ground).toHaveAttribute("data-bearing", "0");
+  // Karte stays flat: the same drag no longer tilts or turns it.
+  await page.mouse.move(cx, cy);
+  await page.mouse.down({ button: "right" });
+  for (let step = 1; step <= 10; step += 1) await page.mouse.move(cx + step * 20, cy - step * 16);
+  await page.mouse.up({ button: "right" });
+  await page.waitForTimeout(400);
+  await expect(ground).not.toHaveAttribute("data-tilted", "true");
   await expect(ground).toHaveAttribute("data-bearing", "0");
   expect(errors).toEqual([]);
 });
@@ -468,6 +482,27 @@ test.describe("on a phone", () => {
     }
     await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
     await expect(ground).toHaveAttribute("data-tilted", "true");
+    expect(errors).toEqual([]);
+  });
+
+  // 2026-12-27: two fingers turning turn Gelände.
+  test("two fingers turning turn the map", async ({ page }) => {
+    const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
+    const ground = page.locator(".swd-pm-ground");
+    const box = (await ground.boundingBox())!;
+    const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+    const cdp = await page.context().newCDPSession(page);
+    const fingers = (deg: number) => {
+      const a = (deg * Math.PI) / 180;
+      return [{ x: cx - 80 * Math.cos(a), y: cy - 80 * Math.sin(a), id: 1 }, { x: cx + 80 * Math.cos(a), y: cy + 80 * Math.sin(a), id: 2 }];
+    };
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(0) });
+    for (let deg = 3; deg <= 60; deg += 3) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(deg) });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect.poll(async () => Math.abs(Number(await ground.getAttribute("data-bearing")))).toBeGreaterThan(20);
     expect(errors).toEqual([]);
   });
 });
@@ -537,8 +572,8 @@ test("a tapped spot is zoomed onto in a straight line", async ({ page }) => {
 
 // Variante C (2026-12-27): switching the ground keeps a still of the old
 // map until the new one's tiles are in, the chosen tile pulses meanwhile,
-// then the new ground grows out of it and the still goes.
-test("switching the ground bridges the load with a still that opens from the chosen tile", async ({ page }) => {
+// then the new ground wipes up over it from the bottom and the still goes.
+test("switching the ground bridges the load with a still that the new ground wipes up over", async ({ page }) => {
   const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
   // A slow network: every satellite picture takes a second.
   await page.route(/server\.arcgisonline\.com\/.*\/tile\//, async (route) => {
@@ -560,9 +595,16 @@ test("switching the ground bridges the load with a still that opens from the cho
   expect(painted).toBeGreaterThan(100);
   await expect(page.locator('.swd-island-ground[aria-checked="true"] .swd-island-thumb[data-ground-loading]')).toHaveCount(1);
   if (SHOTS) for (let n = 0; n < 8; n += 1) { await page.screenshot({ path: `${SHOTS}/swap-${n}.png` }); await page.waitForTimeout(250); }
-  // Once loaded the circle opens and the still is gone — well before the
-  // 8 s a ground that never loads waits; nothing pulses.
+  // Once loaded the new ground wipes up from the bottom edge and the still
+  // is gone — well before the 8 s a ground that never loads waits; nothing
+  // pulses.
   const waited = Date.now();
+  const mask = await page.waitForFunction(() => {
+    const overlay = document.querySelector<HTMLElement>(".swd-pm .swd-ground-swap");
+    const value = overlay?.style.getPropertyValue("mask-image") || overlay?.style.getPropertyValue("-webkit-mask-image");
+    return value || (overlay ? false : "gone");
+  }, undefined, { polling: "raf", timeout: 12_000 });
+  expect(await mask.jsonValue()).toMatch(/linear-gradient\(to top/);
   await expect(still).toHaveCount(0, { timeout: 12_000 });
   expect(Date.now() - waited).toBeLessThan(7_000);
   await expect(page.locator("[data-ground-loading]")).toHaveCount(0);

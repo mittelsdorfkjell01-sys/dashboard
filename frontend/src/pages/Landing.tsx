@@ -14,6 +14,7 @@ import { useLandingSpotPage, useLandingSpots } from "../lib/hooks";
 import LazySearchPanel, { preloadSearchPanel } from "../components/search/LazySearchPanel";
 import { prefetchPublicMap } from "../lib/mapPrefetch";
 import LandingMapPill from "../components/LandingMapPill";
+import { getLenis } from "../lib/lenis";
 import { spotMapHref } from "../weather-map/fieldUrlState";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { useAuth } from "../context/AuthContext";
@@ -127,6 +128,11 @@ export default function Landing() {
   // Remember where the map is opened from, so its close button can return here.
   const from = location.pathname + location.search;
   const [cataloguePage, setCataloguePage] = useHistoryEntryState("landing.page", 1);
+  // From page 2 on the landing is the spot list alone (2026-12-27): no hero,
+  // no recommendation rows, the header docked from the start, as if the page
+  // were already scrolled past the hero. Scrolling up stops at the list.
+  const listOnly = cataloguePage > 1;
+  const rowsShown = showRows && !listOnly;
   const spotListHeadingRef = useRef<HTMLHeadingElement | null>(null);
   // Mobile search sheet (Airbnb-style full-screen flow); desktop keeps the
   // inline SearchBar dropdown. The sheet is a full-screen overlay that locks
@@ -244,12 +250,21 @@ export default function Landing() {
 
   const changePage = (page: number) => {
     if (page === cataloguePage || page < 1 || page > pageCount) return;
+    // Into or out of the list-only pages the hero comes or goes: the page
+    // jumps to the top instead of gliding over a layout that just changed.
+    const jump = page > 1 !== listOnly || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setCataloguePage(page);
     requestAnimationFrame(() => {
-      spotListHeadingRef.current?.scrollIntoView({
-        block: "start",
-        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      });
+      if (!jump) {
+        spotListHeadingRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+        return;
+      }
+      // Page 2 on starts with the list; page 1 is the landing again, from its
+      // top (the rows above the list load late and would push a list
+      // position away).
+      const lenis = getLenis();
+      if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+      else window.scrollTo(0, 0);
     });
   };
 
@@ -258,7 +273,11 @@ export default function Landing() {
     // only (see index.css) — the start page's dark type is the switch blue,
     // every other page keeps the warm near-black.
     <div className="landing-ink relative">
-      <LandingHeader sticky showMenu onMobileSearch={openSearch} onDockedChange={setHeroSearchDocked} />
+      <LandingHeader sticky showMenu heroless={listOnly} onMobileSearch={openSearch} onDockedChange={setHeroSearchDocked} />
+
+      <h1 className="sr-only">
+        {t("search.landingH1")}
+      </h1>
 
       {/* 1 — Hero screen. The hero image sits at z-0 (a positioned descendant, so
           it paints above the page's white background but below the search bar).
@@ -270,12 +289,9 @@ export default function Landing() {
           object-cover crop does NOT rescale — the photo stays steady (no
           zoom-in) and the page stops reflowing every scroll frame (no stutter).
           The old `dvh` recalculated continuously as the chrome animated. */}
+      {!listOnly && (
       <section className="landing-hero relative flex flex-col overflow-hidden">
         <LandingHero spots={landing.data?.spots ?? []} />
-
-        <h1 className="sr-only">
-          {t("search.landingH1")}
-        </h1>
 
         {/* Search — vertically centred in the photo below the header row
             (desktop restored 2026-12-20; phones too since 2026-12-24, so the
@@ -315,6 +331,7 @@ export default function Landing() {
           </div>
         </div>
       </section>
+      )}
 
       {mobileSearchLoaded && (
         <LazySearchPanel
@@ -327,7 +344,7 @@ export default function Landing() {
       {/* 2 — Extended white section: aktuelle Top Spots (moved here onto the
           white background) + all spots as Airbnb-style cards. The rounded sheet
           rises over the hero for a seamless transition. */}
-      <section className="relative z-10 -mt-5 rounded-t-card bg-page">
+      <section className={`relative z-10 bg-page ${listOnly ? "pt-16 sm:pt-20" : "-mt-5 rounded-t-card"}`}>
         <div className="mx-auto w-full max-w-page px-4 pt-10 sm:px-10">
           {/* Header row: the first-row heading (recommended mode) on the left
               and order + filter on the right, on the same line. In A–Z mode the
@@ -338,7 +355,11 @@ export default function Landing() {
               when signed in). Sport applies to the rows and the "Alle Spots"
               grid; the other groups narrow the grid. */}
           <div className="relative mb-4 flex min-h-11 items-center justify-between gap-3 sm:mb-6 sm:gap-4">
-            {showRows && firstRow ? (
+            {listOnly ? (
+              <h2 ref={spotListHeadingRef} className={`${SWIPE_ROW_TITLE} scroll-mt-24`}>
+                {t("recommendations.allSpots")}
+              </h2>
+            ) : rowsShown && firstRow ? (
               <h2 className={SWIPE_ROW_TITLE}>
                 {rowTitles[firstRow]}
               </h2>
@@ -378,21 +399,17 @@ export default function Landing() {
                   setCataloguePage(1);
                 }}
               />
-              {/* Phones: the "Karte" disc right of the filter (2026-12-25). */}
-              {!desktopSearch && (
-                <LandingMapPill to={spotMapHref()} state={{ from }} onIntent={warmMap} discAtRest />
-              )}
             </div>
-            {/* Desktop: the "Karte" pill centred over the first spot row. It
-                drops to the bottom edge on the first scroll ("Tropfen"). */}
-            {desktopSearch && (
-              <span className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex h-full w-max items-center [&>*]:pointer-events-auto">
-                <LandingMapPill to={spotMapHref()} state={{ from }} onIntent={warmMap} />
-              </span>
-            )}
+            {/* The "Karte" pill centred over the first spot row; it drops to
+                the bottom edge on the first scroll ("Tropfen"). Phones show it
+                as the bare round disc there, the filter keeps the right edge
+                (2026-12-27; until then the disc sat right of the filter). */}
+            <span className="pointer-events-none absolute inset-x-0 top-0 mx-auto flex h-full w-max items-center [&>*]:pointer-events-auto">
+              <LandingMapPill to={spotMapHref()} state={{ from }} onIntent={warmMap} discAtRest={!desktopSearch} />
+            </span>
           </div>
 
-          {showRows && (
+          {rowsShown && (
             <>
               <RecommendationRow
                 title={rowTitles.now}
@@ -433,13 +450,15 @@ export default function Landing() {
           )}
         </div>
 
-        <div className="mx-auto max-w-page px-4 pb-16 pt-12 sm:px-8">
-          <h2
-            ref={spotListHeadingRef}
-            className="scroll-mt-24 text-lead font-semibold text-ink"
-          >
-            {t("recommendations.allSpots")}
-          </h2>
+        <div className={`mx-auto max-w-page px-4 pb-16 sm:px-8 ${listOnly ? "" : "pt-12"}`}>
+          {!listOnly && (
+            <h2
+              ref={spotListHeadingRef}
+              className="scroll-mt-24 text-lead font-semibold text-ink"
+            >
+              {t("recommendations.allSpots")}
+            </h2>
+          )}
           {spotsStale && (
             <p role="status" className="mt-2 text-ui text-muted">{t("search.spotsSavedFallback")}</p>
           )}

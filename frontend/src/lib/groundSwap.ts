@@ -2,7 +2,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import { cameraEase } from "./straightZoom";
 import "./groundSwap.css";
 
-/** The new ground's circle grows over the old one in this time. */
+/** The new ground wipes up over the old one in this time. */
 export const GROUND_REVEAL_MS = 800;
 /** A ground that never finishes loading (offline, a dead tile) is shown anyway. */
 const MAX_WAIT_MS = 8_000;
@@ -40,21 +40,20 @@ function freeze(map: MapLibreMap): HTMLDivElement | null {
 }
 
 /**
- * Switching Gelände, Karte or Satellit (2026-12-27, Variante C "Aufziehen
- * aus dem Knopf"): the old ground stays on screen as a still while the new
- * one loads underneath, the chosen button pulses softly, and once every tile
- * is there the new ground grows as a circle out of that button over the old
- * one. Nothing blank or half-built is ever seen. Used by /map and the spot
- * page's map.
+ * Switching Gelände, Karte or Satellit (2026-12-27, Variante C): the old
+ * ground stays on screen as a still while the new one loads underneath, the
+ * chosen button pulses softly, and once every tile is there the new ground
+ * wipes up over the old one from the bottom edge (2026-12-27: "von unten nach
+ * oben", no longer a circle out of the button). Nothing blank or half-built
+ * is ever seen. Used by /map and the spot page's map.
  *
- * `apply` changes the map (style, layers, projection). `origin` is where the
- * circle grows from, `pulse` what pulses while it loads; both are looked up
- * after React has drawn the new choice.
+ * `apply` changes the map (style, layers, projection). `pulse` is what
+ * pulses while it loads, looked up after React has drawn the new choice.
  */
 export function swapGround(
   map: MapLibreMap,
   apply: () => void,
-  { origin, pulse }: { origin: () => Element | null; pulse: () => Element | null },
+  { pulse }: { pulse: () => Element | null },
 ) {
   if (reducedMotion()) {
     apply();
@@ -119,17 +118,14 @@ export function swapGround(
       window.clearTimeout(timer);
       cancelAnimationFrame(frame);
       unpulse();
-      const box = overlay.getBoundingClientRect();
-      const from = origin()?.getBoundingClientRect();
-      const x = from && from.width ? from.left + from.width / 2 - box.left : box.width - 40;
-      const y = from && from.height ? from.top + from.height / 2 - box.top : box.height - 40;
-      const far = Math.max(Math.hypot(x, y), Math.hypot(box.width - x, y), Math.hypot(x, box.height - y), Math.hypot(box.width - x, box.height - y));
+      const height = overlay.getBoundingClientRect().height;
       const started = performance.now();
       const step = (now: number) => {
         if (stopped) return;
         const k = cameraEase(Math.min(1, (now - started) / GROUND_REVEAL_MS));
-        const radius = far * k;
-        const mask = `radial-gradient(circle at ${x}px ${y}px, transparent ${radius}px, #000 ${radius + 1}px)`;
+        // The still is cut away from the bottom edge up.
+        const edge = height * k;
+        const mask = `linear-gradient(to top, transparent ${edge}px, #000 ${edge + 1}px)`;
         overlay.style.setProperty("mask-image", mask);
         overlay.style.setProperty("-webkit-mask-image", mask);
         if (k < 1) {

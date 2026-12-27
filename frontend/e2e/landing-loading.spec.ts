@@ -22,7 +22,7 @@ const spots = Array.from({ length: 36 }, (_, index) => ({
   typical_wave_height_m: null,
 }));
 
-test("the spot list pages through numbered pages one bounded request per page", async ({ page }) => {
+test("the spot list pages through numbered pages one bounded request per page", async ({ page }, testInfo) => {
   // Since 2026-12-07 the "Alle Spots" list pages with numbers (no more
   // "Alle Spots anzeigen" expanding the 500-row catalogue in place): page 1 is
   // the bounded landing bundle, every further page is its own small request.
@@ -61,9 +61,27 @@ test("the spot list pages through numbered pages one bounded request per page", 
   await expect(pages.getByRole("button", { name: "Seite 2" })).toHaveAttribute("aria-current", "page");
   expect(pageRequests).toHaveLength(1);
   expect(new URLSearchParams(pageRequests[0]).get("page")).toBe("2");
-  // The page change lands on the list's heading, not back at the top.
-  await expect(page.getByRole("heading", { name: "Alle Spots entdecken", exact: true })).toBeInViewport();
-  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  // From page 2 on the landing is the list alone (2026-12-27): no hero, no
+  // recommendation rows, the header docked, the list heading at the top, so
+  // scrolling up stops at the list instead of reaching the hero again.
+  const heading = page.getByRole("heading", { name: "Alle Spots entdecken", exact: true });
+  await expect(heading).toBeInViewport();
+  await expect(page.locator(".landing-hero")).toHaveCount(0);
+  await expect(page.locator("#landing-search")).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  if (testInfo.project.name.includes("mobile")) {
+    await expect(page.getByRole("button", { name: "Suche öffnen" })).toHaveCSS("opacity", "1");
+  } else {
+    await expect(page.locator("header").getByRole("button", { name: "Suchen", exact: true })).toBeVisible();
+  }
+  await expect(page.locator("[data-landing-wordmark-glider]")).toHaveCSS("transform", "none");
+
+  // Back to page 1: the landing again, from the top with its hero.
+  await pages.getByRole("button", { name: "Seite 1" }).click();
+  await expect(page.locator(".landing-hero")).toHaveCount(1);
+  await expect(page.locator("p", { hasText: /^Spot 23$/ })).toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+  await expect(page.locator("#landing-search").getByRole("button", { name: "Jetzt suchen" })).toBeVisible();
 });
 
 test("hero search remains fully visible when opened after scrolling", async ({ page }, testInfo) => {
@@ -288,7 +306,10 @@ test("hero search morphs into the header with the scroll and stays clickable", a
   await expect.poll(async () => (await trigger.boundingBox())?.width ?? 0).toBeLessThan(rest!.width - 20);
   const mid = await trigger.boundingBox();
   expect(mid!.height).toBeLessThan(rest!.height);
-  await expect(trigger).toHaveCSS("position", "fixed");
+  // Lifted out of the flow but still in its slot (2026-12-27): the page's
+  // scroll carries it, a transform adds the way to the header.
+  await expect(trigger).toHaveCSS("position", "absolute");
+  await expect(trigger).not.toHaveCSS("transform", "none");
   // The wordmark rides the same progress: scaled, not at its hero centre.
   await expect(page.locator("[data-landing-wordmark-glider]")).not.toHaveCSS("transform", "none");
 
@@ -317,9 +338,12 @@ test("map pill sits over the first spot row, then drops to the bottom without a 
   const viewport = page.viewportSize()!;
   expect(restBox).not.toBeNull();
   if (testInfo.project.name.includes("mobile")) {
-    // Phones: the round disc right of the filter.
+    // Phones (2026-12-27): the bare round disc in the middle of the heading
+    // line; the filter keeps the right edge.
     expect(Math.round(restBox!.width)).toBe(44);
-    expect(restBox!.x + restBox!.width).toBeGreaterThan(viewport.width - 80);
+    expect(Math.abs(restBox!.x + restBox!.width / 2 - viewport.width / 2)).toBeLessThan(2);
+    const filter = (await page.getByRole("button", { name: "Filter" }).boundingBox())!;
+    expect(filter.x + filter.width).toBeGreaterThan(viewport.width - 24);
   } else {
     // Desktop: the full pill, centred in the heading line.
     const row = await pill.locator("xpath=ancestor::div[contains(@class,'mb-6')][1]").boundingBox();

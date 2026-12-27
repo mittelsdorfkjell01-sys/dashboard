@@ -27,7 +27,7 @@ import ForecastTile, { type TileHour } from "./ForecastTile";
 import { playDockMorph, snapshotDock, type DockSnapshot } from "./dockMorph";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { groundStyle, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, tiltWithMiddleButton, NAMES_FROM, showCoastline, syncTerrain, terrainExaggeration, waterMaskStyle, type GroundView } from "./mapStyle";
+import { groundStyle, groundTilts, setGroundCamera, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, tiltWithMiddleButton, NAMES_FROM, showCoastline, syncTerrain, terrainExaggeration, waterMaskStyle, type GroundView } from "./mapStyle";
 import { setDepths, withGround } from "../lib/mapLook";
 import { hasSeafloor } from "../lib/mapTileSources";
 import { seafloorDepthAt } from "../lib/seafloorProtocol";
@@ -44,7 +44,7 @@ import SpotKeyList from "./SpotKeyList";
 import { clusterLeaves, heldMarks, installSpotLayers, showSpotNames, spotMarkAt, updateSpotLayers, whenSpotsDrawn, whenSpotsReady, type SpotLayerState, type SpotMark } from "./spotLayers";
 import { ClusterBloom } from "./clusterBloom";
 import { clusterFocus } from "./clusterFocus";
-import { cameraEase, padInPlace, straightZoomDuration, zoomStraight } from "../lib/straightZoom";
+import { padInPlace, straightZoomDuration, zoomStraight } from "../lib/straightZoom";
 import { swapGround } from "../lib/groundSwap";
 import { sameTones, spotTones } from "./spotTones";
 import { overviewBounds } from "./overviewBounds";
@@ -292,11 +292,12 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     try {
       ground = new maplibregl.Map({
         container: groundRef.current, style: groundStyle(viewRef.current, themeRef.current), ...camera,
-        // Tilting (2026-12-26): two fingers on a phone, right-click and drag
-        // on a computer; never turning. Not inside a page, not on the globe.
+        // Tilting and turning (2026-12-26 tilt, 2026-12-27 turning too): two
+        // fingers on a phone, right-click and drag on a computer, in Gelände
+        // and Meeresboden only (setGroundCamera). Not inside a page.
         minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false,
         dragRotate: !embeddedRef.current, pitchWithRotate: !embeddedRef.current,
-        maxPitch: embeddedRef.current || viewRef.current.globe ? 0 : MAX_PITCH,
+        maxPitch: embeddedRef.current || !groundTilts(viewRef.current) ? 0 : MAX_PITCH,
         // Names fade in and out as they win or lose their place (2026-12-02;
         // before 0, so labels blinked on every zoom step).
         touchPitch: !embeddedRef.current, renderWorldCopies: false, fadeDuration: 180,
@@ -309,11 +310,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
           "CooperativeGesturesHandler.MobileHelpText": t("map.twoFingers"),
         },
       });
-      ground.touchZoomRotate.disableRotation();
-      // Right-drag tilts only: the drag-rotate handler is two handlers, and
-      // only the turning one goes (MapLibre has no option for this).
-      (ground.dragRotate as unknown as { _mouseRotate?: { disable(): void } })._mouseRotate?.disable();
-      ground.keyboard.disableRotation();
+      setGroundCamera(ground, !embeddedRef.current && groundTilts(viewRef.current));
       // The "Ctrl + scroll" hint is for someone wheeling ON the map. A page
       // already gliding (Lenis) carries the map under a resting pointer, and
       // every wheel tick then flashed the dark hint on and off across the
@@ -828,19 +825,18 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     map.setStyle(groundStyle(next, themeRef.current), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     imageryZoomRef.current?.refresh();
+    // Karte, Satellit and the globe stay flat and north-up: a tilted or
+    // turned view levels out under the still of the old ground, so the new
+    // one wipes in already flat (2026-12-27).
+    if (!embeddedRef.current) {
+      setGroundCamera(map, groundTilts(next));
+      if (mask && !groundTilts(next)) mask.jumpTo({ pitch: 0, bearing: 0 });
+    }
     if (next.globe === previous.globe) return;
-    const duration = reducedMotion() ? 0 : 700;
     const floor = next.globe ? 0.6 : 1.5;
-    for (const target of [map, mask]) target?.setMinZoom(floor);
     // The zoom stays as it is (2026-12-27: "bei der gleichen Zoom-Stärke
     // bleiben"); before, the globe flew out to 1.6 and the flat map in to 4.
-    // The globe never tilts: a tilted map levels out first, then the limit
-    // holds it there; leaving the globe, tilting is allowed again.
-    const limitPitch = () => { if (!embeddedRef.current && viewRef.current.globe === next.globe) map.setMaxPitch(next.globe ? 0 : MAX_PITCH); };
-    if (next.globe && map.getPitch() > 0 && duration > 0) {
-      map.easeTo({ pitch: 0, duration, easing: cameraEase });
-      map.once("moveend", limitPitch);
-    } else limitPitch();
+    for (const target of [map, mask]) target?.setMinZoom(floor);
   }, [map]);
   const applyView = useCallback((next: GroundView) => {
     const previous = viewRef.current;
@@ -853,12 +849,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       return;
     }
     // The old ground stays as a still until the new one has loaded, then the
-    // new one grows out of the chosen button (2026-12-27, Variante C).
-    const chosen = () => rootRef.current?.querySelector(next.globe !== previous.globe
-      ? "label[for=swd-pm-layer-globe]"
-      : '.swd-island-ground[aria-checked="true"] .swd-island-thumb') ?? null;
+    // new one wipes up over it from the bottom (2026-12-27).
+    const chosen = () => rootRef.current?.querySelector('.swd-island-ground[aria-checked="true"] .swd-island-thumb') ?? null;
     swapGround(map, () => restyle(next, previous), {
-      origin: () => (chosen()?.getBoundingClientRect().width ? chosen() : rootRef.current?.querySelector(".swd-island-layers") ?? null),
       pulse: () => (next.ground !== previous.ground ? chosen() : null),
     });
   }, [map, restyle]);

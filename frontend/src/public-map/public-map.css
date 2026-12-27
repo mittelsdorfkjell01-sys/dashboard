@@ -167,6 +167,13 @@
   top: max(var(--pm-top), env(safe-area-inset-top, 0px));
   left: max(var(--pm-edge), env(safe-area-inset-left, 0px));
 }
+/* 2026-12-27: on the map the back and search discs are white and their
+   glyphs a little bolder (2 instead of 1.5), on phones and computers alike.
+   The dark theme keeps its dark disc: ink there is light. */
+.swd-pm:not(.is-dark) .swd-pm-back::before,
+.swd-pm:not(.is-dark) .swd-pm-search-chrome { background: #FFFFFF; }
+.swd-pm-back > svg,
+.swd-pm-search-lupe > svg { stroke-width: 2; }
 /* The search (MapSearch, 2026-12-26): a row across the top between the two
    edges; folded, its disc sits at the right end and mirrors the back disc.
    The open field is centred in the row, clear of both discs. */
