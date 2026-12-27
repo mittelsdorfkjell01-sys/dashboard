@@ -163,3 +163,20 @@ def test_api_is_off_by_default_and_serves_tiles_when_on(tmp_path, monkeypatch):
         assert client.get(f"/terrain-flow/tf1/wind/0/{ZOOM}/10/10.png").status_code == 404  # outside Europe
     finally:
         get_settings.cache_clear()
+
+
+def test_api_starts_without_scipy():
+    """The Vercel bundle has no scipy (api/requirements.txt); importing the app
+    must not need it, or every API route fails (2026-12-27)."""
+    import subprocess
+    import sys
+
+    code = (
+        "import sys; sys.modules['scipy'] = None\n"
+        "import app.main\n"
+        "from app.terrain_flow.model import terrain_response\n"
+        "print('ok')\n"
+    )
+    result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, timeout=120)
+    assert result.returncode == 0, result.stderr[-2000:]
+    assert result.stdout.strip().endswith("ok")
