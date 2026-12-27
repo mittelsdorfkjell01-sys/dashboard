@@ -646,8 +646,7 @@ export default function LocatorMap({
     map.setStyle(standardStyle(viewRef.current, themeRef.current), { diff: false });
   }, []);
 
-  // Karte or Luftbild, flat or as a globe. The globe flies out to the whole
-  // earth and back to the spot when it is switched off.
+  // Karte or Luftbild, flat or as a globe, at the same zoom.
   const chooseView = useCallback((next: MapView) => {
     const map = mapRef.current;
     const previous = viewRef.current;
@@ -674,17 +673,12 @@ export default function LocatorMap({
       if (next.globe) map.setSky(skyFor(next, themeRef.current));
       return;
     }
+    // The zoom stays as it is (2026-12-27, as on /map); before, the globe
+    // flew out to the whole earth and back to the spot.
     map.setProjection({ type: next.globe ? "globe" : "mercator" });
     map.setSky(skyFor(next, themeRef.current));
-    const duration = reducedMotion() ? 0 : 1600;
-    if (next.globe) {
-      map.setMinZoom(GLOBE_ZOOM - 0.6);
-      map.flyTo({ center: [lng, lat], zoom: GLOBE_ZOOM, duration });
-    } else {
-      map.flyTo({ center: [lng, lat], zoom: INITIAL_ZOOM, duration });
-      map.once("moveend", () => map.setMinZoom(2));
-    }
-  }, [lat, lng]);
+    map.setMinZoom(next.globe ? GLOBE_ZOOM - 0.6 : 2);
+  }, []);
 
 
   const reloadPois = useCallback(() => {

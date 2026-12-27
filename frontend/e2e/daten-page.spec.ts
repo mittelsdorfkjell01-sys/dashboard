@@ -867,18 +867,21 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
   await choose("Satellit");
   await expect(root).toHaveAttribute("data-ground", "satellite");
 
-  // The globe works with either ground: it flies out to the whole earth, and
-  // back to the spot when it is switched off.
+  // The globe works with either ground and keeps the zoom (2026-12-27;
+  // before it flew out to the whole earth and back).
+  const zoomBefore = Number(await root.getAttribute("data-current-zoom"));
   await globe();
   await expect(root).toHaveAttribute("data-globe", "true");
   await expect(root).toHaveAttribute("data-ground", "satellite");
-  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeLessThan(3);
+  await page.waitForTimeout(800);
+  expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(zoomBefore, 1);
   await choose("Karte");
   await expect(root).toHaveAttribute("data-ground", "map");
   await expect(root).toHaveAttribute("data-globe", "true");
   await globe();
   await expect(root).toHaveAttribute("data-globe", "false");
-  await expect.poll(async () => Number(await root.getAttribute("data-current-zoom")), { timeout: 5000 }).toBeGreaterThan(13.9);
+  await page.waitForTimeout(800);
+  expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(zoomBefore, 1);
 
   // The field also closes with Escape, and the map stays full-screen.
   await island.getByRole("button", { name: "Kartenebene wählen" }).click();
