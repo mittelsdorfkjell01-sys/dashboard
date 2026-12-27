@@ -161,7 +161,9 @@ export function useMapPlaces(map: MapLibreMap | null, spots: readonly Spot[], en
       // A mouse over a pin of the open row brings its card to the middle.
       element.addEventListener("pointerenter", (event) => {
         const open = selectedRef.current;
-        if (event.pointerType === "mouse" && open && open !== poi.id && rowIdsRef.current.includes(poi.id)) setSelectedId(poi.id);
+        // Not while the map glides: pins sliding under a resting cursor
+        // would steal the choice just made.
+        if (event.pointerType === "mouse" && !map.isMoving() && open && open !== poi.id && rowIdsRef.current.includes(poi.id)) setSelectedId(poi.id);
       });
       element.addEventListener("animationend", () => element.classList.remove("is-entering"));
       const marker = new maplibregl.Marker({ element, anchor: "center", subpixelPositioning: true }).setLngLat([poi.lon, poi.lat]);

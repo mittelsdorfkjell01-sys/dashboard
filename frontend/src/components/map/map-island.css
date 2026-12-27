@@ -186,6 +186,8 @@
   border-radius: 10px;
   transition: box-shadow var(--sw-dur-fast) var(--sw-ease);
 }
+.swd-island-ground .swd-island-thumb { overflow: hidden; }
+.swd-island-thumb > img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .swd-island-ground[aria-checked="true"] .swd-island-thumb { box-shadow: 0 0 0 2px #FFFFFF; }
 .swd-island-ground:focus-visible { outline: none; }
 .swd-island-ground:focus-visible .swd-island-thumb { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgb(255 255 255 / 40%); }

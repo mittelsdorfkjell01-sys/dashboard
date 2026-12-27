@@ -183,7 +183,11 @@
 .swd-locator-island:not(.is-settled) .swd-island { pointer-events: none; }
 /* "Orte in der Nähe" switched off in the layer field. */
 .swd-locator-map[data-pois="off"] .swd-poi { display: none; }
-@media (prefers-reduced-motion: reduce) { .swd-locator-island { transition: none; } }
+/* The ✕ likewise (2026-12-26): it rode along with the growing card and slid
+   into its place; now it appears in its place once the map stands. */
+.swd-locator-close { opacity: 0; transition: opacity 240ms var(--sw-ease); }
+.swd-locator-close.is-settled { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .swd-locator-island, .swd-locator-close { transition: none; } }
 /* The sources "i" matches the glyph controls. */
 .swd-locator-map .swd-map-sources-glyph { color: var(--map-spot); filter: none; }
 .swd-locator-map .swd-map-sources-glyph:hover { color: var(--map-spot); opacity: .75; }
