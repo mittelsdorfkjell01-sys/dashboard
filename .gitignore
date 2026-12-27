@@ -44,6 +44,8 @@ frontend/*.tsbuildinfo
 
 # Reproducible CDSE/WorldCover runtime cache (multi-GB; reports retain hashes).
 /data/geodata-cache/
+# Terrain response tiles + their elevation cache (scripts/build_terrain_flow.py).
+/data/terrain-flow/
 
 # OS
 .DS_Store

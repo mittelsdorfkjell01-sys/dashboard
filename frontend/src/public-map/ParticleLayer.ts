@@ -1,5 +1,6 @@
-import type { CustomLayerInterface, Map as MapLibreMap } from "maplibre-gl";
+import type { CustomLayerInterface, CustomRenderMethodInput, Map as MapLibreMap } from "maplibre-gl";
 import type { FieldSource } from "../weather-map/FieldSource";
+import { fromBearing, turnAndScale, type TerrainFlowSource } from "../weather-map/terrainFlow";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
@@ -24,6 +25,14 @@ import { t } from "i18next";
  * streaks are quads with an antialiased edge, drawn in one call per frame;
  * the map repaints itself while they run. Same widths, opacities and tails
  * as the former 2D canvas.
+ *
+ * Terrain (2026-12-26, docs/terrain-flow.md): on the flat map the trails live
+ * on the GROUND (web-mercator + height) and are projected each frame with the
+ * map's own matrix, so they stay on the terrain when the view is tilted and
+ * keep their place while the map pans. Where terrain response tiles are
+ * loaded, each step turns and scales the model wind the way the hills do, and
+ * in a lee the streaks waver and live shorter. Only the animation — never a
+ * forecast number. The globe keeps the screen-space trails.
  * ---------------------------------------------------------------------- */
 
 const AREA_PER_PARTICLE = 520;
@@ -35,12 +44,32 @@ const TRAIL_POINTS = 22;
 /** Tail opacity steps, head first (one stroke call per step). */
 const TAIL_ALPHA = [0.85, 0.6, 0.4, 0.24, 0.12];
 
+/** Floats per trail point: world mode [mercX, mercY, metres], screen mode [x, y, 0]. */
+const STRIDE = 3;
+/** Streaks float this high over the ground when tilted, so hills do not swallow them. */
+const LIFT_M = 12;
+/** In a full lee: how far the streak wavers (degrees), how much its speed varies, how much shorter it lives. */
+const LEE_WAVER_DEG = 38;
+const LEE_SPEED_VARIATION = 0.35;
+const LEE_SHORTER_LIFE = 0.45;
+
 interface Particle {
-  /** Flattened [x0, y0, x1, y1, …], oldest first, newest last. */
+  /** Flattened points (STRIDE floats each), oldest first, newest last. */
   trail: number[];
   age: number;
   /** Past its age: stops moving, its tail drains away, then it reseeds. */
   dying: boolean;
+  /** Per-particle phase of the lee wavering, so neighbours do not move in step. */
+  phase: number;
+}
+
+function latitudeOf(mercY: number): number {
+  return (Math.atan(Math.sinh(Math.PI * (1 - 2 * mercY))) * 180) / Math.PI;
+}
+
+function mercatorY(latitude: number): number {
+  const clamped = Math.max(-85.05112878, Math.min(85.05112878, latitude));
+  return (1 - Math.asinh(Math.tan((clamped * Math.PI) / 180)) / Math.PI) / 2;
 }
 
 /** Slower than this per frame (~30 fps), the streaks pause between frames. */
@@ -61,12 +90,17 @@ export class ParticleLayer implements CustomLayerInterface {
   private particles: Particle[] = [];
   private tiles: DecodedFieldTile[] = [];
   private source: FieldSource | null = null;
+  private terrain: TerrainFlowSource | null = null;
+  /** World (ground) trails on the flat map, screen trails on the globe. */
+  private world = true;
+  private projected = new Float64Array(0);
   private running = false;
   private last = 0;
   private dark = false;
   private width = 0;
   private height = 0;
-  private readonly onMove = () => this.reseed();
+  // Screen trails belong to the old camera; ground trails stay where they are.
+  private readonly onMove = () => { if (!this.world) this.reseed(); };
   /** Frame pacing: when the last frame began, whether it drew streaks, and
    *  the pending delayed repaint. */
   private frameStart = 0;
@@ -109,6 +143,9 @@ export class ParticleLayer implements CustomLayerInterface {
 
   setDark(dark: boolean) { this.dark = dark; }
 
+  /** Terrain response for the particles, or null for the raw field. */
+  setTerrain(terrain: TerrainFlowSource | null) { this.terrain = terrain; }
+
   setData(source: FieldSource | null, tiles: DecodedFieldTile[]) {
     this.source = source;
     this.tiles = tiles;
@@ -139,18 +176,29 @@ export class ParticleLayer implements CustomLayerInterface {
     this.buffer = buffer;
   }
 
-  /** Screen-space trails belong to the old camera: drop them on a move. */
   private reseed() {
     for (const particle of this.particles) this.seed(particle, this.width, this.height, true);
   }
 
-  private seed(particle: Particle, width: number, height: number, spreadAge = false) {
-    particle.trail = [Math.random() * width, Math.random() * height];
-    particle.age = spreadAge ? Math.random() * MAX_AGE_S * 0.8 : 0;
-    particle.dying = false;
+  private elevation(longitude: number, latitude: number): number {
+    if (!this.map.getTerrain()) return 0;
+    return (this.map.queryTerrainElevation([longitude, latitude]) ?? 0) + LIFT_M;
   }
 
-  render(gl: WebGL2RenderingContext) {
+  private seed(particle: Particle, width: number, height: number, spreadAge = false) {
+    const sx = Math.random() * width, sy = Math.random() * height;
+    if (this.world) {
+      const at = this.map.unproject([sx, sy]);
+      particle.trail = [(at.lng + 180) / 360, mercatorY(at.lat), this.elevation(at.lng, at.lat)];
+    } else {
+      particle.trail = [sx, sy, 0];
+    }
+    particle.age = spreadAge ? Math.random() * MAX_AGE_S * 0.8 : 0;
+    particle.dying = false;
+    particle.phase = Math.random() * Math.PI * 2;
+  }
+
+  render(gl: WebGL2RenderingContext, options?: CustomRenderMethodInput) {
     const source = this.source;
     if (!this.running || !source || !this.tiles.length || !this.program || !this.buffer) { this.last = 0; this.previousStart = 0; return; }
     // The next frame is asked for once this one is on screen (onRendered).
@@ -159,11 +207,16 @@ export class ParticleLayer implements CustomLayerInterface {
     const dt = this.last ? Math.min(0.05, (now - this.last) / 1000) : 1 / 60;
     this.last = now;
     const { width, height, ratio } = screenOf(this.map, gl);
-    if (width !== this.width || height !== this.height) { this.width = width; this.height = height; this.reseed(); }
+    const matrix = options?.modelViewProjectionMatrix;
+    const world = this.map.getProjection()?.type !== "globe" && Boolean(matrix);
+    const resized = width !== this.width || height !== this.height;
+    this.width = width; this.height = height;
+    if (resized || world !== this.world) { this.world = world; this.reseed(); }
+    this.terrain?.setMapZoom(this.map.getZoom());
 
     const target = Math.max(MIN_PARTICLES, Math.min(MAX_PARTICLES, Math.floor((width * height) / AREA_PER_PARTICLE)));
     while (this.particles.length < target) {
-      const particle: Particle = { trail: [], age: 0, dying: false };
+      const particle: Particle = { trail: [], age: 0, dying: false, phase: 0 };
       this.seed(particle, width, height, true);
       this.particles.push(particle);
     }
@@ -171,39 +224,90 @@ export class ParticleLayer implements CustomLayerInterface {
 
     const centreLatitude = this.map.getCenter().lat;
     const pxPerMs = advectionPxPerSecond(metresPerPixel(this.map.getZoom(), centreLatitude));
+    // One screen pixel (flat, at the camera's zoom) in mercator units.
+    const perPixel = 1 / (512 * 2 ** this.map.getZoom());
+    const terrain = this.terrain;
     const span = TRAIL_POINTS - 1;
     const base = this.dark ? 0.8 : 0.92;
     const half = (this.dark ? 1.05 : 1.2) / 2;
     const reach = half + EDGE_PX;
     const needed = this.particles.length * span * 16;
     if (this.vertices.length < needed) this.vertices = new Float32Array(needed);
+    if (this.projected.length < TRAIL_POINTS * 3) this.projected = new Float64Array(TRAIL_POINTS * 3);
     const out = this.vertices;
+    const screen = this.projected;
     let quads = 0;
+
+    // Ground point → CSS pixels with the frame's matrix (world pixels, metres).
+    const worldSize = 1 / perPixel;
+    const project = (mx: number, my: number, z: number, slot: number) => {
+      const m = matrix!;
+      const wx = mx * worldSize, wy = my * worldSize;
+      const w = m[3] * wx + m[7] * wy + m[11] * z + m[15];
+      if (!(w > 1e-9)) { screen[slot + 2] = 0; return false; }
+      screen[slot] = ((m[0] * wx + m[4] * wy + m[8] * z + m[12]) / w + 1) * 0.5 * width;
+      screen[slot + 1] = (1 - (m[1] * wx + m[5] * wy + m[9] * z + m[13]) / w) * 0.5 * height;
+      screen[slot + 2] = 1;
+      return true;
+    };
 
     for (const particle of this.particles) {
       const trail = particle.trail;
       if (particle.dying) {
-        trail.splice(0, 2);
-        if (trail.length < 4) { this.seed(particle, width, height); continue; }
+        trail.splice(0, STRIDE);
+        if (trail.length < STRIDE * 2) { this.seed(particle, width, height); continue; }
       } else {
         particle.age += dt;
-        const x = trail[trail.length - 2], y = trail[trail.length - 1];
-        const at = this.map.unproject([x, y]);
+        const end = trail.length - STRIDE;
+        const hx = trail[end], hy = trail[end + 1];
+        let longitude: number, latitude: number;
+        if (world) { longitude = hx * 360 - 180; latitude = latitudeOf(hy); } else {
+          const at = this.map.unproject([hx, hy]);
+          longitude = at.lng; latitude = at.lat;
+        }
         // On the globe a screen point can lie off the planet or behind it.
-        if (isHidden(this.map, at.lng, at.lat)) { this.seed(particle, width, height); continue; }
-        const wind = source.sample(this.tiles, at.lng, at.lat);
+        if (!world && isHidden(this.map, longitude, latitude)) { this.seed(particle, width, height); continue; }
+        const wind = source.sample(this.tiles, longitude, latitude);
         if (!wind) { this.seed(particle, width, height); continue; }
-        const step = pxPerMs * mercatorStretch(at.lat, centreLatitude) * dt;
-        const nx = x + wind.u * step, ny = y - wind.v * step;
-        trail.push(nx, ny);
-        if (trail.length > TRAIL_POINTS * 2) trail.splice(0, 2);
-        if (particle.age > MAX_AGE_S || nx < 0 || ny < 0 || nx > width || ny > height) particle.dying = true;
+        let u = wind.u, v = wind.v, turbulence = 0;
+        if (terrain?.isActive) {
+          const flow = terrain.wind(longitude, latitude, fromBearing(u, v));
+          turbulence = flow.turbulence;
+          let turn = flow.turnDeg, speed = flow.speed;
+          if (turbulence > 0) {
+            // Two slow sines per particle: wavering, not flicker.
+            const t = particle.age + particle.phase;
+            const wobble = Math.sin(t * 2.1 + particle.phase) * 0.6 + Math.sin(t * 5.3 + particle.phase * 1.7) * 0.4;
+            turn += wobble * LEE_WAVER_DEG * turbulence;
+            speed *= 1 + Math.sin(t * 3.7 + particle.phase * 0.5) * LEE_SPEED_VARIATION * turbulence;
+          }
+          [u, v] = turnAndScale(u, v, turn, speed);
+        }
+        const step = pxPerMs * mercatorStretch(latitude, centreLatitude) * dt;
+        if (world) {
+          const nx = hx + u * step * perPixel, ny = hy - v * step * perPixel;
+          trail.push(nx, ny, this.elevation(nx * 360 - 180, latitudeOf(ny)));
+        } else {
+          trail.push(hx + u * step, hy - v * step, 0);
+        }
+        if (trail.length > TRAIL_POINTS * STRIDE) trail.splice(0, STRIDE);
+        if (particle.age > MAX_AGE_S * (1 - LEE_SHORTER_LIFE * turbulence)) particle.dying = true;
       }
+      // Every point on screen; the head off screen ends the particle.
+      const points = trail.length / STRIDE;
+      for (let k = 0; k < points; k += 1) {
+        const i = k * STRIDE, slot = k * 3;
+        if (world) project(trail[i], trail[i + 1], trail[i + 2], slot);
+        else { screen[slot] = trail[i]; screen[slot + 1] = trail[i + 1]; screen[slot + 2] = 1; }
+      }
+      const head = (points - 1) * 3;
+      if (!particle.dying && (!screen[head + 2] || screen[head] < 0 || screen[head + 1] < 0 || screen[head] > width || screen[head + 1] > height)) particle.dying = true;
       // Segment k joins point k and k+1; its distance from the head picks
       // the opacity step, so the tail fades towards its end.
-      const points = trail.length / 2;
       for (let k = 0; k < points - 1; k += 1) {
-        const x0 = trail[k * 2], y0 = trail[k * 2 + 1], x1 = trail[k * 2 + 2], y1 = trail[k * 2 + 3];
+        const a = k * 3, b = a + 3;
+        if (!screen[a + 2] || !screen[b + 2]) continue;
+        const x0 = screen[a], y0 = screen[a + 1], x1 = screen[b], y1 = screen[b + 1];
         const length = Math.hypot(x1 - x0, y1 - y0);
         if (length < 1e-3) continue;
         const fromHead = points - 2 - k;

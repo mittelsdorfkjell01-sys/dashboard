@@ -20,6 +20,7 @@ from app.api import (
     recommendations,
     search,
     spots,
+    terrain_flow,
     weather_fields,
 )
 from app.config import get_settings
@@ -188,6 +189,7 @@ app.include_router(community.router)
 app.include_router(events.router)
 app.include_router(map_pois.router)
 app.include_router(map_routes.router)
+app.include_router(terrain_flow.router)
 # Public visitor accounts also live on the public site, so this is ungated
 # (unlike the admin /auth router below).
 app.include_router(account.router)
