@@ -2,7 +2,7 @@ import type { ExpressionSpecification, LayerSpecification, SkySpecification, Sou
 import { CONTOUR_LAYER, CONTOUR_TILES } from "./contourProtocol";
 import { floorDepthLayer, floorOverviewLayer, floorSeaLayer, floorSources, TILED_DEPTH_FROM, TILED_DEPTH_OPACITY } from "./mapFloor";
 import { DEPTH_LAYER_MAXZOOM, DEPTH_LINES_MAXZOOM, DEPTH_MAXZOOM, DEPTH_URL, IMAGERY_URL, RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_MAXZOOM, VECTOR_TILEJSON_URL } from "./mapTileSources";
-import { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_TILES } from "./seafloorProtocol";
+import { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_FADE_TILES, SEAFLOOR_TILES, seafloorDataEdge } from "./seafloorProtocol";
 import type { MapTheme } from "./mapTheme";
 
 /**
@@ -154,12 +154,13 @@ export function groundParts(ground: MapGround, theme: MapTheme, depths = false):
 /* --- depths and seafloor (2026-12-26, "Ocean X-Ray & Coastal Depth") ----- */
 
 export const SEAFLOOR_SOURCE = "seafloor";
+const FADE_SOURCE = "seafloor-fade";
 const LINES_SOURCE = "depthlines";
 /** Layer metadata: shown only with the depths on (true) or off (false). */
 const DEPTHS_KEY = "swd:depths";
 /** The layers after which the depth colours and the depth lines go. */
 const DEPTH_ANCHORS: Record<MapGround, [string, string]> = {
-  terrain: ["depth", "depth"], map: ["water", "water"], satellite: ["imagery", "imagery"], seafloor: ["water-under", "water-tint"],
+  terrain: ["depth", "depth"], map: ["water", "water"], satellite: ["imagery", "imagery"], seafloor: ["water-under", "seafloor-relief"],
 };
 
 /** The steps between the depth bands (m), and the chart blues of each band. */
@@ -257,6 +258,13 @@ export function setDepths(
   }
 }
 
+/** Where depth labels may sit: the data's area, 1° in from its edge. */
+function labelArea(): GeoJSON.Polygon {
+  const [w, s, e, n] = seafloorDataEdge();
+  const lat = 1, lon = 1 / Math.cos((((s + n) / 2) * Math.PI) / 180);
+  return { type: "Polygon", coordinates: [[[w + lon, s + lat], [e - lon, s + lat], [e - lon, n - lat], [w + lon, n - lat], [w + lon, s + lat]]] };
+}
+
 /** The depth layers each ground adds: steps on the water, lines and their labels. */
 function depthParts(ground: MapGround, theme: MapTheme): GroundParts {
   const seafloor = ground === "seafloor";
@@ -285,7 +293,8 @@ function depthParts(ground: MapGround, theme: MapTheme): GroundParts {
   }, true));
   const names: LayerSpecification[] = [depthLayer({
     id: "depth-name", type: "symbol", source: LINES_SOURCE, "source-layer": DEPTH_LINES_LAYER,
-    filter: ["any", ["get", "major"], [">=", ["zoom"], 11]],
+    // Not near the data's edge: there the drop to 0 m draws a line of every depth, faded away but not its labels.
+    filter: ["all", ["any", ["get", "major"], [">=", ["zoom"], 11]], ["within", labelArea()]],
     layout: { "symbol-placement": "line", "symbol-spacing": 320, "text-field": ["concat", ["to-string", ["get", "d"]], " m"], "text-font": FONT, "text-size": 10, "text-max-angle": 30 },
     paint: { "text-color": text, "text-halo-color": halo, "text-halo-width": 1.1 },
   }, true)];
@@ -314,6 +323,8 @@ function seafloorParts(theme: MapTheme): GroundParts {
     { id: "water-under", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": p.water } },
     // The floor's colours come here (depthParts), then its relief, the water's 10 % and the lines.
     { id: "seafloor-relief", type: "hillshade", source: SEAFLOOR_SOURCE, paint: { "hillshade-exaggeration": 0.75, "hillshade-shadow-color": s.shadow, "hillshade-highlight-color": s.highlight, "hillshade-accent-color": TRANSPARENT } },
+    // The edge of the data fades into the ordinary water (seafloorProtocol.ts), under the 10 % tint like the water beyond.
+    { id: "seafloor-fade", type: "raster", source: FADE_SOURCE, paint: { "raster-fade-duration": 0, "raster-resampling": "linear" } },
     { id: "water-tint", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": s.tint, "fill-opacity": s.tintOpacity } },
     { id: "rail", type: "line", source: BASE, "source-layer": "transportation", minzoom: 10, filter: classIn("rail"), paint: { "line-color": p.rail, "line-width": 1, "line-dasharray": [3, 2] } },
     ...roads(p),
@@ -321,7 +332,8 @@ function seafloorParts(theme: MapTheme): GroundParts {
     { id: "boundary", type: "line", source: BASE, "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": p.border, "line-width": 0.9, "line-dasharray": [3, 2] } },
   ];
   const halo = { "text-halo-color": p.halo, "text-halo-width": 1.3 };
-  return { sources: { ...sources, [SEAFLOOR_SOURCE]: seafloorSource() }, layers, names: placeNames({ town: p.town, village: p.village, water: "#E8F4FA", halo }) };
+  const fade: SourceSpecification = { type: "raster", tiles: [`${SEAFLOOR_FADE_TILES}?c=${p.water.slice(1)}`], tileSize: 512, maxzoom: SEAFLOOR_MAXZOOM };
+  return { sources: { ...sources, [SEAFLOOR_SOURCE]: seafloorSource(), [FADE_SOURCE]: fade }, layers, names: placeNames({ town: p.town, village: p.village, water: "#E8F4FA", halo }) };
 }
 
 function drawnParts(ground: "terrain" | "map", theme: MapTheme): GroundParts {

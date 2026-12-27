@@ -20,18 +20,24 @@ FILES = {
 }
 
 
-def main(argv: list[str]) -> int:
+def r2_client():
+    """The forecast bucket's client, from the workflow's env (credentials live only in GitHub)."""
     import boto3
-    from boto3.s3.transfer import TransferConfig
     from botocore.config import Config
 
-    folder, version = argv
-    client = boto3.client(
+    return boto3.client(
         "s3", endpoint_url=os.environ["FORECAST_R2_ENDPOINT"], region_name="auto",
         aws_access_key_id=os.environ["FORECAST_R2_ACCESS_KEY_ID"],
         aws_secret_access_key=os.environ["FORECAST_R2_SECRET_ACCESS_KEY"],
         config=Config(connect_timeout=10, read_timeout=120, retries={"total_max_attempts": 5}),
     )
+
+
+def main(argv: list[str]) -> int:
+    from boto3.s3.transfer import TransferConfig
+
+    folder, version = argv
+    client = r2_client()
     bucket = os.environ["FORECAST_R2_BUCKET"]
     transfer = TransferConfig(multipart_threshold=64 << 20, multipart_chunksize=64 << 20, max_concurrency=8)
     for name, kind in FILES.items():

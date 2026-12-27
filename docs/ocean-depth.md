@@ -77,3 +77,14 @@ Die Karten zeigten bisher nur eine grobe Meerestönung (Mapzen, 1–2 km).
 - **Workflow:** Python 3.12 (contourpy 1.4), Pins ohne Kommentare, EMODnet-Antworten nur als
   TIFF gültig; EMODnet antwortet östlich von 43° O dauerhaft 404 → nach drei 404 ohne Tiefen.
 - `v1` (ohne Stufen 2–4) bleibt in R2, bis `v2` live ist; danach löschbar.
+
+## Nachtrag 2026-12-27: Gebietskante, alte Versionen
+
+- **Kante überfadet (Nutzerwunsch):** Im Meeresboden legt `seafloorfade://` die normale
+  Wasserfarbe über den Boden, in den letzten 2° vor dem Datenende weich auf 100 %, bis 0,25°
+  darüber hinaus (dort zeichnet der Sprung auf 0 m sonst eine Klippe aus Schattierung und
+  Linien). Nur über Wasser, Land bleibt; Tiefen beim Antippen unverändert. Datenende = ganze
+  Zoom-7-Kacheln um `SEAFLOOR_BOUNDS`, im Osten 43° (EMODnet). Tiefenlinien liegen jetzt unter
+  der Blende, Tiefen-Beschriftungen nur ≥ 1° innerhalb des Gebiets.
+- **Alte Versionen löschen:** Workflow „Depth tiles delete“ (`scripts/depth_tiles_delete.py`)
+  löscht `depth/<version>/`, verweigert die Version, die `mapTileSources.ts` liest.
