@@ -559,7 +559,10 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
         const rect = close.getBoundingClientRect();
         seen.push({ opacity: Number(getComputedStyle(close).opacity), left: Math.round(rect.left), top: Math.round(rect.top) });
       }
-      if (performance.now() - start < 1_500) requestAnimationFrame(tick);
+      // Until the ✕ has shown fully for a while (slow CI runners shade the
+      // map in software), at most 6 s.
+      const settled = seen.length > 10 && seen.slice(-10).every((frame) => frame.opacity > 0.99);
+      if (!settled && performance.now() - start < 6_000) requestAnimationFrame(tick);
       else resolve(seen);
     };
     requestAnimationFrame(tick);
@@ -625,7 +628,9 @@ test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Det
     const viewport = (await map.locator(".swd-poi-viewport").boundingBox())!;
     const card = (await row.locator('[aria-current="true"]').boundingBox())!;
     return Math.round(Math.abs(card.x + card.width / 2 - (viewport.x + viewport.width / 2)));
-  }).toBeLessThan(3);
+    // Phone runs shade the map in software at 3× pixels: the page can answer
+    // slowly while the camera glides.
+  }, { timeout: 15_000 }).toBeLessThan(3);
   const swiped = await row.locator('[aria-current="true"]').getAttribute("aria-label");
   await expect(map.locator('.swd-poi[data-selected="true"]')).toHaveAttribute("aria-label", swiped!);
   await expect(map.locator('.swd-poi[data-selected="true"]')).toHaveCount(1);

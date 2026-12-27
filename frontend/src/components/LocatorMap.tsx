@@ -243,6 +243,9 @@ export default function LocatorMap({
   const rowIdsRef = useRef(rowIds);
   rowIdsRef.current = rowIds;
   const hoverPin = useCallback((id: string) => {
+    // Only a pointer that moves picks: while the map glides, pins slide under
+    // a resting cursor and would steal the choice just made.
+    if (mapRef.current?.isMoving()) return;
     if (selectedIdRef.current && selectedIdRef.current !== id && rowIdsRef.current.includes(id)) setSheet({ kind: "poi", id });
   }, []);
 
