@@ -1166,6 +1166,7 @@ export const en = {
     baseMap: "Base map",
     terrain: "Terrain",
     mapGround: "Map",
+    contours: "Contour lines",
     satellite: "Satellite",
     seafloor: "Seafloor",
     depths: "Water depth",

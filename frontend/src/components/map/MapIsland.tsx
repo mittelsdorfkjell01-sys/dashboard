@@ -156,6 +156,14 @@ function IslandToggle<T extends string>({ label, value, options, onChange }: {
 
 type Ground = MapGround;
 
+/** Real crops of the three grounds, rendered from the map itself on six
+ *  coasts, always sea and land together (2026-12-26). One coast per page
+ *  load, the same for all three tiles, so they compare like for like. */
+const GROUND_COASTS = ["sardinia", "algarve", "croatia", "tenerife", "bigsur", "crozon"] as const;
+const groundCoast = GROUND_COASTS[Math.floor(Math.random() * GROUND_COASTS.length)];
+/** Meeresboden exists in Europe only, so its crop is always Crozon (2026-12-27). */
+const groundCrop = (ground: Ground) => `/map-grounds/${ground === "seafloor" ? "crozon" : groundCoast}-${ground}.webp`;
+
 /** The grounds side by side (2026-12-26): three picture tiles, the name
  *  under each, the chosen one ringed. One radio group, so arrows move. */
 export function IslandGrounds({ label, value, options, onChange }: {
@@ -190,7 +198,9 @@ export function IslandGrounds({ label, value, options, onChange }: {
             requestAnimationFrame(() => group?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus());
           }}
         >
-          <span className="swd-island-thumb" data-ground={option.id} aria-hidden="true" />
+          <span className="swd-island-thumb" data-ground={option.id} aria-hidden="true">
+            <img src={groundCrop(option.id)} alt="" width={192} height={144} decoding="async" />
+          </span>
           <span className="swd-island-ground-label">{option.label}</span>
         </button>
       ))}

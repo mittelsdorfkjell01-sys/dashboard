@@ -1376,6 +1376,7 @@ export const de = {
     baseMap: "Grundkarte",
     terrain: "Gelände",
     mapGround: "Karte",
+    contours: "Höhenlinien",
     satellite: "Satellit",
     seafloor: "Meeresboden",
     depths: "Wassertiefen",

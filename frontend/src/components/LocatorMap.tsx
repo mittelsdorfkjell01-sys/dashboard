@@ -254,6 +254,9 @@ export default function LocatorMap({
   const rowIdsRef = useRef(rowIds);
   rowIdsRef.current = rowIds;
   const hoverPin = useCallback((id: string) => {
+    // Only a pointer that moves picks: while the map glides, pins slide under
+    // a resting cursor and would steal the choice just made.
+    if (mapRef.current?.isMoving()) return;
     if (selectedIdRef.current && selectedIdRef.current !== id && rowIdsRef.current.includes(id)) setSheet({ kind: "poi", id });
   }, []);
 
@@ -905,7 +908,7 @@ export default function LocatorMap({
             type="button"
             aria-label={t("locator.closeFullscreen")}
             onClick={closeFullscreen}
-            className={`back-glyph absolute z-map-control ${closePlace ? "" : "left-3"}`}
+            className={`back-glyph swd-locator-close absolute z-map-control ${closePlace ? "" : "left-3"}${settled ? " is-settled" : ""}`}
             style={closePlace ? { left: closePlace.left, top: closePlace.top } : topOffset}
           >
             <CloseIcon width={18} height={18} />
