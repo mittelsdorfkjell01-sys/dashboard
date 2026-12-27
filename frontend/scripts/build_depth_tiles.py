@@ -90,8 +90,10 @@ def tiles_in(bbox, z):
     return [(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1)]
 
 
-def get(url: str, tries: int = 5, valid=None) -> bytes | None:
-    """Fetch url, retrying hiccups; with valid, a 200 whose body fails it (a service error page) is retried too."""
+def get(url: str, tries: int = 5, valid=None, retry_404: bool = False) -> bytes | None:
+    """Fetch url, retrying hiccups; with valid, a 200 whose body fails it (a service error page) is retried too.
+    A 404 means "no tile" (None) - unless retry_404, for a service whose 404 is a hiccup: then None only
+    once every try gave 404."""
     last = b""
     for attempt in range(tries):
         try:
@@ -101,11 +103,15 @@ def get(url: str, tries: int = 5, valid=None) -> bytes | None:
                 return body
             last = body
         except urllib.error.HTTPError as error:
-            if error.code == 404:
+            if error.code == 404 and not retry_404:
                 return None
+            if error.code == 404:
+                last = b"404"
         except Exception:  # noqa: BLE001 - network hiccup, retried
             pass
         time.sleep(min(60, 3 * 2 ** attempt))
+    if last == b"404":
+        return None
     raise RuntimeError(f"failed: {url}\n{last[:300]!r}")
 
 
@@ -143,7 +149,10 @@ def sea_heights(z: int, x: int, y: int) -> np.ndarray:
     scale = ""
     if res > EMOD_RES * 1.05:
         scale = f"&SCALESIZE=i({math.ceil((e0 - w0) / res)}),j({math.ceil((n0 - s0) / res)})"
-    data = get(WCS.format(s=f"{s0:.6f}", n=f"{n0:.6f}", w=f"{w0:.6f}", e=f"{e0:.6f}", scale=scale), tries=8, valid=is_tiff)
+    data = get(WCS.format(s=f"{s0:.6f}", n=f"{n0:.6f}", w=f"{w0:.6f}", e=f"{e0:.6f}", scale=scale), tries=8, valid=is_tiff, retry_404=True)
+    if data is None:
+        print(f"warning: EMODnet 404 for {z}/{x}/{y}, tile has no depths", file=sys.stderr, flush=True)
+        return np.full((SIZE, SIZE), np.nan, dtype=np.float32)
     with rasterio.MemoryFile(data) as mem, mem.open() as src:
         grid = src.read(1).astype(np.float64)
         t = src.transform
