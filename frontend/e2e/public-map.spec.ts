@@ -367,8 +367,9 @@ test("the water mask map exists only once the wave map has been opened", async (
   await expect(mask).toHaveCount(1);
 });
 
-// 2026-12-25: the map looks straight down (no more tilt over 3D terrain) and
-// the back disc sits where the spot page has it. 2026-12-26: folded, the search
+// 2026-12-25: a pick flies in seen straight from above (tilting is only ever
+// the rider's own gesture, 2026-12-26) and the back disc sits where the spot
+// page has it. 2026-12-26: folded, the search
 // is a disc on the right that mirrors the back disc; a tap rolls it to the
 // middle and opens it there ("Zur Mitte, dann auf"), then the panel grows out
 // of it. A pick flies to the spot on the map.
@@ -412,6 +413,47 @@ test("the search disc mirrors back, opens in the middle and finds a spot on the 
   await expect.poll(() => Number(new URL(page.url()).searchParams.get("z")), { timeout: 20_000 }).toBeGreaterThanOrEqual(13);
   await expect.poll(() => Number(new URL(page.url()).searchParams.get("lat"))).toBeCloseTo(54, 0);
   expect(errors).toEqual([]);
+});
+
+// 2026-12-26 (user decision): the map starts flat and tilts only on purpose —
+// right-click and drag on a computer (never turning), two fingers on a phone —
+// so the wind can be seen over the terrain. The globe never tilts.
+test("right-click and drag tilts the map without turning it", async ({ page }) => {
+  const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
+  const ground = page.locator(".swd-pm-ground");
+  await expect(ground).not.toHaveAttribute("data-tilted", "true");
+  const box = (await ground.boundingBox())!;
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  await page.mouse.move(cx, cy);
+  await page.mouse.down({ button: "right" });
+  // Diagonal on purpose: the sideways part would turn the map if turning were on.
+  for (let step = 1; step <= 10; step += 1) await page.mouse.move(cx + step * 20, cy - step * 16);
+  await page.mouse.up({ button: "right" });
+  await expect(ground).toHaveAttribute("data-tilted", "true");
+  // North stays up.
+  await expect(ground).toHaveAttribute("data-bearing", "0");
+  expect(errors).toEqual([]);
+});
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 393, height: 851 }, hasTouch: true, isMobile: true });
+
+  test("two fingers pushed up tilt the map", async ({ page }) => {
+    const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
+    const ground = page.locator(".swd-pm-ground");
+    const box = (await ground.boundingBox())!;
+    const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+    const cdp = await page.context().newCDPSession(page);
+    const fingers = (dy: number) => [{ x: cx - 60, y: cy + dy, id: 1 }, { x: cx + 60, y: cy + dy, id: 2 }];
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints: fingers(0) });
+    for (let dy = -10; dy >= -160; dy -= 10) {
+      await cdp.send("Input.dispatchTouchEvent", { type: "touchMove", touchPoints: fingers(dy) });
+      await page.waitForTimeout(16);
+    }
+    await cdp.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [] });
+    await expect(ground).toHaveAttribute("data-tilted", "true");
+    expect(errors).toEqual([]);
+  });
 });
 
 // 2026-12-25, variant 1 "Sprechblase mit Foto": the tapped spot's card sits on

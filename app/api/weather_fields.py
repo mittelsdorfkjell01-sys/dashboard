@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from datetime import datetime, timedelta, timezone
 import hashlib
+import os
 import threading
 import time
 from collections.abc import Callable
@@ -27,6 +28,7 @@ from app.spatial_fields.serving import (
     sample_active_field,
     sample_active_field_series,
 )
+from app.spatial_fields import simulated
 from app.spatial_fields.storage import configured_field_storage
 from app.spatial_fields.scopes import model_scope
 from app.spatial_fields.selection import HEALTHY_FRESHNESS, rank_model_candidates
@@ -41,6 +43,17 @@ _MANIFEST_RESPONSE_CACHE_MAX = 512
 _manifest_response_cache: dict[str, tuple[float, dict]] = {}
 _manifest_response_inflight: dict[str, threading.Event] = {}
 _manifest_response_lock = threading.Lock()
+
+
+def _simulated_wind(settings) -> bool:
+    """The simulated field stands in only while the real one is not public."""
+    return bool(getattr(settings, "weather_field_simulated", False)) and not settings.weather_field_public_enabled
+
+
+def _simulated_asset_prefix() -> str:
+    # On Vercel the browser reaches the API under /api (stripped again in
+    # api/index.py); field assets resolve against the API origin only.
+    return "/api" if os.environ.get("VERCEL") == "1" else ""
 
 
 def _cached_manifest_response(key: str, builder: Callable[[], dict]) -> dict:
@@ -309,6 +322,9 @@ def wind_field_manifest(
     of days wherever ICON-D2 covers the viewport.
     """
     settings = get_settings()
+    if _simulated_wind(settings):
+        response.headers["Cache-Control"] = "public, max-age=300, s-maxage=300, stale-while-revalidate=600"
+        return simulated.manifest_response(_simulated_asset_prefix())
     if not settings.weather_field_public_enabled:
         return FieldAvailability(
             reason=(
@@ -392,6 +408,11 @@ def wind_field_sample(
 ) -> dict:
     """Sample the exact immutable publication currently used by the map."""
     settings = get_settings()
+    if _simulated_wind(settings):
+        if not simulated.covers(lon, lat):
+            raise HTTPException(status_code=404, detail="No weather field covers this coordinate.")
+        instant = valid_at if valid_at.tzinfo else valid_at.replace(tzinfo=timezone.utc)
+        return simulated.sample(lat, lon, instant.astimezone(timezone.utc), simulated.model_run())
     if not settings.weather_field_public_enabled:
         raise HTTPException(status_code=503, detail="Wind fields are not public yet.")
     _active, selected, _models, _selection = _resolve_field_selection(
@@ -448,6 +469,10 @@ def wind_field_sample_series(
         limit=getattr(settings, "weather_field_series_rate_limit_per_minute", 30),
         window=60,
     )
+    if _simulated_wind(settings):
+        if not simulated.covers(lon, lat):
+            raise HTTPException(status_code=404, detail="No field samples available at this point.")
+        return simulated.sample_series(lat, lon)
     if not settings.weather_field_public_enabled:
         raise HTTPException(status_code=503, detail="Wind fields are not public yet.")
     active, selected, _models, _selection = _resolve_field_selection(
@@ -800,4 +825,22 @@ def wave_field_sample_series(
 def nearshore_field_manifest() -> FieldAvailability:
     return FieldAvailability(
         reason="Nearshore publication is disabled until bathymetry, model and holdout validation gates pass."
+    )
+
+
+@router.get("/simulated/{version}/wind/{valid_time}/{z}/{x}/{y}.swf2.gz")
+def simulated_wind_tile(version: str, valid_time: str, z: int, x: int, y: int) -> Response:
+    """One tile of the simulated field; the bytes depend only on the URL."""
+    if not _simulated_wind(get_settings()) or version != simulated.VERSION:
+        raise HTTPException(status_code=404, detail="No simulated field.")
+    try:
+        at = simulated.parse_time_key(valid_time)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail="Unknown valid time.") from exc
+    if not simulated.tile_in_range(z, x, y):
+        raise HTTPException(status_code=404, detail="Tile outside the field.")
+    return Response(
+        content=simulated.tile_bytes(at, z, x, y),
+        media_type="application/gzip",
+        headers={"Cache-Control": "public, max-age=31536000, s-maxage=31536000, immutable"},
     )
