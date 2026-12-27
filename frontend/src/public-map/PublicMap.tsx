@@ -27,7 +27,10 @@ import ForecastTile, { type TileHour } from "./ForecastTile";
 import { playDockMorph, snapshotDock, type DockSnapshot } from "./dockMorph";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { groundStyle, isSoftwareRendered, MAX_PITCH, NAMES_FROM, showCoastline, syncTerrain, waterMaskStyle, type GroundView } from "./mapStyle";
+import { groundStyle, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, tiltWithMiddleButton, NAMES_FROM, showCoastline, syncTerrain, terrainExaggeration, waterMaskStyle, type GroundView } from "./mapStyle";
+import { setDepths, withGround } from "../lib/mapLook";
+import { hasSeafloor } from "../lib/mapTileSources";
+import { seafloorDepthAt } from "../lib/seafloorProtocol";
 import { TerrainFlowSource, terrainFlowBaseUrl } from "../weather-map/terrainFlow";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
@@ -271,9 +274,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }));
 
   // --- ground: Gelände (default since 2026-12-25), Karte or Satellit, flat or as a globe
-  const [view, setView] = useState<GroundView>({ ground: "terrain", globe: false });
+  const [view, setView] = useState<GroundView>({ ground: "terrain", globe: false, depths: false });
   /** Tilt and compass of the view, for tests and debugging. */
-  const [camera, setCamera] = useState({ tilted: false, bearing: 0 });
+  const [camera, setCamera] = useState({ tilted: false, bearing: 0, europe: true });
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -360,7 +363,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         return undefined;
       }
       mask.jumpTo({ padding: ground.getPadding() });
-      mask.on("style.load", () => syncTerrain(mask, ground.getPitch() > 0.5, isSoftwareRendered(ground)));
+      mask.on("style.load", () => syncTerrain(mask, ground.getPitch() > 0.5, isSoftwareRendered(ground), terrainExaggeration(viewRef.current.ground)));
       // The mask paints a frame after the camera moved; repaint the ground
       // with its new picture, so the coast cut never trails behind a pan.
       mask.on("render", () => { waterMask.markDirty(); if (modeRef.current === "waves") ground.triggerRepaint(); });
@@ -404,18 +407,23 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     // flat they carry none. A new style starts without terrain.
     const software = () => isSoftwareRendered(ground);
     const keepTerrain = () => {
-      syncTerrain(ground, ground.getPitch() > 0.5, software());
+      const exaggeration = terrainExaggeration(viewRef.current.ground);
+      syncTerrain(ground, ground.getPitch() > 0.5, software(), exaggeration);
       const mask = layersRef.current.mask;
-      if (mask?.isStyleLoaded()) syncTerrain(mask, ground.getPitch() > 0.5, software());
+      if (mask?.isStyleLoaded()) syncTerrain(mask, ground.getPitch() > 0.5, software(), exaggeration);
     };
+    // Wind, colour and arrows stay on the water, also over the seafloor.
+    keepWeatherOnSurface(ground);
+    const stopMiddleTilt = embeddedRef.current ? () => {} : tiltWithMiddleButton(ground);
     const terrainOnTilt = () => { if (ground.getPitch() > 0.5 && !ground.getTerrain()) keepTerrain(); };
     ground.on("style.load", keepTerrain);
     ground.on("pitch", terrainOnTilt);
     ground.on("pitchend", keepTerrain);
     const noteCamera = () => {
-      const next = { tilted: ground.getPitch() > 0.5, bearing: Math.round(ground.getBearing()) };
-      // Most moves change neither: no re-render then.
-      setCamera((current) => (current.tilted === next.tilted && current.bearing === next.bearing ? current : next));
+      const center = ground.getCenter();
+      const next = { tilted: ground.getPitch() > 0.5, bearing: Math.round(ground.getBearing()), europe: hasSeafloor(center.lng, center.lat) };
+      // Most moves change none: no re-render then.
+      setCamera((current) => (current.tilted === next.tilted && current.bearing === next.bearing && current.europe === next.europe ? current : next));
     };
     ground.on("moveend", noteCamera);
     // Start once the STYLE is ready, not on "load": "load" also waits for
@@ -481,6 +489,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       ground.off("pitch", terrainOnTilt);
       ground.off("pitchend", keepTerrain);
       ground.off("moveend", noteCamera);
+      stopMiddleTilt();
       resize.disconnect();
       layersRef.current.particles?.destroy();
       layersRef.current.arrows?.destroy();
@@ -823,6 +832,11 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     viewRef.current = next;
     const { mask } = layersRef.current;
     if (!map) return;
+    // Only the depths: their layers are in every style, a flip is enough.
+    if (next.ground === previous.ground && next.globe === previous.globe) {
+      if (next.depths !== previous.depths) setDepths(map, next.depths);
+      return;
+    }
     spotStateRef.current = { ...spotStateRef.current, ink: inkFor(next.ground, themeRef.current) };
     map.setStyle(groundStyle(next, themeRef.current), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
@@ -966,11 +980,38 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     window.setTimeout(() => void land(), 1000);
   }, [map, endBloom, holdSpots]);
 
+  // --- depth at a tap (2026-12-26): with the depths on, a tap on the sea says how deep
+  const [depthTap, setDepthTap] = useState<{ lng: number; lat: number; depth: number } | null>(null);
+  const depthPillRef = useRef<HTMLDivElement>(null);
+  const depthAsk = useRef(0);
+  const askDepth = useCallback((lng: number, lat: number) => {
+    const ask = ++depthAsk.current;
+    if (!viewRef.current.depths || !hasSeafloor(lng, lat)) { setDepthTap(null); return; }
+    void seafloorDepthAt(lng, lat).then((depth) => {
+      if (ask !== depthAsk.current) return;
+      setDepthTap(depth === null ? null : { lng, lat, depth });
+    }).catch(() => { if (ask === depthAsk.current) setDepthTap(null); });
+  }, []);
+  useEffect(() => { if (!view.depths) setDepthTap(null); }, [view.depths]);
+  useEffect(() => {
+    if (!map || !depthTap) return;
+    const place = () => {
+      const pill = depthPillRef.current;
+      if (!pill) return;
+      const at = map.project([depthTap.lng, depthTap.lat]);
+      pill.style.transform = `translate(${Math.round(at.x)}px, ${Math.round(at.y)}px)`;
+    };
+    place();
+    map.on("move", place);
+    return () => { map.off("move", place); };
+  }, [map, depthTap]);
+
   // --- tap on the map ------------------------------------------------------------
   useEffect(() => {
     if (!map) return;
     const onClick = (event: maplibregl.MapMouseEvent) => {
       setLayersOpen(false);
+      setDepthTap(null);
       // An open place card closes first, as on the spot page's map.
       if (placeOpenRef.current) { dismissPlace(); return; }
       // A tap on a drawn spot or group (2026-12-03: layers, no buttons).
@@ -978,6 +1019,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       if (mark?.kind === "cluster") { void zoomToCluster(mark); return; }
       const tapped = mark?.kind === "spot" ? spots.find((spot) => spot.id === mark.spotId) : undefined;
       if (tapped) { selectSpot(tapped); return; }
+      askDepth(event.lngLat.lng, event.lngLat.lat);
       // Wind/Wellen (2026-11-21): a tap — finger or mouse — anywhere opens that
       // point's forecast in the time tile. On the Spots map it clears.
       if (mode !== "spots") setSelection({ kind: "point", lng: event.lngLat.lng, lat: event.lngLat.lat });
@@ -996,7 +1038,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     };
     map.on("mousemove", onHover);
     return () => { map.off("click", onClick); map.off("mousemove", onHover); cancelAnimationFrame(frame); };
-  }, [map, selection, mode, spots, selectSpot, zoomToCluster, dismissPlace]);
+  }, [map, selection, mode, spots, selectSpot, zoomToCluster, dismissPlace, askDepth]);
 
   // --- the selected place's forecast (wind/waves) ----------------------------------
   const weatherMode = mode !== "spots";
@@ -1128,6 +1170,14 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         data-bearing={camera.bearing}
       />
       <div ref={maskRef} className="swd-pm-mask" aria-hidden="true" />
+      {depthTap && (
+        <div ref={depthPillRef} className="swd-pm-depth" role="status">
+          <span className="swd-pm-depth-pill">
+            <strong>{t("map.depthAt", { depth: depthTap.depth >= 100 ? Math.round(depthTap.depth / 10) * 10 : Math.round(depthTap.depth) })}</strong>
+            <span>{t("map.depthModel")}</span>
+          </span>
+        </div>
+      )}
       <div ref={bloomRef} className="swd-pm-bloom" aria-hidden="true" />
 
       {map && (
@@ -1187,14 +1237,16 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                 <IslandGrounds
                   label={t("map.baseMap")}
                   value={view.ground}
-                  onChange={(ground) => { if (view.ground !== ground) applyView({ ...view, ground }); }}
+                  onChange={(ground) => { if (view.ground !== ground) applyView(withGround(view, ground)); }}
                   options={[
                     { id: "terrain", label: t("map.terrain") },
                     { id: "map", label: t("map.mapGround") },
                     { id: "satellite", label: t("map.satellite") },
+                    { id: "seafloor", label: t("map.seafloor"), disabled: !camera.europe, title: t("map.europeOnly") },
                   ]}
                 />
                 <IslandDivider />
+                <IslandSwitch id="swd-pm-layer-depths" label={t("map.depths")} checked={view.depths} disabled={!camera.europe && !view.depths} title={t("map.europeOnly")} onChange={(on) => applyView({ ...view, depths: on })} />
                 {view.ground === "terrain" && (
                   <IslandSwitch id="swd-pm-layer-contours" label={t("map.contours")} checked={contoursOn} onChange={setContoursOn} />
                 )}
@@ -1246,6 +1298,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                   {creditOpen && (
                     <p id="swd-pm-credit-text" className="text-micro">
                       {view.ground === "satellite" ? t("map.creditSatellite") : view.ground === "terrain" ? t("map.creditTerrain") : ""}
+                      {view.depths || view.ground === "seafloor" ? t("map.creditDepth") : ""}
                       {t("map.creditMap")}
                     </p>
                   )}

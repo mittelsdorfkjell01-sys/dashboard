@@ -37,6 +37,28 @@ export const DEPTH_MAXZOOM = 8;
 export const DEPTH_LAYER_MAXZOOM = 10;
 
 /**
+ * Meeresboden and depth lines (2026-12-26): two PMTiles files built from
+ * EMODnet Bathymetry (CC BY 4.0) and Mapterhorn by
+ * frontend/scripts/build_depth_tiles.py, on R2 behind the same-origin
+ * `/map-depth` rewrite (vercel.json). Europe only: `SEAFLOOR_BOUNDS` is the
+ * build's area (keep both in step). A new build goes to a new version folder.
+ */
+export const SEAFLOOR_BASE_URL: string = import.meta.env.VITE_DEPTH_TILES_URL || "/map-depth/v1";
+/** west, south, east, north */
+export const SEAFLOOR_BOUNDS: readonly [number, number, number, number] = [-32, 27, 43, 72];
+export const SEAFLOOR_STORED_MINZOOM = 5;
+export const SEAFLOOR_STORED_MAXZOOM = 10;
+/** Beyond the stored zooms the land still gains Mapterhorn's detail. */
+export const SEAFLOOR_MAXZOOM = 12;
+export const DEPTH_LINES_MAXZOOM = 9;
+
+/** Whether the depth layers have data at a place. */
+export function hasSeafloor(longitude: number, latitude: number): boolean {
+  const [w, s, e, n] = SEAFLOOR_BOUNDS;
+  return longitude >= w && longitude <= e && latitude >= s && latitude <= n;
+}
+
+/**
  * Esri World Imagery, asked with `blankTile=false`: where Esri has no image
  * at a zoom it answers 404 instead of its grey "Map data not yet available"
  * tile (2026-12-20, "manche Stellen abgeschnitten" — e.g. Cabarete z19,

@@ -2,7 +2,8 @@ import { LngLat } from "maplibre-gl";
 import type { LayerSpecification, Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import { DEFAULT_VIEW, globeSky, groundParts, RELIEF_SOURCE, type MapGround, type MapView } from "../lib/mapLook";
 import type { MapTheme } from "../lib/mapTheme";
-import { GLYPHS_URL, RELIEF_MAXZOOM, RELIEF_URL, VECTOR_TILEJSON_URL as TILES_URL } from "../lib/mapTileSources";
+import { GLYPHS_URL, RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_MAXZOOM, VECTOR_TILEJSON_URL as TILES_URL } from "../lib/mapTileSources";
+import { SEAFLOOR_TILES } from "../lib/seafloorProtocol";
 
 /**
  * The style of the public map: Gelände, Karte or Satellit, flat or as a
@@ -29,12 +30,69 @@ export const DETAIL_FROM = 10.5;
  */
 export const MAX_PITCH = 60;
 export const TERRAIN_EXAGGERATION = 1.5;
+/** Meeresboden stands on the seafloor, twice as high (2026-12-26, owner's pick). */
+export const SEAFLOOR_EXAGGERATION = 2;
 /** The tilted view's own copy of the relief, so hillshade and terrain do not share one source. */
 export const TERRAIN_SOURCE = "terrain";
 
-function withTerrainSource(style: StyleSpecification, view: GroundView): StyleSpecification {
+export function terrainExaggeration(ground: MapGround): number {
+  return ground === "seafloor" ? SEAFLOOR_EXAGGERATION : TERRAIN_EXAGGERATION;
+}
+
+/** `surface`: the water mask stays on the sea surface (0 m) even over the seafloor. */
+function withTerrainSource(style: StyleSpecification, view: GroundView, surface = false): StyleSpecification {
   if (view.globe) return style;
-  return { ...style, sources: { ...style.sources, [TERRAIN_SOURCE]: { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: RELIEF_MAXZOOM } } };
+  const seafloor = view.ground === "seafloor" && !surface;
+  const tiles = seafloor ? [SEAFLOOR_TILES] : [RELIEF_URL];
+  return { ...style, sources: { ...style.sources, [TERRAIN_SOURCE]: { type: "raster-dem", tiles, tileSize: 512, encoding: "terrarium", maxzoom: seafloor ? SEAFLOOR_MAXZOOM : RELIEF_MAXZOOM } } };
+}
+
+/** The deepest seafloor in Europe's data (m), with room to spare. */
+const DEEPEST_M = 6000;
+
+/**
+ * Over a deep seafloor MapLibre's far plane, taken from the centre tile's
+ * lowest point, cut off deeper ground beside a shallow centre: black holes
+ * in the canyon (found in the draft, 2026-12-26). The terrain is told it
+ * may reach the deepest seafloor everywhere.
+ */
+export function reachDeepest(map: MapLibreMap) {
+  const terrain = (map as unknown as { terrain?: { exaggeration: number; getMinTileElevationForLngLatZoom(at: LngLat, zoom: number): number; swdDeep?: boolean } }).terrain;
+  if (!terrain || terrain.swdDeep) return;
+  const own = terrain.getMinTileElevationForLngLatZoom.bind(terrain);
+  terrain.getMinTileElevationForLngLatZoom = (at, zoom) => Math.min(own(at, zoom), -DEEPEST_M * terrain.exaggeration * 1.1);
+  terrain.swdDeep = true;
+}
+
+interface ElevationSource { getElevationForLngLat(at: LngLat, zoom: number): number; getElevationForLngLatZoom(at: LngLat, zoom: number): number }
+
+/**
+ * The weather stays on the water (2026-12-26: "der Wind verhält sich, als
+ * wäre das Wasser da"): the custom layers place themselves through
+ * `map.project` and `queryTerrainElevation`, and over a seafloor these
+ * would put them on the sea bed. For those two calls the ground is lifted
+ * to 0 m wherever it lies lower; the map's own drawing is untouched.
+ */
+export function keepWeatherOnSurface(map: MapLibreMap) {
+  const patched = map as unknown as { swdSurface?: boolean; terrain?: ElevationSource | null };
+  if (patched.swdSurface) return;
+  patched.swdSurface = true;
+  const surfaceOf = (terrain: ElevationSource): ElevationSource => {
+    const surface = Object.create(terrain) as ElevationSource;
+    surface.getElevationForLngLat = (at, zoom) => Math.max(0, terrain.getElevationForLngLat(at, zoom));
+    surface.getElevationForLngLatZoom = (at, zoom) => Math.max(0, terrain.getElevationForLngLatZoom(at, zoom));
+    return surface;
+  };
+  const onSurface = <T>(run: () => T): T => {
+    const terrain = patched.terrain;
+    if (!terrain) return run();
+    patched.terrain = surfaceOf(terrain);
+    try { return run(); } finally { patched.terrain = terrain; }
+  };
+  const project = map.project.bind(map);
+  const elevation = map.queryTerrainElevation.bind(map);
+  map.project = (at) => onSurface(() => project(at));
+  map.queryTerrainElevation = (at) => onSurface(() => elevation(at));
 }
 
 /** WebGL drawn by the CPU (SwiftShader, llvmpipe, …): no GPU to carry it. */
@@ -63,11 +121,55 @@ export function isSoftwareRendered(map: MapLibreMap): boolean {
 /** Terrain on while tilted, off when flat. Without a GPU the view still
  *  tilts, but flat: the terrain mesh made every frame about ten times slower
  *  there (measured 2026-12-23, SwiftShader). */
-export function syncTerrain(map: MapLibreMap, tilted = map.getPitch() > 0.5, software = isSoftwareRendered(map)) {
-  const want = tilted && map.getProjection()?.type !== "globe" && Boolean(map.getSource(TERRAIN_SOURCE)) && !software;
-  const has = Boolean(map.getTerrain());
-  if (want && !has) map.setTerrain({ source: TERRAIN_SOURCE, exaggeration: TERRAIN_EXAGGERATION });
-  else if (!want && has) map.setTerrain(null);
+export function syncTerrain(map: MapLibreMap, tilted = map.getPitch() > 0.5, software = isSoftwareRendered(map), exaggeration = TERRAIN_EXAGGERATION, source = TERRAIN_SOURCE) {
+  const want = tilted && map.getProjection()?.type !== "globe" && Boolean(map.getSource(source)) && !software;
+  const has = map.getTerrain();
+  if (want && (has?.exaggeration !== exaggeration || has?.source !== source)) {
+    map.setTerrain({ source, exaggeration });
+    reachDeepest(map);
+  } else if (!want && has) map.setTerrain(null);
+}
+
+/**
+ * Tilting with the pressed wheel too (2026-12-26, "rechtes Mausrad und
+ * Ziehen"): MapLibre tilts on a right-button drag only. Up and down tilts,
+ * as with the right button; nothing turns.
+ */
+export function tiltWithMiddleButton(map: MapLibreMap): () => void {
+  const canvas = map.getCanvasContainer();
+  let last: number | null = null;
+  const down = (event: PointerEvent) => {
+    if (event.button !== 1) return;
+    event.preventDefault();
+    last = event.clientY;
+    canvas.setPointerCapture(event.pointerId);
+  };
+  const move = (event: PointerEvent) => {
+    if (last === null) return;
+    const dy = event.clientY - last;
+    last = event.clientY;
+    map.jumpTo({ pitch: Math.min(map.getMaxPitch(), Math.max(0, map.getPitch() - dy * 0.5)) });
+  };
+  const up = (event: PointerEvent) => {
+    if (last === null) return;
+    last = null;
+    if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    map.fire("pitchend");
+  };
+  // The browser's own auto-scroll on a middle click would fight the drag.
+  const noAutoScroll = (event: MouseEvent) => { if (event.button === 1) event.preventDefault(); };
+  canvas.addEventListener("pointerdown", down);
+  canvas.addEventListener("pointermove", move);
+  canvas.addEventListener("pointerup", up);
+  canvas.addEventListener("pointercancel", up);
+  canvas.addEventListener("mousedown", noAutoScroll);
+  return () => {
+    canvas.removeEventListener("pointerdown", down);
+    canvas.removeEventListener("pointermove", move);
+    canvas.removeEventListener("pointerup", up);
+    canvas.removeEventListener("pointercancel", up);
+    canvas.removeEventListener("mousedown", noAutoScroll);
+  };
 }
 
 function projection(style: StyleSpecification, view: GroundView): StyleSpecification {
@@ -85,11 +187,11 @@ export function waterMaskStyle(view: GroundView = DEFAULT_VIEW): StyleSpecificat
       { id: "land", type: "background", paint: { "background-color": "#000000" } },
       { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": "#ffffff", "fill-antialias": true } },
     ],
-  }, view), view);
+  }, view, true), view);
 }
 
 export function groundStyle(view: GroundView = DEFAULT_VIEW, theme: MapTheme = "light"): StyleSpecification {
-  const parts = groundParts(view.ground, theme);
+  const parts = groundParts(view.ground, theme, view.depths);
   const sources = { ...parts.sources };
   const style: StyleSpecification = { version: 8, glyphs: GLYPHS_URL, sources, layers: [...parts.layers, ...overField(view, theme), ...parts.names] };
   if (view.globe) style.sky = globeSky(view.ground, theme);
@@ -104,6 +206,8 @@ const COAST: Record<MapGround | "dark", string> = {
   map: "rgba(40,60,80,0.35)",
   dark: "rgba(224,237,250,0.4)",
   satellite: "rgba(255,255,255,0.45)",
+  // Dark, not white: no light rim along the coast over the seafloor (2026-12-26).
+  seafloor: "rgba(6,34,58,0.45)",
 };
 
 /** Relief and coastline over the colour field, wind map only (showCoastline). */
@@ -115,7 +219,7 @@ function overField(view: GroundView, theme: MapTheme): LayerSpecification[] {
   const reliefOver: LayerSpecification = view.ground === "terrain"
     ? { id: NAMES_FROM, type: "hillshade", source: RELIEF_SOURCE, layout: { visibility: "none" }, paint: { "hillshade-exaggeration": 0.45, "hillshade-shadow-color": "rgba(40,32,20,0.38)", "hillshade-highlight-color": "rgba(255,255,255,0.1)", "hillshade-accent-color": "rgba(0,0,0,0)" } }
     : { id: NAMES_FROM, type: "background", layout: { visibility: "none" }, paint: { "background-color": "rgba(0,0,0,0)" } };
-  const coast = view.ground === "satellite" ? COAST.satellite : theme === "dark" ? COAST.dark : COAST[view.ground];
+  const coast = view.ground === "satellite" || view.ground === "seafloor" ? COAST[view.ground] : theme === "dark" ? COAST.dark : COAST[view.ground];
   return [
     reliefOver,
     // The coastline ABOVE the colour field, so the land stays readable

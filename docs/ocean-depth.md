@@ -1,0 +1,65 @@
+# Meeresboden und Wassertiefen („Ocean X-Ray & Coastal Depth“)
+
+Stand 2026-12-26. Entscheidungen des Nutzers vom selben Tag, nach zwei Runden
+an einem Entwurf auf echten Daten.
+
+## Anlass
+
+Für Wassersport zählt, wie tief es vor dem Strand ist: Sandbänke, Rinnen, Riffe.
+Die Karten zeigten bisher nur eine grobe Meerestönung (Mapzen, 1–2 km).
+
+## Entscheidungen
+
+| Frage | Entscheidung |
+|---|---|
+| Ebenen | zwei: **Wassertiefen** (Schalter, jede Kartenart) und **Meeresboden** (vierte Kartenart). Meeresboden schaltet Wassertiefen mit ein; dort lässt es sich abschalten. |
+| Gebiet | nur Europa (EMODnet). Außerhalb normales Wasser, Einträge ausgegraut. |
+| Wassertiefen | Linien mit Beschriftung + Stufen; keine weiße Wasserlinie an der Küste |
+| Meeresboden | Wasser zu 10 % sichtbar, Farbwelt „Tiefsee“, Stufen in den Farben des Meeresbodens; ohne Wassertiefen weicher Verlauf |
+| Kippen | Rechtsklick + Ziehen oder gedrücktes Mausrad + Ziehen, Handy zwei Finger (/map); nie Drehen. Meeresboden 2× überhöht, Gelände 1,5× (aus docs/terrain-flow.md) |
+| Wind | verhält sich, als wäre das Wasser da: Partikel, Farbfeld und Pfeile liegen über dem Meer auf 0 m, nicht auf dem Boden |
+| Werte | küstennah interpoliert und geglättet; beim Antippen „x m tief · Modell, geglättet“ |
+| Karten | /map und Spot-Info. Spot-Info: Meeresboden als Schalter unter Ebenen, weil vier Segmente auf dem Handy die Knöpfe aus dem Bild schoben |
+
+## Lösung
+
+- **Daten:** `frontend/scripts/build_depth_tiles.py` baut aus EMODnet Bathymetry
+  (WCS `emodnet__mean`, 1/16′ ≈ 115 m, CC BY 4.0) und Mapterhorn (Land) zwei
+  PMTiles-Dateien:
+  - `seafloor.pmtiles`: Terrarium-WebP, 512 px, Zoom 5–7 überall, 8–10 nur an
+    Küsten und auf dem Schelf (flacher als 300 m).
+  - `lines.pmtiles`: Tiefenlinien als Vektorkacheln bis Zoom 9.
+  - Geglättet: Gauß über das EMODnet-Gitter, dann kubisch abgetastet; Linien
+    mit Chaikin gerundet.
+  - Nur innerhalb des Wassers der Karte selbst (OpenFreeMap). Sonst wurden
+    Polder hinter Deichen blau (Zeeland, gemessen).
+  - Wasser bis 400 m neben echtem Meer bekommt mindestens die flachste Stufe,
+    sonst lief ein heller Saum an jeder Küste entlang.
+- **Ablage:** `depth/<version>/` im R2-Bucket der Forecasts, über den Rewrite
+  `/map-depth/:path*` auf der eigenen Domain (CSP bleibt `'self'`). Es entstehen
+  keine laufenden Kosten (R2 frei bis 10 GB, kein Egress).
+  - Gebaut und hochgeladen wird von Hand mit dem Workflow „Depth tiles“.
+  - Eine Version wird nie überschrieben. Ein neuer Build kommt in eine neue
+    Version, danach `SEAFLOOR_BASE_URL` in `frontend/src/lib/mapTileSources.ts`
+    anpassen.
+- **Browser:** `frontend/src/lib/seafloorProtocol.ts` (`seafloor://`, `depthlines://`).
+  - Eine Kachel, die die Datei nicht hat, wird aus der nächstgröberen
+    geschnitten und bilinear vergrößert, das Land kommt aus Mapterhorn.
+  - Ist die Datei nicht lesbar, fragt die Karte nicht weiter an und zeigt normales
+    Wasser.
+- **Stil:** `frontend/src/lib/mapLook.ts` (`seafloorParts`, `depthParts`).
+  - Tiefenebenen tragen `metadata["swd:depths"]`. `setDepths` und `setGround`
+    schalten sie um, ohne den Stil neu zu laden.
+- **3D:** in `frontend/src/public-map/mapStyle.ts`.
+  - `keepWeatherOnSurface` hebt für `map.project` und `queryTerrainElevation`
+    den Boden über dem Meer auf 0 m.
+  - `reachDeepest` verhindert die schwarzen Löcher über tiefen Rinnen. Die ferne
+    Schnittebene richtete sich sonst nach der Mittelkachel.
+
+## Auswirkungen
+
+- Größe für Europa geschätzt 2–4 GB, Build etwa 30–90 Minuten in GitHub Actions.
+- Quellenangabe EMODnet in beiden Karten, Datenschutz um R2 und EMODnet ergänzt.
+- Offen: Range-Abrufe durch den Vercel-Rewrite sind erst nach dem ersten Upload
+  prüfbar (`curl -H "Range: bytes=0-126" https://surfwinddata.com/map-depth/v1/seafloor.pmtiles`
+  muss 206 liefern).

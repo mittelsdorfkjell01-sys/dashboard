@@ -31,7 +31,7 @@ export default function RoseMapGround({ lat, lng }: { lat: number; lng: number }
     try {
       map = new maplibregl.Map({
         container,
-        style: standardStyle({ ground: "map", globe: false }, themeRef.current),
+        style: standardStyle({ ground: "map", globe: false, depths: false }, themeRef.current),
         center: [lng, lat],
         zoom: ROSE_ZOOM,
         interactive: false,
@@ -54,7 +54,7 @@ export default function RoseMapGround({ lat, lng }: { lat: number; lng: number }
   useEffect(() => {
     if (themeRef.current === theme) return;
     themeRef.current = theme;
-    mapRef.current?.setStyle(standardStyle({ ground: "map", globe: false }, theme), { diff: false });
+    mapRef.current?.setStyle(standardStyle({ ground: "map", globe: false, depths: false }, theme), { diff: false });
   }, [theme]);
 
   // The map sits in its own positioned wrapper: maplibre-gl.css sets

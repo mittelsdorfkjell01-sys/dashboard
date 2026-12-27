@@ -279,7 +279,8 @@ test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe",
   const ground = page.getByRole("group", { name: "Ebenen" });
   // Since 2026-12-26 the grounds are three tiles side by side, name beneath.
   const grounds = ground.getByRole("radiogroup", { name: "Grundkarte" });
-  await expect(grounds.getByRole("radio")).toHaveText(["Gelände", "Karte", "Satellit"]);
+  // Meeresboden (2026-12-26) the fourth, for Europe.
+  await expect(grounds.getByRole("radio")).toHaveText(["Gelände", "Karte", "Satellit", "Meeresboden"]);
   await expect(grounds.getByRole("radio", { name: "Gelände" })).toHaveAttribute("aria-checked", "true");
   const tiles = await grounds.getByRole("radio").evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
   expect(new Set(tiles.map(Math.round)).size).toBe(1);
@@ -298,6 +299,16 @@ test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe",
   await expect(sources).toHaveAttribute("aria-expanded", "true");
   await expect(ground).toContainText("Esri");
   await expect(ground).toContainText("OpenStreetMap");
+  // Meeresboden brings the water depths along; they can be switched off there.
+  const depths = page.getByRole("checkbox", { name: "Wassertiefen" });
+  await expect(depths).not.toBeChecked();
+  await grounds.getByRole("radio", { name: "Meeresboden" }).click();
+  await expect(main).toHaveClass(/is-ground-seafloor/);
+  await expect(depths).toBeChecked();
+  await expect(ground).toContainText("EMODnet");
+  await depths.uncheck({ force: true });
+  await expect(main).toHaveClass(/is-ground-seafloor/);
+  await grounds.getByRole("radio", { name: "Satellit" }).click();
   await page.getByRole("checkbox", { name: "Globus" }).check({ force: true });
   await expect(main).toHaveClass(/is-globe/);
   await expect.poll(() => page.evaluate(() => Number(new URL(location.href).searchParams.get("z")))).toBeLessThan(4);
@@ -609,13 +620,14 @@ test("Ebenen offers Höhenlinien in Gelände and shows real ground crops", async
   await expect(contours).toBeChecked();
   await page.locator("label[for=swd-pm-layer-contours]").click();
   await expect(contours).not.toBeChecked();
-  // Each tile is a crop of its own ground, all three from one coast.
+  // Each tile is a crop of its own ground, the first three from one coast;
+  // Meeresboden (Europe only) always shows Crozon.
   const thumbs = page.locator(".swd-island-ground .swd-island-thumb img");
-  await expect(thumbs).toHaveCount(3);
+  await expect(thumbs).toHaveCount(4);
   const sources = await thumbs.evaluateAll((images) => images.map((image) => (image as HTMLImageElement).getAttribute("src")));
   const coast = sources[0]!.match(/\/map-grounds\/(\w+)-terrain\.webp$/)?.[1];
   expect(coast).toBeTruthy();
-  expect(sources).toEqual([`/map-grounds/${coast}-terrain.webp`, `/map-grounds/${coast}-map.webp`, `/map-grounds/${coast}-satellite.webp`]);
+  expect(sources).toEqual([`/map-grounds/${coast}-terrain.webp`, `/map-grounds/${coast}-map.webp`, `/map-grounds/${coast}-satellite.webp`, "/map-grounds/crozon-seafloor.webp"]);
   await expect.poll(() => thumbs.evaluateAll((images) => images.every((image) => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
   // Rows are lower instead of the field growing.
   const row = await page.locator("label[for=swd-pm-layer-contours]").boundingBox();
