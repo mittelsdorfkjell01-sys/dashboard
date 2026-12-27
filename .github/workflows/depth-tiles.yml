@@ -38,9 +38,11 @@ jobs:
 
       - name: Install the build tools
         run: |
-          pip install "$(grep -E '^numpy==' requirements.txt)" "$(grep -E '^scipy==' requirements.txt)" \
-            "$(grep -E '^pillow==' requirements.txt)" "$(grep -E '^rasterio==' requirements.txt)" \
-            "$(grep -E '^shapely==' requirements.txt)" "$(grep -E '^boto3==' requirements.txt)" \
+          # requirements.txt carries comments after the pins: keep the pin only.
+          grep -iE '^(numpy|scipy|pillow|rasterio|shapely|boto3)==' requirements.txt \
+            | sed -E 's/[[:space:]]*#.*$//' > "$RUNNER_TEMP/depth-requirements.txt"
+          cat "$RUNNER_TEMP/depth-requirements.txt"
+          pip install -r "$RUNNER_TEMP/depth-requirements.txt" \
             contourpy==1.4.0 mapbox-vector-tile==2.2.0 pmtiles==3.8.2
 
       - name: Check the version name
