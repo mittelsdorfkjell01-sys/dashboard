@@ -152,8 +152,15 @@ window.addEventListener("vite:preloadError", (event) => {
   // Vite otherwise rethrows the rejected lazy import after this listener,
   // briefly rendering RouteError even though the reload already started.
   event.preventDefault();
-  sessionStorage.setItem(key, String(now));
-  window.location.reload();
+  // WebKit aborts the chunk as the next navigation starts, before
+  // beforeunload or pagehide (2026-12-27, e2e help-page flake 4 in 30): a
+  // reload at once cancelled that navigation. Wait a moment; a page that is
+  // being left is gone by then, a stale one still reloads.
+  window.setTimeout(() => {
+    if (leavingPage) return;
+    sessionStorage.setItem(key, String(now));
+    window.location.reload();
+  }, 1000);
 });
 
 // The admin back office is code-split behind a build flag: the public build
