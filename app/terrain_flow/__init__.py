@@ -11,7 +11,8 @@ Test phase (user decision 2026-12-26): ONLY the map animation uses these
 tiles. No forecast number — spot, Daten page, a tapped point — is changed.
 """
 
-VERSION = "tf1"
+#: tf2 (2026-12-27): lee "Schlingern", offshore shore strip, sea bit in B.
+VERSION = "tf2"
 #: Web-mercator zoom of the response tiles (256 px): ~195 m per pixel at 50°N.
 ZOOM = 9
 TILE_SIZE = 256

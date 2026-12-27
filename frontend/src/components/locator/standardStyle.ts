@@ -19,6 +19,8 @@ export type { MapGround, MapView };
 
 const PREFIX: Record<MapGround, string> = { terrain: "terrain", map: "map", satellite: "sat", seafloor: "sea" };
 const GROUNDS = Object.keys(PREFIX) as MapGround[];
+/** The prefix of a ground's layer ids ("terrain:building"). */
+export const groundPrefix = (ground: MapGround) => PREFIX[ground];
 
 /**
  * All three grounds in ONE style (2026-12-12): each ground's layers carry

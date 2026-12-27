@@ -465,6 +465,19 @@ test("right-click and drag tilts and turns Gelände, Karte levels it again", asy
   expect(errors).toEqual([]);
 });
 
+test("Gelände draws 3D houses from zoom 15, Karte takes them away (2026-12-27)", async ({ page }) => {
+  // Hamburg's centre: tagged heights and estimated ones (docs/buildings-3d.md).
+  const errors = await open(page, "mode=wind&lat=53.5503&lon=9.993&z=16");
+  const ground = page.locator(".swd-pm-ground");
+  await expect.poll(async () => Number(await ground.getAttribute("data-houses")), { timeout: 30_000 }).toBeGreaterThan(200);
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Karte", exact: true }).click();
+  await expect(ground).toHaveAttribute("data-houses", "0");
+  await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Gelände", exact: true }).click();
+  await expect.poll(async () => Number(await ground.getAttribute("data-houses")), { timeout: 30_000 }).toBeGreaterThan(200);
+  expect(errors).toEqual([]);
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 393, height: 851 }, hasTouch: true, isMobile: true });
 
