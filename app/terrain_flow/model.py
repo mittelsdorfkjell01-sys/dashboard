@@ -32,7 +32,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import numpy as np
-from scipy.ndimage import gaussian_filter
 
 from app.terrain_flow import SECTOR_WIDTH, SECTORS
 
@@ -59,6 +58,27 @@ WAVE_REACH_M = 15_000.0
 WAVE_RAY_OFFSETS_DEG = (-20.0, -10.0, 0.0, 10.0, 20.0)
 WAVE_FLOOR = 0.3
 
+
+
+def gaussian_smooth(array: np.ndarray, sigma: float) -> np.ndarray:
+    """Separable Gaussian blur, equal to scipy.ndimage.gaussian_filter
+    (mode "reflect", truncate 4). numpy only: the serverless API bundle has
+    no scipy (api/requirements.txt, 250 MB limit)."""
+    radius = int(4.0 * sigma + 0.5)
+    offsets = np.arange(-radius, radius + 1, dtype=np.float64)
+    kernel = np.exp(-0.5 * (offsets / sigma) ** 2)
+    kernel /= kernel.sum()
+    out = np.asarray(array, dtype=np.float64)
+    for axis in (0, 1):
+        pad = [(0, 0), (0, 0)]
+        pad[axis] = (radius, radius)
+        padded = np.pad(out, pad, mode="symmetric")
+        length = out.shape[axis]
+        acc = np.zeros_like(out)
+        for index, weight in enumerate(kernel):
+            acc += weight * (padded[index:index + length, :] if axis == 0 else padded[:, index:index + length])
+        out = acc
+    return out
 
 def sector_bearing(index: int) -> float:
     return (index % SECTORS) * SECTOR_WIDTH
@@ -219,7 +239,7 @@ def terrain_response(elevation_m: np.ndarray, mpp: float, *, crop: tuple[slice, 
     every side (one neighbour tile at zoom 9 is ~50 km).
     """
     ground = np.maximum(elevation_m.astype(np.float32), 0.0)  # the sea surface is flat
-    smooth = gaussian_filter(ground, SMOOTH_PX) if SMOOTH_PX > 0 else ground
+    smooth = gaussian_smooth(ground, SMOOTH_PX) if SMOOTH_PX > 0 else ground
     water = elevation_m <= 0.0
     basis = flow_basis(smooth, mpp)
     region = crop or (slice(None), slice(None))

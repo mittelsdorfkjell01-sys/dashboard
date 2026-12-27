@@ -1,0 +1,175 @@
+import { describe, expect, it } from "vitest";
+import { DEPTH_EDGES, groundParts, setDepths, stepsExpression, tiefseeSteps, withGround, type MapGround } from "../mapLook";
+import { cropUp, decodeTerrarium, encodeTerrarium, mergeSeaLand } from "../seafloorProtocol";
+import { hasSeafloor } from "../mapTileSources";
+import { groundStyle } from "../../public-map/mapStyle";
+import { setGround, standardStyle } from "../../components/locator/standardStyle";
+
+// Ocean X-Ray & Coastal Depth (2026-12-26): Meeresboden and Wassertiefen.
+
+/** Evaluates a linear `interpolate` over ["elevation"] with string colours: the colour at or just above `h`. */
+function colourAt(expression: unknown[], h: number): string {
+  const stops = expression.slice(3) as (number | string)[];
+  let colour = stops[1] as string;
+  for (let i = 0; i < stops.length; i += 2) if ((stops[i] as number) <= h) colour = stops[i + 1] as string;
+  return colour;
+}
+
+describe("depth steps", () => {
+  const colours = Array.from({ length: DEPTH_EDGES.length + 1 }, (_, i) => `#0000${i.toString(16).padStart(2, "0")}`);
+  const expression = stepsExpression(colours) as unknown[];
+
+  it("gives each band between two edges one colour", () => {
+    expect(colourAt(expression, -1)).toBe(colours[0]);
+    expect(colourAt(expression, -3)).toBe(colours[1]);
+    expect(colourAt(expression, -15)).toBe(colours[3]);
+    expect(colourAt(expression, -150)).toBe(colours[6]);
+    expect(colourAt(expression, -4000)).toBe(colours[10]);
+  });
+
+  it("keeps land and the coast line itself clear (no light rim)", () => {
+    expect(colourAt(expression, 0)).toBe("rgba(0,0,0,0)");
+    expect(colourAt(expression, 120)).toBe("rgba(0,0,0,0)");
+  });
+
+  it("has stops in rising order, as MapLibre needs", () => {
+    const inputs = (expression.slice(3) as (number | string)[]).filter((_, i) => i % 2 === 0) as number[];
+    for (let i = 1; i < inputs.length; i++) expect(inputs[i]).toBeGreaterThan(inputs[i - 1]);
+  });
+
+  it("darkens the Tiefsee bands with depth", () => {
+    const luminance = (c: string) => [1, 3, 5].reduce((sum, i) => sum + parseInt(c.slice(i, i + 2), 16), 0);
+    const steps = tiefseeSteps();
+    expect(steps).toHaveLength(DEPTH_EDGES.length + 1);
+    for (let i = 1; i < steps.length; i++) expect(luminance(steps[i])).toBeLessThanOrEqual(luminance(steps[i - 1]));
+  });
+});
+
+describe("terrarium heights", () => {
+  it("round-trips heights to a centimetre", () => {
+    const heights = Float32Array.from([-5432.1, -12.34, -0.4, 0, 3.75, 2962]);
+    const back = decodeTerrarium(encodeTerrarium(heights));
+    heights.forEach((h, i) => expect(Math.abs(back[i] - h)).toBeLessThan(0.01));
+  });
+
+  it("scales a coarser tile's quarter up smoothly", () => {
+    // A 4×4 ramp; the lower right quarter, doubled.
+    const size = 4;
+    const parent = Float32Array.from({ length: 16 }, (_, i) => (i % size) * -10);
+    const child = cropUp(parent, size, 1, 1, 1);
+    expect(child).toHaveLength(16);
+    // Every row the same ramp, rising monotonically, inside the quarter's range.
+    for (let i = 1; i < size; i++) expect(child[i]).toBeLessThanOrEqual(child[i - 1]);
+    expect(Math.max(...child)).toBeLessThanOrEqual(-10);
+    expect(Math.min(...child)).toBeGreaterThanOrEqual(-30);
+  });
+
+  it("takes the sea from the depths and the land from the relief", () => {
+    const sea = Float32Array.from([-20, -20, -20, 1]);
+    const land = Float32Array.from([0, 35, -4, 12]);
+    expect([...mergeSeaLand(sea, land, 4)]).toEqual([-20, 35, -20, 12]);
+    // A polder (land below sea level, no sea there): land at 0 m, never water.
+    expect([...mergeSeaLand(Float32Array.from([0]), Float32Array.from([-5]), 1)]).toEqual([0]);
+    expect([...mergeSeaLand(null, Float32Array.from([-5]), 1)]).toEqual([0]);
+    expect([...mergeSeaLand(null, null, 2)]).toEqual([0, 0]);
+  });
+});
+
+describe("Meeresboden and Wassertiefen in the styles", () => {
+  it("brings the depths along when Meeresboden is chosen, and keeps them switchable", () => {
+    expect(withGround({ ground: "terrain", globe: false, depths: false }, "seafloor").depths).toBe(true);
+    expect(withGround({ ground: "seafloor", globe: false, depths: false }, "map").depths).toBe(false);
+  });
+
+  it.each<MapGround>(["terrain", "map", "satellite", "seafloor"])("%s carries the depth layers, shown only with the depths on", (ground) => {
+    const visible = (depths: boolean) => groundParts(ground, "light", depths).layers.concat(groundParts(ground, "light", depths).names)
+      .filter((layer) => layer.layout?.visibility !== "none").map((layer) => layer.id);
+    expect(visible(true)).toContain("depth-line");
+    expect(visible(true)).toContain("depth-name");
+    expect(visible(false)).not.toContain("depth-line");
+  });
+
+  it("puts the seafloor's colours under its relief and the 10 % water, the lines above", () => {
+    const ids = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.map((layer) => layer.id);
+    expect(ids.indexOf("water-under")).toBeLessThan(ids.indexOf("seafloor-steps"));
+    expect(ids.indexOf("seafloor-steps")).toBeLessThan(ids.indexOf("seafloor-relief"));
+    expect(ids.indexOf("seafloor-relief")).toBeLessThan(ids.indexOf("water-tint"));
+    expect(ids.indexOf("water-tint")).toBeLessThan(ids.indexOf("depth-line"));
+    const tint = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.find((layer) => layer.id === "water-tint");
+    expect((tint as { paint: Record<string, unknown> }).paint["fill-opacity"]).toBe(0.1);
+  });
+
+  it("smooths the seafloor when the depths are off", () => {
+    const layers = groundStyle({ ground: "seafloor", globe: false, depths: false }).layers;
+    const shown = (id: string) => layers.find((layer) => layer.id === id)?.layout?.visibility !== "none";
+    expect(shown("seafloor-smooth")).toBe(true);
+    expect(shown("seafloor-steps")).toBe(false);
+  });
+
+  it("stands the tilted seafloor on its own heights, the water mask on the surface", () => {
+    const style = groundStyle({ ground: "seafloor", globe: false, depths: true });
+    expect((style.sources.terrain as { tiles: string[] }).tiles[0]).toMatch(/^seafloor:/);
+    expect((groundStyle({ ground: "terrain", globe: false, depths: true }).sources.terrain as { tiles: string[] }).tiles[0]).toMatch(/mapterhorn/);
+  });
+
+  it("flips the depth layers without a new style", () => {
+    const style = groundStyle({ ground: "map", globe: false, depths: false });
+    const visibility = new Map<string, unknown>();
+    setDepths({ getStyle: () => style, setLayoutProperty: (id, _name, value) => visibility.set(id, value) }, true);
+    expect(visibility.get("depth-steps")).toBe("visible");
+    expect(visibility.has("water")).toBe(false);
+  });
+
+  it("on Spot-Info shows a ground's depth layers only with that ground and the depths on", () => {
+    const style = standardStyle({ ground: "map", globe: false, depths: false });
+    const visibility = new Map<string, unknown>();
+    setGround({ getStyle: () => style, setLayoutProperty: (id, _name, value) => visibility.set(id, value) }, "seafloor", true);
+    expect(visibility.get("sea:seafloor-steps")).toBe("visible");
+    expect(visibility.get("sea:seafloor-smooth")).toBe("none");
+    expect(visibility.get("map:depth-line")).toBe("none");
+  });
+
+  it("knows where the data is (Europe only)", () => {
+    expect(hasSeafloor(-9.07, 39.6)).toBe(true); // Nazaré
+    expect(hasSeafloor(11.1, 54.45)).toBe(true); // Fehmarn
+    expect(hasSeafloor(-70.0, 19.0)).toBe(false); // Cabarete
+  });
+});
+
+describe("weather on the water surface", () => {
+  // A stand-in for the map: project() reads the elevation from `terrain` like MapLibre does.
+  function fakeMap(height: number) {
+    const terrain = {
+      exaggeration: 2,
+      getElevationForLngLat: () => height,
+      getElevationForLngLatZoom: () => height,
+      getMinTileElevationForLngLatZoom: () => height,
+    };
+    const map = {
+      terrain,
+      project(this: { terrain: typeof terrain | null }) { return { x: 0, y: this.terrain ? this.terrain.getElevationForLngLat() : 0 }; },
+      queryTerrainElevation(this: { terrain: typeof terrain | null }) { return this.terrain ? this.terrain.getElevationForLngLat() : null; },
+    };
+    return map;
+  }
+
+  it("places the weather at 0 m over the seafloor, on the ground over land", async () => {
+    const { keepWeatherOnSurface } = await import("../../public-map/mapStyle");
+    const sea = fakeMap(-80);
+    keepWeatherOnSurface(sea as never);
+    expect(sea.project().y).toBe(0);
+    expect(sea.queryTerrainElevation()).toBe(0);
+    // The map's own terrain is untouched afterwards.
+    expect(sea.terrain.getElevationForLngLat()).toBe(-80);
+    const land = fakeMap(240);
+    keepWeatherOnSurface(land as never);
+    expect(land.project().y).toBe(240);
+  });
+
+  it("lets the far plane reach the deepest seafloor", async () => {
+    const { reachDeepest } = await import("../../public-map/mapStyle");
+    const map = fakeMap(-10);
+    reachDeepest(map as never);
+    expect(map.terrain.getMinTileElevationForLngLatZoom()).toBeLessThanOrEqual(-6000 * 2);
+  });
+});

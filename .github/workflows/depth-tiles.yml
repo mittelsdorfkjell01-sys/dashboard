@@ -1,0 +1,60 @@
+name: Depth tiles
+
+# Builds the seafloor and depth-line tiles for Europe from EMODnet Bathymetry
+# (CC BY 4.0) and Mapterhorn, and uploads them to R2 under depth/<version>/
+# (docs/ocean-depth.md). Run by hand; the data changes rarely.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Folder in the bucket, e.g. v1. Never reuse one that the site already reads."
+        required: true
+        default: v1
+      bbox:
+        description: "west south east north; empty = all of Europe"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      FORECAST_R2_BUCKET: ${{ vars.FORECAST_R2_BUCKET }}
+      FORECAST_R2_ENDPOINT: ${{ vars.FORECAST_R2_ENDPOINT }}
+      FORECAST_R2_ACCESS_KEY_ID: ${{ secrets.FORECAST_R2_ACCESS_KEY_ID }}
+      FORECAST_R2_SECRET_ACCESS_KEY: ${{ secrets.FORECAST_R2_SECRET_ACCESS_KEY }}
+      VERSION: ${{ inputs.version }}
+      BBOX: ${{ inputs.bbox }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+
+      - name: Install the build tools
+        run: |
+          pip install "$(grep -E '^numpy==' requirements.txt)" "$(grep -E '^scipy==' requirements.txt)" \
+            "$(grep -E '^pillow==' requirements.txt)" "$(grep -E '^rasterio==' requirements.txt)" \
+            "$(grep -E '^shapely==' requirements.txt)" "$(grep -E '^boto3==' requirements.txt)" \
+            contourpy==1.4.0 mapbox-vector-tile==2.2.0 pmtiles==3.8.2
+
+      - name: Check the version name
+        run: |
+          [[ "$VERSION" =~ ^v[0-9]+$ ]] || { echo "version must look like v1"; exit 1; }
+
+      - name: Build the tiles
+        run: |
+          if [ -n "$BBOX" ]; then
+            python -W ignore frontend/scripts/build_depth_tiles.py out --bbox $BBOX --workers 32
+          else
+            python -W ignore frontend/scripts/build_depth_tiles.py out --workers 32
+          fi
+          ls -la out
+
+      - name: Upload to R2
+        run: python -m scripts.depth_tiles_upload out "$VERSION"

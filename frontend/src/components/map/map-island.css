@@ -164,8 +164,12 @@
 .swd-island-thumb[data-ground="terrain"] { background: radial-gradient(ellipse 60% 38% at 32% 34%, transparent 0 46%, #BDB49E 47% 52%, transparent 53%), radial-gradient(ellipse 70% 50% at 30% 32%, #C3DFB8 0 40%, transparent 41%), linear-gradient(135deg, #EEF0E6 0 56%, #9DD0F5 56% 100%); }
 .swd-island-thumb[data-ground="map"] { background: linear-gradient(45deg, transparent 0 44%, #FAD46B 44% 50%, transparent 50%), linear-gradient(135deg, #F6F4F1 0 56%, #9DD0F5 56% 100%); }
 .swd-island-thumb[data-ground="satellite"] { background: radial-gradient(circle at 30% 30%, #6E7F52 0 22%, transparent 23%), linear-gradient(135deg, #4C5B3A 0 45%, #D8CDB0 45% 58%, #1E4E6A 58% 100%); }
-/* The grounds as three tiles side by side, name beneath (2026-12-26). */
-.swd-island-grounds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 4px 0 2px; }
+/* Meeresboden (2026-12-26): turquoise shallows falling to the deep, a depth line across. */
+.swd-island-thumb[data-ground="seafloor"] { background: radial-gradient(ellipse 80% 55% at 18% 22%, transparent 0 52%, rgb(255 255 255 / 55%) 53% 56%, transparent 57%), linear-gradient(135deg, #EEF0E6 0 22%, #93D9CF 22% 34%, #3FB3BE 34% 48%, #1774A0 48% 66%, #0D3A62 66% 84%, #06172C 84% 100%); }
+/* The grounds as tiles side by side, name beneath (2026-12-26; four since Meeresboden). */
+.swd-island-grounds { display: grid; grid-template-columns: repeat(var(--grounds, 3), minmax(0, 1fr)); gap: 8px; padding: 4px 0 2px; }
+.swd-island-ground[aria-disabled="true"] { cursor: not-allowed; opacity: .4; }
+.swd-island-switch[aria-disabled="true"] { cursor: not-allowed; opacity: .4; }
 .swd-island-ground {
   display: flex;
   flex-direction: column;
@@ -175,7 +179,8 @@
   padding: 0;
   border: 0;
   background: transparent;
-  color: #FFFFFF;
+  /* The island's ink: white on the dark field, dark on the light one of the weather map. */
+  color: var(--island-fg);
   font: inherit;
   cursor: pointer;
 }
@@ -188,12 +193,12 @@
 }
 .swd-island-ground .swd-island-thumb { overflow: hidden; }
 .swd-island-thumb > img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.swd-island-ground[aria-checked="true"] .swd-island-thumb { box-shadow: 0 0 0 2px #FFFFFF; }
+.swd-island-ground[aria-checked="true"] .swd-island-thumb { box-shadow: 0 0 0 2px var(--island-fg); }
 .swd-island-ground:focus-visible { outline: none; }
-.swd-island-ground:focus-visible .swd-island-thumb { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgb(255 255 255 / 40%); }
+.swd-island-ground:focus-visible .swd-island-thumb { box-shadow: 0 0 0 2px var(--island-fg), 0 0 0 4px var(--island-sep); }
 .swd-island-ground-label { max-width: 100%; overflow: hidden; font-size: 12px; line-height: 16px; text-overflow: ellipsis; white-space: nowrap; opacity: .75; }
 .swd-island-ground[aria-checked="true"] .swd-island-ground-label { font-weight: 600; opacity: 1; }
-.swd-island-divider { height: 1px; margin: 6px 0; flex: none; background: rgb(255 255 255 / 16%); }
+.swd-island-divider { height: 1px; margin: 6px 0; flex: none; background: var(--island-sep); }
 .swd-island-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; cursor: pointer; }
 .swd-island-switch input:focus-visible + span { outline: 2px solid #FFFFFF; outline-offset: 2px; }
 

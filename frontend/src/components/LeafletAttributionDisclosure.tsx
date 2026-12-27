@@ -15,10 +15,13 @@ export default function LeafletAttributionDisclosure({
   tone = "light",
   className = "",
   heights = false,
+  bathymetry = false,
 }: {
   source: AttributionSource;
   /** The map shades terrain (Mapterhorn) and sea depth (Mapzen terrain tiles). */
   heights?: boolean;
+  /** The map draws EMODnet's water depths (Meeresboden, Wassertiefen; 2026-12-26). */
+  bathymetry?: boolean;
   tone?: "light" | "overlay";
   /** Extra class on the outer dock — lets a map move the glyph out of the way
    *  of its own bottom furniture (the wind map's forecast sheet). */
@@ -97,6 +100,15 @@ export default function LeafletAttributionDisclosure({
               <a className="underline underline-offset-2" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">
                 {"Mapzen Terrain Tiles"}
               </a>
+            </>
+          )}
+          {bathymetry && (
+            <>
+              {t("ui.waterDepths")}
+              <a className="underline underline-offset-2" href="https://emodnet.ec.europa.eu/en/bathymetry" target="_blank" rel="noreferrer">
+                {"EMODnet Bathymetry Consortium"}
+              </a>
+              {" (CC BY 4.0)"}
             </>
           )}
         </aside>

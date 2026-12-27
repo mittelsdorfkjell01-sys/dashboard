@@ -5,8 +5,8 @@ import { standardStyle } from "../../components/locator/standardStyle";
 // The floor (2026-12-21): sea and deep water resident from the start, under
 // the tiles' exact water and depth, so zooming out never waits for them.
 describe.each([
-  ["/map", (theme: "light" | "dark") => groundStyle({ ground: "terrain", globe: false }, theme), ""],
-  ["Spot-Info", (theme: "light" | "dark") => standardStyle({ ground: "terrain", globe: false }, theme), "terrain:"],
+  ["/map", (theme: "light" | "dark") => groundStyle({ ground: "terrain", globe: false, depths: false }, theme), ""],
+  ["Spot-Info", (theme: "light" | "dark") => standardStyle({ ground: "terrain", globe: false, depths: false }, theme), "terrain:"],
 ] as const)("floor on %s", (_name, style, prefix) => {
   const at = (theme: "light" | "dark", id: string) => style(theme).layers.map((layer) => layer.id).indexOf(`${prefix}${id}`);
   const depthId = "depth";
@@ -49,12 +49,12 @@ describe.each([
 });
 
 it("keeps the imagery ground of /map without a floor", () => {
-  const ids = groundStyle({ ground: "satellite", globe: false }).layers.map((layer) => layer.id);
+  const ids = groundStyle({ ground: "satellite", globe: false, depths: false }).layers.map((layer) => layer.id);
   expect(ids).not.toContain("floor-sea");
 });
 
 it("draws no depth on the flat Karte, but keeps the resident sea", () => {
-  const ids = groundStyle({ ground: "map", globe: false }).layers.map((layer) => layer.id);
+  const ids = groundStyle({ ground: "map", globe: false, depths: false }).layers.map((layer) => layer.id);
   expect(ids).toContain("floor-sea");
   expect(ids).not.toContain("floor-depth");
   expect(ids).not.toContain("depth");
