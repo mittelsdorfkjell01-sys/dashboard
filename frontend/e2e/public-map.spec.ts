@@ -524,6 +524,41 @@ test("a tapped spot is zoomed onto in a straight line", async ({ page }) => {
   expect(back).toBeLessThan(2);
 });
 
+// Variante C (2026-12-27): switching the ground keeps a still of the old
+// map until the new one's tiles are in, the chosen tile pulses meanwhile,
+// then the new ground grows out of it and the still goes.
+test("switching the ground bridges the load with a still that opens from the chosen tile", async ({ page }) => {
+  const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
+  // A slow network: every satellite picture takes a second.
+  await page.route(/server\.arcgisonline\.com\/.*\/tile\//, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1_000));
+    await route.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64") });
+  });
+  await page.waitForTimeout(800);
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Satellit" }).click();
+  const still = page.locator(".swd-pm .swd-ground-swap");
+  await expect(still).toHaveCount(1);
+  // The still holds the old picture, not an empty canvas.
+  const painted = await still.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
+    const data = canvas.getContext("2d")!.getImageData(0, 0, canvas.width, canvas.height).data;
+    let opaque = 0;
+    for (let i = 3; i < data.length; i += 4 * 97) if (data[i] > 0) opaque += 1;
+    return opaque;
+  });
+  expect(painted).toBeGreaterThan(100);
+  await expect(page.locator('.swd-island-ground[aria-checked="true"] .swd-island-thumb[data-ground-loading]')).toHaveCount(1);
+  if (SHOTS) for (let n = 0; n < 8; n += 1) { await page.screenshot({ path: `${SHOTS}/swap-${n}.png` }); await page.waitForTimeout(250); }
+  // Once loaded the circle opens and the still is gone — well before the
+  // 8 s a ground that never loads waits; nothing pulses.
+  const waited = Date.now();
+  await expect(still).toHaveCount(0, { timeout: 12_000 });
+  expect(Date.now() - waited).toBeLessThan(7_000);
+  await expect(page.locator("[data-ground-loading]")).toHaveCount(0);
+  await expect(page.locator("main.swd-pm")).toHaveClass(/is-ground-satellite/);
+  expect(errors).toEqual([]);
+});
+
 // 2026-12-27: without a shared camera (the landing's map pill) the map opens
 // over Europe with every spot in view, no longer close in on one coast.
 test("without a camera in the link the map opens over Europe with every spot in view", async ({ page }) => {

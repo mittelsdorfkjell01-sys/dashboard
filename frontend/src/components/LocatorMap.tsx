@@ -23,6 +23,7 @@ import { poiElement } from "./locator/poiElement";
 import { layoutPois, type Box } from "./locator/poiLayout";
 import { createPoiFocus } from "./locator/poiFocus";
 import { zoomStraight } from "../lib/straightZoom";
+import { swapGround } from "../lib/groundSwap";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
@@ -630,9 +631,15 @@ export default function LocatorMap({
     setView(next);
     // A flip of layer visibility and projection: no new style, no reloaded
     // tiles, the camera stays where it is (2026-12-12).
+    // Karte ↔ Luftbild: the old ground stays as a still until the new one's
+    // tiles are in, then it grows out of the chosen button (2026-12-27,
+    // Variante C).
     if (next.ground !== previous.ground) {
-      setGround(map, next.ground);
-      imageryZoomRef.current?.refresh();
+      const chosen = () => rootRef.current?.querySelector('.swd-island-seg[aria-pressed="true"]') ?? null;
+      swapGround(map, () => {
+        setGround(map, next.ground);
+        imageryZoomRef.current?.refresh();
+      }, { origin: chosen, pulse: chosen });
     }
     if (next.globe === previous.globe) {
       // The globe's rim follows the ground (dark around Satellit).

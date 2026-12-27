@@ -42,6 +42,7 @@ import { clusterLeaves, heldMarks, installSpotLayers, showSpotNames, spotMarkAt,
 import { ClusterBloom } from "./clusterBloom";
 import { clusterFocus } from "./clusterFocus";
 import { cameraEase, padInPlace, straightZoomDuration, zoomStraight } from "../lib/straightZoom";
+import { swapGround } from "../lib/groundSwap";
 import { sameTones, spotTones } from "./spotTones";
 import { overviewBounds } from "./overviewBounds";
 import { useLiveTones } from "./useLiveTones";
@@ -805,12 +806,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
 
   // Karte / Luftbild and the globe: the map and its water mask take the new
   // style (the projection lives in it); weather layers, coastline and spots
-  // go back in on its style.load. The globe flies out to the whole earth;
-  // leaving it flies back in to a flat map.
-  const applyView = useCallback((next: GroundView) => {
-    const previous = viewRef.current;
-    setView(next);
-    viewRef.current = next;
+  // go back in on its style.load. The globe keeps the zoom (2026-12-27).
+  const restyle = useCallback((next: GroundView, previous: GroundView) => {
     const { mask } = layersRef.current;
     if (!map) return;
     spotStateRef.current = { ...spotStateRef.current, ink: inkFor(next.ground, themeRef.current) };
@@ -831,6 +828,21 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       map.once("moveend", limitPitch);
     } else limitPitch();
   }, [map]);
+  const applyView = useCallback((next: GroundView) => {
+    const previous = viewRef.current;
+    setView(next);
+    viewRef.current = next;
+    if (!map) return;
+    // The old ground stays as a still until the new one has loaded, then the
+    // new one grows out of the chosen button (2026-12-27, Variante C).
+    const chosen = () => rootRef.current?.querySelector(next.globe !== previous.globe
+      ? "label[for=swd-pm-layer-globe]"
+      : '.swd-island-ground[aria-checked="true"] .swd-island-thumb') ?? null;
+    swapGround(map, () => restyle(next, previous), {
+      origin: () => (chosen()?.getBoundingClientRect().width ? chosen() : rootRef.current?.querySelector(".swd-island-layers") ?? null),
+      pulse: () => (next.ground !== previous.ground ? chosen() : null),
+    });
+  }, [map, restyle]);
 
   // "Karte dunkel" restyles the ground; weather layers and spots go back in
   // on style.load.
