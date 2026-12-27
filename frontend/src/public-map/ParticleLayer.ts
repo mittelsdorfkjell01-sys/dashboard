@@ -1,6 +1,7 @@
 import type { CustomLayerInterface, CustomRenderMethodInput, Map as MapLibreMap } from "maplibre-gl";
 import type { FieldSource } from "../weather-map/FieldSource";
 import { fromBearing, turnAndScale, type TerrainFlowSource } from "../weather-map/terrainFlow";
+import { aroundHouses, type BuildingField, type HouseFlow } from "../lib/buildings/buildingFlow";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
@@ -33,6 +34,12 @@ import { t } from "i18next";
  * loaded, each step turns and scales the model wind the way the hills do, and
  * in a lee the streaks waver and live shorter. Only the animation — never a
  * forecast number. The globe keeps the screen-space trails.
+ *
+ * 2026-12-27 (tf2, docs/terrain-flow.md + docs/buildings-3d.md): over the sea
+ * in a lee the wavering becomes a vortex street ("Insel C Wirbelstraße"):
+ * one travelling, alternating sway shared by neighbouring streaks instead of
+ * each streak's own. Near houses (zoom 15+) the streaks go round them and
+ * slow down in their wake (lib/buildings/buildingFlow.ts).
  * ---------------------------------------------------------------------- */
 
 const AREA_PER_PARTICLE = 520;
@@ -52,6 +59,14 @@ const LIFT_M = 12;
 const LEE_WAVER_DEG = 38;
 const LEE_SPEED_VARIATION = 0.35;
 const LEE_SHORTER_LIFE = 0.45;
+/** Vortex street over the sea: sway (degrees), wavelength along the wind and across (metres), drift speed (m/s). */
+const STREET_SWAY_DEG = 34;
+const STREET_WAVELENGTH_M = 1400;
+const STREET_ACROSS_M = 900;
+const STREET_DRIFT = 0.6;
+const EARTH_M = 40_075_016.686;
+/** A new streak tries this often not to start inside a house. */
+const SEED_TRIES = 4;
 
 interface Particle {
   /** Flattened points (STRIDE floats each), oldest first, newest last. */
@@ -91,6 +106,8 @@ export class ParticleLayer implements CustomLayerInterface {
   private tiles: DecodedFieldTile[] = [];
   private source: FieldSource | null = null;
   private terrain: TerrainFlowSource | null = null;
+  private houses: BuildingField | null = null;
+  private readonly houseFlow: HouseFlow = { u: 0, v: 0, turbulence: 0, inside: false };
   /** World (ground) trails on the flat map, screen trails on the globe. */
   private world = true;
   private projected = new Float64Array(0);
@@ -146,6 +163,9 @@ export class ParticleLayer implements CustomLayerInterface {
   /** Terrain response for the particles, or null for the raw field. */
   setTerrain(terrain: TerrainFlowSource | null) { this.terrain = terrain; }
 
+  /** Houses the streaks flow round (zoom 15+), or null. */
+  setHouses(houses: BuildingField | null) { this.houses = houses; }
+
   setData(source: FieldSource | null, tiles: DecodedFieldTile[]) {
     this.source = source;
     this.tiles = tiles;
@@ -188,7 +208,10 @@ export class ParticleLayer implements CustomLayerInterface {
   private seed(particle: Particle, width: number, height: number, spreadAge = false) {
     const sx = Math.random() * width, sy = Math.random() * height;
     if (this.world) {
-      const at = this.map.unproject([sx, sy]);
+      let at = this.map.unproject([sx, sy]);
+      for (let k = 1; k < SEED_TRIES && this.houses && aroundHouses(this.houses, (at.lng + 180) / 360, mercatorY(at.lat), 1, 0, this.houseFlow).inside; k += 1) {
+        at = this.map.unproject([Math.random() * width, Math.random() * height]);
+      }
       particle.trail = [(at.lng + 180) / 360, mercatorY(at.lat), this.elevation(at.lng, at.lat)];
     } else {
       particle.trail = [sx, sy, 0];
@@ -278,10 +301,32 @@ export class ParticleLayer implements CustomLayerInterface {
             // Two slow sines per particle: wavering, not flicker.
             const t = particle.age + particle.phase;
             const wobble = Math.sin(t * 2.1 + particle.phase) * 0.6 + Math.sin(t * 5.3 + particle.phase * 1.7) * 0.4;
-            turn += wobble * LEE_WAVER_DEG * turbulence;
-            speed *= 1 + Math.sin(t * 3.7 + particle.phase * 0.5) * LEE_SPEED_VARIATION * turbulence;
+            // Over the sea the sway is the place's, not the streak's: a vortex street.
+            const sea = world ? flow.sea : 0;
+            let street = 0;
+            if (sea > 0) {
+              const metres = EARTH_M * Math.cos((latitude * Math.PI) / 180);
+              const length = Math.hypot(u, v) || 1;
+              const east = hx * metres, north = -hy * metres;
+              const along = (east * u + north * v) / length, across = (-east * v + north * u) / length;
+              const phase = (2 * Math.PI * (along - now * 0.001 * STREET_DRIFT * length)) / STREET_WAVELENGTH_M;
+              street = Math.sin(phase) * Math.cos((2 * Math.PI * across) / STREET_ACROSS_M) * STREET_SWAY_DEG;
+            }
+            turn += ((1 - sea) * wobble * LEE_WAVER_DEG + street) * turbulence;
+            speed *= 1 + Math.sin(t * 3.7 + particle.phase * 0.5) * LEE_SPEED_VARIATION * turbulence * (1 - 0.5 * sea);
           }
           [u, v] = turnAndScale(u, v, turn, speed);
+        }
+        const houses = world ? this.houses : null;
+        if (houses) {
+          const flow = aroundHouses(houses, hx, hy, u, v, this.houseFlow);
+          if (flow.inside) { this.seed(particle, width, height); continue; }
+          if (flow.turbulence > 0) {
+            const t = particle.age + particle.phase;
+            const wobble = Math.sin(t * 2.9 + particle.phase) * 0.6 + Math.sin(t * 6.1 + particle.phase * 1.3) * 0.4;
+            [u, v] = turnAndScale(flow.u, flow.v, wobble * LEE_WAVER_DEG * flow.turbulence, 1);
+          } else { u = flow.u; v = flow.v; }
+          turbulence = Math.max(turbulence, flow.turbulence);
         }
         const step = pxPerMs * mercatorStretch(latitude, centreLatitude) * dt;
         if (world) {

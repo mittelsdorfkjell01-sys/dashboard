@@ -32,6 +32,7 @@ import { setDepths, withGround } from "../lib/mapLook";
 import { hasSeafloor } from "../lib/mapTileSources";
 import { seafloorDepthAt } from "../lib/seafloorProtocol";
 import { TerrainFlowSource, terrainFlowBaseUrl } from "../weather-map/terrainFlow";
+import { attachHouses, type Houses3D } from "../lib/buildings/houses3d";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
 import { setMapTheme, useMapTheme, type MapTheme } from "../lib/mapTheme";
@@ -801,6 +802,20 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }, [map]);
 
 
+  // 3D houses in Gelände and Meeresboden from zoom 15, and the streaks
+  // flowing round them (2026-12-27, docs/buildings-3d.md). Not inside a page.
+  const housesRef = useRef<Houses3D | null>(null);
+  useEffect(() => {
+    if (!map || embeddedRef.current) return;
+    const houses = attachHouses(map, {
+      wanted: () => groundTilts(viewRef.current),
+      onField: (field) => { layersRef.current.particles?.setHouses(field); map.triggerRepaint(); },
+      onHouses: (count) => { if (groundRef.current) groundRef.current.dataset.houses = String(count); },
+    });
+    housesRef.current = houses;
+    return () => { houses.remove(); housesRef.current = null; layersRef.current.particles?.setHouses(null); };
+  }, [map]);
+
   // Satellit zooms only as deep as Esri has pictures where the map looks.
   const imageryZoomRef = useRef<ImageryZoom | null>(null);
   useEffect(() => {
@@ -825,6 +840,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     map.setStyle(groundStyle(next, themeRef.current), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     imageryZoomRef.current?.refresh();
+    housesRef.current?.refresh();
     // Karte, Satellit and the globe stay flat and north-up: a tilted or
     // turned view levels out under the still of the old ground, so the new
     // one wipes in already flat (2026-12-27).

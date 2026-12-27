@@ -9,16 +9,19 @@ import pytest
 from fastapi.testclient import TestClient
 from PIL import Image
 
-from app.terrain_flow import SECTORS, TILE_SIZE, ZOOM
+from app.terrain_flow import SECTORS, TILE_SIZE, VERSION, ZOOM
 from app.terrain_flow.dem import TerrariumDem, decode_terrarium
 from app.terrain_flow.model import (
     LEE_MAX_REDUCTION,
+    SHORE_REDUCTION,
     SPEED_MAX,
     SPEED_MIN,
     TURN_MAX_DEG,
     WAVE_FLOOR,
     flow_basis,
+    lee_shelter,
     linear_flow,
+    shore_strip,
     terrain_response,
 )
 from app.terrain_flow.tiles import NEUTRAL_WIND_PNG, compute_tile, encode_waves, encode_wind, in_europe
@@ -50,6 +53,52 @@ def test_hill_speeds_up_on_the_crest_and_shelters_its_lee():
     # Wind from the east: the lee moves to the west side.
     east = terrain_response(hill(), MPP)[EAST]
     assert east.speed[C, C - 8] == pytest.approx(lee, abs=0.02)
+
+
+def ridge(height=150.0, drop_px=1):
+    """A north–south ridge at column C: a steep east (lee) face for wind from the west."""
+    y, x = np.mgrid[0:N, 0:N]
+    west_side = np.clip((x - (C - 30)) / 30, 0, 1) * height
+    return np.where(x <= C, west_side, np.clip(height - (x - C) * height / drop_px, 0, height)).astype(np.float32)
+
+
+def test_lee_schlingern_curve_behind_a_steep_ridge():
+    """Lee "B Schlingern" (2026-12-27): 45 % loss right behind the crest,
+    ~20 % at 20 heights, gone from 30; turbulence 1 → 0.5 at 10 → 0 at 30."""
+    height = ridge(600.0)
+    loss, turbulence = lee_shelter(height, MPP, 270)
+    h_px = 600.0 / MPP  # obstacle height in pixels
+    at = lambda n: C + int(round(n * h_px))  # noqa: E731
+    assert loss[C, at(2)] == pytest.approx(LEE_MAX_REDUCTION, abs=0.02)
+    assert turbulence[C, at(2)] == pytest.approx(1.0, abs=0.05)
+    assert loss[C, at(15)] == pytest.approx(0.265, abs=0.04)
+    assert 0.1 < loss[C, at(20)] < 0.3
+    assert turbulence[C, at(10)] == pytest.approx(0.5, abs=0.08)
+    assert loss[C, at(31)] == 0.0 and turbulence[C, at(31)] == 0.0
+    # Upwind of the ridge: nothing.
+    assert loss[C, C - 40] == 0.0
+
+
+def test_gentle_slope_makes_no_lee():
+    """A long, even 4 % slope down the wind does not separate the flow."""
+    y, x = np.mgrid[0:N, 0:N]
+    slope = np.clip((N - x) * MPP * 0.04, 0, None).astype(np.float32)
+    loss, turbulence = lee_shelter(slope, MPP, 270)
+    assert loss[C, C] == 0.0 and turbulence[C, C] == 0.0
+
+
+def test_offshore_wind_is_slower_and_gustier_near_the_shore():
+    """Ablandig "A Tempo": land west, sea east, wind from the west."""
+    y, x = np.mgrid[0:N, 0:N]
+    water = x > C
+    loss, turbulence = shore_strip(water, MPP, 270)
+    assert loss[C, C + 1] == pytest.approx(SHORE_REDUCTION * np.exp(-MPP / 400), abs=0.01)
+    assert loss[C, C + 1] > loss[C, C + 3] > loss[C, C + 6] >= 0
+    assert loss[C, C + 30] == 0.0 and loss[C, C - 5] == 0.0  # open sea, land
+    assert turbulence[C, C + 1] > 0.3
+    # Onshore wind (from the east): no strip on the water.
+    onshore, _ = shore_strip(water, MPP, 90)
+    assert not onshore.any()
 
 
 def test_flow_turns_around_the_hill_and_back():
@@ -101,7 +150,11 @@ def test_encoding_round_trips_and_neutral_is_exact():
     assert tuple(rgb[0]) == (128, 128, 0)
     assert speed == pytest.approx([1.0, 0.5, 1.3], abs=0.003)
     assert turn == pytest.approx([0.0, -40.0, 12.0], abs=0.2)
-    assert rgb[1, 2] == 255
+    assert rgb[1, 2] == 127
+    # The sea bit (tf2) only where something moves.
+    sea = encode_wind(np.array([1.0, 0.8]), np.array([0.0, 0.0]), np.array([0.0, 0.5]), np.array([True, True]))
+    assert tuple(sea[0]) == (128, 128, 0)
+    assert sea[1, 2] == 128 + 64
     assert list(encode_waves(np.array([1.0, 0.3]))) == [255, 76]
 
 
@@ -144,7 +197,7 @@ def test_api_is_off_by_default_and_serves_tiles_when_on(tmp_path, monkeypatch):
     from app.main import app
 
     client = TestClient(app)
-    url = f"/terrain-flow/tf1/wind/{WEST}/{ZOOM}/270/180.png"
+    url = f"/terrain-flow/{VERSION}/wind/{WEST}/{ZOOM}/270/180.png"
     assert in_europe(ZOOM, 270, 180)
     assert client.get(url).status_code == 404
 
@@ -158,9 +211,9 @@ def test_api_is_off_by_default_and_serves_tiles_when_on(tmp_path, monkeypatch):
         assert response.status_code == 200
         assert response.headers["content-type"] == "image/png"
         assert "immutable" in response.headers["cache-control"]
-        assert client.get(f"/terrain-flow/tf1/wind/{WEST}/8/270/180.png").status_code == 404
-        assert client.get(f"/terrain-flow/tf1/wind/12/{ZOOM}/270/180.png").status_code == 422
-        assert client.get(f"/terrain-flow/tf1/wind/0/{ZOOM}/10/10.png").status_code == 404  # outside Europe
+        assert client.get(f"/terrain-flow/{VERSION}/wind/{WEST}/8/270/180.png").status_code == 404
+        assert client.get(f"/terrain-flow/{VERSION}/wind/12/{ZOOM}/270/180.png").status_code == 422
+        assert client.get(f"/terrain-flow/{VERSION}/wind/0/{ZOOM}/10/10.png").status_code == 404  # outside Europe
     finally:
         get_settings.cache_clear()
 

@@ -25,6 +25,10 @@ const TURN_SCALE_DEG = 45;
 
 export type TerrainProduct = "wind" | "waves";
 
+/** Tile format this client reads (app/terrain_flow VERSION). tf2 (2026-12-27):
+ *  lee "Schlingern", offshore shore strip, turbulence 7 bit + sea bit in B. */
+export const TERRAIN_VERSION = "tf2";
+
 interface TerrainTile {
   /** 1 for a neutral tile (nothing changes there), else 256. */
   size: number;
@@ -39,14 +43,36 @@ export interface WindResponse {
   turnDeg: number;
   /** 0…1, how sheltered/turbulent (lee). */
   turbulence: number;
+  /** 0…1 share of sea around the point where it is turbulent (the vortex street, "Insel C"). */
+  sea: number;
 }
 
-const NEUTRAL_WIND: WindResponse = { speed: 1, turnDeg: 0, turbulence: 0 };
+const NEUTRAL_WIND: WindResponse = { speed: 1, turnDeg: 0, turbulence: 0, sea: 0 };
 
-/** The base URL of the tiles (…/terrain-flow/tf1), or null when the feature is off. */
-export function terrainFlowBaseUrl(): string | null {
-  const raw = (import.meta.env.VITE_TERRAIN_FLOW_URL as string | undefined)?.trim();
-  return raw ? raw.replace(/\/+$/, "") : null;
+/**
+ * The base URL of the tiles (…/terrain-flow/tf2), or null when the feature is
+ * off. The setting may name a version (…/tf1 in Vercel): this client always
+ * asks for the format it reads, so a new format needs no settings change.
+ */
+export function terrainFlowBaseUrl(raw = import.meta.env.VITE_TERRAIN_FLOW_URL as string | undefined): string | null {
+  const base = raw?.trim().replace(/\/+$/, "").replace(/\/tf\d+$/, "");
+  return base ? `${base}/${TERRAIN_VERSION}` : null;
+}
+
+/** Channels read from a wind tile: red, green, then the blue byte as turbulence (WIND_TURBULENCE) and sea bit (WIND_SEA). */
+const WIND_TURBULENCE = 4, WIND_SEA = 5;
+const WIND_CHANNELS = [0, 1, WIND_TURBULENCE, WIND_SEA];
+
+/** A raw byte (0…3) or a channel decoded from the blue byte (WIND_TURBULENCE, WIND_SEA). */
+function channelValue(data: Uint8ClampedArray, offset: number, channel: number): number {
+  if (channel < 4) return data[offset + channel];
+  const decoded = decodeTurbulence(data[offset + 2]);
+  return channel === WIND_TURBULENCE ? decoded.turbulence : decoded.sea;
+}
+
+/** Wind tile blue channel (tf2): turbulence 0…1 and whether the pixel is sea. */
+export function decodeTurbulence(blue: number): { turbulence: number; sea: number } {
+  return blue >= 128 ? { turbulence: (blue - 128) / 127, sea: 1 } : { turbulence: blue / 127, sea: 0 };
 }
 
 export function tileXY(longitude: number, latitude: number, zoom = TERRAIN_ZOOM): { x: number; y: number; fx: number; fy: number } {
@@ -148,7 +174,7 @@ export class TerrainFlowSource {
     const { x, y, fx, fy } = tileXY(longitude, latitude);
     const tile = this.tile(product, sector, x, y);
     if (!tile) return tile;
-    if (tile.size === 1) return channels.map((c) => tile.data[c]);
+    if (tile.size === 1) return channels.map((c) => channelValue(tile.data, 0, c));
     const size = tile.size;
     const px = Math.min(size - 1, Math.max(0, fx * size - 0.5)), py = Math.min(size - 1, Math.max(0, fy * size - 0.5));
     const x0 = Math.floor(px), y0 = Math.floor(py);
@@ -156,8 +182,8 @@ export class TerrainFlowSource {
     const dx = px - x0, dy = py - y0;
     const d = tile.data;
     return channels.map((c) => {
-      const a = d[(y0 * size + x0) * 4 + c], b = d[(y0 * size + x1) * 4 + c];
-      const e = d[(y1 * size + x0) * 4 + c], f = d[(y1 * size + x1) * 4 + c];
+      const a = channelValue(d, (y0 * size + x0) * 4, c), b = channelValue(d, (y0 * size + x1) * 4, c);
+      const e = channelValue(d, (y1 * size + x0) * 4, c), f = channelValue(d, (y1 * size + x1) * 4, c);
       return (a * (1 - dx) + b * dx) * (1 - dy) + (e * (1 - dx) + f * dx) * dy;
     });
   }
@@ -166,11 +192,11 @@ export class TerrainFlowSource {
   wind(longitude: number, latitude: number, bearing: number): WindResponse {
     if (!this.active) return NEUTRAL_WIND;
     const [a, b, w] = sectorBlend(bearing);
-    const first = this.read("wind", a, longitude, latitude, [0, 1, 2]);
-    const second = w > 0 ? this.read("wind", b, longitude, latitude, [0, 1, 2]) : first;
+    const first = this.read("wind", a, longitude, latitude, WIND_CHANNELS);
+    const second = w > 0 ? this.read("wind", b, longitude, latitude, WIND_CHANNELS) : first;
     const blend = first && second ? first.map((value, i) => value * (1 - w) + second[i] * w) : first ?? second;
     if (!blend) return NEUTRAL_WIND;
-    return { speed: 1 + (blend[0] - 128) / 254, turnDeg: ((blend[1] - 128) / 127) * TURN_SCALE_DEG, turbulence: blend[2] / 255 };
+    return { speed: 1 + (blend[0] - 128) / 254, turnDeg: ((blend[1] - 128) / 127) * TURN_SCALE_DEG, turbulence: blend[2], sea: blend[3] };
   }
 
   /** Exposure 0.3…1 of the water at the point towards a sea FROM `bearing`; 1 = as the model. */
