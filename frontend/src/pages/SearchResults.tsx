@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import SpotTabs from "../components/SpotTabs";
 import RegionWindView from "../components/search/RegionWindView";
@@ -25,6 +25,13 @@ import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { t } from "i18next";
 import { monthNames } from "../lib/i18n/locale";
 import { getLenis, prefersReducedMotion } from "../lib/lenis";
+
+/** The first result row: the direct hits, else the spots nearest the place. */
+const TOP_ROW = 4;
+/** "Weitere Spots": four rows of four on desktop (2026-12-26). */
+const MORE_SPOTS = 16;
+/** A direct hit puts the map right on the spot (2026-12-26). */
+const DIRECT_HIT_ZOOM = 15;
 
 // The one weather map, docked beside the results. Lazily imported: a result
 // column read on a phone never pays for MapLibre.
@@ -71,20 +78,29 @@ function ResultHead({ heading, crumb }: { heading: string; crumb?: string }) {
  *  (2 on phones, 3 from sm, 4 from lg) instead of stretching three cards. */
 function SpotRow({
   title,
+  label,
   spots,
   live,
   surface = "search",
 }: {
-  /** Left out when the breadcrumb already names the row ("Direkte Treffer"). */
+  /** Left out when the breadcrumb already names the row ("Treffer"). Since
+   *  2026-12-26 only "Weitere Spots" and the open-axis rows carry one. */
   title?: string;
+  /** Accessible name for a row without a visible title. */
+  label?: string;
   spots: Spot[];
   live?: Map<string, api.LiveConditionsRead>;
   surface?: string;
 }) {
+  const headingId = useId();
   if (spots.length === 0) return null;
   return (
-    <section className="pt-2" aria-label={title ? undefined : t("search.directHits")}>
-      {title && <h2 className="mb-3 text-title font-semibold text-ink">{title}</h2>}
+    <section
+      className="pt-2"
+      aria-labelledby={title ? headingId : undefined}
+      aria-label={title ? undefined : label ?? t("search.directHits")}
+    >
+      {title && <h2 id={headingId} className="mb-3 text-title font-semibold text-ink">{title}</h2>}
       <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
         {spots.map((spot) => (
           <div key={spot.id}>
@@ -98,11 +114,11 @@ function SpotRow({
 
 /** Placeholder in the exact grid of `SpotRow`, so the swap is a fill-in, not
  *  a reflow. */
-function ResultsSkeleton() {
+function ResultsSkeleton({ heading = true }: { heading?: boolean }) {
   return (
     <section className="pt-2" aria-busy="true" aria-label={t("common.loading")}>
-      <div className="h-7 w-40 animate-pulse rounded-card bg-line motion-reduce:animate-none" />
-      <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
+      {heading && <div className="mb-3 h-7 w-40 animate-pulse rounded-card bg-line motion-reduce:animate-none" />}
+      <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-4">
         {Array.from({ length: 8 }).map((_, i) => (
           <div key={i} className="animate-pulse motion-reduce:animate-none">
             <div className="aspect-video rounded-card bg-line" />
@@ -278,7 +294,7 @@ function useSimilarSpots(spotId: string | undefined, sport?: string): Spot[] {
       return;
     }
     const ctrl = new AbortController();
-    const query = new URLSearchParams({ mode: "charakter", limit: "6" });
+    const query = new URLSearchParams({ mode: "charakter", limit: String(MORE_SPOTS) });
     if (sport) query.set("sport", sport);
     fetch(`${API_BASE}/spots/${encodeURIComponent(spotId)}/similar?${query}`, { signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : Promise.reject(new Error("similar unavailable"))))
@@ -448,8 +464,8 @@ export default function SearchResults() {
     ? result?.resolved === "area" ? t("search.spotsIn", { name: geocodeName }) : t("search.spotsNear", { name: geocodeName })
     : q ? t("search.resultsFor", { q }) : t("search.search");
   // The breadcrumb's last step replaces the "Results for" h1: on the tile
-  // view it is "Direkte Treffer" (the row below loses that heading — the
-  // spot itself already names the place), on the region view the place.
+  // view it is "Treffer" (the row below loses that heading — the spot itself
+  // already names the place), on the region view the place.
   const crumb = showSearch
     ? view === "uebersicht" ? t("search.directHits") : q || undefined
     : undefined;
@@ -463,28 +479,55 @@ export default function SearchResults() {
     reloadRegions();
   };
 
-  // Direct-hit spots (enriched) + the anchor for the "comparable profile" row.
-  const directSpots = useMemo(
+  // The hits split in two (2026-12-26): the first row is what the visitor
+  // named — the direct hits — or, for a region or place, the four spots
+  // nearest to it; everything else the search found nearby moves down into
+  // "Weitere Spots", nearest first. An area search carries no distances, so
+  // there the server's order stands.
+  const hitSplit = useMemo(() => {
+    const hits = result?.spots ?? [];
+    const direct = hits.filter((hit) => hit.direct_hit).slice(0, TOP_ROW);
+    const nearestFirst = hits
+      .filter((hit) => !direct.includes(hit))
+      .sort((a, b) => (a.distance_m ?? Infinity) - (b.distance_m ?? Infinity));
+    return direct.length
+      ? { top: direct, nearby: nearestFirst, direct: true }
+      : { top: nearestFirst.slice(0, TOP_ROW), nearby: nearestFirst.slice(TOP_ROW), direct: false };
+  }, [result]);
+  const hitSpots = useMemo(
     () => byOrigin(result ? enrichSpots(result.spots, catalogue ?? []) : []),
     [result, catalogue, byOrigin],
   );
-  const anchorSpotId = spotId ?? directSpots[0]?.uuid ?? directSpots[0]?.id;
+  const firstRow = useMemo(
+    () => byOrigin(enrichSpots(hitSplit.top, catalogue ?? [])),
+    [hitSplit, catalogue, byOrigin],
+  );
+  const anchorSpotId = spotId ?? firstRow[0]?.uuid ?? firstRow[0]?.id;
   const similarAll = useSimilarSpots(showSearch ? anchorSpotId : undefined, sport);
   const similar = useMemo(() => byOrigin(similarAll), [similarAll, byOrigin]);
+  // "Weitere Spots": the rest of the neighbourhood first, then spots with a
+  // comparable profile, never one already in the first row.
+  const moreSpots = useMemo(() => {
+    const seen = new Set(firstRow.map((spot) => spot.id));
+    const nearby = byOrigin(enrichSpots(hitSplit.nearby, catalogue ?? []));
+    return [...nearby, ...similar]
+      .filter((spot) => (seen.has(spot.id) ? false : (seen.add(spot.id), true)))
+      .slice(0, MORE_SPOTS);
+  }, [firstRow, hitSplit, catalogue, similar, byOrigin]);
 
   // Live conditions for everything shown on tiles/map.
   const liveIds = useMemo(
-    () => Array.from(new Set([...directSpots, ...similar, ...performing].map((s) => s.id))),
-    [directSpots, similar, performing],
+    () => Array.from(new Set([...firstRow, ...moreSpots, ...performing].map((s) => s.id))),
+    [firstRow, moreSpots, performing],
   );
   const { data: liveData } = useSpotsLive(liveIds);
   const live = liveData ?? undefined;
 
-  // Both views list the same spots: direct hits first, then the comparable ones.
+  // Both views list the same spots: the hits first, then the comparable ones.
   const viewSpots = useMemo(() => {
     const seen = new Set<string>();
-    return [...directSpots, ...similar].filter((spot) => (seen.has(spot.id) ? false : (seen.add(spot.id), true)));
-  }, [directSpots, similar]);
+    return [...hitSpots, ...similar].filter((spot) => (seen.has(spot.id) ? false : (seen.add(spot.id), true)));
+  }, [hitSpots, similar]);
   const viewTabs = useMemo(() => {
     const left = new URLSearchParams(params);
     left.delete("view");
@@ -506,34 +549,27 @@ export default function SearchResults() {
     return new Date().getMonth() + 1;
   }, [month, params, weeks, week]);
 
-  const directRegions = useMemo(
-    () =>
-      (result?.regionen ?? []).map((r) => {
-        const meta = regionById.get(r.id);
-        return {
-          slug: r.slug,
-          name: r.name,
-          country: meta?.country ?? null,
-          image: meta?.image,
-          spotCount: meta?.spot_count ?? null,
-          sports: meta?.sports ?? null,
-        };
-      }),
-    [result, regionById],
-  );
-
-  // What the companion map should be looking at, in the order the search
-  // itself resolved: a named region is an area, so it gets the region frame;
-  // otherwise the hits (or, on the discovery view, what's performing) are
-  // framed by their own bounding box. Nothing resolved → no map.
+  // What the companion map should be looking at (2026-12-26): a direct hit
+  // puts it right on the spot; a region or place frames the first row, not
+  // the whole neighbourhood the search pulled in. A region without spots
+  // falls back to its own frame; the open-axis views frame what's performing.
+  // Nothing resolved → no map.
   const mapFrame = useMemo(() => {
+    const topCoords = hitSplit.top.flatMap((hit): [number, number][] =>
+      hit.location ? [[hit.location.lat, hit.location.lon]] : [],
+    );
+    if (hitSplit.direct && topCoords.length === 1) {
+      const [lat, lon] = topCoords[0];
+      return { center: [lon, lat] as [number, number], zoom: DIRECT_HIT_ZOOM };
+    }
+    if (topCoords.length) return framingFor(topCoords);
     const regionCenter = (result?.regionen ?? [])
       .map((r) => regionById.get(r.id)?.center)
       .find((center): center is NonNullable<typeof center> => Boolean(center));
     if (regionCenter) return { center: [regionCenter.lon, regionCenter.lat] as [number, number], zoom: REGION_FOCUS_ZOOM };
-    const framed = directSpots.length ? directSpots : similar.length ? similar : performing;
+    const framed = similar.length ? similar : performing;
     return framingFor(framed.flatMap((spot) => (spot.coords ? [spot.coords] : [])));
-  }, [result, regionById, directSpots, similar, performing]);
+  }, [result, regionById, hitSplit, similar, performing]);
 
   // A spot chosen on the docked map (2026-12-06, in place of the map's spot
   // bar): it leads the column as its own first tile and leaves the rows below
@@ -566,7 +602,7 @@ export default function SearchResults() {
           <>
             {showSearch && <div aria-hidden="true" className="h-16" />}
             <ResultsLayout frame={null} reserveMap={showSearch} head={<ResultHead heading={heading} crumb={crumb} />}>
-              <ResultsSkeleton />
+              <ResultsSkeleton heading={!showSearch} />
             </ResultsLayout>
           </>
         )}
@@ -603,7 +639,7 @@ export default function SearchResults() {
         {!pageLoading && !criticalError && (discovery || showBestRegions || showSearch) && !(showSearch && view === "regionen" && viewSpots.length > 0) && (
           <ResultsLayout frame={mapFrame} head={<ResultHead heading={heading} crumb={crumb} />} onMapSpot={onMapSpot}>
             {mapSpot && (
-              <SpotRow title={t("search.pickedOnMap")} spots={[mapSpot]} live={live} />
+              <SpotRow label={t("search.pickedOnMap")} spots={[mapSpot]} live={live} />
             )}
             {originsMixed && (
               <OriginFacet active={originFilter} onChange={setOriginFilter} />
@@ -617,16 +653,12 @@ export default function SearchResults() {
             )}
             {showSearch && (
               <>
-                <RegionRow regions={directRegions} />
-                <SpotRow
-                  title={directRegions.length ? t("search.spots") : undefined}
-                  spots={withoutPick(directSpots)}
-                  live={live}
-                />
-                {directSpots.length === 0 && directRegions.length === 0 && (
+                {/* No heading: the breadcrumb already says "Treffer". */}
+                <SpotRow spots={withoutPick(firstRow)} live={live} />
+                {firstRow.length === 0 && (
                   <EmptyState message={t("search.noDirectHits")} />
                 )}
-                <SpotRow title={t("search.moreSpots")} spots={withoutPick(similar)} live={live} />
+                <SpotRow title={t("search.moreSpots")} spots={withoutPick(moreSpots)} live={live} />
               </>
             )}
 
@@ -634,7 +666,10 @@ export default function SearchResults() {
               <BestRegionsRow data={bestRegions} meta={regionMeta} />
             )}
 
-            <SpotRow title={t("recommendations.currentTitle")} spots={withoutPick(performing)} live={live} surface="now" />
+            {/* A place search ends with "Weitere Spots" (2026-12-26). */}
+            {!showSearch && (
+              <SpotRow title={t("recommendations.currentTitle")} spots={withoutPick(performing)} live={live} surface="now" />
+            )}
 
             {discovery && <DiscoveryRegions />}
           </ResultsLayout>

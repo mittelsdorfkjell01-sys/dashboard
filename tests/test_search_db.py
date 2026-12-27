@@ -54,6 +54,8 @@ def test_search_laboe_returns_nearby_incl_stein(db):
     assert slugs[0] == "laboe"
     assert slugs.index("stein") < slugs.index("schilksee")
     assert all("score" not in spot and "rank_score" not in spot for spot in result["spots"])
+    # Only the named spot is flagged as a direct hit; the neighbourhood is not.
+    assert [s["slug"] for s in result["spots"] if s.get("direct_hit")] == ["laboe"]
 
 
 def test_search_direct_hit_is_case_and_prefix_tolerant(db):

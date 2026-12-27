@@ -11,6 +11,7 @@ import {
 import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { t } from "i18next";
+import { getLenis } from "../../lib/lenis";
 import { CloseIcon, SearchIcon } from "../../lib/icons";
 import { useRegions, useSpots } from "../../lib/hooks";
 import { addRecent, getRecent } from "../../lib/recentSearches";
@@ -206,11 +207,21 @@ export default function SearchPanel({
     showAnchor();
   }, [showAnchor]);
 
-  // Lock the page, Esc closes, the size follows the window.
+  // Lock the page, Esc closes, the size follows the window. `overflow:
+  // hidden` alone did not hold the page (2026-12-26): Lenis drives the wheel
+  // through `scrollTo`, which overflow never stops, so the background still
+  // scrolled under an open panel — wherever the page stood. Lenis pauses too,
+  // and the scroll position is put back exactly on close.
   useEffect(() => {
     if (phase === "closed") return;
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    const { body, documentElement } = document;
+    const lenis = getLenis();
+    const scrollY = window.scrollY;
+    const previous = body.style.overflow;
+    const previousHtml = documentElement.style.overflow;
+    lenis?.stop();
+    body.style.overflow = "hidden";
+    documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") requestClose();
     };
@@ -225,7 +236,11 @@ export default function SearchPanel({
     vv?.addEventListener("resize", onResize);
     vv?.addEventListener("scroll", onResize);
     return () => {
-      document.body.style.overflow = previous;
+      body.style.overflow = previous;
+      documentElement.style.overflow = previousHtml;
+      lenis?.start();
+      if (lenis) lenis.scrollTo(scrollY, { immediate: true, force: true });
+      else if (window.scrollY !== scrollY) window.scrollTo(0, scrollY);
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("resize", onResize);
       vv?.removeEventListener("resize", onResize);
@@ -272,6 +287,9 @@ export default function SearchPanel({
         aria-modal="true"
         aria-label={t("search.search")}
         data-testid="search-panel"
+        // The list inside scrolls natively; a stopped Lenis would otherwise
+        // swallow its wheel.
+        data-lenis-prevent
         className="search-glass-panel absolute overflow-hidden shadow-float"
         style={panelStyle}
       >
