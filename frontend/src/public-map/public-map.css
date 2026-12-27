@@ -573,3 +573,15 @@
 /* 44px targets around the 28px discs. */
 .swd-pm-now, .swd-pm-strip-link, .swd-pm-strip-close { position: relative; }
 .swd-pm-now::before, .swd-pm-strip-link::before, .swd-pm-strip-close::before { content: ""; position: absolute; inset: -8px -2px; }
+
+/* Depth at a tap (2026-12-26): a small pill above the tapped water, in the
+   island's dark. Centred by an empty-width flex row, not translate(-50%),
+   so the text stays crisp. */
+.swd-pm .swd-pm-depth { position: absolute; top: 0; left: 0; z-index: 2; width: 0; height: 0; display: flex; justify-content: center; pointer-events: none; }
+.swd-pm .swd-pm-depth-pill {
+  position: absolute; bottom: 10px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  width: max-content; padding: 6px 12px; border-radius: 999px;
+  background: rgb(17 24 32 / 88%); color: #FFFFFF; font-size: 13px; line-height: 16px; white-space: nowrap;
+}
+.swd-pm .swd-pm-depth-pill strong { color: inherit; font-weight: 600; font-variant-numeric: tabular-nums; }
+.swd-pm .swd-pm-depth-pill span { font-size: 11px; line-height: 13px; opacity: .7; }

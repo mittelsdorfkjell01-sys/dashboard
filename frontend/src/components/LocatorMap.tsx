@@ -25,7 +25,10 @@ import { createPoiFocus } from "./locator/poiFocus";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
-import { setGround, skyFor, standardStyle, type MapGround, type MapView } from "./locator/standardStyle";
+import { setGround, skyFor, standardStyle, terrainSourceFor, type MapGround, type MapView } from "./locator/standardStyle";
+import { isSoftwareRendered, MAX_PITCH, syncTerrain, terrainExaggeration, tiltWithMiddleButton } from "../public-map/mapStyle";
+import { withGround } from "../lib/mapLook";
+import { hasSeafloor } from "../lib/mapTileSources";
 import { t } from "i18next";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
 import { setMapTheme, useMapTheme } from "../lib/mapTheme";
@@ -50,6 +53,8 @@ const GROUNDS: { id: MapGround; label: () => string }[] = [
   { id: "map", label: () => t("locator.ground.map") },
   { id: "satellite", label: () => t("locator.ground.satellite") },
 ];
+// Meeresboden (2026-12-26) is a switch under Ebenen here, not a fourth
+// segment: on a phone four segments pushed the island's buttons off screen.
 const GLOBE_ZOOM = 1.6;
 /** How close a tap on the spot flies in. */
 const SPOT_TAP_ZOOM = 15;
@@ -119,8 +124,14 @@ export default function LocatorMap({
   const units = useOptionalUnits();
   // Luftbild first (2026-12-12): the rider sees the beach, the car park and
   // the water as they are; Karte stays one tap away in the layer menu.
-  const [view, setView] = useState<MapView>({ ground: "satellite", globe: false });
+  const [view, setView] = useState<MapView>({ ground: "satellite", globe: false, depths: false });
   const viewRef = useRef<MapView>(view);
+  const terrainRef = useRef<(() => void) | null>(null);
+  /** The ground Meeresboden returns to when switched off. */
+  const landGroundRef = useRef<MapGround>(view.ground);
+  if (view.ground !== "seafloor") landGroundRef.current = view.ground;
+  /** The depth layers have data at this spot (Europe only, 2026-12-26). */
+  const seafloorHere = hasSeafloor(lng, lat);
   // The map's own light or dark (2026-12-25): light unless "Karte dunkel".
   const theme = useMapTheme();
   const themeRef = useRef(theme);
@@ -315,8 +326,11 @@ export default function LocatorMap({
         minZoom: 2,
         maxZoom: MAX_ZOOM,
         attributionControl: false,
-        dragRotate: false,
-        pitchWithRotate: false,
+        // Tilting (2026-12-26): right-click or wheel-press and drag, never
+        // turning; a phone keeps two fingers for zooming inside the page.
+        dragRotate: true,
+        pitchWithRotate: true,
+        maxPitch: MAX_PITCH,
         touchPitch: false,
         renderWorldCopies: false,
         fadeDuration: 160,
@@ -328,6 +342,17 @@ export default function LocatorMap({
       return;
     }
     mapRef.current = map;
+    (map.dragRotate as unknown as { _mouseRotate?: { disable(): void } })._mouseRotate?.disable();
+    map.keyboard.disableRotation();
+    map.touchZoomRotate.disableRotation();
+    const stopMiddleTilt = tiltWithMiddleButton(map);
+    // Tilted, the ground stands on its heights (the seafloor's, 2×, on Meeresboden).
+    const keepTerrain = () => syncTerrain(map, map.getPitch() > 0.5, isSoftwareRendered(map), terrainExaggeration(viewRef.current.ground), terrainSourceFor(viewRef.current.ground));
+    map.on("style.load", keepTerrain);
+    map.on("pitchend", keepTerrain);
+    map.on("pitch", () => { if (map.getPitch() > 0.5 && !map.getTerrain()) keepTerrain(); });
+    terrainRef.current = keepTerrain;
+    map.once("remove", stopMiddleTilt);
     setInteractive(map, false);
     // Satellit zooms only as deep as Esri has pictures at the spot.
     const imageryZoom = followImageryZoom(map, { maxZoom: MAX_ZOOM, active: () => viewRef.current.ground === "satellite" });
@@ -632,13 +657,14 @@ export default function LocatorMap({
   const chooseView = useCallback((next: MapView) => {
     const map = mapRef.current;
     const previous = viewRef.current;
-    if (!map || (next.ground === previous.ground && next.globe === previous.globe)) return;
+    if (!map || (next.ground === previous.ground && next.globe === previous.globe && next.depths === previous.depths)) return;
     viewRef.current = next;
     setView(next);
     // A flip of layer visibility and projection: no new style, no reloaded
     // tiles, the camera stays where it is (2026-12-12).
-    if (next.ground !== previous.ground) {
-      setGround(map, next.ground);
+    if (next.ground !== previous.ground || next.depths !== previous.depths) {
+      setGround(map, next.ground, next.depths);
+      if (next.ground !== previous.ground) terrainRef.current?.();
       imageryZoomRef.current?.refresh();
     }
     if (next.globe === previous.globe) {
@@ -897,7 +923,7 @@ export default function LocatorMap({
                 label: t("locator.layer"),
                 value: view.ground,
                 options: GROUNDS.map((option) => ({ id: option.id, label: option.label() })),
-                onChange: (ground) => { if (ground !== view.ground) chooseView({ ...view, ground }); },
+                onChange: (ground) => { if (ground !== view.ground) chooseView(withGround(view, ground)); },
               }}
               zoom={{ onIn: () => requestZoom(ZOOM_STEP), onOut: () => requestZoom(-ZOOM_STEP), inLabel: t("locator.zoomIn"), outLabel: t("locator.zoomOut") }}
               actions={(
@@ -924,6 +950,11 @@ export default function LocatorMap({
                 onOpenChange: setLayersOpen,
                 content: (
                   <>
+                    <IslandSwitch
+                      id="swd-locator-seafloor" label={t("map.seafloor")} checked={view.ground === "seafloor"} disabled={!seafloorHere} title={t("map.europeOnly")}
+                      onChange={(on) => chooseView(on ? withGround(view, "seafloor") : { ...view, ground: landGroundRef.current })}
+                    />
+                    <IslandSwitch id="swd-locator-depths" label={t("map.depths")} checked={view.depths} disabled={!seafloorHere} title={t("map.europeOnly")} onChange={(on) => chooseView({ ...view, depths: on })} />
                     <IslandSwitch id="swd-locator-globe" label={t("locator.globe")} checked={view.globe} onChange={(on) => chooseView({ ...view, globe: on })} />
                     <IslandSwitch id="swd-locator-dark" label={t("map.darkMap")} checked={theme === "dark"} onChange={(on) => setMapTheme(on ? "dark" : "light")} />
                     <IslandSwitch id="swd-locator-pois" label={t("locator.nearbyPlaces")} checked={poisShown} onChange={setPoisShown} />
@@ -975,6 +1006,7 @@ export default function LocatorMap({
           <LeafletAttributionDisclosure
             source={view.ground === "satellite" ? "esri" : "openfreemap"}
             heights={view.ground === "terrain"}
+            bathymetry={view.depths || view.ground === "seafloor"}
             className={fullscreen ? "!bottom-auto top-[calc(0.75rem+env(safe-area-inset-top,0px))]" : ""}
           />
         )}

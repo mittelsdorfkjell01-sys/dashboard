@@ -1,4 +1,5 @@
-import { useEffect, useId, useLayoutEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import type { MapGround } from "../../lib/mapLook";
 import { useStretchIndicator } from "../../lib/useStretchIndicator";
 import { SwitchTrack } from "../ui/Switch";
 import "./map-island.css";
@@ -153,29 +154,37 @@ function IslandToggle<T extends string>({ label, value, options, onChange }: {
   );
 }
 
-type Ground = "terrain" | "map" | "satellite";
+type Ground = MapGround;
 
 /** The grounds side by side (2026-12-26): three picture tiles, the name
  *  under each, the chosen one ringed. One radio group, so arrows move. */
 export function IslandGrounds({ label, value, options, onChange }: {
-  label: string; value: Ground; options: ReadonlyArray<{ id: Ground; label: string }>; onChange: (ground: Ground) => void;
+  label: string; value: Ground;
+  /** `disabled`: greyed, e.g. Meeresboden outside Europe; `title` says why. */
+  options: ReadonlyArray<{ id: Ground; label: string; disabled?: boolean; title?: string }>;
+  onChange: (ground: Ground) => void;
 }) {
+  const usable = options.filter((option) => !option.disabled || option.id === value);
   return (
-    <div className="swd-island-grounds" role="radiogroup" aria-label={label}>
-      {options.map((option, index) => (
+    <div className="swd-island-grounds" role="radiogroup" aria-label={label} style={{ "--grounds": options.length } as CSSProperties}>
+      {options.map((option) => (
         <button
           key={option.id}
           type="button"
           role="radio"
           aria-checked={option.id === value}
+          aria-disabled={option.disabled || undefined}
+          title={option.disabled ? option.title : undefined}
           tabIndex={option.id === value ? 0 : -1}
           className="swd-island-ground"
-          onClick={() => onChange(option.id)}
+          onClick={() => { if (!option.disabled) onChange(option.id); }}
           onKeyDown={(event) => {
             const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
             if (!step) return;
             event.preventDefault();
-            const next = options[(index + step + options.length) % options.length];
+            const at = usable.findIndex((candidate) => candidate.id === option.id);
+            const next = usable[(at + step + usable.length) % usable.length];
+            if (next.disabled) return;
             onChange(next.id);
             const group = event.currentTarget.parentElement;
             requestAnimationFrame(() => group?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus());
@@ -190,11 +199,15 @@ export function IslandGrounds({ label, value, options, onChange }: {
 }
 
 /** A switch row: the site's one switch on a real, visually hidden checkbox. */
-export function IslandSwitch({ id, label, checked, onChange }: { id: string; label: string; checked: boolean; onChange: (on: boolean) => void }) {
+export function IslandSwitch({ id, label, checked, onChange, disabled, title }: {
+  id: string; label: string; checked: boolean; onChange: (on: boolean) => void;
+  /** Greyed and not switchable; `title` says why. */
+  disabled?: boolean; title?: string;
+}) {
   return (
-    <label className="swd-island-switch" htmlFor={id}>
+    <label className="swd-island-switch" htmlFor={id} aria-disabled={disabled || undefined} title={disabled ? title : undefined}>
       <span>{label}</span>
-      <input id={id} type="checkbox" className="sr-only" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+      <input id={id} type="checkbox" className="sr-only" checked={checked} disabled={disabled} onChange={(event) => onChange(event.target.checked)} />
       <SwitchTrack checked={checked} />
     </label>
   );

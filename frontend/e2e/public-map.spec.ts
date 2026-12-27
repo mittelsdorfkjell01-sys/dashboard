@@ -279,7 +279,8 @@ test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe",
   const ground = page.getByRole("group", { name: "Ebenen" });
   // Since 2026-12-26 the grounds are three tiles side by side, name beneath.
   const grounds = ground.getByRole("radiogroup", { name: "Grundkarte" });
-  await expect(grounds.getByRole("radio")).toHaveText(["Gelände", "Karte", "Satellit"]);
+  // Meeresboden (2026-12-26) the fourth, for Europe.
+  await expect(grounds.getByRole("radio")).toHaveText(["Gelände", "Karte", "Satellit", "Meeresboden"]);
   await expect(grounds.getByRole("radio", { name: "Gelände" })).toHaveAttribute("aria-checked", "true");
   const tiles = await grounds.getByRole("radio").evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
   expect(new Set(tiles.map(Math.round)).size).toBe(1);
@@ -298,6 +299,16 @@ test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe",
   await expect(sources).toHaveAttribute("aria-expanded", "true");
   await expect(ground).toContainText("Esri");
   await expect(ground).toContainText("OpenStreetMap");
+  // Meeresboden brings the water depths along; they can be switched off there.
+  const depths = page.getByRole("checkbox", { name: "Wassertiefen" });
+  await expect(depths).not.toBeChecked();
+  await grounds.getByRole("radio", { name: "Meeresboden" }).click();
+  await expect(main).toHaveClass(/is-ground-seafloor/);
+  await expect(depths).toBeChecked();
+  await expect(ground).toContainText("EMODnet");
+  await depths.uncheck({ force: true });
+  await expect(main).toHaveClass(/is-ground-seafloor/);
+  await grounds.getByRole("radio", { name: "Satellit" }).click();
   await page.getByRole("checkbox", { name: "Globus" }).check({ force: true });
   await expect(main).toHaveClass(/is-globe/);
   await expect.poll(() => page.evaluate(() => Number(new URL(location.href).searchParams.get("z")))).toBeLessThan(4);

@@ -220,7 +220,8 @@ function PrivacyDe({ controller }: { controller: Controller }) {
                   Karten: Kartenkacheln und Schriften von OpenFreeMap, CARTO, Esri/ArcGIS und MapTiler
                   auf Basis von OpenStreetMap-Daten; Höhen für das Gelände von Mapterhorn, ausgeliefert über
                   Cloudflare; Meerestiefen aus den Mapzen Terrain Tiles, abgerufen von Amazon Web Services
-                  (Amazon S3).
+                  (Amazon S3); Wassertiefen und Meeresboden in Europa aus EMODnet Bathymetry, als eigene
+                  Dateien bei Cloudflare R2 gespeichert und über unsere Domain ausgeliefert.
                 </li>
                 <li>
                   Orte in der Nähe eines Spots (Cafés, Parkplätze u. a.): OpenStreetMap über einen
@@ -443,7 +444,9 @@ function PrivacyEn({ controller }: { controller: Controller }) {
           <li>
             Maps: map tiles and fonts from OpenFreeMap, CARTO, Esri/ArcGIS and MapTiler based on
             OpenStreetMap data; elevation for the terrain from Mapterhorn, delivered via Cloudflare; ocean
-            depth from the Mapzen Terrain Tiles, retrieved from Amazon Web Services (Amazon S3).
+            depth from the Mapzen Terrain Tiles, retrieved from Amazon Web Services (Amazon S3); water depth
+            and seafloor in Europe from EMODnet Bathymetry, stored as our own files on Cloudflare R2 and
+            delivered through our domain.
           </li>
           <li>
             Places near a spot (cafés, car parks and so on): OpenStreetMap via an Overpass service,
