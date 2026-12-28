@@ -443,9 +443,12 @@ test("the search disc mirrors back, opens in the middle and finds a spot on the 
 // turns too, on Meeresboden; Satellit levels the view and turns north up.
 // 2026-12-28: calmer, and a sideways drag only turns, and the 3D view comes
 // back after Satellit or the globe. Later that day the user's own setting
-// (mouseCamera.ts): the same turn per pixel anywhere, smoothed, up to 80°.
+// (mouseCamera.ts): the same turn per pixel anywhere, smoothed, up to 66.5°
+// since the evening (no sky). On the spot map: the camera is the same in
+// every mode, and without particles software WebGL on CI keeps up with the
+// drags (on the wind map every move timed out, 2026-12-28).
 test("right-click and drag tilts and turns Meeresboden, Satellit levels it, the way back keeps the 3D view", async ({ page }) => {
-  const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
+  const errors = await open(page, "mode=spots&lat=46&lon=8&z=10");
   const ground = page.locator(".swd-pm-ground");
   await chooseGround(page, "Meeresboden");
   await expect(ground).not.toHaveAttribute("data-tilted", "true");
