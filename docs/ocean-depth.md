@@ -12,14 +12,16 @@ Die Karten zeigten bisher nur eine grobe Meerestönung (Mapzen, 1–2 km).
 
 | Frage | Entscheidung |
 |---|---|
-| Ebenen | zwei: **Wassertiefen** (Schalter, jede Kartenart) und **Meeresboden** (vierte Kartenart). Meeresboden schaltet Wassertiefen mit ein; dort lässt es sich abschalten. |
+| Kartenarten | seit 2026-12-28 nur noch **Satellit** (Standard) und **Karte** (intern `seafloor`, bis 2026-12-28 „Meeresboden“ genannt: Meeresboden im Meer, Relief an Land); das alte Gelände, die alte Karte und die dunkle Karte sind entfernt. |
+| Ebenen | **Wassertiefen** (Schalter, beide Kartenarten), schaltet sich mit Meeresboden NICHT mehr mit ein (2026-12-28). |
 | Gebiet | nur Europa (EMODnet). Außerhalb normales Wasser, Einträge ausgegraut. |
 | Wassertiefen | Linien mit Beschriftung + Stufen; keine weiße Wasserlinie an der Küste |
-| Meeresboden | Wasser zu 10 % sichtbar, Farbwelt „Tiefsee“, Stufen in den Farben des Meeresbodens; ohne Wassertiefen weicher Verlauf |
-| Kippen | Rechtsklick + Ziehen oder gedrücktes Mausrad + Ziehen, Handy zwei Finger (/map); nie Drehen. Meeresboden 2× überhöht, Gelände 1,5× (aus docs/terrain-flow.md) |
+| Meeresboden | Wasser zu 14 % sichtbar, Farbwelt „Tiefsee“ (seit 2026-12-28 Nutzerfarben aus dem Artefakt „Meeresboden: Neigung, Windstriche, Farben“: Türkis #00D1D1 im Flachen bis #0A2B55 in der Tiefe, Reliefschatten voll), Stufen in den Farben des Meeresbodens; ohne Wassertiefen weicher Verlauf |
+| Kippen | Rechtsklick + Ziehen oder gedrücktes Mausrad + Ziehen, Handy zwei Finger (/map); nie Drehen. Meeresboden 2× überhöht. Nur Meeresboden kippt; Satellit und Globus bleiben flach, die Neigung kommt beim Zurückwechseln wieder. Maus (2026-12-28, Nutzer-Einstellung aus dem Artefakt „Kamera-Gefühl“, `public-map/mouseCamera.ts`): Drehen 0,3°/px überall gleich, Kippen 0,4°/px, geglättet 120 ms, weicher Anlauf 6°, Abbremsen 20° vor oben (Stärke 0,5), Nachlauf 60 ms, Achsensperre 32°, bis 66,5° Neigung (MapLibre zeigt ab 68,75° Himmel, gemessen 2026-12-28; vorher 80°); heller Himmel mit Dunst am Horizont |
 | Wind | verhält sich, als wäre das Wasser da: Partikel, Farbfeld und Pfeile liegen über dem Meer auf 0 m, nicht auf dem Boden |
 | Werte | küstennah interpoliert und geglättet; beim Antippen „x m tief · Modell, geglättet“ |
-| Karten | /map und Spot-Info. Spot-Info: Meeresboden als Schalter unter Ebenen, weil vier Segmente auf dem Handy die Knöpfe aus dem Bild schoben |
+| Karten | /map und Spot-Info, beide mit Satellit \| Meeresboden in der Insel (Meeresboden außerhalb Europas ausgegraut) |
+| Küste | jede Meeresboden-Kachel wird auf die OSM-Meeresfläche (`water`, class ocean) zugeschnitten: Land und Seen bekommen keine Tiefenfarben, Meer nahe echter Tiefen mind. −1,5 m (Laboe-Fix 2026-12-28, `seafloorProtocol.ts`) |
 
 ## Lösung
 

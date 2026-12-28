@@ -112,6 +112,8 @@
 .swd-island-seg svg { display: none; width: 16px; height: 16px; flex: none; }
 .swd-island-seg:not([aria-pressed="true"]):hover { color: var(--island-fg); }
 .swd-island-seg[aria-pressed="true"] { color: var(--island-pill-fg); }
+/* Meeresboden outside Europe on the Spot-Info map. */
+.swd-island-seg:disabled { cursor: not-allowed; opacity: .4; }
 .swd-island-pill { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: var(--island-pill); opacity: 0; pointer-events: none; }
 @media (min-width: 640px) {
   .swd-island-toggle { grid-auto-columns: 96px; }
@@ -159,14 +161,12 @@
 .swd-island.is-open .swd-island-body { opacity: 1; transition: opacity 220ms 180ms; }
 
 .swd-island-thumb { width: 32px; height: 32px; flex: none; border-radius: 8px; box-shadow: 0 0 0 1px rgb(255 255 255 / 18%); }
-/* The three grounds in small (2026-12-25): Gelände with a ridge and its
-   contour, Karte flat with a motorway, both meeting the sea. */
-.swd-island-thumb[data-ground="terrain"] { background: radial-gradient(ellipse 60% 38% at 32% 34%, transparent 0 46%, #BDB49E 47% 52%, transparent 53%), radial-gradient(ellipse 70% 50% at 30% 32%, #C3DFB8 0 40%, transparent 41%), linear-gradient(135deg, #EEF0E6 0 56%, #9DD0F5 56% 100%); }
-.swd-island-thumb[data-ground="map"] { background: linear-gradient(45deg, transparent 0 44%, #FAD46B 44% 50%, transparent 50%), linear-gradient(135deg, #F6F4F1 0 56%, #9DD0F5 56% 100%); }
+/* The grounds in small, before their real crops load: Satellit's land
+   meeting the sea. */
 .swd-island-thumb[data-ground="satellite"] { background: radial-gradient(circle at 30% 30%, #6E7F52 0 22%, transparent 23%), linear-gradient(135deg, #4C5B3A 0 45%, #D8CDB0 45% 58%, #1E4E6A 58% 100%); }
 /* Meeresboden (2026-12-26): turquoise shallows falling to the deep, a depth line across. */
-.swd-island-thumb[data-ground="seafloor"] { background: radial-gradient(ellipse 80% 55% at 18% 22%, transparent 0 52%, rgb(255 255 255 / 55%) 53% 56%, transparent 57%), linear-gradient(135deg, #EEF0E6 0 22%, #93D9CF 22% 34%, #3FB3BE 34% 48%, #1774A0 48% 66%, #0D3A62 66% 84%, #06172C 84% 100%); }
-/* The grounds as tiles side by side, name beneath (2026-12-26; four since Meeresboden). */
+.swd-island-thumb[data-ground="seafloor"] { background: radial-gradient(ellipse 80% 55% at 18% 22%, transparent 0 52%, rgb(255 255 255 / 55%) 53% 56%, transparent 57%), linear-gradient(135deg, #EEF0E6 0 22%, #00D1D1 22% 34%, #349EA6 34% 48%, #1478A8 48% 66%, #0D4476 66% 84%, #0A2B55 84% 100%); }
+/* The grounds as tiles side by side, name beneath (2026-12-26; two since 2026-12-28). */
 .swd-island-grounds { display: grid; grid-template-columns: repeat(var(--grounds, 3), minmax(0, 1fr)); gap: 8px; padding: 4px 0 2px; }
 .swd-island-ground[aria-disabled="true"] { cursor: not-allowed; opacity: .4; }
 .swd-island-switch[aria-disabled="true"] { cursor: not-allowed; opacity: .4; }
@@ -187,7 +187,8 @@
 .swd-island-ground .swd-island-thumb {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  /* 4 wide, 2 high since 2026-12-28 (user's pick; 4:3 before). */
+  aspect-ratio: 4 / 2;
   border-radius: 10px;
   transition: box-shadow var(--sw-dur-fast) var(--sw-ease);
 }

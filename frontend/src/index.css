@@ -169,13 +169,13 @@ html { color-scheme: light dark; scrollbar-gutter: stable; transition: backgroun
 html[data-theme="dark"] { color-scheme: dark; }
 html[data-fullscreen-map] { overflow: hidden; scrollbar-gutter: auto; }
 
-/* The rose on its map (2026-12-20, map theme since 2026-12-25): the map
-   under the rose is light unless "Karte dunkel" is on, whatever the site
-   theme, so the rose, its labels and the tile's name, arrow and chevrons
-   take their inks from the MAP (`.swd-rose-frame`). The legend under the map
-   takes only the bar colours, so its swatches match the bars. Each bar ends
-   in a darker rim (`--sw-rose-*-rim`). */
-.swd-rose-map[data-map-theme="light"] {
+/* The rose on its map (2026-12-20): the map under the rose is always the
+   light drawn map (since 2026-12-28; 2026-12-25 to 12-27 it could be dark),
+   whatever the site theme, so the rose, its labels and the tile's name,
+   arrow and chevrons take their inks from the MAP (`.swd-rose-frame`). The
+   legend under the map takes only the bar colours, so its swatches match the
+   bars. Each bar ends in a darker rim (`--sw-rose-*-rim`). */
+.swd-rose-map {
   --sw-rose-wind: #8FA6B8;
   --sw-rose-gust: #CBD6DF;
   --sw-rose-wave: #2F475A;
@@ -183,27 +183,12 @@ html[data-fullscreen-map] { overflow: hidden; scrollbar-gutter: auto; }
   --sw-rose-gust-rim: #7F97AA;
   --sw-rose-wave-rim: #1F3343;
 }
-.swd-rose-map[data-map-theme="dark"] {
-  --sw-rose-wind: #C3D0DB;
-  --sw-rose-gust: #E3EAF0;
-  --sw-rose-wave: #F0F3F6;
-  --sw-rose-wind-rim: #8DA3B6;
-  --sw-rose-gust-rim: #AEBFCD;
-  --sw-rose-wave-rim: #FFFFFF;
-}
-.swd-rose-frame[data-map-theme="light"] {
+.swd-rose-map.swd-rose-frame {
   --sw-ink: #241C17;
   --sw-ink-soft: #3D332C;
   --sw-page: #F8F6F2;
   --sw-rose-ring: rgba(47, 71, 90, 0.4);
   --sw-rose-label: #241C17;
-}
-.swd-rose-frame[data-map-theme="dark"] {
-  --sw-ink: #F0F3F6;
-  --sw-ink-soft: #C6CDD5;
-  --sw-page: #4A525D;
-  --sw-rose-ring: rgba(240, 243, 246, 0.4);
-  --sw-rose-label: #F0F3F6;
 }
 
 /* The page scrolls only vertically. Any stray element wider than the viewport

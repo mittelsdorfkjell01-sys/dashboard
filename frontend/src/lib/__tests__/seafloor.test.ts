@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { DEPTH_EDGES, groundParts, setDepths, stepsExpression, tiefseeSteps, withGround, type MapGround } from "../mapLook";
-import { cropUp, decodeTerrarium, edgeFade, encodeTerrarium, mergeSeaLand, seafloorDataEdge } from "../seafloorProtocol";
+import { DEFAULT_VIEW, DEPTH_EDGES, groundParts, setDepths, stepsExpression, tiefseeSteps, type MapGround } from "../mapLook";
+import { cropUp, decodeTerrarium, edgeFade, encodeTerrarium, fitToSea, mergeSeaLand, seafloorDataEdge, SHALLOW } from "../seafloorProtocol";
 import { hasSeafloor } from "../mapTileSources";
 import { groundStyle } from "../../public-map/mapStyle";
 import { setGround, standardStyle } from "../../components/locator/standardStyle";
@@ -94,23 +94,66 @@ describe("terrarium heights", () => {
     // a low beach at the waterline and a cliff stay land.
     expect([...mergeSeaLand(Float32Array.from([-6, -1, -20]), Float32Array.from([1.5, 1.5, 35]), 3)]).toEqual([-6, 1.5, 35]);
   });
+
+  it("with the map's sea known, keeps the depths at sea and the relief on land, whatever the coarse data says", () => {
+    // Sea, sea over a relief hump, a beach the coarse depths reach, a cliff.
+    const sea = Float32Array.from([-6, -6, -3, -20]);
+    const land = Float32Array.from([0, 1.5, 1.25, 35]);
+    const ocean = Uint8Array.from([1, 1, 0, 0]);
+    expect([...mergeSeaLand(sea, land, 4, ocean)]).toEqual([-6, -6, 1.25, 35]);
+  });
+});
+
+describe("cut to the map's coast (2026-12-28, Laboe)", () => {
+  // One row of an 8 px tile: sea with depths, sea the data calls dry, the beach, a lake.
+  const size = 8;
+  const row = (values: number[]) => Float32Array.from(Array.from({ length: size * size }, (_, i) => values[i % size]));
+  const mask = (values: number[]) => Uint8Array.from(Array.from({ length: size * size }, (_, i) => values[i % size]));
+
+  it("takes the floor off the beach and out of lakes", () => {
+    const heights = row([-8, -4, -2, -1, -3, 2, -2, 5]);
+    const ocean = mask([1, 1, 1, 1, 0, 0, 0, 0]);
+    const out = fitToSea(heights, ocean, size, 2);
+    // x 4 (beach the depths reached) and x 6 (a lake) have no floor any more.
+    expect(out[4]).toBe(0);
+    expect(out[6]).toBe(0);
+    expect(out[5]).toBe(2);
+    expect(out[0]).toBe(-8);
+  });
+
+  it("gives the sea between the data's coast and the drawn one the shallowest band, so no plain-water strip is left", () => {
+    const heights = row([-8, -4, -0.6, 0, 0, 3, 3, 3]);
+    const ocean = mask([1, 1, 1, 1, 1, 0, 0, 0]);
+    const out = fitToSea(heights, ocean, size, 3);
+    expect([out[2], out[3], out[4]]).toEqual([SHALLOW, SHALLOW, SHALLOW]);
+    expect(out[1]).toBe(-4);
+    expect(out[5]).toBe(3);
+  });
+
+  it("leaves sea far from any depth plain (outside the data, gaps)", () => {
+    const heights = row([-8, 0, 0, 0, 0, 0, 0, 0]);
+    const ocean = mask([1, 1, 1, 1, 1, 1, 1, 1]);
+    const out = fitToSea(heights, ocean, size, 2);
+    expect(out[2]).toBe(SHALLOW);
+    expect(out[3]).toBe(0);
+    expect(out[7]).toBe(0);
+  });
 });
 
 describe("Meeresboden and Wassertiefen in the styles", () => {
-  it("brings the depths along when Meeresboden is chosen, and keeps them switchable", () => {
-    expect(withGround({ ground: "terrain", globe: false, depths: false }, "seafloor").depths).toBe(true);
-    expect(withGround({ ground: "seafloor", globe: false, depths: false }, "map").depths).toBe(false);
+  it("opens on Satellit, with the depths off", () => {
+    expect(DEFAULT_VIEW).toEqual({ ground: "satellite", globe: false, depths: false });
   });
 
-  it.each<MapGround>(["terrain", "map", "satellite", "seafloor"])("%s carries the depth layers, shown only with the depths on", (ground) => {
-    const visible = (depths: boolean) => groundParts(ground, "light", depths).layers.concat(groundParts(ground, "light", depths).names)
+  it.each<MapGround>(["satellite", "seafloor"])("%s carries the depth layers, shown only with the depths on", (ground) => {
+    const visible = (depths: boolean) => groundParts(ground, depths).layers.concat(groundParts(ground, depths).names)
       .filter((layer) => layer.layout?.visibility !== "none").map((layer) => layer.id);
     expect(visible(true)).toContain("depth-line");
     expect(visible(true)).toContain("depth-name");
     expect(visible(false)).not.toContain("depth-line");
   });
 
-  it("puts the seafloor's colours under its relief, the lines and the edge fade, then the 10 % water", () => {
+  it("puts the seafloor's colours under its relief, the lines and the edge fade, then the 14 % water (2026-12-28; 10 % before)", () => {
     const ids = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.map((layer) => layer.id);
     expect(ids.indexOf("water-under")).toBeLessThan(ids.indexOf("seafloor-steps"));
     expect(ids.indexOf("seafloor-steps")).toBeLessThan(ids.indexOf("seafloor-relief"));
@@ -119,7 +162,7 @@ describe("Meeresboden and Wassertiefen in the styles", () => {
     expect(ids.indexOf("depth-line")).toBeLessThan(ids.indexOf("seafloor-fade"));
     expect(ids.indexOf("seafloor-fade")).toBeLessThan(ids.indexOf("water-tint"));
     const tint = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.find((layer) => layer.id === "water-tint");
-    expect((tint as { paint: Record<string, unknown> }).paint["fill-opacity"]).toBe(0.1);
+    expect((tint as { paint: Record<string, unknown> }).paint["fill-opacity"]).toBe(0.14);
   });
 
   it("smooths the seafloor when the depths are off", () => {
@@ -129,27 +172,31 @@ describe("Meeresboden and Wassertiefen in the styles", () => {
     expect(shown("seafloor-steps")).toBe(false);
   });
 
-  it("stands the tilted seafloor on its own heights, the water mask on the surface", () => {
+  it("stands the tilted seafloor on its own heights; flat Satellit and the globe carry none", () => {
     const style = groundStyle({ ground: "seafloor", globe: false, depths: true });
-    expect((style.sources.terrain as { tiles: string[] }).tiles[0]).toMatch(/^seafloor:/);
-    expect((groundStyle({ ground: "terrain", globe: false, depths: true }).sources.terrain as { tiles: string[] }).tiles[0]).toMatch(/mapterhorn/);
+    expect((style.sources.terrain as { tiles: string[]; maxzoom: number }).tiles[0]).toMatch(/^seafloor:/);
+    expect((style.sources.terrain as { maxzoom: number }).maxzoom).toBe(12);
+    // The colours go deeper than the terrain, to meet the drawn coast.
+    expect((style.sources.seafloor as { maxzoom: number }).maxzoom).toBe(14);
+    expect(groundStyle({ ground: "satellite", globe: false, depths: true }).sources.terrain).toBeUndefined();
+    expect(groundStyle({ ground: "seafloor", globe: true, depths: true }).sources.terrain).toBeUndefined();
   });
 
   it("flips the depth layers without a new style", () => {
-    const style = groundStyle({ ground: "map", globe: false, depths: false });
+    const style = groundStyle({ ground: "satellite", globe: false, depths: false });
     const visibility = new Map<string, unknown>();
     setDepths({ getStyle: () => style, setLayoutProperty: (id, _name, value) => visibility.set(id, value) }, true);
     expect(visibility.get("depth-steps")).toBe("visible");
-    expect(visibility.has("water")).toBe(false);
+    expect(visibility.has("imagery")).toBe(false);
   });
 
   it("on Spot-Info shows a ground's depth layers only with that ground and the depths on", () => {
-    const style = standardStyle({ ground: "map", globe: false, depths: false });
+    const style = standardStyle({ ground: "satellite", globe: false, depths: false });
     const visibility = new Map<string, unknown>();
     setGround({ getStyle: () => style, setLayoutProperty: (id, _name, value) => visibility.set(id, value) }, "seafloor", true);
     expect(visibility.get("sea:seafloor-steps")).toBe("visible");
     expect(visibility.get("sea:seafloor-smooth")).toBe("none");
-    expect(visibility.get("map:depth-line")).toBe("none");
+    expect(visibility.get("sat:depth-line")).toBe("none");
   });
 
   it("knows where the data is (Europe only)", () => {

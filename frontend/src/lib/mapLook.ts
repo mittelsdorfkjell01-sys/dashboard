@@ -1,43 +1,34 @@
 import type { ExpressionSpecification, LayerSpecification, SkySpecification, SourceSpecification } from "maplibre-gl";
-import { CONTOUR_LAYER, CONTOUR_TILES } from "./contourProtocol";
-import { floorDepthLayer, floorOverviewLayer, floorSeaLayer, floorSources, TILED_DEPTH_FROM, TILED_DEPTH_OPACITY } from "./mapFloor";
-import { DEPTH_LAYER_MAXZOOM, DEPTH_LINES_MAXZOOM, DEPTH_MAXZOOM, DEPTH_URL, IMAGERY_URL, RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_MAXZOOM, VECTOR_TILEJSON_URL } from "./mapTileSources";
+import { floorSeaLayer, floorSources } from "./mapFloor";
+import { DEPTH_LINES_MAXZOOM, IMAGERY_URL, SEAFLOOR_COLOUR_MAXZOOM, SEAFLOOR_MAXZOOM, VECTOR_TILEJSON_URL } from "./mapTileSources";
 import { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_FADE_TILES, SEAFLOOR_TILES, seafloorDataEdge } from "./seafloorProtocol";
-import type { MapTheme } from "./mapTheme";
 
 /**
- * The look of every public map (2026-12-25, owner's pick after seven rounds
- * of drafts on real tiles): an everyday map close to Google Maps — calm
- * land, green woods, a clear blue sea, yellow motorways — in three grounds:
+ * The look of every public map. Two grounds since 2026-12-28 (owner's
+ * decision: Gelände and Karte are gone, and with them the dark map):
  *
- * - **Gelände** (default): the map plus relief, contour lines with heights,
- *   peaks and the sea's depth in small blue steps;
- * - **Karte**: the same map, flat;
- * - **Satellit**: Esri imagery, the sea lifted a touch lighter.
+ * - **Satellit** (default): Esri imagery;
+ * - **Meeresboden** (2026-12-26, "Ocean X-Ray"): the land drawn light, the
+ *   seafloor in deep-sea colours with its relief, the water 14 % over it,
+ *   Europe only.
  *
- * - **Meeresboden** (2026-12-26, "Ocean X-Ray"): the water almost gone
- *   (10 %), the seafloor in deep-sea colours with its relief, Europe only.
+ * Wassertiefen (`depths`) adds the depth in steps and labelled lines to
+ * either ground; it is off until switched on, on Meeresboden too
+ * (2026-12-28; before, choosing Meeresboden switched it on).
  *
- * Wassertiefen (`depths`) adds the depth in steps and labelled lines to any
- * ground; choosing Meeresboden turns it on, and it can be switched off there.
- *
- * Each flat or as a globe, each light or dark (`MapTheme`, light by default
- * even on the dark site). The dark map is deliberately light: mid blue sea,
- * muted grey-green land. No street names; names follow "C · Minimal Surf"
+ * Each flat or as a globe. No street names; names follow "C · Minimal Surf"
  * (few, small country names, cities late, villages only close in), so the
  * spot marks and the wind colours stay the loudest thing on the map.
+ *
+ * The drawn map of 2026-12-25 (calm land, green woods, blue sea) lives on
+ * only under the spot page's rose (`plainMapParts`), not as a choice.
  *
  * /map (public-map/mapStyle.ts) and the Spot-Info map
  * (components/locator/standardStyle.ts) build their styles from these parts.
  */
-export type MapGround = "terrain" | "map" | "satellite" | "seafloor";
+export type MapGround = "satellite" | "seafloor";
 export interface MapView { ground: MapGround; globe: boolean; depths: boolean }
-export const DEFAULT_VIEW: MapView = { ground: "terrain", globe: false, depths: false };
-
-/** The view after choosing a ground: Meeresboden brings the depths along. */
-export function withGround(view: MapView, ground: MapGround): MapView {
-  return { ...view, ground, depths: ground === "seafloor" ? true : view.depths };
-}
+export const DEFAULT_VIEW: MapView = { ground: "satellite", globe: false, depths: false };
 
 export const FONT = ["Noto Sans Regular"];
 export const FONT_BOLD = ["Noto Sans Bold"];
@@ -54,44 +45,23 @@ interface Palette {
   rail: string; building: string; buildingEdge: string; border: string;
   town: string; village: string; halo: string;
 }
-interface TerrainPalette extends Palette {
-  shadow: string; highlight: string; contour: string; contourName: string; peak: string;
-}
 
-const MAP: Record<MapTheme, Palette> = {
-  light: {
-    land: "#F6F4F1", urban: "#EFECE8", wood: "#CFE7CC", grass: "#DDEFD7", park: "#C6E5C4", sand: "#F5EBCF",
-    water: "#9DD0F5", waterName: "#3F78AE",
-    motorway: "#FAD46B", motorwayCase: "#E7B547", road: "#FFFFFF", roadCase: "#D6D8DB", minor: "#FFFFFF", minorCase: "#E2E3E5",
-    rail: "#C7C9CC", building: "#E9E7E3", buildingEdge: "#DCD9D4", border: "#9AA0A6",
-    town: "#3A3D41", village: "#5F6368", halo: "rgba(255,255,255,0.95)",
-  },
-  dark: {
-    land: "#4A525D", urban: "#525A66", wood: "#41574A", grass: "#46544C", park: "#425A4C", sand: "#5C5A50",
-    water: "#4D7BA5", waterName: "#E0EDFA",
-    motorway: "#B29A62", motorwayCase: "#4A525D", road: "#6E7986", roadCase: "#4A525D", minor: "#606B78", minorCase: "#4A525D",
-    rail: "#636D7A", building: "#58616D", buildingEdge: "#636C78", border: "#838C97",
-    town: "#F0F3F6", village: "#C6CDD5", halo: "rgba(74,82,93,0.95)",
-  },
+/** The drawn map under the rose (2026-12-25 "Karte", light). */
+const PLAIN: Palette = {
+  land: "#F6F4F1", urban: "#EFECE8", wood: "#CFE7CC", grass: "#DDEFD7", park: "#C6E5C4", sand: "#F5EBCF",
+  water: "#9DD0F5", waterName: "#3F78AE",
+  motorway: "#FAD46B", motorwayCase: "#E7B547", road: "#FFFFFF", roadCase: "#D6D8DB", minor: "#FFFFFF", minorCase: "#E2E3E5",
+  rail: "#C7C9CC", building: "#E9E7E3", buildingEdge: "#DCD9D4", border: "#9AA0A6",
+  town: "#3A3D41", village: "#5F6368", halo: "rgba(255,255,255,0.95)",
 };
 
-const TERRAIN: Record<MapTheme, TerrainPalette> = {
-  light: {
-    land: "#EEF0E6", urban: "#E8E6DF", wood: "#C3DFB8", grass: "#D7E8C9", park: "#BFDDB5", sand: "#F1E6C6",
-    water: "#9DD0F5", waterName: "#3F78AE",
-    motorway: "#FAD46B", motorwayCase: "#E7B547", road: "#FFFFFF", roadCase: "#CFCFC8", minor: "#FFFFFF", minorCase: "#DADAD3",
-    rail: "#BFC1BB", building: "#E2E0D9", buildingEdge: "#D4D2CA", border: "#9AA0A6",
-    town: "#3A3D41", village: "#5F6368", halo: "rgba(255,255,255,0.92)",
-    shadow: "rgba(70,72,60,0.42)", highlight: "rgba(255,255,255,0.35)", contour: "#BDB49E", contourName: "#8E846C", peak: "#5F5A4C",
-  },
-  dark: {
-    land: "#4B544E", urban: "#535B56", wood: "#44594B", grass: "#48564C", park: "#455A4C", sand: "#5D5A4F",
-    water: "#4D7BA5", waterName: "#E0EDFA",
-    motorway: "#B29A62", motorwayCase: "#4B544E", road: "#707B74", roadCase: "#4B544E", minor: "#68716C", minorCase: "#4B544E",
-    rail: "#656E68", building: "#59625C", buildingEdge: "#636C66", border: "#838C97",
-    town: "#F0F3F6", village: "#C6CDD5", halo: "rgba(75,84,78,0.95)",
-    shadow: "rgba(0,0,0,0.38)", highlight: "rgba(255,255,255,0.1)", contour: "#6D7569", contourName: "#C2C9BA", peak: "#D4D8CB",
-  },
+/** Meeresboden's land: the light Gelände colours of 2026-12-25. */
+const LAND: Palette = {
+  land: "#EEF0E6", urban: "#E8E6DF", wood: "#C3DFB8", grass: "#D7E8C9", park: "#BFDDB5", sand: "#F1E6C6",
+  water: "#9DD0F5", waterName: "#3F78AE",
+  motorway: "#FAD46B", motorwayCase: "#E7B547", road: "#FFFFFF", roadCase: "#CFCFC8", minor: "#FFFFFF", minorCase: "#DADAD3",
+  rail: "#BFC1BB", building: "#E2E0D9", buildingEdge: "#D4D2CA", border: "#9AA0A6",
+  town: "#3A3D41", village: "#5F6368", halo: "rgba(255,255,255,0.92)",
 };
 
 const SATELLITE = {
@@ -103,37 +73,22 @@ const SATELLITE = {
 } as const;
 
 /** The ground colour under everything, e.g. behind a map while it loads. */
-export function groundColor(ground: MapGround, theme: MapTheme): string {
-  return ground === "satellite" ? SATELLITE.ground : ground === "map" ? MAP[theme].land : TERRAIN[theme].land;
+export function groundColor(ground: MapGround): string {
+  return ground === "satellite" ? SATELLITE.ground : LAND.land;
 }
 
-/**
- * Sea depth, Gelände only, for the overview: fades in from 20 m depth (low
- * land behind dikes must never turn blue, 2026-12-03) and away between zoom
- * 7 and 10, where the coarse depth blocks would show. The same steps are
- * baked into the floor (scripts/build_map_floor.py), keep them in step.
- */
-export const SEA_DEPTH: Record<MapTheme, ExpressionSpecification> = {
-  light: ["interpolate", ["linear"], ["elevation"], -6000, "#5F9DD3", -2000, "#6EAADE", -200, "#7DB7E6", -60, "#8DC4EE", -20, "rgba(157,208,245,0)"],
-  dark: ["interpolate", ["linear"], ["elevation"], -6000, "#3A6189", -2000, "#3E6991", -200, "#436F98", -60, "#48759F", -20, "rgba(77,123,165,0)"],
-};
-
-/** Relief, depth and contour sources by id. */
-export const RELIEF_SOURCE = "relief";
-const DEPTH_SOURCE = "depth";
-const CONTOUR_SOURCE = "contours";
 const BASE = "base";
 
 export interface GroundParts { sources: Record<string, SourceSpecification>; layers: LayerSpecification[]; names: LayerSpecification[] }
 
 /**
  * One ground: its sources, the layers under the weather (`layers`) and the
- * names over it (`names`). `theme` does not touch Satellit. The depth layers
- * are always there, shown when `depths` is on (`setDepths` flips them).
+ * names over it (`names`). The depth layers are always there, shown when
+ * `depths` is on (`setDepths` flips them).
  */
-export function groundParts(ground: MapGround, theme: MapTheme, depths = false): GroundParts {
-  const parts = ground === "satellite" ? satelliteParts() : ground === "seafloor" ? seafloorParts(theme) : drawnParts(ground, theme);
-  const extra = depthParts(ground, theme);
+export function groundParts(ground: MapGround, depths = false): GroundParts {
+  const parts = ground === "satellite" ? satelliteParts() : seafloorParts();
+  const extra = depthParts(ground);
   const show = (layers: LayerSpecification[]) => layers.map((layer) => withDepthVisibility(layer, depths));
   // The depth colours sit on the water, the lines over them, both under
   // roads and borders; the labels with the names.
@@ -160,23 +115,23 @@ const LINES_SOURCE = "depthlines";
 const DEPTHS_KEY = "swd:depths";
 /** The layers after which the depth colours and the depth lines go. */
 const DEPTH_ANCHORS: Record<MapGround, [string, string]> = {
-  terrain: ["depth", "depth"], map: ["water", "water"], satellite: ["imagery", "imagery"], seafloor: ["water-under", "seafloor-relief"],
+  satellite: ["imagery", "imagery"], seafloor: ["water-under", "seafloor-relief"],
 };
 
-/** The steps between the depth bands (m), and the chart blues of each band. */
+/** The steps between the depth bands (m), and the chart blues of each band (over Satellit). */
 export const DEPTH_EDGES = [2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
-const CHART: Record<MapTheme, string[]> = {
-  light: ["#DDF3FB", "#C3E7F8", "#A6D9F3", "#89C8EC", "#6DB3DF", "#5499CD", "#4280B7", "#33679D", "#2B5A8C", "#244E7C", "#1E436C"],
-  dark: ["#5E8FB8", "#5686B0", "#4E7CA7", "#46729D", "#3F6893", "#385E88", "#32547D", "#2C4B72", "#274367", "#223B5D", "#1D3353"],
-};
+const CHART = ["#DDF3FB", "#C3E7F8", "#A6D9F3", "#89C8EC", "#6DB3DF", "#5499CD", "#4280B7", "#33679D", "#2B5A8C", "#244E7C", "#1E436C"];
 /** "Tiefsee": the seafloor from turquoise shallows to the dark deep (depth in m, colour). */
+// 2026-12-28: the user's colours from the draft "Meeresboden: Neigung,
+// Windstriche, Farben" (brighter turquoise shallows, a bluer deep), with the
+// water's tint at 14 % and the relief's shadow at full strength.
 export const TIEFSEE: [number, string][] = [
-  [3500, "#06172C"], [1500, "#0A2746"], [600, "#0D3A62"], [200, "#115683"], [80, "#1774A0"],
-  [30, "#2595B5"], [12, "#3FB3BE"], [5, "#6BCBC6"], [1.5, "#93D9CF"],
+  [3500, "#0A2B55"], [1500, "#0C3768"], [600, "#0D4476"], [200, "#0F5A8A"], [80, "#1478A8"],
+  [30, "#229BBD"], [12, "#349EA6"], [5, "#38ADA6"], [1.5, "#00D1D1"],
 ];
 const SEAFLOOR_LOOK = {
-  tint: "#0E4A6E", tintOpacity: 0.1,
-  shadow: "rgba(2,14,30,0.55)", highlight: "rgba(255,255,255,0.16)",
+  tint: "#0E4A6E", tintOpacity: 0.14,
+  shadow: "rgba(2,14,30,1)", highlight: "rgba(255,255,255,0.16)",
   line: "rgba(255,255,255,0.6)", lineMinor: "rgba(255,255,255,0.32)", text: "#FFFFFF", halo: "rgba(6,34,58,0.7)",
 };
 
@@ -229,7 +184,8 @@ function tiefseeSmooth(): ExpressionSpecification {
   return ["interpolate", ["linear"], ["elevation"], ...out] as unknown as ExpressionSpecification;
 }
 
-const seafloorSource = (): SourceSpecification => ({ type: "raster-dem", tiles: [SEAFLOOR_TILES], tileSize: 512, encoding: "terrarium", maxzoom: SEAFLOOR_MAXZOOM });
+/** The colours and the relief shading go two levels deeper than the tilted terrain, so they meet the drawn coast exactly (2026-12-28). */
+const seafloorSource = (): SourceSpecification => ({ type: "raster-dem", tiles: [SEAFLOOR_TILES], tileSize: 512, encoding: "terrarium", maxzoom: SEAFLOOR_COLOUR_MAXZOOM });
 const linesSource = (): SourceSpecification => ({ type: "vector", tiles: [DEPTH_LINES_TILES], maxzoom: DEPTH_LINES_MAXZOOM });
 
 const depthLayer = <T extends LayerSpecification>(layer: T, shownWithDepths: boolean): T => ({ ...layer, metadata: { ...(layer.metadata as object | undefined), [DEPTHS_KEY]: shownWithDepths } });
@@ -266,13 +222,11 @@ function labelArea(): GeoJSON.Polygon {
 }
 
 /** The depth layers each ground adds: steps on the water, lines and their labels. */
-function depthParts(ground: MapGround, theme: MapTheme): GroundParts {
+function depthParts(ground: MapGround): GroundParts {
   const seafloor = ground === "seafloor";
-  const satellite = ground === "satellite";
-  const lineColour = seafloor ? SEAFLOOR_LOOK.line : satellite ? "rgba(255,255,255,0.55)" : theme === "dark" ? "rgba(224,237,250,0.55)" : "rgba(40,82,128,0.5)";
-  const minorColour = seafloor ? SEAFLOOR_LOOK.lineMinor : satellite ? "rgba(255,255,255,0.3)" : theme === "dark" ? "rgba(224,237,250,0.3)" : "rgba(40,82,128,0.28)";
-  const text = seafloor || satellite ? SEAFLOOR_LOOK.text : theme === "dark" ? "#E0EDFA" : "#2F5E8E";
-  const halo = seafloor || satellite ? SEAFLOOR_LOOK.halo : theme === "dark" ? "rgba(46,74,104,0.85)" : "rgba(255,255,255,0.85)";
+  const lineColour = seafloor ? SEAFLOOR_LOOK.line : "rgba(255,255,255,0.55)";
+  const minorColour = seafloor ? SEAFLOOR_LOOK.lineMinor : "rgba(255,255,255,0.3)";
+  const { text, halo } = SEAFLOOR_LOOK;
   const layers: LayerSpecification[] = [];
   if (seafloor) {
     // In the seafloor the steps are its own colours; with the depths off it is smooth.
@@ -281,7 +235,7 @@ function depthParts(ground: MapGround, theme: MapTheme): GroundParts {
       depthLayer({ id: "seafloor-smooth", type: "color-relief", source: SEAFLOOR_SOURCE, paint: { "color-relief-color": tiefseeSmooth() } }, false),
     );
   } else {
-    layers.push(depthLayer({ id: "depth-steps", type: "color-relief", source: SEAFLOOR_SOURCE, paint: { "color-relief-color": stepsExpression(CHART[theme]), "color-relief-opacity": satellite ? 0.72 : 0.92 } }, true));
+    layers.push(depthLayer({ id: "depth-steps", type: "color-relief", source: SEAFLOOR_SOURCE, paint: { "color-relief-color": stepsExpression(CHART), "color-relief-opacity": 0.72 } }, true));
   }
   layers.push(depthLayer({
     id: "depth-line", type: "line", source: LINES_SOURCE, "source-layer": DEPTH_LINES_LAYER,
@@ -302,15 +256,15 @@ function depthParts(ground: MapGround, theme: MapTheme): GroundParts {
 }
 
 /**
- * Meeresboden: the Gelände land, the sea floor in Tiefsee colours with its
- * relief (exaggerated 2× when tilted, mapStyle.ts), the water 10 % over it.
+ * Meeresboden: the light land, the sea floor in Tiefsee colours with its
+ * relief (exaggerated 2× when tilted, mapStyle.ts), the water 14 % over it.
  * Where the build has no depths (outside Europe, gaps) the floor is 0 m and
  * clear, so the ordinary water colour under it shows.
  */
-function seafloorParts(theme: MapTheme): GroundParts {
-  const p = TERRAIN[theme];
+function seafloorParts(): GroundParts {
+  const p = LAND;
   const s = SEAFLOOR_LOOK;
-  const sources: Record<string, SourceSpecification> = { [BASE]: { type: "vector", url: VECTOR_TILEJSON_URL }, ...floorSources(theme) };
+  const sources: Record<string, SourceSpecification> = { [BASE]: { type: "vector", url: VECTOR_TILEJSON_URL }, ...floorSources() };
   const layers: LayerSpecification[] = [
     { id: "land", type: "background", paint: { "background-color": p.land } },
     { id: "urban", type: "fill", source: BASE, "source-layer": "landuse", filter: classIn("residential", "suburb", "neighbourhood", "commercial", "industrial", "retail"), paint: { "fill-color": p.urban } },
@@ -321,9 +275,9 @@ function seafloorParts(theme: MapTheme): GroundParts {
     // Where there is no seafloor, ordinary water; the floor's colours cover it elsewhere.
     floorSeaLayer(p.water),
     { id: "water-under", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": p.water } },
-    // The floor's colours come here (depthParts), then its relief, the water's 10 % and the lines.
+    // The floor's colours come here (depthParts), then its relief, the water's 14 % and the lines.
     { id: "seafloor-relief", type: "hillshade", source: SEAFLOOR_SOURCE, paint: { "hillshade-exaggeration": 0.75, "hillshade-shadow-color": s.shadow, "hillshade-highlight-color": s.highlight, "hillshade-accent-color": TRANSPARENT } },
-    // The edge of the data fades into the ordinary water (seafloorProtocol.ts), under the 10 % tint like the water beyond.
+    // The edge of the data fades into the ordinary water (seafloorProtocol.ts), under the 14 % tint like the water beyond.
     { id: "seafloor-fade", type: "raster", source: FADE_SOURCE, paint: { "raster-fade-duration": 0, "raster-resampling": "linear" } },
     { id: "water-tint", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": s.tint, "fill-opacity": s.tintOpacity } },
     { id: "rail", type: "line", source: BASE, "source-layer": "transportation", minzoom: 10, filter: classIn("rail"), paint: { "line-color": p.rail, "line-width": 1, "line-dasharray": [3, 2] } },
@@ -336,14 +290,16 @@ function seafloorParts(theme: MapTheme): GroundParts {
   return { sources: { ...sources, [SEAFLOOR_SOURCE]: seafloorSource(), [FADE_SOURCE]: fade }, layers, names: placeNames({ town: p.town, village: p.village, water: "#E8F4FA", halo }) };
 }
 
-function drawnParts(ground: "terrain" | "map", theme: MapTheme): GroundParts {
-  const terrain = ground === "terrain";
-  const p: Palette = terrain ? TERRAIN[theme] : MAP[theme];
-  const t = TERRAIN[theme];
+/**
+ * The drawn map, flat and light: only under the spot page's rose
+ * (components/rose/RoseMapGround.tsx), not a ground to choose.
+ */
+export function plainMapParts(): GroundParts {
+  const p = PLAIN;
   const sources: Record<string, SourceSpecification> = {
     [BASE]: { type: "vector", url: VECTOR_TILEJSON_URL },
-    // The floor (lib/mapFloor.ts): sea and deep water resident from the start.
-    ...floorSources(theme),
+    // The floor (lib/mapFloor.ts): the sea resident from the start.
+    ...floorSources(),
   };
   const layers: LayerSpecification[] = [
     { id: "land", type: "background", paint: { "background-color": p.land } },
@@ -352,44 +308,15 @@ function drawnParts(ground: "terrain" | "map", theme: MapTheme): GroundParts {
     { id: "wood", type: "fill", source: BASE, "source-layer": "landcover", filter: classIn("wood", "forest"), paint: { "fill-color": p.wood } },
     { id: "sand", type: "fill", source: BASE, "source-layer": "landcover", filter: classIn("sand", "beach"), paint: { "fill-color": p.sand } },
     { id: "park", type: "fill", source: BASE, "source-layer": "park", paint: { "fill-color": p.park, "fill-opacity": 0.8 } },
-  ];
-  if (terrain) {
-    sources[RELIEF_SOURCE] = { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: RELIEF_MAXZOOM };
-    sources[CONTOUR_SOURCE] = { type: "vector", tiles: [CONTOUR_TILES], maxzoom: 15 };
-    sources[DEPTH_SOURCE] = { type: "raster-dem", tiles: [DEPTH_URL], tileSize: 256, encoding: "terrarium", maxzoom: DEPTH_MAXZOOM };
-    layers.push(
-      // Relief under the water, so it shapes the land only.
-      { id: "relief", type: "hillshade", source: RELIEF_SOURCE, paint: { "hillshade-exaggeration": 0.6, "hillshade-shadow-color": t.shadow, "hillshade-highlight-color": t.highlight, "hillshade-accent-color": "rgba(0,0,0,0)" } },
-      { id: "contour", type: "line", source: CONTOUR_SOURCE, "source-layer": CONTOUR_LAYER, minzoom: 9, filter: [">", ["get", "ele"], 0], paint: { "line-color": t.contour, "line-width": ["match", ["get", "level"], 1, 0.8, 0.45] } },
-    );
-  }
-  layers.push(
     floorSeaLayer(p.water),
     { id: "water", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": p.water } },
-  );
-  if (terrain) {
-    layers.push(
-      floorDepthLayer(),
-      floorOverviewLayer(),
-      { id: "depth", type: "color-relief", source: DEPTH_SOURCE, minzoom: TILED_DEPTH_FROM, maxzoom: DEPTH_LAYER_MAXZOOM, paint: { "color-relief-color": SEA_DEPTH[theme], "color-relief-opacity": TILED_DEPTH_OPACITY } },
-    );
-  }
-  layers.push(
     { id: "rail", type: "line", source: BASE, "source-layer": "transportation", minzoom: 10, filter: classIn("rail"), paint: { "line-color": p.rail, "line-width": 1, "line-dasharray": [3, 2] } },
     ...roads(p),
     { id: "building", type: "fill", source: BASE, "source-layer": "building", minzoom: 13, paint: { "fill-color": p.building, "fill-outline-color": p.buildingEdge } },
     { id: "boundary", type: "line", source: BASE, "source-layer": "boundary", filter: ["all", ["==", ["get", "admin_level"], 2], ["!=", ["get", "maritime"], 1]], paint: { "line-color": p.border, "line-width": 0.9, "line-dasharray": [3, 2] } },
-  );
-  const names: LayerSpecification[] = [];
+  ];
   const halo = { "text-halo-color": p.halo, "text-halo-width": 1.3 };
-  if (terrain) {
-    names.push(
-      { id: "contour-name", type: "symbol", source: CONTOUR_SOURCE, "source-layer": CONTOUR_LAYER, minzoom: 11, filter: ["all", [">", ["get", "ele"], 0], ["==", ["get", "level"], 1]], layout: { "symbol-placement": "line", "text-field": ["concat", ["to-string", ["get", "ele"]], " m"], "text-font": FONT, "text-size": 9.5 }, paint: { "text-color": t.contourName, "text-halo-color": p.halo, "text-halo-width": 1 } },
-      { id: "peak", type: "symbol", source: BASE, "source-layer": "mountain_peak", minzoom: 10.5, filter: ["has", "ele"], layout: { "text-field": ["concat", "▲ ", ["coalesce", ["get", "name:de"], ["get", "name"], ""], "\n", ["to-string", ["get", "ele"]], " m"], "text-font": FONT, "text-size": 10.5, "text-max-width": 9 }, paint: { "text-color": t.peak, ...halo } },
-    );
-  }
-  names.push(...placeNames({ town: p.town, village: p.village, water: p.waterName, halo }));
-  return { sources, layers, names };
+  return { sources, layers, names: placeNames({ town: p.town, village: p.village, water: p.waterName, halo }) };
 }
 
 /** Roads without names, sparse far out (C): motorways from zoom 7, main
@@ -495,11 +422,21 @@ export function placeNames(c: { town: string; village: string; water: string; ha
   ] as LayerSpecification[];
 }
 
-/** The globe's space and rim: dark around the dark map and the imagery,
- *  pale around the light map. */
-export function globeSky(ground: MapGround, theme: MapTheme): SkySpecification {
+/** The globe's space and rim: dark around the imagery, pale around Meeresboden's light land. */
+/** The sky over a tilted flat map (2026-12-28, tilting goes up to 80°): a
+ *  pale sky and a light haze towards the horizon instead of a blank band. */
+export const TILT_SKY: SkySpecification = {
+  "sky-color": "#D3E0EA",
+  "horizon-color": "#F1F3EC",
+  "fog-color": "#F1F3EC",
+  "sky-horizon-blend": 0.7,
+  "horizon-fog-blend": 0.6,
+  "fog-ground-blend": 0.85,
+};
+
+export function globeSky(ground: MapGround): SkySpecification {
   const blend: SkySpecification["atmosphere-blend"] = ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0];
-  return theme === "dark" || ground === "satellite"
+  return ground === "satellite"
     ? { "sky-color": "#0B0F14", "horizon-color": "#1B2A3A", "atmosphere-blend": blend }
     : { "sky-color": "#E8EDF2", "horizon-color": "#FFFFFF", "atmosphere-blend": blend };
 }
