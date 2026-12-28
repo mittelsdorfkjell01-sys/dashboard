@@ -31,6 +31,7 @@ export const HELP_ANCHOR = {
   savedSpots: "gespeicherte-spots",
   spotSuggest: "spot-vorschlagen",
   community: "community-beitraege",
+  mapSources: "kartenquellen",
 } as const;
 
 /**

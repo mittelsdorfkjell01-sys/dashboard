@@ -43,8 +43,13 @@ export function screenOf(map: MapLibreMap, gl: WebGL2RenderingContext) {
 
 /** The state every weather layer draws with: premultiplied colour over the
  *  ground, no depth or stencil (the globe leaves a depth buffer behind). */
-export function overlayState(gl: WebGL2RenderingContext) {
-  gl.disable(gl.DEPTH_TEST);
+/** `depth`: test against MapLibre's depth (terrain, 3D houses) without writing it, in the depth range MapLibre set for a "3d" layer. */
+export function overlayState(gl: WebGL2RenderingContext, depth = false) {
+  if (depth) {
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.LEQUAL);
+    gl.depthMask(false);
+  } else gl.disable(gl.DEPTH_TEST);
   gl.disable(gl.STENCIL_TEST);
   gl.disable(gl.CULL_FACE);
   gl.enable(gl.BLEND);

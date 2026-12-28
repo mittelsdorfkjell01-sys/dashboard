@@ -1,7 +1,7 @@
 import type { LayerSpecification, SkySpecification, StyleSpecification } from "maplibre-gl";
 import { DEFAULT_VIEW, depthsRole, globeSky, TILT_SKY, groundParts, plainMapParts, type MapGround, type MapView } from "../../lib/mapLook";
 import { GLYPHS_URL, RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_MAXZOOM } from "../../lib/mapTileSources";
-import { SEAFLOOR_TILES } from "../../lib/seafloorProtocol";
+import { SEAFLOOR_TERRAIN_TILES } from "../../lib/seafloorProtocol";
 
 /** The tilted view's own copies of the heights (2026-12-26): land, and land with the seafloor. */
 export const LOCATOR_TERRAIN = "terrain";
@@ -44,7 +44,7 @@ export function standardStyle(view: MapView = DEFAULT_VIEW): StyleSpecification 
     }
   }
   sources[LOCATOR_TERRAIN] = { type: "raster-dem", tiles: [RELIEF_URL], tileSize: 512, encoding: "terrarium", maxzoom: RELIEF_MAXZOOM };
-  sources[LOCATOR_TERRAIN_SEA] = { type: "raster-dem", tiles: [SEAFLOOR_TILES], tileSize: 512, encoding: "terrarium", maxzoom: SEAFLOOR_MAXZOOM };
+  sources[LOCATOR_TERRAIN_SEA] = { type: "raster-dem", tiles: [SEAFLOOR_TERRAIN_TILES], tileSize: 512, encoding: "terrarium", maxzoom: SEAFLOOR_MAXZOOM };
   const style: StyleSpecification = { version: 8, glyphs: GLYPHS_URL, sources, layers };
   style.sky = skyFor(view);
   if (view.globe) style.projection = { type: "globe" };

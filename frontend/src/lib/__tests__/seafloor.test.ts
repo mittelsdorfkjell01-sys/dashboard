@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DEFAULT_VIEW, DEPTH_EDGES, groundParts, setDepths, stepsExpression, tiefseeSteps, type MapGround } from "../mapLook";
-import { cropUp, decodeTerrarium, edgeFade, encodeTerrarium, fitToSea, mergeSeaLand, seafloorDataEdge, SHALLOW } from "../seafloorProtocol";
+import { cropUp, decodeTerrarium, edgeFade, encodeTerrarium, fadeIntoRivers, fitToSea, INLAND_WATER, mergeSeaLand, SEA_WATER, seafloorDataEdge, shapeTerrain, SHALLOW, TERRAIN_LAND_SHARE, terrainMargin } from "../seafloorProtocol";
 import { hasSeafloor } from "../mapTileSources";
 import { groundStyle } from "../../public-map/mapStyle";
 import { setGround, standardStyle } from "../../components/locator/standardStyle";
@@ -174,7 +174,9 @@ describe("Meeresboden and Wassertiefen in the styles", () => {
 
   it("stands the tilted seafloor on its own heights; flat Satellit and the globe carry none", () => {
     const style = groundStyle({ ground: "seafloor", globe: false, depths: true });
-    expect((style.sources.terrain as { tiles: string[]; maxzoom: number }).tiles[0]).toMatch(/^seafloor:/);
+    expect((style.sources.terrain as { tiles: string[]; maxzoom: number }).tiles[0]).toMatch(/^seafloorterrain:/);
+    // Shaped for the eye (G4 + K3); the colours keep the real heights.
+    expect((style.sources.seafloor as { tiles: string[] }).tiles[0]).toMatch(/^seafloor:/);
     expect((style.sources.terrain as { maxzoom: number }).maxzoom).toBe(12);
     // The colours go deeper than the terrain, to meet the drawn coast.
     expect((style.sources.seafloor as { maxzoom: number }).maxzoom).toBe(14);
@@ -241,5 +243,95 @@ describe("weather on the water surface", () => {
     const map = fakeMap(-10);
     reachDeepest(map as never);
     expect(map.terrain.getMinTileElevationForLngLatZoom()).toBeLessThanOrEqual(-6000 * 2);
+  });
+});
+
+describe("the sea's colour fades into rivers (2026-12-28)", () => {
+  const size = 8;
+  const row = (values: number[]) => Float32Array.from(Array.from({ length: size * size }, (_, i) => values[i % size]));
+  const mask = (values: number[]) => Uint8Array.from(Array.from({ length: size * size }, (_, i) => values[i % size]));
+
+  it("lets the river's floor rise from the shallowest band to the dry edge, then stop", () => {
+    const heights = row([-6, -5, -4, 0, 0, 0, 0, 0]);
+    const water = mask([SEA_WATER, SEA_WATER, SEA_WATER, INLAND_WATER, INLAND_WATER, INLAND_WATER, INLAND_WATER, 0]);
+    const out = fadeIntoRivers(heights, water, size, 4);
+    expect(out[3]).toBeCloseTo(SHALLOW + (-0.5 - SHALLOW) * 0.25, 6);
+    expect(out[3]).toBeLessThan(out[4]);
+    expect(out[4]).toBeLessThan(out[5]);
+    expect(out[6]).toBe(0); // 4 px from the sea: plain water
+    expect(out[7]).toBe(0); // land stays
+    expect(out[0]).toBe(-6); // the sea stays
+  });
+
+  it("takes the fade from the neighbour tile's sea across the edge", () => {
+    const heights = row([0, 0, 0, 0, 0, 0, 0, 0]);
+    const water = mask(Array(size).fill(INLAND_WATER));
+    const margin = 3, wide = size + 2 * margin;
+    const around = new Uint8Array(wide * wide);
+    // The neighbour on the left is sea.
+    for (let y = 0; y < wide; y++) for (let x = 0; x < margin; x++) around[y * wide + x] = 1;
+    const out = fadeIntoRivers(heights, water, size, 3, { mask: around, margin });
+    expect(out[0]).toBeCloseTo(SHALLOW + (-0.5 - SHALLOW) / 3, 6);
+    expect(out[3]).toBe(0);
+    expect(fadeIntoRivers(heights, water, size, 3)[0]).toBe(0);
+  });
+});
+
+describe("the tilted Karte's shape (2026-12-28, G4 + K3)", () => {
+  // A 40-pixel strip at 10 m a pixel: land (x < 20) and sea (x ≥ 20) side by side.
+  const size = 40, mpp = 10;
+  const strip = (land: number, sea: number) => Float32Array.from({ length: size * size }, (_, i) => (i % size < 20 ? land : sea));
+  const row = (out: Float32Array, x: number) => out[20 * size + x];
+
+  it("flattens the land to ×1.3 under the seafloor's ×2, far from the shore", () => {
+    const out = shapeTerrain(Float32Array.from({ length: size * size }, () => 100), size, 0, mpp);
+    expect(row(out, 20)).toBeCloseTo(100 * TERRAIN_LAND_SHARE, 3);
+    expect(TERRAIN_LAND_SHARE).toBeCloseTo(0.65, 5);
+  });
+
+  it("keeps the deep seafloor's height far from the shore", () => {
+    const out = shapeTerrain(Float32Array.from({ length: size * size }, () => -80), size, 0, mpp);
+    expect(row(out, 20)).toBeCloseTo(-80, 3);
+  });
+
+  it("ramps the sea's depth in from the shore and rounds the land into it", () => {
+    const out = shapeTerrain(strip(10, -50), size, 0, mpp);
+    // Just off the shore the sea is shallow, deeper out (the ramp is 200 m = 20 px, the strip is shorter).
+    expect(row(out, 21)).toBeGreaterThan(-5);
+    expect(row(out, 21)).toBeGreaterThan(row(out, 30));
+    expect(row(out, 30)).toBeGreaterThan(row(out, 39));
+    // The land sinks towards the water over its last 60 m.
+    expect(row(out, 19)).toBeLessThan(row(out, 10));
+    expect(row(out, 10)).toBeCloseTo(10 * TERRAIN_LAND_SHARE, 1);
+  });
+
+  it("lets a cliff keep half its edge", () => {
+    const cliff = shapeTerrain(strip(60, -50), size, 0, mpp), beach = shapeTerrain(strip(20, -50), size, 0, mpp);
+    // The shore's last pixel keeps a good part of a cliff, far more than of low land.
+    expect(row(cliff, 19) / 60).toBeGreaterThan(0.2);
+    expect(row(cliff, 19) / 60).toBeGreaterThan(2 * (row(beach, 19) / 20));
+  });
+
+  it("leaves a river's fade above the shallowest band alone", () => {
+    const fade = Float32Array.from({ length: size * size }, () => -1);
+    const out = shapeTerrain(fade, size, 0, mpp);
+    expect(row(out, 20)).toBeGreaterThan(SHALLOW);
+    expect(row(out, 20)).toBeLessThan(0);
+  });
+
+  it("is the same across a tile edge given the neighbours' margin", () => {
+    const margin = terrainMargin(mpp), wide = size + 2 * margin;
+    const all = Float32Array.from({ length: wide * 2 * wide }, (_, i) => (i % (wide * 2) < wide ? 10 : -50));
+    // Two neighbouring tiles cut from one strip, each with its margin.
+    const cut = (left: number) => Float32Array.from({ length: wide * wide }, (_, i) => all[Math.floor(i / wide) * wide * 2 + left + (i % wide)]);
+    const a = shapeTerrain(cut(0), wide - 2 * margin, margin, mpp);
+    const b = shapeTerrain(cut(size), wide - 2 * margin, margin, mpp);
+    const inner = wide - 2 * margin;
+    expect(Math.abs(a[5 * inner + inner - 1] - b[5 * inner]) / 50).toBeLessThan(0.2);
+  });
+
+  it("needs no margin when a pixel is wider than the shore and the rounding", () => {
+    expect(terrainMargin(300)).toBe(1);
+    expect(terrainMargin(13)).toBeGreaterThan(15);
   });
 });

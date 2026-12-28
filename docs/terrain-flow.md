@@ -144,3 +144,16 @@ umlenkt, beschleunigt und abschattet und wie geschlossene Buchten Wellen dämpfe
 - **Quellen/Lizenz:** AWS Terrain Tiles (Mapzen; SRTM, GMTED, ETOPO1 u. a.) für das
   Modell, Mapterhorn für das 3D-Gelände. Beide sind frei, Namensnennung ist nötig,
   sobald es öffentlich wird.
+
+## Nachbesserung 2026-12-28
+
+- **Keine Kanten:** Drehung und Bremsen aus den Geländekacheln erreichen einen Strich über 0,33 s statt sofort. Die Kacheln haben ~195-m-Zellen und werden bilinear gelesen, ihre Knicke zeigten sich als Ecken. Hinter einem Kamm sinkt ein Strich über 0,5 s ab und fällt nicht mit dem Boden. Steigen geht sofort.
+- **Rauszoomen:** Striche, die näher dran gestartet sind, blenden beim Rauszoomen zufällig aus, und zwar so viele, wie die Ansicht größer geworden ist (4× je Zoomstufe). Vorher blieb ein dichter Knoten stehen, bis sie von selbst ausliefen.
+- **Verdecken:** Gekippt verdecken Berge und Häuser die Striche dahinter.
+- **Ebenen:** „Windfarbe: Farbfläche | Farbige Partikel“ statt des Schalters „Farbfläche“. Pfeile tragen keine Farbe, mit ihnen kommt die Fläche.
+- **Küstenlinie:** Nur noch über einer Farbfläche. Über dem bloßen Meeresboden zog sie eine dunkle Naht, wo Meer und Fluss aneinanderstoßen.
+- **Entschieden (Gelände):** „G4 Land flacher, Meer tief“ und „K3 K2 und weicher Fluss“ (Umsetzung in docs/ocean-depth.md, 2026-12-28).
+- **Entschieden (Tempo, 2026-12-28):** Zeitraffer wie Windy und Windfinder. Das Tempo bleibt proportional zum Wind, die Strichlänge = Weg der letzten TRAIL_SECONDS. Nah am Spot läuft es höchstens 5× echt (Windy liegt auf höchstem Zoom bei etwa 5–6×). Die Bremse blendet zwischen 4 m/px (~z14) und 1 m/px (~z16) ein (`advectionPxPerSecond`). Bei 43° N gilt:
+  - z16: 5× statt 8,8×
+  - z15: 7,4× statt 15×
+  - ab z13 unverändert (46× und mehr)
