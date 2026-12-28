@@ -29,7 +29,7 @@ import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type Locat
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
 import { groundPrefix, setGround, skyFor, standardStyle, terrainSourceFor, type MapGround, type MapView } from "./locator/standardStyle";
 import { attachHouses } from "../lib/buildings/houses3d";
-import { isSoftwareRendered, MAX_PITCH, syncTerrain, terrainExaggeration } from "../public-map/mapStyle";
+import { isLightTier, isSoftwareRendered, MAX_PITCH, syncTerrain, terrainExaggeration } from "../public-map/mapStyle";
 import { installMouseCamera } from "../public-map/mouseCamera";
 import { hasSeafloor } from "../lib/mapTileSources";
 import { t } from "i18next";
@@ -340,7 +340,8 @@ export default function LocatorMap({
     // 3D houses on Meeresboden from zoom 15 (2026-12-27, docs/buildings-3d.md;
     // Gelände, the other ground with them, is gone since 2026-12-28).
     const houses = attachHouses(map, {
-      wanted: () => !viewRef.current.globe && viewRef.current.ground === "seafloor",
+      // Not without a GPU (light tier, option 7).
+      wanted: () => !isLightTier(map) && !viewRef.current.globe && viewRef.current.ground === "seafloor",
       flatLayer: () => `${groundPrefix(viewRef.current.ground)}:building`,
       beforeLayer: () => `${groundPrefix(viewRef.current.ground)}:boundary`,
     });

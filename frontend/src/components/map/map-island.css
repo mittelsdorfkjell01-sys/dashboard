@@ -165,7 +165,7 @@
    meeting the sea. */
 .swd-island-thumb[data-ground="satellite"] { background: radial-gradient(circle at 30% 30%, #6E7F52 0 22%, transparent 23%), linear-gradient(135deg, #4C5B3A 0 45%, #D8CDB0 45% 58%, #1E4E6A 58% 100%); }
 /* Meeresboden (2026-12-26): turquoise shallows falling to the deep, a depth line across. */
-.swd-island-thumb[data-ground="seafloor"] { background: radial-gradient(ellipse 80% 55% at 18% 22%, transparent 0 52%, rgb(255 255 255 / 55%) 53% 56%, transparent 57%), linear-gradient(135deg, #EEF0E6 0 22%, #00D1D1 22% 34%, #349EA6 34% 48%, #1478A8 48% 66%, #0D4476 66% 84%, #0A2B55 84% 100%); }
+.swd-island-thumb[data-ground="seafloor"] { background: radial-gradient(ellipse 80% 55% at 18% 22%, transparent 0 52%, rgb(255 255 255 / 55%) 53% 56%, transparent 57%), linear-gradient(135deg, #EEEFE7 0 22%, #82B5C1 22% 34%, #4689A5 34% 48%, #215F8A 48% 66%, #123D69 66% 84%, #0B2547 84% 100%); }
 /* The grounds as tiles side by side, name beneath (2026-12-26; two since 2026-12-28). */
 .swd-island-grounds { display: grid; grid-template-columns: repeat(var(--grounds, 3), minmax(0, 1fr)); gap: 8px; padding: 4px 0 2px; }
 .swd-island-ground[aria-disabled="true"] { cursor: not-allowed; opacity: .4; }
