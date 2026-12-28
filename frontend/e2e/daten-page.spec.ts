@@ -833,6 +833,8 @@ test("Spot-Karte meldet fehlende Kartenkacheln und lädt sie erneut", async ({ p
 });
 
 test("Spot-Karte schaltet zwischen Satellit und Meeresboden, beide auch als Globus", async ({ page }) => {
+  // Four ground switches and two globes: room for software WebGL on CI (2026-12-28).
+  test.slow();
   await mockMapTiles(page);
   // Height and imagery tiles: answer with nothing so no network is needed.
   const asked = { dem: 0, imagery: 0 };

@@ -1,0 +1,21 @@
+import { expect, test } from "@playwright/test";
+import { mockBackend } from "./fixtures/publicMapBackend";
+test.setTimeout(180_000);
+for (const mode of ["spots", "wind"]) test(`frames ${mode}`, async ({ page }) => {
+  await mockBackend(page, undefined, true, {});
+  await page.goto(`/map?mode=${mode}&lat=46&lon=8&z=10`);
+  await expect(page.locator(".swd-pm-ground[data-map-ready]")).toHaveCount(1);
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Meeresboden" }).click();
+  await page.keyboard.press("Escape");
+  await page.waitForTimeout(4000);
+  const box = (await page.locator(".swd-pm-ground").boundingBox())!;
+  const t0 = Date.now();
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down({ button: "right" });
+  for (let s = 1; s <= 20; s++) await page.mouse.move(box.x + box.width / 2 + s * 10, box.y + box.height / 2 - s * 8);
+  await page.mouse.up({ button: "right" });
+  const drag = Date.now() - t0;
+  const fps = await page.evaluate(() => new Promise<number>((r) => { let n = 0; const s = performance.now(); const f = () => { n++; if (performance.now() - s < 3000) requestAnimationFrame(f); else r(n / 3); }; requestAnimationFrame(f); }));
+  console.log(`${process.env.LABEL} ${mode}: drag ${drag} ms, ${fps.toFixed(1)} fps`);
+});

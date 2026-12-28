@@ -447,7 +447,7 @@ test("the search disc mirrors back, opens in the middle and finds a spot on the 
 // since the evening (no sky). On the spot map: the camera is the same in
 // every mode, and without particles software WebGL on CI keeps up with the
 // drags (on the wind map every move timed out, 2026-12-28).
-test("right-click and drag tilts and turns Meeresboden, Satellit levels it, the way back keeps the 3D view", async ({ page }) => {
+test("right-click and drag tilts and turns Meeresboden", async ({ page }) => {
   const errors = await open(page, "mode=spots&lat=46&lon=8&z=10");
   const ground = page.locator(".swd-pm-ground");
   await chooseGround(page, "Meeresboden");
@@ -486,6 +486,27 @@ test("right-click and drag tilts and turns Meeresboden, Satellit levels it, the 
   await drag(-400, 40);
   await expect(ground).toHaveAttribute("data-tilted", "true");
   await expect(ground).not.toHaveAttribute("data-bearing", String(bearing));
+  expect(errors).toEqual([]);
+});
+
+// Split from the test above on 2026-12-28: together they ran past CI's 90 s.
+test("Satellit levels Meeresboden's 3D view, the way back (also through the globe) keeps it", async ({ page }) => {
+  const errors = await open(page, "mode=spots&lat=46&lon=8&z=10");
+  const ground = page.locator(".swd-pm-ground");
+  await chooseGround(page, "Meeresboden");
+  const box = (await ground.boundingBox())!;
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  const drag = async (dx: number, dy: number, y0 = cy) => {
+    await page.mouse.move(cx, y0);
+    await page.mouse.down({ button: "right" });
+    for (let step = 1; step <= 20; step += 1) await page.mouse.move(cx + (dx * step) / 20, y0 + (dy * step) / 20);
+    await page.mouse.up({ button: "right" });
+    // The map follows the hand smoothly; data-bearing follows its moveend.
+    await page.waitForTimeout(700);
+  };
+  await drag(200, -160);
+  await expect(ground).toHaveAttribute("data-tilted", "true");
+  await expect(ground).not.toHaveAttribute("data-bearing", "0");
   const turned = await ground.getAttribute("data-bearing");
 
   await chooseGround(page, "Satellit");
@@ -647,6 +668,17 @@ test("switching the ground bridges the load with a still that the new ground wip
     await route.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64") });
   });
   await page.waitForTimeout(800);
+  // Every mask the still is given, kept as it is set: on a slow runner a
+  // per-frame poll missed the short wipe (2026-12-28).
+  await page.evaluate(() => {
+    const seen: string[] = [];
+    (window as unknown as { __wipes: string[] }).__wipes = seen;
+    new MutationObserver(() => {
+      const overlay = document.querySelector<HTMLElement>(".swd-pm .swd-ground-swap");
+      const value = overlay?.style.getPropertyValue("mask-image") || overlay?.style.getPropertyValue("-webkit-mask-image");
+      if (value) seen.push(value);
+    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["style"] });
+  });
   await page.getByRole("button", { name: "Ebenen" }).click();
   await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Meeresboden" }).click();
   const still = page.locator(".swd-pm .swd-ground-swap");
@@ -665,14 +697,10 @@ test("switching the ground bridges the load with a still that the new ground wip
   // is gone — well before the 8 s a ground that never loads waits; nothing
   // pulses.
   const waited = Date.now();
-  const mask = await page.waitForFunction(() => {
-    const overlay = document.querySelector<HTMLElement>(".swd-pm .swd-ground-swap");
-    const value = overlay?.style.getPropertyValue("mask-image") || overlay?.style.getPropertyValue("-webkit-mask-image");
-    return value || (overlay ? false : "gone");
-  }, undefined, { polling: "raf", timeout: 12_000 });
-  expect(await mask.jsonValue()).toMatch(/linear-gradient\(to top/);
   await expect(still).toHaveCount(0, { timeout: 12_000 });
   expect(Date.now() - waited).toBeLessThan(7_000);
+  const wipes = await page.evaluate(() => (window as unknown as { __wipes: string[] }).__wipes);
+  expect(wipes.some((value) => /linear-gradient\(to top/.test(value))).toBe(true);
   await expect(page.locator("[data-ground-loading]")).toHaveCount(0);
   await expect(page.locator("main.swd-pm")).toHaveClass(/is-ground-seafloor/);
   expect(errors).toEqual([]);
