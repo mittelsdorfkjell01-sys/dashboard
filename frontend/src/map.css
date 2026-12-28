@@ -141,7 +141,7 @@
   isolation: isolate;
   /* Before the first tile: the map's own land colour (lib/mapLook.ts
      groundColor), by ground — not the site theme. */
-  background: #EEF0E6;
+  background: #EEEFE7;
 }
 .swd-locator-map[data-ground="satellite"] { background: #1E2A33; }
 /* Since 2026-11-28 the map keeps one mid tone in both themes, so glyphs,

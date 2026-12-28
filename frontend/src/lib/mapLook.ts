@@ -55,13 +55,16 @@ const PLAIN: Palette = {
   town: "#3A3D41", village: "#5F6368", halo: "rgba(255,255,255,0.95)",
 };
 
-/** Meeresboden's land: the light Gelände colours of 2026-12-25. */
+/** Meeresboden's land: the light Gelände colours of 2026-12-25, 12 % less
+ *  saturated, with a firmer road edge and town name (2026-12-28, the user's
+ *  pick "Land von Tiefsee klar, ein ganz bisschen matter" in the artifact
+ *  "Kartenfarben Meeresboden"). */
 const LAND: Palette = {
-  land: "#EEF0E6", urban: "#E8E6DF", wood: "#C3DFB8", grass: "#D7E8C9", park: "#BFDDB5", sand: "#F1E6C6",
+  land: "#EEEFE7", urban: "#E7E6E0", wood: "#C4DDBA", grass: "#D7E6CB", park: "#C0DBB7", sand: "#EEE5C9",
   water: "#9DD0F5", waterName: "#3F78AE",
-  motorway: "#FAD46B", motorwayCase: "#E7B547", road: "#FFFFFF", roadCase: "#CFCFC8", minor: "#FFFFFF", minorCase: "#DADAD3",
+  motorway: "#FAD46B", motorwayCase: "#E7B547", road: "#FFFFFF", roadCase: "#C4C4BC", minor: "#FFFFFF", minorCase: "#DADAD3",
   rail: "#BFC1BB", building: "#E2E0D9", buildingEdge: "#D4D2CA", border: "#9AA0A6",
-  town: "#3A3D41", village: "#5F6368", halo: "rgba(255,255,255,0.92)",
+  town: "#2E3135", village: "#5F6368", halo: "rgba(255,255,255,0.92)",
 };
 
 const SATELLITE = {
@@ -122,17 +125,20 @@ const DEPTH_ANCHORS: Record<MapGround, [string, string]> = {
 export const DEPTH_EDGES = [2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
 const CHART = ["#DDF3FB", "#C3E7F8", "#A6D9F3", "#89C8EC", "#6DB3DF", "#5499CD", "#4280B7", "#33679D", "#2B5A8C", "#244E7C", "#1E436C"];
 /** "Tiefsee": the seafloor from turquoise shallows to the dark deep (depth in m, colour). */
-// 2026-12-28: the user's colours from the draft "Meeresboden: Neigung,
-// Windstriche, Farben" (brighter turquoise shallows, a bluer deep), with the
-// water's tint at 14 % and the relief's shadow at full strength.
+// 2026-12-28, second pick ("Tiefsee ruhig" in the artifact "Kartenfarben
+// Meeresboden"): the deep blue as before, the middle depths slightly
+// desaturated and the shallows a light grey-blue instead of neon turquoise,
+// so the wind colours read better on the water. Before that the same day:
+// turquoise #00D1D1 → #0A2B55 (draft "Meeresboden: Neigung, Windstriche,
+// Farben"). The water's tint stays at 14 %, the relief's shadow at full.
 export const TIEFSEE: [number, string][] = [
-  [3500, "#0A2B55"], [1500, "#0C3768"], [600, "#0D4476"], [200, "#0F5A8A"], [80, "#1478A8"],
-  [30, "#229BBD"], [12, "#349EA6"], [5, "#38ADA6"], [1.5, "#00D1D1"],
+  [3500, "#0B2547"], [1500, "#0E3058"], [600, "#123D69"], [200, "#174C7A"], [80, "#215F8A"],
+  [30, "#307498"], [12, "#4689A5"], [5, "#619EB1"], [1.5, "#82B5C1"],
 ];
 const SEAFLOOR_LOOK = {
   tint: "#0E4A6E", tintOpacity: 0.14,
   shadow: "rgba(2,14,30,1)", highlight: "rgba(255,255,255,0.16)",
-  line: "rgba(255,255,255,0.6)", lineMinor: "rgba(255,255,255,0.32)", text: "#FFFFFF", halo: "rgba(6,34,58,0.7)",
+  line: "rgba(255,255,255,0.5)", lineMinor: "rgba(255,255,255,0.24)", text: "#FFFFFF", halo: "rgba(10,24,36,0.65)",
 };
 
 const TRANSPARENT = "rgba(0,0,0,0)";

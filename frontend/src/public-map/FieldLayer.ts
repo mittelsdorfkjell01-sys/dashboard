@@ -33,8 +33,9 @@ import { t } from "i18next";
 
 /** Cells per side of a sheltered-wave texture (one terrain tile, zoom 9). */
 const EXPOSED_SIZE = 128;
-/** CPU time per frame for building sheltered-wave textures. */
-const EXPOSED_BUDGET_MS = 10;
+/** CPU time per frame for building sheltered-wave textures: 4 ms of a 16.7 ms frame (2026-12-28, was 10 ms,
+ *  which left a 60 fps frame too little for the rest; the plain field shows until all are built). */
+const EXPOSED_BUDGET_MS = 4;
 /** More terrain tiles in view than this (a tilted view to the horizon): plain field. */
 const EXPOSED_MAX_TILES = 48;
 
