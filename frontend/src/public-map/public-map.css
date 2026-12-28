@@ -13,7 +13,7 @@
   --pm-name-halo: #FFFFFF;
   /* The map's land before its tiles (lib/mapLook.ts): Meeresboden's light
      land; Satellit below (2026-12-28). */
-  --pm-ground: #EEF0E6;
+  --pm-ground: #EEEFE7;
   /* Marks belong to the map, not the chrome: they stay the same in both themes. */
   --pm-mark-surface: #FFFFFF;
   --pm-mark-ink: #241C17;

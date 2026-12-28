@@ -198,7 +198,7 @@ export const NAMES_FROM = "relief-over";
 const COAST: Record<MapGround, string> = {
   satellite: "rgba(255,255,255,0.45)",
   // Dark, not white: no light rim along the coast over the seafloor (2026-12-26).
-  seafloor: "rgba(6,34,58,0.45)",
+  seafloor: "rgba(10,24,36,0.4)",
 };
 
 /** Where the names begin, and the coastline over the colour field, wind map only (showCoastline). */
