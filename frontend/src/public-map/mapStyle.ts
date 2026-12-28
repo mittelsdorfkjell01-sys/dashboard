@@ -122,6 +122,18 @@ export function isSoftwareRendered(map: MapLibreMap): boolean {
   return software;
 }
 
+/**
+ * The light tier (option 7, 2026-12-28): without a GPU the same map, but
+ * frugal — arrows (with their colour field) instead of particles, no 3D
+ * houses. Measured in SwiftShader at 1280×800: particles 365 ms per frame,
+ * arrows 18 ms. The particles stay one tap away under Ebenen.
+ * End-to-end tests that check the full map on a CI without a GPU set
+ * `window.__swdFullTier` before the page loads.
+ */
+export function isLightTier(map: MapLibreMap): boolean {
+  return isSoftwareRendered(map) && !(globalThis as { __swdFullTier?: boolean }).__swdFullTier;
+}
+
 /** Terrain on while tilted, off when flat. Without a GPU the view still
  *  tilts, but flat: the terrain mesh made every frame about ten times slower
  *  there (measured 2026-12-23, SwiftShader). */
@@ -198,7 +210,7 @@ export const NAMES_FROM = "relief-over";
 const COAST: Record<MapGround, string> = {
   satellite: "rgba(255,255,255,0.45)",
   // Dark, not white: no light rim along the coast over the seafloor (2026-12-26).
-  seafloor: "rgba(6,34,58,0.45)",
+  seafloor: "rgba(10,24,36,0.4)",
 };
 
 /** Where the names begin, and the coastline over the colour field, wind map only (showCoastline). */
