@@ -27,14 +27,14 @@ import ForecastTile, { type TileHour } from "./ForecastTile";
 import { playDockMorph, snapshotDock, type DockSnapshot } from "./dockMorph";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { groundStyle, groundTilts, setGroundCamera, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, tiltWithMiddleButton, NAMES_FROM, showCoastline, syncTerrain, terrainExaggeration, waterMaskStyle, type GroundView } from "./mapStyle";
-import { setDepths, withGround } from "../lib/mapLook";
+import { groundStyle, groundTilts, setGroundCamera, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, NAMES_FROM, showCoastline, syncTerrain, terrainExaggeration, waterMaskStyle, type GroundView } from "./mapStyle";
+import { installMouseCamera } from "./mouseCamera";
+import { setDepths } from "../lib/mapLook";
 import { hasSeafloor } from "../lib/mapTileSources";
 import { seafloorDepthAt } from "../lib/seafloorProtocol";
 import { TerrainFlowSource, terrainFlowBaseUrl } from "../weather-map/terrainFlow";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
-import { setMapTheme, useMapTheme, type MapTheme } from "../lib/mapTheme";
 import { getLenis } from "../lib/lenis";
 import MapIsland, { IslandButton, IslandDivider, IslandGrounds, IslandSwitch, LocateGlyph } from "../components/map/MapIsland";
 import { MODES } from "./mapModes";
@@ -56,8 +56,7 @@ import { placeUrl } from "../lib/mapLinks";
 import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_FONT } from "./spotImages";
 import { tilesForComponent, tilesForWind, type WaveComponent } from "./fieldSample";
 import MapPins from "./MapPins";
-import { ALL_LEVELS, warmCoarserTiles } from "./tileWarmup";
-import { FLOOR_DEPTH, FLOOR_OVERVIEW } from "../lib/mapFloor";
+import { warmCoarserTiles } from "./tileWarmup";
 import { allowsPrefetch } from "../lib/mapPrefetch";
 import "./public-map.css";
 import { t } from "i18next";
@@ -174,9 +173,9 @@ function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean
  * the names. Only the hidden water mask is a second map, built on the
  * first visit to the wave map.
  */
-/** Spot names: dark on the light map, white on the dark map and on imagery. */
-function inkFor(ground: GroundView["ground"], theme: MapTheme): SpotLayerState["ink"] {
-  return ground === "satellite" || theme === "dark" ? "light" : "dark";
+/** Spot names: white on imagery, dark on Meeresboden's light land. */
+function inkFor(ground: GroundView["ground"]): SpotLayerState["ink"] {
+  return ground === "satellite" ? "light" : "dark";
 }
 
 export default function PublicMap({ embedded, onSpotSelect }: {
@@ -196,11 +195,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const goBack = useMapBack();
   const { units } = usePrefs();
   const originsMixed = useSpotOriginsMixed();
-  // The page chrome follows the site theme; the map itself its own light or
-  // dark (2026-12-25: light by default, "Karte dunkel" under Ebenen).
+  // The page chrome follows the site theme; the map keeps its own look.
   const theme = useSiteTheme();
-  const mapTheme = useMapTheme();
-  const themeRef = useRef<MapTheme>(mapTheme);
   const embeddedRef = useRef(Boolean(embedded));
   // The page the map was opened on. A last moveend can land after "Zurück"
   // has already routed away; written then, the map's lat/lon/z ended up on
@@ -264,8 +260,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     waves: { field: true, arrows: true },
   }));
 
-  // --- ground: Gelände (default since 2026-12-25), Karte or Satellit, flat or as a globe
-  const [view, setView] = useState<GroundView>({ ground: "terrain", globe: false, depths: false });
+  // --- ground: Satellit (default since 2026-12-28) or Meeresboden, flat or as a globe
+  const [view, setView] = useState<GroundView>({ ground: "satellite", globe: false, depths: false });
   /** Tilt and compass of the view, for tests and debugging. */
   const [camera, setCamera] = useState({ tilted: false, bearing: 0, europe: true });
   const viewRef = useRef(view);
@@ -282,7 +278,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   /** Creates the hidden water mask on first use (set by the map effect). */
   const ensureMaskRef = useRef<() => MapLibreMap | undefined>(() => undefined);
   const spotNamesRef = useRef(new Map<string, string>());
-  const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", callout: initialUrl.current.mode === "spots" && !embedded?.minimal, ink: inkFor("terrain", themeRef.current) });
+  const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", callout: initialUrl.current.mode === "spots" && !embedded?.minimal, ink: inkFor("satellite") });
 
   useEffect(() => {
     if (!groundRef.current || !maskRef.current) return;
@@ -291,10 +287,10 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const camera = { center: initialUrl.current.center, zoom: toCanvasZoom(initialUrl.current.zoom) };
     try {
       ground = new maplibregl.Map({
-        container: groundRef.current, style: groundStyle(viewRef.current, themeRef.current), ...camera,
+        container: groundRef.current, style: groundStyle(viewRef.current), ...camera,
         // Tilting and turning (2026-12-26 tilt, 2026-12-27 turning too): two
-        // fingers on a phone, right-click and drag on a computer, in Gelände
-        // and Meeresboden only (setGroundCamera). Not inside a page.
+        // fingers on a phone, right-click and drag on a computer, on
+        // Meeresboden only (setGroundCamera). Not inside a page.
         minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false,
         dragRotate: !embeddedRef.current, pitchWithRotate: !embeddedRef.current,
         maxPitch: embeddedRef.current || !groundTilts(viewRef.current) ? 0 : MAX_PITCH,
@@ -311,6 +307,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         },
       });
       setGroundCamera(ground, !embeddedRef.current && groundTilts(viewRef.current));
+      if (!embeddedRef.current) installMouseCamera(ground, { turn: true });
       // The "Ctrl + scroll" hint is for someone wheeling ON the map. A page
       // already gliding (Lenis) carries the map under a resting pointer, and
       // every wheel tick then flashed the dark hint on and off across the
@@ -359,13 +356,13 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       return mask;
     };
     // The weather layers, between the ground and the names (stage 2,
-    // 2026-12-05). Every style load (Karte / Luftbild, globe) starts without
+    // 2026-12-05). Every style load (Satellit / Meeresboden, globe) starts without
     // them, so they go in again each time.
     const installWeather = () => {
       const { field, particles, arrows } = layersRef.current;
       if (!ground.getLayer(NAMES_FROM)) return;
       for (const layer of [field, particles, arrows]) if (layer && !ground.getLayer(layer.id)) ground.addLayer(layer, NAMES_FROM);
-      showCoastline(ground, modeRef.current !== "spots", modeRef.current === "wind");
+      showCoastline(ground, modeRef.current !== "spots");
     };
     ground.on("style.load", installWeather);
     // The spots sit on top of the names (2026-12-03, before DOM buttons
@@ -402,7 +399,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     };
     // Wind, colour and arrows stay on the water, also over the seafloor.
     keepWeatherOnSurface(ground);
-    const stopMiddleTilt = embeddedRef.current ? () => {} : tiltWithMiddleButton(ground);
     const terrainOnTilt = () => { if (ground.getPitch() > 0.5 && !ground.getTerrain()) keepTerrain(); };
     ground.on("style.load", keepTerrain);
     ground.on("pitch", terrainOnTilt);
@@ -457,15 +453,10 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); layersRef.current.mask?.resize(); }));
     resize.observe(groundRef.current);
     // Coarser tiles are fetched ahead while the map idles, so zooming out
-    // finds them in the cache (2026-12-02). Sea and deep water need none:
-    // the floor carries them (lib/mapFloor.ts). The relief goes all the way
-    // out, land detail and the tiled depth a few levels (2026-12-21).
+    // finds them in the cache (2026-12-02): land detail and the imagery a
+    // few levels (2026-12-21).
     const stopWarming = warmCoarserTiles(ground, [
-      { id: "relief", levels: ALL_LEVELS, budget: 300 },
       { id: "base", levels: 4, budget: 80 },
-      { id: "depth", levels: 4, budget: 80 },
-      { id: FLOOR_DEPTH, levels: ALL_LEVELS, budget: 100 },
-      { id: FLOOR_OVERVIEW, levels: ALL_LEVELS, budget: 100 },
       { id: "imagery", levels: 3 },
     ], allowsPrefetch);
     return () => {
@@ -477,7 +468,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       ground.off("pitch", terrainOnTilt);
       ground.off("pitchend", keepTerrain);
       ground.off("moveend", noteCamera);
-      stopMiddleTilt();
       resize.disconnect();
       layersRef.current.particles?.destroy();
       layersRef.current.arrows?.destroy();
@@ -728,16 +718,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const [layersOpen, setLayersOpen] = useState(false);
   // "Orte" (2026-12-26): the spot page's places around the spots in view.
   const [placesOn, setPlacesOn] = useState(false);
-  // "Höhenlinien" (2026-12-26): Gelände without its contour lines and their
-  // heights shows the relief alone. Applied on every style load.
-  const [contoursOn, setContoursOn] = useState(true);
-  useEffect(() => {
-    if (!map) return;
-    const apply = () => showContours(map, contoursOn);
-    apply();
-    map.on("style.load", apply);
-    return () => { map.off("style.load", apply); };
-  }, [map, contoursOn]);
   const [creditOpen, setCreditOpen] = useState(false);
   const places = useMapPlaces(map, spots, placesOn && !minimal, () => setSelection(null));
   const placeOpen = Boolean(places.selected && places.row.length > 0);
@@ -810,9 +790,14 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     return () => { follow.dispose(); imageryZoomRef.current = null; };
   }, [map]);
 
-  // Karte / Luftbild and the globe: the map and its water mask take the new
-  // style (the projection lives in it); weather layers, coastline and spots
-  // go back in on its style.load. The globe keeps the zoom (2026-12-27).
+  /** The 3D view left for a flat one (Satellit, the globe), taken up again
+   *  on the way back to Meeresboden (2026-12-28: "man soll einfach in der
+   *  3D-Sicht bleiben"; before, the way back landed flat). */
+  const leftTiltRef = useRef<{ pitch: number; bearing: number } | null>(null);
+
+  // Satellit / Meeresboden and the globe: the map and its water mask take
+  // the new style (the projection lives in it); weather layers, coastline and
+  // spots go back in on its style.load. The globe keeps the zoom (2026-12-27).
   const restyle = useCallback((next: GroundView, previous: GroundView) => {
     const { mask } = layersRef.current;
     if (!map) return;
@@ -821,17 +806,30 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       if (next.depths !== previous.depths) setDepths(map, next.depths);
       return;
     }
-    spotStateRef.current = { ...spotStateRef.current, ink: inkFor(next.ground, themeRef.current) };
-    map.setStyle(groundStyle(next, themeRef.current), { diff: false });
+    // The camera first, on the style still in place: Satellit and the globe
+    // stay flat and north-up, so a tilted or turned view levels out under the
+    // still of the old ground and the new one wipes in already flat
+    // (2026-12-27). Back on Meeresboden the 3D view comes back as it was.
+    // Done after setStyle, the levelling dropped the terrain of a style
+    // still loading: MapLibre threw, and the still of the old ground stayed
+    // until the next switch (2026-12-28, "von Seafloor zu Satellit buggt es").
+    if (!embeddedRef.current) {
+      const tilts = groundTilts(next);
+      if (!tilts && groundTilts(previous) && (map.getPitch() > 0.5 || Math.abs(map.getBearing()) > 0.5)) {
+        leftTiltRef.current = { pitch: map.getPitch(), bearing: map.getBearing() };
+      }
+      setGroundCamera(map, tilts);
+      const back = tilts ? leftTiltRef.current : null;
+      if (back) {
+        leftTiltRef.current = null;
+        map.jumpTo(back);
+      }
+      if (mask) mask.jumpTo(tilts ? { pitch: map.getPitch(), bearing: map.getBearing() } : { pitch: 0, bearing: 0 });
+    }
+    spotStateRef.current = { ...spotStateRef.current, ink: inkFor(next.ground) };
+    map.setStyle(groundStyle(next), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     imageryZoomRef.current?.refresh();
-    // Karte, Satellit and the globe stay flat and north-up: a tilted or
-    // turned view levels out under the still of the old ground, so the new
-    // one wipes in already flat (2026-12-27).
-    if (!embeddedRef.current) {
-      setGroundCamera(map, groundTilts(next));
-      if (mask && !groundTilts(next)) mask.jumpTo({ pitch: 0, bearing: 0 });
-    }
     if (next.globe === previous.globe) return;
     const floor = next.globe ? 0.6 : 1.5;
     // The zoom stays as it is (2026-12-27: "bei der gleichen Zoom-Stärke
@@ -856,18 +854,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     });
   }, [map, restyle]);
 
-  // "Karte dunkel" restyles the ground; weather layers and spots go back in
-  // on style.load.
-  useEffect(() => {
-    if (themeRef.current === mapTheme) return;
-    themeRef.current = mapTheme;
-    spotStateRef.current = { ...spotStateRef.current, ink: inkFor(viewRef.current.ground, mapTheme) };
-    map?.setStyle(groundStyle(viewRef.current, mapTheme), { diff: false });
-  }, [map, mapTheme]);
-
   // A style still loading gets the coastline from its own style.load.
   useEffect(() => {
-    if (map) showCoastline(map, mode !== "spots", mode === "wind");
+    if (map) showCoastline(map, mode !== "spots");
   }, [map, mode]);
 
   // --- group bloom (2026-12-04) ------------------------------------------------------
@@ -1153,7 +1142,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const Title = embedded ? "h2" : "h1";
 
   return (
-    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground} is-map-${mapTheme}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${placeOpen ? " has-place" : ""}`} aria-labelledby="swd-pm-title">
+    <Root ref={rootRef} data-island-frame data-lenis-prevent={embedded ? undefined : ""} className={`swd-pm${embedded ? " is-embedded" : ""} ${theme === "dark" ? "is-dark" : "sw-theme-light"} is-${mode} is-ground-${view.ground}${view.globe ? " is-globe" : ""}${weather ? " has-tile" : ""}${placeOpen ? " has-place" : ""}`} aria-labelledby="swd-pm-title">
       <Title id="swd-pm-title" className="sr-only">{t("map.title")}</Title>
       {/* The map surface is named per mode and says how to use it without a
           pointer (carried over from the retired MapView, main 2d9d172f). */}
@@ -1241,21 +1230,15 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                 <IslandGrounds
                   label={t("map.baseMap")}
                   value={view.ground}
-                  onChange={(ground) => { if (view.ground !== ground) applyView(withGround(view, ground)); }}
+                  onChange={(ground) => { if (view.ground !== ground) applyView({ ...view, ground }); }}
                   options={[
-                    { id: "terrain", label: t("map.terrain") },
-                    { id: "map", label: t("map.mapGround") },
                     { id: "satellite", label: t("map.satellite") },
                     { id: "seafloor", label: t("map.seafloor"), disabled: !camera.europe, title: t("map.europeOnly") },
                   ]}
                 />
                 <IslandDivider />
                 <IslandSwitch id="swd-pm-layer-depths" label={t("map.depths")} checked={view.depths} disabled={!camera.europe && !view.depths} title={t("map.europeOnly")} onChange={(on) => applyView({ ...view, depths: on })} />
-                {view.ground === "terrain" && (
-                  <IslandSwitch id="swd-pm-layer-contours" label={t("map.contours")} checked={contoursOn} onChange={setContoursOn} />
-                )}
                 <IslandSwitch id="swd-pm-layer-globe" label={t("map.globe")} checked={view.globe} onChange={(on) => applyView({ ...view, globe: on })} />
-                <IslandSwitch id="swd-pm-layer-dark" label={t("map.darkMap")} checked={mapTheme === "dark"} onChange={(on) => setMapTheme(on ? "dark" : "light")} />
                 <IslandSwitch id="swd-pm-layer-places" label={t("map.places")} checked={placesOn} onChange={setPlacesOn} />
                 {weather && <>
                   <IslandSwitch id="swd-pm-layer-field" label={t("map.colourField")} checked={fieldOn} onChange={(on) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: on } } : { ...current, waves: { ...current.waves, field: on } })} />
@@ -1301,7 +1284,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                   </button>
                   {creditOpen && (
                     <p id="swd-pm-credit-text" className="text-micro">
-                      {view.ground === "satellite" ? t("map.creditSatellite") : view.ground === "terrain" ? t("map.creditTerrain") : ""}
+                      {view.ground === "satellite" ? t("map.creditSatellite") : ""}
+                      {view.depths || view.ground === "seafloor" ? t("map.creditHeights") : ""}
                       {view.depths || view.ground === "seafloor" ? t("map.creditDepth") : ""}
                       {t("map.creditMap")}
                     </p>
@@ -1341,15 +1325,3 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     </Root>
   );
 }
-
-/** The contour lines and their heights, on or off (Gelände only has them). */
-function showContours(map: maplibregl.Map, on: boolean) {
-  for (const id of CONTOUR_LAYERS) {
-    try {
-      if (map.getLayer(id)) map.setLayoutProperty(id, "visibility", on ? "visible" : "none");
-    } catch {
-      // A style still loading applies it on its own style.load.
-    }
-  }
-}
-const CONTOUR_LAYERS = ["contour", "contour-name"];

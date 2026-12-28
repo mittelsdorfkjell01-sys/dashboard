@@ -16,7 +16,6 @@ import DayDirectionRose, { dayDirections } from "./DayDirectionRose";
 import { windMapHref } from "../../weather-map/fieldUrlState";
 import { SPOT_FOCUS_ZOOM } from "../../weather-map/camera";
 import CornerArrow from "./CornerArrow";
-import { useMapTheme } from "../../lib/mapTheme";
 
 const RoseMapGround = lazy(() => import("./RoseMapGround"));
 
@@ -85,8 +84,6 @@ export default function SpotRoseTile({
   const [page, setPage] = useState(0);
   const [showMap, setShowMap] = useState(false);
   const fillRef = useRef<HTMLDivElement>(null);
-  // The rose's inks follow the map under it, not the page (2026-12-25).
-  const mapTheme = useMapTheme();
   const squareRef = useRef<HTMLDivElement>(null);
   const side = useFillSide(fill && Boolean(reading), fillRef, squareRef);
 
@@ -141,13 +138,13 @@ export default function SpotRoseTile({
       >
       {/* One fixed 3:2 map (2026-12-26): only the rose on it swipes — "Jetzt"
           and "Tagesverlauf" both stand on the spot's map. */}
-      <div ref={frameRef} data-map-theme={mapTheme} className="swd-rose-map swd-rose-frame relative aspect-[3/2] w-full overflow-hidden rounded-card bg-tile">
+      <div ref={frameRef} className="swd-rose-map swd-rose-frame relative aspect-[3/2] w-full overflow-hidden rounded-card bg-tile">
         {showMap && (
           <Suspense fallback={null}>
             <RoseMapGround lat={lat} lng={lng} />
           </Suspense>
         )}
-        {mapTheme === "light" && <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40" />}
+        <span aria-hidden className="absolute inset-0 bg-[var(--sw-page)] opacity-40" />
         <div
           ref={scrollerRef}
           onScroll={(event) => {
@@ -217,7 +214,7 @@ export default function SpotRoseTile({
       </div>
       <div className="mt-2 flex shrink-0 items-center gap-3">
         {page === 0 ? (
-          <span aria-hidden data-map-theme={mapTheme} className="swd-rose-map flex flex-wrap items-center gap-x-3.5 gap-y-1 text-micro leading-snug text-muted">
+          <span aria-hidden className="swd-rose-map flex flex-wrap items-center gap-x-3.5 gap-y-1 text-micro leading-snug text-muted">
             <LegendSwatch className="bg-[var(--sw-rose-wind)]" label={t("spot.rose.wind")} />
             {hasGust && <LegendSwatch className="bg-[var(--sw-rose-gust)]" label={t("spot.rose.gust")} />}
             {hasWaves && <LegendSwatch className="bg-[var(--sw-rose-wave)]" label={t("spot.rose.waves")} />}

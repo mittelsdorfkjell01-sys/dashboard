@@ -429,13 +429,13 @@ test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({
   await expect(root).toHaveAttribute("data-map-active", "true");
   await expect(root).toHaveAttribute("data-lenis-prevent", "");
   // The island (2026-12-20): one dark capsule at the bottom centre, the same
-  // in both themes, with Karte | Luftbild, − +, location, route and layers.
+  // in both themes, with Satellit | Meeresboden, − +, location, route and layers.
   const island = map.getByRole("toolbar", { name: "Kartensteuerung" });
   await expect(island).toHaveCSS("background-color", "rgb(30, 36, 41)");
   const islandBox = (await island.boundingBox())!;
   expect(Math.abs(islandBox.x + islandBox.width / 2 - 640)).toBeLessThanOrEqual(2);
   expect(islandBox.y + islandBox.height).toBeGreaterThan(900 - 60);
-  await expect(island.getByRole("group", { name: "Kartenebene" }).getByRole("button")).toHaveText(["Gelände", "Karte", "Satellit"]);
+  await expect(island.getByRole("group", { name: "Kartenebene" }).getByRole("button")).toHaveText(["Satellit", "Meeresboden"]);
   // Phones pinch: − and + only where a pointer hovers.
   const zoomControls = isMobile ? [] : [island.getByRole("button", { name: "Vergrößern" }), island.getByRole("button", { name: "Verkleinern" })];
   await expect(island.getByRole("button", { name: "Vergrößern" })).toHaveCount(isMobile ? 0 : 1);
@@ -828,11 +828,11 @@ test("Spot-Karte meldet fehlende Kartenkacheln und lädt sie erneut", async ({ p
   await expect(map.locator(".swd-locator-map")).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
 });
 
-test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", async ({ page }) => {
+test("Spot-Karte schaltet zwischen Satellit und Meeresboden, beide auch als Globus", async ({ page }) => {
   await mockMapTiles(page);
   // Height and imagery tiles: answer with nothing so no network is needed.
   const asked = { dem: 0, imagery: 0 };
-  await page.route(/elevation-tiles-prod\/terrarium\/|tiles\.mapterhorn\.com\//, (route) => { asked.dem += 1; return route.abort("failed"); });
+  await page.route(/tiles\.mapterhorn\.com\//, (route) => { asked.dem += 1; return route.abort("failed"); });
   await page.route(/server\.arcgisonline\.com\//, (route) => { asked.imagery += 1; return route.abort("failed"); });
   await page.setViewportSize({ width: 1280, height: 900 });
   const map = await openLocator(page);
@@ -844,8 +844,9 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
 
   await openFullscreen(map);
   const island = map.getByRole("toolbar", { name: "Kartensteuerung" });
-  // Karte | Luftbild sit in the island itself; the layer field holds the rest.
-  const choose = async (name: "Gelände" | "Karte" | "Satellit") => {
+  // Satellit | Meeresboden sit in the island itself (2026-12-27: Gelände and
+  // Karte are gone); the layer field holds the rest.
+  const choose = async (name: "Satellit" | "Meeresboden") => {
     await island.getByRole("group", { name: "Kartenebene" }).getByRole("button", { name, exact: true }).click();
   };
   const field = map.getByRole("group", { name: "Kartenebene wählen" });
@@ -857,13 +858,14 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
     await expect(island.getByRole("button", { name: "Kartenebene wählen" })).toHaveAttribute("aria-expanded", "false");
   };
 
-  // Gelände carries relief, contours and sea depth, so it asks for height
-  // tiles; Karte is the same map, flat.
-  await choose("Gelände");
-  await expect(root).toHaveAttribute("data-ground", "terrain");
+  // Meeresboden shades the land from height tiles; Wassertiefen stay off
+  // until asked for (2026-12-27).
+  await choose("Meeresboden");
+  await expect(root).toHaveAttribute("data-ground", "seafloor");
   await expect.poll(() => asked.dem).toBeGreaterThan(0);
-  await choose("Karte");
-  await expect(root).toHaveAttribute("data-ground", "map");
+  await island.getByRole("button", { name: "Kartenebene wählen" }).click();
+  await expect(field.getByRole("checkbox", { name: "Wassertiefen" })).not.toBeChecked();
+  await island.getByRole("button", { name: "Kartenebene wählen" }).click();
   await choose("Satellit");
   await expect(root).toHaveAttribute("data-ground", "satellite");
 
@@ -875,8 +877,8 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
   await expect(root).toHaveAttribute("data-ground", "satellite");
   await page.waitForTimeout(800);
   expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(zoomBefore, 1);
-  await choose("Karte");
-  await expect(root).toHaveAttribute("data-ground", "map");
+  await choose("Meeresboden");
+  await expect(root).toHaveAttribute("data-ground", "seafloor");
   await expect(root).toHaveAttribute("data-globe", "true");
   await globe();
   await expect(root).toHaveAttribute("data-globe", "false");

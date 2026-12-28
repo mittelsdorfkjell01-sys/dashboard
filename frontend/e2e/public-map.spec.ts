@@ -42,6 +42,14 @@ async function open(page: Page, query: string, withWaves = false) {
   return errors;
 }
 
+/** Picks a ground under Ebenen and closes the field again. */
+async function chooseGround(page: Page, name: "Satellit" | "Meeresboden") {
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name }).click();
+  await expect(page.locator("main.swd-pm")).toHaveClass(name === "Satellit" ? /is-ground-satellite/ : /is-ground-seafloor/);
+  await page.keyboard.press("Escape");
+}
+
 /** Since 2026-12-03 MapLibre draws the spots; a tap on the map hits them.
  *  Spot A (54 N, 10 E) sits in the middle of every `lat=54&lon=10` view.
  *  The keyboard list holds it once the layers are drawn. */
@@ -169,40 +177,29 @@ test("waves are colour plus arrows in the direction of travel, without a legend"
   await shot(page, "waves");
 });
 
-// 2026-12-25: the map is light Gelände by default in both site themes; only
-// "Karte dunkel" under Ebenen turns it dark, remembered on the device.
-test("light theme draws the light Gelände ground", async ({ page }) => {
+// 2026-12-28: the map opens on Satellit in both site themes; the dark map
+// ("Karte dunkel", 2026-12-25 to 12-27) is gone, and nothing remembers it.
+test("opens on Satellit with no dark map to choose", async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem("sw-theme", "light"));
-  await open(page, "mode=wind&lat=54&lon=10&z=9");
-  await expect(page.locator("main.swd-pm")).not.toHaveClass(/is-dark/);
-  await expect(page.locator("main.swd-pm")).toHaveClass(/is-ground-terrain/);
-  const ground = await page.locator("main.swd-pm .swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor);
-  expect(ground).toBe("rgb(238, 240, 230)");
-});
-
-test("Karte dunkel turns the map dark and keeps it on the next visit", async ({ page }) => {
-  const errors = await open(page, "mode=spots&lat=54&lon=10&z=7");
+  const errors = await open(page, "mode=wind&lat=54&lon=10&z=9");
   const main = page.locator("main.swd-pm");
-  await expect(main).toHaveClass(/is-map-light/);
+  await expect(main).not.toHaveClass(/is-dark/);
+  await expect(main).toHaveClass(/is-ground-satellite/);
+  await expect(main).not.toHaveClass(/is-map-/);
+  expect(await main.locator(".swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgb(30, 42, 51)");
   await page.getByRole("button", { name: "Ebenen" }).click();
-  const field = page.getByRole("group", { name: "Ebenen" });
-  await expect(field.getByText("Karte dunkel")).toBeVisible();
-  await field.getByText("Karte dunkel").click();
-  await expect(page.getByRole("checkbox", { name: "Karte dunkel" })).toBeChecked();
-  await expect(main).toHaveClass(/is-map-dark/);
-  expect(await main.locator(".swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgb(75, 84, 78)");
-  expect(await page.evaluate(() => window.localStorage.getItem("sw-map-theme"))).toBe("dark");
-  await page.reload();
-  await expect(page.locator("main.swd-pm")).toHaveClass(/is-map-dark/);
+  await expect(page.getByRole("checkbox", { name: "Karte dunkel" })).toHaveCount(0);
+  await expect(page.getByRole("checkbox", { name: "Höhenlinien" })).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 
-test("dark theme turns the panels dark but keeps the map light", async ({ page }) => {
+test("dark theme turns the panels dark but keeps Meeresboden's land light", async ({ page }) => {
   await page.addInitScript(() => window.localStorage.setItem("sw-theme", "dark"));
   await open(page, "mode=wind&lat=54&lon=10&z=9");
   await expect(page.locator("main.swd-pm")).toHaveClass(/is-dark/);
   const tile = await page.locator(".swd-pm-tile").evaluate((element) => getComputedStyle(element).backgroundColor);
   expect(tile).toBe("rgb(26, 31, 36)");
+  await chooseGround(page, "Meeresboden");
   const ground = await page.locator("main.swd-pm .swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor);
   expect(ground).toBe("rgb(238, 240, 230)");
   await page.waitForTimeout(800);
@@ -269,7 +266,7 @@ test("in the forecast strip a mouse drag and the wheel move the clock", async ({
   await expect(status).not.toHaveText(dragged);
 });
 
-test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe", async ({ page }) => {
+test("Ebenen switches Satellit and Meeresboden and turns each into a globe", async ({ page }) => {
   const errors = await open(page, "mode=spots&lat=54&lon=10&z=7");
   const main = page.locator("main.swd-pm");
   // The ground choice is there on the spot map too, not only for the weather.
@@ -277,20 +274,16 @@ test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe",
   // exactly as wide as the island.
   await page.getByRole("button", { name: "Ebenen" }).click();
   const ground = page.getByRole("group", { name: "Ebenen" });
-  // Since 2026-12-26 the grounds are three tiles side by side, name beneath.
+  // Since 2026-12-26 the grounds are tiles side by side, name beneath; two
+  // since 2026-12-28 (Gelände and Karte are gone).
   const grounds = ground.getByRole("radiogroup", { name: "Grundkarte" });
-  // Meeresboden (2026-12-26) the fourth, for Europe.
-  await expect(grounds.getByRole("radio")).toHaveText(["Gelände", "Karte", "Satellit", "Meeresboden"]);
-  await expect(grounds.getByRole("radio", { name: "Gelände" })).toHaveAttribute("aria-checked", "true");
+  await expect(grounds.getByRole("radio")).toHaveText(["Satellit", "Meeresboden"]);
+  await expect(grounds.getByRole("radio", { name: "Satellit" })).toHaveAttribute("aria-checked", "true");
   const tiles = await grounds.getByRole("radio").evaluateAll((items) => items.map((item) => item.getBoundingClientRect().top));
   expect(new Set(tiles.map(Math.round)).size).toBe(1);
-  await expect(main).toHaveClass(/is-ground-terrain/);
-  await grounds.getByRole("radio", { name: "Karte" }).click();
-  await expect(main).toHaveClass(/is-ground-map/);
+  await expect(main).toHaveClass(/is-ground-satellite/);
   await expect.poll(async () => Math.round((await ground.boundingBox())!.width))
     .toBe(Math.round((await page.getByRole("toolbar", { name: "Kartensteuerung" }).boundingBox())!.width));
-  await grounds.getByRole("radio", { name: "Satellit" }).click();
-  await expect(main).toHaveClass(/is-ground-satellite/);
   // The sources sit behind a small "!" and unfold in place.
   const sources = ground.getByRole("button", { name: "Kartenquellen" });
   await expect(sources).toHaveAttribute("aria-expanded", "false");
@@ -299,13 +292,17 @@ test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe",
   await expect(sources).toHaveAttribute("aria-expanded", "true");
   await expect(ground).toContainText("Esri");
   await expect(ground).toContainText("OpenStreetMap");
-  // Meeresboden brings the water depths along; they can be switched off there.
+  // Meeresboden no longer brings the water depths along (2026-12-28); they
+  // are switched on by hand.
   const depths = page.getByRole("checkbox", { name: "Wassertiefen" });
   await expect(depths).not.toBeChecked();
   await grounds.getByRole("radio", { name: "Meeresboden" }).click();
   await expect(main).toHaveClass(/is-ground-seafloor/);
-  await expect(depths).toBeChecked();
+  await expect(depths).not.toBeChecked();
   await expect(ground).toContainText("EMODnet");
+  await expect(ground).toContainText("Mapterhorn");
+  await depths.check({ force: true });
+  await expect(depths).toBeChecked();
   await depths.uncheck({ force: true });
   await expect(main).toHaveClass(/is-ground-seafloor/);
   await grounds.getByRole("radio", { name: "Satellit" }).click();
@@ -315,8 +312,8 @@ test("Ebenen switches Gelände, Karte and Satellit and turns each into a globe",
   const zoomInUrl = () => page.evaluate(() => Number(new URL(location.href).searchParams.get("z")));
   await page.waitForTimeout(1_000);
   expect(await zoomInUrl()).toBeCloseTo(7, 1);
-  await grounds.getByRole("radio", { name: "Karte" }).click();
-  await expect(main).toHaveClass(/is-ground-map/);
+  await grounds.getByRole("radio", { name: "Meeresboden" }).click();
+  await expect(main).toHaveClass(/is-ground-seafloor/);
   await expect(main).toHaveClass(/is-globe/);
   await page.getByRole("checkbox", { name: "Globus" }).uncheck({ force: true });
   await expect(main).not.toHaveClass(/is-globe/);
@@ -434,34 +431,73 @@ test("the search disc mirrors back, opens in the middle and finds a spot on the 
 // 2026-12-26 (user decision): the map starts flat and tilts only on purpose —
 // right-click and drag on a computer, two fingers on a phone — so the wind
 // can be seen over the terrain. The globe never tilts. Since 2026-12-27 it
-// turns too, in Gelände and Meeresboden; Karte (and Satellit) level the view
-// and turn north up again.
-test("right-click and drag tilts and turns Gelände, Karte levels it again", async ({ page }) => {
+// turns too, on Meeresboden; Satellit levels the view and turns north up.
+// 2026-12-28: calmer, and a sideways drag only turns, and the 3D view comes
+// back after Satellit or the globe. Later that day the user's own setting
+// (mouseCamera.ts): the same turn per pixel anywhere, smoothed, up to 80°.
+test("right-click and drag tilts and turns Meeresboden, Satellit levels it, the way back keeps the 3D view", async ({ page }) => {
   const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
   const ground = page.locator(".swd-pm-ground");
+  await chooseGround(page, "Meeresboden");
   await expect(ground).not.toHaveAttribute("data-tilted", "true");
   const box = (await ground.boundingBox())!;
   const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
-  await page.mouse.move(cx, cy);
-  await page.mouse.down({ button: "right" });
+  const drag = async (dx: number, dy: number, y0 = cy) => {
+    await page.mouse.move(cx, y0);
+    await page.mouse.down({ button: "right" });
+    for (let step = 1; step <= 20; step += 1) await page.mouse.move(cx + (dx * step) / 20, y0 + (dy * step) / 20);
+    await page.mouse.up({ button: "right" });
+    // The map follows the hand smoothly; data-bearing follows its moveend.
+    await page.waitForTimeout(700);
+  };
   // Diagonal: up tilts, sideways turns.
-  for (let step = 1; step <= 10; step += 1) await page.mouse.move(cx + step * 20, cy - step * 16);
-  await page.mouse.up({ button: "right" });
+  await drag(200, -160);
   await expect(ground).toHaveAttribute("data-tilted", "true");
   await expect(ground).not.toHaveAttribute("data-bearing", "0");
+  // 0.3° per pixel, not MapLibre's 0.8: about 60° here, not 160.
+  const bearing = Number(await ground.getAttribute("data-bearing"));
+  expect(Math.abs(bearing)).toBeGreaterThan(45);
+  expect(Math.abs(bearing)).toBeLessThan(80);
+  // The same sideways pull turns the same high up and low down (MapLibre
+  // turned around the centre more than 100 px off it, less the further out
+  // the hand went). Not lower: the wind legend sits there.
+  const turnBy = async (y0: number) => {
+    const before = Number(await ground.getAttribute("data-bearing"));
+    await drag(100, 0, y0);
+    const after = Number(await ground.getAttribute("data-bearing"));
+    return ((after - before + 540) % 360) - 180;
+  };
+  const high = await turnBy(cy - 150), low = await turnBy(cy + 150);
+  expect(Math.abs(high - low)).toBeLessThanOrEqual(3);
+  expect(high).toBeGreaterThan(20);
+  // Sideways with the hand drifting down: it turns, but stays tilted.
+  await drag(-400, 40);
+  await expect(ground).toHaveAttribute("data-tilted", "true");
+  await expect(ground).not.toHaveAttribute("data-bearing", String(bearing));
+  const turned = await ground.getAttribute("data-bearing");
 
+  await chooseGround(page, "Satellit");
+  await expect(ground).not.toHaveAttribute("data-tilted", "true");
+  await expect(ground).toHaveAttribute("data-bearing", "0");
+  // Satellit stays flat: the same drag no longer tilts or turns it.
+  await drag(200, -160);
+  await expect(ground).not.toHaveAttribute("data-tilted", "true");
+  await expect(ground).toHaveAttribute("data-bearing", "0");
+  // Back on Meeresboden the view is tilted and turned as it was left.
+  await chooseGround(page, "Meeresboden");
+  await expect(ground).toHaveAttribute("data-tilted", "true");
+  await expect(ground).toHaveAttribute("data-bearing", turned!);
+  // And through the globe and back too.
   await page.getByRole("button", { name: "Ebenen" }).click();
-  await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Karte", exact: true }).click();
+  await expect(page.getByRole("radiogroup", { name: "Grundkarte" })).toBeVisible();
+  await page.getByText("Globus", { exact: true }).click();
+  await expect(page.locator("main.swd-pm")).toHaveClass(/is-globe/);
   await expect(ground).not.toHaveAttribute("data-tilted", "true");
-  await expect(ground).toHaveAttribute("data-bearing", "0");
-  // Karte stays flat: the same drag no longer tilts or turns it.
-  await page.mouse.move(cx, cy);
-  await page.mouse.down({ button: "right" });
-  for (let step = 1; step <= 10; step += 1) await page.mouse.move(cx + step * 20, cy - step * 16);
-  await page.mouse.up({ button: "right" });
-  await page.waitForTimeout(400);
-  await expect(ground).not.toHaveAttribute("data-tilted", "true");
-  await expect(ground).toHaveAttribute("data-bearing", "0");
+  await page.getByText("Globus", { exact: true }).click();
+  await expect(page.locator("main.swd-pm")).not.toHaveClass(/is-globe/);
+  await expect(ground).toHaveAttribute("data-tilted", "true");
+  await expect(ground).toHaveAttribute("data-bearing", turned!);
+  await expect(page.locator(".swd-pm .swd-ground-swap")).toHaveCount(0, { timeout: 12_000 });
   expect(errors).toEqual([]);
 });
 
@@ -470,6 +506,7 @@ test.describe("on a phone", () => {
 
   test("two fingers pushed up tilt the map", async ({ page }) => {
     const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
+    await chooseGround(page, "Meeresboden");
     const ground = page.locator(".swd-pm-ground");
     const box = (await ground.boundingBox())!;
     const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
@@ -485,9 +522,10 @@ test.describe("on a phone", () => {
     expect(errors).toEqual([]);
   });
 
-  // 2026-12-27: two fingers turning turn Gelände.
+  // 2026-12-27: two fingers turning turn Meeresboden.
   test("two fingers turning turn the map", async ({ page }) => {
     const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
+    await chooseGround(page, "Meeresboden");
     const ground = page.locator(".swd-pm-ground");
     const box = (await ground.boundingBox())!;
     const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
@@ -575,14 +613,14 @@ test("a tapped spot is zoomed onto in a straight line", async ({ page }) => {
 // then the new ground wipes up over it from the bottom and the still goes.
 test("switching the ground bridges the load with a still that the new ground wipes up over", async ({ page }) => {
   const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
-  // A slow network: every satellite picture takes a second.
-  await page.route(/server\.arcgisonline\.com\/.*\/tile\//, async (route) => {
+  // A slow network: every height Meeresboden's land needs takes a second.
+  await page.route(/tiles\.mapterhorn\.com\//, async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 1_000));
     await route.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64") });
   });
   await page.waitForTimeout(800);
   await page.getByRole("button", { name: "Ebenen" }).click();
-  await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Satellit" }).click();
+  await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Meeresboden" }).click();
   const still = page.locator(".swd-pm .swd-ground-swap");
   await expect(still).toHaveCount(1);
   // The still holds the old picture, not an empty canvas.
@@ -608,7 +646,7 @@ test("switching the ground bridges the load with a still that the new ground wip
   await expect(still).toHaveCount(0, { timeout: 12_000 });
   expect(Date.now() - waited).toBeLessThan(7_000);
   await expect(page.locator("[data-ground-loading]")).toHaveCount(0);
-  await expect(page.locator("main.swd-pm")).toHaveClass(/is-ground-satellite/);
+  await expect(page.locator("main.swd-pm")).toHaveClass(/is-ground-seafloor/);
   expect(errors).toEqual([]);
 });
 
@@ -720,32 +758,19 @@ test("without a public field the spot dots take the point forecast's wind colour
   await shot(page, "live-tones");
 });
 
-// Ebenen (2026-12-26): a "Höhenlinien" switch in Gelände only, the three
-// grounds as real coastal crops, and the field no taller for the new row.
-test("Ebenen offers Höhenlinien in Gelände and shows real ground crops", async ({ page }) => {
+// Ebenen (2026-12-26): the grounds as real coastal crops, and the field no
+// taller than its rows need.
+test("Ebenen shows real ground crops", async ({ page }) => {
   const errors = await open(page, "mode=spots&lat=54&lon=10&z=9");
   await page.getByRole("button", { name: "Ebenen" }).click();
-  const contours = page.getByRole("checkbox", { name: "Höhenlinien" });
-  await expect(contours).toBeChecked();
-  await page.locator("label[for=swd-pm-layer-contours]").click();
-  await expect(contours).not.toBeChecked();
-  // Each tile is a crop of its own ground, the first three from one coast;
-  // Meeresboden (Europe only) always shows Crozon.
+  // Satellit from one of six coasts; Meeresboden (Europe only) always Crozon.
   const thumbs = page.locator(".swd-island-ground .swd-island-thumb img");
-  await expect(thumbs).toHaveCount(4);
+  await expect(thumbs).toHaveCount(2);
   const sources = await thumbs.evaluateAll((images) => images.map((image) => (image as HTMLImageElement).getAttribute("src")));
-  const coast = sources[0]!.match(/\/map-grounds\/(\w+)-terrain\.webp$/)?.[1];
-  expect(coast).toBeTruthy();
-  expect(sources).toEqual([`/map-grounds/${coast}-terrain.webp`, `/map-grounds/${coast}-map.webp`, `/map-grounds/${coast}-satellite.webp`, "/map-grounds/crozon-seafloor.webp"]);
+  expect(sources[0]).toMatch(/^\/map-grounds\/\w+-satellite\.webp$/);
+  expect(sources[1]).toBe("/map-grounds/crozon-seafloor.webp");
   await expect.poll(() => thumbs.evaluateAll((images) => images.every((image) => (image as HTMLImageElement).naturalWidth > 0))).toBe(true);
-  // Rows are lower instead of the field growing.
-  const row = await page.locator("label[for=swd-pm-layer-contours]").boundingBox();
+  const row = await page.locator("label[for=swd-pm-layer-depths]").boundingBox();
   expect(row!.height).toBeLessThanOrEqual(36);
-  // Karte and Satellit have no contour lines, so no switch; back in
-  // Gelände the choice is kept.
-  await page.getByRole("radio", { name: "Karte", exact: true }).click();
-  await expect(contours).toHaveCount(0);
-  await page.getByRole("radio", { name: "Gelände", exact: true }).click();
-  await expect(contours).not.toBeChecked();
   expect(errors).toEqual([]);
 });
