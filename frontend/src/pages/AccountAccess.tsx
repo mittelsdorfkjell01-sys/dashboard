@@ -3,7 +3,7 @@ import { Link, useLocation, useSearchParams } from "react-router-dom";
 import { AccountError, confirmEmail, confirmPasswordReset, requestPasswordReset } from "../lib/account";
 import { useAuth } from "../context/AuthContext";
 import { Button, Field, Input, Wordmark } from "../components/ui";
-import ScrollBackButton from "../components/ScrollBackButton";
+import { PinnedPageBack } from "../components/ScrollBackButton";
 import { t } from "i18next";
 
 export default function AccountAccess() {
@@ -76,7 +76,13 @@ export default function AccountAccess() {
   const title = resetting ? t("auth.resetTitle") : t("auth.confirmTitle");
   return (
     <main className="flex min-h-screen flex-col items-center justify-center bg-band px-4 py-12">
-      <ScrollBackButton alwaysVisible />
+      {/* The page back on the header's column, like every other page
+          (2026-12-28; before, a copy fixed in the corner). */}
+      <div className="absolute inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))]">
+        <div className="mx-auto max-w-page px-4 sm:px-8">
+          <PinnedPageBack className="-ml-1" />
+        </div>
+      </div>
       <Link to="/" aria-label={t("auth.toHome")} className="mb-8 flex min-h-11 items-center"><Wordmark size="lg" /></Link>
       <div className="w-full max-w-[420px] rounded-card border border-line bg-surface p-6 sm:p-8">
         <h1 className="text-heading font-semibold text-ink">{title}</h1>

@@ -23,6 +23,7 @@ import SavedNotice from "./components/SavedNotice";
 import { PrefsProvider } from "./context/PrefsContext";
 import { SpotOriginProvider } from "./context/SpotOriginContext";
 import { initializeTheme } from "./lib/theme";
+import { installBackGlyphNear } from "./lib/backGlyphNear";
 import { registerTileCache } from "./lib/tileCache";
 import { allowsPrefetch } from "./lib/mapPrefetch";
 import { loadSpotDetailPage, prefetchSpotDetail } from "./lib/spotDetailPrefetch";
@@ -30,6 +31,7 @@ import { loadSpotDetailPage, prefetchSpotDetail } from "./lib/spotDetailPrefetch
 import { DEFAULT_LOCALE, preferredLocale } from "./lib/i18n";
 
 initializeTheme();
+installBackGlyphNear();
 
 // A direct Info URL is already a clear request for this spot. Start its small
 // public record fetch during app bootstrap, alongside the lazy route chunk,
