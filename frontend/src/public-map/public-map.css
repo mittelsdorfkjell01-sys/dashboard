@@ -401,42 +401,49 @@
   color: var(--sw-ink);
   color-scheme: inherit;
 }
-.swd-pm .swd-island-bar { border-radius: calc(var(--pm-island-h) / 2); transition: border-radius 560ms cubic-bezier(0.65, 0, 0.35, 1); }
+/* 2026-12-28 ("Ein Zug"): pill and docked island are one surface in every
+   frame. One registered number, --pm-dock (0 = pill, 1 = docked), runs with
+   the strip's clip and the island's slide (same 560 ms curve, dockMorph.ts);
+   the bar's rounding and the shoulders are drawn from it. The shoulders hang
+   from the bar's top edge and reach in past its rounding, so no notch shows
+   where they meet; they stand on the strip's rising top edge. Before, they
+   scaled out of the still-round top corners and the map showed through. */
+@property --pm-dock { syntax: "<number>"; inherits: true; initial-value: 0; }
+.swd-pm .swd-island { --pm-dock: 0; transition: --pm-dock 560ms cubic-bezier(0.65, 0, 0.35, 1); }
+.swd-pm .swd-island.is-docked { --pm-dock: 1; }
+.swd-pm .swd-island-bar {
+  --pm-bar-r: calc(var(--pm-island-h) / 2 * (1 - var(--pm-dock)) * (1 - var(--pm-dock)));
+  border-radius: var(--pm-bar-r);
+}
 .swd-pm .swd-island-bar::before,
 .swd-pm .swd-island-bar::after {
   content: "";
   position: absolute;
   top: 0;
-  /* 1px into the pill, so no hairline shows where they meet. */
-  width: calc(var(--pm-shoulder) + 1px);
-  height: 100%;
+  width: calc(var(--pm-shoulder) * min(1, var(--pm-dock) * 2.5) + var(--pm-bar-r) + 1px);
+  height: calc(var(--pm-island-h) * var(--pm-dock));
   background: var(--island-ground);
   pointer-events: none;
-  transform: scale(0);
-  transition: transform 560ms cubic-bezier(0.65, 0, 0.35, 1);
-  -webkit-mask: var(--pm-shoulder-mask) center / 100% 100% no-repeat;
-  mask: var(--pm-shoulder-mask) center / 100% 100% no-repeat;
 }
 .swd-pm .swd-island-bar::before {
-  right: calc(100% - 1px);
-  transform-origin: 100% 0;
+  right: calc(100% - var(--pm-bar-r) - 1px);
   --pm-shoulder-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42' preserveAspectRatio='none'%3E%3Cpath d='M0 42C32 42 32 0 64 0V42Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--pm-shoulder-mask) left top / calc(100% - var(--pm-bar-r) - 1px) 100% no-repeat, linear-gradient(#000 0 0) right top / calc(var(--pm-bar-r) + 1px) 100% no-repeat;
+  mask: var(--pm-shoulder-mask) left top / calc(100% - var(--pm-bar-r) - 1px) 100% no-repeat, linear-gradient(#000 0 0) right top / calc(var(--pm-bar-r) + 1px) 100% no-repeat;
 }
 .swd-pm .swd-island-bar::after {
-  left: calc(100% - 1px);
-  transform-origin: 0 0;
+  left: calc(100% - var(--pm-bar-r) - 1px);
   --pm-shoulder-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42' preserveAspectRatio='none'%3E%3Cpath d='M64 42C32 42 32 0 0 0V42Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--pm-shoulder-mask) right top / calc(100% - var(--pm-bar-r) - 1px) 100% no-repeat, linear-gradient(#000 0 0) left top / calc(var(--pm-bar-r) + 1px) 100% no-repeat;
+  mask: var(--pm-shoulder-mask) right top / calc(100% - var(--pm-bar-r) - 1px) 100% no-repeat, linear-gradient(#000 0 0) left top / calc(var(--pm-bar-r) + 1px) 100% no-repeat;
 }
 .swd-pm .swd-island.is-docked .swd-island-bar {
-  border-radius: 0;
   box-shadow: none;
   /* One soft shadow round crest and shoulders, cut at the strip's top edge
      so no seam shows where the two meet. */
   filter: drop-shadow(0 -2px 8px rgb(36 28 23 / 10%));
   clip-path: inset(-400px -120px 0 -120px);
 }
-.swd-pm .swd-island.is-docked .swd-island-bar::before,
-.swd-pm .swd-island.is-docked .swd-island-bar::after { transform: none; }
 .swd-pm .swd-island.is-docked .swd-island-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--sw-ink) 8%, transparent); }
 .swd-pm .swd-island.is-docked .swd-island-btn:focus-visible,
 .swd-pm .swd-island.is-docked .swd-island-seg:focus-visible,
