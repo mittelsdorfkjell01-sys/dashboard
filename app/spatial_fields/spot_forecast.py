@@ -531,6 +531,7 @@ def apply_field_wind_to_payload(
                 wind_u_ms=round(u_ms, 3),
                 wind_v_ms=round(v_ms, 3),
                 wind_spread=None,
+                wind_models=None,
             )
             previous = dict(hour.get("provenance") or {})
             hour["provenance"] = {
