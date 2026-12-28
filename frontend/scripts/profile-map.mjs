@@ -11,7 +11,9 @@ const [base, out, throttle] = [process.argv[2], process.argv[3], Number(process.
 const [lat, lon, z] = [process.argv[5] || "43.40000", process.argv[6] || "-8.60000", process.argv[7] || "10.00"];
 const PROD = "https://surfwinddata.com";
 (async () => {
-  const b = await chromium.launch({ args: ["--enable-gpu", "--use-angle=d3d11", "--ignore-gpu-blocklist"] });
+  // SWD_GL=software: SwiftShader, as on a computer without a GPU (and on CI).
+  const gl = process.env.SWD_GL === "software" ? ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"] : ["--enable-gpu", "--use-angle=d3d11", "--ignore-gpu-blocklist"];
+  const b = await chromium.launch({ args: gl });
   const p = await b.newPage({ viewport: { width: 1280, height: 800 } });
   const errs = []; p.on("pageerror", (e) => errs.push(e.message)); p.on("console", (m) => { if (m.type() === "error") errs.push(m.text().slice(0, 160)); });
   await p.route(/\/(api|map-depth|forecast-files|map-grounds)\//, async (route) => {
@@ -19,7 +21,7 @@ const PROD = "https://surfwinddata.com";
     try { const r = await route.fetch({ url: PROD + u.pathname + u.search }); await route.fulfill({ response: r }); } catch { await route.abort(); }
   });
   const c = await p.context().newCDPSession(p);
-  await p.goto(`${base}/map?mode=wind&lat=${lat}&lon=${lon}&z=${z}&display=particles`, { waitUntil: "load" });
+  await p.goto(`${base}/map?mode=wind&lat=${lat}&lon=${lon}&z=${z}&display=${process.env.SWD_DISPLAY || "particles"}`, { waitUntil: "load" });
   await p.waitForTimeout(10000);
   if (throttle > 1) await c.send("Emulation.setCPUThrottlingRate", { rate: throttle });
   await p.waitForTimeout(1500);

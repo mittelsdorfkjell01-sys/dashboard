@@ -30,8 +30,11 @@ function forecastFromNow() {
   };
 }
 
-async function open(page: Page, query: string, withWaves = false) {
+async function open(page: Page, query: string, withWaves = false, fullTier = false) {
   const errors: string[] = [];
+  // CI draws without a GPU, where the map takes its light tier (arrows, no
+  // houses; option 7). Specs about particles or houses ask for the full map.
+  if (fullTier) await page.addInitScript(() => { (window as unknown as { __swdFullTier: boolean }).__swdFullTier = true; });
   page.on("pageerror", (error) => errors.push(error.message));
   await mockBackend(page, undefined, true, { withWaves, validTimes: HOURS });
   await page.route(/\/spots\/[^/]+\/forecast(\?.*)?$/, (route) => route.fulfill({ json: forecastFromNow() }));
@@ -68,7 +71,7 @@ async function shot(page: Page, name: string) {
 test.beforeEach(() => test.slow());
 
 test("the wind opens as coloured particles over the bare map, a bare time slider and no legend", async ({ page }) => {
-  const errors = await open(page, "mode=wind&lat=54&lon=10&z=9");
+  const errors = await open(page, "mode=wind&lat=54&lon=10&z=9", false, true);
   await expect(page.getByRole("button", { name: "Wind", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".swd-pm-legend-float")).toHaveCount(0);
   // Since 2026-12-05 field and particles are layers inside the map; since
@@ -95,7 +98,7 @@ test("the wind opens as coloured particles over the bare map, a bare time slider
 });
 
 test("Ebenen draws the wind as particles OR arrows, never both", async ({ page }) => {
-  await open(page, "mode=wind&lat=54&lon=10&z=9");
+  await open(page, "mode=wind&lat=54&lon=10&z=9", false, true);
   await page.getByRole("button", { name: "Ebenen" }).click();
   const display = page.getByRole("group", { name: "Wind zeichnen als" });
   const particles = display.getByRole("button", { name: "Partikel" });
@@ -385,7 +388,7 @@ test("only=spots offers no mode switch; toggle=0 offers Wind and Wellen", async 
 // context) is built on the first visit to the wave map only — Spots, Wind
 // and every page-embedded map never carry it.
 test("the water mask map exists only once the wave map has been opened", async ({ page }) => {
-  await open(page, "mode=spots&lat=54&lon=10&z=7", true);
+  await open(page, "mode=spots&lat=54&lon=10&z=7", true, true);
   const mask = page.locator(".swd-pm-mask canvas");
   await expect(page.locator(".swd-pm canvas")).toHaveCount(1);
   await page.getByRole("button", { name: "Wind", exact: true }).click();
@@ -516,7 +519,7 @@ test("a sideways right-drag turns Karte by the same amount anywhere on screen", 
 
 test("Karte draws 3D houses from zoom 15, Satellit takes them away (2026-12-27)", async ({ page }) => {
   // Hamburg's centre: tagged heights and estimated ones (docs/buildings-3d.md).
-  const errors = await open(page, "mode=wind&lat=53.5503&lon=9.993&z=16");
+  const errors = await open(page, "mode=wind&lat=53.5503&lon=9.993&z=16", false, true);
   const ground = page.locator(".swd-pm-ground");
   const houses = async () => Number((await ground.getAttribute("data-houses")) ?? 0);
   // Satellit is the start (2026-12-28) and carries none.
@@ -809,4 +812,24 @@ test("Ebenen shows real ground crops", async ({ page }) => {
   const row = await page.locator("label[for=swd-pm-layer-depths]").boundingBox();
   expect(row!.height).toBeLessThanOrEqual(36);
   expect(errors).toEqual([]);
+});
+
+test("without a GPU the wind comes as arrows with their colour, particles one tap away (option 7)", async ({ page }) => {
+  await page.addInitScript(() => { (window as unknown as { __swdMapTest: boolean }).__swdMapTest = true; });
+  await open(page, "mode=wind&lat=54&lon=10&z=9");
+  await page.waitForFunction(() => Boolean((window as unknown as { __swdMap?: unknown }).__swdMap));
+  const software = await page.evaluate(() => {
+    const gl = (window as unknown as { __swdMap: { getCanvas(): HTMLCanvasElement } }).__swdMap.getCanvas().getContext("webgl2")!;
+    const info = gl.getExtension("WEBGL_debug_renderer_info");
+    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(`${gl.getParameter(gl.RENDERER)} ${info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : ""}`);
+  });
+  const ground = page.locator(".swd-pm-ground");
+  if (!software) {
+    await expect(ground).toHaveAttribute("data-layers", "particles");
+    return;
+  }
+  await expect(ground).toHaveAttribute("data-layers", "field arrows");
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  await page.getByRole("group", { name: "Wind zeichnen als" }).getByRole("button", { name: "Partikel" }).click();
+  await expect(ground).toHaveAttribute("data-layers", /particles/);
 });

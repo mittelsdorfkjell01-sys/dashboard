@@ -28,7 +28,7 @@ import ForecastTile, { type TileHour } from "./ForecastTile";
 import { playDockMorph, snapshotDock, type DockSnapshot } from "./dockMorph";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { groundStyle, groundTilts, setGroundCamera, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, NAMES_FROM, showCoastline, syncTerrain, terrainExaggeration, waterMaskStyle, type GroundView } from "./mapStyle";
+import { groundStyle, groundTilts, setGroundCamera, isLightTier, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, NAMES_FROM, showCoastline, syncTerrain, terrainExaggeration, waterMaskStyle, type GroundView } from "./mapStyle";
 import { installMouseCamera } from "./mouseCamera";
 import { setDepths } from "../lib/mapLook";
 import { hasSeafloor } from "../lib/mapTileSources";
@@ -441,6 +441,12 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         }
         installWeather();
         setMap(ground);
+        // Without a GPU: arrows and their colour field instead of particles (option 7).
+        if (isLightTier(ground)) setLayers((current) => (current.wind.display === "arrows" ? current : { ...current, wind: { field: true, display: "arrows" } }));
+        // End-to-end tests reach the live map (context loss, GL counts); only
+        // when a test asked for it before the page loaded.
+        const probe = window as unknown as { __swdMapTest?: boolean; __swdMap?: MapLibreMap };
+        if (probe.__swdMapTest) probe.__swdMap = ground;
         const center = ground.getCenter();
         setViewport({ center: [center.lng, center.lat], bounds: visibleBounds(ground) });
       } catch (error) {
@@ -792,7 +798,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   // flowing round them (2026-12-27, docs/buildings-3d.md). Not inside a page.
   const housesRef = useRef<Houses3D | null>(null);
   useEffect(() => {
-    if (!map || embeddedRef.current) return;
+    // No houses without a GPU (light tier, option 7).
+    if (!map || embeddedRef.current || isLightTier(map)) return;
     const houses = attachHouses(map, {
       wanted: () => groundTilts(viewRef.current),
       onField: (field) => { layersRef.current.particles?.setHouses(field); map.triggerRepaint(); },

@@ -122,6 +122,18 @@ export function isSoftwareRendered(map: MapLibreMap): boolean {
   return software;
 }
 
+/**
+ * The light tier (option 7, 2026-12-28): without a GPU the same map, but
+ * frugal — arrows (with their colour field) instead of particles, no 3D
+ * houses. Measured in SwiftShader at 1280×800: particles 365 ms per frame,
+ * arrows 18 ms. The particles stay one tap away under Ebenen.
+ * End-to-end tests that check the full map on a CI without a GPU set
+ * `window.__swdFullTier` before the page loads.
+ */
+export function isLightTier(map: MapLibreMap): boolean {
+  return isSoftwareRendered(map) && !(globalThis as { __swdFullTier?: boolean }).__swdFullTier;
+}
+
 /** Terrain on while tilted, off when flat. Without a GPU the view still
  *  tilts, but flat: the terrain mesh made every frame about ten times slower
  *  there (measured 2026-12-23, SwiftShader). */
