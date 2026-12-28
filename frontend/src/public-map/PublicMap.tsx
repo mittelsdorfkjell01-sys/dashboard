@@ -257,7 +257,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const product: "wind" | "waves" = mode === "waves" ? "waves" : "wind";
   const [component, setComponent] = useState<WaveComponent>("total");
   const [layers, setLayers] = useState<Layers>(() => ({
-    wind: { field: true, display: reducedMotion() ? "arrows" : "particles" },
+    // The wind's colour field starts off (2026-12-28): the map stays as it is
+    // and the streaks carry the colour; the Ebenen switch brings the field back.
+    wind: { field: false, display: reducedMotion() ? "arrows" : "particles" },
     waves: { field: true, arrows: true },
   }));
 
@@ -579,6 +581,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     // and particles keep their light-ground tuning too.
     field?.setDark(false);
     particles?.setDark(false);
+    particles?.setColoured(!layers.wind.field);
     drawField();
     const particlesOn = matches && mode === "wind" && layers.wind.display === "particles" && !reducedMotion();
     particles?.setData(source, particlesOn ? current : []);

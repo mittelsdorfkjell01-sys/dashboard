@@ -9,7 +9,7 @@ import { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_FADE_TILES, SEAFLOOR_TIL
  *
  * - **Satellit** (default): Esri imagery;
  * - **Meeresboden** (2026-12-26, "Ocean X-Ray"): the land drawn light, the
- *   seafloor in deep-sea colours with its relief, the water 10 % over it,
+ *   seafloor in deep-sea colours with its relief, the water 14 % over it,
  *   Europe only.
  *
  * Wassertiefen (`depths`) adds the depth in steps and labelled lines to
@@ -122,13 +122,16 @@ const DEPTH_ANCHORS: Record<MapGround, [string, string]> = {
 export const DEPTH_EDGES = [2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
 const CHART = ["#DDF3FB", "#C3E7F8", "#A6D9F3", "#89C8EC", "#6DB3DF", "#5499CD", "#4280B7", "#33679D", "#2B5A8C", "#244E7C", "#1E436C"];
 /** "Tiefsee": the seafloor from turquoise shallows to the dark deep (depth in m, colour). */
+// 2026-12-28: the user's colours from the draft "Meeresboden: Neigung,
+// Windstriche, Farben" (brighter turquoise shallows, a bluer deep), with the
+// water's tint at 14 % and the relief's shadow at full strength.
 export const TIEFSEE: [number, string][] = [
-  [3500, "#06172C"], [1500, "#0A2746"], [600, "#0D3A62"], [200, "#115683"], [80, "#1774A0"],
-  [30, "#2595B5"], [12, "#3FB3BE"], [5, "#6BCBC6"], [1.5, "#93D9CF"],
+  [3500, "#0A2B55"], [1500, "#0C3768"], [600, "#0D4476"], [200, "#0F5A8A"], [80, "#1478A8"],
+  [30, "#229BBD"], [12, "#349EA6"], [5, "#38ADA6"], [1.5, "#00D1D1"],
 ];
 const SEAFLOOR_LOOK = {
-  tint: "#0E4A6E", tintOpacity: 0.1,
-  shadow: "rgba(2,14,30,0.55)", highlight: "rgba(255,255,255,0.16)",
+  tint: "#0E4A6E", tintOpacity: 0.14,
+  shadow: "rgba(2,14,30,1)", highlight: "rgba(255,255,255,0.16)",
   line: "rgba(255,255,255,0.6)", lineMinor: "rgba(255,255,255,0.32)", text: "#FFFFFF", halo: "rgba(6,34,58,0.7)",
 };
 
@@ -254,7 +257,7 @@ function depthParts(ground: MapGround): GroundParts {
 
 /**
  * Meeresboden: the light land, the sea floor in Tiefsee colours with its
- * relief (exaggerated 2× when tilted, mapStyle.ts), the water 10 % over it.
+ * relief (exaggerated 2× when tilted, mapStyle.ts), the water 14 % over it.
  * Where the build has no depths (outside Europe, gaps) the floor is 0 m and
  * clear, so the ordinary water colour under it shows.
  */
@@ -272,9 +275,9 @@ function seafloorParts(): GroundParts {
     // Where there is no seafloor, ordinary water; the floor's colours cover it elsewhere.
     floorSeaLayer(p.water),
     { id: "water-under", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": p.water } },
-    // The floor's colours come here (depthParts), then its relief, the water's 10 % and the lines.
+    // The floor's colours come here (depthParts), then its relief, the water's 14 % and the lines.
     { id: "seafloor-relief", type: "hillshade", source: SEAFLOOR_SOURCE, paint: { "hillshade-exaggeration": 0.75, "hillshade-shadow-color": s.shadow, "hillshade-highlight-color": s.highlight, "hillshade-accent-color": TRANSPARENT } },
-    // The edge of the data fades into the ordinary water (seafloorProtocol.ts), under the 10 % tint like the water beyond.
+    // The edge of the data fades into the ordinary water (seafloorProtocol.ts), under the 14 % tint like the water beyond.
     { id: "seafloor-fade", type: "raster", source: FADE_SOURCE, paint: { "raster-fade-duration": 0, "raster-resampling": "linear" } },
     { id: "water-tint", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": s.tint, "fill-opacity": s.tintOpacity } },
     { id: "rail", type: "line", source: BASE, "source-layer": "transportation", minzoom: 10, filter: classIn("rail"), paint: { "line-color": p.rail, "line-width": 1, "line-dasharray": [3, 2] } },

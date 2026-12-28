@@ -67,12 +67,21 @@ async function shot(page: Page, name: string) {
 // longer wait for drawn spots (SPOTS_DRAWN) the 30 s per test can run out.
 test.beforeEach(() => test.slow());
 
-test("the wind opens as field and particles, a bare time slider and no legend", async ({ page }) => {
+test("the wind opens as coloured particles over the bare map, a bare time slider and no legend", async ({ page }) => {
   const errors = await open(page, "mode=wind&lat=54&lon=10&z=9");
   await expect(page.getByRole("button", { name: "Wind", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".swd-pm-legend-float")).toHaveCount(0);
-  // Since 2026-12-05 field and particles are layers inside the map.
-  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", "field particles");
+  // Since 2026-12-05 field and particles are layers inside the map; since
+  // 2026-12-28 the colour field starts off and the streaks carry the colour.
+  const ground = page.locator(".swd-pm-ground");
+  await expect(ground).toHaveAttribute("data-layers", "particles");
+  // The Ebenen switch brings the field back (white streaks over it).
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  await page.locator("label[for=swd-pm-layer-field]").click();
+  await expect(ground).toHaveAttribute("data-layers", "field particles");
+  await page.locator("label[for=swd-pm-layer-field]").click();
+  await expect(ground).toHaveAttribute("data-layers", "particles");
+  await page.keyboard.press("Escape");
   await expect(page.getByRole("region", { name: "Zeit" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Abspielen" })).toHaveCount(0);
   // No values over the spots: the drawn marks carry none, nor does the list.
@@ -370,7 +379,7 @@ test("the water mask map exists only once the wave map has been opened", async (
   const mask = page.locator(".swd-pm-mask canvas");
   await expect(page.locator(".swd-pm canvas")).toHaveCount(1);
   await page.getByRole("button", { name: "Wind", exact: true }).click();
-  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", "field particles");
+  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", "particles");
   await expect(mask).toHaveCount(0);
   await page.getByRole("button", { name: "Wellen", exact: true }).click();
   await expect(mask).toHaveCount(1);

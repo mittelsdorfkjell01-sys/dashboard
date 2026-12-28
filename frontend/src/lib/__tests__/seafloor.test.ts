@@ -153,7 +153,7 @@ describe("Meeresboden and Wassertiefen in the styles", () => {
     expect(visible(false)).not.toContain("depth-line");
   });
 
-  it("puts the seafloor's colours under its relief, the lines and the edge fade, then the 10 % water", () => {
+  it("puts the seafloor's colours under its relief, the lines and the edge fade, then the 14 % water (2026-12-28; 10 % before)", () => {
     const ids = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.map((layer) => layer.id);
     expect(ids.indexOf("water-under")).toBeLessThan(ids.indexOf("seafloor-steps"));
     expect(ids.indexOf("seafloor-steps")).toBeLessThan(ids.indexOf("seafloor-relief"));
@@ -162,7 +162,7 @@ describe("Meeresboden and Wassertiefen in the styles", () => {
     expect(ids.indexOf("depth-line")).toBeLessThan(ids.indexOf("seafloor-fade"));
     expect(ids.indexOf("seafloor-fade")).toBeLessThan(ids.indexOf("water-tint"));
     const tint = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.find((layer) => layer.id === "water-tint");
-    expect((tint as { paint: Record<string, unknown> }).paint["fill-opacity"]).toBe(0.1);
+    expect((tint as { paint: Record<string, unknown> }).paint["fill-opacity"]).toBe(0.14);
   });
 
   it("smooths the seafloor when the depths are off", () => {
