@@ -12,7 +12,7 @@ Die Karten zeigten bisher nur eine grobe Meerestönung (Mapzen, 1–2 km).
 
 | Frage | Entscheidung |
 |---|---|
-| Kartenarten | seit 2026-12-28 nur noch **Satellit** (Standard) und **Meeresboden**; Gelände, Karte und die dunkle Karte sind entfernt. |
+| Kartenarten | seit 2026-12-28 nur noch **Satellit** (Standard) und **Karte** (intern `seafloor`, bis 2026-12-28 „Meeresboden“ genannt: Meeresboden im Meer, Relief an Land); das alte Gelände, die alte Karte und die dunkle Karte sind entfernt. |
 | Ebenen | **Wassertiefen** (Schalter, beide Kartenarten), schaltet sich mit Meeresboden NICHT mehr mit ein (2026-12-28). |
 | Gebiet | nur Europa (EMODnet). Außerhalb normales Wasser, Einträge ausgegraut. |
 | Wassertiefen | Linien mit Beschriftung + Stufen; keine weiße Wasserlinie an der Küste |

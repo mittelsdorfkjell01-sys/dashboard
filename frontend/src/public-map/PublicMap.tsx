@@ -33,6 +33,7 @@ import { setDepths } from "../lib/mapLook";
 import { hasSeafloor } from "../lib/mapTileSources";
 import { seafloorDepthAt } from "../lib/seafloorProtocol";
 import { TerrainFlowSource, terrainFlowBaseUrl } from "../weather-map/terrainFlow";
+import { attachHouses, type Houses3D } from "../lib/buildings/houses3d";
 import { WaterMaskTexture } from "./overlayGl";
 import { useSiteTheme } from "../lib/theme";
 import { getLenis } from "../lib/lenis";
@@ -781,6 +782,20 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }, [map]);
 
 
+  // 3D houses on Meeresboden from zoom 15 (Gelände is gone since 2026-12-28), and the streaks
+  // flowing round them (2026-12-27, docs/buildings-3d.md). Not inside a page.
+  const housesRef = useRef<Houses3D | null>(null);
+  useEffect(() => {
+    if (!map || embeddedRef.current) return;
+    const houses = attachHouses(map, {
+      wanted: () => groundTilts(viewRef.current),
+      onField: (field) => { layersRef.current.particles?.setHouses(field); map.triggerRepaint(); },
+      onHouses: (count) => { if (groundRef.current) groundRef.current.dataset.houses = String(count); },
+    });
+    housesRef.current = houses;
+    return () => { houses.remove(); housesRef.current = null; layersRef.current.particles?.setHouses(null); };
+  }, [map]);
+
   // Satellit zooms only as deep as Esri has pictures where the map looks.
   const imageryZoomRef = useRef<ImageryZoom | null>(null);
   useEffect(() => {
@@ -830,6 +845,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     map.setStyle(groundStyle(next), { diff: false });
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     imageryZoomRef.current?.refresh();
+    housesRef.current?.refresh();
     if (next.globe === previous.globe) return;
     const floor = next.globe ? 0.6 : 1.5;
     // The zoom stays as it is (2026-12-27: "bei der gleichen Zoom-Stärke
@@ -1233,7 +1249,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                   onChange={(ground) => { if (view.ground !== ground) applyView({ ...view, ground }); }}
                   options={[
                     { id: "satellite", label: t("map.satellite") },
-                    { id: "seafloor", label: t("map.seafloor"), disabled: !camera.europe, title: t("map.europeOnly") },
+                    { id: "seafloor", label: t("map.mapGround"), disabled: !camera.europe, title: t("map.europeOnly") },
                   ]}
                 />
                 <IslandDivider />

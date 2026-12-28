@@ -228,6 +228,28 @@ test("the page is fully translated into English", async ({ page }) => {
   await expect(page.getByText("Ein Spoteintrag ist keine Sicherheitsfreigabe")).toHaveCount(0);
 });
 
+test("a page chunk gone after a deploy reloads the page once, then shows it", async ({ page }) => {
+  await page.goto("/impressum");
+  await expect(page.locator("[data-page-back]")).toHaveCount(1);
+  // The open tab still names the old chunk: the first fetch 404s like after a
+  // deploy, the reload fetches it again (here: served as normal).
+  let asked = 0;
+  await page.route("**/assets/Fragen-*.js", async (route) => {
+    asked += 1;
+    if (asked === 1) await route.fulfill({ status: 404, body: "" });
+    else await route.continue();
+  });
+  const reloaded = page.waitForEvent("load");
+  await page.evaluate(() => {
+    window.history.pushState({}, "", "/fragen");
+    window.dispatchEvent(new PopStateEvent("popstate"));
+  });
+  await reloaded;
+  await expect(page).toHaveURL(/\/fragen$/);
+  await expect(page.locator("[data-page-back]")).toBeVisible();
+  expect(asked).toBeGreaterThanOrEqual(2);
+});
+
 test("a scrolled help page keeps its back arrow where it first stood", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/impressum");

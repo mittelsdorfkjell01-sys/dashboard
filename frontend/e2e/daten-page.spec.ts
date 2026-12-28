@@ -276,7 +276,9 @@ test("Galerie lädt nur das sichtbare Foto und wärmt das nächste erst beim Gri
   await page.goto("/spot/test/info");
   await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
   const tileImage = page.locator(".spot-media-frame img");
-  await tileImage.scrollIntoViewIfNeeded();
+  // Scroll to the frame, not the photo: the photo element can be swapped as
+  // it loads, which detached it mid-scroll (CI flake 2026-12-27).
+  await page.locator(".spot-media-frame").first().scrollIntoViewIfNeeded();
   await expect(tileImage).toHaveJSProperty("complete", true);
   // Review F2 (2026-12-05): every photo used to be preloaded on mount, which
   // cost several MB of off-screen originals on the first visit.
@@ -429,13 +431,13 @@ test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({
   await expect(root).toHaveAttribute("data-map-active", "true");
   await expect(root).toHaveAttribute("data-lenis-prevent", "");
   // The island (2026-12-20): one dark capsule at the bottom centre, the same
-  // in both themes, with Satellit | Meeresboden, − +, location, route and layers.
+  // in both themes, with Satellit | Karte, − +, location, route and layers.
   const island = map.getByRole("toolbar", { name: "Kartensteuerung" });
   await expect(island).toHaveCSS("background-color", "rgb(30, 36, 41)");
   const islandBox = (await island.boundingBox())!;
   expect(Math.abs(islandBox.x + islandBox.width / 2 - 640)).toBeLessThanOrEqual(2);
   expect(islandBox.y + islandBox.height).toBeGreaterThan(900 - 60);
-  await expect(island.getByRole("group", { name: "Kartenebene" }).getByRole("button")).toHaveText(["Satellit", "Meeresboden"]);
+  await expect(island.getByRole("group", { name: "Kartenebene" }).getByRole("button")).toHaveText(["Satellit", "Karte"]);
   // Phones pinch: − and + only where a pointer hovers.
   const zoomControls = isMobile ? [] : [island.getByRole("button", { name: "Vergrößern" }), island.getByRole("button", { name: "Verkleinern" })];
   await expect(island.getByRole("button", { name: "Vergrößern" })).toHaveCount(isMobile ? 0 : 1);
@@ -531,8 +533,10 @@ test("Spot-Karte zoomt gesperrt per Trackpad-Pinch, das Mausrad scrollt weiter d
 
 test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Details", async ({ page }) => {
   // Many single zoom steps on a map that shades relief: ~13 s alone, past the
-  // 30 s default under parallel CI load (2026-11-28).
-  test.slow();
+  // 30 s default under parallel CI load (2026-11-28). On the phone profile
+  // ~28 s alone but 87-88 s with four map tests at once, against the 90 s of
+  // test.slow(): CI ran out of time now and then (2026-12-27).
+  test.setTimeout(180_000);
   await mockMapTiles(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   // Wednesday 11:00 in Berlin (the spot's zone in the mock): the café is open.
@@ -828,7 +832,7 @@ test("Spot-Karte meldet fehlende Kartenkacheln und lädt sie erneut", async ({ p
   await expect(map.locator(".swd-locator-map")).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
 });
 
-test("Spot-Karte schaltet zwischen Satellit und Meeresboden, beide auch als Globus", async ({ page }) => {
+test("Spot-Karte schaltet zwischen Satellit und Karte, beide auch als Globus", async ({ page }) => {
   await mockMapTiles(page);
   // Height and imagery tiles: answer with nothing so no network is needed.
   const asked = { dem: 0, imagery: 0 };
@@ -844,9 +848,9 @@ test("Spot-Karte schaltet zwischen Satellit und Meeresboden, beide auch als Glob
 
   await openFullscreen(map);
   const island = map.getByRole("toolbar", { name: "Kartensteuerung" });
-  // Satellit | Meeresboden sit in the island itself (2026-12-27: Gelände and
+  // Satellit | Karte sit in the island itself (2026-12-27: Gelände and
   // Karte are gone); the layer field holds the rest.
-  const choose = async (name: "Satellit" | "Meeresboden") => {
+  const choose = async (name: "Satellit" | "Karte") => {
     await island.getByRole("group", { name: "Kartenebene" }).getByRole("button", { name, exact: true }).click();
   };
   const field = map.getByRole("group", { name: "Kartenebene wählen" });
@@ -858,9 +862,9 @@ test("Spot-Karte schaltet zwischen Satellit und Meeresboden, beide auch als Glob
     await expect(island.getByRole("button", { name: "Kartenebene wählen" })).toHaveAttribute("aria-expanded", "false");
   };
 
-  // Meeresboden shades the land from height tiles; Wassertiefen stay off
+  // Karte shades the land from height tiles; Wassertiefen stay off
   // until asked for (2026-12-27).
-  await choose("Meeresboden");
+  await choose("Karte");
   await expect(root).toHaveAttribute("data-ground", "seafloor");
   await expect.poll(() => asked.dem).toBeGreaterThan(0);
   await island.getByRole("button", { name: "Kartenebene wählen" }).click();
@@ -877,7 +881,7 @@ test("Spot-Karte schaltet zwischen Satellit und Meeresboden, beide auch als Glob
   await expect(root).toHaveAttribute("data-ground", "satellite");
   await page.waitForTimeout(800);
   expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(zoomBefore, 1);
-  await choose("Meeresboden");
+  await choose("Karte");
   await expect(root).toHaveAttribute("data-ground", "seafloor");
   await expect(root).toHaveAttribute("data-globe", "true");
   await globe();
@@ -1348,8 +1352,9 @@ test("Level, Gewässer und Untergrund stehen auf dem Handy als drei Kacheln in e
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/spot/test/info");
     await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
+    // The profile can render a moment after the heading (CI flake 2026-12-27).
+    await expect.poll(async () => (await boxes()).every((box) => box !== null)).toBe(true);
     const tiles = await boxes();
-    expect(tiles.every((box) => box !== null)).toBe(true);
     expect(Math.abs(tiles[1]!.y - tiles[0]!.y)).toBeLessThanOrEqual(1);
     expect(Math.abs(tiles[2]!.y - tiles[0]!.y)).toBeLessThanOrEqual(1);
     expect(tiles[1]!.x).toBeGreaterThan(tiles[0]!.x);
@@ -1582,9 +1587,13 @@ test("Eigener Kommentar: Löschen klappt sofort zu und kommt bei einer Ablehnung
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/spots\/test\/tips$/, (route) => route.fulfill({ json: { items: deleted ? [] : [
     { id: "own1", body: "Parkplatz am Nordende ist morgens frei.", title: null, author_name: "Ich", created_at: new Date().toISOString(), parent_id: null, upvotes: 0, viewer_is_author: true },
   ] } }));
+  // The refusal waits until the test has seen the row folded away: a fixed
+  // delay let a slow runner miss that moment (CI flake 2026-12-27).
+  let answer = () => {};
+  const hold = new Promise<void>((resolve) => { answer = resolve; });
   await page.route(/\/community\/comments\/tip\/own1(\?.*)?$/, async (route) => {
     if (route.request().method() !== "DELETE") return route.fallback();
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    if (refuse) await hold;
     return refuse
       ? route.fulfill({ status: 409, json: { detail: "Kommentar hat Antworten." } })
       : (deleted = true, route.fulfill({ status: 204, body: "" }));
@@ -1602,6 +1611,7 @@ test("Eigener Kommentar: Löschen klappt sofort zu und kommt bei einer Ablehnung
   // Refused: the row folds away at once, then unfolds with the reason.
   await remove();
   await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(1);
+  answer();
   await expect(page.getByRole("alert").filter({ hasText: "Antworten" })).toBeVisible();
   await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(0);
   await expect(text).toBeVisible();

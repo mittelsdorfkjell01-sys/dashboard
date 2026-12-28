@@ -1,6 +1,6 @@
 """Terrain response tiles for the map animation (docs/terrain-flow.md).
 
-``GET /terrain-flow/tf1/{wind|waves}/{sector}/9/{x}/{y}.png`` — precomputed
+``GET /terrain-flow/{VERSION}/{wind|waves}/{sector}/9/{x}/{y}.png`` — precomputed
 files from ``terrain_flow_dir``; locally a missing tile is computed on the
 first request. Off unless ``terrain_flow_enabled``. Never read by a forecast.
 """

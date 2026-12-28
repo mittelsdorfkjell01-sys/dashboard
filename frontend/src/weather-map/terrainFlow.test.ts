@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fromBearing, sectorBlend, TerrainFlowSource, tileXY, turnAndScale, TERRAIN_MIN_MAP_ZOOM } from "./terrainFlow";
+import { decodeTurbulence, fromBearing, sectorBlend, TerrainFlowSource, terrainFlowBaseUrl, tileXY, turnAndScale, TERRAIN_MIN_MAP_ZOOM } from "./terrainFlow";
 
 /** A decoded tile: every pixel the same RGB (alpha 255). */
 function solid(r: number, g: number, b: number, size = 256) {
@@ -30,6 +30,19 @@ describe("terrain flow helpers", () => {
     expect(w).toBeCloseTo(0.5);
   });
 
+  it("reads turbulence and the sea bit from the blue byte (tf2)", () => {
+    expect(decodeTurbulence(0)).toEqual({ turbulence: 0, sea: 0 });
+    expect(decodeTurbulence(127)).toEqual({ turbulence: 1, sea: 0 });
+    expect(decodeTurbulence(128 + 127)).toEqual({ turbulence: 1, sea: 1 });
+  });
+
+  it("always asks for the tile format it reads, whatever version the setting names", () => {
+    expect(terrainFlowBaseUrl("/api/terrain-flow/tf1")).toBe("/api/terrain-flow/tf2");
+    expect(terrainFlowBaseUrl("/api/terrain-flow/")).toBe("/api/terrain-flow/tf2");
+    expect(terrainFlowBaseUrl("")).toBeNull();
+    expect(terrainFlowBaseUrl(undefined)).toBeNull();
+  });
+
   it("finds the zoom-9 tile of a place", () => {
     const { x, y } = tileXY(-5.6, 36.0); // Tarifa
     expect([x, y]).toEqual([248, 201]);
@@ -38,18 +51,19 @@ describe("terrain flow helpers", () => {
 
 describe("TerrainFlowSource", () => {
   it("answers neutral until a tile arrives, then the tile's response", async () => {
-    // speed 1 + 64/254, turn +127/127 × 45° = 45°, turbulence 51/255.
-    const load = vi.fn(async () => solid(192, 255, 51));
+    // speed 1 + 64/254, turn +127/127 × 45° = 45°, turbulence 25/127 on land (tf2).
+    const load = vi.fn(async () => solid(192, 255, 25));
     const onTile = vi.fn();
     const source = new TerrainFlowSource("/tf", onTile, load);
     source.setMapZoom(TERRAIN_MIN_MAP_ZOOM + 1);
-    expect(source.wind(-5.6, 36, 270)).toEqual({ speed: 1, turnDeg: 0, turbulence: 0 });
+    expect(source.wind(-5.6, 36, 270)).toEqual({ speed: 1, turnDeg: 0, turbulence: 0, sea: 0 });
     await flush();
     expect(onTile).toHaveBeenCalled();
     const flow = source.wind(-5.6, 36, 270);
     expect(flow.speed).toBeCloseTo(1 + 64 / 254);
     expect(flow.turnDeg).toBeCloseTo(45);
-    expect(flow.turbulence).toBeCloseTo(0.2);
+    expect(flow.turbulence).toBeCloseTo(25 / 127);
+    expect(flow.sea).toBe(0);
     expect(load).toHaveBeenCalledWith("/tf/wind/9/9/248/201.png");
   });
 

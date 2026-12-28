@@ -1373,7 +1373,8 @@ export const de = {
     controls: "Kartensteuerung",
     baseMap: "Grundkarte",
     satellite: "Satellit",
-    seafloor: "Meeresboden",
+    // The ground with seafloor and land relief (id "seafloor"); named "Karte" since 2026-12-28.
+    mapGround: "Karte",
     depths: "Wassertiefen",
     europeOnly: "Nur in Europa",
     depthAt: "{{depth}} m tief",

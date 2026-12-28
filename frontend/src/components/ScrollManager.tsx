@@ -131,6 +131,12 @@ export default function ScrollManager() {
   }, [entryId]);
   useEffect(() => {
     const onScroll = () => { lastScrollY.current = window.scrollY; };
+    // The scroll event comes a frame late: a scroll just before a tap (a
+    // smooth-scroll settling back) had not reached the ref when the tap's
+    // navigation left the page, so the page was kept at a stale position
+    // (2026-12-27, e2e back-scroll flake). At the tap the old page is still
+    // on screen, so its position is read right there.
+    const onAct = () => { lastScrollY.current = window.scrollY; };
     const onHide = () => {
       if (document.visibilityState !== "hidden") return;
       writeHistoryEntry(entryRef.current, "scrollY", Math.round(lastScrollY.current));
@@ -141,10 +147,12 @@ export default function ScrollManager() {
       flushHistoryEntries();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
+    for (const type of ["click", "keydown"] as const) window.addEventListener(type, onAct, { capture: true, passive: true });
     document.addEventListener("visibilitychange", onHide);
     window.addEventListener("pagehide", onPageHide);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      for (const type of ["click", "keydown"] as const) window.removeEventListener(type, onAct, { capture: true });
       document.removeEventListener("visibilitychange", onHide);
       window.removeEventListener("pagehide", onPageHide);
     };
