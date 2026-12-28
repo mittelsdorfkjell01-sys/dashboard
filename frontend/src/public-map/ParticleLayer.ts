@@ -605,16 +605,25 @@ export class ParticleLayer implements CustomLayerInterface {
     gl.activeTexture(gl.TEXTURE0);
   }
 
+  /** The WebGL context was lost (option 1, 2026-12-28): its objects died with
+   *  it. Forget them without deleting, so the next onAdd builds them anew. */
+  contextLost() { this.release(false); }
+
   destroy() {
     cancelAnimationFrame(this.raf);
     this.raf = 0;
     this.map.off("move", this.onMove);
     this.map.off("render", this.onRendered);
+    this.release(true);
+  }
+
+  private release(free: boolean) {
     const gl = this.gl;
-    if (!gl) return;
-    if (this.vao) gl.deleteVertexArray(this.vao);
-    for (const texture of [this.posTexture, this.zTexture, this.partTexture]) if (texture) gl.deleteTexture(texture);
-    if (this.program) gl.deleteProgram(this.program);
+    if (gl && free) {
+      if (this.vao) gl.deleteVertexArray(this.vao);
+      for (const texture of [this.posTexture, this.zTexture, this.partTexture]) if (texture) gl.deleteTexture(texture);
+      if (this.program) gl.deleteProgram(this.program);
+    }
     this.gl = undefined;
     this.program = undefined;
     this.vao = undefined;

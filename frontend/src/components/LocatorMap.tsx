@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { releaseStyleTextures } from "../lib/styleRelease";
 import { flushSync } from "react-dom";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
@@ -633,6 +634,7 @@ export default function LocatorMap({
     setTilesIncomplete(false);
     tileErrorRef.current = false;
     // A fresh style re-requests every tile; markers are DOM and stay put.
+    releaseStyleTextures(map);
     map.setStyle(standardStyle(viewRef.current), { diff: false });
   }, []);
 

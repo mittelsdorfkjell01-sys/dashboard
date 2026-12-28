@@ -1,3 +1,5 @@
+import { reportMapError } from "./mapErrors";
+import { releaseStyleTextures } from "../lib/styleRelease";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
@@ -63,6 +65,7 @@ import { allowsPrefetch } from "../lib/mapPrefetch";
 import "./public-map.css";
 import { t } from "i18next";
 import { intlLocale } from "../lib/i18n/locale";
+import { useOnline } from "../lib/useOnline";
 import { HELP_ANCHOR } from "../lib/infoSections";
 
 /** Shared URL zoom is Leaflet's 256px convention; MapLibre's world is 512px. */
@@ -330,7 +333,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         });
       }
     } catch (error) {
-      setMapError(error instanceof Error ? error.message : t("map.startFailed"));
+      setMapError(reportMapError("start", error));
       return;
     }
     const waterMask = new WaterMaskTexture(() => (modeRef.current === "waves" ? layersRef.current.mask?.getCanvas() ?? null : null));
@@ -372,6 +375,18 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       showCoastline(ground, coastRef.current);
     };
     ground.on("style.load", installWeather);
+    // WebGL context lost (option 1, 2026-12-28; iOS drops it under memory
+    // pressure, e.g. after switching to the camera): MapLibre rebuilds its own
+    // style on restore and fires style.load, which puts the weather layers
+    // back; their GL objects died with the context, so they forget them here
+    // and build new ones in onAdd.
+    ground.on("webglcontextlost", () => {
+      const { field, particles, arrows } = layersRef.current;
+      field?.contextLost();
+      particles?.contextLost();
+      arrows?.contextLost();
+      waterMask.contextLost();
+    });
     // The spots sit on top of the names (2026-12-03, before DOM buttons
     // re-projected per frame); they too are installed on every style load.
     // Names and counts are drawn in the house fonts, hence the font wait.
@@ -450,7 +465,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         const center = ground.getCenter();
         setViewport({ center: [center.lng, center.lat], bounds: visibleBounds(ground) });
       } catch (error) {
-        setMapError(error instanceof Error ? error.message : t("map.noWebgl"));
+        setMapError(reportMapError("webgl", error));
       }
     };
     if (ground.isStyleLoaded()) start();
@@ -573,6 +588,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const requestRef = useRef<AbortController | null>(null);
   const paintRef = useRef<() => void>(() => undefined);
   const loadRef = useRef<(options?: { fromCache?: boolean }) => void>(() => undefined);
+  /** When the field last loaded (the offline line's "Stand", option 4). */
+  const fieldLoadedAt = useRef(0);
 
   const drawField = useCallback(() => {
     const { field } = layersRef.current;
@@ -636,6 +653,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         updateTones(loaded);
         transitionRef.current = "smooth";
         if (quiet) return;
+        fieldLoadedAt.current = Date.now();
         setMapError(null);
         if (fromCache) return;
         const next = hours.find((hour) => hour > fieldAt);
@@ -647,7 +665,10 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       .catch((error: unknown) => {
         if (controller.signal.aborted || quiet) return;
         layersRef.current.arrows?.setLoading(false);
-        setMapError(error instanceof Error ? error.message : t("map.dataFailed"));
+        // Offline (option 4): what is loaded stays, the status line says so;
+        // no error card over a map that still shows its data.
+        if (!navigator.onLine) { console.warn("[map] offline", error); return; }
+        setMapError(reportMapError("data", error));
       });
   };
 
@@ -855,7 +876,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       if (mask) mask.jumpTo(tilts ? { pitch: map.getPitch(), bearing: map.getBearing() } : { pitch: 0, bearing: 0 });
     }
     spotStateRef.current = { ...spotStateRef.current, ink: inkFor(next.ground) };
+    releaseStyleTextures(map);
     map.setStyle(groundStyle(next), { diff: false });
+    if (mask) releaseStyleTextures(mask);
     mask?.setStyle(waterMaskStyle(next), { diff: false });
     imageryZoomRef.current?.refresh();
     housesRef.current?.refresh();
@@ -1102,6 +1125,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
 
   const [user, setUser] = useState<[number, number] | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const online = useOnline();
   useEffect(() => { if (!notice) return; const timer = window.setTimeout(() => setNotice(null), 3200); return () => window.clearTimeout(timer); }, [notice]);
   const zoomBy = (delta: number) => {
     if (!map) return;
@@ -1109,7 +1133,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     if (delta > 0) map.zoomIn({ duration }); else map.zoomOut({ duration });
   };
   const locate = () => {
-    if (!navigator.geolocation) { setNotice("Dein Browser gibt keinen Standort frei."); return; }
+    if (!navigator.geolocation) { setNotice(t("map.noGeolocation")); return; }
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const at: [number, number] = [position.coords.longitude, position.coords.latitude];
@@ -1236,11 +1260,12 @@ export default function PublicMap({ embedded, onSpotSelect }: {
           <strong className="text-ui font-semibold text-ink">
             {spotsError && !spots.length ? t("map.spotsFailed") : mapError ? t("map.dataMissing") : manifestState.status === "offline" ? t("map.offline") : t("map.notYet", { map: mode === "waves" ? t("map.waveMap") : t("map.windMap") })}
           </strong>
-          <p className="text-caption text-muted">{spotsError && !spots.length ? spotsError : mapError ?? ("message" in manifestState ? manifestState.message : t("map.preparing"))}</p>
+          <p className="text-caption text-muted">{spotsError && !spots.length ? t("map.checkConnection") : mapError ?? ("message" in manifestState ? manifestState.message : t("map.preparing"))}</p>
           <button type="button" className="text-caption font-semibold text-accent" onClick={() => { setMapError(null); if (spotsError) reloadSpots(); reloadManifest(); }}>{t("map.retry")}</button>
         </div>
       )}
-      {notice && <p className="swd-pm-notice text-caption" role="status">{notice}</p>}
+      {notice ? <p className="swd-pm-notice text-caption" role="status">{notice}</p>
+        : !online && <p className="swd-pm-notice text-caption" role="status">{fieldLoadedAt.current ? t("map.offlineStamp", { at: new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(fieldLoadedAt.current) }) : t("map.offline")}</p>}
       {/* The sources of what is shown, short, bottom left (2026-12-28; before behind a "!" in Ebenen); the full text is on Daten & Fragen. */}
       {!minimal && (
         <Link className="swd-pm-credit text-micro" to={`/fragen#${HELP_ANCHOR.mapSources}`} aria-label={t("map.creditLink")} title={t("map.creditLink")}>

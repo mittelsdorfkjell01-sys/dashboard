@@ -79,6 +79,11 @@ export class QuadIndex {
 
   destroy(gl: WebGL2RenderingContext) {
     if (this.buffer) gl.deleteBuffer(this.buffer);
+    this.forget();
+  }
+
+  /** The context was lost: the buffer died with it. */
+  forget() {
     this.buffer = null;
     this.capacity = 0;
   }
@@ -123,6 +128,13 @@ export class WaterMaskTexture {
     }
     gl.activeTexture(gl.TEXTURE0);
     return true;
+  }
+
+  /** The ground's context was lost: the texture died with it (option 1). */
+  contextLost() {
+    this.texture = null;
+    this.gl = null;
+    this.dirty = true;
   }
 
   destroy() {

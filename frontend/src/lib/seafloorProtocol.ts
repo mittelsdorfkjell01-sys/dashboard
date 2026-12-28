@@ -1,3 +1,4 @@
+import { fetchTile } from "./tileFetch";
 import { VectorTile } from "@mapbox/vector-tile";
 import { addProtocol } from "maplibre-gl";
 import { PbfReader } from "pbf";
@@ -290,9 +291,10 @@ function relief(z: number, x: number, y: number, signal?: AbortSignal): Promise<
     return relief(RELIEF_MAXZOOM, px, py, signal).then((parent) => (parent ? cropUp(parent, SIZE, up, x - (px << up), y - (py << up)) : null));
   }
   return reliefHeights.get(`${z}/${x}/${y}`, async () => {
-    const response = await fetch(RELIEF_URL.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y)), { signal });
-    // Mapterhorn answers 404 over open sea.
-    if (!response.ok) return null;
+    // Mapterhorn answers 404 over open sea (null); a dropped connection is
+    // tried again and, failing, not kept (lib/tileFetch, option 3).
+    const response = await fetchTile(RELIEF_URL.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y)), { signal });
+    if (!response) return null;
     const heights = await pixels(await response.blob());
     return heights.length === SIZE * SIZE ? heights : null;
   });
@@ -326,8 +328,8 @@ function oceanOf(z: number, x: number, y: number): Promise<Uint8Array | null> {
   return oceans.get(`${z}/${x}/${y}`, async () => {
     const template = await vectorTileTemplate();
     if (!template) return null;
-    const response = await fetch(template.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y))).catch(() => null);
-    if (!response?.ok) return null;
+    const response = await fetchTile(template.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y)));
+    if (!response) return null;
     const water = new VectorTile(new PbfReader(new Uint8Array(await response.arrayBuffer()))).layers.water;
     const sea = new Uint8Array(SIZE * SIZE);
     if (!water) return sea;

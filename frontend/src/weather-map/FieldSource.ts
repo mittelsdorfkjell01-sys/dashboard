@@ -1,3 +1,4 @@
+import { fetchTile } from "../lib/tileFetch";
 import type { LngLatBounds } from "maplibre-gl";
 import type { FieldManifest } from "./contracts";
 import { resolveFieldAssetUrl } from "./api";
@@ -156,9 +157,10 @@ export class FieldSource {
       && (existing.signal === signal || existing.signal === undefined)
     ) return existing.promise;
     const token = Symbol(key);
-    const promise = fetch(this.url(validAt, z, x, y), { signal })
+    // Network failures are tried again (lib/tileFetch, option 3); a missing tile is final.
+    const promise = fetchTile(this.url(validAt, z, x, y), { signal })
       .then((response) => {
-        if (!response.ok) throw new Error(t("map.tileUnavailable", { status: response.status }));
+        if (!response) throw new Error(t("map.tileUnavailable", { status: 404 }));
         return response.arrayBuffer();
       })
       .then((payload) => decodeFieldTile(key, payload))

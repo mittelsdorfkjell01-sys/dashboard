@@ -411,18 +411,27 @@ export class FieldLayer implements CustomLayerInterface {
   }
 
   /** Frees the GPU resources; the map itself frees its context on remove. */
+  /** The WebGL context was lost (option 1, 2026-12-28): its objects died with
+   *  it. Forget them without deleting, so the next onAdd builds them anew. */
+  contextLost() { this.release(false); }
+
   destroy() {
-    const gl = this.gl;
-    if (!gl) return;
     window.clearTimeout(this.versionTimer);
     this.versionTimer = 0;
-    for (const texture of this.textures.values()) gl.deleteTexture(texture);
+    this.release(true);
+  }
+
+  private release(free: boolean) {
+    const gl = this.gl;
+    if (gl && free) {
+      for (const texture of this.textures.values()) gl.deleteTexture(texture);
+      for (const { texture } of this.exposed.values()) gl.deleteTexture(texture);
+      if (this.buffer) gl.deleteBuffer(this.buffer);
+      if (this.program) gl.deleteProgram(this.program);
+    }
     this.textures.clear();
-    for (const { texture } of this.exposed.values()) gl.deleteTexture(texture);
     this.exposed.clear();
     this.grownCache.clear();
-    if (this.buffer) gl.deleteBuffer(this.buffer);
-    if (this.program) gl.deleteProgram(this.program);
     this.gl = undefined;
     this.program = undefined;
     this.buffer = undefined;

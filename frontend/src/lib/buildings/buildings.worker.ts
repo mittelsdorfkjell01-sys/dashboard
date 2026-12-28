@@ -1,4 +1,5 @@
 /// <reference lib="webworker" />
+import { fetchTile } from "../tileFetch";
 import { buildField, type BuildingField } from "./buildingFlow";
 import { decodeBuildingTile, EARTH_CIRCUMFERENCE_M, heightsFor, toLngLat, type BuildingTile, type TileKey } from "./buildingTiles";
 
@@ -31,8 +32,8 @@ function load(url: string, zoom: number, key: TileKey): Promise<BuildingTile | n
   const id = `${key.x}/${key.y}`;
   const known = tiles.get(id);
   if (known) { tiles.delete(id); tiles.set(id, known); return known; }
-  const pending = fetch(url.replace("{z}", String(zoom)).replace("{x}", String(key.x)).replace("{y}", String(key.y)))
-    .then(async (response) => (response.ok ? decodeBuildingTile(new Uint8Array(await response.arrayBuffer()), key.x, key.y, zoom) : null))
+  const pending = fetchTile(url.replace("{z}", String(zoom)).replace("{x}", String(key.x)).replace("{y}", String(key.y)))
+    .then(async (response) => (response ? decodeBuildingTile(new Uint8Array(await response.arrayBuffer()), key.x, key.y, zoom) : null))
     .catch(() => null);
   tiles.set(id, pending);
   // A failed tile is asked for again next time.
