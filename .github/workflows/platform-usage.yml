@@ -1,0 +1,45 @@
+name: Platform usage
+
+# Daily check of the Vercel Hobby allowances and the R2 bucket size against
+# their free limits (scripts/platform_usage_monitor.py, option 52 of the map
+# maturity plan). At 70 % an alert issue mails the owner.
+on:
+  schedule:
+    - cron: "41 6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  usage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      FORECAST_R2_BUCKET: ${{ vars.FORECAST_R2_BUCKET }}
+      FORECAST_R2_ENDPOINT: ${{ vars.FORECAST_R2_ENDPOINT }}
+      FORECAST_R2_ACCESS_KEY_ID: ${{ secrets.FORECAST_R2_ACCESS_KEY_ID }}
+      FORECAST_R2_SECRET_ACCESS_KEY: ${{ secrets.FORECAST_R2_SECRET_ACCESS_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install boto3
+        run: pip install "$(grep -iE '^boto3==' requirements.txt | sed -E 's/[[:space:]]*#.*$//')"
+
+      - name: Read the Vercel allowances
+        run: npx -y vercel@latest billing usage --json --scope "$VERCEL_ORG_ID" --token "$VERCEL_TOKEN" > "$RUNNER_TEMP/usage.json"
+
+      - name: Compare against the limits
+        run: python -m scripts.platform_usage_monitor "$RUNNER_TEMP/usage.json"
