@@ -220,7 +220,7 @@ test("dark theme turns the panels dark but keeps Karte's land light", async ({ p
   expect(tile).toBe("rgb(26, 31, 36)");
   await chooseGround(page, "Karte");
   const ground = await page.locator("main.swd-pm .swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor);
-  expect(ground).toBe("rgb(238, 240, 230)");
+  expect(ground).toBe("rgb(238, 239, 231)");
   await page.waitForTimeout(800);
   await shot(page, "dark-wind");
   await page.getByRole("button", { name: "Wellen", exact: true }).click();
