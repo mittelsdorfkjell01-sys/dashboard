@@ -4,7 +4,7 @@ import { useAuth } from "../context/AuthContext";
 import { AccountError, oauthProviders, oauthStartUrl, type OAuthProvider } from "../lib/account";
 import { Wordmark } from "../components/ui";
 import HeroImage from "../components/HeroImage";
-import ScrollBackButton from "../components/ScrollBackButton";
+import { PinnedPageBack } from "../components/ScrollBackButton";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { t } from "i18next";
 
@@ -227,7 +227,13 @@ export default function Auth() {
         focal={desktop ? { x: 40, y: 50 } : { x: 50, y: 50 }}
       />
       <div aria-hidden className="fixed inset-0 -z-10 bg-[rgba(14,17,20,0.28)]" />
-      <ScrollBackButton alwaysVisible onPhoto />
+      {/* The page back on the header's column, like every other page
+          (2026-12-28; before, a copy fixed in the corner). */}
+      <div className="absolute inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))]">
+        <div className="mx-auto max-w-page px-4 sm:px-8">
+          <PinnedPageBack onPhoto className="-ml-1" />
+        </div>
+      </div>
 
       {/* Placed from the top, so the top edge stays put when the tile grows. */}
       <main className="flex flex-1 flex-col items-center px-4 pt-[max(6.5rem,16svh)] sm:px-8 sm:pt-[max(5rem,calc(50svh-16rem))]">

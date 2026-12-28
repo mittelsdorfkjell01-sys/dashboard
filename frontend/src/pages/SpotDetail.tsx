@@ -27,7 +27,7 @@ import SpotConditionHints from "../components/SpotConditionHints";
 import SpotEditorialClassification from "../components/SpotEditorialClassification";
 import { EditorialHero, SectionBand } from "../components/editorial";
 import { ErrorBanner } from "../components/AsyncStates";
-import { CheckCircleIcon } from "../lib/icons";
+import { CheckCircleIcon, ChevronLeftIcon } from "../lib/icons";
 import { sportLabel } from "../lib/labels";
 import { sortFeed } from "../lib/communityFeed";
 import { useSpot, useSpotLive, useSpotForecast, useSpotForecastSummary, useSpotBestSeason, prefetchSpotForecast } from "../lib/hooks";
@@ -324,7 +324,10 @@ export default function SpotDetail() {
               />
             </div>
           )}
-          <Link to="/" className="mt-4 inline-flex min-h-11 items-center text-body text-ink underline underline-offset-4">
+          {/* Arrow and word like the filter's step back, in regular weight
+              (2026-12-28; before an underlined text link). */}
+          <Link to="/" className="mt-4 inline-flex min-h-[3.375rem] items-center gap-2.5 pr-2 text-body text-ink transition-opacity hover:opacity-70">
+            <ChevronLeftIcon aria-hidden className="h-3.5 w-3.5" />
             {t("spot.backOverview")}
           </Link>
         </div>

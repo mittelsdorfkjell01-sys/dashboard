@@ -2,7 +2,8 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { Navigate, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../../context/AuthContext";
-import { ChevronLeftIcon, CloseIcon } from "../../lib/icons";
+import { CloseIcon } from "../../lib/icons";
+import { PinnedPageBack } from "../../components/ScrollBackButton";
 import { useInMenuPanel } from "../../lib/menuPanel";
 import { requestAccountMenu } from "../../lib/accountMenuReturn";
 
@@ -86,15 +87,13 @@ export default function AccountLayout() {
 
   return (
     <div className="relative min-h-screen bg-page">
-      <button
-        type="button"
-        onClick={goBack}
-        aria-label={t("common.back")}
-        // The disc like every back and close control (2026-11-29).
-        className="back-glyph fixed left-3 top-[max(0.75rem,env(safe-area-inset-top))] z-50 sm:left-4"
-      >
-        <ChevronLeftIcon width={24} height={24} />
-      </button>
+      {/* The back arrow on the sub-pages' text column, like the page back
+          everywhere else (2026-12-28; before fixed in the corner). */}
+      <div className="absolute inset-x-0 top-[max(0.75rem,env(safe-area-inset-top))]">
+        <div className="mx-auto max-w-content px-5">
+          <PinnedPageBack onBack={goBack} className="-ml-1" />
+        </div>
+      </div>
       <button
         type="button"
         onClick={leave}

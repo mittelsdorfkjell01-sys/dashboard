@@ -375,7 +375,14 @@ html { -webkit-tap-highlight-color: transparent; }
      (`.back-glyph-disc`) and a drop shadow over photos; changed on the user's
      choice of variant B ("Scheibe") so back and close read as one control.
        .back-glyph            ink on `--sw-disc` (flips with the theme)
-       .back-glyph-on-photo   white on a translucent dark disc, over photos */
+       .back-glyph-on-photo   white on a translucent dark disc, over photos
+     2026-12-28 ("Hohe Kapsel", variant 2 of 5): the disc is an upright
+     capsule, 34 x 52px, centred on the 44px target (it reaches 4px past the
+     target above and below). With a mouse only the glyph stands at rest; the
+     capsule grows in out of the glyph as the pointer comes within 72px of
+     the control's centre (`--near`, 0..1, written by lib/backGlyphNear) and
+     is whole on hover or keyboard focus. On touch, with no hover to come, the
+     capsule always stands, so the glyph stays legible over text and photos. */
   .back-glyph {
     display: inline-grid;
     place-items: center;
@@ -393,7 +400,11 @@ html { -webkit-tap-highlight-color: transparent; }
   .back-glyph::before {
     content: "";
     position: absolute;
-    inset: 0.25rem;
+    left: 50%;
+    top: 50%;
+    width: 2.125rem;
+    height: 3.25rem;
+    margin: -1.625rem 0 0 -1.0625rem;
     z-index: -1;
     border-radius: 9999px;
     background: var(--sw-disc);
@@ -401,9 +412,20 @@ html { -webkit-tap-highlight-color: transparent; }
   .back-glyph > svg {
     width: 1.25rem;
     height: 1.25rem;
-    transition: opacity var(--sw-dur-fast) var(--sw-ease);
   }
-  .back-glyph:hover > svg { opacity: 0.7; }
+  @media (hover: hover) and (pointer: fine) {
+    .back-glyph::before {
+      opacity: var(--near, 0);
+      transform: scale(calc(0.6 + 0.4 * var(--near, 0)));
+      transition: opacity 90ms linear, transform 90ms linear;
+    }
+    .back-glyph:hover::before,
+    .back-glyph:focus-visible::before {
+      opacity: 1;
+      transform: none;
+    }
+    .back-glyph:disabled::before { opacity: 0; }
+  }
   .back-glyph-on-photo { color: #fff; }
   .back-glyph-on-photo::before { background: rgba(14, 17, 20, 0.48); }
   .back-glyph-on-photo:focus-visible { outline-color: #fff; }
