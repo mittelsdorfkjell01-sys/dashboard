@@ -4,7 +4,7 @@
  * untouched (no respondWith).
  *
  * - OpenFreeMap vector tiles and fonts, and the terrarium height tiles
- *   (Mapterhorn relief, Mapzen depths), are immutable per address — or
+ *   (Mapterhorn relief), are immutable per address — or
  *   change so rarely that an old copy is fine: cache first, so a view seen
  *   once opens at once, also after a restart.
  * - The OpenFreeMap TileJSON (/planet) names the current dated build: network
@@ -35,7 +35,6 @@ self.addEventListener("activate", (event) => {
 /** "index" (network first), "tile" (cache first) or null (not ours). */
 function kindOf(url) {
   if (url.hostname === "tiles.openfreemap.org") return /^\/planet\/?$/.test(url.pathname) ? "index" : "tile";
-  if (url.hostname === "s3.amazonaws.com" && url.pathname.startsWith("/elevation-tiles-prod/terrarium/")) return "tile";
   if (url.hostname === "tiles.mapterhorn.com" && !url.pathname.startsWith("/imagery/") && url.pathname.endsWith(".webp")) return "tile";
   if (url.origin === self.location.origin && url.pathname.startsWith("/map-floor/")) return "tile";
   return null;

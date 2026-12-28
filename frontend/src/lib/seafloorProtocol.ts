@@ -1,6 +1,8 @@
+import { VectorTile } from "@mapbox/vector-tile";
 import { addProtocol } from "maplibre-gl";
+import { PbfReader } from "pbf";
 import { PMTiles } from "pmtiles";
-import { RELIEF_URL, SEAFLOOR_BASE_URL, SEAFLOOR_BOUNDS, SEAFLOOR_MAXZOOM, SEAFLOOR_STORED_MAXZOOM, SEAFLOOR_STORED_MINZOOM } from "./mapTileSources";
+import { RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_BASE_URL, SEAFLOOR_BOUNDS, SEAFLOOR_COLOUR_MAXZOOM, SEAFLOOR_STORED_MAXZOOM, SEAFLOOR_STORED_MINZOOM, VECTOR_MAXZOOM, vectorTileTemplate } from "./mapTileSources";
 
 /**
  * The Meeresboden ground and the depth lines (2026-12-26, "Ocean X-Ray &
@@ -13,6 +15,13 @@ import { RELIEF_URL, SEAFLOOR_BASE_URL, SEAFLOOR_BOUNDS, SEAFLOOR_MAXZOOM, SEAFL
  *   nearest coarser one and scaled up smoothly (bilinear, in metres, so no
  *   blocks), with Mapterhorn's own land laid over it. Outside Europe the sea
  *   is 0 m, which the style leaves to the ordinary water colour.
+ *   Every tile is then cut to the map's own sea (2026-12-28, "das Grün geht
+ *   über den Strand, dann blaue Flächen", Laboe): the coarse data's coast
+ *   lay up to ~100 m off the drawn one, so the shallows ran up the beach in
+ *   one place and left a strip of plain water in the next, and lakes behind
+ *   the coast took the sea's colours. Now only the vector tiles' "ocean"
+ *   carries a floor; land and lakes have none, and a strip of sea the data
+ *   calls dry gets the shallowest band (`fitToSea`).
  * - `depthlines://z/x/y`: the depth lines as vector tiles up to zoom 9; the
  *   map scales them further itself.
  * - `seafloorfade://z/x/y?c=rrggbb`: the edge of the data, faded (2026-12-27,
@@ -30,6 +39,8 @@ export const SEAFLOOR_FADE_TILES = "seafloorfade://{z}/{x}/{y}";
 
 const SIZE = 512;
 const SEA = -0.5;
+/** Sea the data calls dry, beside real depths: the shallowest band, full colour (lib/mapLook.ts TIEFSEE). */
+export const SHALLOW = -1.5;
 
 interface Archive { file: PMTiles; ready: Promise<boolean> }
 let files: { seafloor: Archive; lines: Archive } | null = null;
@@ -117,20 +128,63 @@ export function cropUp(parent: Float32Array, size: number, levels: number, fx: n
  * Sea from the scaled coarser tile, land from the relief; nothing = 0 m.
  * Land below sea level (polders) stays at 0 m: only the build's water,
  * cut to the map's own water, carries depths.
- * Where the depths are clearly sea but the relief shows a low hump (the
- * relief reads +1 to 2 m on wide strips off sandy coasts such as the
- * Landes, 2026-12-27), the depths win: else those strips stood up as flat
- * plateaus at the surface. A real cliff is higher and stays.
+ * With the map's sea known (`ocean`, 1 = sea) the depths hold there and
+ * the relief everywhere else. Without it, where the depths are clearly sea
+ * but the relief shows a low hump (the relief reads +1 to 2 m on wide strips
+ * off sandy coasts such as the Landes, 2026-12-27), the depths win: else
+ * those strips stood up as flat plateaus at the surface. A real cliff is
+ * higher and stays.
  */
 const CLEAR_SEA = -2;
 const LOW_HUMP = 3;
-export function mergeSeaLand(sea: Float32Array | null, land: Float32Array | null, length: number): Float32Array {
+export function mergeSeaLand(sea: Float32Array | null, land: Float32Array | null, length: number, ocean: Uint8Array | null = null): Float32Array {
   const out = new Float32Array(length);
   for (let i = 0; i < length; i++) {
     const l = land ? land[i] : 0;
     const s = sea ? sea[i] : 0;
-    out[i] = s < SEA && (l <= 0.5 || (s < CLEAR_SEA && l < LOW_HUMP)) ? s : Math.max(l, 0);
+    const wet = ocean ? ocean[i] === 1 : l <= 0.5 || (s < CLEAR_SEA && l < LOW_HUMP);
+    out[i] = s < SEA && wet ? s : Math.max(l, 0);
   }
+  return out;
+}
+
+/**
+ * Cuts heights to the map's sea (`ocean`, 1 = sea, as drawn): no floor on
+ * land or in lakes, and the sea within `reach` pixels of real depths at
+ * least the shallowest band, so the floor's colour meets the drawn coast
+ * with no strip of plain water between. Far from any depth (outside the
+ * data, gaps) the sea stays at 0 m: the style leaves it to the plain water.
+ */
+export function fitToSea(heights: Float32Array, ocean: Uint8Array, size: number, reach: number): Float32Array {
+  const out = new Float32Array(heights.length);
+  const wet = new Uint8Array(heights.length);
+  for (let i = 0; i < heights.length; i++) {
+    const h = heights[i];
+    out[i] = ocean[i] ? h : h < SEA ? 0 : h;
+    wet[i] = ocean[i] && h < SEA ? 1 : 0;
+  }
+  const near = dilate(wet, size, reach);
+  for (let i = 0; i < out.length; i++) if (ocean[i] && near[i]) out[i] = Math.min(out[i], SHALLOW);
+  return out;
+}
+
+/** 1 where a 1 lies within `reach` pixels (a square), row then column, by running counts. */
+function dilate(mask: Uint8Array, size: number, reach: number): Uint8Array {
+  const rows = new Uint8Array(mask.length);
+  const out = new Uint8Array(mask.length);
+  const pass = (from: Uint8Array, to: Uint8Array, at: (line: number, k: number) => number) => {
+    for (let line = 0; line < size; line++) {
+      let count = 0;
+      for (let k = 0; k < Math.min(reach, size); k++) count += from[at(line, k)];
+      for (let k = 0; k < size; k++) {
+        if (k + reach < size) count += from[at(line, k + reach)];
+        if (k - reach - 1 >= 0) count -= from[at(line, k - reach - 1)];
+        to[at(line, k)] = count > 0 ? 1 : 0;
+      }
+    }
+  };
+  pass(mask, rows, (line, k) => line * size + k);
+  pass(rows, out, (line, k) => k * size + line);
   return out;
 }
 
@@ -161,7 +215,12 @@ function storedDecoded(z: number, x: number, y: number): Promise<Float32Array | 
 }
 
 const reliefHeights = new Kept<Float32Array | null>(24);
+/** The land's heights; past the relief's deepest level its tile there, scaled up. */
 function relief(z: number, x: number, y: number, signal?: AbortSignal): Promise<Float32Array | null> {
+  if (z > RELIEF_MAXZOOM) {
+    const up = z - RELIEF_MAXZOOM, px = x >> up, py = y >> up;
+    return relief(RELIEF_MAXZOOM, px, py, signal).then((parent) => (parent ? cropUp(parent, SIZE, up, x - (px << up), y - (py << up)) : null));
+  }
   return reliefHeights.get(`${z}/${x}/${y}`, async () => {
     const response = await fetch(RELIEF_URL.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y)), { signal });
     // Mapterhorn answers 404 over open sea.
@@ -187,12 +246,66 @@ let flat: Promise<ImageBitmap> | null = null;
 const toBitmap = (heights: Float32Array) =>
   createImageBitmap(new ImageData(encodeTerrarium(heights), SIZE, SIZE), { colorSpaceConversion: "none", premultiplyAlpha: "none" });
 
-const built = new Kept<Float32Array>(32);
-/** Heights of a tile the file does not hold. */
-function synthesized(z: number, x: number, y: number): Promise<Float32Array> {
-  return built.get(`${z}/${x}/${y}`, async () => {
-    const [sea, land] = await Promise.all([fromCoarser(z, x, y), z <= 12 ? relief(z, x, y).catch(() => null) : Promise.resolve(null)]);
-    return mergeSeaLand(sea, land, SIZE * SIZE);
+/**
+ * The map's own sea on a tile: the vector tiles' "ocean" (lakes, rivers and
+ * ponds are not sea), drawn into the tile, 1 = sea. null = unknown (no
+ * index, offline): then nothing is cut.
+ */
+const oceans = new Kept<Uint8Array | null>(48);
+function oceanOf(z: number, x: number, y: number): Promise<Uint8Array | null> {
+  if (z > VECTOR_MAXZOOM) return Promise.resolve(null);
+  return oceans.get(`${z}/${x}/${y}`, async () => {
+    const template = await vectorTileTemplate();
+    if (!template) return null;
+    const response = await fetch(template.replace("{z}", String(z)).replace("{x}", String(x)).replace("{y}", String(y))).catch(() => null);
+    if (!response?.ok) return null;
+    const water = new VectorTile(new PbfReader(new Uint8Array(await response.arrayBuffer()))).layers.water;
+    const sea = new Uint8Array(SIZE * SIZE);
+    if (!water) return sea;
+    const canvas = new OffscreenCanvas(SIZE, SIZE);
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) return null;
+    const path = new Path2D();
+    for (let i = 0; i < water.length; i++) {
+      const feature = water.feature(i);
+      // 3 = polygon. Holes run the other way round, so "nonzero" leaves them out.
+      if (feature.type !== 3 || feature.properties.class !== "ocean") continue;
+      for (const ring of feature.loadGeometry()) {
+        ring.forEach((point, k) => (k ? path.lineTo(point.x, point.y) : path.moveTo(point.x, point.y)));
+        path.closePath();
+      }
+    }
+    const scale = SIZE / water.extent;
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+    context.fillStyle = "#fff";
+    context.fill(path, "nonzero");
+    const alpha = context.getImageData(0, 0, SIZE, SIZE).data;
+    for (let i = 0; i < sea.length; i++) sea[i] = alpha[i * 4 + 3] >= 128 ? 1 : 0;
+    return sea;
+  }).catch(() => null);
+}
+
+/** How far off the drawn coast the coarse data's own coast may lie, in pixels of a zoom-`z` tile: ~3 pixels of the deepest stored level. */
+const coastReach = (z: number) => 3 * 2 ** Math.max(0, z - SEAFLOOR_STORED_MAXZOOM);
+
+const fittedHeights = new Kept<Float32Array>(32);
+/**
+ * A tile's heights as the map shows them: the stored tile, or one built from
+ * the coarser one and the relief, then cut to the map's sea. A tile with no
+ * depth at all needs no cut (and asks for no vector tile).
+ */
+function fitted(z: number, x: number, y: number): Promise<Float32Array> {
+  return fittedHeights.get(`${z}/${x}/${y}`, async () => {
+    const reach = coastReach(z);
+    const own = await storedDecoded(z, x, y);
+    if (own) {
+      const ocean = own.some((h) => h < SEA) ? await oceanOf(z, x, y) : null;
+      return ocean ? fitToSea(own, ocean, SIZE, reach) : own;
+    }
+    const [sea, land] = await Promise.all([fromCoarser(z, x, y), relief(z, x, y).catch(() => null)]);
+    const ocean = sea?.some((h) => h < SEA) ? await oceanOf(z, x, y) : null;
+    const merged = mergeSeaLand(sea, land, SIZE * SIZE, ocean);
+    return ocean ? fitToSea(merged, ocean, SIZE, reach) : merged;
   });
 }
 
@@ -220,10 +333,8 @@ const parse = (url: string) => {
 
 addProtocol("seafloor", async (params) => {
   const [z, x, y] = parse(params.url);
-  if (z > SEAFLOOR_MAXZOOM) throw new Error("beyond the seafloor zoom");
-  const bytes = await stored(z, x, y);
-  if (bytes) return { data: bytes.slice(0) };
-  const heights = await synthesized(z, x, y);
+  if (z > SEAFLOOR_COLOUR_MAXZOOM) throw new Error("beyond the seafloor zoom");
+  const heights = await fitted(z, x, y);
   if (!heights.some((h) => h !== 0)) {
     flat ??= toBitmap(new Float32Array(SIZE * SIZE));
     // A fresh copy: MapLibre may close what it is handed.
@@ -277,7 +388,7 @@ addProtocol("seafloorfade", async (params) => {
   const inside = west > w + FADE_DEGREES * 2 && east < e - FADE_DEGREES * 2 && south > s + FADE_DEGREES && north < n - FADE_DEGREES;
   const outside = east < w - FADE_PAST * 2 || west > e + FADE_PAST * 2 || north < s - FADE_PAST || south > n + FADE_PAST;
   const bitmap = inside || outside ? null : await fades.get(`${z}/${x}/${y}/${colour}`, async () => {
-    const heights = z <= SEAFLOOR_STORED_MAXZOOM ? (await storedDecoded(z, x, y)) ?? (await synthesized(z, x, y)) : await synthesized(z, x, y);
+    const heights = await fitted(z, x, y);
     const [r, g, b] = [0, 2, 4].map((at) => parseInt(colour.slice(at, at + 2), 16));
     const rgba = new Uint8ClampedArray(SIZE * SIZE * 4);
     let any = false;

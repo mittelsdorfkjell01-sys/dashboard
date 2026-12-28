@@ -5,7 +5,7 @@ import type { BuildingsRequest, BuildingsResponse } from "./buildings.worker";
 
 /**
  * 3D houses (user decision 2026-12-27, docs/buildings-3d.md): on /map and the
- * spot page, in the grounds that tilt (Gelände, Meeresboden), from zoom 15.
+ * spot page, on the ground that tilts (Meeresboden; Gelände until 2026-12-28), from zoom 15.
  * Flat roofs; the height from OpenStreetMap where tagged, else from the
  * density rule (heightRule.ts). The same houses are the particles' obstacles.
  *

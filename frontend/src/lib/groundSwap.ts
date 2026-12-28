@@ -40,7 +40,7 @@ function freeze(map: MapLibreMap): HTMLDivElement | null {
 }
 
 /**
- * Switching Gelände, Karte or Satellit (2026-12-27, Variante C): the old
+ * Switching Satellit or Meeresboden (2026-12-27, Variante C): the old
  * ground stays on screen as a still while the new one loads underneath, the
  * chosen button pulses softly, and once every tile is there the new ground
  * wipes up over the old one from the bottom edge (2026-12-27: "von unten nach
@@ -100,7 +100,15 @@ export function swapGround(
       unpulse();
     };
     runs.set(map, { overlay, stop });
-    apply();
+    try {
+      apply();
+    } catch (error) {
+      // A change that throws half-way must not leave the still over the map
+      // for good (2026-12-28): the map is shown as it now is.
+      console.error("Ground switch failed:", error);
+      reveal();
+      return;
+    }
     frame = requestAnimationFrame(() => {
       pulsed = pulse();
       pulsed?.setAttribute("data-ground-loading", "");

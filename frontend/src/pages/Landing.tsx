@@ -1,4 +1,3 @@
-import { readMapTheme } from "../lib/mapTheme";
 import { useLocation } from "react-router-dom";
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import LandingHeader from "../components/LandingHeader";
@@ -171,12 +170,11 @@ export default function Landing() {
   }, []);
 
   // Warm /map behind the Karte pill once the landing has settled (2026-12-24,
-  // "die Karte soll so fertig geladen sein wie ganz rausgezoomt"): its code,
-  // the floor's sea, the overview depth and the relief of its opening view,
-  // at low priority and never on Save-Data or 2G (lib/mapPrefetch.ts). The
-  // pill warms it at once on intent.
-  // The map's own light or dark (lib/mapTheme.ts), not the site theme.
-  const warmMap = () => void prefetchPublicMap(readMapTheme());
+  // "die Karte soll so fertig geladen sein wie ganz rausgezoomt"): its code
+  // and worker, at low priority and never on Save-Data or 2G
+  // (lib/mapPrefetch.ts). Since 2026-12-28 /map opens on Satellit, whose
+  // imagery is never fetched ahead. The pill warms it at once on intent.
+  const warmMap = () => void prefetchPublicMap();
   useEffect(() => {
     const idle = window as typeof window & {
       requestIdleCallback?: (cb: () => void, options?: { timeout: number }) => number;

@@ -96,10 +96,6 @@ export default function LeafletAttributionDisclosure({
               <a className="underline underline-offset-2" href="https://mapterhorn.com/attribution" target="_blank" rel="noreferrer">
                 {"Mapterhorn"}
               </a>
-              {t("ui.depths")}
-              <a className="underline underline-offset-2" href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">
-                {"Mapzen Terrain Tiles"}
-              </a>
             </>
           )}
           {bathymetry && (
