@@ -52,7 +52,7 @@ const ZOOM_STEP = 0.75;
  *  plus the globe under Ebenen. */
 const GROUNDS: { id: MapGround; label: () => string }[] = [
   { id: "satellite", label: () => t("locator.ground.satellite") },
-  { id: "seafloor", label: () => t("map.seafloor") },
+  { id: "seafloor", label: () => t("map.mapGround") },
 ];
 const GLOBE_ZOOM = 1.6;
 /** How close a tap on the spot flies in. */

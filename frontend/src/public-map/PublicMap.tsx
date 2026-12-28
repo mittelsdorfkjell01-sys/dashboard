@@ -1252,7 +1252,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                   onChange={(ground) => { if (view.ground !== ground) applyView({ ...view, ground }); }}
                   options={[
                     { id: "satellite", label: t("map.satellite") },
-                    { id: "seafloor", label: t("map.seafloor"), disabled: !camera.europe, title: t("map.europeOnly") },
+                    { id: "seafloor", label: t("map.mapGround"), disabled: !camera.europe, title: t("map.europeOnly") },
                   ]}
                 />
                 <IslandDivider />

@@ -1163,7 +1163,7 @@ export const en = {
     controls: "Map controls",
     baseMap: "Base map",
     satellite: "Satellite",
-    seafloor: "Seafloor",
+    mapGround: "Map",
     depths: "Water depth",
     europeOnly: "Europe only",
     depthAt: "{{depth}} m deep",

@@ -40,6 +40,14 @@ const MEMORY_PX = 24;
 const CLICK_TOLERANCE_PX = 2;
 /** Velocity of the target over the last this many ms sets the glide. */
 const GLIDE_WINDOW_MS = 80;
+/** Close enough to land (degrees). */
+const SETTLE_DEG = 0.05;
+/** A frame counts as at most this long: real time on a slow device (2026-12-28:
+ *  at 50 ms, a few frames a second stretched the follow many times over),
+ *  but no leap after a hidden tab. */
+const MAX_FRAME_MS = 250;
+/** After release the camera lands within this long, however slow the frames. */
+const SETTLE_DEADLINE_MS = 1200;
 
 const RIGHT = 2;
 const MIDDLE = 1;
@@ -87,6 +95,7 @@ class MouseCameraHandler {
   private history: { t: number; pitch: number; bearing: number }[] = [];
   private animating = false;
   private frameAt = 0;
+  private releasedAt = 0;
 
   constructor(private readonly map: MapLibreMap, private readonly canTurn: boolean) {}
 
@@ -154,6 +163,7 @@ class MouseCameraHandler {
     this.last = null;
     if (!press.moving) return;
     const now = performance.now();
+    this.releasedAt = now;
     const recent = this.history.filter((entry) => now - entry.t < GLIDE_WINDOW_MS);
     if (MOUSE_CAMERA.glideMs > 0 && recent.length > 1 && !reducedMotion()) {
       const first = recent[0], end = recent[recent.length - 1];
@@ -173,7 +183,7 @@ class MouseCameraHandler {
   renderFrame(): Result | void {
     if (!this.animating) return;
     const now = performance.now();
-    const dt = Math.min(50, Math.max(0, now - this.frameAt));
+    const dt = Math.min(MAX_FRAME_MS, Math.max(0, now - this.frameAt));
     this.frameAt = now;
     const max = this.map.getMaxPitch(), min = this.map.getMinPitch();
     if (!this.press && (this.velocity.pitch || this.velocity.bearing)) {
@@ -189,14 +199,16 @@ class MouseCameraHandler {
     const follow = smooth > 0 ? 1 - Math.exp(-dt / (smooth / 2.2)) : 1;
     const pitchGap = Math.min(max, Math.max(min, this.pitch)) - this.map.getPitch();
     const bearingGap = wrap(this.bearing - this.map.getBearing());
-    if (this.press?.moving && Math.abs(pitchGap) < 0.01 && Math.abs(bearingGap) < 0.01) {
+    if (this.press?.moving && Math.abs(pitchGap) < SETTLE_DEG && Math.abs(bearingGap) < SETTLE_DEG) {
       // A hand held still: no frames until it moves again (still active).
       this.animating = false;
       return;
     }
     const settled = !this.press?.moving && !this.velocity.pitch && !this.velocity.bearing
-      && Math.abs(pitchGap) < 0.01 && Math.abs(bearingGap) < 0.01;
-    if (settled || (!this.press && follow >= 1 && !this.velocity.pitch && !this.velocity.bearing)) {
+      && Math.abs(pitchGap) < SETTLE_DEG && Math.abs(bearingGap) < SETTLE_DEG;
+    const late = !this.press && now - this.releasedAt > SETTLE_DEADLINE_MS;
+    if (settled || late || (!this.press && follow >= 1 && !this.velocity.pitch && !this.velocity.bearing)) {
+      this.velocity = { pitch: 0, bearing: 0 };
       // The last step lands exactly; the handler goes quiet in the same
       // frame, so the map fires its one moveend now.
       this.animating = false;
