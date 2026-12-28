@@ -26,9 +26,11 @@ export const DETAIL_FROM = 10.5;
  * right-click and drag on a computer — so the particles can be seen running
  * over the terrain. Tilted, the ground stands on real terrain; flat it
  * carries none, so the overview costs nothing extra. The globe never tilts.
- * Up to 80° since 2026-12-28 (the user's setting in "Kamera-Gefühl"; 60 before).
+ * Up to 66.5° since 2026-12-28 (the user's pick): MapLibre (36.87° field of
+ * view) shows sky from 68.75° on, measured at every zoom, screen size and
+ * seafloor depth — the tilt stops before the sky. 80° that morning, 60 before.
  */
-export const MAX_PITCH = 80;
+export const MAX_PITCH = 66.5;
 /** The water mask's land relief, when it stands on terrain under Meeresboden. */
 export const TERRAIN_EXAGGERATION = 1.5;
 /** Meeresboden stands on the seafloor, twice as high (2026-12-26, owner's pick). */

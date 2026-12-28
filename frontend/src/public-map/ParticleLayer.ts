@@ -6,6 +6,8 @@ import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
 import { linkProgram, overlayState, QuadIndex, screenOf, WEATHER_LAYER } from "./overlayGl";
+import { windRgb, type RGB } from "./fieldColors";
+import { MS_TO_KN } from "./fieldSample";
 import { t } from "i18next";
 
 /* ------------------------------------------------------------------------
@@ -40,10 +42,21 @@ import { t } from "i18next";
  * one travelling, alternating sway shared by neighbouring streaks instead of
  * each streak's own. Near houses (zoom 15+) the streaks go round them and
  * slow down in their wake (lib/buildings/buildingFlow.ts).
+ *
+ * Coloured streaks (2026-12-28, user's pick in the draft "Meeresboden:
+ * Neigung, Windstriche, Farben"): with the colour field off — the default
+ * since then — the map stays as it is and each streak carries the wind
+ * colour of the model's speed at its head (fieldColors.windRgb), thinner and
+ * fainter, and 1.2× as dense. Length, life and speed are unchanged. With the
+ * field on, the streaks stay white over it as before.
  * ---------------------------------------------------------------------- */
 
 const AREA_PER_PARTICLE = 520;
 const MAX_PARTICLES = 1800;
+/** Coloured streaks: denser, thinner, fainter (the user's draft values, 2026-12-28). */
+const COLOURED = { density: 1.2, widthPx: 0.8, opacity: 0.52 };
+/** Floats per vertex: position, edge, alpha, colour. */
+const VERTEX = 7;
 const MIN_PARTICLES = 250;
 const MAX_AGE_S = 5;
 /** Positions kept per particle = tail length in frames. */
@@ -76,7 +89,11 @@ interface Particle {
   dying: boolean;
   /** Per-particle phase of the lee wavering, so neighbours do not move in step. */
   phase: number;
+  /** Its colour (0–1 RGB) from the model's wind at its head; white until sampled. */
+  colour?: RGB;
 }
+
+const WHITE: RGB = [1, 1, 1];
 
 function latitudeOf(mercY: number): number {
   return (Math.atan(Math.sinh(Math.PI * (1 - 2 * mercY))) * 180) / Math.PI;
@@ -114,6 +131,7 @@ export class ParticleLayer implements CustomLayerInterface {
   private running = false;
   private last = 0;
   private dark = false;
+  private coloured = true;
   private width = 0;
   private height = 0;
   // Screen trails belong to the old camera; ground trails stay where they are.
@@ -160,6 +178,9 @@ export class ParticleLayer implements CustomLayerInterface {
 
   setDark(dark: boolean) { this.dark = dark; }
 
+  /** Streaks in the wind colours (colour field off) or white (over the field). */
+  setColoured(coloured: boolean) { this.coloured = coloured; }
+
   /** Terrain response for the particles, or null for the raw field. */
   setTerrain(terrain: TerrainFlowSource | null) { this.terrain = terrain; }
 
@@ -185,11 +206,11 @@ export class ParticleLayer implements CustomLayerInterface {
     if (this.gl === gl && this.program) return;
     this.gl = gl;
     this.program = linkProgram(gl, `
-      attribute vec2 a_pos; attribute vec2 a_edge; uniform vec2 u_viewport; varying vec2 v_edge;
-      void main(){ vec2 c = a_pos / u_viewport * 2.0 - 1.0; gl_Position = vec4(c.x, -c.y, 0.0, 1.0); v_edge = a_edge; }
+      attribute vec2 a_pos; attribute vec2 a_edge; attribute vec3 a_colour; uniform vec2 u_viewport; varying vec2 v_edge; varying vec3 v_colour;
+      void main(){ vec2 c = a_pos / u_viewport * 2.0 - 1.0; gl_Position = vec4(c.x, -c.y, 0.0, 1.0); v_edge = a_edge; v_colour = a_colour; }
     `, `
-      precision mediump float; uniform float u_half; uniform float u_ratio; varying vec2 v_edge;
-      void main(){ float cover = clamp(0.5 - (abs(v_edge.x) - u_half) * u_ratio, 0.0, 1.0); gl_FragColor = vec4(cover * v_edge.y); }
+      precision mediump float; uniform float u_half; uniform float u_ratio; varying vec2 v_edge; varying vec3 v_colour;
+      void main(){ float cover = clamp(0.5 - (abs(v_edge.x) - u_half) * u_ratio, 0.0, 1.0) * v_edge.y; gl_FragColor = vec4(v_colour * cover, cover); }
     `);
     const buffer = gl.createBuffer();
     if (!buffer) throw new Error(t("map.noAnimation"));
@@ -237,7 +258,9 @@ export class ParticleLayer implements CustomLayerInterface {
     if (resized || world !== this.world) { this.world = world; this.reseed(); }
     this.terrain?.setMapZoom(this.map.getZoom());
 
-    const target = Math.max(MIN_PARTICLES, Math.min(MAX_PARTICLES, Math.floor((width * height) / AREA_PER_PARTICLE)));
+    const coloured = this.coloured;
+    const density = coloured ? COLOURED.density : 1;
+    const target = Math.max(MIN_PARTICLES, Math.min(MAX_PARTICLES * density, Math.floor((width * height * density) / AREA_PER_PARTICLE)));
     while (this.particles.length < target) {
       const particle: Particle = { trail: [], age: 0, dying: false, phase: 0 };
       this.seed(particle, width, height, true);
@@ -251,10 +274,10 @@ export class ParticleLayer implements CustomLayerInterface {
     const perPixel = 1 / (512 * 2 ** this.map.getZoom());
     const terrain = this.terrain;
     const span = TRAIL_POINTS - 1;
-    const base = this.dark ? 0.8 : 0.92;
-    const half = (this.dark ? 1.05 : 1.2) / 2;
+    const base = coloured ? COLOURED.opacity : this.dark ? 0.8 : 0.92;
+    const half = (coloured ? COLOURED.widthPx : this.dark ? 1.05 : 1.2) / 2;
     const reach = half + EDGE_PX;
-    const needed = this.particles.length * span * 16;
+    const needed = this.particles.length * span * 4 * VERTEX;
     if (this.vertices.length < needed) this.vertices = new Float32Array(needed);
     if (this.projected.length < TRAIL_POINTS * 3) this.projected = new Float64Array(TRAIL_POINTS * 3);
     const out = this.vertices;
@@ -292,6 +315,8 @@ export class ParticleLayer implements CustomLayerInterface {
         if (!world && isHidden(this.map, longitude, latitude)) { this.seed(particle, width, height); continue; }
         const wind = source.sample(this.tiles, longitude, latitude);
         if (!wind) { this.seed(particle, width, height); continue; }
+        // The colour shows the forecast at the head, never the terrain's animation.
+        if (coloured) particle.colour = windRgb(Math.hypot(wind.u, wind.v) * MS_TO_KN).map((c) => c / 255) as RGB;
         let u = wind.u, v = wind.v, turbulence = 0;
         if (terrain?.isActive) {
           const flow = terrain.wind(longitude, latitude, fromBearing(u, v));
@@ -358,11 +383,12 @@ export class ParticleLayer implements CustomLayerInterface {
         const fromHead = points - 2 - k;
         const alpha = TAIL_ALPHA[Math.min(TAIL_ALPHA.length - 1, Math.floor((fromHead * TAIL_ALPHA.length) / span))] * base;
         const nx = (-(y1 - y0) / length) * reach, ny = ((x1 - x0) / length) * reach;
-        let o = quads * 16;
-        out[o++] = x0 + nx; out[o++] = y0 + ny; out[o++] = reach; out[o++] = alpha;
-        out[o++] = x0 - nx; out[o++] = y0 - ny; out[o++] = -reach; out[o++] = alpha;
-        out[o++] = x1 + nx; out[o++] = y1 + ny; out[o++] = reach; out[o++] = alpha;
-        out[o++] = x1 - nx; out[o++] = y1 - ny; out[o++] = -reach; out[o] = alpha;
+        const [cr, cg, cb] = coloured ? particle.colour ?? WHITE : WHITE;
+        let o = quads * 4 * VERTEX;
+        out[o++] = x0 + nx; out[o++] = y0 + ny; out[o++] = reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb;
+        out[o++] = x0 - nx; out[o++] = y0 - ny; out[o++] = -reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb;
+        out[o++] = x1 + nx; out[o++] = y1 + ny; out[o++] = reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb;
+        out[o++] = x1 - nx; out[o++] = y1 - ny; out[o++] = -reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o] = cb;
         quads += 1;
       }
     }
@@ -375,17 +401,21 @@ export class ParticleLayer implements CustomLayerInterface {
     gl.uniform1f(gl.getUniformLocation(program, "u_half"), half);
     gl.uniform1f(gl.getUniformLocation(program, "u_ratio"), ratio);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, out.subarray(0, quads * 16), gl.STREAM_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, out.subarray(0, quads * 4 * VERTEX), gl.STREAM_DRAW);
     const position = gl.getAttribLocation(program, "a_pos");
     const edge = gl.getAttribLocation(program, "a_edge");
+    const colour = gl.getAttribLocation(program, "a_colour");
     gl.enableVertexAttribArray(position);
     gl.enableVertexAttribArray(edge);
-    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 16, 0);
-    gl.vertexAttribPointer(edge, 2, gl.FLOAT, false, 16, 8);
+    gl.enableVertexAttribArray(colour);
+    gl.vertexAttribPointer(position, 2, gl.FLOAT, false, VERTEX * 4, 0);
+    gl.vertexAttribPointer(edge, 2, gl.FLOAT, false, VERTEX * 4, 8);
+    gl.vertexAttribPointer(colour, 3, gl.FLOAT, false, VERTEX * 4, 16);
     this.index.bind(gl, quads);
     gl.drawElements(gl.TRIANGLES, quads * 6, gl.UNSIGNED_INT, 0);
     gl.disableVertexAttribArray(position);
     gl.disableVertexAttribArray(edge);
+    gl.disableVertexAttribArray(colour);
   }
 
   destroy() {
