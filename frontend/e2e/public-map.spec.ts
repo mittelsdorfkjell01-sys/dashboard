@@ -436,6 +436,8 @@ test("the search disc mirrors back, opens in the middle and finds a spot on the 
 // back after Satellit or the globe. Later that day the user's own setting
 // (mouseCamera.ts): the same turn per pixel anywhere, smoothed, up to 80°.
 test("right-click and drag tilts and turns Karte, Satellit levels it, the way back keeps the 3D view", async ({ page }) => {
+  // Many drags, two ground swaps and the globe: slow on CI's software GPU.
+  test.slow();
   const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
   const ground = page.locator(".swd-pm-ground");
   await chooseGround(page, "Karte");
@@ -458,18 +460,6 @@ test("right-click and drag tilts and turns Karte, Satellit levels it, the way ba
   const bearing = Number(await ground.getAttribute("data-bearing"));
   expect(Math.abs(bearing)).toBeGreaterThan(45);
   expect(Math.abs(bearing)).toBeLessThan(80);
-  // The same sideways pull turns the same high up and low down (MapLibre
-  // turned around the centre more than 100 px off it, less the further out
-  // the hand went). Not lower: the wind legend sits there.
-  const turnBy = async (y0: number) => {
-    const before = Number(await ground.getAttribute("data-bearing"));
-    await drag(100, 0, y0);
-    const after = Number(await ground.getAttribute("data-bearing"));
-    return ((after - before + 540) % 360) - 180;
-  };
-  const high = await turnBy(cy - 150), low = await turnBy(cy + 150);
-  expect(Math.abs(high - low)).toBeLessThanOrEqual(3);
-  expect(high).toBeGreaterThan(20);
   // Sideways with the hand drifting down: it turns, but stays tilted.
   await drag(-400, 40);
   await expect(ground).toHaveAttribute("data-tilted", "true");
@@ -498,6 +488,34 @@ test("right-click and drag tilts and turns Karte, Satellit levels it, the way ba
   await expect(ground).toHaveAttribute("data-tilted", "true");
   await expect(ground).toHaveAttribute("data-bearing", turned!);
   await expect(page.locator(".swd-pm .swd-ground-swap")).toHaveCount(0, { timeout: 12_000 });
+  expect(errors).toEqual([]);
+});
+
+// 2026-12-28 (mouseCamera.ts): the same sideways pull turns the same high up
+// and low down. MapLibre turned around the centre more than 100 px off it,
+// less the further out the hand went. Its own test: on CI's software GPU the
+// tilt test above has no room left for two more drags.
+test("a sideways right-drag turns Karte by the same amount anywhere on screen", async ({ page }) => {
+  const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
+  const ground = page.locator(".swd-pm-ground");
+  await chooseGround(page, "Karte");
+  const box = (await ground.boundingBox())!;
+  const cx = box.x + box.width / 2, cy = box.y + box.height / 2;
+  const turnBy = async (y0: number) => {
+    const before = Number((await ground.getAttribute("data-bearing")) ?? 0);
+    await page.mouse.move(cx, y0);
+    await page.mouse.down({ button: "right" });
+    for (let step = 1; step <= 10; step += 1) await page.mouse.move(cx + step * 10, y0);
+    await page.mouse.up({ button: "right" });
+    await expect.poll(async () => Number((await ground.getAttribute("data-bearing")) ?? 0)).not.toBe(before);
+    await page.waitForTimeout(500);
+    const after = Number(await ground.getAttribute("data-bearing"));
+    return ((after - before + 540) % 360) - 180;
+  };
+  // Not lower than 150 px under the centre: the wind legend sits there.
+  const high = await turnBy(cy - 150), low = await turnBy(cy + 150);
+  expect(Math.abs(high - low)).toBeLessThanOrEqual(3);
+  expect(high).toBeGreaterThan(20);
   expect(errors).toEqual([]);
 });
 

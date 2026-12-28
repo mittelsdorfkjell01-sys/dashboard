@@ -833,6 +833,8 @@ test("Spot-Karte meldet fehlende Kartenkacheln und lädt sie erneut", async ({ p
 });
 
 test("Spot-Karte schaltet zwischen Satellit und Karte, beide auch als Globus", async ({ page }) => {
+  // Two ground swaps and two globe turns: on CI's software GPU this needs more than the default 30 s.
+  test.slow();
   await mockMapTiles(page);
   // Height and imagery tiles: answer with nothing so no network is needed.
   const asked = { dem: 0, imagery: 0 };
