@@ -48,7 +48,7 @@ export async function mockBackend(
   withWindField = false,
   windOptions: { freshness?: "fresh" | "delayed" | "stale" | "expired"; endpointStatus?: number; invalidManifest?: boolean; emptyForecast?: boolean; withWaves?: boolean; validTimes?: string[]; longRangeTo?: string; onFieldRequest?: (url: URL) => void } = {},
 ) {
-  await page.route(/elevation-tiles-prod\/terrarium\/|tiles\.mapterhorn\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
+  await page.route(/tiles\.mapterhorn\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/spots") return route.fulfill({ json: spots });

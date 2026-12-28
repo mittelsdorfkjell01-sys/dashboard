@@ -444,7 +444,7 @@ test("the search disc mirrors back, opens in the middle and finds a spot on the 
 // 2026-12-28: calmer, and a sideways drag only turns, and the 3D view comes
 // back after Satellit or the globe. Later that day the user's own setting
 // (mouseCamera.ts): the same turn per pixel anywhere, smoothed, up to 80°;
-// up to 66.5° since the evening, before MapLibre shows sky.
+// up to 65° since the evening (user's pick), before MapLibre shows sky.
 test("right-click and drag tilts and turns Karte, Satellit levels it, the way back keeps the 3D view", async ({ page }) => {
   // Many drags, two ground swaps and the globe: slow on CI's software GPU.
   test.slow();

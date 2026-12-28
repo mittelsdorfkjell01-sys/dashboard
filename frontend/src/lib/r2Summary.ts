@@ -6,6 +6,7 @@ import type { AvailabilityStatus, ForecastHour, ForecastSeries, ForecastSummaryR
  * and its CDN caches them (docs/ops/forecast-r2.md), so no CORS and no DNS move.
  */
 export const R2_FORECAST_ORIGIN: string =
+  // Another origin here needs its host in the CSP connect-src (vercel.json, app/security_headers.py).
   import.meta.env.VITE_FORECAST_FILES_ORIGIN || "/forecast-files";
 /** The API serves a snapshot until this long past valid_until (MAX_PUBLIC_STALE). */
 const MAX_PUBLIC_STALE_MS = 12 * 3_600_000;
