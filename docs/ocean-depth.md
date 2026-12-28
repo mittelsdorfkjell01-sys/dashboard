@@ -90,3 +90,25 @@ Die Karten zeigten bisher nur eine grobe Meerestönung (Mapzen, 1–2 km).
   der Blende, Tiefen-Beschriftungen nur ≥ 1° innerhalb des Gebiets.
 - **Alte Versionen löschen:** Workflow „Depth tiles delete“ (`scripts/depth_tiles_delete.py`)
   löscht `depth/<version>/`, verweigert die Version, die `mapTileSources.ts` liest.
+
+## Flussmündungen weich (2026-12-28)
+
+Anlass: Wo ein Fluss, eine Mündung oder eine Lagune ans Meer stößt, endete die Meeresboden-Farbe hart an der Grenze des OSM-Meerespolygons (Bild des Nutzers).
+Lösung: `oceanOf` kennt jetzt Meer und anderes Wasser. Anderes Wasser bis 250 m vom Meer mit Boden bekommt einen Boden von −1,5 m (volle Farbe) bis −0,5 m (Trockenkante). Die Farbrampe zeichnet das als Übergang ins normale Wasser (`fadeIntoRivers`). Das Meer der Nachbarkacheln zählt mit, damit der Übergang an keiner Kachelkante endet.
+Auswirkung: Gilt nur im Datengebiet; mit eingeschalteten Wassertiefen (Stufen) bleibt die Kante bewusst hart.
+
+## 2026-12-28: Gelände der gekippten Karte geformt (G4 + K3)
+
+- **Anlass:** Bei ×2 wirkte das Land zackig, und die Küste fiel als Wand ins Meer (Artefakt „Gelände runden und Küstenübergänge“).
+- **Lösung:** Die neue Quelle `seafloorterrain://` dient nur als 3D-Gelände und formt die Höhen (`shapeTerrain`):
+  - Land ×1,3 statt ×2 (Höhe × 0,65). Über die ersten 6 m Tiefe gleitet der Faktor auf ×2.
+  - Das Gelände wird leicht gerundet (Gauß, σ ≈ 15 m).
+  - Die Tiefe steigt auf den ersten 200 m vor dem Ufer weich an.
+  - Das Land läuft auf den letzten 60 m rund ins Wasser. Steilküsten über 25 m behalten die halbe Kante.
+  - Die Nachbarkacheln liefern einen Rand mit, deshalb gibt es keine Naht.
+  - Der weiche Übergang in Flüsse kommt weiter von `fadeIntoRivers`.
+- **Auswirkung:**
+  - Farben, Schummerung und Tiefenanzeige bleiben bei `seafloor://` mit echten Höhen.
+  - Häuser und Striche stehen über `queryTerrainElevation` automatisch auf dem geformten Gelände.
+  - Spot-Info (Locator) nutzt dieselbe Gelände-Quelle.
+

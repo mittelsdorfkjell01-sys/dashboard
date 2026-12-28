@@ -9,7 +9,8 @@ import { useRegions, useSpotForecast, useSpots } from "../lib/hooks";
 import { useMapBack } from "../lib/mapBack";
 import { spotPath } from "../lib/spotRoutes";
 import { countryName } from "../lib/flags";
-import { ChevronLeftIcon, ExplainIcon } from "../lib/icons";
+import { Link } from "react-router-dom";
+import { ChevronLeftIcon } from "../lib/icons";
 import type { Spot } from "../lib/types";
 import type { WhereSelection } from "../lib/searchSubmit";
 import { usePrefs } from "../context/PrefsContext";
@@ -62,6 +63,7 @@ import { allowsPrefetch } from "../lib/mapPrefetch";
 import "./public-map.css";
 import { t } from "i18next";
 import { intlLocale } from "../lib/i18n/locale";
+import { HELP_ANCHOR } from "../lib/infoSections";
 
 /** Shared URL zoom is Leaflet's 256px convention; MapLibre's world is 512px. */
 const toCanvasZoom = (shared: number) => shared - 1;
@@ -277,6 +279,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
   const [viewport, setViewport] = useState<{ center: [number, number]; bounds: FieldViewportBounds }>();
+  /** The coastline over a colour field: only while one is drawn (2026-12-28: over the bare Meeresboden it drew a dark seam where sea and river meet). */
+  const coastRef = useRef(false);
   const layersRef = useRef<{ field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; mask?: MapLibreMap; waterMask?: WaterMaskTexture }>({});
   /** Creates the hidden water mask on first use (set by the map effect). */
   const ensureMaskRef = useRef<() => MapLibreMap | undefined>(() => undefined);
@@ -365,7 +369,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       const { field, particles, arrows } = layersRef.current;
       if (!ground.getLayer(NAMES_FROM)) return;
       for (const layer of [field, particles, arrows]) if (layer && !ground.getLayer(layer.id)) ground.addLayer(layer, NAMES_FROM);
-      showCoastline(ground, modeRef.current !== "spots");
+      showCoastline(ground, coastRef.current);
     };
     ground.on("style.load", installWeather);
     // The spots sit on top of the names (2026-12-03, before DOM buttons
@@ -722,7 +726,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const [layersOpen, setLayersOpen] = useState(false);
   // "Orte" (2026-12-26): the spot page's places around the spots in view.
   const [placesOn, setPlacesOn] = useState(false);
-  const [creditOpen, setCreditOpen] = useState(false);
   const places = useMapPlaces(map, spots, placesOn && !minimal, () => setSelection(null));
   const placeOpen = Boolean(places.selected && places.row.length > 0);
   const placeOpenRef = useRef(placeOpen);
@@ -874,9 +877,11 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }, [map, restyle]);
 
   // A style still loading gets the coastline from its own style.load.
+  const coastWanted = mode === "wind" ? layers.wind.field : mode === "waves" ? layers.waves.field : false;
   useEffect(() => {
-    if (map) showCoastline(map, mode !== "spots");
-  }, [map, mode]);
+    coastRef.current = coastWanted;
+    if (map) showCoastline(map, coastWanted);
+  }, [map, coastWanted]);
 
   // --- group bloom (2026-12-04) ------------------------------------------------------
   // A tap on a group flies in until its spots stand apart; meanwhile the group
@@ -1136,6 +1141,14 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     if (!before || !now || reducedMotion()) return;
     stopMorph.current = playDockMorph(dock, before, now);
   }, [docked, mode, hasForecast, hasSelection]);
+  // The dock's height, for the sources line on a phone, which sits above the time strip there (public-map.css).
+  useEffect(() => {
+    const dock = dockRef.current, root = rootRef.current;
+    if (!dock || !root || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(() => root.style.setProperty("--pm-dock-h", `${Math.round(dock.getBoundingClientRect().height)}px`));
+    observer.observe(dock);
+    return () => observer.disconnect();
+  }, []);
   useEffect(() => {
     const remember = () => { if (dockRef.current) dockSnapshot.current = snapshotDock(dockRef.current, dockSnapshot.current?.docked ?? false); };
     window.addEventListener("resize", remember);
@@ -1221,6 +1234,14 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         </div>
       )}
       {notice && <p className="swd-pm-notice text-caption" role="status">{notice}</p>}
+      {/* The sources of what is shown, short, bottom left (2026-12-28; before behind a "!" in Ebenen); the full text is on Daten & Fragen. */}
+      {!minimal && (
+        <Link className="swd-pm-credit text-micro" to={`/fragen#${HELP_ANCHOR.mapSources}`} aria-label={t("map.creditLink")} title={t("map.creditLink")}>
+          {view.ground === "satellite" ? t("map.creditSatellite") : ""}
+          {view.depths || view.ground === "seafloor" ? t("map.creditHeights") + t("map.creditDepth") : ""}
+          {t("map.creditMap")}
+        </Link>
+      )}
 
       <div ref={dockRef} className="swd-pm-dock">
         <MapIsland<ExplorerMode>
@@ -1260,20 +1281,34 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                 <IslandSwitch id="swd-pm-layer-globe" label={t("map.globe")} checked={view.globe} onChange={(on) => applyView({ ...view, globe: on })} />
                 <IslandSwitch id="swd-pm-layer-places" label={t("map.places")} checked={placesOn} onChange={setPlacesOn} />
                 {weather && <>
-                  <IslandSwitch id="swd-pm-layer-field" label={t("map.colourField")} checked={fieldOn} onChange={(on) => setLayers((current) => mode === "wind" ? { ...current, wind: { ...current.wind, field: on } } : { ...current, waves: { ...current.waves, field: on } })} />
                   {mode === "wind" ? (
-                    <Segmented<"particles" | "arrows">
-                      className="swd-pm-segment w-full"
-                      label={t("map.drawWindAs")}
-                      value={reducedMotion() ? "arrows" : layers.wind.display}
-                      onChange={(key) => setLayers((current) => ({ ...current, wind: { ...current.wind, display: key } }))}
-                      options={[
-                        { id: "particles", label: t("map.particles"), disabled: reducedMotion() },
-                        { id: "arrows", label: t("map.arrows") },
-                      ]}
-                    />
+                    <>
+                      {/* The wind's colour (2026-12-28): over the map as a field, or on the streaks themselves. */}
+                      <Segmented<"field" | "streaks">
+                        className="swd-pm-segment w-full"
+                        label={t("map.windColour")}
+                        value={layers.wind.field ? "field" : "streaks"}
+                        onChange={(key) => setLayers((current) => ({ ...current, wind: key === "field" ? { ...current.wind, field: true } : { field: false, display: "particles" } }))}
+                        options={[
+                          { id: "field", label: t("map.colourField") },
+                          { id: "streaks", label: t("map.colouredParticles"), disabled: reducedMotion() },
+                        ]}
+                      />
+                      <Segmented<"particles" | "arrows">
+                        className="swd-pm-segment w-full"
+                        label={t("map.drawWindAs")}
+                        value={reducedMotion() ? "arrows" : layers.wind.display}
+                        // Arrows carry no colour: with them the field comes back, or the wind would have none.
+                        onChange={(key) => setLayers((current) => ({ ...current, wind: { field: key === "arrows" ? true : current.wind.field, display: key } }))}
+                        options={[
+                          { id: "particles", label: t("map.particles"), disabled: reducedMotion() },
+                          { id: "arrows", label: t("map.arrows") },
+                        ]}
+                      />
+                    </>
                   ) : (
                     <>
+                      <IslandSwitch id="swd-pm-layer-field" label={t("map.colourField")} checked={fieldOn} onChange={(on) => setLayers((current) => ({ ...current, waves: { ...current.waves, field: on } }))} />
                       <IslandSwitch id="swd-pm-layer-arrows" label={t("map.arrowsDirection")} checked={layers.waves.arrows} onChange={(on) => setLayers((current) => ({ ...current, waves: { ...current.waves, arrows: on } }))} />
                       {components.length > 1 && (
                         <Segmented<WaveComponent>
@@ -1288,28 +1323,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
                   )}
                   {mode === "wind" && reducedMotion() && <p className="text-caption text-muted">{t("map.reducedMotion")}</p>}
                 </>}
-                {/* The sources behind a small "!" (2026-12-26), unfolding in place. */}
-                <div className="swd-pm-credit">
-                  <button
-                    type="button"
-                    className="swd-pm-credit-toggle"
-                    aria-expanded={creditOpen}
-                    aria-controls="swd-pm-credit-text"
-                    aria-label={t("ui.mapSources")}
-                    title={t("ui.mapSources")}
-                    onClick={() => setCreditOpen((open) => !open)}
-                  >
-                    <ExplainIcon width={14} height={14} aria-hidden="true" />
-                  </button>
-                  {creditOpen && (
-                    <p id="swd-pm-credit-text" className="text-micro">
-                      {view.ground === "satellite" ? t("map.creditSatellite") : ""}
-                      {view.depths || view.ground === "seafloor" ? t("map.creditHeights") : ""}
-                      {view.depths || view.ground === "seafloor" ? t("map.creditDepth") : ""}
-                      {t("map.creditMap")}
-                    </p>
-                  )}
-                </div>
               </>
             ),
           }}

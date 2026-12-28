@@ -1,7 +1,7 @@
 import type { CustomLayerInterface, CustomRenderMethodInput, Map as MapLibreMap } from "maplibre-gl";
 import type { FieldSource } from "../weather-map/FieldSource";
 import { fromBearing, turnAndScale, type TerrainFlowSource } from "../weather-map/terrainFlow";
-import { aroundHouses, type BuildingField, type HouseFlow } from "../lib/buildings/buildingFlow";
+import { aroundHouses, emptyHouseFlow, type BuildingField } from "../lib/buildings/buildingFlow";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
@@ -49,14 +49,30 @@ import { t } from "i18next";
  * colour of the model's speed at its head (fieldColors.windRgb), thinner and
  * fainter, and 1.2× as dense. Length, life and speed are unchanged. With the
  * field on, the streaks stay white over it as before.
+ *
+ * 2026-12-28 (the user's pictures of the tilted Meeresboden):
+ * - the streaks float lower close in (12 m far out, 3 m from zoom 15.5):
+ *   seen at a tilt, a streak 12 m up sits ~25 m beyond the ground under it,
+ *   so the flow round a house showed BEHIND the house;
+ * - tilted, houses and hills hide the streaks behind them (depth test
+ *   against MapLibre's own depth, "3d" layer);
+ * - no corners: a streak turns and slows with the terrain over a third of a
+ *   second instead of at once (the response tiles are ~195 m cells, read
+ *   bilinear: their kinks showed as corners), and it sinks behind a ridge
+ *   over half a second instead of dropping with the ground;
+ * - zooming out thins the streaks out smoothly: those started closer in
+ *   than the view is now fade out by chance, as many as the view grew (4×
+ *   per zoom level), instead of leaving a dense knot until they die;
+ * - houses shed vortices: the sway behind them is the place's, shared by
+ *   neighbouring streaks (lib/buildings/buildingFlow.ts).
  * ---------------------------------------------------------------------- */
 
 const AREA_PER_PARTICLE = 520;
 const MAX_PARTICLES = 1800;
 /** Coloured streaks: denser, thinner, fainter (the user's draft values, 2026-12-28). */
 const COLOURED = { density: 1.2, widthPx: 0.8, opacity: 0.52 };
-/** Floats per vertex: position, edge, alpha, colour. */
-const VERTEX = 7;
+/** Floats per vertex: position, edge, alpha, colour, depth. */
+const VERTEX = 8;
 const MIN_PARTICLES = 250;
 const MAX_AGE_S = 5;
 /** Positions kept per particle = tail length in frames. */
@@ -66,8 +82,20 @@ const TAIL_ALPHA = [0.85, 0.6, 0.4, 0.24, 0.12];
 
 /** Floats per trail point: world mode [mercX, mercY, metres], screen mode [x, y, 0]. */
 const STRIDE = 3;
-/** Streaks float this high over the ground when tilted, so hills do not swallow them. */
-const LIFT_M = 12;
+/** Streaks float this high over the ground when tilted, so hills do not swallow them: 12 m far
+ *  out, 3 m close in (from zoom 15.5), so they flow round houses at the houses' height. */
+const LIFT_FAR_M = 12;
+const LIFT_NEAR_M = 3;
+export function liftAt(zoom: number): number {
+  const t = Math.max(0, Math.min(1, (zoom - 13) / 2.5));
+  return LIFT_FAR_M + (LIFT_NEAR_M - LIFT_FAR_M) * t;
+}
+/** The terrain's turn and slowing reach a streak over this time (s), so its path has no corners. */
+const TERRAIN_EASE_S = 0.33;
+/** Behind a ridge a streak sinks to the ground over this time (s); it rises at once. */
+const SINK_EASE_S = 0.5;
+/** Zooming out by this much (levels) before streaks started closer in begin to thin out. */
+const THIN_FROM = 0.1;
 /** In a full lee: how far the streak wavers (degrees), how much its speed varies, how much shorter it lives. */
 const LEE_WAVER_DEG = 38;
 const LEE_SPEED_VARIATION = 0.35;
@@ -91,6 +119,12 @@ interface Particle {
   phase: number;
   /** Its colour (0–1 RGB) from the model's wind at its head; white until sampled. */
   colour?: RGB;
+  /** Map zoom when it started, and its draw (0–1): zooming out past it thins it out. */
+  zoom: number;
+  rank: number;
+  /** The terrain's turn (degrees) and speed factor, eased; NaN until first read. */
+  turn: number;
+  speed: number;
 }
 
 const WHITE: RGB = [1, 1, 1];
@@ -113,7 +147,8 @@ const EDGE_PX = 1;
 export class ParticleLayer implements CustomLayerInterface {
   readonly id = WEATHER_LAYER.particles;
   readonly type = "custom" as const;
-  readonly renderingMode = "2d" as const;
+  /** "3d": MapLibre keeps its depth (terrain, houses) for us; render() tests against it only when tilted. */
+  readonly renderingMode = "3d" as const;
   private gl?: WebGL2RenderingContext;
   private program?: WebGLProgram;
   private buffer?: WebGLBuffer;
@@ -124,10 +159,15 @@ export class ParticleLayer implements CustomLayerInterface {
   private source: FieldSource | null = null;
   private terrain: TerrainFlowSource | null = null;
   private houses: BuildingField | null = null;
-  private readonly houseFlow: HouseFlow = { u: 0, v: 0, turbulence: 0, inside: false };
+  private readonly houseFlow = emptyHouseFlow();
+  private lift = LIFT_FAR_M;
+  /** How far (mercator) a 1 m/s streak has moved since the start, for the travelling vortices. */
+  private travelled = 0;
   /** World (ground) trails on the flat map, screen trails on the globe. */
   private world = true;
   private projected = new Float64Array(0);
+  /** Clip depth of each trail point this frame. */
+  private depths = new Float64Array(0);
   private running = false;
   private last = 0;
   private dark = false;
@@ -206,8 +246,8 @@ export class ParticleLayer implements CustomLayerInterface {
     if (this.gl === gl && this.program) return;
     this.gl = gl;
     this.program = linkProgram(gl, `
-      attribute vec2 a_pos; attribute vec2 a_edge; attribute vec3 a_colour; uniform vec2 u_viewport; varying vec2 v_edge; varying vec3 v_colour;
-      void main(){ vec2 c = a_pos / u_viewport * 2.0 - 1.0; gl_Position = vec4(c.x, -c.y, 0.0, 1.0); v_edge = a_edge; v_colour = a_colour; }
+      attribute vec2 a_pos; attribute vec2 a_edge; attribute vec3 a_colour; attribute float a_depth; uniform vec2 u_viewport; uniform float u_depth; varying vec2 v_edge; varying vec3 v_colour;
+      void main(){ vec2 c = a_pos / u_viewport * 2.0 - 1.0; gl_Position = vec4(c.x, -c.y, u_depth > 0.5 ? clamp(a_depth, -1.0, 1.0) : 0.0, 1.0); v_edge = a_edge; v_colour = a_colour; }
     `, `
       precision mediump float; uniform float u_half; uniform float u_ratio; varying vec2 v_edge; varying vec3 v_colour;
       void main(){ float cover = clamp(0.5 - (abs(v_edge.x) - u_half) * u_ratio, 0.0, 1.0) * v_edge.y; gl_FragColor = vec4(v_colour * cover, cover); }
@@ -223,7 +263,7 @@ export class ParticleLayer implements CustomLayerInterface {
 
   private elevation(longitude: number, latitude: number): number {
     if (!this.map.getTerrain()) return 0;
-    return (this.map.queryTerrainElevation([longitude, latitude]) ?? 0) + LIFT_M;
+    return (this.map.queryTerrainElevation([longitude, latitude]) ?? 0) + this.lift;
   }
 
   private seed(particle: Particle, width: number, height: number, spreadAge = false) {
@@ -240,6 +280,10 @@ export class ParticleLayer implements CustomLayerInterface {
     particle.age = spreadAge ? Math.random() * MAX_AGE_S * 0.8 : 0;
     particle.dying = false;
     particle.phase = Math.random() * Math.PI * 2;
+    particle.zoom = this.map.getZoom();
+    particle.rank = Math.random();
+    particle.turn = Number.NaN;
+    particle.speed = 1;
   }
 
   render(gl: WebGL2RenderingContext, options?: CustomRenderMethodInput) {
@@ -256,13 +300,15 @@ export class ParticleLayer implements CustomLayerInterface {
     const resized = width !== this.width || height !== this.height;
     this.width = width; this.height = height;
     if (resized || world !== this.world) { this.world = world; this.reseed(); }
-    this.terrain?.setMapZoom(this.map.getZoom());
+    const zoom = this.map.getZoom();
+    this.terrain?.setMapZoom(zoom);
+    this.lift = liftAt(zoom);
 
     const coloured = this.coloured;
     const density = coloured ? COLOURED.density : 1;
     const target = Math.max(MIN_PARTICLES, Math.min(MAX_PARTICLES * density, Math.floor((width * height * density) / AREA_PER_PARTICLE)));
     while (this.particles.length < target) {
-      const particle: Particle = { trail: [], age: 0, dying: false, phase: 0 };
+      const particle: Particle = { trail: [], age: 0, dying: false, phase: 0, zoom, rank: 0, turn: Number.NaN, speed: 1 };
       this.seed(particle, width, height, true);
       this.particles.push(particle);
     }
@@ -271,7 +317,11 @@ export class ParticleLayer implements CustomLayerInterface {
     const centreLatitude = this.map.getCenter().lat;
     const pxPerMs = advectionPxPerSecond(metresPerPixel(this.map.getZoom(), centreLatitude));
     // One screen pixel (flat, at the camera's zoom) in mercator units.
-    const perPixel = 1 / (512 * 2 ** this.map.getZoom());
+    const perPixel = 1 / (512 * 2 ** zoom);
+    this.travelled += pxPerMs * perPixel * dt;
+    const ease = 1 - Math.exp(-dt / TERRAIN_EASE_S);
+    const sink = 1 - Math.exp(-dt / SINK_EASE_S);
+    const depthTest = world && Boolean(this.map.getTerrain());
     const terrain = this.terrain;
     const span = TRAIL_POINTS - 1;
     const base = coloured ? COLOURED.opacity : this.dark ? 0.8 : 0.92;
@@ -286,6 +336,7 @@ export class ParticleLayer implements CustomLayerInterface {
 
     // Ground point → CSS pixels with the frame's matrix (world pixels, metres).
     const worldSize = 1 / perPixel;
+    const depths = this.depths.length >= TRAIL_POINTS ? this.depths : (this.depths = new Float64Array(TRAIL_POINTS));
     const project = (mx: number, my: number, z: number, slot: number) => {
       const m = matrix!;
       const wx = mx * worldSize, wy = my * worldSize;
@@ -294,11 +345,14 @@ export class ParticleLayer implements CustomLayerInterface {
       screen[slot] = ((m[0] * wx + m[4] * wy + m[8] * z + m[12]) / w + 1) * 0.5 * width;
       screen[slot + 1] = (1 - (m[1] * wx + m[5] * wy + m[9] * z + m[13]) / w) * 0.5 * height;
       screen[slot + 2] = 1;
+      depths[slot / 3] = (m[2] * wx + m[6] * wy + m[10] * z + m[14]) / w;
       return true;
     };
 
     for (const particle of this.particles) {
       const trail = particle.trail;
+      // Zoomed out past where it started: thinned out by chance, as many as the view grew.
+      if (!particle.dying && particle.zoom - zoom > THIN_FROM && particle.rank > 4 ** (zoom - particle.zoom)) particle.dying = true;
       if (particle.dying) {
         trail.splice(0, STRIDE);
         if (trail.length < STRIDE * 2) { this.seed(particle, width, height); continue; }
@@ -340,23 +394,34 @@ export class ParticleLayer implements CustomLayerInterface {
             turn += ((1 - sea) * wobble * LEE_WAVER_DEG + street) * turbulence;
             speed *= 1 + Math.sin(t * 3.7 + particle.phase * 0.5) * LEE_SPEED_VARIATION * turbulence * (1 - 0.5 * sea);
           }
-          [u, v] = turnAndScale(u, v, turn, speed);
+          // Eased: the terrain's cells meet in kinks, a streak must not.
+          if (Number.isNaN(particle.turn)) { particle.turn = turn; particle.speed = speed; }
+          else {
+            let delta = turn - particle.turn;
+            delta -= 360 * Math.round(delta / 360);
+            particle.turn += delta * ease;
+            particle.speed += (speed - particle.speed) * ease;
+          }
+          [u, v] = turnAndScale(u, v, particle.turn, particle.speed);
         }
         const houses = world ? this.houses : null;
         if (houses) {
-          const flow = aroundHouses(houses, hx, hy, u, v, this.houseFlow);
+          const flow = aroundHouses(houses, hx, hy, u, v, this.houseFlow, this.travelled * Math.hypot(u, v));
           if (flow.inside) { this.seed(particle, width, height); continue; }
-          if (flow.turbulence > 0) {
+          if (flow.turbulence > 0 || flow.sway) {
+            // The shed vortices (shared) and a little of the streak's own wavering.
             const t = particle.age + particle.phase;
             const wobble = Math.sin(t * 2.9 + particle.phase) * 0.6 + Math.sin(t * 6.1 + particle.phase * 1.3) * 0.4;
-            [u, v] = turnAndScale(flow.u, flow.v, wobble * LEE_WAVER_DEG * flow.turbulence, 1);
+            [u, v] = turnAndScale(flow.u, flow.v, flow.sway + wobble * 0.35 * LEE_WAVER_DEG * flow.turbulence, 1);
           } else { u = flow.u; v = flow.v; }
           turbulence = Math.max(turbulence, flow.turbulence);
         }
         const step = pxPerMs * mercatorStretch(latitude, centreLatitude) * dt;
         if (world) {
           const nx = hx + u * step * perPixel, ny = hy - v * step * perPixel;
-          trail.push(nx, ny, this.elevation(nx * 360 - 180, latitudeOf(ny)));
+          // Rises with the ground at once, sinks behind a ridge smoothly.
+          const ground = this.elevation(nx * 360 - 180, latitudeOf(ny)), was = trail[end + 2];
+          trail.push(nx, ny, ground >= was || !Number.isFinite(was) ? ground : was + (ground - was) * sink);
         } else {
           trail.push(hx + u * step, hy - v * step, 0);
         }
@@ -384,17 +449,18 @@ export class ParticleLayer implements CustomLayerInterface {
         const alpha = TAIL_ALPHA[Math.min(TAIL_ALPHA.length - 1, Math.floor((fromHead * TAIL_ALPHA.length) / span))] * base;
         const nx = (-(y1 - y0) / length) * reach, ny = ((x1 - x0) / length) * reach;
         const [cr, cg, cb] = coloured ? particle.colour ?? WHITE : WHITE;
+        const z0 = world ? depths[k] : 0, z1 = world ? depths[k + 1] : 0;
         let o = quads * 4 * VERTEX;
-        out[o++] = x0 + nx; out[o++] = y0 + ny; out[o++] = reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb;
-        out[o++] = x0 - nx; out[o++] = y0 - ny; out[o++] = -reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb;
-        out[o++] = x1 + nx; out[o++] = y1 + ny; out[o++] = reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb;
-        out[o++] = x1 - nx; out[o++] = y1 - ny; out[o++] = -reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o] = cb;
+        out[o++] = x0 + nx; out[o++] = y0 + ny; out[o++] = reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb; out[o++] = z0;
+        out[o++] = x0 - nx; out[o++] = y0 - ny; out[o++] = -reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb; out[o++] = z0;
+        out[o++] = x1 + nx; out[o++] = y1 + ny; out[o++] = reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb; out[o++] = z1;
+        out[o++] = x1 - nx; out[o++] = y1 - ny; out[o++] = -reach; out[o++] = alpha; out[o++] = cr; out[o++] = cg; out[o++] = cb; out[o] = z1;
         quads += 1;
       }
     }
     if (!quads) return;
 
-    overlayState(gl);
+    overlayState(gl, depthTest);
     const program = this.program;
     gl.useProgram(program);
     gl.uniform2f(gl.getUniformLocation(program, "u_viewport"), width, height);
@@ -405,17 +471,22 @@ export class ParticleLayer implements CustomLayerInterface {
     const position = gl.getAttribLocation(program, "a_pos");
     const edge = gl.getAttribLocation(program, "a_edge");
     const colour = gl.getAttribLocation(program, "a_colour");
+    const depth = gl.getAttribLocation(program, "a_depth");
+    gl.uniform1f(gl.getUniformLocation(program, "u_depth"), depthTest ? 1 : 0);
     gl.enableVertexAttribArray(position);
     gl.enableVertexAttribArray(edge);
     gl.enableVertexAttribArray(colour);
+    gl.enableVertexAttribArray(depth);
     gl.vertexAttribPointer(position, 2, gl.FLOAT, false, VERTEX * 4, 0);
     gl.vertexAttribPointer(edge, 2, gl.FLOAT, false, VERTEX * 4, 8);
     gl.vertexAttribPointer(colour, 3, gl.FLOAT, false, VERTEX * 4, 16);
+    gl.vertexAttribPointer(depth, 1, gl.FLOAT, false, VERTEX * 4, 28);
     this.index.bind(gl, quads);
     gl.drawElements(gl.TRIANGLES, quads * 6, gl.UNSIGNED_INT, 0);
     gl.disableVertexAttribArray(position);
     gl.disableVertexAttribArray(edge);
     gl.disableVertexAttribArray(colour);
+    gl.disableVertexAttribArray(depth);
   }
 
   destroy() {

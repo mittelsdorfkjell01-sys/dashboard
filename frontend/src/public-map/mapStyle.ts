@@ -2,7 +2,7 @@ import { LngLat } from "maplibre-gl";
 import type { LayerSpecification, Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
 import { DEFAULT_VIEW, globeSky, groundParts, TILT_SKY, type MapGround, type MapView } from "../lib/mapLook";
 import { GLYPHS_URL, RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_MAXZOOM, VECTOR_TILEJSON_URL as TILES_URL } from "../lib/mapTileSources";
-import { SEAFLOOR_TILES } from "../lib/seafloorProtocol";
+import { SEAFLOOR_TERRAIN_TILES } from "../lib/seafloorProtocol";
 
 /**
  * The style of the public map: Satellit or Meeresboden, flat or as a globe
@@ -47,7 +47,7 @@ export function terrainExaggeration(ground: MapGround): number {
 function withTerrainSource(style: StyleSpecification, view: GroundView, surface = false): StyleSpecification {
   if (!groundTilts(view)) return style;
   const seafloor = view.ground === "seafloor" && !surface;
-  const tiles = seafloor ? [SEAFLOOR_TILES] : [RELIEF_URL];
+  const tiles = seafloor ? [SEAFLOOR_TERRAIN_TILES] : [RELIEF_URL];
   return { ...style, sources: { ...style.sources, [TERRAIN_SOURCE]: { type: "raster-dem", tiles, tileSize: 512, encoding: "terrarium", maxzoom: seafloor ? SEAFLOOR_MAXZOOM : RELIEF_MAXZOOM } } };
 }
 

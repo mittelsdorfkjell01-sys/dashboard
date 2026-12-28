@@ -75,11 +75,14 @@ test("the wind opens as coloured particles over the bare map, a bare time slider
   // 2026-12-28 the colour field starts off and the streaks carry the colour.
   const ground = page.locator(".swd-pm-ground");
   await expect(ground).toHaveAttribute("data-layers", "particles");
-  // The Ebenen switch brings the field back (white streaks over it).
+  // Since 2026-12-28 Ebenen switches the wind's colour between the field
+  // (white streaks over it) and the coloured streaks.
   await page.getByRole("button", { name: "Ebenen" }).click();
-  await page.locator("label[for=swd-pm-layer-field]").click();
+  const colour = page.getByRole("group", { name: "Windfarbe" });
+  await expect(colour.getByRole("button", { name: "Farbige Partikel" })).toHaveAttribute("aria-pressed", "true");
+  await colour.getByRole("button", { name: "Farbfläche" }).click();
   await expect(ground).toHaveAttribute("data-layers", "field particles");
-  await page.locator("label[for=swd-pm-layer-field]").click();
+  await colour.getByRole("button", { name: "Farbige Partikel" }).click();
   await expect(ground).toHaveAttribute("data-layers", "particles");
   await page.keyboard.press("Escape");
   await expect(page.getByRole("region", { name: "Zeit" })).toBeVisible();
@@ -101,6 +104,13 @@ test("Ebenen draws the wind as particles OR arrows, never both", async ({ page }
   await arrows.click();
   await expect(arrows).toHaveAttribute("aria-pressed", "true");
   await expect(particles).toHaveAttribute("aria-pressed", "false");
+  // Arrows carry no colour: the field comes with them; coloured streaks bring the particles back.
+  const colour = page.getByRole("group", { name: "Windfarbe" });
+  await expect(colour.getByRole("button", { name: "Farbfläche" })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", "field arrows");
+  await colour.getByRole("button", { name: "Farbige Partikel" }).click();
+  await expect(particles).toHaveAttribute("aria-pressed", "true");
+  await arrows.click();
   await page.keyboard.press("Escape");
   await page.waitForTimeout(500);
   await shot(page, "wind-arrows");
@@ -293,14 +303,13 @@ test("Ebenen switches Satellit and Karte and turns each into a globe", async ({ 
   await expect(main).toHaveClass(/is-ground-satellite/);
   await expect.poll(async () => Math.round((await ground.boundingBox())!.width))
     .toBe(Math.round((await page.getByRole("toolbar", { name: "Kartensteuerung" }).boundingBox())!.width));
-  // The sources sit behind a small "!" and unfold in place.
-  const sources = ground.getByRole("button", { name: "Kartenquellen" });
-  await expect(sources).toHaveAttribute("aria-expanded", "false");
-  await expect(ground).not.toContainText("Esri");
-  await sources.click();
-  await expect(sources).toHaveAttribute("aria-expanded", "true");
-  await expect(ground).toContainText("Esri");
-  await expect(ground).toContainText("OpenStreetMap");
+  // The sources stand short at the map's bottom left (2026-12-28, before
+  // behind a "!" here) and lead to the full text on Daten & Fragen.
+  await expect(ground.getByRole("button", { name: "Kartenquellen" })).toHaveCount(0);
+  const sources = page.getByRole("link", { name: "Kartenquellen unter Daten & Fragen" });
+  await expect(sources).toContainText("Esri");
+  await expect(sources).toContainText("OpenStreetMap");
+  await expect(sources).toHaveAttribute("href", "/fragen#kartenquellen");
   // Karte no longer brings the water depths along (2026-12-28); they
   // are switched on by hand.
   const depths = page.getByRole("checkbox", { name: "Wassertiefen" });
@@ -308,8 +317,9 @@ test("Ebenen switches Satellit and Karte and turns each into a globe", async ({ 
   await grounds.getByRole("radio", { name: "Karte" }).click();
   await expect(main).toHaveClass(/is-ground-seafloor/);
   await expect(depths).not.toBeChecked();
-  await expect(ground).toContainText("EMODnet");
-  await expect(ground).toContainText("Mapterhorn");
+  await expect(sources).toContainText("EMODnet");
+  await expect(sources).toContainText("Mapterhorn");
+  await expect(sources).not.toContainText("Esri");
   await depths.check({ force: true });
   await expect(depths).toBeChecked();
   await depths.uncheck({ force: true });

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { aroundHouses, buildField, HOUSE_STRIDE, WAKE_KEEP, type HouseFlow } from "./buildingFlow";
+import { aroundHouses, boxOf, buildField, emptyHouseFlow, HOUSE_STRIDE, WAKE_KEEP, type HouseFlow } from "./buildingFlow";
+import { roofOverSlope } from "./houses3d";
 import { clipRing, heightsFor, tilesCovering, type BuildingTile, type House } from "./buildingTiles";
 import { estimatedHeight, houseHeights, storeysFor, type HouseInput } from "./heightRule";
 
@@ -70,7 +71,7 @@ describe("building tiles", () => {
   });
 
   it("counts neighbours in the next tile", () => {
-    const house = (x: number, y: number): House => ({ rings: [], mx: x, my: y, area: 120, known: null, base: 0, hidden: false, edge: false });
+    const house = (x: number, y: number): House => ({ rings: [], mx: x, my: y, area: 120, known: null, base: 0, hidden: false, edge: false, halfLength: 6, halfWidth: 5, angle: 0 });
     const n = 2 ** 14, tx = 8646, ty = 5295;
     const a: BuildingTile = { x: tx, y: ty, extent: 4096, houses: [] };
     const b: BuildingTile = { x: tx + 1, y: ty, extent: 4096, houses: [] };
@@ -94,11 +95,11 @@ describe("building tiles", () => {
 });
 
 describe("wind round houses (Häuser B, stronger)", () => {
-  // One house of radius 10 and height 10 at the origin, in "metres" (one mercator unit = 1 m here).
-  const field = buildField(Float64Array.from([0, 0, 10, 10]), 5, 1)!;
-  const flow = (east: number, north: number): HouseFlow => aroundHouses(field, east, -north, 1, 0, { u: 0, v: 0, turbulence: 0, inside: false });
+  // One square house, 20 × 20 m, 10 m high, at the origin, in "metres" (one mercator unit = 1 m here).
+  const field = buildField(Float64Array.from([0, 0, 10, 10, 10, 1, 0]), 5, 1)!;
+  const flow = (east: number, north: number, travelled = 0): HouseFlow => aroundHouses(field, east, -north, 1, 0, emptyHouseFlow(), travelled);
 
-  it("packs four numbers per house", () => expect(HOUSE_STRIDE).toBe(4));
+  it("packs seven numbers per house", () => expect(HOUSE_STRIDE).toBe(7));
 
   it("holds the wind back to 10 % right behind the house and lets it recover", () => {
     expect(flow(15, 0).u).toBeLessThanOrEqual(WAKE_KEEP);
@@ -107,7 +108,7 @@ describe("wind round houses (Häuser B, stronger)", () => {
     const mid = Math.hypot(flow(45, 0).u, flow(45, 0).v);
     expect(mid).toBeGreaterThan(0.2);
     expect(mid).toBeLessThan(0.9);
-    expect(flow(80, 0).u).toBeCloseTo(1, 2); // past 6.5 H
+    expect(flow(80, 0).u).toBeCloseTo(1, 2); // past the wake
   });
 
   it("goes round the house: slower in front, faster at the sides, nothing upwind far off", () => {
@@ -118,8 +119,47 @@ describe("wind round houses (Häuser B, stronger)", () => {
     expect(flow(-15, 5).v).toBeGreaterThan(0);
   });
 
-  it("knows when a point is inside a house", () => {
-    expect(flow(3, 3).inside).toBe(true);
+  it("knows when a point is inside a house, by its box", () => {
+    expect(flow(9, -9).inside).toBe(true);
+    expect(flow(11, 0).inside).toBe(false);
     expect(flow(30, 30).inside).toBe(false);
+  });
+
+  it("parts the air before a long house across the wind, not after it", () => {
+    // 60 m long north–south, 10 m deep, wind from the west.
+    const long = buildField(Float64Array.from([0, 0, 7, 30, 5, 0, 1]), 5, 1)!;
+    const at = (east: number, north: number) => aroundHouses(long, east, -north, 1, 0, emptyHouseFlow());
+    expect(at(0, 20).inside).toBe(true);
+    expect(at(-15, 20).v).toBeGreaterThan(0.25);
+    expect(at(-15, -20).v).toBeLessThan(-0.25);
+    expect(at(-15, 0).u).toBeLessThan(0.5);
+  });
+
+  it("sheds vortices: a sway that alternates along the wake and travels with the streaks", () => {
+    const sways = [14, 20, 26, 32, 38, 44, 50, 56].map((east) => flow(east, 2).sway);
+    expect(Math.max(...sways)).toBeGreaterThan(8);
+    expect(Math.min(...sways)).toBeLessThan(-8);
+    expect(flow(-15, 0).sway).toBe(0);
+    expect(flow(30, 2, 10).sway).not.toBeCloseTo(flow(30, 2, 0).sway, 3);
+  });
+});
+
+describe("footprint boxes and slopes", () => {
+  it("finds a rotated rectangle's length, width and direction", () => {
+    const a = (30 * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+    const ring = ([[-20, -5], [20, -5], [20, 5], [-20, 5]] as const).map(([x, y]) => [100 + x * c - y * s, 50 + x * s + y * c] as [number, number]);
+    const box = boxOf(ring);
+    expect(box.halfLength).toBeCloseTo(20, 6);
+    expect(box.halfWidth).toBeCloseTo(5, 6);
+    expect(box.cx).toBeCloseTo(100, 6);
+    expect(box.cy).toBeCloseTo(50, 6);
+    expect(Math.abs(Math.cos(box.angle - a))).toBeCloseTo(1, 6);
+  });
+
+  it("raises a roof on a slope so it clears the highest ground under it", () => {
+    expect(roofOverSlope(4, 0, 100, [100, 100.5, 99.5])).toBe(4);
+    expect(roofOverSlope(4, 0, 100, [96, 104, 100])).toBeCloseTo(4 + 0.8 * 4, 6);
+    expect(roofOverSlope(4, 2, 100, [96, 104])).toBe(4);
+    expect(roofOverSlope(7, 0, 100, [])).toBe(7);
   });
 });

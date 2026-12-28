@@ -128,11 +128,29 @@ export const ADVECTION_ZOOM_EXPONENT = 0.2;
 export const ADVECTION_MIN_PX_PER_MS = 1.6;
 export const ADVECTION_MAX_PX_PER_MS = 14;
 
+/*
+ * Close to the spot at most 5× the real wind (2026-12-28, owner's pick after
+ * comparing Windy, whose slowest particles run ~5–6× real at its closest
+ * zoom, and Windfinder, whose speed just follows the forecast). Further out
+ * the time-lapse stays as tuned: the brake fades in between ~z14 (4 m a
+ * pixel) and ~z16 (1 m a pixel). The streak, the path of the last
+ * TRAIL_SECONDS, gets shorter with it, so its length still tells the wind.
+ */
+export const ADVECTION_REAL_TIMES = 5;
+export const ADVECTION_BRAKE_FROM_MPP = 4;
+export const ADVECTION_BRAKE_FULL_MPP = 1;
+
 export function advectionPxPerSecond(metresPerPixelValue: number): number {
   if (!(metresPerPixelValue > 0)) return ADVECTION_REF_PX_PER_MS;
   const ratio = ADVECTION_REF_MPP / metresPerPixelValue;
   const scaled = ADVECTION_REF_PX_PER_MS * ratio ** ADVECTION_ZOOM_EXPONENT;
-  return Math.min(ADVECTION_MAX_PX_PER_MS, Math.max(ADVECTION_MIN_PX_PER_MS, scaled));
+  const timeLapse = Math.min(ADVECTION_MAX_PX_PER_MS, Math.max(ADVECTION_MIN_PX_PER_MS, scaled));
+  const braked = Math.min(timeLapse, ADVECTION_REAL_TIMES / metresPerPixelValue);
+  if (braked >= timeLapse) return timeLapse;
+  // 0 at BRAKE_FROM, 1 at BRAKE_FULL and closer, smooth between (in zoom levels).
+  const t = Math.max(0, Math.min(1, Math.log2(ADVECTION_BRAKE_FROM_MPP / metresPerPixelValue) / Math.log2(ADVECTION_BRAKE_FROM_MPP / ADVECTION_BRAKE_FULL_MPP)));
+  const k = t * t * (3 - 2 * t);
+  return timeLapse * (braked / timeLapse) ** k;
 }
 
 /**

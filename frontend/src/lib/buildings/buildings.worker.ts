@@ -68,7 +68,7 @@ self.onmessage = async (event: MessageEvent<BuildingsRequest>) => {
       // The obstacle: metres → mercator at the house's latitude.
       const latitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * house.my)));
       const metresPerMercator = EARTH_CIRCUMFERENCE_M * Math.cos(latitude);
-      obstacles.push(house.mx, house.my, Math.sqrt(house.area / Math.PI) / metresPerMercator, (h - house.base) / metresPerMercator);
+      obstacles.push(house.mx, house.my, (h - house.base) / metresPerMercator, house.halfLength / metresPerMercator, house.halfWidth / metresPerMercator, Math.cos(house.angle), Math.sin(house.angle));
     });
   });
   const midLatitude = counted.length ? Math.atan(Math.sinh(Math.PI * (1 - (2 * (counted[0].y + 0.5)) / 2 ** request.zoom))) : 0;
