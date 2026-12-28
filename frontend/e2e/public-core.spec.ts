@@ -56,7 +56,7 @@ test("landing remains usable with an empty catalogue", async ({ page }) => {
   await mockPublicApi(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /surfwind data/ })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Alle Spots entdecken" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Alle Spots" })).toBeVisible();
   await expectAccessibleWithoutOverflow(page);
 });
 

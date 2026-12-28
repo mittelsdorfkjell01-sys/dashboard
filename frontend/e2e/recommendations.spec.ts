@@ -106,13 +106,11 @@ async function mockPublicApi(page: Page, failingSurfaces: string[] = []) {
   });
 }
 
-// Phones carry short one-line titles (2026-12-26); desktop keeps the full ones.
-const nextWeekTitle = (mobile: boolean) => (mobile ? "Nächste Woche" : "Für nächste Woche vormerken");
-const seasonTitle = (mobile: boolean) => (mobile ? "Saisonale Spots" : "Saisonale Spot-Auswahl");
-const isMobile = (name: string) => name.includes("mobile");
+// One or two words per title, the same on phones and desktop (2026-12-28).
+const nextWeekTitle = "Nächste Woche";
+const seasonTitle = "Saisonspots";
 
-test("landing renders all non-empty recommendation surfaces without scoring copy", async ({ page }, testInfo) => {
-  const mobile = isMobile(testInfo.project.name);
+test("landing renders all non-empty recommendation surfaces without scoring copy", async ({ page }) => {
   await page.addInitScript(() => {
     (window as Window & { __recommendationCls?: number }).__recommendationCls = 0;
     new PerformanceObserver((entries) => {
@@ -129,9 +127,9 @@ test("landing renders all non-empty recommendation surfaces without scoring copy
   await page.goto("/");
   // The three surfaces as the landing names them: the "now" row's own header is
   // hidden and carried by the section heading beside the filter icon.
-  await expect(page.getByRole("heading", { name: "Aktuelle Topspots", exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: nextWeekTitle(mobile), exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: seasonTitle(mobile), exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Topspots", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: nextWeekTitle, exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: seasonTitle, exact: true })).toBeVisible();
   const markup = await page.locator("body").evaluate((node) => node.outerHTML.toLowerCase());
   for (const forbidden of ["top-match", "match-prozent", "rank_score", "gut_anteil", "weil du", "passt zu"]) {
     expect(markup).not.toContain(forbidden);
@@ -142,14 +140,13 @@ test("landing renders all non-empty recommendation surfaces without scoring copy
   expect(cls).toBeLessThan(0.1);
 });
 
-test("landing hides recommendation categories that cannot be loaded", async ({ page }, testInfo) => {
-  const mobile = isMobile(testInfo.project.name);
+test("landing hides recommendation categories that cannot be loaded", async ({ page }) => {
   await mockPublicApi(page, ["now", "next_week"]);
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { name: seasonTitle(mobile), exact: true })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Aktuelle Topspots", exact: true })).toHaveCount(0);
-  await expect(page.getByRole("heading", { name: nextWeekTitle(mobile), exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: seasonTitle, exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Topspots", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: nextWeekTitle, exact: true })).toHaveCount(0);
   await expect(page.getByText("Empfehlungen konnten nicht geladen werden.")).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Filter" })).toBeVisible();
 });

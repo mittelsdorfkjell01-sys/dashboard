@@ -659,23 +659,25 @@ html { -webkit-tap-highlight-color: transparent; }
   .hero-reel-gradient {
     background-image: linear-gradient(to bottom, #2A2420 0%, #241C17 50%, #161210 100%);
   }
-  /* Landing hero height (2026-12-24). Phones and desktops stop short of the
-     full screen by exactly the first tile row below the photo: the sheet's
-     lip (-20px) + its top padding (40) + the heading row (44 + 24 gap) = 88,
+  /* Landing hero height (2026-12-24, tightened 2026-12-28). Phones and
+     desktops stop short of the full screen by exactly the first tile row
+     below the photo, which sits right under the controls: the sheet's lip
+     (-20px) + its top padding (24) + the heading row (44 + 16 gap) = 64,
      then one tile (its image, plus its three text lines = 76) and a margin.
-     Phones (2026-12-26): one row of the 2-column 16:9 grid (two columns in
-     a 16px gutter) under a 16px heading gap, so 80 above; never lower than
-     360px. Desktop: five 16:9 columns of the page width less padding and
-     gaps, never lower than 360px. Tablets keep the full screen. The same
+     Phones: one row of the 2-column 16:9 grid (two columns in a 16px
+     gutter) under a 12px heading gap, so 60 above and a small margin, the
+     row ending just above the browser's bottom bar (svh); never lower than
+     360px. Desktop: five 16:9 columns of the page width less padding (2×32)
+     and gaps (4×32), never lower than 360px. Tablets keep the full screen. The same
      expressions are LANDING_HERO_MOBILE_HEIGHT / LANDING_HERO_DESKTOP_HEIGHT
      (lib/landingHeroSeed.ts), which size the pre-React boot photo; a test
      keeps them identical. */
-  .landing-hero { min-height: max(360px,calc(100svh - 80px - (100vw - 48px) / 2 * 0.5625 - 76px - 16px)); }
+  .landing-hero { min-height: max(360px,calc(100svh - 60px - (100vw - 48px) / 2 * 0.5625 - 76px - 4px)); }
   @media (min-width: 640px) {
     .landing-hero { min-height: 100svh; }
   }
   @media (min-width: 1024px) {
-    .landing-hero { min-height: max(360px,calc(100svh - 88px - (min(100vw,1570px) - 208px) / 5 * 0.5625 - 76px - 24px)); }
+    .landing-hero { min-height: max(360px,calc(100svh - 64px - (min(100vw,1570px) - 192px) / 5 * 0.5625 - 76px - 16px)); }
   }
   /* White fade across the top of the hero, under the header bar (restored
      2026-12-06 after its removal on 2026-12-05). The landing header's ink is
