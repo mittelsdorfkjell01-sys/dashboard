@@ -28,7 +28,7 @@ describe("mouse camera (2026-12-28, the user's setting)", () => {
     expect(MAX_PITCH).toBeLessThan(68.75);
   });
 
-  it("takes about 200 px of straight pull from flat to the top (66.5°)", () => {
+  it("takes about 200 px of straight pull from flat to the top (65°)", () => {
     let pitch = 0, px = 0;
     while (pitch < MAX_PITCH - 0.5 && px < 2000) { pitch = Math.min(MAX_PITCH, pitch + MOUSE_CAMERA.tiltDegPerPx * tiltFactor(pitch, MAX_PITCH)); px++; }
     expect(px).toBeGreaterThan(160);
