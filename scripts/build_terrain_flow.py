@@ -2,6 +2,7 @@
 
     python scripts/build_terrain_flow.py --out data/terrain-flow --workers 8
     python scripts/build_terrain_flow.py --bbox 5.4,36.0,5.9,36.3   # a test area
+    python scripts/build_terrain_flow.py --shard 3/8                 # one of 8 parallel jobs
 
 Resumable: finished tiles are skipped. Elevation is cached under
 ``<out>/dem``. The output tree is what ``/terrain-flow/…`` serves and what an
@@ -39,12 +40,18 @@ def main() -> int:
     parser.add_argument("--out", default="data/terrain-flow")
     parser.add_argument("--workers", type=int, default=4)
     parser.add_argument("--bbox", help="west,south,east,north (default: all of Europe)")
+    parser.add_argument("--shard", help="i/n: only the i-th of n contiguous slices (0-based), for parallel jobs")
     args = parser.parse_args()
 
     tiles = europe_tiles()
     if args.bbox:
         bbox = tuple(float(v) for v in args.bbox.split(","))
         tiles = [t for t in tiles if _in_bbox(*t, bbox)]  # type: ignore[arg-type]
+    if args.shard:
+        index, count = (int(v) for v in args.shard.split("/"))
+        # Contiguous slices: neighbouring tiles share elevation, so a slice reuses its DEM cache.
+        size = -(-len(tiles) // count)
+        tiles = tiles[index * size:(index + 1) * size]
     root = Path(args.out)
     todo = [t for t in tiles if not tile_path(root, "waves", SECTORS - 1, *t).exists()]
     print(f"{len(tiles)} tiles, {len(todo)} to compute", flush=True)
