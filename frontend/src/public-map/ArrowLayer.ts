@@ -347,14 +347,23 @@ export class ArrowLayer implements CustomLayerInterface {
     return { angle: state.a0 + shortestTurn(state.a0, state.a1) * eased, length: state.l0 + (state.l1 - state.l0) * eased, done: progress >= 1 };
   }
 
+  /** The WebGL context was lost (option 1, 2026-12-28): its objects died with
+   *  it. Forget them without deleting, so the next onAdd builds them anew. */
+  contextLost() { this.release(false); }
+
   destroy() {
     window.clearTimeout(this.terrainTimer);
     this.terrainTimer = 0;
+    this.release(true);
+  }
+
+  private release(free: boolean) {
     const gl = this.gl;
-    if (!gl) return;
-    this.index.destroy(gl);
-    if (this.buffer) gl.deleteBuffer(this.buffer);
-    if (this.program) gl.deleteProgram(this.program);
+    if (gl && free) {
+      this.index.destroy(gl);
+      if (this.buffer) gl.deleteBuffer(this.buffer);
+      if (this.program) gl.deleteProgram(this.program);
+    } else this.index.forget();
     this.gl = undefined;
     this.program = undefined;
     this.buffer = undefined;

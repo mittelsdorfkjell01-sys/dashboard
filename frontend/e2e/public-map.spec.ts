@@ -833,3 +833,134 @@ test("without a GPU the wind comes as arrows with their colour, particles one ta
   await page.getByRole("group", { name: "Wind zeichnen als" }).getByRole("button", { name: "Partikel" }).click();
   await expect(ground).toHaveAttribute("data-layers", /particles/);
 });
+
+test("after a lost WebGL context every weather layer draws again (option 1)", async ({ page }) => {
+  await page.addInitScript(() => { (window as unknown as { __swdMapTest: boolean }).__swdMapTest = true; });
+  const errors = await open(page, "mode=wind&lat=54&lon=10&z=9", false, true);
+  await page.waitForFunction(() => Boolean((window as unknown as { __swdMap?: unknown }).__swdMap));
+  const state = () => page.evaluate(() => {
+    type Probe = { getCanvas(): HTMLCanvasElement; getLayer(id: string): { implementation?: { program?: WebGLProgram } } | undefined };
+    const map = (window as unknown as { __swdMap: Probe }).__swdMap;
+    try {
+      const layer = map.getLayer("swd-particles");
+      const program = layer?.implementation?.program;
+      // A program from before the loss is dead: isProgram says false for it.
+      const gl = map.getCanvas().getContext("webgl2")!;
+      return { added: Boolean(layer), built: Boolean(program) && !gl.isContextLost() && gl.isProgram(program!) };
+    } catch {
+      return { added: false, built: false }; // the style is gone with the context
+    }
+  });
+  await expect.poll(state).toEqual({ added: true, built: true });
+  // Lose the context the way iOS does under memory pressure ...
+  await page.evaluate(() => {
+    const map = (window as unknown as { __swdMap: { getCanvas(): HTMLCanvasElement } }).__swdMap;
+    const lose = map.getCanvas().getContext("webgl2")!.getExtension("WEBGL_lose_context")!;
+    (window as unknown as { __swdLose: WEBGL_lose_context }).__swdLose = lose;
+    lose.loseContext();
+  });
+  await expect.poll(state).toEqual({ added: false, built: false });
+  // ... and give it back: the layers return with new GL objects.
+  await page.evaluate(() => (window as unknown as { __swdLose: WEBGL_lose_context }).__swdLose.restoreContext());
+  await expect.poll(state, { timeout: 10_000 }).toEqual({ added: true, built: true });
+  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", "particles");
+  expect(errors).toEqual([]);
+});
+
+test("offline after loading, the map keeps its spots and field and says since when (option 4)", async ({ page, context }) => {
+  const errors = await open(page, "mode=wind&lat=54&lon=10&z=9");
+  const ground = page.locator(".swd-pm-ground");
+  await expect(ground).toHaveAttribute("data-layers", /arrows|particles/);
+  await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Spot A" })).toHaveCount(1, SPOTS_DRAWN);
+  await context.setOffline(true);
+  // Pan to where nothing is loaded yet: the loaded field stays, no error card.
+  const box = (await ground.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 - 400, box.y + box.height / 2, { steps: 8 });
+  await page.mouse.up();
+  await expect(page.getByRole("status").filter({ hasText: /Offline · Stand \d\d:\d\d/ })).toBeVisible();
+  await page.waitForTimeout(1500);
+  await expect(page.locator(".swd-pm-message")).toHaveCount(0);
+  await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Spot A" })).toHaveCount(1);
+  await context.setOffline(false);
+  await expect(page.getByRole("status").filter({ hasText: "Offline" })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test("a late answer for an earlier tap never replaces the forecast of the latest one (option 8)", async ({ page }) => {
+  await open(page, "mode=wind&lat=54&lon=5&z=8", true);
+  let calls = 0;
+  await page.route(/\/weather-fields\/wind\/sample\/series/, async (route) => {
+    const first = calls++ === 0;
+    // The first tap's answer comes 3 s late and with a gale; the second's at once and calm.
+    if (first) await new Promise((resolve) => setTimeout(resolve, 3000));
+    await route.fulfill({ json: { samples: HOURS.map((validAt) => ({
+      product: "model_wind", publication_id: "publication-test", generation: 1, run_id: "run-test", provider: "dwd", model: "icon-eu",
+      model_run: HOURS[0], valid_at: validAt, latitude: 50, longitude: 8, u_ms: 1, v_ms: 1,
+      speed_ms: first ? 25 : 3, direction_from_deg: 248, gust_ms: first ? 30 : 4, temperature_c: 14, interpolation: "bilinear_uv", freshness: "fresh",
+    })) } });
+  });
+  await page.mouse.click(200, 300);
+  await page.mouse.click(420, 320);
+  const bars = page.getByRole("region", { name: "Vorhersage und Zeit" }).locator(".swd-pm-tile-bar");
+  await expect(bars.first()).toBeVisible();
+  const heights = () => bars.evaluateAll((nodes) => nodes.slice(0, 6).map((node) => node.getAttribute("height")));
+  const calm = await heights();
+  await page.waitForTimeout(3500);
+  expect(await heights()).toEqual(calm);
+});
+
+test("50 switches of mode and ground leave memory and GPU textures where they were (option 6)", async ({ page }) => {
+  test.setTimeout(300_000);
+  // Count the live WebGL textures of every context on the page.
+  await page.addInitScript(() => {
+    const live = { textures: 0 };
+    (window as unknown as { __swdGl: typeof live }).__swdGl = live;
+    for (const proto of [WebGL2RenderingContext.prototype, WebGLRenderingContext.prototype]) {
+      const create = proto.createTexture, remove = proto.deleteTexture;
+      proto.createTexture = function (this: WebGLRenderingContext) { const made = create.call(this); if (made) live.textures += 1; return made; };
+      proto.deleteTexture = function (this: WebGLRenderingContext, texture: WebGLTexture | null) { if (texture) live.textures -= 1; return remove.call(this, texture); };
+    }
+  });
+  const errors = await open(page, "mode=wind&lat=54&lon=10&z=9", true);
+  const cdp = await page.context().newCDPSession(page);
+  /** The page's own JS objects (objects, closures, arrays, strings) from a heap
+   *  snapshot: the whole heap also holds DevTools' network records and JIT code,
+   *  which grow with every request a test makes (measured 2026-12-28). */
+  const appHeap = async () => {
+    await cdp.send("HeapProfiler.collectGarbage");
+    const chunks: string[] = [];
+    const take = (event: { chunk: string }) => chunks.push(event.chunk);
+    cdp.on("HeapProfiler.addHeapSnapshotChunk", take);
+    await cdp.send("HeapProfiler.takeHeapSnapshot", { reportProgress: false });
+    cdp.off("HeapProfiler.addHeapSnapshotChunk", take);
+    const snapshot = JSON.parse(chunks.join("")) as { snapshot: { meta: { node_fields: string[]; node_types: [string[]] } }; nodes: number[] };
+    const fields = snapshot.snapshot.meta.node_fields, types = snapshot.snapshot.meta.node_types[0];
+    const type = fields.indexOf("type"), size = fields.indexOf("self_size");
+    const own = new Set(["object", "closure", "array", "string", "concatenated string", "sliced string"]);
+    let total = 0;
+    for (let i = 0; i < snapshot.nodes.length; i += fields.length) if (own.has(types[snapshot.nodes[i + type]])) total += snapshot.nodes[i + size];
+    return total;
+  };
+  const measure = async () => {
+    await page.waitForTimeout(1500);
+    const textures = await page.evaluate(() => (window as unknown as { __swdGl: { textures: number } }).__swdGl.textures);
+    return { heap: await appHeap(), textures };
+  };
+  const modes = page.getByRole("group", { name: "Kartenmodus" });
+  const round = async () => {
+    await modes.getByRole("button", { name: "Wellen", exact: true }).click();
+    await modes.getByRole("button", { name: "Wind", exact: true }).click();
+  };
+  // Warm up: the first rounds fill the bounded caches (tiles, field textures).
+  for (let i = 0; i < 3; i += 1) { await round(); await chooseGround(page, "Karte"); await chooseGround(page, "Satellit"); }
+  const before = await measure();
+  for (let i = 0; i < 20; i += 1) await round(); // 40 mode switches
+  for (let i = 0; i < 5; i += 1) { await chooseGround(page, "Karte"); await chooseGround(page, "Satellit"); } // 10 ground switches
+  const after = await measure();
+  expect(after.heap / before.heap).toBeLessThan(1.1);
+  // A few tiles more or less in the caches; a leak was 2 textures per ground switch.
+  expect(after.textures - before.textures).toBeLessThanOrEqual(6);
+  expect(errors).toEqual([]);
+});

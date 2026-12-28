@@ -125,22 +125,28 @@ export function usePointForecast(point: { lng: number; lat: number } | null): Po
     const controller = new AbortController();
     setState({ forecast: null, loading: true });
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
-    void Promise.allSettled([
-      windSeries(point.lat, point.lng, controller.signal),
-      getActiveWaveSampleSeries(point.lat, point.lng, undefined, controller.signal),
-    ]).then(([windResult, waveResult]) => {
+    // Each half shows as soon as it lands (2026-12-28): the wave series of an
+    // ended field took 15 s and held the wind back until both had answered.
+    let wind: FieldSample[] | null = null;
+    let waves: WaveFieldSample[] | null = null;
+    const publish = () => {
       if (controller.signal.aborted) return;
-      const wind = windResult.status === "fulfilled" ? windResult.value : [];
-      const waves = waveResult.status === "fulfilled" ? (waveResult.value.samples as WaveFieldSample[]) : [];
-      const raw = pointSeries(wind, waves, timeZone);
-      const run = wind[0]?.model_run ?? waves[0]?.model_run;
+      const raw = pointSeries(wind ?? [], waves ?? [], timeZone);
+      const run = wind?.[0]?.model_run ?? waves?.[0]?.model_run;
       // One line: which model draws which hours, and the run behind it.
       const name = (key: string) => key.replace(/_/g, "-").replace(/-0P25$/i, "").toUpperCase();
-      const windModels = [...new Set(wind.map((sample) => name(sample.model)))];
-      const parts = [windModels.length ? t("map.sourceWind", { models: windModels.join(" → ") }) : "", waves[0] ? t("map.sourceWaves", { model: name(waves[0].model) }) : ""].filter(Boolean);
+      const windModels = [...new Set((wind ?? []).map((sample) => name(sample.model)))];
+      const parts = [windModels.length ? t("map.sourceWind", { models: windModels.join(" → ") }) : "", waves?.[0] ? t("map.sourceWaves", { model: name(waves[0].model) }) : ""].filter(Boolean);
       const source = raw ? `${parts.join(" · ")}${run ? t("map.sourceRun", { at: new Intl.DateTimeFormat(intlLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }).format(new Date(run)) }) : ""}` : undefined;
-      setState({ forecast: raw ? normalizeForecast(raw) : null, loading: false, source });
-    });
+      setState({ forecast: raw ? normalizeForecast(raw) : null, loading: wind === null || waves === null, source });
+    };
+    windSeries(point.lat, point.lng, controller.signal)
+      .catch(() => [] as FieldSample[])
+      .then((samples) => { wind = samples; publish(); });
+    getActiveWaveSampleSeries(point.lat, point.lng, undefined, controller.signal)
+      .then((series) => series.samples as WaveFieldSample[])
+      .catch(() => [] as WaveFieldSample[])
+      .then((samples) => { waves = samples; publish(); });
     return () => controller.abort();
   }, [point?.lng, point?.lat]); // eslint-disable-line react-hooks/exhaustive-deps
   return state;

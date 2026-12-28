@@ -4,6 +4,7 @@
 // cache (see ./swr): navigating between pages renders cached data instantly and
 // refreshes in the background instead of re-showing a skeleton and re-fetching.
 
+import { useOnline } from "./useOnline";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useOptionalAuth } from "../context/AuthContext";
@@ -42,16 +43,7 @@ const LANDING_FALLBACK_MS = 60 * 60_000;
 /** Bounded first-paint catalogue plus every curated landing hero. */
 export function useLandingSpots(): AsyncStateReloadable<LandingSpotsData> {
   const key = "spots:landing";
-  const [offline, setOffline] = useState(() => typeof navigator !== "undefined" && !navigator.onLine);
-  useEffect(() => {
-    const update = () => setOffline(!navigator.onLine);
-    window.addEventListener("offline", update);
-    window.addEventListener("online", update);
-    return () => {
-      window.removeEventListener("offline", update);
-      window.removeEventListener("online", update);
-    };
-  }, []);
+  const offline = !useOnline();
   const state = usePersistentSwr(key, () => {
     return api.getLandingSpots();
   }, {

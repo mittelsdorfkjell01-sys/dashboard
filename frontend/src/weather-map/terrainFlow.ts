@@ -15,6 +15,8 @@
  * them; until they arrive the answer is "no correction".
  */
 
+import { fetchTile } from "../lib/tileFetch";
+
 export const TERRAIN_ZOOM = 9;
 export const TERRAIN_SECTORS = 12;
 const SECTOR_WIDTH = 360 / TERRAIN_SECTORS;
@@ -118,10 +120,15 @@ async function decodePng(blob: Blob): Promise<TerrainTile> {
 /** Numeric tile key (zoom 9: x, y < 512). */
 const tileKey = (product: TerrainProduct, sector: number, x: number, y: number) => (((product === "wind" ? 0 : 1) * TERRAIN_SECTORS + sector) * 512 + x) * 512 + y;
 
+/** A tile whose load failed is asked for again after this long. */
+const RETRY_AFTER_MS = 10_000;
+
 export class TerrainFlowSource {
   /** Tiles by numeric key, with the access clock of their last read (least recently read goes first). */
   private readonly tiles = new Map<number, { tile: TerrainTile | null; used: number }>();
   private readonly pending = new Set<number>();
+  /** Tiles whose last load failed, with when: asked again after RETRY_AFTER_MS. */
+  private readonly failedAt = new Map<number, number>();
   private clock = 0;
   /** Scratch for wind(): the two sectors' channels, so a read allocates nothing. */
   private readonly first = new Float64Array(4);
@@ -134,9 +141,9 @@ export class TerrainFlowSource {
     private readonly baseUrl: string,
     private readonly onTile: () => void = () => undefined,
     private readonly load: (url: string) => Promise<TerrainTile | null> = async (url) => {
-      const response = await fetch(url);
-      if (!response.ok) return null;
-      return decodePng(await response.blob());
+      // A missing tile (404) is neutral; a network failure throws (lib/tileFetch).
+      const response = await fetchTile(url);
+      return response ? decodePng(await response.blob()) : null;
     },
   ) {}
 
@@ -155,12 +162,14 @@ export class TerrainFlowSource {
       known.used = ++this.clock;
       return known.tile;
     }
+    const failed = this.failedAt.get(key);
+    if (failed !== undefined && performance.now() - failed < RETRY_AFTER_MS) return null;
     if (!this.pending.has(key)) {
       this.pending.add(key);
       this.load(`${this.baseUrl}/${product}/${sector}/${TERRAIN_ZOOM}/${x}/${y}.png`)
-        .catch(() => null)
         .then((tile) => {
           this.pending.delete(key);
+          this.failedAt.delete(key);
           this.tiles.set(key, { tile, used: ++this.clock });
           this.loaded += 1;
           while (this.tiles.size > MAX_TILES) {
@@ -171,6 +180,11 @@ export class TerrainFlowSource {
             this.tiles.delete(oldest);
           }
           this.onTile();
+        }, () => {
+          // The network failed (option 3): neutral for now, asked again later,
+          // never remembered as "no correction here".
+          this.pending.delete(key);
+          this.failedAt.set(key, performance.now());
         });
     }
     return undefined;
