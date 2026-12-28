@@ -276,7 +276,9 @@ test("Galerie lädt nur das sichtbare Foto und wärmt das nächste erst beim Gri
   await page.goto("/spot/test/info");
   await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
   const tileImage = page.locator(".spot-media-frame img");
-  await tileImage.scrollIntoViewIfNeeded();
+  // Scroll to the frame, not the photo: the photo element can be swapped as
+  // it loads, which detached it mid-scroll (CI flake 2026-12-27).
+  await page.locator(".spot-media-frame").first().scrollIntoViewIfNeeded();
   await expect(tileImage).toHaveJSProperty("complete", true);
   // Review F2 (2026-12-05): every photo used to be preloaded on mount, which
   // cost several MB of off-screen originals on the first visit.
@@ -531,8 +533,10 @@ test("Spot-Karte zoomt gesperrt per Trackpad-Pinch, das Mausrad scrollt weiter d
 
 test("Spot-Karte blendet Orte gestaffelt ein, ohne sie zu stapeln, und zeigt Details", async ({ page }) => {
   // Many single zoom steps on a map that shades relief: ~13 s alone, past the
-  // 30 s default under parallel CI load (2026-11-28).
-  test.slow();
+  // 30 s default under parallel CI load (2026-11-28). On the phone profile
+  // ~28 s alone but 87-88 s with four map tests at once, against the 90 s of
+  // test.slow(): CI ran out of time now and then (2026-12-27).
+  test.setTimeout(180_000);
   await mockMapTiles(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   // Wednesday 11:00 in Berlin (the spot's zone in the mock): the café is open.
@@ -1348,8 +1352,9 @@ test("Level, Gewässer und Untergrund stehen auf dem Handy als drei Kacheln in e
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/spot/test/info");
     await expect(page.getByRole("heading", { name: "Alcyons" })).toBeVisible();
+    // The profile can render a moment after the heading (CI flake 2026-12-27).
+    await expect.poll(async () => (await boxes()).every((box) => box !== null)).toBe(true);
     const tiles = await boxes();
-    expect(tiles.every((box) => box !== null)).toBe(true);
     expect(Math.abs(tiles[1]!.y - tiles[0]!.y)).toBeLessThanOrEqual(1);
     expect(Math.abs(tiles[2]!.y - tiles[0]!.y)).toBeLessThanOrEqual(1);
     expect(tiles[1]!.x).toBeGreaterThan(tiles[0]!.x);
@@ -1582,9 +1587,13 @@ test("Eigener Kommentar: Löschen klappt sofort zu und kommt bei einer Ablehnung
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\/spots\/test\/tips$/, (route) => route.fulfill({ json: { items: deleted ? [] : [
     { id: "own1", body: "Parkplatz am Nordende ist morgens frei.", title: null, author_name: "Ich", created_at: new Date().toISOString(), parent_id: null, upvotes: 0, viewer_is_author: true },
   ] } }));
+  // The refusal waits until the test has seen the row folded away: a fixed
+  // delay let a slow runner miss that moment (CI flake 2026-12-27).
+  let answer = () => {};
+  const hold = new Promise<void>((resolve) => { answer = resolve; });
   await page.route(/\/community\/comments\/tip\/own1(\?.*)?$/, async (route) => {
     if (route.request().method() !== "DELETE") return route.fallback();
-    await new Promise((resolve) => setTimeout(resolve, 300));
+    if (refuse) await hold;
     return refuse
       ? route.fulfill({ status: 409, json: { detail: "Kommentar hat Antworten." } })
       : (deleted = true, route.fulfill({ status: 204, body: "" }));
@@ -1602,6 +1611,7 @@ test("Eigener Kommentar: Löschen klappt sofort zu und kommt bei einer Ablehnung
   // Refused: the row folds away at once, then unfolds with the reason.
   await remove();
   await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(1);
+  answer();
   await expect(page.getByRole("alert").filter({ hasText: "Antworten" })).toBeVisible();
   await expect(page.locator(".swd-collapse[data-gone=\"true\"]")).toHaveCount(0);
   await expect(text).toBeVisible();

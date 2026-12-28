@@ -501,6 +501,22 @@ test("right-click and drag tilts and turns Meeresboden, Satellit levels it, the 
   expect(errors).toEqual([]);
 });
 
+test("Meeresboden draws 3D houses from zoom 15, Satellit takes them away (2026-12-27)", async ({ page }) => {
+  // Hamburg's centre: tagged heights and estimated ones (docs/buildings-3d.md).
+  const errors = await open(page, "mode=wind&lat=53.5503&lon=9.993&z=16");
+  const ground = page.locator(".swd-pm-ground");
+  const houses = async () => Number((await ground.getAttribute("data-houses")) ?? 0);
+  // Satellit is the start (2026-12-28) and carries none.
+  expect(await houses()).toBe(0);
+  await page.getByRole("button", { name: "Ebenen" }).click();
+  const grounds = page.getByRole("radiogroup", { name: "Grundkarte" });
+  await grounds.getByRole("radio", { name: "Meeresboden", exact: true }).click();
+  await expect.poll(houses, { timeout: 30_000 }).toBeGreaterThan(200);
+  await grounds.getByRole("radio", { name: "Satellit", exact: true }).click();
+  await expect.poll(houses).toBe(0);
+  expect(errors).toEqual([]);
+});
+
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 393, height: 851 }, hasTouch: true, isMobile: true });
 

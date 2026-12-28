@@ -27,7 +27,8 @@ import { swapGround } from "../lib/groundSwap";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
-import { setGround, skyFor, standardStyle, terrainSourceFor, type MapGround, type MapView } from "./locator/standardStyle";
+import { groundPrefix, setGround, skyFor, standardStyle, terrainSourceFor, type MapGround, type MapView } from "./locator/standardStyle";
+import { attachHouses } from "../lib/buildings/houses3d";
 import { isSoftwareRendered, MAX_PITCH, syncTerrain, terrainExaggeration } from "../public-map/mapStyle";
 import { installMouseCamera } from "../public-map/mouseCamera";
 import { hasSeafloor } from "../lib/mapTileSources";
@@ -125,6 +126,7 @@ export default function LocatorMap({
   const [view, setView] = useState<MapView>({ ground: "satellite", globe: false, depths: false });
   const viewRef = useRef<MapView>(view);
   const terrainRef = useRef<(() => void) | null>(null);
+  const housesRef = useRef<ReturnType<typeof attachHouses> | null>(null);
   /** The depth layers have data at this spot (Europe only, 2026-12-26). */
   const seafloorHere = hasSeafloor(lng, lat);
   const [layersOpen, setLayersOpen] = useState(false);
@@ -335,6 +337,14 @@ export default function LocatorMap({
     // Satellit zooms only as deep as Esri has pictures at the spot.
     const imageryZoom = followImageryZoom(map, { maxZoom: MAX_ZOOM, active: () => viewRef.current.ground === "satellite" });
     imageryZoomRef.current = imageryZoom;
+    // 3D houses on Meeresboden from zoom 15 (2026-12-27, docs/buildings-3d.md;
+    // Gelände, the other ground with them, is gone since 2026-12-28).
+    const houses = attachHouses(map, {
+      wanted: () => !viewRef.current.globe && viewRef.current.ground === "seafloor",
+      flatLayer: () => `${groundPrefix(viewRef.current.ground)}:building`,
+      beforeLayer: () => `${groundPrefix(viewRef.current.ground)}:boundary`,
+    });
+    housesRef.current = houses;
     const startedAt = performance.now();
     tileErrorRef.current = false;
     let errorTimer = 0;
@@ -439,6 +449,8 @@ export default function LocatorMap({
       userMarkerRef.current = null;
       imageryZoom.dispose();
       imageryZoomRef.current = null;
+      houses.remove();
+      housesRef.current = null;
       map.remove();
       mapRef.current = null;
       setReady(false);
@@ -640,6 +652,7 @@ export default function LocatorMap({
         setGround(map, next.ground, next.depths);
         if (next.ground !== previous.ground) terrainRef.current?.();
         imageryZoomRef.current?.refresh();
+        housesRef.current?.refresh();
       };
       const chosen = () => rootRef.current?.querySelector('.swd-island-seg[aria-pressed="true"]') ?? null;
       if (next.ground !== previous.ground) swapGround(map, change, { pulse: chosen });
@@ -653,6 +666,7 @@ export default function LocatorMap({
     // The zoom stays as it is (2026-12-27, as on /map); before, the globe
     // flew out to the whole earth and back to the spot.
     map.setProjection({ type: next.globe ? "globe" : "mercator" });
+    housesRef.current?.refresh();
     map.setSky(skyFor(next));
     map.setMinZoom(next.globe ? GLOBE_ZOOM - 0.6 : 2);
   }, []);

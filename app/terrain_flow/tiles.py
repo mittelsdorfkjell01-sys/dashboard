@@ -3,7 +3,8 @@
 Per tile and sector two files (docs/terrain-flow.md):
 
 * ``wind``  RGB — R speed factor ``1 + (R-128)/254``, G turning
-  ``(G-128)/127 × 45°`` (clockwise +), B turbulence ``B/255``.
+  ``(G-128)/127 × 45°`` (clockwise +), B turbulence ``(B & 127)/127`` with
+  bit 128 set over the sea (tf2, 2026-12-27; tf1 was ``B/255``).
 * ``waves`` grey — exposure ``L/255``.
 
 A tile where nothing changes (open sea, flat land) is written as a 1×1
@@ -29,10 +30,13 @@ PRODUCTS = ("wind", "waves")
 TURN_SCALE_DEG = 45.0
 
 
-def encode_wind(speed: np.ndarray, turn_deg: np.ndarray, turbulence: np.ndarray) -> np.ndarray:
+def encode_wind(speed: np.ndarray, turn_deg: np.ndarray, turbulence: np.ndarray, water: np.ndarray | None = None) -> np.ndarray:
     r = np.clip(np.rint(128 + (speed - 1.0) * 254), 0, 255)
     g = np.clip(np.rint(128 + np.clip(turn_deg, -TURN_MAX_DEG, TURN_MAX_DEG) / TURN_SCALE_DEG * 127), 1, 255)
-    b = np.clip(np.rint(turbulence * 255), 0, 255)
+    b = np.clip(np.rint(turbulence * 127), 0, 127)
+    # The sea bit only matters where something moves: a calm sea pixel stays neutral.
+    if water is not None:
+        b = b + np.where(water & (b > 0), 128, 0)
     return np.stack([r, g, b], axis=-1).astype(np.uint8)
 
 
@@ -78,7 +82,7 @@ def compute_tile(dem: TerrariumDem, x: int, y: int) -> TileFiles:
     responses = terrain_response(mosaic, metres_per_pixel(ZOOM, y), crop=centre)
     wind, waves = [], []
     for sector in responses:
-        rgb = encode_wind(sector.speed, sector.turn_deg, sector.turbulence)
+        rgb = encode_wind(sector.speed, sector.turn_deg, sector.turbulence, sector.water)
         wind.append(NEUTRAL_WIND_PNG if np.all(rgb == (128, 128, 0)) else _png(rgb))
         grey = encode_waves(sector.waves)
         waves.append(NEUTRAL_WAVES_PNG if np.all(grey == 255) else _png(grey))
