@@ -3,6 +3,7 @@ import type { LayerSpecification, Map as MapLibreMap, StyleSpecification } from 
 import { DEFAULT_VIEW, type MapGround, type MapView } from "../lib/mapLook";
 import { groundsStyle, groundLayer, setGround, skyFor, terrainSourceFor } from "../lib/mapCore";
 import { waterFillLayer } from "./waterMask";
+import { TUNING } from "./mapTuning";
 
 /**
  * The style of the public map: Satellit or Meeresboden, flat or as a globe
@@ -32,11 +33,11 @@ export const DETAIL_FROM = 10.5;
  * view) shows sky from 68.75° on, measured at every zoom, screen size and
  * seafloor depth — the tilt stops before the sky. 80° that morning, 60 before.
  */
-export const MAX_PITCH = 65;
+export const MAX_PITCH = TUNING.maxPitch.value;
 /** The land's relief when tilted (Spot-Info's Satellit stands on it too). */
-export const TERRAIN_EXAGGERATION = 1.5;
+export const TERRAIN_EXAGGERATION = TUNING.terrainExaggeration.value;
 /** Meeresboden stands on the seafloor, twice as high (2026-12-26, owner's pick). */
-export const SEAFLOOR_EXAGGERATION = 2;
+export const SEAFLOOR_EXAGGERATION = TUNING.seafloorExaggeration.value;
 export function terrainExaggeration(ground: MapGround): number {
   return ground === "seafloor" ? SEAFLOOR_EXAGGERATION : TERRAIN_EXAGGERATION;
 }

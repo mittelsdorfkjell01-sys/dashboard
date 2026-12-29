@@ -1,3 +1,4 @@
+import { TUNING } from "./mapTuning";
 /**
  * Frame pacing for the wind streaks (2026-12-28, "smoother, as if it had
  * more fps"). An even rhythm reads smoother than a fast but uneven one, so
@@ -14,7 +15,7 @@
  * long before the next try. Before 2026-12-28 a slow frame made the next one
  * wait twice its cost, which made the rhythm itself uneven.
  */
-export const MAX_DIVISOR = 4;
+export const MAX_DIVISOR = TUNING.maxFrameDivisor.value;
 const WINDOW_MS = 1000;
 const LATE_FACTOR = 1.5;
 const LATE_SHARE = 0.25;

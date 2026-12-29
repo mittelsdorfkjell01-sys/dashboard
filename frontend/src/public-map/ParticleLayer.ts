@@ -5,11 +5,12 @@ import { aroundHouses, emptyHouseFlow, type BuildingField } from "../lib/buildin
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
-import { linkProgram, overlayState, screenOf, WEATHER_LAYER } from "./overlayGl";
+import { GlObjects, overlayState, screenOf, WEATHER_LAYER } from "./overlayGl";
 import { FramePacer } from "./framePacer";
 import { windRgb, type RGB } from "./fieldColors";
 import { MS_TO_KN } from "./fieldSample";
 import { t } from "i18next";
+import { TUNING } from "./mapTuning";
 
 /* ------------------------------------------------------------------------
  * Wind particles (2026-11-20, after the reference image): thin white streaks
@@ -80,14 +81,14 @@ import { t } from "i18next";
  * before. Frame pacing: framePacer.ts (steady 60, else steady 30).
  * ---------------------------------------------------------------------- */
 
-const AREA_PER_PARTICLE = 520;
-const MAX_PARTICLES = 1800;
+const AREA_PER_PARTICLE = TUNING.particleAreaPx.value;
+const MAX_PARTICLES = TUNING.maxParticles.value;
 /** Coloured streaks: denser, thinner, fainter (the user's draft values, 2026-12-28). */
-const COLOURED = { density: 1.2, widthPx: 0.8, opacity: 0.52 };
-const MIN_PARTICLES = 250;
+const COLOURED = TUNING.colouredStreaks.value;
+const MIN_PARTICLES = TUNING.minParticles.value;
 const MAX_AGE_S = 5;
 /** Positions kept per particle = tail length in frames. */
-const TRAIL_POINTS = 22;
+const TRAIL_POINTS = TUNING.trailPoints.value;
 /** Tail opacity steps, head first (one stroke call per step). */
 const TAIL_ALPHA = [0.85, 0.6, 0.4, 0.24, 0.12];
 
@@ -106,9 +107,7 @@ const SINK_EASE_S = 0.5;
 /** Zooming out by this much (levels) before streaks started closer in begin to thin out. */
 const THIN_FROM = 0.1;
 /** In a full lee: how far the streak wavers (degrees), how much its speed varies, how much shorter it lives. */
-const LEE_WAVER_DEG = 38;
-const LEE_SPEED_VARIATION = 0.35;
-const LEE_SHORTER_LIFE = 0.45;
+const { waverDeg: LEE_WAVER_DEG, speedVariation: LEE_SPEED_VARIATION, shorterLife: LEE_SHORTER_LIFE } = TUNING.lee.value;
 /** Vortex street over the sea: sway (degrees), wavelength along the wind and across (metres), drift speed (m/s). */
 const STREET_SWAY_DEG = 34;
 const STREET_WAVELENGTH_M = 1400;
@@ -228,6 +227,8 @@ export class ParticleLayer implements CustomLayerInterface {
   /** "3d": MapLibre keeps its depth (terrain, houses) for us; render() tests against it only when tilted. */
   readonly renderingMode = "3d" as const;
   private gl?: WebGL2RenderingContext;
+  /** Every GL object of this layer (option 46). */
+  readonly objects = new GlObjects();
   private program?: WebGLProgram;
   private vao?: WebGLVertexArrayObject;
   private posTexture?: WebGLTexture;
@@ -326,12 +327,12 @@ export class ParticleLayer implements CustomLayerInterface {
   onAdd(_map: MapLibreMap, gl: WebGL2RenderingContext) {
     if (this.gl === gl && this.program) return;
     this.gl = gl;
-    this.program = linkProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
+    this.objects.attach(gl);
+    this.program = this.objects.program(VERTEX_SHADER, FRAGMENT_SHADER);
     this.uniforms.clear();
-    const vao = gl.createVertexArray();
+    const vao = this.objects.vertexArray();
     const texture = (internal: number, format: number, height: number) => {
-      const made = gl.createTexture();
-      if (!made) throw new Error(t("map.noAnimation"));
+      const made = this.objects.texture();
       gl.bindTexture(gl.TEXTURE_2D, made);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -618,12 +619,7 @@ export class ParticleLayer implements CustomLayerInterface {
   }
 
   private release(free: boolean) {
-    const gl = this.gl;
-    if (gl && free) {
-      if (this.vao) gl.deleteVertexArray(this.vao);
-      for (const texture of [this.posTexture, this.zTexture, this.partTexture]) if (texture) gl.deleteTexture(texture);
-      if (this.program) gl.deleteProgram(this.program);
-    }
+    this.objects.release(free);
     this.gl = undefined;
     this.program = undefined;
     this.vao = undefined;

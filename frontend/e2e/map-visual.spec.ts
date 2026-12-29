@@ -31,8 +31,17 @@ async function settle(page: Page) {
   await page.waitForTimeout(4000);
   // Stops every timer and animation frame: MapLibre stops drawing and the
   // particles hold the frame on screen.
-  const now = await page.evaluate(() => Date.now());
-  await page.clock.pauseAt(now + 5_000);
+  // Under load the page clock can pass the read time before the pause lands
+  // ("Cannot fast-forward to the past"): read again and retry.
+  for (let attempt = 0; ; attempt += 1) {
+    const now = await page.evaluate(() => Date.now());
+    try {
+      await page.clock.pauseAt(now + 5_000);
+      break;
+    } catch (error) {
+      if (attempt >= 2 || !String(error).includes("past")) throw error;
+    }
+  }
   await page.waitForTimeout(300);
 }
 

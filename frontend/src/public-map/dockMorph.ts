@@ -1,3 +1,4 @@
+import { TUNING } from "./mapTuning";
 /**
  * The bottom dock's morph (2026-12-25, user choice M1 "Aus der Pille"): on
  * Spots the island is the dark pill; on Wind/Wellen it lies on the crest of
@@ -14,7 +15,7 @@
  * for the length of the movement as an inert copy.
  */
 
-export const MORPH_MS = 560;
+export const MORPH_MS = TUNING.dockMorphMs.value;
 const MORPH_EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 const SLIDE_MS = 380;
 const SLIDE_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";

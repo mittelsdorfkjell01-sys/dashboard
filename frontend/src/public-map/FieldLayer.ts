@@ -4,9 +4,8 @@ import { bearingOf, MS_TO_KN, sampleTiles, waveReading, type WaveComponent } fro
 import { TERRAIN_ZOOM, tileXY, type TerrainFlowSource } from "../weather-map/terrainFlow";
 import { waveAlpha, waveRgb, windAlpha, windRgb } from "./fieldColors";
 import { isHidden } from "./mapStyle";
-import { linkProgram, overlayState, WEATHER_LAYER } from "./overlayGl";
+import { GlObjects, overlayState, WEATHER_LAYER } from "./overlayGl";
 import type { WaterMask } from "./waterMask";
-import { t } from "i18next";
 
 /**
  * The public map's colour field (2026-11-20). Same WebGL approach as
@@ -95,6 +94,8 @@ export class FieldLayer implements CustomLayerInterface {
   readonly type = "custom" as const;
   readonly renderingMode = "2d" as const;
   private gl?: WebGL2RenderingContext;
+  /** Every GL object of this layer (option 46). */
+  readonly objects = new GlObjects();
   private program?: WebGLProgram;
   private buffer?: WebGLBuffer;
   private readonly textures = new Map<string, WebGLTexture>();
@@ -144,7 +145,8 @@ export class FieldLayer implements CustomLayerInterface {
     // program and the tile textures.
     if (this.gl === gl && this.program) return;
     this.gl = gl;
-    this.program = linkProgram(gl, `
+    this.objects.attach(gl);
+    this.program = this.objects.program(`
       attribute vec2 a_position; attribute vec2 a_texcoord; varying vec2 v_texcoord;
       void main(){ gl_Position=vec4(a_position,0.0,1.0); v_texcoord=a_texcoord; }
     `, `
@@ -156,9 +158,7 @@ export class FieldLayer implements CustomLayerInterface {
         gl_FragColor = colour * sea;
       }
     `);
-    const buffer = gl.createBuffer();
-    if (!buffer) throw new Error(t("map.webglResources"));
-    this.buffer = buffer;
+    this.buffer = this.objects.buffer();
   }
 
   /** The tile's values with one-cell holes repaired and — masked — the sea
@@ -211,8 +211,7 @@ export class FieldLayer implements CustomLayerInterface {
     const existing = this.textures.get(key);
     if (existing) { this.textures.delete(key); this.textures.set(key, existing); return existing; }
     const gl = this.gl!;
-    const texture = gl.createTexture();
-    if (!texture) throw new Error(t("map.fieldTexture"));
+    const texture = this.objects.texture();
     const { width, height } = tile.header;
     const values = this.grown(tile, kind, masked);
     const has = (x: number, y: number) => (x < 0 || y < 0 || x >= width || y >= height ? true : Number.isFinite(values[y * width + x]));
@@ -240,7 +239,7 @@ export class FieldLayer implements CustomLayerInterface {
       const oldest = this.textures.keys().next().value as string | undefined;
       if (!oldest) break;
       const removed = this.textures.get(oldest);
-      if (removed) gl.deleteTexture(removed);
+      this.objects.free(removed);
       this.textures.delete(oldest);
     }
     return texture;
@@ -315,8 +314,7 @@ export class FieldLayer implements CustomLayerInterface {
       let entry = this.exposed.get(cell);
       if (!entry || entry.key !== key) {
         if (performance.now() - started < EXPOSED_BUDGET_MS) {
-          const texture = entry?.texture ?? gl.createTexture();
-          if (!texture) return null;
+          const texture = entry?.texture ?? this.objects.texture();
           upload(gl, texture, EXPOSED_SIZE, EXPOSED_SIZE, this.buildExposed(x, y, from));
           entry = { key, texture };
           this.exposed.set(cell, entry);
@@ -333,7 +331,7 @@ export class FieldLayer implements CustomLayerInterface {
       const oldest = this.exposed.keys().next().value as string | undefined;
       if (oldest === undefined) break;
       const removed = this.exposed.get(oldest);
-      if (removed) gl.deleteTexture(removed.texture);
+      this.objects.free(removed?.texture);
       this.exposed.delete(oldest);
     }
     return complete ? ready : null;
@@ -423,13 +421,7 @@ export class FieldLayer implements CustomLayerInterface {
   }
 
   private release(free: boolean) {
-    const gl = this.gl;
-    if (gl && free) {
-      for (const texture of this.textures.values()) gl.deleteTexture(texture);
-      for (const { texture } of this.exposed.values()) gl.deleteTexture(texture);
-      if (this.buffer) gl.deleteBuffer(this.buffer);
-      if (this.program) gl.deleteProgram(this.program);
-    }
+    this.objects.release(free);
     this.textures.clear();
     this.exposed.clear();
     this.grownCache.clear();
