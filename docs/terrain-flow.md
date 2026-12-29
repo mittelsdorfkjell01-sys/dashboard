@@ -125,7 +125,7 @@ umlenkt, beschleunigt und abschattet und wie geschlossene Buchten Wellen dämpfe
   zeigt der angetippte Punkt weiterhin den rohen Wert (bewusst, Testphase).
 - **Produktion seit 2026-12-28 (Option 16, Nutzerentscheidung „vorrechnen + hochladen“):**
   - Ganz Europa vorgerechnet (Workflow „Terrain flow tiles“, Lauf 52404678069, 8 Teile),
-    nur Kacheln mit Korrektur auf R2 unter `terrain-flow/tf2/`: 107 164 Dateien, 3,26 GB.
+    nur Kacheln mit Korrektur auf R2 unter `terrain-flow/tf2/`: 105 164 Dateien, 3,26 GB.
     Neutrale Kacheln fehlen dort; die Karte liest 404 als neutral.
   - Die Karte liest sie über die Weiterleitung `/terrain-flow/…` (gleicher Ursprung, keine
     CSP-Änderung): `VITE_TERRAIN_FLOW_URL=/terrain-flow/tf2` im `buildCommand` von `vercel.json`.
