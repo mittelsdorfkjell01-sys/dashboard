@@ -6,7 +6,6 @@ import { useRegions, useSpots } from "../lib/hooks";
 import { useMapBack } from "../lib/mapBack";
 import { spotPath } from "../lib/spotRoutes";
 import { countryName } from "../lib/flags";
-import { Link } from "react-router-dom";
 import { ChevronLeftIcon } from "../lib/icons";
 import type { Spot } from "../lib/types";
 import type { WhereSelection } from "../lib/searchSubmit";
@@ -32,10 +31,8 @@ import type { WaveComponent } from "./fieldSample";
 import MapPins from "./MapPins";
 import "./public-map.css";
 import { t } from "i18next";
-import { intlLocale } from "../lib/i18n/locale";
 import { useOnline } from "../lib/useOnline";
-import { HELP_ANCHOR } from "../lib/infoSections";
-import { inkFor, OVERVIEW_MAX_ZOOM, overviewPadding, reducedMotion, toCanvasZoom, type Layers } from "./mapHelpers";
+import { inkFor, OVERVIEW_MAX_ZOOM, overviewPadding, reducedMotion, toCanvasZoom, selectionFromUrl, type Layers } from "./mapHelpers";
 import { useMapInstance, type WeatherLayers } from "./useMapInstance";
 import { useMapActivity } from "./useMapActivity";
 import { useFieldClock } from "./useFieldClock";
@@ -45,6 +42,8 @@ import { useSpotSelection } from "./useSpotSelection";
 import { useMapTap } from "./useMapTap";
 import { useDockMorph } from "./useDockMorph";
 import MapLayersPanel from "./MapLayersPanel";
+import MapStatus from "./MapStatus";
+import { useMapAnnouncement } from "./useMapAnnouncement";
 import { preloadSeafloor } from "../lib/seafloorTiles";
 import { useTileForecast } from "./useTileForecast";
 import { usePageFrame } from "./usePageFrame";
@@ -109,7 +108,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const spotsOnly = Boolean(embedded) || urlQuery.get("only") === "spots";
   if (spotsOnly) initialUrl.current.mode = "spots";
   const hasUrlCamera = useRef(embedded ? Boolean(embedded.center) : urlQuery.has("lat"));
-  const initialSpot = useRef(urlQuery.get("spot") ?? undefined);
+  const initialSelection = useRef(selectionFromUrl(initialUrl.current));
 
   const [mode, setModeState] = useState<ExplorerMode>(initialUrl.current.mode);
   const modeRef = useRef(mode);
@@ -124,7 +123,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   }));
 
   // --- ground: Satellit (default since 2026-12-28) or Meeresboden, flat or as a globe
-  const [view, setView] = useState<GroundView>({ ground: "satellite", globe: false, depths: false });
+  const [view, setView] = useState<GroundView>(() => ({ ground: initialUrl.current.ground, globe: initialUrl.current.globe, depths: initialUrl.current.depths }));
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -168,7 +167,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   // --- selection --------------------------------------------------------------
   const [layersOpen, setLayersOpen] = useState(false);
   const { selection, setSelection, selectedSpot, places, placeOpen, placesOn, setPlacesOn, selectSpot, zoomToCluster } = useSpotSelection({
-    map, spots, mode, minimal, originsMixed, initialSpotId: initialSpot.current, bloomRef, spotStateRef, spotNamesRef, tilesRef, updateTonesRef, onSpotSelect,
+    map, spots, mode, minimal, originsMixed, initial: initialSelection.current, writesUrl, bloomRef, spotStateRef, spotNamesRef, tilesRef, updateTonesRef, onSpotSelect,
   });
 
   // --- mode -------------------------------------------------------------------
@@ -194,7 +193,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
 
   // --- ground switching, houses, imagery zoom, coastline ----------------------------------
   const coastWanted = mode === "wind" ? layers.wind.field : mode === "waves" ? layers.waves.field : false;
-  const applyView = useGround({ map, viewRef, setView, embeddedRef, rootRef, groundRef, layersRef, spotStateRef, coastRef, coastWanted });
+  const applyView = useGround({ map, viewRef, setView, writesUrl, embeddedRef, rootRef, groundRef, layersRef, spotStateRef, coastRef, coastWanted });
 
   const { depthTap, depthPillRef } = useMapTap({
     map, mode, spots, viewRef, depthsOn: view.depths, selection, setSelection, selectSpot, zoomToCluster,
@@ -240,18 +239,13 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     );
   };
 
-  useEffect(() => {
-    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") setLayersOpen(false); };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
-
   const hasForecast = Boolean(tileHours);
   const docked = mode !== "spots";
   const dockRef = useDockMorph(rootRef, docked, [mode, hasForecast, Boolean(selection)]);
 
   // --- render ---------------------------------------------------------------------------
   const unavailable = mode !== "spots" && !manifest && manifestState.status !== "loading";
+  const announcement = useMapAnnouncement({ mode, fieldAt, hours: tileHours, spotName: selectedSpot?.name, windUnit: units.wind, waveUnit: units.wave });
   const weather = mode !== "spots";
   const calloutOpen = !minimal && mode === "spots" && Boolean(selectedSpot);
   // Which weather layers are switched on, for tests and debugging: since
@@ -317,25 +311,12 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       {!embedded && <button type="button" className="back-glyph swd-pm-back" aria-label={t("map.back")} onClick={goBack}><ChevronLeftIcon className="text-title" /></button>}
       {!embedded && <MapSearch onResolve={resolvePlace} />}
 
-      {(mapError || unavailable || (spotsError && !spots.length)) && (
-        <div className="swd-pm-message" role="alert">
-          <strong className="text-ui font-semibold text-ink">
-            {spotsError && !spots.length ? t("map.spotsFailed") : mapError ? t("map.dataMissing") : manifestState.status === "offline" ? t("map.offline") : t("map.notYet", { map: mode === "waves" ? t("map.waveMap") : t("map.windMap") })}
-          </strong>
-          <p className="text-caption text-muted">{spotsError && !spots.length ? t("map.checkConnection") : mapError ?? ("message" in manifestState ? manifestState.message : t("map.preparing"))}</p>
-          <button type="button" className="text-caption font-semibold text-accent" onClick={() => { setMapError(null); if (spotsError) reloadSpots(); reloadManifest(); }}>{t("map.retry")}</button>
-        </div>
-      )}
-      {notice ? <p className="swd-pm-notice text-caption" role="status">{notice}</p>
-        : !online && <p className="swd-pm-notice text-caption" role="status">{fieldLoadedAt.current ? t("map.offlineStamp", { at: new Intl.DateTimeFormat(intlLocale(), { hour: "2-digit", minute: "2-digit" }).format(fieldLoadedAt.current) }) : t("map.offline")}</p>}
-      {/* The sources of what is shown, short, bottom left (2026-12-28; before behind a "!" in Ebenen); the full text is on Daten & Fragen. */}
-      {!minimal && (
-        <Link className="swd-pm-credit text-micro" to={`/fragen#${HELP_ANCHOR.mapSources}`} aria-label={t("map.creditLink")} title={t("map.creditLink")}>
-          {view.ground === "satellite" ? t("map.creditSatellite") : ""}
-          {view.depths || view.ground === "seafloor" ? t("map.creditHeights") + t("map.creditDepth") : ""}
-          {t("map.creditMap")}
-        </Link>
-      )}
+      <MapStatus
+        mode={mode} mapError={mapError} unavailable={unavailable} spotsFailed={Boolean(spotsError && !spots.length)}
+        manifestState={{ status: manifestState.status, message: "message" in manifestState ? manifestState.message : undefined }}
+        onRetry={() => { setMapError(null); if (spotsError) reloadSpots(); reloadManifest(); }}
+        notice={notice} online={online} loadedAt={fieldLoadedAt.current} view={view} showCredit={!minimal} announcement={announcement}
+      />
 
       <div ref={dockRef} className="swd-pm-dock">
         <MapIsland<ExplorerMode>

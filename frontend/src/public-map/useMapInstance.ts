@@ -29,7 +29,7 @@ export interface WeatherLayers { field?: FieldLayer; particles?: ParticleLayer; 
 
 export interface MapInstanceOptions {
   groundRef: RefObject<HTMLDivElement | null>;
-  start: { center: [number, number]; zoom: number };
+  start: { center: [number, number]; zoom: number; pitch?: number; bearing?: number };
   viewRef: MutableRefObject<GroundView>;
   modeRef: MutableRefObject<ExplorerMode>;
   embeddedRef: MutableRefObject<boolean>;
@@ -56,14 +56,15 @@ export function useMapInstance(options: MapInstanceOptions) {
   useEffect(() => {
     if (!groundRef.current) return;
     let ground: MapLibreMap;
-    const camera = { center: startCamera.center, zoom: toCanvasZoom(startCamera.zoom) };
+    // Tilt and compass from the link (option 36); a flat ground levels them below.
+    const camera = { center: startCamera.center, zoom: toCanvasZoom(startCamera.zoom), pitch: startCamera.pitch ?? 0, bearing: startCamera.bearing ?? 0 };
     try {
       ground = new maplibregl.Map({
         container: groundRef.current, style: groundStyle(viewRef.current), ...camera,
         // Tilting and turning (2026-12-26 tilt, 2026-12-27 turning too): two
         // fingers on a phone, right-click and drag on a computer, on
         // Meeresboden only (setGroundCamera). Not inside a page.
-        minZoom: 1.5, maxZoom: MAX_ZOOM, attributionControl: false,
+        minZoom: viewRef.current.globe ? 0.6 : 1.5, maxZoom: MAX_ZOOM, attributionControl: false,
         dragRotate: !embeddedRef.current, pitchWithRotate: !embeddedRef.current,
         maxPitch: embeddedRef.current || !groundTilts(viewRef.current) ? 0 : MAX_PITCH,
         // Names fade in and out as they win or lose their place (2026-12-02;

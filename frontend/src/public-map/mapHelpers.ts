@@ -32,6 +32,12 @@ export const hourKey = (at: number) => Math.floor(at / HOUR_MS) * HOUR_MS;
 /** A spot, or (wind/waves, 2026-11-21) any tapped point on the map. */
 export type Selection = { kind: "spot"; id: string } | { kind: "point"; lng: number; lat: number };
 
+/** The choice a link carries (option 36, 2026-12-29): a spot, or a tapped point. */
+export function selectionFromUrl(state: { spot?: string; point?: [number, number] }): Selection | null {
+  if (state.spot) return { kind: "spot", id: state.spot };
+  return state.point ? { kind: "point", lng: state.point[0], lat: state.point[1] } : null;
+}
+
 /** Ebenen (2026-11-20): the wind is drawn as particles OR arrows, never both. */
 export interface Layers {
   wind: { field: boolean; display: "particles" | "arrows" };

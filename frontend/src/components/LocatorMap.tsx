@@ -23,7 +23,7 @@ import { POI_LOAD_ZOOM } from "./locator/poiMeta";
 import { poiElement } from "./locator/poiElement";
 import { layoutPois, type Box } from "./locator/poiLayout";
 import { createPoiFocus } from "./locator/poiFocus";
-import { zoomStraight } from "../lib/straightZoom";
+import { cameraEase, straightZoomDuration, zoomStraight } from "../lib/straightZoom";
 import { swapGround } from "../lib/groundSwap";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
@@ -574,9 +574,12 @@ export default function LocatorMap({
     const map = mapRef.current;
     if (!map) return;
     const bounds = new maplibregl.LngLatBounds([lng, lat], [lng, lat]).extend([point[1], point[0]]);
-    requestAnimationFrame(() => map.fitBounds(bounds, {
-      padding: sheetPadding(), maxZoom: 15, duration: reducedMotion() ? 0 : 600,
-    }));
+    // The same calm ease and duration formula as every other flight (option 35).
+    requestAnimationFrame(() => {
+      const padding = sheetPadding();
+      const zoom = map.cameraForBounds(bounds, { padding, maxZoom: 15 })?.zoom ?? map.getZoom();
+      map.fitBounds(bounds, { padding, maxZoom: 15, duration: reducedMotion() ? 0 : straightZoomDuration(map.getZoom(), zoom), easing: cameraEase });
+    });
   }, [lat, lng, sheetPadding]);
 
   // Since 2026-12-20 the card opens full-screen on every screen (Morph, user
@@ -762,15 +765,14 @@ export default function LocatorMap({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      if (layersOpen) setLayersOpen(false);
-      else if (picking) setPicking(false);
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (picking) setPicking(false);
       else if (sheet) closeSheet();
       else if (fullscreen) closeFullscreen();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [closeFullscreen, closeSheet, fullscreen, layersOpen, picking, sheet]);
+  }, [closeFullscreen, closeSheet, fullscreen, picking, sheet]);
 
   useEffect(() => {
     if (!fullscreen) return;

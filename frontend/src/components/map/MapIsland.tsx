@@ -46,6 +46,9 @@ export default function MapIsland<T extends string>({
   const rootRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const layersButtonRef = useRef<HTMLButtonElement>(null);
+  /** Opened from the keyboard: focus moves into the field (option 39). */
+  const focusIntoRef = useRef(false);
   const panelId = useId();
   const open = Boolean(layers?.open);
   const onOpenChange = layers?.onOpenChange;
@@ -81,11 +84,29 @@ export default function MapIsland<T extends string>({
     const outside = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) onOpenChange(false);
     };
-    const key = (event: KeyboardEvent) => { if (event.key === "Escape") onOpenChange(false); };
+    const key = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      // Focus inside the closing field would fall to <body>: hand it back.
+      if (rootRef.current?.querySelector(".swd-island-panel")?.contains(document.activeElement)) layersButtonRef.current?.focus({ preventScroll: true });
+      onOpenChange(false);
+    };
     document.addEventListener("pointerdown", outside, true);
-    window.addEventListener("keydown", key);
-    return () => { document.removeEventListener("pointerdown", outside, true); window.removeEventListener("keydown", key); };
+    // The map's enclosing view handles Escape after the layer panel.
+    window.addEventListener("keydown", key, true);
+    return () => { document.removeEventListener("pointerdown", outside, true); window.removeEventListener("keydown", key, true); };
   }, [open, onOpenChange]);
+
+  // The field sits before the bar in the DOM, so Tab from the Ebenen button
+  // would walk away from it: a keyboard open focuses its first control.
+  useEffect(() => {
+    if (!open || !focusIntoRef.current) return;
+    focusIntoRef.current = false;
+    const frame = requestAnimationFrame(() => {
+      bodyRef.current?.querySelector<HTMLElement>('[aria-checked="true"], button:not([disabled]), input:not([disabled]), [tabindex="0"]')?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
 
   return (
     <div ref={rootRef} className={`swd-island ${open ? "is-open" : ""} ${touchZoom ? "has-touch-zoom" : ""} ${className}`}>
@@ -112,7 +133,8 @@ export default function MapIsland<T extends string>({
             aria-label={layers.label}
             aria-expanded={open}
             aria-controls={panelId}
-            onClick={() => layers.onOpenChange(!open)}
+            ref={layersButtonRef}
+            onClick={(event) => { focusIntoRef.current = !open && event.detail === 0; layers.onOpenChange(!open); }}
           >
             <span className="swd-island-glyph-layers"><LayersGlyph /></span>
             <span className="swd-island-glyph-close"><CloseGlyph /></span>
