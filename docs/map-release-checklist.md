@@ -6,6 +6,10 @@ Stand 2026-12-28 (Optionen 33 und 48 des Reifeplans). Gilt für jeden PR, der /m
 
 - `npm run lint`, `tsc`, vitest
 - e2e `public-map.spec.ts`, `map.spec.ts`
+- Bildvergleich `map-visual.spec.ts` (Option 47): Satellit/Karte × Hell/Dunkel × Spots/Wind/Wellen, dazu Zoom 5 und 13. Kacheln kommen aus `e2e/fixtures/tiles` (aufgezeichnet, gezippt), Zufall und Uhr sind fest. Toleranz 4 % der Pixel.
+  - Neue Vergleichsbilder nach einer gewollten Änderung: Workflow „Map visual baselines“ starten, Artefakt nach `frontend/e2e/map-visual.spec.ts-snapshots/` entpacken, committen. Lokale Windows-Bilder bleiben ungetrackt.
+  - Neue Kacheln aufnehmen: `E2E_RECORD_TILES=1 npx playwright test e2e/map-visual.spec.ts`.
+- Leistungsgrenzen `map-perf.spec.ts` (Option 50): Start-Skripte < 3300 KB (gemessen 2869), Karte bereit < 8 s, Bildabstand Wind < 120 ms, Blockierzeit in Ruhe < 300 ms je 5 s. Messwerte stehen als `perf`-Zeilen im CI-Log.
 - Bundle-Check
 
 ## 2. Geräteliste

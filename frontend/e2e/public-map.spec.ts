@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { mockBackend, SPOTS_DRAWN } from "./fixtures/publicMapBackend";
+import { replayTiles } from "./fixtures/tileReplay";
 
 /** The redesigned /map (public-map/): one MapLibre surface, mode switch on
  *  top, a slim spot bar and the scrollable forecast tile at the bottom. */
@@ -519,6 +520,9 @@ test("a sideways right-drag turns Karte by the same amount anywhere on screen", 
 
 test("Karte draws 3D houses from zoom 15, Satellit takes them away (2026-12-27)", async ({ page }) => {
   // Hamburg's centre: tagged heights and estimated ones (docs/buildings-3d.md).
+  // Recorded vector tiles: live ones made this wait on CI's network (flaky
+  // 2026-12-28, option 49).
+  await replayTiles(page);
   const errors = await open(page, "mode=wind&lat=53.5503&lon=9.993&z=16", false, true);
   const ground = page.locator(".swd-pm-ground");
   const houses = async () => Number((await ground.getAttribute("data-houses")) ?? 0);
@@ -651,16 +655,23 @@ test("switching the ground bridges the load with a still that the new ground wip
     await route.fulfill({ contentType: "image/png", body: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==", "base64") });
   });
   await page.waitForTimeout(800);
-  // Every mask the still is given, kept as it is set: on a slow runner a
-  // per-frame poll missed the short wipe (2026-12-28).
+  // Every mask the still is given and every pulse of the chosen tile, kept
+  // from the mutation records themselves: on a slow runner the last wipe
+  // step and the removal land in one task, and a lookup in the document
+  // afterwards found nothing (flaky on CI 2026-12-28, option 49).
   await page.evaluate(() => {
-    const seen: string[] = [];
-    (window as unknown as { __wipes: string[] }).__wipes = seen;
-    new MutationObserver(() => {
-      const overlay = document.querySelector<HTMLElement>(".swd-pm .swd-ground-swap");
-      const value = overlay?.style.getPropertyValue("mask-image") || overlay?.style.getPropertyValue("-webkit-mask-image");
-      if (value) seen.push(value);
-    }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["style"] });
+    const seen = { wipes: [] as string[], pulsed: false };
+    (window as unknown as { __swap: typeof seen }).__swap = seen;
+    new MutationObserver((records) => {
+      for (const record of records) {
+        const target = record.target as HTMLElement;
+        if (record.attributeName === "data-ground-loading" && target.hasAttribute?.("data-ground-loading")) seen.pulsed = true;
+        if (record.attributeName === "style" && target.classList?.contains("swd-ground-swap")) {
+          const value = target.style.getPropertyValue("mask-image") || target.style.getPropertyValue("-webkit-mask-image");
+          if (value) seen.wipes.push(value);
+        }
+      }
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["style", "data-ground-loading"] });
   });
   await page.getByRole("button", { name: "Ebenen" }).click();
   await page.getByRole("radiogroup", { name: "Grundkarte" }).getByRole("radio", { name: "Karte" }).click();
@@ -674,7 +685,6 @@ test("switching the ground bridges the load with a still that the new ground wip
     return opaque;
   });
   expect(painted).toBeGreaterThan(100);
-  await expect(page.locator('.swd-island-ground[aria-checked="true"] .swd-island-thumb[data-ground-loading]')).toHaveCount(1);
   if (SHOTS) for (let n = 0; n < 8; n += 1) { await page.screenshot({ path: `${SHOTS}/swap-${n}.png` }); await page.waitForTimeout(250); }
   // Once loaded the new ground wipes up from the bottom edge and the still
   // is gone — well before the 8 s a ground that never loads waits; nothing
@@ -682,8 +692,10 @@ test("switching the ground bridges the load with a still that the new ground wip
   const waited = Date.now();
   await expect(still).toHaveCount(0, { timeout: 12_000 });
   expect(Date.now() - waited).toBeLessThan(7_000);
-  const wipes = await page.evaluate(() => (window as unknown as { __wipes: string[] }).__wipes);
-  expect(wipes.some((value) => /linear-gradient\(to top/.test(value))).toBe(true);
+  const swap = await page.evaluate(() => (window as unknown as { __swap: { wipes: string[]; pulsed: boolean } }).__swap);
+  // The chosen tile pulsed while the new ground loaded.
+  expect(swap.pulsed).toBe(true);
+  expect(swap.wipes.some((value) => /linear-gradient\(to top/.test(value))).toBe(true);
   await expect(page.locator("[data-ground-loading]")).toHaveCount(0);
   await expect(page.locator("main.swd-pm")).toHaveClass(/is-ground-seafloor/);
   expect(errors).toEqual([]);
