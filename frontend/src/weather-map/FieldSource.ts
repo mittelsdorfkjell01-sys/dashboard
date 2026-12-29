@@ -24,6 +24,13 @@ function tileY(latitude: number, zoom: number): number {
   return Math.max(0, Math.min(2 ** zoom - 1, Math.floor(value * 2 ** zoom)));
 }
 
+/** Coverage east and south are edges, not cells: a coverage that ends exactly
+ *  on a tile border (the simulated field, east 45°, z4) holds nothing in the
+ *  tile beyond it, which only answers 404. */
+const EDGE = 1e-9;
+const lastTileX = (east: number, zoom: number) => tileX(east - EDGE, zoom);
+const lastTileY = (south: number, zoom: number) => tileY(south + EDGE, zoom);
+
 function validTimeKey(value: string): string {
   const date = new Date(value);
   return `${date.getUTCFullYear()}${String(date.getUTCMonth() + 1).padStart(2, "0")}${String(date.getUTCDate()).padStart(2, "0")}T${String(date.getUTCHours()).padStart(2, "0")}Z`;
@@ -232,9 +239,9 @@ export class FieldSource {
     const north = Math.min(this.manifest.coverage.north, bounds.getNorth());
     if (west >= east || south >= north) return true;
     const xStart = Math.max(tileX(this.manifest.coverage.west, z), tileX(west, z) - bufferTiles);
-    const xEnd = Math.min(tileX(this.manifest.coverage.east, z), tileX(east, z) + bufferTiles);
+    const xEnd = Math.min(lastTileX(this.manifest.coverage.east, z), lastTileX(east, z) + bufferTiles);
     const yStart = Math.max(tileY(this.manifest.coverage.north, z), tileY(north, z) - bufferTiles);
-    const yEnd = Math.min(tileY(this.manifest.coverage.south, z), tileY(south, z) + bufferTiles);
+    const yEnd = Math.min(lastTileY(this.manifest.coverage.south, z), lastTileY(south, z) + bufferTiles);
     for (const time of needed) {
       for (let y = yStart; y <= yEnd; y += 1) {
         for (let x = xStart; x <= xEnd; x += 1) {
@@ -263,9 +270,9 @@ export class FieldSource {
     const north = Math.min(this.manifest.coverage.north, bounds.getNorth());
     if (west >= east || south >= north) return [];
     const xStart = Math.max(tileX(this.manifest.coverage.west, z), tileX(west, z) - bufferTiles);
-    const xEnd = Math.min(tileX(this.manifest.coverage.east, z), tileX(east, z) + bufferTiles);
+    const xEnd = Math.min(lastTileX(this.manifest.coverage.east, z), lastTileX(east, z) + bufferTiles);
     const yStart = Math.max(tileY(this.manifest.coverage.north, z), tileY(north, z) - bufferTiles);
-    const yEnd = Math.min(tileY(this.manifest.coverage.south, z), tileY(south, z) + bufferTiles);
+    const yEnd = Math.min(lastTileY(this.manifest.coverage.south, z), lastTileY(south, z) + bufferTiles);
     const tasks: Array<Promise<DecodedFieldTile>> = [];
     for (let y = yStart; y <= yEnd; y += 1) {
       for (let x = xStart; x <= xEnd; x += 1) {
