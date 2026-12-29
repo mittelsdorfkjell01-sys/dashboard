@@ -334,7 +334,7 @@ function flatHeightPng(): Buffer {
 
 async function mockMapTiles(page: Page, options: { failTiles?: () => boolean } = {}) {
   const counts = { tilejson: 0, tiles: 0, glyphs: 0 };
-  await page.route(/elevation-tiles-prod\/terrarium\/|tiles\.mapterhorn\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
+  await page.route(/tiles\.mapterhorn\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
   // Luftbild is the spot map's default ground since 2026-12-12; any PNG
   // stands in for the imagery.
   await page.route(/server\.arcgisonline\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
@@ -431,13 +431,13 @@ test("Spot-Karte öffnet als Luftbild mit Bedienelementen auf Kacheln", async ({
   await expect(root).toHaveAttribute("data-map-active", "true");
   await expect(root).toHaveAttribute("data-lenis-prevent", "");
   // The island (2026-12-20): one dark capsule at the bottom centre, the same
-  // in both themes, with Karte | Luftbild, − +, location, route and layers.
+  // in both themes, with Satellit | Karte, − +, location, route and layers.
   const island = map.getByRole("toolbar", { name: "Kartensteuerung" });
   await expect(island).toHaveCSS("background-color", "rgb(30, 36, 41)");
   const islandBox = (await island.boundingBox())!;
   expect(Math.abs(islandBox.x + islandBox.width / 2 - 640)).toBeLessThanOrEqual(2);
   expect(islandBox.y + islandBox.height).toBeGreaterThan(900 - 60);
-  await expect(island.getByRole("group", { name: "Kartenebene" }).getByRole("button")).toHaveText(["Gelände", "Karte", "Satellit"]);
+  await expect(island.getByRole("group", { name: "Kartenebene" }).getByRole("button")).toHaveText(["Satellit", "Karte"]);
   // Phones pinch: − and + only where a pointer hovers.
   const zoomControls = isMobile ? [] : [island.getByRole("button", { name: "Vergrößern" }), island.getByRole("button", { name: "Verkleinern" })];
   await expect(island.getByRole("button", { name: "Vergrößern" })).toHaveCount(isMobile ? 0 : 1);
@@ -832,11 +832,13 @@ test("Spot-Karte meldet fehlende Kartenkacheln und lädt sie erneut", async ({ p
   await expect(map.locator(".swd-locator-map")).toHaveAttribute("data-visible-ready-ms", /\d/, { timeout: 20_000 });
 });
 
-test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", async ({ page }) => {
+test("Spot-Karte schaltet zwischen Satellit und Karte, beide auch als Globus", async ({ page }) => {
+  // Two ground swaps and two globe turns: on CI's software GPU this needs more than the default 30 s.
+  test.slow();
   await mockMapTiles(page);
   // Height and imagery tiles: answer with nothing so no network is needed.
   const asked = { dem: 0, imagery: 0 };
-  await page.route(/elevation-tiles-prod\/terrarium\/|tiles\.mapterhorn\.com\//, (route) => { asked.dem += 1; return route.abort("failed"); });
+  await page.route(/tiles\.mapterhorn\.com\//, (route) => { asked.dem += 1; return route.abort("failed"); });
   await page.route(/server\.arcgisonline\.com\//, (route) => { asked.imagery += 1; return route.abort("failed"); });
   await page.setViewportSize({ width: 1280, height: 900 });
   const map = await openLocator(page);
@@ -848,8 +850,9 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
 
   await openFullscreen(map);
   const island = map.getByRole("toolbar", { name: "Kartensteuerung" });
-  // Karte | Luftbild sit in the island itself; the layer field holds the rest.
-  const choose = async (name: "Gelände" | "Karte" | "Satellit") => {
+  // Satellit | Karte sit in the island itself (2026-12-27: Gelände and
+  // Karte are gone); the layer field holds the rest.
+  const choose = async (name: "Satellit" | "Karte") => {
     await island.getByRole("group", { name: "Kartenebene" }).getByRole("button", { name, exact: true }).click();
   };
   const field = map.getByRole("group", { name: "Kartenebene wählen" });
@@ -861,13 +864,14 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
     await expect(island.getByRole("button", { name: "Kartenebene wählen" })).toHaveAttribute("aria-expanded", "false");
   };
 
-  // Gelände carries relief, contours and sea depth, so it asks for height
-  // tiles; Karte is the same map, flat.
-  await choose("Gelände");
-  await expect(root).toHaveAttribute("data-ground", "terrain");
-  await expect.poll(() => asked.dem).toBeGreaterThan(0);
+  // Karte shades the land from height tiles; Wassertiefen stay off
+  // until asked for (2026-12-27).
   await choose("Karte");
-  await expect(root).toHaveAttribute("data-ground", "map");
+  await expect(root).toHaveAttribute("data-ground", "seafloor");
+  await expect.poll(() => asked.dem).toBeGreaterThan(0);
+  await island.getByRole("button", { name: "Kartenebene wählen" }).click();
+  await expect(field.getByRole("checkbox", { name: "Wassertiefen" })).not.toBeChecked();
+  await island.getByRole("button", { name: "Kartenebene wählen" }).click();
   await choose("Satellit");
   await expect(root).toHaveAttribute("data-ground", "satellite");
 
@@ -880,7 +884,7 @@ test("Spot-Karte schaltet zwischen Karte und Luftbild, beide auch als Globus", a
   await page.waitForTimeout(800);
   expect(Number(await root.getAttribute("data-current-zoom"))).toBeCloseTo(zoomBefore, 1);
   await choose("Karte");
-  await expect(root).toHaveAttribute("data-ground", "map");
+  await expect(root).toHaveAttribute("data-ground", "seafloor");
   await expect(root).toHaveAttribute("data-globe", "true");
   await globe();
   await expect(root).toHaveAttribute("data-globe", "false");
@@ -1659,4 +1663,55 @@ test("Ein Schalter, der in den Link schreibt, lässt die Seite an ihrer Stelle",
   // Only the query changed: no jump to the top.
   await page.waitForTimeout(400);
   expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(300);
+});
+
+test("Modellspanne nennt die Modelle, lässt sie wählen und bleibt neben dem Tag", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await mockApi(page);
+  // Per-model wind (2026-12-28): three models around the mock wind.
+  const withModels = {
+    ...forecast,
+    days: forecast.days.map((day) => ({
+      ...day,
+      hours: day.hours.map((hour) => {
+        const models = { icon_d2: hour.wind + 3, ecmwf_ifs: hour.wind, ncep_gfs_global: Math.max(0, hour.wind - 4) };
+        return { ...hour, wind_models: models, wind_spread: { low: models.ncep_gfs_global, median: hour.wind, high: models.icon_d2, n: 3 } };
+      }),
+    })),
+  };
+  await page.route("**/spots/test/forecast?*", (route) => route.fulfill({ json: withModels }));
+  await page.goto("/spot/test/daten");
+
+  const spread = page.getByRole("region", { name: "Modellspanne" });
+  await spread.scrollIntoViewIfNeeded();
+  await expect(spread.getByText("Uhr", { exact: false })).toHaveCount(0);
+  await expect(spread.getByRole("listitem")).toHaveCount(3);
+  await expect(spread.getByRole("listitem").first()).toContainText("ICON-D2");
+
+  // The divider under the header meets the line under the big number, and
+  // the column ends with the day beside it instead of lengthening the page.
+  const geometry = await page.evaluate(() => {
+    const day = document.querySelector('section[aria-label="Tagesübersicht"]');
+    const left = day?.firstElementChild as HTMLElement | null;
+    const leftLine = left?.querySelector(".border-t.border-line") as HTMLElement | null;
+    const side = document.querySelector('section[aria-label="Modellspanne"]') as HTMLElement | null;
+    const sideLine = side?.querySelector(".border-t.border-line") as HTMLElement | null;
+    const box = (el: Element | null | undefined) => el?.getBoundingClientRect() ?? null;
+    return { leftLine: box(leftLine), sideLine: box(sideLine), left: box(left), side: box(side), aside: box(side?.parentElement) };
+  });
+  expect(geometry.leftLine && geometry.sideLine).toBeTruthy();
+  expect(Math.abs(geometry.leftLine!.top - geometry.sideLine!.top)).toBeLessThanOrEqual(1);
+  expect(geometry.side!.bottom).toBeLessThanOrEqual(geometry.left!.bottom + 1);
+  expect(geometry.side!.width).toBeGreaterThanOrEqual(geometry.aside!.width - 1);
+
+  // Picking: take one model out, the list and the count follow.
+  await spread.getByRole("button", { name: /Modelle/ }).click();
+  const panel = page.getByRole("dialog", { name: "Wettermodelle wählen" });
+  await expect(panel.getByRole("checkbox")).toHaveCount(3);
+  await panel.getByRole("checkbox", { name: /GFS/ }).uncheck();
+  await expect(spread.getByRole("button", { name: /Modelle/ })).toContainText("2 von 3");
+  await expect(spread.getByRole("listitem")).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await page.screenshot({ path: "test-results/model-spread-desktop.png", clip: { x: 0, y: Math.max(0, geometry.left!.top - 40), width: 1440, height: geometry.left!.height + 80 } });
 });

@@ -150,12 +150,12 @@ function focalPosition(focal?: { x: number; y: number } | null): string {
  *  under the photo. `.landing-hero` in index.css carries the same expression
  *  (a test keeps the two identical). */
 export const LANDING_HERO_MOBILE_HEIGHT =
-  "max(360px,calc(100svh - 80px - (100vw - 48px) / 2 * 0.5625 - 76px - 16px))";
+  "max(360px,calc(100svh - 60px - (100vw - 48px) / 2 * 0.5625 - 76px - 4px))";
 
 /** The desktop (≥1024px) hero height; `.landing-hero` in index.css carries
  *  the same expression (a test keeps the two identical). */
 export const LANDING_HERO_DESKTOP_HEIGHT =
-  "max(360px,calc(100svh - 88px - (min(100vw,1570px) - 208px) / 5 * 0.5625 - 76px - 24px))";
+  "max(360px,calc(100svh - 64px - (min(100vw,1570px) - 192px) / 5 * 0.5625 - 76px - 16px))";
 
 /**
  * Paint the chosen photo before the app bundle has loaded. It mirrors the

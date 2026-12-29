@@ -130,6 +130,21 @@ describe("FieldSource", () => {
     expect(fetch).toHaveBeenCalledTimes(9);
   });
 
+  it("asks for no tile beyond a coverage that ends on a tile border", async () => {
+    vi.stubGlobal("window", { location: { origin: "http://localhost" } });
+    vi.stubGlobal("fetch", vi.fn(() => Promise.resolve(new Response(new Uint8Array([1]), { status: 200 }))));
+    const source = new FieldSource({
+      ...manifest,
+      coverage: { west: -23.5, south: 29.5, east: 45, north: 70.5 },
+      field_template: "/fields/{valid_time}/{z}/{x}/{y}.swf2.gz",
+    });
+    // East of the coverage: at z4 tile x = 10 starts at exactly 45°.
+    const bounds = { getWest: () => 40, getEast: () => 60, getSouth: () => 50, getNorth: () => 52 } as Parameters<FieldSource["loadViewport"]>[0];
+    await source.loadViewport(bounds, 4, "2026-10-03T12:00:00Z", undefined, 1);
+    const xs = vi.mocked(fetch).mock.calls.map(([url]) => Number(String(url).split("/").slice(-2)[0]));
+    expect(Math.max(...xs)).toBe(9);
+  });
+
   it("bounds blended buffers and removes them with decoded tile eviction", () => {
     const source = new FieldSource(manifest);
     const internals = source as unknown as {

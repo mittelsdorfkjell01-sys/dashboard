@@ -603,10 +603,9 @@ function SpotSearch({
                 className={`flex min-h-11 w-full items-center gap-3 rounded-search px-4 py-1 text-left transition-colors hover:bg-tile sm:min-h-9 ${active === shown.length ? "bg-tile" : ""}`}
               >
                 <span className="grid w-4 shrink-0 place-items-center text-ink-soft"><SearchIcon className="text-caption" /></span>
-                <span className="min-w-0 flex-1 truncate text-ui text-ink">
-                  {t("search.panel.searchFree", { q })}
-                  <span className="text-muted"> · {t("search.panel.searchFreeSub")}</span>
-                </span>
+                {/* One line (2026-12-28): what the free search finds, without
+                    repeating the typed words in front. */}
+                <span className="min-w-0 flex-1 truncate text-ui text-ink">{t("search.panel.searchFree")}</span>
               </button>
             </li>
           )}

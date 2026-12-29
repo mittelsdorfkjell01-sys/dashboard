@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { releaseStyleTextures } from "../lib/styleRelease";
 import { flushSync } from "react-dom";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
@@ -22,22 +23,21 @@ import { POI_LOAD_ZOOM } from "./locator/poiMeta";
 import { poiElement } from "./locator/poiElement";
 import { layoutPois, type Box } from "./locator/poiLayout";
 import { createPoiFocus } from "./locator/poiFocus";
-import { zoomStraight } from "../lib/straightZoom";
+import { cameraEase, straightZoomDuration, zoomStraight } from "../lib/straightZoom";
 import { swapGround } from "../lib/groundSwap";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
-import { groundPrefix, setGround, skyFor, standardStyle, terrainSourceFor, type MapGround, type MapView } from "./locator/standardStyle";
-import { attachHouses } from "../lib/buildings/houses3d";
-import { isSoftwareRendered, MAX_PITCH, syncTerrain, terrainExaggeration, tiltWithMiddleButton } from "../public-map/mapStyle";
-import { withGround } from "../lib/mapLook";
+import { groundPrefix, setGround, skyFor, groundsStyle, terrainSourceFor, type MapGround, type MapView } from "../lib/mapCore";
+import type { Houses3D } from "../lib/buildings/houses3d";
+import { attachHousesLazy } from "../lib/buildings/lazyHouses";
+import { isLightTier, isSoftwareRendered, MAX_PITCH, syncTerrain, terrainExaggeration } from "../public-map/mapStyle";
+import { installMouseCamera } from "../public-map/mouseCamera";
 import { hasSeafloor } from "../lib/mapTileSources";
 import { t } from "i18next";
 import { attachPinchZoom } from "../lib/mapPinchZoom";
-import { setMapTheme, useMapTheme } from "../lib/mapTheme";
-import { ALL_LEVELS, warmCoarserTiles } from "../public-map/tileWarmup";
+import { warmCoarserTiles } from "../public-map/tileWarmup";
 import { allowsPrefetch } from "../lib/mapPrefetch";
-import { FLOOR_DEPTH, FLOOR_OVERVIEW } from "../lib/mapFloor";
 import MapIsland, { IslandButton, IslandSwitch, LocateGlyph, RouteGlyph } from "./map/MapIsland";
 
 /** Exactly where parking, cafés, restaurants, campsites and surf schools
@@ -49,15 +49,13 @@ const INITIAL_ZOOM = POI_LOAD_ZOOM;
 const MAX_ZOOM = 18.5;
 const ZOOM_STEP = 0.75;
 
-/** The ground menu, as on /map: Gelände, Karte or Satellit (2026-12-25),
- *  plus the globe and the dark map under Ebenen. */
+/** The ground menu, as on /map: Satellit or Meeresboden (2026-12-28; before
+ *  Gelände, Karte or Satellit and Meeresboden as a switch under Ebenen),
+ *  plus the globe under Ebenen. */
 const GROUNDS: { id: MapGround; label: () => string }[] = [
-  { id: "terrain", label: () => t("locator.ground.terrain") },
-  { id: "map", label: () => t("locator.ground.map") },
   { id: "satellite", label: () => t("locator.ground.satellite") },
+  { id: "seafloor", label: () => t("map.mapGround") },
 ];
-// Meeresboden (2026-12-26) is a switch under Ebenen here, not a fourth
-// segment: on a phone four segments pushed the island's buttons off screen.
 const GLOBE_ZOOM = 1.6;
 /** How close a tap on the spot flies in. */
 const SPOT_TAP_ZOOM = 15;
@@ -126,19 +124,13 @@ export default function LocatorMap({
   const originsMixed = useSpotOriginsMixed();
   const units = useOptionalUnits();
   // Luftbild first (2026-12-12): the rider sees the beach, the car park and
-  // the water as they are; Karte stays one tap away in the layer menu.
+  // the water as they are.
   const [view, setView] = useState<MapView>({ ground: "satellite", globe: false, depths: false });
   const viewRef = useRef<MapView>(view);
   const terrainRef = useRef<(() => void) | null>(null);
-  const housesRef = useRef<ReturnType<typeof attachHouses> | null>(null);
-  /** The ground Meeresboden returns to when switched off. */
-  const landGroundRef = useRef<MapGround>(view.ground);
-  if (view.ground !== "seafloor") landGroundRef.current = view.ground;
+  const housesRef = useRef<Houses3D | null>(null);
   /** The depth layers have data at this spot (Europe only, 2026-12-26). */
   const seafloorHere = hasSeafloor(lng, lat);
-  // The map's own light or dark (2026-12-25): light unless "Karte dunkel".
-  const theme = useMapTheme();
-  const themeRef = useRef(theme);
   const [layersOpen, setLayersOpen] = useState(false);
   const { location, save: saveLocation, syncError } = useMapLocation();
 
@@ -303,13 +295,6 @@ export default function LocatorMap({
   }, [lat, lng]);
 
   // --- The map itself -------------------------------------------------------
-  // A theme switch restyles the ground; markers are DOM and stay put.
-  useEffect(() => {
-    if (themeRef.current === theme) return;
-    themeRef.current = theme;
-    mapRef.current?.setStyle(standardStyle(viewRef.current, theme), { diff: false });
-  }, [theme]);
-
   useEffect(() => {
     const container = containerRef.current;
     const root = rootRef.current;
@@ -318,7 +303,7 @@ export default function LocatorMap({
     try {
       map = new maplibregl.Map({
         container,
-        style: standardStyle(viewRef.current, themeRef.current),
+        style: groundsStyle(viewRef.current),
         center: [lng, lat],
         zoom: INITIAL_ZOOM,
         minZoom: 2,
@@ -340,24 +325,25 @@ export default function LocatorMap({
       return;
     }
     mapRef.current = map;
-    (map.dragRotate as unknown as { _mouseRotate?: { disable(): void } })._mouseRotate?.disable();
     map.keyboard.disableRotation();
     map.touchZoomRotate.disableRotation();
-    const stopMiddleTilt = tiltWithMiddleButton(map);
+    // Tilts with the mouse, never turns (mouseCamera.ts).
+    installMouseCamera(map, { turn: false });
     // Tilted, the ground stands on its heights (the seafloor's, 2×, on Meeresboden).
     const keepTerrain = () => syncTerrain(map, map.getPitch() > 0.5, isSoftwareRendered(map), terrainExaggeration(viewRef.current.ground), terrainSourceFor(viewRef.current.ground));
     map.on("style.load", keepTerrain);
     map.on("pitchend", keepTerrain);
     map.on("pitch", () => { if (map.getPitch() > 0.5 && !map.getTerrain()) keepTerrain(); });
     terrainRef.current = keepTerrain;
-    map.once("remove", stopMiddleTilt);
     setInteractive(map, false);
     // Satellit zooms only as deep as Esri has pictures at the spot.
     const imageryZoom = followImageryZoom(map, { maxZoom: MAX_ZOOM, active: () => viewRef.current.ground === "satellite" });
     imageryZoomRef.current = imageryZoom;
-    // 3D houses in Gelände and Meeresboden from zoom 15 (2026-12-27, docs/buildings-3d.md).
-    const houses = attachHouses(map, {
-      wanted: () => !viewRef.current.globe && (viewRef.current.ground === "terrain" || viewRef.current.ground === "seafloor"),
+    // 3D houses on Meeresboden from zoom 15 (2026-12-27, docs/buildings-3d.md;
+    // Gelände, the other ground with them, is gone since 2026-12-28).
+    const houses = attachHousesLazy(map, {
+      // Not without a GPU (light tier, option 7).
+      wanted: () => !isLightTier(map) && !viewRef.current.globe && viewRef.current.ground === "seafloor",
       flatLayer: () => `${groundPrefix(viewRef.current.ground)}:building`,
       beforeLayer: () => `${groundPrefix(viewRef.current.ground)}:boundary`,
     });
@@ -449,16 +435,11 @@ export default function LocatorMap({
     resizeObserver.observe(container);
     map.once("load", () => setReady(true));
     // Coarser tiles are fetched ahead while the map idles, so zooming out
-    // finds the relief already there (2026-12-21); sea and deep water come
-    // with the floor (lib/mapFloor.ts). Only once the map is in use — tapped
-    // or full-screen — not on every spot visit, where most never zoom.
+    // finds them already there (2026-12-21). Only once the map is in use —
+    // tapped or full-screen — not on every spot visit, where most never zoom.
     const reach = (levels: number) => () => (engagedRef.current ? levels : 0);
     const stopWarming = warmCoarserTiles(map, [
-      { id: "relief", levels: reach(ALL_LEVELS), budget: 300 },
       { id: "base", levels: reach(4), budget: 80 },
-      { id: "depth", levels: reach(4), budget: 80 },
-      { id: FLOOR_DEPTH, levels: reach(ALL_LEVELS), budget: 100 },
-      { id: FLOOR_OVERVIEW, levels: reach(ALL_LEVELS), budget: 100 },
       { id: "imagery", levels: reach(3) },
     ], allowsPrefetch);
 
@@ -593,9 +574,12 @@ export default function LocatorMap({
     const map = mapRef.current;
     if (!map) return;
     const bounds = new maplibregl.LngLatBounds([lng, lat], [lng, lat]).extend([point[1], point[0]]);
-    requestAnimationFrame(() => map.fitBounds(bounds, {
-      padding: sheetPadding(), maxZoom: 15, duration: reducedMotion() ? 0 : 600,
-    }));
+    // The same calm ease and duration formula as every other flight (option 35).
+    requestAnimationFrame(() => {
+      const padding = sheetPadding();
+      const zoom = map.cameraForBounds(bounds, { padding, maxZoom: 15 })?.zoom ?? map.getZoom();
+      map.fitBounds(bounds, { padding, maxZoom: 15, duration: reducedMotion() ? 0 : straightZoomDuration(map.getZoom(), zoom), easing: cameraEase });
+    });
   }, [lat, lng, sheetPadding]);
 
   // Since 2026-12-20 the card opens full-screen on every screen (Morph, user
@@ -654,10 +638,11 @@ export default function LocatorMap({
     setTilesIncomplete(false);
     tileErrorRef.current = false;
     // A fresh style re-requests every tile; markers are DOM and stay put.
-    map.setStyle(standardStyle(viewRef.current, themeRef.current), { diff: false });
+    releaseStyleTextures(map);
+    map.setStyle(groundsStyle(viewRef.current), { diff: false });
   }, []);
 
-  // Karte or Luftbild, flat or as a globe, at the same zoom.
+  // Satellit or Meeresboden, flat or as a globe, at the same zoom.
   const chooseView = useCallback((next: MapView) => {
     const map = mapRef.current;
     const previous = viewRef.current;
@@ -666,7 +651,7 @@ export default function LocatorMap({
     setView(next);
     // A flip of layer visibility and projection: no new style, no reloaded
     // tiles, the camera stays where it is (2026-12-12).
-    // Karte ↔ Luftbild: the old ground stays as a still until the new one's
+    // Satellit ↔ Meeresboden: the old ground stays as a still until the new one's
     // tiles are in, then it wipes up over it from the bottom (2026-12-27).
     // The Wassertiefen switch alone flips at once.
     if (next.ground !== previous.ground || next.depths !== previous.depths) {
@@ -682,14 +667,14 @@ export default function LocatorMap({
     }
     if (next.globe === previous.globe) {
       // The globe's rim follows the ground (dark around Satellit).
-      if (next.globe) map.setSky(skyFor(next, themeRef.current));
+      if (next.globe) map.setSky(skyFor(next));
       return;
     }
     // The zoom stays as it is (2026-12-27, as on /map); before, the globe
     // flew out to the whole earth and back to the spot.
     map.setProjection({ type: next.globe ? "globe" : "mercator" });
     housesRef.current?.refresh();
-    map.setSky(skyFor(next, themeRef.current));
+    map.setSky(skyFor(next));
     map.setMinZoom(next.globe ? GLOBE_ZOOM - 0.6 : 2);
   }, []);
 
@@ -780,15 +765,14 @@ export default function LocatorMap({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      if (layersOpen) setLayersOpen(false);
-      else if (picking) setPicking(false);
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (picking) setPicking(false);
       else if (sheet) closeSheet();
       else if (fullscreen) closeFullscreen();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [closeFullscreen, closeSheet, fullscreen, layersOpen, picking, sheet]);
+  }, [closeFullscreen, closeSheet, fullscreen, picking, sheet]);
 
   useEffect(() => {
     if (!fullscreen) return;
@@ -857,7 +841,6 @@ export default function LocatorMap({
         data-map-active={active ? "true" : "false"}
         data-fullscreen={fullscreen ? "true" : "false"}
         data-ground={view.ground}
-        data-map-theme={theme}
         data-globe={view.globe ? "true" : "false"}
         data-pois={poisShown ? undefined : "off"}
         data-island-frame
@@ -931,8 +914,8 @@ export default function LocatorMap({
               toggle={{
                 label: t("locator.layer"),
                 value: view.ground,
-                options: GROUNDS.map((option) => ({ id: option.id, label: option.label() })),
-                onChange: (ground) => { if (ground !== view.ground) chooseView(withGround(view, ground)); },
+                options: GROUNDS.map((option) => ({ id: option.id, label: option.label(), ...(option.id === "seafloor" ? { disabled: !seafloorHere, title: t("map.europeOnly") } : {}) })),
+                onChange: (ground) => { if (ground !== view.ground) chooseView({ ...view, ground }); },
               }}
               zoom={{ onIn: () => requestZoom(ZOOM_STEP), onOut: () => requestZoom(-ZOOM_STEP), inLabel: t("locator.zoomIn"), outLabel: t("locator.zoomOut") }}
               actions={(
@@ -959,13 +942,8 @@ export default function LocatorMap({
                 onOpenChange: setLayersOpen,
                 content: (
                   <>
-                    <IslandSwitch
-                      id="swd-locator-seafloor" label={t("map.seafloor")} checked={view.ground === "seafloor"} disabled={!seafloorHere} title={t("map.europeOnly")}
-                      onChange={(on) => chooseView(on ? withGround(view, "seafloor") : { ...view, ground: landGroundRef.current })}
-                    />
                     <IslandSwitch id="swd-locator-depths" label={t("map.depths")} checked={view.depths} disabled={!seafloorHere} title={t("map.europeOnly")} onChange={(on) => chooseView({ ...view, depths: on })} />
                     <IslandSwitch id="swd-locator-globe" label={t("locator.globe")} checked={view.globe} onChange={(on) => chooseView({ ...view, globe: on })} />
-                    <IslandSwitch id="swd-locator-dark" label={t("map.darkMap")} checked={theme === "dark"} onChange={(on) => setMapTheme(on ? "dark" : "light")} />
                     <IslandSwitch id="swd-locator-pois" label={t("locator.nearbyPlaces")} checked={poisShown} onChange={setPoisShown} />
                   </>
                 ),
@@ -1014,7 +992,8 @@ export default function LocatorMap({
         {!sheet && !picking && (
           <LeafletAttributionDisclosure
             source={view.ground === "satellite" ? "esri" : "openfreemap"}
-            heights={view.ground === "terrain"}
+            // Meeresboden's land and the depths' coast come from Mapterhorn's heights.
+            heights={view.ground === "seafloor" || view.depths}
             bathymetry={view.depths || view.ground === "seafloor"}
             className={fullscreen ? "!bottom-auto top-[calc(0.75rem+env(safe-area-inset-top,0px))]" : ""}
           />

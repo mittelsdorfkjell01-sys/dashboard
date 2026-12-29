@@ -169,13 +169,13 @@ html { color-scheme: light dark; scrollbar-gutter: stable; transition: backgroun
 html[data-theme="dark"] { color-scheme: dark; }
 html[data-fullscreen-map] { overflow: hidden; scrollbar-gutter: auto; }
 
-/* The rose on its map (2026-12-20, map theme since 2026-12-25): the map
-   under the rose is light unless "Karte dunkel" is on, whatever the site
-   theme, so the rose, its labels and the tile's name, arrow and chevrons
-   take their inks from the MAP (`.swd-rose-frame`). The legend under the map
-   takes only the bar colours, so its swatches match the bars. Each bar ends
-   in a darker rim (`--sw-rose-*-rim`). */
-.swd-rose-map[data-map-theme="light"] {
+/* The rose on its map (2026-12-20): the map under the rose is always the
+   light drawn map (since 2026-12-28; 2026-12-25 to 12-27 it could be dark),
+   whatever the site theme, so the rose, its labels and the tile's name,
+   arrow and chevrons take their inks from the MAP (`.swd-rose-frame`). The
+   legend under the map takes only the bar colours, so its swatches match the
+   bars. Each bar ends in a darker rim (`--sw-rose-*-rim`). */
+.swd-rose-map {
   --sw-rose-wind: #8FA6B8;
   --sw-rose-gust: #CBD6DF;
   --sw-rose-wave: #2F475A;
@@ -183,27 +183,12 @@ html[data-fullscreen-map] { overflow: hidden; scrollbar-gutter: auto; }
   --sw-rose-gust-rim: #7F97AA;
   --sw-rose-wave-rim: #1F3343;
 }
-.swd-rose-map[data-map-theme="dark"] {
-  --sw-rose-wind: #C3D0DB;
-  --sw-rose-gust: #E3EAF0;
-  --sw-rose-wave: #F0F3F6;
-  --sw-rose-wind-rim: #8DA3B6;
-  --sw-rose-gust-rim: #AEBFCD;
-  --sw-rose-wave-rim: #FFFFFF;
-}
-.swd-rose-frame[data-map-theme="light"] {
+.swd-rose-map.swd-rose-frame {
   --sw-ink: #241C17;
   --sw-ink-soft: #3D332C;
   --sw-page: #F8F6F2;
   --sw-rose-ring: rgba(47, 71, 90, 0.4);
   --sw-rose-label: #241C17;
-}
-.swd-rose-frame[data-map-theme="dark"] {
-  --sw-ink: #F0F3F6;
-  --sw-ink-soft: #C6CDD5;
-  --sw-page: #4A525D;
-  --sw-rose-ring: rgba(240, 243, 246, 0.4);
-  --sw-rose-label: #F0F3F6;
 }
 
 /* The page scrolls only vertically. Any stray element wider than the viewport
@@ -375,7 +360,14 @@ html { -webkit-tap-highlight-color: transparent; }
      (`.back-glyph-disc`) and a drop shadow over photos; changed on the user's
      choice of variant B ("Scheibe") so back and close read as one control.
        .back-glyph            ink on `--sw-disc` (flips with the theme)
-       .back-glyph-on-photo   white on a translucent dark disc, over photos */
+       .back-glyph-on-photo   white on a translucent dark disc, over photos
+     2026-12-28 ("Hohe Kapsel", variant 2 of 5): the disc is an upright
+     capsule, 34 x 52px, centred on the 44px target (it reaches 4px past the
+     target above and below). With a mouse only the glyph stands at rest; the
+     capsule grows in out of the glyph as the pointer comes within 72px of
+     the control's centre (`--near`, 0..1, written by lib/backGlyphNear) and
+     is whole on hover or keyboard focus. On touch, with no hover to come, the
+     capsule always stands, so the glyph stays legible over text and photos. */
   .back-glyph {
     display: inline-grid;
     place-items: center;
@@ -393,7 +385,11 @@ html { -webkit-tap-highlight-color: transparent; }
   .back-glyph::before {
     content: "";
     position: absolute;
-    inset: 0.25rem;
+    left: 50%;
+    top: 50%;
+    width: 2.125rem;
+    height: 3.25rem;
+    margin: -1.625rem 0 0 -1.0625rem;
     z-index: -1;
     border-radius: 9999px;
     background: var(--sw-disc);
@@ -401,9 +397,20 @@ html { -webkit-tap-highlight-color: transparent; }
   .back-glyph > svg {
     width: 1.25rem;
     height: 1.25rem;
-    transition: opacity var(--sw-dur-fast) var(--sw-ease);
   }
-  .back-glyph:hover > svg { opacity: 0.7; }
+  @media (hover: hover) and (pointer: fine) {
+    .back-glyph::before {
+      opacity: var(--near, 0);
+      transform: scale(calc(0.6 + 0.4 * var(--near, 0)));
+      transition: opacity 90ms linear, transform 90ms linear;
+    }
+    .back-glyph:hover::before,
+    .back-glyph:focus-visible::before {
+      opacity: 1;
+      transform: none;
+    }
+    .back-glyph:disabled::before { opacity: 0; }
+  }
   .back-glyph-on-photo { color: #fff; }
   .back-glyph-on-photo::before { background: rgba(14, 17, 20, 0.48); }
   .back-glyph-on-photo:focus-visible { outline-color: #fff; }
@@ -652,23 +659,25 @@ html { -webkit-tap-highlight-color: transparent; }
   .hero-reel-gradient {
     background-image: linear-gradient(to bottom, #2A2420 0%, #241C17 50%, #161210 100%);
   }
-  /* Landing hero height (2026-12-24). Phones and desktops stop short of the
-     full screen by exactly the first tile row below the photo: the sheet's
-     lip (-20px) + its top padding (40) + the heading row (44 + 24 gap) = 88,
+  /* Landing hero height (2026-12-24, tightened 2026-12-28). Phones and
+     desktops stop short of the full screen by exactly the first tile row
+     below the photo, which sits right under the controls: the sheet's lip
+     (-20px) + its top padding (24) + the heading row (44 + 16 gap) = 64,
      then one tile (its image, plus its three text lines = 76) and a margin.
-     Phones (2026-12-26): one row of the 2-column 16:9 grid (two columns in
-     a 16px gutter) under a 16px heading gap, so 80 above; never lower than
-     360px. Desktop: five 16:9 columns of the page width less padding and
-     gaps, never lower than 360px. Tablets keep the full screen. The same
+     Phones: one row of the 2-column 16:9 grid (two columns in a 16px
+     gutter) under a 12px heading gap, so 60 above and a small margin, the
+     row ending just above the browser's bottom bar (svh); never lower than
+     360px. Desktop: five 16:9 columns of the page width less padding (2×32)
+     and gaps (4×32), never lower than 360px. Tablets keep the full screen. The same
      expressions are LANDING_HERO_MOBILE_HEIGHT / LANDING_HERO_DESKTOP_HEIGHT
      (lib/landingHeroSeed.ts), which size the pre-React boot photo; a test
      keeps them identical. */
-  .landing-hero { min-height: max(360px,calc(100svh - 80px - (100vw - 48px) / 2 * 0.5625 - 76px - 16px)); }
+  .landing-hero { min-height: max(360px,calc(100svh - 60px - (100vw - 48px) / 2 * 0.5625 - 76px - 4px)); }
   @media (min-width: 640px) {
     .landing-hero { min-height: 100svh; }
   }
   @media (min-width: 1024px) {
-    .landing-hero { min-height: max(360px,calc(100svh - 88px - (min(100vw,1570px) - 208px) / 5 * 0.5625 - 76px - 24px)); }
+    .landing-hero { min-height: max(360px,calc(100svh - 64px - (min(100vw,1570px) - 192px) / 5 * 0.5625 - 76px - 16px)); }
   }
   /* White fade across the top of the hero, under the header bar (restored
      2026-12-06 after its removal on 2026-12-05). The landing header's ink is

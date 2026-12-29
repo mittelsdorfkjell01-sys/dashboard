@@ -21,5 +21,5 @@ test("map tiles are kept between visits, other requests are not", async ({ page,
   }), { timeout: 30_000 }).toEqual(expect.arrayContaining([expect.stringMatching(/^https:\/\/tiles\.openfreemap\.org\/.+\.pbf$/)]));
   const urls = await page.evaluate(async () => (await (await caches.open("swd-tiles-v1")).keys()).map((request) => request.url));
   // Tiles, and the maps' own floor (/map-floor/, versioned by folder).
-  expect(urls.every((url) => /^https:\/\/(tiles\.openfreemap\.org|tiles\.mapterhorn\.com|s3\.amazonaws\.com\/elevation-tiles-prod\/terrarium)\//.test(url) || new URL(url).pathname.startsWith("/map-floor/"))).toBe(true);
+  expect(urls.every((url) => /^https:\/\/(tiles\.openfreemap\.org|tiles\.mapterhorn\.com)\//.test(url) || new URL(url).pathname.startsWith("/map-floor/"))).toBe(true);
 });

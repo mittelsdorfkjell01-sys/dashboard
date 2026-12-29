@@ -747,6 +747,17 @@ def wave_field_sample(
         raise HTTPException(status_code=503, detail="Published wave field is unhealthy.") from exc
 
 
+def field_has_ended(valid_times: list[datetime], now: datetime | None = None) -> bool:
+    """True when the field's last hour lies more than an hour in the past."""
+    if not valid_times:
+        return True
+    now = now or datetime.now(timezone.utc)
+    last = valid_times[-1]
+    if last.tzinfo is None:
+        last = last.replace(tzinfo=timezone.utc)
+    return last < now - timedelta(hours=1)
+
+
 @router.get("/waves/sample/series")
 def wave_field_sample_series(
     request: Request,
@@ -790,7 +801,10 @@ def wave_field_sample_series(
         )
         try:
             active = load_active_manifest(db, storage=storage, scope_key=scope_key)
-            if active is None:
+            if active is None or field_has_ended(active.manifest.valid_times):
+                # An ended field (2026-12-28: the wave run of 19 Nov, a month
+                # old) has no hour worth showing; sampling it anyway took 15 s
+                # of function time per tap and held the point forecast back.
                 continue
             model_samples = sample_active_field_series(
                 db,

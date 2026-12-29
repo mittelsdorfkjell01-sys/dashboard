@@ -95,7 +95,7 @@ export function useFieldManifest(
         setState((current) => ({
           status: offline ? "offline" : unavailable ? "unavailable" : "error",
           message: offline
-            ? "Du bist offline. Bereits geladene Kartendaten bleiben sichtbar."
+            ? t("map.offlineNote")
             : unavailable
               ? t("map.fieldPreparing")
               : t("map.fieldFailed", { field: product === "waves" ? t("map.waveField") : t("map.windField") }),

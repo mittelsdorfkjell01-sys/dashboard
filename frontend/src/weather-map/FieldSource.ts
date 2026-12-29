@@ -1,7 +1,9 @@
+import { fetchTile } from "../lib/tileFetch";
 import type { LngLatBounds } from "maplibre-gl";
 import type { FieldManifest } from "./contracts";
 import { resolveFieldAssetUrl } from "./api";
-import { decodeFieldSeries, decodeFieldTile, type DecodedFieldTile } from "./fieldTile";
+import { decodeFieldSeries, type DecodedFieldTile } from "./fieldTile";
+import { decodeFieldTileOffThread } from "./fieldDecode";
 import { t } from "i18next";
 
 const MAX_CACHE_TILES = 320;
@@ -21,6 +23,13 @@ function tileY(latitude: number, zoom: number): number {
   const value = (1 - Math.asinh(Math.tan((clamped * Math.PI) / 180)) / Math.PI) / 2;
   return Math.max(0, Math.min(2 ** zoom - 1, Math.floor(value * 2 ** zoom)));
 }
+
+/** Coverage east and south are edges, not cells: a coverage that ends exactly
+ *  on a tile border (the simulated field, east 45°, z4) holds nothing in the
+ *  tile beyond it, which only answers 404. */
+const EDGE = 1e-9;
+const lastTileX = (east: number, zoom: number) => tileX(east - EDGE, zoom);
+const lastTileY = (south: number, zoom: number) => tileY(south + EDGE, zoom);
 
 function validTimeKey(value: string): string {
   const date = new Date(value);
@@ -43,6 +52,14 @@ function blendInto(out: DecodedFieldTile, lower: DecodedFieldTile, upper: Decode
     }
   }
   return out;
+}
+
+/** Bilinear value of four cells, or undefined if the array is missing or a cell is not finite. */
+function bilinear(array: Float32Array | undefined, i00: number, i10: number, i01: number, i11: number, dx: number, dy: number): number | undefined {
+  if (!array) return undefined;
+  const a = array[i00], b = array[i10], c = array[i01], d = array[i11];
+  if (!Number.isFinite(a) || !Number.isFinite(b) || !Number.isFinite(c) || !Number.isFinite(d)) return undefined;
+  return (a * (1 - dx) + b * dx) * (1 - dy) + (c * (1 - dx) + d * dx) * dy;
 }
 
 export class FieldSource {
@@ -148,12 +165,13 @@ export class FieldSource {
       && (existing.signal === signal || existing.signal === undefined)
     ) return existing.promise;
     const token = Symbol(key);
-    const promise = fetch(this.url(validAt, z, x, y), { signal })
+    // Network failures are tried again (lib/tileFetch, option 3); a missing tile is final.
+    const promise = fetchTile(this.url(validAt, z, x, y), { signal })
       .then((response) => {
-        if (!response.ok) throw new Error(t("map.tileUnavailable", { status: response.status }));
+        if (!response) throw new Error(t("map.tileUnavailable", { status: 404 }));
         return response.arrayBuffer();
       })
-      .then((payload) => decodeFieldTile(key, payload))
+      .then((payload) => decodeFieldTileOffThread(key, payload))
       .then((tile) => {
         this.rememberDecoded(key, tile);
         return tile;
@@ -221,9 +239,9 @@ export class FieldSource {
     const north = Math.min(this.manifest.coverage.north, bounds.getNorth());
     if (west >= east || south >= north) return true;
     const xStart = Math.max(tileX(this.manifest.coverage.west, z), tileX(west, z) - bufferTiles);
-    const xEnd = Math.min(tileX(this.manifest.coverage.east, z), tileX(east, z) + bufferTiles);
+    const xEnd = Math.min(lastTileX(this.manifest.coverage.east, z), lastTileX(east, z) + bufferTiles);
     const yStart = Math.max(tileY(this.manifest.coverage.north, z), tileY(north, z) - bufferTiles);
-    const yEnd = Math.min(tileY(this.manifest.coverage.south, z), tileY(south, z) + bufferTiles);
+    const yEnd = Math.min(lastTileY(this.manifest.coverage.south, z), lastTileY(south, z) + bufferTiles);
     for (const time of needed) {
       for (let y = yStart; y <= yEnd; y += 1) {
         for (let x = xStart; x <= xEnd; x += 1) {
@@ -252,9 +270,9 @@ export class FieldSource {
     const north = Math.min(this.manifest.coverage.north, bounds.getNorth());
     if (west >= east || south >= north) return [];
     const xStart = Math.max(tileX(this.manifest.coverage.west, z), tileX(west, z) - bufferTiles);
-    const xEnd = Math.min(tileX(this.manifest.coverage.east, z), tileX(east, z) + bufferTiles);
+    const xEnd = Math.min(lastTileX(this.manifest.coverage.east, z), lastTileX(east, z) + bufferTiles);
     const yStart = Math.max(tileY(this.manifest.coverage.north, z), tileY(north, z) - bufferTiles);
-    const yEnd = Math.min(tileY(this.manifest.coverage.south, z), tileY(south, z) + bufferTiles);
+    const yEnd = Math.min(lastTileY(this.manifest.coverage.south, z), lastTileY(south, z) + bufferTiles);
     const tasks: Array<Promise<DecodedFieldTile>> = [];
     for (let y = yStart; y <= yEnd; y += 1) {
       for (let x = xStart; x <= xEnd; x += 1) {
@@ -264,30 +282,31 @@ export class FieldSource {
     return tasks;
   }
 
+  /** The field at the point, bilinear, from the first tile that holds it.
+   *  Hot: every wind streak asks this every frame, so the mercator position is
+   *  worked out once per call and nothing is allocated but the answer. */
   sample(tiles: DecodedFieldTile[], longitude: number, latitude: number): { u: number; v: number; gust?: number } | null {
+    const clamped = Math.max(-85.05112878, Math.min(85.05112878, latitude));
+    const mx = (longitude + 180) / 360;
+    const my = (1 - Math.asinh(Math.tan((clamped * Math.PI) / 180)) / Math.PI) / 2;
     for (const tile of tiles) {
-      const z = tile.header.z;
-      const worldX = ((longitude + 180) / 360) * 2 ** z;
-      const clamped = Math.max(-85.05112878, Math.min(85.05112878, latitude));
-      const worldY = ((1 - Math.asinh(Math.tan((clamped * Math.PI) / 180)) / Math.PI) / 2) * 2 ** z;
-      if (Math.floor(worldX) !== tile.header.x || Math.floor(worldY) !== tile.header.y) continue;
-      const overlap = tile.header.overlap ?? 0;
-      const inner = tile.header.width - overlap * 2;
-      const px = overlap + (worldX - tile.header.x) * inner - 0.5;
-      const py = overlap + (worldY - tile.header.y) * inner - 0.5;
+      const { header } = tile;
+      const n = 2 ** header.z;
+      const worldX = mx * n, worldY = my * n;
+      if (Math.floor(worldX) !== header.x || Math.floor(worldY) !== header.y) continue;
+      const overlap = header.overlap ?? 0;
+      const width = header.width;
+      const inner = width - overlap * 2;
+      const px = overlap + (worldX - header.x) * inner - 0.5;
+      const py = overlap + (worldY - header.y) * inner - 0.5;
       const x0 = Math.floor(px), y0 = Math.floor(py), x1 = x0 + 1, y1 = y0 + 1;
-      if (x0 < 0 || y0 < 0 || x1 >= tile.header.width || y1 >= tile.header.height) return null;
-      const interpolate = (array: Float32Array | undefined) => {
-        if (!array) return undefined;
-        const values = [array[y0 * tile.header.width + x0], array[y0 * tile.header.width + x1], array[y1 * tile.header.width + x0], array[y1 * tile.header.width + x1]];
-        if (values.some((value) => !Number.isFinite(value))) return undefined;
-        const dx = px - x0, dy = py - y0;
-        return (values[0] * (1 - dx) + values[1] * dx) * (1 - dy) + (values[2] * (1 - dx) + values[3] * dx) * dy;
-      };
-      const u = interpolate(tile.arrays.wind_u ?? tile.arrays.wave_u);
-      const v = interpolate(tile.arrays.wind_v ?? tile.arrays.wave_v);
+      if (x0 < 0 || y0 < 0 || x1 >= width || y1 >= header.height) return null;
+      const dx = px - x0, dy = py - y0;
+      const i00 = y0 * width + x0, i10 = y0 * width + x1, i01 = y1 * width + x0, i11 = y1 * width + x1;
+      const u = bilinear(tile.arrays.wind_u ?? tile.arrays.wave_u, i00, i10, i01, i11, dx, dy);
+      const v = bilinear(tile.arrays.wind_v ?? tile.arrays.wave_v, i00, i10, i01, i11, dx, dy);
       if (u === undefined || v === undefined) return null;
-      return { u, v, gust: interpolate(tile.arrays.wind_gust) };
+      return { u, v, gust: bilinear(tile.arrays.wind_gust, i00, i10, i01, i11, dx, dy) };
     }
     return null;
   }
@@ -309,7 +328,7 @@ export class FieldSource {
     const samples: Array<{ validAt: string; values: Record<string, number | undefined> }> = [];
     for (const entry of entries) {
       if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
-      const tile = await decodeFieldTile(`${entry.validTime}/${z}/${x}/${y}`, entry.payload);
+      const tile = await decodeFieldTileOffThread(`${entry.validTime}/${z}/${x}/${y}`, entry.payload);
       const values = this.sampleValues(tile, longitude, latitude);
       if (values) samples.push({ validAt: tile.header.valid_time, values });
     }

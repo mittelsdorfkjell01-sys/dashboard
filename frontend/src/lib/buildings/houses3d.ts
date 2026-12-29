@@ -5,7 +5,7 @@ import type { BuildingsRequest, BuildingsResponse } from "./buildings.worker";
 
 /**
  * 3D houses (user decision 2026-12-27, docs/buildings-3d.md): on /map and the
- * spot page, in the grounds that tilt (Gelände, Meeresboden), from zoom 15.
+ * spot page, on the ground that tilts (Meeresboden; Gelände until 2026-12-28), from zoom 15.
  * Flat roofs; the height from OpenStreetMap where tagged, else from the
  * density rule (heightRule.ts). The same houses are the particles' obstacles.
  *
@@ -23,6 +23,50 @@ const BASE_SOURCE = "base";
 /** Towards the horizon of a tilted view the houses stop this far from the centre (metres). */
 const MAX_REACH_M = 3000;
 const EMPTY: BuildingsResponse["geojson"] = { type: "FeatureCollection", features: [] };
+/** On a slope the roof stands at least this share of the house's height over its highest ground. */
+const UPHILL_SHARE = 0.8;
+/** Ground points asked per house (corners of a ring, evenly picked). */
+const SLOPE_SAMPLES = 8;
+
+/**
+ * The height a house needs on a slope (2026-12-28, "an Hängen wird immer der
+ * unterste Punkt genommen"). MapLibre stands every house on the terrain at
+ * its centre: the roof at centre + h, the walls down to 10 m below the
+ * centre. Uphill the roof then sank into the hill, so a long house across a
+ * slope showed as a wedge. Raised so the roof clears the highest ground under
+ * it by most of the house's height; downhill the walls already reach 10 m
+ * below the centre. `ground`: the terrain (as drawn, exaggerated) under the
+ * outline, `centre` at its centre. Building parts with their own base keep
+ * their height.
+ */
+export function roofOverSlope(height: number, base: number, centre: number, ground: readonly number[]): number {
+  if (base > 0 || !ground.length) return height;
+  const rise = Math.max(0, Math.max(...ground) - centre);
+  return Math.max(height, rise + UPHILL_SHARE * height);
+}
+
+/** The houses as drawn on the terrain now: heights raised on slopes; the same object when flat. */
+function onTerrain(map: MapLibreMap, houses: BuildingsResponse["geojson"]): BuildingsResponse["geojson"] {
+  if (!map.getTerrain() || !houses.features.length) return houses;
+  const features = houses.features.map((feature) => {
+    const ring = feature.geometry.coordinates[0];
+    const corners = ring.length - 1;
+    if (corners < 3) return feature;
+    let lng = 0, lat = 0;
+    for (let k = 0; k < corners; k += 1) { lng += ring[k][0]; lat += ring[k][1]; }
+    const centre = map.queryTerrainElevation([lng / corners, lat / corners]);
+    if (centre === null || centre === undefined) return feature;
+    const step = Math.max(1, Math.floor(corners / SLOPE_SAMPLES));
+    const ground: number[] = [];
+    for (let k = 0; k < corners; k += step) {
+      const at = map.queryTerrainElevation(ring[k] as [number, number]);
+      if (at !== null && at !== undefined) ground.push(at);
+    }
+    const h = roofOverSlope(feature.properties.h, feature.properties.b, centre, ground);
+    return h === feature.properties.h ? feature : { ...feature, properties: { ...feature.properties, h } };
+  });
+  return { type: "FeatureCollection", features };
+}
 
 export interface Houses3D {
   /** Call after the ground or the theme changed. */
@@ -49,14 +93,28 @@ export function attachHouses(map: MapLibreMap, options: HousesOptions): Houses3D
   let id = 0;
   let shownKey = "";
   let data: BuildingsResponse["geojson"] = EMPTY;
+  /** The worker's houses, before the slope fit (`data` is what is drawn). */
+  let flat: BuildingsResponse["geojson"] = EMPTY;
   let removed = false;
+  /** Refits the heights once the terrain under the houses has (more) detail. */
+  let fitTimer = 0;
+  const refit = () => {
+    if (fitTimer || removed || !flat.features.length) return;
+    fitTimer = window.setTimeout(() => {
+      fitTimer = 0;
+      if (removed || !options.wanted()) return;
+      data = onTerrain(map, flat);
+      push();
+    }, 300);
+  };
 
   const ensureWorker = () => {
     if (worker) return worker;
     worker = new Worker(new URL("./buildings.worker.ts", import.meta.url), { type: "module" });
     worker.onmessage = (event: MessageEvent<BuildingsResponse>) => {
       if (event.data.id !== id || removed) return;
-      data = event.data.geojson;
+      flat = event.data.geojson;
+      data = onTerrain(map, flat);
       push();
       options.onField?.(event.data.field);
       options.onHouses?.(data.features.length);
@@ -121,6 +179,7 @@ export function attachHouses(map: MapLibreMap, options: HousesOptions): Houses3D
     } catch { /* style in flux */ }
     fed = null;
     data = EMPTY;
+    flat = EMPTY;
     options.onHouses?.(0);
     if (shownKey) { shownKey = ""; options.onField?.(null); }
   };
@@ -154,10 +213,15 @@ export function attachHouses(map: MapLibreMap, options: HousesOptions): Houses3D
   };
 
   const onStyle = () => { if (options.wanted()) { push(); update(); } };
-  const onSource = (event: { sourceId?: string; isSourceLoaded?: boolean }) => { if (event.sourceId === BASE_SOURCE && event.isSourceLoaded) update(); };
+  const onSource = (event: { sourceId?: string; isSourceLoaded?: boolean; sourceDataType?: string }) => {
+    if (event.sourceId === BASE_SOURCE && event.isSourceLoaded) update();
+    // Finer terrain arrived under a tilted view: the slopes are known better now.
+    else if (event.sourceId && event.sourceId === map.getTerrain()?.source && event.isSourceLoaded) refit();
+  };
   map.on("moveend", update);
   map.on("styledata", onStyle);
   map.on("sourcedata", onSource);
+  map.on("terrain", refit);
   if (map.isStyleLoaded()) onStyle();
 
   return {
@@ -171,6 +235,8 @@ export function attachHouses(map: MapLibreMap, options: HousesOptions): Houses3D
       map.off("moveend", update);
       map.off("styledata", onStyle);
       map.off("sourcedata", onSource);
+      map.off("terrain", refit);
+      window.clearTimeout(fitTimer);
       worker?.terminate();
       worker = null;
     },

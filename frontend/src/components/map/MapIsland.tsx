@@ -19,7 +19,8 @@ import "./map-island.css";
  * Theme-independent: the island is dark in both site themes, so the house
  * controls inside (Segmented, SwitchTrack) get dark tokens locally (CSS).
  */
-export type IslandToggleOption<T extends string> = { id: T; label: string; icon?: ReactNode };
+/** `disabled`: greyed and not choosable, e.g. Meeresboden outside Europe; `title` says why. */
+export type IslandToggleOption<T extends string> = { id: T; label: string; icon?: ReactNode; disabled?: boolean; title?: string };
 
 export default function MapIsland<T extends string>({
   label,
@@ -45,6 +46,9 @@ export default function MapIsland<T extends string>({
   const rootRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
+  const layersButtonRef = useRef<HTMLButtonElement>(null);
+  /** Opened from the keyboard: focus moves into the field (option 39). */
+  const focusIntoRef = useRef(false);
   const panelId = useId();
   const open = Boolean(layers?.open);
   const onOpenChange = layers?.onOpenChange;
@@ -80,11 +84,29 @@ export default function MapIsland<T extends string>({
     const outside = (event: PointerEvent) => {
       if (!rootRef.current?.contains(event.target as Node)) onOpenChange(false);
     };
-    const key = (event: KeyboardEvent) => { if (event.key === "Escape") onOpenChange(false); };
+    const key = (event: KeyboardEvent) => {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
+      // Focus inside the closing field would fall to <body>: hand it back.
+      if (rootRef.current?.querySelector(".swd-island-panel")?.contains(document.activeElement)) layersButtonRef.current?.focus({ preventScroll: true });
+      onOpenChange(false);
+    };
     document.addEventListener("pointerdown", outside, true);
-    window.addEventListener("keydown", key);
-    return () => { document.removeEventListener("pointerdown", outside, true); window.removeEventListener("keydown", key); };
+    // The map's enclosing view handles Escape after the layer panel.
+    window.addEventListener("keydown", key, true);
+    return () => { document.removeEventListener("pointerdown", outside, true); window.removeEventListener("keydown", key, true); };
   }, [open, onOpenChange]);
+
+  // The field sits before the bar in the DOM, so Tab from the Ebenen button
+  // would walk away from it: a keyboard open focuses its first control.
+  useEffect(() => {
+    if (!open || !focusIntoRef.current) return;
+    focusIntoRef.current = false;
+    const frame = requestAnimationFrame(() => {
+      bodyRef.current?.querySelector<HTMLElement>('[aria-checked="true"], button:not([disabled]), input:not([disabled]), [tabindex="0"]')?.focus({ preventScroll: true });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
 
   return (
     <div ref={rootRef} className={`swd-island ${open ? "is-open" : ""} ${touchZoom ? "has-touch-zoom" : ""} ${className}`}>
@@ -111,7 +133,8 @@ export default function MapIsland<T extends string>({
             aria-label={layers.label}
             aria-expanded={open}
             aria-controls={panelId}
-            onClick={() => layers.onOpenChange(!open)}
+            ref={layersButtonRef}
+            onClick={(event) => { focusIntoRef.current = !open && event.detail === 0; layers.onOpenChange(!open); }}
           >
             <span className="swd-island-glyph-layers"><LayersGlyph /></span>
             <span className="swd-island-glyph-close"><CloseGlyph /></span>
@@ -145,7 +168,7 @@ function IslandToggle<T extends string>({ label, value, options, onChange }: {
     <div ref={trayRef} className="swd-island-toggle" role="group" aria-label={label}>
       <span ref={pillRef} className="swd-island-pill" aria-hidden="true" />
       {options.map((option) => (
-        <button key={option.id} type="button" className="swd-island-seg" aria-pressed={option.id === value} onClick={() => onChange(option.id)}>
+        <button key={option.id} type="button" className="swd-island-seg" aria-pressed={option.id === value} disabled={option.disabled} title={option.disabled ? option.title : undefined} onClick={() => onChange(option.id)}>
           {option.icon}
           <span>{option.label}</span>
         </button>
@@ -156,16 +179,15 @@ function IslandToggle<T extends string>({ label, value, options, onChange }: {
 
 type Ground = MapGround;
 
-/** Real crops of the three grounds, rendered from the map itself on six
- *  coasts, always sea and land together (2026-12-26). One coast per page
- *  load, the same for all three tiles, so they compare like for like. */
+/** Real crops of the grounds, rendered from the map itself on six coasts,
+ *  always sea and land together (2026-12-26). One coast per page load. */
 const GROUND_COASTS = ["sardinia", "algarve", "croatia", "tenerife", "bigsur", "crozon"] as const;
 const groundCoast = GROUND_COASTS[Math.floor(Math.random() * GROUND_COASTS.length)];
 /** Meeresboden exists in Europe only, so its crop is always Crozon (2026-12-27). */
 const groundCrop = (ground: Ground) => `/map-grounds/${ground === "seafloor" ? "crozon" : groundCoast}-${ground}.webp`;
 
-/** The grounds side by side (2026-12-26): three picture tiles, the name
- *  under each, the chosen one ringed. One radio group, so arrows move. */
+/** The grounds side by side (2026-12-26): picture tiles, the name under
+ *  each, the chosen one ringed. One radio group, so arrows move. */
 export function IslandGrounds({ label, value, options, onChange }: {
   label: string; value: Ground;
   /** `disabled`: greyed, e.g. Meeresboden outside Europe; `title` says why. */

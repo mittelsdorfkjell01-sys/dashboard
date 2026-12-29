@@ -175,7 +175,7 @@ export default function LandingFilters(props: LandingFiltersProps) {
         aria-expanded={open}
         aria-label={t("landingFilters.open")}
         onClick={openPanel}
-        className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors hover:text-accent"
+        className="relative flex h-11 w-11 items-center justify-center rounded-full text-ink"
       >
         <FilterIcon className="text-title" />
         {count > 0 && (

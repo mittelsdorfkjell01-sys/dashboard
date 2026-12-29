@@ -183,10 +183,11 @@ export default function DatenPage({
               ) : (
                 <TodaySummarySkeleton />
               )}
-              {/* Beside the day on wide screens, under it on phones
-                  (2026-12-18): the day's wind rose and the model spread. */}
+              {/* Beside the day on wide screens, under it on phones: the
+                  model spread. Since 2026-12-28 it fills the column and takes
+                  the day's height there (DaySideColumn), so no width cap. */}
               {hasForecast && (
-                <aside className="swd-fade-in mt-12 max-w-[420px] lg:mt-0">
+                <aside className="swd-fade-in relative mt-12 lg:mt-0">
                   <DaySideColumn forecast={forecast!} />
                 </aside>
               )}

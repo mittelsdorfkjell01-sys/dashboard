@@ -73,6 +73,9 @@ def test_wave_series_merges_models_by_priority_into_one_ten_day_axis(monkeypatch
     ]
     for item in models:
         item["covers_point"] = True
+    # The fixture's runs lie in October 2026: judge "ended" at that time.
+    ended = weather_fields.field_has_ended
+    monkeypatch.setattr(weather_fields, "field_has_ended", lambda times: ended(times, NOW))
     active_by_scope = {
         "europe-waves": SimpleNamespace(
             publication_id="ewam", manifest=SimpleNamespace(valid_times=[NOW])
