@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_VIEW, DEPTH_EDGES, groundParts, setDepths, stepsExpression, tiefseeSteps, type MapGround } from "../mapLook";
+import { DEFAULT_VIEW, DEPTH_EDGES, groundParts, stepsExpression, tiefseeSteps, type MapGround } from "../mapLook";
 import { cropUp, decodeTerrarium, edgeFade, encodeTerrarium, fadeIntoRivers, fitToSea, INLAND_WATER, mergeSeaLand, SEA_WATER, seafloorDataEdge, shapeTerrain, SHALLOW, TERRAIN_LAND_SHARE, terrainMargin } from "../seafloorProtocol";
 import { hasSeafloor } from "../mapTileSources";
 import { groundStyle } from "../../public-map/mapStyle";
-import { setGround, standardStyle } from "../../components/locator/standardStyle";
+import { setGround, groundsStyle, terrainSourceFor } from "../mapCore";
 
 // Ocean X-Ray & Coastal Depth (2026-12-26): Meeresboden and Wassertiefen.
 
@@ -155,45 +155,52 @@ describe("Meeresboden and Wassertiefen in the styles", () => {
 
   it("puts the seafloor's colours under its relief, the lines and the edge fade, then the 14 % water (2026-12-28; 10 % before)", () => {
     const ids = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.map((layer) => layer.id);
-    expect(ids.indexOf("water-under")).toBeLessThan(ids.indexOf("seafloor-steps"));
-    expect(ids.indexOf("seafloor-steps")).toBeLessThan(ids.indexOf("seafloor-relief"));
+    const at = (id: string) => ids.indexOf(`sea:${id}`);
+    expect(at("water-under")).toBeGreaterThan(-1);
+    expect(at("water-under")).toBeLessThan(at("seafloor-steps"));
+    expect(at("seafloor-steps")).toBeLessThan(at("seafloor-relief"));
     // Since 2026-12-27 the lines sit under the edge fade, so they fade out with the floor.
-    expect(ids.indexOf("seafloor-relief")).toBeLessThan(ids.indexOf("depth-line"));
-    expect(ids.indexOf("depth-line")).toBeLessThan(ids.indexOf("seafloor-fade"));
-    expect(ids.indexOf("seafloor-fade")).toBeLessThan(ids.indexOf("water-tint"));
-    const tint = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.find((layer) => layer.id === "water-tint");
+    expect(at("seafloor-relief")).toBeLessThan(at("depth-line"));
+    expect(at("depth-line")).toBeLessThan(at("seafloor-fade"));
+    expect(at("seafloor-fade")).toBeLessThan(at("water-tint"));
+    const tint = groundStyle({ ground: "seafloor", globe: false, depths: true }).layers.find((layer) => layer.id === "sea:water-tint");
     expect((tint as { paint: Record<string, unknown> }).paint["fill-opacity"]).toBe(0.14);
   });
 
   it("smooths the seafloor when the depths are off", () => {
     const layers = groundStyle({ ground: "seafloor", globe: false, depths: false }).layers;
-    const shown = (id: string) => layers.find((layer) => layer.id === id)?.layout?.visibility !== "none";
+    const shown = (id: string) => layers.find((layer) => layer.id === `sea:${id}`)?.layout?.visibility !== "none";
     expect(shown("seafloor-smooth")).toBe(true);
     expect(shown("seafloor-steps")).toBe(false);
   });
 
-  it("stands the tilted seafloor on its own heights; flat Satellit and the globe carry none", () => {
+  it("stands each ground on its own heights: land relief, or the seafloor with the land (2026-12-28, one style for both)", () => {
     const style = groundStyle({ ground: "seafloor", globe: false, depths: true });
-    expect((style.sources.terrain as { tiles: string[]; maxzoom: number }).tiles[0]).toMatch(/^seafloorterrain:/);
+    expect((style.sources["terrain-sea"] as { tiles: string[]; maxzoom: number }).tiles[0]).toMatch(/^seafloorterrain:/);
+    expect((style.sources.terrain as { tiles: string[] }).tiles[0]).toMatch(/mapterhorn/);
+    expect(terrainSourceFor("seafloor")).toBe("terrain-sea");
+    expect(terrainSourceFor("satellite")).toBe("terrain");
     // Shaped for the eye (G4 + K3); the colours keep the real heights.
     expect((style.sources.seafloor as { tiles: string[] }).tiles[0]).toMatch(/^seafloor:/);
-    expect((style.sources.terrain as { maxzoom: number }).maxzoom).toBe(12);
+    expect((style.sources["terrain-sea"] as { maxzoom: number }).maxzoom).toBe(12);
     // The colours go deeper than the terrain, to meet the drawn coast.
     expect((style.sources.seafloor as { maxzoom: number }).maxzoom).toBe(14);
-    expect(groundStyle({ ground: "satellite", globe: false, depths: true }).sources.terrain).toBeUndefined();
-    expect(groundStyle({ ground: "seafloor", globe: true, depths: true }).sources.terrain).toBeUndefined();
   });
 
-  it("flips the depth layers without a new style", () => {
+  it("on /map shows only the chosen ground, its depths flip in place", () => {
     const style = groundStyle({ ground: "satellite", globe: false, depths: false });
     const visibility = new Map<string, unknown>();
-    setDepths({ getStyle: () => style, setLayoutProperty: (id, _name, value) => visibility.set(id, value) }, true);
-    expect(visibility.get("depth-steps")).toBe("visible");
-    expect(visibility.has("imagery")).toBe(false);
+    setGround({ getStyle: () => style, setLayoutProperty: (id, _name, value) => visibility.set(id, value) }, "satellite", true);
+    expect(visibility.get("sat:depth-steps")).toBe("visible");
+    expect(visibility.get("sat:imagery")).toBe("visible");
+    expect(visibility.get("sea:seafloor-steps")).toBe("none");
+    // The map's own layers (weather anchor, coastline, water mask) are left alone.
+    expect(visibility.has("coastline")).toBe(false);
+    expect(visibility.has("swd-water-mask")).toBe(false);
   });
 
   it("on Spot-Info shows a ground's depth layers only with that ground and the depths on", () => {
-    const style = standardStyle({ ground: "satellite", globe: false, depths: false });
+    const style = groundsStyle({ ground: "satellite", globe: false, depths: false });
     const visibility = new Map<string, unknown>();
     setGround({ getStyle: () => style, setLayoutProperty: (id, _name, value) => visibility.set(id, value) }, "seafloor", true);
     expect(visibility.get("sea:seafloor-steps")).toBe("visible");

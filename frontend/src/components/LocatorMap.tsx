@@ -28,7 +28,7 @@ import { swapGround } from "../lib/groundSwap";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
-import { groundPrefix, setGround, skyFor, standardStyle, terrainSourceFor, type MapGround, type MapView } from "./locator/standardStyle";
+import { groundPrefix, setGround, skyFor, groundsStyle, terrainSourceFor, type MapGround, type MapView } from "../lib/mapCore";
 import { attachHouses } from "../lib/buildings/houses3d";
 import { isLightTier, isSoftwareRendered, MAX_PITCH, syncTerrain, terrainExaggeration } from "../public-map/mapStyle";
 import { installMouseCamera } from "../public-map/mouseCamera";
@@ -302,7 +302,7 @@ export default function LocatorMap({
     try {
       map = new maplibregl.Map({
         container,
-        style: standardStyle(viewRef.current),
+        style: groundsStyle(viewRef.current),
         center: [lng, lat],
         zoom: INITIAL_ZOOM,
         minZoom: 2,
@@ -635,7 +635,7 @@ export default function LocatorMap({
     tileErrorRef.current = false;
     // A fresh style re-requests every tile; markers are DOM and stay put.
     releaseStyleTextures(map);
-    map.setStyle(standardStyle(viewRef.current), { diff: false });
+    map.setStyle(groundsStyle(viewRef.current), { diff: false });
   }, []);
 
   // Satellit or Meeresboden, flat or as a globe, at the same zoom.
