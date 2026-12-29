@@ -112,6 +112,22 @@ function spreadBand(value: unknown, path: string, diagnostics: ForecastDiagnosti
   return { low, median, high, n };
 }
 
+/** Per-model wind: finite, non-negative knots only; fewer than two left means
+ *  there is nothing to compare. */
+function windModels(value: unknown, path: string, diagnostics: ForecastDiagnostic[]): Record<string, number> | null {
+  if (value == null) return null;
+  if (typeof value !== "object" || Array.isArray(value)) {
+    diagnostics.push({ code: "invalid_number", path, message: "Modellwerte sind kein Objekt." });
+    return null;
+  }
+  const clean: Record<string, number> = {};
+  for (const [model, raw] of Object.entries(value as Record<string, unknown>)) {
+    const knots = numeric(raw, `${path}.${model}`, diagnostics, { minimum: 0 });
+    if (knots != null && model) clean[model] = knots;
+  }
+  return Object.keys(clean).length >= 2 ? clean : null;
+}
+
 export function resolveForecastTimezone(value: unknown): ForecastTimezoneStatus {
   const requested = typeof value === "string" && value.trim() ? value : "UTC";
   try {
@@ -199,6 +215,7 @@ function normalizeHour(raw: ForecastHour, path: string, timezone: string, diagno
     pressure_msl_hpa: numeric(raw.pressure_msl_hpa, `${path}.pressure_msl_hpa`, diagnostics, { minimum: 0 }),
     uv_index: numeric(raw.uv_index, `${path}.uv_index`, diagnostics, { minimum: 0 }),
     wind_spread: spreadBand(raw.wind_spread, `${path}.wind_spread`, diagnostics),
+    wind_models: windModels(raw.wind_models, `${path}.wind_models`, diagnostics),
   };
   return normalized;
 }

@@ -62,8 +62,31 @@ def _sanitize_conditions(data):
             issues.append("wind_spread:invalid")
         else:
             result["wind_spread"] = {"low": low, "median": median, "high": high, "n": n}
+    if "wind_models" in result:
+        result["wind_models"] = _sanitize_wind_models(result["wind_models"], issues)
     result["data_issues"] = issues
     return result
+
+
+def _sanitize_wind_models(models, issues: list[str]) -> dict[str, float] | None:
+    """Per-model wind in knots; invalid entries are dropped, fewer than two
+    remaining models mean there is nothing to compare."""
+    if models is None:
+        return None
+    if not isinstance(models, dict):
+        issues.append("wind_models:invalid")
+        return None
+    clean: dict[str, float] = {}
+    for model, value in list(models.items())[:_MAX_WIND_MODELS]:
+        number = _finite(value, minimum=0)
+        if isinstance(model, str) and 0 < len(model) <= 64 and number is not None:
+            clean[model] = number
+    if len(clean) != len(models):
+        issues.append("wind_models:invalid")
+    return clean if len(clean) >= 2 else None
+
+
+_MAX_WIND_MODELS = 24
 
 
 def _sanitize_summary(data):
@@ -619,6 +642,9 @@ class ForecastHour(BaseModel):
     weather_condition: str = "unknown"
     is_day: bool | None = None
     wind_spread: SpreadBand | None = None
+    # Wind per weather model in knots, keyed by Open-Meteo model id (the
+    # members behind ``wind_spread``); None when fewer than two models.
+    wind_models: dict[str, float] | None = None
     data_issues: list[str] = Field(default_factory=list)
     observation_type: Literal["forecast"] = "forecast"
     waves: WaveComponentsRead | None = None
