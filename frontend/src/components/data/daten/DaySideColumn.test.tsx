@@ -61,8 +61,8 @@ describe("DaySideColumn model spread", () => {
     expect(html).toContain("Modelle");
     expect(html).toContain("3 von 3");
     expect(html).toContain('aria-haspopup="dialog"');
-    // Off this day the reading is the day's middle hour (14:00).
-    expect(html).toContain("14:00 Uhr je Modell");
+    // No hour or wind window in the header or above the list any more (2026-12-29).
+    expect(html).not.toContain("Uhr");
     const icon = html.indexOf("ICON-D2");
     const ifs = html.indexOf("ECMWF IFS");
     const gfs = html.indexOf("GFS<");
@@ -77,6 +77,6 @@ describe("DaySideColumn model spread", () => {
     const html = render(forecast(false));
     expect(html).toContain("Modellspanne");
     expect(html).not.toContain('aria-haspopup="dialog"');
-    expect(html).not.toContain("je Modell");
+    expect(html).not.toContain("ICON-D2");
   });
 });
