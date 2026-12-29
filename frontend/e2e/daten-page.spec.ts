@@ -1684,7 +1684,7 @@ test("Modellspanne nennt die Modelle, lässt sie wählen und bleibt neben dem Ta
 
   const spread = page.getByRole("region", { name: "Modellspanne" });
   await spread.scrollIntoViewIfNeeded();
-  await expect(spread.getByText("Uhr je Modell")).toBeVisible();
+  await expect(spread.getByText("Uhr", { exact: false })).toHaveCount(0);
   await expect(spread.getByRole("listitem")).toHaveCount(3);
   await expect(spread.getByRole("listitem").first()).toContainText("ICON-D2");
 
