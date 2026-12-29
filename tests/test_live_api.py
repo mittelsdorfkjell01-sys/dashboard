@@ -80,6 +80,21 @@ def test_live_endpoint(client, seeded_spot_id, fake_live):
     assert body["current"]["wind_spread"]["n"] >= 3
 
 
+def test_forecast_hours_name_each_model_behind_the_spread(client, seeded_spot_id, fake_live):
+    resp = client.get(f"/spots/{seeded_spot_id}/forecast")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["models"] == []
+    hours = [h for day in body["days"] for h in day["hours"] if h.get("wind_spread")]
+    assert hours
+    for hour in hours:
+        models = hour["wind_models"]
+        band = hour["wind_spread"]
+        assert len(models) == band["n"]
+        assert min(models.values()) == band["low"]
+        assert max(models.values()) == band["high"]
+
+
 def test_public_live_cache_hit_does_not_touch_database():
     import uuid
     spot_id = uuid.uuid4()
