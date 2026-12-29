@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
 
 from app.weather.catalog import family_for
@@ -27,6 +27,9 @@ class WindConsensus:
     high_ms: float
     member_count: int
     weights: dict[str, float]
+    # Each valid member's own (corrected) speed, so the Daten page can name
+    # which model says what; low/high above are their extremes.
+    members: dict[str, float] = field(default_factory=dict)
 
 
 def calculate_wind_consensus(
@@ -68,4 +71,5 @@ def calculate_wind_consensus(
         high_ms=max(member.speed_ms for member in valid),
         member_count=len(valid),
         weights=weights,
+        members={member.model_id: member.speed_ms for member in valid},
     )
