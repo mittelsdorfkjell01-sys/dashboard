@@ -12,7 +12,8 @@ import { replayTiles } from "./fixtures/tileReplay";
  * software WebGL and catch step changes, not the live targets.
  */
 const BUDGET = {
-  desktop: { ground: 6000, spots: 6000, weather: 8000 },
+  // CI measured 2026-12-29: ground 5.4–6.7 s, spots ≤ 1.2 s, weather ≤ 4.2 s.
+  desktop: { ground: 10000, spots: 6000, weather: 8000 },
   // Generous: 4× CPU throttling next to other test workers swings a lot.
   phone: { ground: 30000, spots: 25000, weather: 30000 },
 };

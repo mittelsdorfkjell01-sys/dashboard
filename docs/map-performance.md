@@ -88,6 +88,7 @@ Option 12 (2026-12-29). Die Karte setzt drei Zeitmarken (`public-map/startMarks.
 
 - Die Handy-Zahlen lokal sind kein Maß für live: `vite preview` liefert die Skripte unkomprimiert (2,8 MB statt ~0,8 MB gzip) und ohne Cache, daher auch kein Unterschied kalt/warm.
 - Der e2e-Test hält großzügige Grenzen für CI (Software-WebGL) und fängt Sprünge, nicht die Ziele. Die Live-Messung folgt nach dem Deploy mit denselben Marken.
+- CI (GitHub, Software-WebGL) maß am 2026-12-29 auf dem Desktop: Grundkarte 5,4–6,7 s, Spots ≤ 1,2 s, Wetter ≤ 4,2 s, Handy Grundkarte ≤ 14,3 s. Die Desktop-Grenze für die Grundkarte liegt deshalb bei 10 s.
 
 ## Last und Ruhe
 

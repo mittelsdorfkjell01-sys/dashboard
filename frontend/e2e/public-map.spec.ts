@@ -486,8 +486,9 @@ test("the search lupe mirrors back, opens the panel at once and finds a spot on 
 // (mouseCamera.ts): the same turn per pixel anywhere, smoothed, up to 80°;
 // up to 65° since the evening (user's pick), before MapLibre shows sky.
 test("right-click and drag tilts and turns Karte, Satellit levels it, the way back keeps the 3D view", async ({ page }) => {
-  // Many drags, two ground swaps and the globe: slow on CI's software GPU.
-  test.slow();
+  // Many drags, two ground swaps and the globe: slow on CI's software GPU,
+  // where the load governor also reloads the field coarse (option 10).
+  test.setTimeout(180_000);
   const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
   const ground = page.locator(".swd-pm-ground");
   await chooseGround(page, "Karte");
@@ -522,6 +523,7 @@ test("right-click and drag tilts and turns Karte, Satellit levels it, the way ba
 // less the further out the hand went. Its own test: on CI's software GPU the
 // tilt test above has no room left for two more drags.
 test("a sideways right-drag turns Karte by the same amount anywhere on screen", async ({ page }) => {
+  test.setTimeout(120_000);
   const errors = await open(page, "mode=wind&lat=46&lon=8&z=10");
   const ground = page.locator(".swd-pm-ground");
   await chooseGround(page, "Karte");
