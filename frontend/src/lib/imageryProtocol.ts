@@ -1,3 +1,4 @@
+import { TILE_RETRY_DELAYS_MS, waitFor } from "./tileFetch";
 import { addProtocol, type AddProtocolAction } from "maplibre-gl";
 import { imageryTileExists } from "./imageryCoverage";
 import { IMAGERY_HTTP_URL, IMAGERY_PROTOCOL } from "./mapTileSources";
@@ -22,8 +23,8 @@ import { IMAGERY_HTTP_URL, IMAGERY_PROTOCOL } from "./mapTileSources";
 const TILE = 256;
 /** At most this many levels up (z19 → z17); beyond, the gap stays a gap. */
 const MAX_LEVELS_UP = 2;
-/** Waits before the 2nd and 3rd try of a tile that exists. */
-const RETRY_DELAYS_MS = [300, 900];
+/** Waits before the 2nd and 3rd try of a tile that exists (shared with every tile source). */
+const RETRY_DELAYS_MS = TILE_RETRY_DELAYS_MS;
 
 const tileHttpUrl = (z: number, x: number, y: number) =>
   IMAGERY_HTTP_URL.replace("{z}", String(z)).replace("{y}", String(y)).replace("{x}", String(x));
@@ -43,14 +44,7 @@ async function fetchOnce(url: string, signal?: AbortSignal): Promise<Blob | null
   }
 }
 
-function wait(ms: number, signal?: AbortSignal): Promise<void> {
-  return new Promise((resolve, reject) => {
-    if (signal?.aborted) { reject(signal.reason); return; }
-    const timer = setTimeout(() => { signal?.removeEventListener("abort", stop); resolve(); }, ms);
-    const stop = () => { clearTimeout(timer); reject(signal?.reason); };
-    signal?.addEventListener("abort", stop, { once: true });
-  });
-}
+const wait = waitFor;
 
 /** `retry`: the tile is known to exist, so a failure is the network's. */
 async function fetchTile(url: string, signal?: AbortSignal, retry = false, tried = 0): Promise<Blob | null> {

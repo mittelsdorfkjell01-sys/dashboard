@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import * as maplibregl from "maplibre-gl";
 import "../../lib/maplibreWorker";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { plainMapStyle } from "../locator/standardStyle";
+import { plainMapStyle } from "../../lib/mapCore";
 
 /** Close in on the spot (2026-12-18, a step closer in the second round):
  *  the shore line and the beach read clearly, so the bars show which way

@@ -15,6 +15,8 @@
  * them; until they arrive the answer is "no correction".
  */
 
+import { fetchTile } from "../lib/tileFetch";
+
 export const TERRAIN_ZOOM = 9;
 export const TERRAIN_SECTORS = 12;
 const SECTOR_WIDTH = 360 / TERRAIN_SECTORS;
@@ -59,9 +61,8 @@ export function terrainFlowBaseUrl(raw = import.meta.env.VITE_TERRAIN_FLOW_URL a
   return base ? `${base}/${TERRAIN_VERSION}` : null;
 }
 
-/** Channels read from a wind tile: red, green, then the blue byte as turbulence (WIND_TURBULENCE) and sea bit (WIND_SEA). */
-const WIND_TURBULENCE = 4, WIND_SEA = 5;
-const WIND_CHANNELS = [0, 1, WIND_TURBULENCE, WIND_SEA];
+/** The blue byte of a wind tile read as turbulence (any other channel above 3 reads its sea bit). */
+const WIND_TURBULENCE = 4;
 
 /** A raw byte (0…3) or a channel decoded from the blue byte (WIND_TURBULENCE, WIND_SEA). */
 function channelValue(data: Uint8ClampedArray, offset: number, channel: number): number {
@@ -116,9 +117,22 @@ async function decodePng(blob: Blob): Promise<TerrainTile> {
   return { size, data: context.getImageData(0, 0, size, height).data };
 }
 
+/** Numeric tile key (zoom 9: x, y < 512). */
+const tileKey = (product: TerrainProduct, sector: number, x: number, y: number) => (((product === "wind" ? 0 : 1) * TERRAIN_SECTORS + sector) * 512 + x) * 512 + y;
+
+/** A tile whose load failed is asked for again after this long. */
+const RETRY_AFTER_MS = 10_000;
+
 export class TerrainFlowSource {
-  private readonly tiles = new Map<string, TerrainTile | null>();
-  private readonly pending = new Set<string>();
+  /** Tiles by numeric key, with the access clock of their last read (least recently read goes first). */
+  private readonly tiles = new Map<number, { tile: TerrainTile | null; used: number }>();
+  private readonly pending = new Set<number>();
+  /** Tiles whose last load failed, with when: asked again after RETRY_AFTER_MS. */
+  private readonly failedAt = new Map<number, number>();
+  private clock = 0;
+  /** Scratch for wind(): the two sectors' channels, so a read allocates nothing. */
+  private readonly first = new Float64Array(4);
+  private readonly second = new Float64Array(4);
   private active = false;
   private loaded = 0;
 
@@ -127,9 +141,9 @@ export class TerrainFlowSource {
     private readonly baseUrl: string,
     private readonly onTile: () => void = () => undefined,
     private readonly load: (url: string) => Promise<TerrainTile | null> = async (url) => {
-      const response = await fetch(url);
-      if (!response.ok) return null;
-      return decodePng(await response.blob());
+      // A missing tile (404) is neutral; a network failure throws (lib/tileFetch).
+      const response = await fetchTile(url);
+      return response ? decodePng(await response.blob()) : null;
     },
   ) {}
 
@@ -142,28 +156,35 @@ export class TerrainFlowSource {
   get loadedCount() { return this.loaded; }
 
   private tile(product: TerrainProduct, sector: number, x: number, y: number): TerrainTile | null | undefined {
-    const key = `${product}/${sector}/${x}/${y}`;
+    const key = tileKey(product, sector, x, y);
     const known = this.tiles.get(key);
     if (known !== undefined) {
-      // Least recently used last.
-      this.tiles.delete(key);
-      this.tiles.set(key, known);
-      return known;
+      known.used = ++this.clock;
+      return known.tile;
     }
+    const failed = this.failedAt.get(key);
+    if (failed !== undefined && performance.now() - failed < RETRY_AFTER_MS) return null;
     if (!this.pending.has(key)) {
       this.pending.add(key);
       this.load(`${this.baseUrl}/${product}/${sector}/${TERRAIN_ZOOM}/${x}/${y}.png`)
-        .catch(() => null)
         .then((tile) => {
           this.pending.delete(key);
-          this.tiles.set(key, tile);
+          this.failedAt.delete(key);
+          this.tiles.set(key, { tile, used: ++this.clock });
           this.loaded += 1;
           while (this.tiles.size > MAX_TILES) {
-            const oldest = this.tiles.keys().next().value as string | undefined;
-            if (oldest === undefined) break;
+            // Rare (a new tile past the cap): drop the least recently read.
+            let oldest = -1, oldestUsed = Infinity;
+            for (const [k, entry] of this.tiles) if (entry.used < oldestUsed) { oldest = k; oldestUsed = entry.used; }
+            if (oldest < 0) break;
             this.tiles.delete(oldest);
           }
           this.onTile();
+        }, () => {
+          // The network failed (option 3): neutral for now, asked again later,
+          // never remembered as "no correction here".
+          this.pending.delete(key);
+          this.failedAt.set(key, performance.now());
         });
     }
     return undefined;
@@ -188,15 +209,48 @@ export class TerrainFlowSource {
     });
   }
 
-  /** How the terrain changes wind blowing FROM `bearing` at the point. */
+  /** Bilinear read of a wind tile's four channels into `out`: true, or the tile's null / undefined (loading). */
+  private readWind(sector: number, x: number, y: number, fx: number, fy: number, out: Float64Array): true | null | undefined {
+    const tile = this.tile("wind", sector, x, y);
+    if (!tile) return tile;
+    const d = tile.data;
+    if (tile.size === 1) {
+      out[0] = d[0]; out[1] = d[1];
+      const blue = d[2];
+      out[2] = blue >= 128 ? (blue - 128) / 127 : blue / 127; out[3] = blue >= 128 ? 1 : 0;
+      return true;
+    }
+    const size = tile.size;
+    const px = Math.min(size - 1, Math.max(0, fx * size - 0.5)), py = Math.min(size - 1, Math.max(0, fy * size - 0.5));
+    const x0 = Math.floor(px), y0 = Math.floor(py);
+    const x1 = Math.min(size - 1, x0 + 1), y1 = Math.min(size - 1, y0 + 1);
+    const dx = px - x0, dy = py - y0;
+    const o00 = (y0 * size + x0) * 4, o10 = (y0 * size + x1) * 4, o01 = (y1 * size + x0) * 4, o11 = (y1 * size + x1) * 4;
+    const mix = (a: number, b: number, e: number, f: number) => (a * (1 - dx) + b * dx) * (1 - dy) + (e * (1 - dx) + f * dx) * dy;
+    out[0] = mix(d[o00], d[o10], d[o01], d[o11]);
+    out[1] = mix(d[o00 + 1], d[o10 + 1], d[o01 + 1], d[o11 + 1]);
+    const t = (blue: number) => (blue >= 128 ? (blue - 128) / 127 : blue / 127), s = (blue: number) => (blue >= 128 ? 1 : 0);
+    out[2] = mix(t(d[o00 + 2]), t(d[o10 + 2]), t(d[o01 + 2]), t(d[o11 + 2]));
+    out[3] = mix(s(d[o00 + 2]), s(d[o10 + 2]), s(d[o01 + 2]), s(d[o11 + 2]));
+    return true;
+  }
+
+  /** How the terrain changes wind blowing FROM `bearing` at the point.
+   *  Hot (every streak, every frame): one tile position, no arrays. */
   wind(longitude: number, latitude: number, bearing: number): WindResponse {
     if (!this.active) return NEUTRAL_WIND;
-    const [a, b, w] = sectorBlend(bearing);
-    const first = this.read("wind", a, longitude, latitude, WIND_CHANNELS);
-    const second = w > 0 ? this.read("wind", b, longitude, latitude, WIND_CHANNELS) : first;
-    const blend = first && second ? first.map((value, i) => value * (1 - w) + second[i] * w) : first ?? second;
-    if (!blend) return NEUTRAL_WIND;
-    return { speed: 1 + (blend[0] - 128) / 254, turnDeg: ((blend[1] - 128) / 127) * TURN_SCALE_DEG, turbulence: blend[2], sea: blend[3] };
+    const s = (((bearing % 360) + 360) % 360) / SECTOR_WIDTH;
+    const a = Math.floor(s) % TERRAIN_SECTORS, b = (a + 1) % TERRAIN_SECTORS, w = s - Math.floor(s);
+    const { x, y, fx, fy } = tileXY(longitude, latitude);
+    const first = this.readWind(a, x, y, fx, fy, this.first) ? this.first : null;
+    const second = w > 0 ? (this.readWind(b, x, y, fx, fy, this.second) ? this.second : null) : first;
+    let r: Float64Array | null;
+    if (first && second) {
+      r = this.first;
+      for (let i = 0; i < 4; i += 1) r[i] = first[i] * (1 - w) + second[i] * w;
+    } else r = first ?? second;
+    if (!r) return NEUTRAL_WIND;
+    return { speed: 1 + (r[0] - 128) / 254, turnDeg: ((r[1] - 128) / 127) * TURN_SCALE_DEG, turbulence: r[2], sea: r[3] };
   }
 
   /** Exposure 0.3…1 of the water at the point towards a sea FROM `bearing`; 1 = as the model. */

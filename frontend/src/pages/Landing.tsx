@@ -27,7 +27,7 @@ type SortMode = LandingSort;
 // The recommendation surfaces serve every sport plus the cross-sport aggregate;
 // "all" (no sport filter) ranks each spot by the single sport it is best for.
 const AGGREGATE_SPORT = "all";
-// "Aktuelle Topspots" and "Für nächste Woche vormerken" list every qualifying
+// "Topspots" and "Nächste Woche" list every qualifying
 // spot up to three full rows of the five-column grid, strongest first.
 const LANDING_ROW_TILES = 15;
 const ROW_ORDER = ["now", "next_week", "season"] as const;
@@ -118,11 +118,11 @@ export default function Landing() {
   );
   const firstRow = ROW_ORDER.find((row) => rowVisible[row]) ?? null;
   const desktopSearch = useDesktopViewport();
-  // Phones carry short titles, one line each (2026-12-26).
+  // One or two words per title, the same on phones and desktop (2026-12-28).
   const rowTitles: Record<LandingRow, string> = {
     now: t("recommendations.currentTitle"),
-    next_week: t(desktopSearch ? "recommendations.nextWeekTitle" : "recommendations.nextWeekShort"),
-    season: t(desktopSearch ? "recommendations.seasonTitle" : "recommendations.seasonShort"),
+    next_week: t("recommendations.nextWeekTitle"),
+    season: t("recommendations.seasonTitle"),
   };
   // Remember where the map is opened from, so its close button can return here.
   const from = location.pathname + location.search;
@@ -132,6 +132,10 @@ export default function Landing() {
   // were already scrolled past the hero. Scrolling up stops at the list.
   const listOnly = cataloguePage > 1;
   const rowsShown = showRows && !listOnly;
+  // With no recommendation row on screen (A–Z, page 2+, or every row settled
+  // empty) "Alle Spots" takes the heading beside the filter itself, so the
+  // grid starts right under the controls (2026-12-28).
+  const gridLeads = !rowsShown || !firstRow;
   const spotListHeadingRef = useRef<HTMLHeadingElement | null>(null);
   // Mobile search sheet (Airbnb-style full-screen flow); desktop keeps the
   // inline SearchBar dropdown. The sheet is a full-screen overlay that locks
@@ -343,7 +347,7 @@ export default function Landing() {
           white background) + all spots as Airbnb-style cards. The rounded sheet
           rises over the hero for a seamless transition. */}
       <section className={`relative z-10 bg-page ${listOnly ? "pt-16 sm:pt-20" : "-mt-5 rounded-t-card"}`}>
-        <div className="mx-auto w-full max-w-page px-4 pt-10 sm:px-10">
+        <div className="mx-auto w-full max-w-page px-4 pt-6 sm:px-8">
           {/* Header row: the first-row heading (recommended mode) on the left
               and order + filter on the right, on the same line. In A–Z mode the
               ranked rows are hidden, so only those two remain. The order rolls
@@ -352,17 +356,15 @@ export default function Landing() {
               Einordnung and Stil plus live counts (+ a personalization toggle
               when signed in). Sport applies to the rows and the "Alle Spots"
               grid; the other groups narrow the grid. */}
-          <div className="relative mb-4 flex min-h-11 items-center justify-between gap-3 sm:mb-6 sm:gap-4">
-            {listOnly ? (
+          <div data-landing-controls className="relative mb-3 flex min-h-11 items-center justify-between gap-3 sm:mb-4 sm:gap-4">
+            {gridLeads ? (
               <h2 ref={spotListHeadingRef} className={`${SWIPE_ROW_TITLE} scroll-mt-24`}>
                 {t("recommendations.allSpots")}
               </h2>
-            ) : rowsShown && firstRow ? (
-              <h2 className={SWIPE_ROW_TITLE}>
-                {rowTitles[firstRow]}
-              </h2>
             ) : (
-              <span aria-hidden />
+              <h2 className={SWIPE_ROW_TITLE}>
+                {rowTitles[firstRow!]}
+              </h2>
             )}
             <div className="flex shrink-0 items-center gap-1">
               {/* Phones: the order is the first row of the filter panel. */}
@@ -448,8 +450,8 @@ export default function Landing() {
           )}
         </div>
 
-        <div className={`mx-auto max-w-page px-4 pb-16 sm:px-8 ${listOnly ? "" : "pt-12"}`}>
-          {!listOnly && (
+        <div className={`mx-auto max-w-page px-4 pb-16 sm:px-8 ${gridLeads ? "" : "pt-12"}`}>
+          {!gridLeads && (
             <h2
               ref={spotListHeadingRef}
               className="scroll-mt-24 text-lead font-semibold text-ink"
@@ -476,7 +478,7 @@ export default function Landing() {
           )}
 
           {pageSpots.length > 0 && (
-            <div className="mt-6 grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5">
+            <div className={`${gridLeads ? "" : "mt-6 "}grid auto-rows-fr grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 lg:grid-cols-5`}>
               {pageSpots.map((spot) => (
                 <SpotCard key={spot.id} spot={spot} eager={false} />
               ))}

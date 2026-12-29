@@ -1,5 +1,6 @@
 import { classifyRings, VectorTile } from "@mapbox/vector-tile";
 import { PbfReader } from "pbf";
+import { boxOf } from "./buildingFlow";
 import { houseHeights, UNTAGGED_HEIGHT_M, type Coverage, type HouseInput } from "./heightRule";
 
 /**
@@ -33,6 +34,10 @@ export interface House {
   hidden: boolean;
   /** Cut by the tile edge. */
   edge: boolean;
+  /** The footprint's box (buildingFlow.boxOf): half length and width in metres, the long side's angle (east = 0, counter-clockwise). */
+  halfLength: number;
+  halfWidth: number;
+  angle: number;
 }
 
 export interface BuildingTile { x: number; y: number; extent: number; houses: House[] }
@@ -100,14 +105,14 @@ export function decodeBuildingTile(bytes: Uint8Array, x: number, y: number, zoom
       if (!rings.length) continue;
       const outer = rings[0];
       const signed = ringArea(outer);
-      let cx = 0, cy = 0;
-      for (const p of outer) { cx += p[0]; cy += p[1]; }
-      cx /= outer.length; cy /= outer.length;
       let area = Math.abs(signed);
       for (let k = 1; k < rings.length; k += 1) area -= Math.abs(ringArea(rings[k]));
       area = Math.max(0, area) * unit * unit;
       if (area <= 0) continue;
-      houses.push({ rings, mx: (x + cx / extent) / n, my: (y + cy / extent) / n, area, known, base, hidden, edge });
+      // The box in metres, north up (tile y runs south); its centre is the house's.
+      const box = boxOf(outer.map(([px, py]) => [px * unit, -py * unit] as [number, number]));
+      const cx = box.cx / unit, cy = -box.cy / unit;
+      houses.push({ rings, mx: (x + cx / extent) / n, my: (y + cy / extent) / n, area, known, base, hidden, edge, halfLength: box.halfLength, halfWidth: box.halfWidth, angle: box.angle });
     }
   }
   return { x, y, extent, houses };

@@ -12,6 +12,16 @@ export interface FieldUrlState {
   display: FieldDisplayMode;
   layer: FieldLayer;
   showSpots: boolean;
+  /** The map's look (option 36, 2026-12-29): Satellit (default) or Karte. */
+  ground: "satellite" | "seafloor";
+  globe: boolean;
+  depths: boolean;
+  /** Tilt and compass of the view, degrees. */
+  pitch: number;
+  bearing: number;
+  /** What is chosen: a spot's id, or a tapped point [lon, lat]. */
+  spot?: string;
+  point?: [number, number];
 }
 
 const DEFAULT_CENTER: [number, number] = [9.3, 48.5];
@@ -38,7 +48,24 @@ export function parseFieldUrlState(search: string): FieldUrlState {
       ? query.get("layer") as FieldLayer
       : mode === "waves" ? "waves" : "wind",
     showSpots: query.get("spots") !== "0",
+    ground: query.get("ground") === "seafloor" ? "seafloor" : "satellite",
+    globe: query.get("globe") === "1",
+    depths: query.get("depths") === "1",
+    pitch: clampNumber(query.get("pitch"), 0, 85, 0),
+    bearing: clampNumber(query.get("bearing"), -180, 180, 0),
+    spot: query.get("spot") || undefined,
+    point: parsePoint(query.get("pt")),
   };
+}
+
+function clampNumber(raw: string | null, min: number, max: number, fallback: number): number {
+  const value = raw === null ? Number.NaN : Number(raw);
+  return Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : fallback;
+}
+
+function parsePoint(raw: string | null): [number, number] | undefined {
+  const [lat, lon] = (raw ?? "").split(",").map(Number);
+  return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 85 && Math.abs(lon) <= 180 ? [lon, lat] : undefined;
 }
 
 export function fieldUrlSearch(search: string, patch: Partial<FieldUrlState>): string {
@@ -54,7 +81,15 @@ export function fieldUrlSearch(search: string, patch: Partial<FieldUrlState>): s
   query.set("display", next.display);
   if (next.layer === "wind") query.delete("layer"); else query.set("layer", next.layer);
   if (next.showSpots) query.delete("spots"); else query.set("spots", "0");
-  if (next.mode !== "spots") query.delete("spot");
+  // The view itself (option 36): written only where it differs from the start.
+  if (next.ground === "seafloor") query.set("ground", "seafloor"); else query.delete("ground");
+  if (next.globe) query.set("globe", "1"); else query.delete("globe");
+  if (next.depths) query.set("depths", "1"); else query.delete("depths");
+  if (Math.abs(next.pitch) >= 0.5) query.set("pitch", next.pitch.toFixed(1)); else query.delete("pitch");
+  if (Math.abs(next.bearing) >= 0.5) query.set("bearing", next.bearing.toFixed(1)); else query.delete("bearing");
+  // One choice at a time: a spot, or (wind/waves) a tapped point.
+  if (next.spot) query.set("spot", next.spot); else query.delete("spot");
+  if (next.point && !next.spot && next.mode !== "spots") query.set("pt", `${next.point[1].toFixed(5)},${next.point[0].toFixed(5)}`); else query.delete("pt");
   return `?${query}`;
 }
 

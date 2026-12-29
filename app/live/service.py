@@ -1172,6 +1172,11 @@ def _merge_hours(forecast: dict, marine: dict, models: list[str], profile=None, 
             "median": _knots(consensus.speed_ms), "low": _knots(consensus.low_ms),
             "high": _knots(consensus.high_ms), "n": consensus.member_count,
         }
+        # Per-model wind (knots) behind the band, keyed by Open-Meteo model id:
+        # the Daten page lets riders pick models and see what each one says.
+        wind_models = None if wind_band is None else {
+            model: _knots(speed) for model, speed in consensus.members.items()
+        }
         utc_time = valid_at.isoformat()
         m = marine_by_time.get(utc_time, {})
         code_value = value_at("weather_code", minimum=0)
@@ -1209,6 +1214,7 @@ def _merge_hours(forecast: dict, marine: dict, models: list[str], profile=None, 
                 "observation_type": "forecast",
                 "sst": m.get("sst"),
                 "wind_spread": wind_band,
+                "wind_models": wind_models,
                 "_weights": consensus.weights if consensus else {},
             }
         )

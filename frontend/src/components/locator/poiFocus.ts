@@ -1,12 +1,8 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { cameraEase, straightZoomDuration, zoomStraight } from "../../lib/straightZoom";
+import { zoomStraight } from "../../lib/straightZoom";
 
 /** How far the first tap on a place zooms in, desktop only (2026-12-26: 14 → 14.5). */
 export const POI_FOCUS_ZOOM_IN = 0.5;
-/** Slow on purpose: the map glides to the place rather than jumping. */
-export const POI_FOCUS_DURATION = 1400;
-
-const reducedMotion = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const NO_PADDING = { top: 0, right: 0, bottom: 0, left: 0 };
 
 /**
@@ -36,13 +32,9 @@ export function createPoiFocus() {
         baseZoom = zoom;
         zoom = Math.min(map.getMaxZoom(), zoom + POI_FOCUS_ZOOM_IN);
       }
-      map.easeTo({
-        center: poi.lngLat,
-        zoom,
-        padding: NO_PADDING,
-        duration: reducedMotion() ? 0 : POI_FOCUS_DURATION,
-        essential: false,
-      });
+      // One camera for every flight (option 35, 2026-12-29): the same calm
+      // ease and duration formula as a tap on a spot.
+      zoomStraight(map, poi.lngLat, zoom, { padding: NO_PADDING });
     },
     /** The row closed by a tap into nothing: back to the zoom before the first tap. */
     release(map: MapLibreMap | null) {
@@ -50,7 +42,7 @@ export function createPoiFocus() {
       baseZoom = null;
       chosenId = null;
       if (!map || base === null || map.getZoom() <= base) return;
-      map.easeTo({ zoom: base, duration: reducedMotion() ? 0 : straightZoomDuration(map.getZoom(), base), easing: cameraEase, essential: false });
+      zoomStraight(map, map.getCenter(), base);
     },
     /** Forget the zoom without moving (the row closed for another reason). */
     reset() { baseZoom = null; chosenId = null; },

@@ -1,7 +1,7 @@
 import type { ExpressionSpecification, LayerSpecification, SkySpecification, SourceSpecification } from "maplibre-gl";
 import { floorSeaLayer, floorSources } from "./mapFloor";
 import { DEPTH_LINES_MAXZOOM, IMAGERY_URL, SEAFLOOR_COLOUR_MAXZOOM, SEAFLOOR_MAXZOOM, VECTOR_TILEJSON_URL } from "./mapTileSources";
-import { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_FADE_TILES, SEAFLOOR_TILES, seafloorDataEdge } from "./seafloorProtocol";
+import { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_FADE_TILES, SEAFLOOR_TILES, seafloorDataEdge } from "./seafloorTiles";
 
 /**
  * The look of every public map. Two grounds since 2026-12-28 (owner's
@@ -9,7 +9,7 @@ import { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_FADE_TILES, SEAFLOOR_TIL
  *
  * - **Satellit** (default): Esri imagery;
  * - **Meeresboden** (2026-12-26, "Ocean X-Ray"): the land drawn light, the
- *   seafloor in deep-sea colours with its relief, the water 10 % over it,
+ *   seafloor in deep-sea colours with its relief, the water 14 % over it,
  *   Europe only.
  *
  * Wassertiefen (`depths`) adds the depth in steps and labelled lines to
@@ -55,13 +55,16 @@ const PLAIN: Palette = {
   town: "#3A3D41", village: "#5F6368", halo: "rgba(255,255,255,0.95)",
 };
 
-/** Meeresboden's land: the light Gelände colours of 2026-12-25. */
+/** Meeresboden's land: the light Gelände colours of 2026-12-25, 12 % less
+ *  saturated, with a firmer road edge and town name (2026-12-28, the user's
+ *  pick "Land von Tiefsee klar, ein ganz bisschen matter" in the artifact
+ *  "Kartenfarben Meeresboden"). */
 const LAND: Palette = {
-  land: "#EEF0E6", urban: "#E8E6DF", wood: "#C3DFB8", grass: "#D7E8C9", park: "#BFDDB5", sand: "#F1E6C6",
+  land: "#EEEFE7", urban: "#E7E6E0", wood: "#C4DDBA", grass: "#D7E6CB", park: "#C0DBB7", sand: "#EEE5C9",
   water: "#9DD0F5", waterName: "#3F78AE",
-  motorway: "#FAD46B", motorwayCase: "#E7B547", road: "#FFFFFF", roadCase: "#CFCFC8", minor: "#FFFFFF", minorCase: "#DADAD3",
+  motorway: "#FAD46B", motorwayCase: "#E7B547", road: "#FFFFFF", roadCase: "#C4C4BC", minor: "#FFFFFF", minorCase: "#DADAD3",
   rail: "#BFC1BB", building: "#E2E0D9", buildingEdge: "#D4D2CA", border: "#9AA0A6",
-  town: "#3A3D41", village: "#5F6368", halo: "rgba(255,255,255,0.92)",
+  town: "#2E3135", village: "#5F6368", halo: "rgba(255,255,255,0.92)",
 };
 
 const SATELLITE = {
@@ -84,7 +87,7 @@ export interface GroundParts { sources: Record<string, SourceSpecification>; lay
 /**
  * One ground: its sources, the layers under the weather (`layers`) and the
  * names over it (`names`). The depth layers are always there, shown when
- * `depths` is on (`setDepths` flips them).
+ * `depths` is on (`setGround` in lib/mapCore.ts flips them).
  */
 export function groundParts(ground: MapGround, depths = false): GroundParts {
   const parts = ground === "satellite" ? satelliteParts() : seafloorParts();
@@ -122,14 +125,20 @@ const DEPTH_ANCHORS: Record<MapGround, [string, string]> = {
 export const DEPTH_EDGES = [2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000];
 const CHART = ["#DDF3FB", "#C3E7F8", "#A6D9F3", "#89C8EC", "#6DB3DF", "#5499CD", "#4280B7", "#33679D", "#2B5A8C", "#244E7C", "#1E436C"];
 /** "Tiefsee": the seafloor from turquoise shallows to the dark deep (depth in m, colour). */
+// 2026-12-28, second pick ("Tiefsee ruhig" in the artifact "Kartenfarben
+// Meeresboden"): the deep blue as before, the middle depths slightly
+// desaturated and the shallows a light grey-blue instead of neon turquoise,
+// so the wind colours read better on the water. Before that the same day:
+// turquoise #00D1D1 → #0A2B55 (draft "Meeresboden: Neigung, Windstriche,
+// Farben"). The water's tint stays at 14 %, the relief's shadow at full.
 export const TIEFSEE: [number, string][] = [
-  [3500, "#06172C"], [1500, "#0A2746"], [600, "#0D3A62"], [200, "#115683"], [80, "#1774A0"],
-  [30, "#2595B5"], [12, "#3FB3BE"], [5, "#6BCBC6"], [1.5, "#93D9CF"],
+  [3500, "#0B2547"], [1500, "#0E3058"], [600, "#123D69"], [200, "#174C7A"], [80, "#215F8A"],
+  [30, "#307498"], [12, "#4689A5"], [5, "#619EB1"], [1.5, "#82B5C1"],
 ];
 const SEAFLOOR_LOOK = {
-  tint: "#0E4A6E", tintOpacity: 0.1,
-  shadow: "rgba(2,14,30,0.55)", highlight: "rgba(255,255,255,0.16)",
-  line: "rgba(255,255,255,0.6)", lineMinor: "rgba(255,255,255,0.32)", text: "#FFFFFF", halo: "rgba(6,34,58,0.7)",
+  tint: "#0E4A6E", tintOpacity: 0.14,
+  shadow: "rgba(2,14,30,1)", highlight: "rgba(255,255,255,0.16)",
+  line: "rgba(255,255,255,0.5)", lineMinor: "rgba(255,255,255,0.24)", text: "#FFFFFF", halo: "rgba(10,24,36,0.65)",
 };
 
 const TRANSPARENT = "rgba(0,0,0,0)";
@@ -199,18 +208,6 @@ function withDepthVisibility(layer: LayerSpecification, depths: boolean): LayerS
   return { ...layer, layout: { ...(layer.layout ?? {}), visibility: role === depths ? "visible" : "none" } } as LayerSpecification;
 }
 
-/** Shows or hides the depth layers of a loaded style, without a new style. `owns` limits it to some layers. */
-export function setDepths(
-  target: { getStyle(): { layers?: { id: string; metadata?: unknown }[] } | undefined; setLayoutProperty(id: string, name: string, value: unknown): unknown },
-  depths: boolean, owns: (id: string) => boolean = () => true,
-) {
-  for (const layer of target.getStyle()?.layers ?? []) {
-    const role = depthsRole(layer);
-    if (role === undefined || !owns(layer.id)) continue;
-    target.setLayoutProperty(layer.id, "visibility", role === depths ? "visible" : "none");
-  }
-}
-
 /** Where depth labels may sit: the data's area, 1° in from its edge. */
 function labelArea(): GeoJSON.Polygon {
   const [w, s, e, n] = seafloorDataEdge();
@@ -254,7 +251,7 @@ function depthParts(ground: MapGround): GroundParts {
 
 /**
  * Meeresboden: the light land, the sea floor in Tiefsee colours with its
- * relief (exaggerated 2× when tilted, mapStyle.ts), the water 10 % over it.
+ * relief (exaggerated 2× when tilted, mapStyle.ts), the water 14 % over it.
  * Where the build has no depths (outside Europe, gaps) the floor is 0 m and
  * clear, so the ordinary water colour under it shows.
  */
@@ -272,9 +269,9 @@ function seafloorParts(): GroundParts {
     // Where there is no seafloor, ordinary water; the floor's colours cover it elsewhere.
     floorSeaLayer(p.water),
     { id: "water-under", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": p.water } },
-    // The floor's colours come here (depthParts), then its relief, the water's 10 % and the lines.
+    // The floor's colours come here (depthParts), then its relief, the water's 14 % and the lines.
     { id: "seafloor-relief", type: "hillshade", source: SEAFLOOR_SOURCE, paint: { "hillshade-exaggeration": 0.75, "hillshade-shadow-color": s.shadow, "hillshade-highlight-color": s.highlight, "hillshade-accent-color": TRANSPARENT } },
-    // The edge of the data fades into the ordinary water (seafloorProtocol.ts), under the 10 % tint like the water beyond.
+    // The edge of the data fades into the ordinary water (seafloorProtocol.ts), under the 14 % tint like the water beyond.
     { id: "seafloor-fade", type: "raster", source: FADE_SOURCE, paint: { "raster-fade-duration": 0, "raster-resampling": "linear" } },
     { id: "water-tint", type: "fill", source: BASE, "source-layer": "water", paint: { "fill-color": s.tint, "fill-opacity": s.tintOpacity } },
     { id: "rail", type: "line", source: BASE, "source-layer": "transportation", minzoom: 10, filter: classIn("rail"), paint: { "line-color": p.rail, "line-width": 1, "line-dasharray": [3, 2] } },

@@ -1,3 +1,4 @@
+import { TUNING } from "./mapTuning";
 /**
  * The bottom dock's morph (2026-12-25, user choice M1 "Aus der Pille"): on
  * Spots the island is the dark pill; on Wind/Wellen it lies on the crest of
@@ -7,22 +8,21 @@
  *
  * Layout and colours come from CSS (public-map.css, map-island.css); this
  * only plays the in-between: the island slides (FLIP), its registered colour
- * variables cross over mid-way, the strip is clipped from the pill's box to
- * its own. The leaving strip is the very node React just removed, put back
+ * variables flow over the whole movement, the strip is clipped from the
+ * pill's box to its own. The bar's rounding and its shoulders follow the
+ * CSS variable --pm-dock on the same curve (public-map.css), so pill, crest
+ * and shoulders stay one surface throughout (2026-12-28, "Ein Zug"). The leaving strip is the very node React just removed, put back
  * for the length of the movement as an inert copy.
  */
 
-export const MORPH_MS = 560;
+export const MORPH_MS = TUNING.dockMorphMs.value;
 const MORPH_EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 const SLIDE_MS = 380;
 const SLIDE_EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 /** The island's colours (registered in map-island.css). */
 const ISLAND_COLORS = ["--island-ground", "--island-fg", "--island-fg-soft", "--island-pill", "--island-pill-fg", "--island-sep"] as const;
-/** Where in the movement the colours cross over (dark → light on opening). */
-const COLOR_FROM = 0.37;
-const COLOR_TO = 0.5;
-/** The strip's figures come in once it nearly has its size, and leave first. */
-const CONTENT_AT = 0.8;
+/** The strip's figures come in over the last third, and leave first. */
+const CONTENT_AT = 0.65;
 /** The clip's room for the strip's shadow at full size. */
 const SHADOW_ROOM = 24;
 
@@ -65,15 +65,10 @@ function fullClip(element: HTMLElement): string {
   return `inset(-${SHADOW_ROOM}px round ${radius + SHADOW_ROOM}px)`;
 }
 
-/** Opening crosses over at COLOR_FROM–COLOR_TO; closing, the mirror. */
-function colorFrames(name: string, from: string, to: string, opening: boolean): Keyframe[] {
-  const [a, b] = opening ? [COLOR_FROM, COLOR_TO] : [1 - COLOR_TO, 1 - COLOR_FROM];
-  return [
-    { [name]: from, offset: 0 },
-    { [name]: from, offset: a },
-    { [name]: to, offset: b },
-    { [name]: to, offset: 1 },
-  ];
+/** The colour flows over the whole movement (2026-12-28, "Ein Zug"; before
+ *  it crossed over in a short window at 37–50 %, which read as a jump). */
+function colorFrames(name: string, from: string, to: string): Keyframe[] {
+  return [{ [name]: from }, { [name]: to }];
 }
 
 /**
@@ -96,7 +91,7 @@ export function playDockMorph(dock: HTMLElement, before: DockSnapshot, now: Dock
   ISLAND_COLORS.forEach((name, i) => {
     const from = before.colors[i];
     const to = now.colors[i];
-    if (from && to && from !== to) animations.push(island.animate(colorFrames(name, from, to, now.docked), { duration: MORPH_MS }));
+    if (from && to && from !== to) animations.push(island.animate(colorFrames(name, from, to), timing));
   });
   const dark = before.docked ? now.colors[0] : before.colors[0];
   const radius = now.bar.height / 2;
@@ -107,7 +102,7 @@ export function playDockMorph(dock: HTMLElement, before: DockSnapshot, now: Dock
     strip.getAnimations().forEach((animation) => animation.cancel());
     const light = getComputedStyle(strip).backgroundColor;
     animations.push(strip.animate([{ clipPath: insetOf(before.bar, now.stripRect, before.bar.height / 2) }, { clipPath: fullClip(strip) }], timing));
-    if (dark) animations.push(strip.animate(colorFrames("backgroundColor", dark, light, true), { duration: MORPH_MS }));
+    if (dark) animations.push(strip.animate(colorFrames("backgroundColor", dark, light), timing));
     for (const child of Array.from(strip.children)) {
       animations.push(child.animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: CONTENT_AT }, { opacity: 1, offset: 1 }], { duration: MORPH_MS }));
     }
@@ -131,7 +126,7 @@ export function playDockMorph(dock: HTMLElement, before: DockSnapshot, now: Dock
     dock.appendChild(ghost);
     const light = getComputedStyle(ghost).backgroundColor;
     const shrink = ghost.animate([{ clipPath: fullClip(ghost) }, { clipPath: insetOf(now.bar, rect, radius) }], { ...timing, fill: "forwards" });
-    if (dark) ghost.animate(colorFrames("backgroundColor", light, dark, false), { duration: MORPH_MS, fill: "forwards" });
+    if (dark) ghost.animate(colorFrames("backgroundColor", light, dark), { ...timing, fill: "forwards" });
     // The copy has lost its scroll position: its figures stay hidden.
     for (const child of Array.from(ghost.children)) (child as HTMLElement).style.opacity = "0";
     const remove = () => ghost.remove();

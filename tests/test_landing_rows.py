@@ -1,4 +1,4 @@
-"""Landing rows "Aktuelle Topspots" / "Für nächste Woche vormerken": the
+"""Landing rows "Topspots" / "Nächste Woche": the
 published threshold rule, strongest-first order, and repeats only when a spot
 is good in both periods."""
 

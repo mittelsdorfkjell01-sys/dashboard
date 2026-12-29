@@ -3,6 +3,11 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./e2e",
   retries: process.env.CI ? 2 : 0,
+  // Reference pictures (e2e/map-visual.spec.ts) come from CI's machine via the
+  // "Map visual baselines" workflow. On CI a missing one fails instead of
+  // being written, else a retry would compare the run against itself.
+  updateSnapshots: process.env.CI ? "none" : "missing",
+  expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.04, threshold: 0.25 } },
   use: {
     baseURL: "http://127.0.0.1:4173",
     // Public E2E assertions exercise the German source catalogue. Pin the

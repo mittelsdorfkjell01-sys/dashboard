@@ -77,3 +77,6 @@ scripts/.db_url
 
 # local Vercel CLI project metadata
 .vercel
+# Map reference pictures are CI-made (Linux); local ones stay local.
+frontend/e2e/*-snapshots/*-win32.png
+frontend/e2e/*-snapshots/*-darwin.png

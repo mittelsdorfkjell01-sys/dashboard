@@ -78,3 +78,14 @@ nicht das Ziel: Es ist eine Anschauung, kein Forecast.
   zählen sie als zwei, Schuppen- und Hallenregel gelten für sie nicht.
 - Dachformen, Gebäudeteile mit eigener Form und echte Overture-Höhen kommen später
   (Overture-PMTiles: CORS offen, 181 GB, ODbL).
+
+## Nachbesserung 2026-12-28 (Bilder des Nutzers vom gekippten Meeresboden)
+
+| Anlass | Lösung | Auswirkung |
+|---|---|---|
+| Die Umströmung lag sichtbar *hinter* dem Haus | Die Striche schweben nah nur noch 3 m über dem Boden (12 m bis Zoom 13, dazwischen gleitend). Gekippt erschien ein Strich in 12 m Höhe ~25 m hinter dem Boden darunter. Häuser und Gelände verdecken die Striche dahinter (Tiefentest gegen MapLibres Tiefe, `renderingMode "3d"`). | Striche laufen sichtbar vor, neben und hinter dem Haus |
+| Ein langes Haus quer zum Wind wurde kaum umströmt | Jedes Haus ist sein Rechteck (Richtung der langen Kanten, halbe Länge und Breite, `boxOf`), nicht mehr ein flächengleicher Kreis. Der Wind sieht die Breite quer zu ihm; der Abstand zählt ab der Hausfront. | Die Luft teilt sich schon vor dem Haus |
+| Keine Verwirbelung im Nachlauf | Wirbelstraße: ein gemeinsamer Schwung (±42°), der sich alle 2,5 Hausbreiten umkehrt und mit den Strichen wandert. Die Natur hat 5 Breiten (St ≈ 0,2), halbiert, damit ein Wirbelpaar in den kurzen Nachlauf passt. Dazu ein wenig eigenes Schwanken. | Striche kräuseln sich hinter dem Haus gemeinsam |
+| Am Hang steckte das Dach bergseitig im Boden (Keile) | MapLibre stellt jedes Haus auf die Geländehöhe seiner Mitte. Die Höhe wird gekippt so angehoben, dass das Dach mindestens 80 % der Haushöhe über dem höchsten Boden des Grundrisses steht (`roofOverSlope`). Abgefragt wird an bis zu 8 Ecken je Haus, neu gerechnet, sobald feineres Gelände da ist. | Talseitig wird die Wand höher (wie bei Häusern am Hang); Teile mit eigener Basis bleiben |
+
+Kernbereich (10 %), Länge des Nachlaufs und Reichweite bleiben wie am 2026-12-27 gewählt.
