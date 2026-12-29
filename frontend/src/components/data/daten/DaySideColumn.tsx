@@ -124,8 +124,6 @@ function DayModelSpread({
   // The reading follows the selection; off this day, the day's middle hour.
   const shownIndex = selected >= 0 ? selected : Math.floor(hours.length / 2);
   const shown = hours[shownIndex];
-  const shownBand = bands[shownIndex];
-  const time = shown.localTime.slice(0, 5);
 
   // The scale holds every model, picked or not, so it does not jump when
   // models are picked.
@@ -149,19 +147,7 @@ function DayModelSpread({
       <div className="flex flex-col gap-3">
         <div className="flex items-end justify-between gap-4">
           <span aria-hidden="true" className="invisible w-0 overflow-hidden text-display-lg font-light leading-none">0</span>
-          <div className="mr-auto flex min-w-0 flex-col gap-1">
-            <h3 className="text-ui font-medium text-ink">{t("data.daySpreadTitle")}</h3>
-            <p className="text-ui tabular-nums text-muted" aria-live="polite">
-              {t("data.daySpreadAt", { time })}{" "}
-              <span className="font-medium text-ink">
-                {shownBand
-                  ? shownBand.low === shownBand.high
-                    ? `${formatWind(shownBand.mid, windUnit)} ${unit}`
-                    : `${formatWind(shownBand.low, windUnit)}–${formatWind(shownBand.high, windUnit)} ${unit}`
-                  : t("data.daySpreadNoModel")}
-              </span>
-            </p>
-          </div>
+          <h3 className="mr-auto min-w-0 text-ui font-medium text-ink">{t("data.daySpreadTitle")}</h3>
           {named && <ModelPicker modelIds={modelIds} excluded={excluded} onChange={onExcludedChange} />}
         </div>
         <div className="border-t border-line" />
@@ -171,7 +157,6 @@ function DayModelSpread({
 
       {named && (
         <div className="flex min-h-0 shrink flex-col lg:overflow-y-auto">
-          <p className="pb-1 text-data-caption tabular-nums text-muted">{t("data.daySpreadPerModel", { time })}</p>
           {perModel.length === 0 ? (
             <p className="border-t border-line-soft py-1.5 text-ui text-muted">{t("data.daySpreadNoModel")}</p>
           ) : (
