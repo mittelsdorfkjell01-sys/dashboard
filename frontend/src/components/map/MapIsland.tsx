@@ -85,14 +85,14 @@ export default function MapIsland<T extends string>({
       if (!rootRef.current?.contains(event.target as Node)) onOpenChange(false);
     };
     const key = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      event.preventDefault();
       // Focus inside the closing field would fall to <body>: hand it back.
       if (rootRef.current?.querySelector(".swd-island-panel")?.contains(document.activeElement)) layersButtonRef.current?.focus({ preventScroll: true });
       onOpenChange(false);
     };
     document.addEventListener("pointerdown", outside, true);
-    // Capture: run before any other Escape listener whose state update could
-    // commit (and make the field inert) first.
+    // The map's enclosing view handles Escape after the layer panel.
     window.addEventListener("keydown", key, true);
     return () => { document.removeEventListener("pointerdown", outside, true); window.removeEventListener("keydown", key, true); };
   }, [open, onOpenChange]);

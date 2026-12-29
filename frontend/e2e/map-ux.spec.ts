@@ -63,26 +63,28 @@ test("a tap 3 mm beside a spot picks it; between two spots the nearer wins (opti
 });
 
 test("a hand on the map stops a flight at once (option 35)", async ({ page }) => {
+  await page.clock.install();
   await open(page, "mode=spots&lat=54&lon=10&z=7");
   await expect(page.getByRole("group", { name: "Spots auf der Karte" }).getByRole("button", { name: "Spot A" })).toHaveCount(1, SPOTS_DRAWN);
+  // Keep the flight at the same point while the runner sends the drag events.
+  await page.clock.pauseAt(await page.evaluate(() => Date.now() + 5000));
   const origin = await groundOrigin(page);
   const a = await onScreen(page, [10, 54]);
   const before = (await camera(page)).zoom;
   await page.mouse.click(origin.x + a.x, origin.y + a.y);
-  await expect.poll(async () => (await camera(page)).moving).toBe(true);
-  await page.waitForTimeout(250);
-  // A drag mid-flight.
+  await page.clock.runFor(450);
+  const inFlight = await camera(page);
+  expect(inFlight.moving).toBe(true);
+  expect(inFlight.zoom).toBeGreaterThan(before);
+
   await page.mouse.move(origin.x + 200, origin.y + 200);
   await page.mouse.down();
   await page.mouse.move(origin.x + 260, origin.y + 230, { steps: 6 });
   await page.mouse.up();
-  const stopped = (await camera(page)).zoom;
-  await page.waitForTimeout(2500);
+  await page.clock.runFor(2500);
   const after = await camera(page);
-  // The flight would have ended at 11.5 (canvas zoom of 12.5); it stays where the hand stopped it.
-  expect(after.zoom).toBeLessThan(11);
-  expect(Math.abs(after.zoom - stopped)).toBeLessThan(0.3);
-  expect(after.zoom).toBeGreaterThanOrEqual(before - 0.01);
+  expect(after.moving).toBe(false);
+  expect(after.zoom).toBeCloseTo(inFlight.zoom, 2);
 });
 
 test("the link keeps ground, depths, globe, tilt, turn and the chosen spot over reload and back (option 36)", async ({ page }) => {

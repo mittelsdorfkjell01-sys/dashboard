@@ -765,15 +765,14 @@ export default function LocatorMap({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      if (layersOpen) setLayersOpen(false);
-      else if (picking) setPicking(false);
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (picking) setPicking(false);
       else if (sheet) closeSheet();
       else if (fullscreen) closeFullscreen();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [closeFullscreen, closeSheet, fullscreen, layersOpen, picking, sheet]);
+  }, [closeFullscreen, closeSheet, fullscreen, picking, sheet]);
 
   useEffect(() => {
     if (!fullscreen) return;
