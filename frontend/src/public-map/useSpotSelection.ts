@@ -11,6 +11,7 @@ import { MAX_ZOOM, reducedMotion, SPOT_CLOSE_ZOOM, toCanvasZoom, type Selection 
 import { ensureSelectedImage } from "./spotImages";
 import { clusterLeaves, heldMarks, showSpotNames, updateSpotLayers, whenSpotsDrawn, whenSpotsReady, type SpotLayerState, type SpotMark } from "./spotLayers";
 import { useMapPlaces } from "./useMapPlaces";
+import { markSpotsDrawn } from "./startMarks";
 
 /**
  * What is chosen on /map (option 43, split out of PublicMap.tsx on
@@ -49,6 +50,7 @@ export function useSpotSelection(options: {
     spotNamesRef.current = new Map(spots.map((spot) => [spot.id, spot.name]));
     spotStateRef.current = { ...spotStateRef.current, spots, originsMixed };
     if (map) updateSpotLayers(map, spotStateRef.current, { spots: true });
+    if (map) markSpotsDrawn(map, spots.length);
     if (map) updateTonesRef.current(tilesRef.current);
   }, [map, spots, originsMixed, spotNamesRef, spotStateRef, tilesRef, updateTonesRef]);
   useEffect(() => {

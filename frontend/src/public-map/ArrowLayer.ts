@@ -7,6 +7,7 @@ import type { WaterMask } from "./waterMask";
 import { fromBearing, turnAndScale, type TerrainFlowSource } from "../weather-map/terrainFlow";
 import { t } from "i18next";
 import { TUNING } from "./mapTuning";
+import { markOnce, START_MARK } from "./startMarks";
 
 /* ------------------------------------------------------------------------
  * Field arrows for wind AND waves (2026-11-19 spec, density reworked
@@ -343,6 +344,7 @@ export class ArrowLayer implements CustomLayerInterface {
     gl.vertexAttribPointer(shape, 4, gl.FLOAT, false, STRIDE * 4, 16);
     this.index.bind(gl, quads);
     gl.drawElements(gl.TRIANGLES, quads * 6, gl.UNSIGNED_INT, 0);
+    markOnce(START_MARK.weather);
     for (const location of [center, corner, shape]) gl.disableVertexAttribArray(location);
   }
 

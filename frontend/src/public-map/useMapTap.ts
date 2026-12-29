@@ -3,7 +3,7 @@ import type * as maplibregl from "maplibre-gl";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import type { Spot } from "../lib/types";
 import { hasSeafloor } from "../lib/mapTileSources";
-import { seafloorDepthAt } from "../lib/seafloorProtocol";
+import { seafloorDepthAt } from "../lib/seafloorTiles";
 import type { ExplorerMode } from "../weather-map/fieldUrlState";
 import type { Selection } from "./mapHelpers";
 import type { GroundView } from "./mapStyle";

@@ -9,13 +9,14 @@ import { vectorTileTemplate } from "./mapTileSources";
  * With the tile cache (public/tile-sw.js) they then stay for later visits.
  * Only what opening needs (~25 tiles); zooming out on /map is warmed there.
  * The landing warms /map's code (`prefetchPublicMap`).
- * Never on Save-Data or 2G.
+ * Never on Save-Data, 2G or 3G.
  */
 
-/** Save-Data and slow connections get nothing fetched ahead. */
+/** Save-Data and slow connections (2G, and 3G since 2026-12-29, option 15)
+ *  get nothing fetched ahead: no tiles, no next hour, no code. */
 export function allowsPrefetch(): boolean {
   const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-  return !connection?.saveData && !["slow-2g", "2g"].includes(connection?.effectiveType ?? "");
+  return !connection?.saveData && !["slow-2g", "2g", "3g"].includes(connection?.effectiveType ?? "");
 }
 
 /** The Lage map opens at canvas zoom 14 (components/LocatorMap INITIAL_ZOOM

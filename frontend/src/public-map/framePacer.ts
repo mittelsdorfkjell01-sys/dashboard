@@ -36,8 +36,19 @@ export class FramePacer {
   private steppedUpAt = -1;
   private cost = 0;
 
-  /** The lowest divisor this screen gets: ~60 fps at most. */
-  get base(): number { return this.vsync < 11 ? 2 : 1; }
+  /** No input for a while (option 11): half the rate, ~30 fps. */
+  private idle = false;
+
+  /** The lowest divisor this screen gets: ~60 fps at most, ~30 when idle. */
+  get base(): number { return (this.vsync < 11 ? 2 : 1) * (this.idle ? 2 : 1); }
+
+  /** Idle after a minute without input (option 11); input brings the full rate back at once. */
+  setIdle(idle: boolean) {
+    if (idle === this.idle) return;
+    this.idle = idle;
+    this.divisor = Math.max(this.base, idle ? this.divisor : this.divisor / 2);
+    this.frames = [];
+  }
 
   /** Gap between two animation frames (ms): keeps the refresh estimate. */
   noteFrameGap(gap: number) {
@@ -82,5 +93,47 @@ export class FramePacer {
     this.divisor = Math.max(this.base, Math.min(MAX_DIVISOR, divisor));
     this.changedAt = now;
     this.frames = [];
+  }
+}
+
+/** Streak density per load level (option 10): full, three quarters, half. */
+export const DENSITY_AT_LEVEL = [1, 0.75, 0.5, 0.5] as const;
+/** From this level on the colour field's sheltered tiles are built coarser. */
+export const COARSE_FIELD_LEVEL = 3;
+const STRAIN_MS = 2000;
+const EASE_MS = 10_000;
+
+/**
+ * The load governor (option 10, 2026-12-29). When the frame pacer has had to
+ * slow the streaks down (its divisor above the screen's base) for two seconds,
+ * the map does less per frame instead: first fewer streaks (level 1, 2), then
+ * coarser sheltered field tiles (level 3). Never fewer data: every hour,
+ * every tile and every value stays. Ten quiet seconds step back one level.
+ */
+export class LoadGovernor {
+  level = 0;
+  private strainedSince = -1;
+  private easySince = -1;
+
+  /** Called once per streak frame; true when the level changed. */
+  update(now: number, strained: boolean): boolean {
+    if (strained) {
+      this.easySince = -1;
+      if (this.strainedSince < 0) this.strainedSince = now;
+      if (now - this.strainedSince >= STRAIN_MS && this.level < DENSITY_AT_LEVEL.length - 1) {
+        this.level += 1;
+        this.strainedSince = now;
+        return true;
+      }
+      return false;
+    }
+    this.strainedSince = -1;
+    if (this.easySince < 0) this.easySince = now;
+    if (now - this.easySince >= EASE_MS && this.level > 0) {
+      this.level -= 1;
+      this.easySince = now;
+      return true;
+    }
+    return false;
   }
 }
