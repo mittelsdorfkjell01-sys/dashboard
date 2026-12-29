@@ -114,7 +114,8 @@ umlenkt, beschleunigt und abschattet und wie geschlossene Buchten Wellen dämpfe
   - Gelände (Mapterhorn, Überhöhung 1,5) nur im gekippten Zustand.
   - Ohne GPU (SwiftShader) kippt die Ansicht, aber ohne Geländenetz (gemessen
     2026-12-23: 10× langsamer).
-  - Die Wassermaske steht gekippt auf demselben Gelände.
+  - Die Wassermaske (seit 2026-12-28 ein Pass der Hauptkarte, `public-map/waterMask.ts`)
+    liegt auf Meereshöhe; an der Küste (~0 m) trifft sie das gekippte Gelände.
 
 ## Auswirkungen und Grenzen
 
@@ -123,7 +124,15 @@ umlenkt, beschleunigt und abschattet und wie geschlossene Buchten Wellen dämpfe
   Simulation.
 - **Keine Forecast-Zahl ändert sich.** Wo Partikel in einer Bucht langsamer laufen,
   zeigt der angetippte Punkt weiterhin den rohen Wert (bewusst, Testphase).
-- **Produktion (Entscheidung 2026-12-26: „Vercel rechnet bei Bedarf“):**
+- **Produktion seit 2026-12-28 (Option 16, Nutzerentscheidung „vorrechnen + hochladen“):**
+  - Ganz Europa vorgerechnet (Workflow „Terrain flow tiles“, Lauf 52404678069, 8 Teile),
+    nur Kacheln mit Korrektur auf R2 unter `terrain-flow/tf2/`: 105 164 Dateien, 3,26 GB.
+    Neutrale Kacheln fehlen dort; die Karte liest 404 als neutral.
+  - Die Karte liest sie über die Weiterleitung `/terrain-flow/…` (gleicher Ursprung, keine
+    CSP-Änderung): `VITE_TERRAIN_FLOW_URL=/terrain-flow/tf2` im `buildCommand` von `vercel.json`.
+    Stichprobe Kieler Bucht: R2-Kachel byte-gleich mit der bei Bedarf gerechneten.
+  - `/api/terrain-flow` bleibt als Rückfall bestehen, wird von der Karte aber nicht mehr gefragt.
+- **Vorher (Entscheidung 2026-12-26: „Vercel rechnet bei Bedarf“):**
   - Projekt surfwinddata: `TERRAIN_FLOW_ENABLED=true`,
     `TERRAIN_FLOW_DIR=/tmp/terrain-flow` (nur `/tmp` ist auf Vercel beschreibbar),
     `VITE_TERRAIN_FLOW_URL=/api/terrain-flow/tf1` (gleicher Ursprung, keine CSP-Änderung;

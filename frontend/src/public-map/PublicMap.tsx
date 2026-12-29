@@ -1,5 +1,4 @@
 import { reportMapError } from "./mapErrors";
-import { releaseStyleTextures } from "../lib/styleRelease";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import * as maplibregl from "maplibre-gl";
 import "../lib/maplibreWorker";
@@ -30,14 +29,14 @@ import ForecastTile, { type TileHour } from "./ForecastTile";
 import { playDockMorph, snapshotDock, type DockSnapshot } from "./dockMorph";
 import { headlineWaveFromDeg, headlineWaveM, headlineWavePeriodS } from "../lib/waveReading";
 import { usePointForecast } from "./pointForecast";
-import { groundStyle, groundTilts, setGroundCamera, isLightTier, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, NAMES_FROM, showCoastline, syncTerrain, terrainExaggeration, waterMaskStyle, type GroundView } from "./mapStyle";
+import { groundStyle, groundTilts, housesAnchors, setGroundCamera, isLightTier, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, NAMES_FROM, showCoastline, showGround, syncTerrain, terrainExaggeration, type GroundView } from "./mapStyle";
+import { terrainSourceFor } from "../lib/mapCore";
 import { installMouseCamera } from "./mouseCamera";
-import { setDepths } from "../lib/mapLook";
 import { hasSeafloor } from "../lib/mapTileSources";
 import { seafloorDepthAt } from "../lib/seafloorProtocol";
 import { TerrainFlowSource, terrainFlowBaseUrl } from "../weather-map/terrainFlow";
 import { attachHouses, type Houses3D } from "../lib/buildings/houses3d";
-import { WaterMaskTexture } from "./overlayGl";
+import { WaterMaskLayer } from "./waterMask";
 import { useSiteTheme } from "../lib/theme";
 import { getLenis } from "../lib/lenis";
 import MapIsland, { IslandButton, IslandDivider, IslandGrounds, IslandSwitch, LocateGlyph } from "../components/map/MapIsland";
@@ -176,8 +175,9 @@ function tilesAre(tiles: DecodedFieldTile[], product: "wind" | "waves"): boolean
  *
  * Since stage 2 (2026-12-05) everything up to the spot marks is ONE MapLibre
  * map: field, particles and arrows are custom layers between the ground and
- * the names. Only the hidden water mask is a second map, built on the
- * first visit to the wave map.
+ * the names. Since 2026-12-28 there is no second map at all: the water
+ * mask is a pass of this one (waterMask.ts), and both grounds live in its
+ * style (lib/mapCore.ts, shared with the Spot-Info map).
  */
 /** Spot names: white on imagery, dark on Meeresboden's light land. */
 function inkFor(ground: GroundView["ground"]): SpotLayerState["ink"] {
@@ -277,23 +277,19 @@ export default function PublicMap({ embedded, onSpotSelect }: {
 
   // --- map ------------------------------------------------------------------
   const groundRef = useRef<HTMLDivElement>(null);
-  const maskRef = useRef<HTMLDivElement>(null);
   const bloomRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<MapLibreMap | null>(null);
   const [mapError, setMapError] = useState<string | null>(null);
   const [viewport, setViewport] = useState<{ center: [number, number]; bounds: FieldViewportBounds }>();
   /** The coastline over a colour field: only while one is drawn (2026-12-28: over the bare Meeresboden it drew a dark seam where sea and river meet). */
   const coastRef = useRef(false);
-  const layersRef = useRef<{ field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; mask?: MapLibreMap; waterMask?: WaterMaskTexture }>({});
-  /** Creates the hidden water mask on first use (set by the map effect). */
-  const ensureMaskRef = useRef<() => MapLibreMap | undefined>(() => undefined);
+  const layersRef = useRef<{ field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; waterMask?: WaterMaskLayer }>({});
   const spotNamesRef = useRef(new Map<string, string>());
   const spotStateRef = useRef<SpotLayerState>({ spots: [], originsMixed: false, selected: null, spotsMode: initialUrl.current.mode === "spots", callout: initialUrl.current.mode === "spots" && !embedded?.minimal, ink: inkFor("satellite") });
 
   useEffect(() => {
-    if (!groundRef.current || !maskRef.current) return;
+    if (!groundRef.current) return;
     let ground: MapLibreMap;
-    const maskContainer = maskRef.current;
     const camera = { center: initialUrl.current.center, zoom: toCanvasZoom(initialUrl.current.zoom) };
     try {
       ground = new maplibregl.Map({
@@ -336,42 +332,18 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       setMapError(reportMapError("start", error));
       return;
     }
-    const waterMask = new WaterMaskTexture(() => (modeRef.current === "waves" ? layersRef.current.mask?.getCanvas() ?? null : null));
+    // The water mask (white = sea) that cuts the wave colour at the real
+    // coastline: a pass of this map since 2026-12-28 (waterMask.ts, option
+    // 2), drawn only on the wave map. Before, a hidden second map.
+    const waterMask = new WaterMaskLayer(ground, () => modeRef.current === "waves");
     layersRef.current.waterMask = waterMask;
-    // Hidden water mask (white = sea) that cuts the wave colour at the real
-    // coastline; its pixels are read by the field layer, hence preserved.
-    // Built on the first visit to the wave map (2026-12-06): Spots and Wind —
-    // and so every map embedded in a page — never need it, and it cost a
-    // WebGL context and a tile load each.
-    ensureMaskRef.current = () => {
-      if (layersRef.current.mask) return layersRef.current.mask;
-      let mask: MapLibreMap;
-      try {
-        mask = new maplibregl.Map({
-          container: maskContainer, style: waterMaskStyle(viewRef.current),
-          center: ground.getCenter(), zoom: ground.getZoom(),
-          minZoom: viewRef.current.globe ? 0.6 : 1.5, maxZoom: MAX_ZOOM, attributionControl: false, interactive: false, renderWorldCopies: false, fadeDuration: 0,
-          canvasContextAttributes: { preserveDrawingBuffer: true, antialias: true },
-        });
-      } catch {
-        // Without the mask the wave colour stops at the model's coarse coast.
-        return undefined;
-      }
-      mask.jumpTo({ padding: ground.getPadding() });
-      mask.on("style.load", () => syncTerrain(mask, ground.getPitch() > 0.5, isSoftwareRendered(ground), terrainExaggeration(viewRef.current.ground)));
-      // The mask paints a frame after the camera moved; repaint the ground
-      // with its new picture, so the coast cut never trails behind a pan.
-      mask.on("render", () => { waterMask.markDirty(); if (modeRef.current === "waves") ground.triggerRepaint(); });
-      layersRef.current.mask = mask;
-      return mask;
-    };
     // The weather layers, between the ground and the names (stage 2,
-    // 2026-12-05). Every style load (Satellit / Meeresboden, globe) starts without
-    // them, so they go in again each time.
+    // 2026-12-05). Since 2026-12-28 a ground switch keeps the style; a style
+    // load (the start, a reload after a lost context) still needs them put in.
     const installWeather = () => {
       const { field, particles, arrows } = layersRef.current;
       if (!ground.getLayer(NAMES_FROM)) return;
-      for (const layer of [field, particles, arrows]) if (layer && !ground.getLayer(layer.id)) ground.addLayer(layer, NAMES_FROM);
+      for (const layer of [waterMask, field, particles, arrows]) if (layer && !ground.getLayer(layer.id)) ground.addLayer(layer, NAMES_FROM);
       showCoastline(ground, coastRef.current);
     };
     ground.on("style.load", installWeather);
@@ -410,14 +382,11 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       });
     };
     ground.on("style.load", installSpots);
-    // Tilted, the ground (and the hidden water mask) stand on real terrain;
-    // flat they carry none. A new style starts without terrain.
+    // Tilted, the ground stands on real terrain; flat it carries none.
     const software = () => isSoftwareRendered(ground);
     const keepTerrain = () => {
-      const exaggeration = terrainExaggeration(viewRef.current.ground);
-      syncTerrain(ground, ground.getPitch() > 0.5, software(), exaggeration);
-      const mask = layersRef.current.mask;
-      if (mask?.isStyleLoaded()) syncTerrain(mask, ground.getPitch() > 0.5, software(), exaggeration);
+      const { ground: chosen } = viewRef.current;
+      syncTerrain(ground, ground.getPitch() > 0.5, software(), terrainExaggeration(chosen), terrainSourceFor(chosen));
     };
     // Wind, colour and arrows stay on the water, also over the seafloor.
     keepWeatherOnSurface(ground);
@@ -470,15 +439,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     };
     if (ground.isStyleLoaded()) start();
     else ground.once("style.load", start);
-    ground.on("move", () => {
-      // The water mask only matters on the wave map; elsewhere it stays put
-      // instead of rendering a second map on every frame (2026-12-02). It is
-      // brought to the camera when the wave map opens. The padding travels
-      // too (2026-11-21): `easeTo({ padding })` on a spot tap keeps it on the
-      // ground map, and without it the mask sat offset from the ground.
-      if (modeRef.current === "waves") layersRef.current.mask?.jumpTo({ center: ground.getCenter(), zoom: ground.getZoom(), pitch: ground.getPitch(), bearing: ground.getBearing(), padding: ground.getPadding() });
-    });
-    const resize = new ResizeObserver(() => requestAnimationFrame(() => { ground.resize(); layersRef.current.mask?.resize(); }));
+    const resize = new ResizeObserver(() => requestAnimationFrame(() => ground.resize()));
     resize.observe(groundRef.current);
     // Coarser tiles are fetched ahead while the map idles, so zooming out
     // finds them in the cache (2026-12-02): land detail and the imagery a
@@ -501,11 +462,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       layersRef.current.arrows?.destroy();
       layersRef.current.field?.destroy();
       waterMask.destroy();
-      const mask = layersRef.current.mask;
       layersRef.current = {};
-      ensureMaskRef.current = () => undefined;
-      // MapLibre frees each map's WebGL context on remove.
-      mask?.remove();
+      // MapLibre frees the map's WebGL context on remove.
       ground.remove();
       setMap(null);
     };
@@ -725,18 +683,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     return () => { map.off("move", onMove); map.off("moveend", onMoveEnd); };
   }, [map, mode, source, fieldAt]);
 
-  // The mask only follows the camera on the wave map: built on the first
-  // entry, caught up on every later one.
-  useEffect(() => {
-    if (!map || mode !== "waves") return;
-    const mask = ensureMaskRef.current();
-    const { waterMask } = layersRef.current;
-    if (!mask) return;
-    mask.jumpTo({ center: map.getCenter(), zoom: map.getZoom(), pitch: map.getPitch(), bearing: map.getBearing(), padding: map.getPadding() });
-    // Whatever it last drew belongs to an older camera.
-    waterMask?.markDirty();
-  }, [map, mode]);
-
   // The overview without a shared camera (the landing's map pill) opens over
   // Europe with all its spots in view (2026-12-27; 2026-12-26 it opened close
   // in on the densest coast — the Canaries).
@@ -823,6 +769,8 @@ export default function PublicMap({ embedded, onSpotSelect }: {
     if (!map || embeddedRef.current || isLightTier(map)) return;
     const houses = attachHouses(map, {
       wanted: () => groundTilts(viewRef.current),
+      flatLayer: () => housesAnchors(viewRef.current.ground).flat,
+      beforeLayer: () => housesAnchors(viewRef.current.ground).before,
       onField: (field) => { layersRef.current.particles?.setHouses(field); map.triggerRepaint(); },
       onHouses: (count) => { if (groundRef.current) groundRef.current.dataset.houses = String(count); },
     });
@@ -844,24 +792,25 @@ export default function PublicMap({ embedded, onSpotSelect }: {
    *  3D-Sicht bleiben"; before, the way back landed flat). */
   const leftTiltRef = useRef<{ pitch: number; bearing: number } | null>(null);
 
-  // Satellit / Meeresboden and the globe: the map and its water mask take
-  // the new style (the projection lives in it); weather layers, coastline and
-  // spots go back in on its style.load. The globe keeps the zoom (2026-12-27).
+  // Satellit / Meeresboden and the globe, in place since 2026-12-28 (the
+  // shared core, lib/mapCore.ts): the chosen ground's layers shown, the
+  // projection set; the weather, coastline and spot layers stay. Before, a
+  // new style each time, which dropped and re-added every custom layer.
+  // The globe keeps the zoom (2026-12-27).
   const restyle = useCallback((next: GroundView, previous: GroundView) => {
-    const { mask } = layersRef.current;
     if (!map) return;
     // Only the depths: their layers are in every style, a flip is enough.
     if (next.ground === previous.ground && next.globe === previous.globe) {
-      if (next.depths !== previous.depths) setDepths(map, next.depths);
+      // Only the chosen ground's depth layers: both grounds share the style.
+      if (next.depths !== previous.depths) showGround(map, next);
       return;
     }
     // The camera first, on the style still in place: Satellit and the globe
     // stay flat and north-up, so a tilted or turned view levels out under the
     // still of the old ground and the new one wipes in already flat
     // (2026-12-27). Back on Meeresboden the 3D view comes back as it was.
-    // Done after setStyle, the levelling dropped the terrain of a style
-    // still loading: MapLibre threw, and the still of the old ground stayed
-    // until the next switch (2026-12-28, "von Seafloor zu Satellit buggt es").
+    // (Done after the old setStyle, the levelling dropped the terrain of a
+    // style still loading and the still of the old ground stayed, 2026-12-28.)
     if (!embeddedRef.current) {
       const tilts = groundTilts(next);
       if (!tilts && groundTilts(previous) && (map.getPitch() > 0.5 || Math.abs(map.getBearing()) > 0.5)) {
@@ -873,20 +822,20 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         leftTiltRef.current = null;
         map.jumpTo(back);
       }
-      if (mask) mask.jumpTo(tilts ? { pitch: map.getPitch(), bearing: map.getBearing() } : { pitch: 0, bearing: 0 });
     }
     spotStateRef.current = { ...spotStateRef.current, ink: inkFor(next.ground) };
-    releaseStyleTextures(map);
-    map.setStyle(groundStyle(next), { diff: false });
-    if (mask) releaseStyleTextures(mask);
-    mask?.setStyle(waterMaskStyle(next), { diff: false });
+    showGround(map, next);
+    updateSpotLayers(map, spotStateRef.current, { ink: true });
+    if (next.globe !== previous.globe) {
+      map.setProjection({ type: next.globe ? "globe" : "mercator" });
+      // The zoom stays as it is (2026-12-27: "bei der gleichen Zoom-Stärke
+      // bleiben"); before, the globe flew out to 1.6 and the flat map in to 4.
+      map.setMinZoom(next.globe ? 0.6 : 1.5);
+    }
+    // Each ground stands on its own heights when tilted.
+    syncTerrain(map, map.getPitch() > 0.5, isSoftwareRendered(map), terrainExaggeration(next.ground), terrainSourceFor(next.ground));
     imageryZoomRef.current?.refresh();
     housesRef.current?.refresh();
-    if (next.globe === previous.globe) return;
-    const floor = next.globe ? 0.6 : 1.5;
-    // The zoom stays as it is (2026-12-27: "bei der gleichen Zoom-Stärke
-    // bleiben"); before, the globe flew out to 1.6 and the flat map in to 4.
-    for (const target of [map, mask]) target?.setMinZoom(floor);
   }, [map]);
   const applyView = useCallback((next: GroundView) => {
     const previous = viewRef.current;
@@ -1225,7 +1174,6 @@ export default function PublicMap({ embedded, onSpotSelect }: {
         data-tilted={camera.tilted ? "true" : undefined}
         data-bearing={camera.bearing}
       />
-      <div ref={maskRef} className="swd-pm-mask" aria-hidden="true" />
       {depthTap && (
         <div ref={depthPillRef} className="swd-pm-depth" role="status">
           <span className="swd-pm-depth-pill">

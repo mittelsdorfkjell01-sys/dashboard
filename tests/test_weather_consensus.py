@@ -31,3 +31,18 @@ def test_wind_consensus_uses_vector_direction_and_enforces_gust_floor():
     assert result is not None
     assert result.direction_deg == pytest.approx(356.66, abs=0.1)
     assert result.gust_ms >= result.speed_ms
+
+
+def test_wind_consensus_keeps_each_valid_member_speed():
+    result = calculate_wind_consensus(
+        [
+            WindMember("icon_d2", 8.0, 270.0),
+            WindMember("ecmwf_ifs", 6.0, 280.0),
+            WindMember("broken", float("nan"), 270.0),
+        ],
+        lead_hours=12,
+    )
+    assert result is not None
+    assert result.members == {"icon_d2": 8.0, "ecmwf_ifs": 6.0}
+    assert min(result.members.values()) == result.low_ms
+    assert max(result.members.values()) == result.high_ms

@@ -1664,3 +1664,54 @@ test("Ein Schalter, der in den Link schreibt, lässt die Seite an ihrer Stelle",
   await page.waitForTimeout(400);
   expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(300);
 });
+
+test("Modellspanne nennt die Modelle, lässt sie wählen und bleibt neben dem Tag", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await mockApi(page);
+  // Per-model wind (2026-12-28): three models around the mock wind.
+  const withModels = {
+    ...forecast,
+    days: forecast.days.map((day) => ({
+      ...day,
+      hours: day.hours.map((hour) => {
+        const models = { icon_d2: hour.wind + 3, ecmwf_ifs: hour.wind, ncep_gfs_global: Math.max(0, hour.wind - 4) };
+        return { ...hour, wind_models: models, wind_spread: { low: models.ncep_gfs_global, median: hour.wind, high: models.icon_d2, n: 3 } };
+      }),
+    })),
+  };
+  await page.route("**/spots/test/forecast?*", (route) => route.fulfill({ json: withModels }));
+  await page.goto("/spot/test/daten");
+
+  const spread = page.getByRole("region", { name: "Modellspanne" });
+  await spread.scrollIntoViewIfNeeded();
+  await expect(spread.getByText("Uhr", { exact: false })).toHaveCount(0);
+  await expect(spread.getByRole("listitem")).toHaveCount(3);
+  await expect(spread.getByRole("listitem").first()).toContainText("ICON-D2");
+
+  // The divider under the header meets the line under the big number, and
+  // the column ends with the day beside it instead of lengthening the page.
+  const geometry = await page.evaluate(() => {
+    const day = document.querySelector('section[aria-label="Tagesübersicht"]');
+    const left = day?.firstElementChild as HTMLElement | null;
+    const leftLine = left?.querySelector(".border-t.border-line") as HTMLElement | null;
+    const side = document.querySelector('section[aria-label="Modellspanne"]') as HTMLElement | null;
+    const sideLine = side?.querySelector(".border-t.border-line") as HTMLElement | null;
+    const box = (el: Element | null | undefined) => el?.getBoundingClientRect() ?? null;
+    return { leftLine: box(leftLine), sideLine: box(sideLine), left: box(left), side: box(side), aside: box(side?.parentElement) };
+  });
+  expect(geometry.leftLine && geometry.sideLine).toBeTruthy();
+  expect(Math.abs(geometry.leftLine!.top - geometry.sideLine!.top)).toBeLessThanOrEqual(1);
+  expect(geometry.side!.bottom).toBeLessThanOrEqual(geometry.left!.bottom + 1);
+  expect(geometry.side!.width).toBeGreaterThanOrEqual(geometry.aside!.width - 1);
+
+  // Picking: take one model out, the list and the count follow.
+  await spread.getByRole("button", { name: /Modelle/ }).click();
+  const panel = page.getByRole("dialog", { name: "Wettermodelle wählen" });
+  await expect(panel.getByRole("checkbox")).toHaveCount(3);
+  await panel.getByRole("checkbox", { name: /GFS/ }).uncheck();
+  await expect(spread.getByRole("button", { name: /Modelle/ })).toContainText("2 von 3");
+  await expect(spread.getByRole("listitem")).toHaveCount(2);
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await page.screenshot({ path: "test-results/model-spread-desktop.png", clip: { x: 0, y: Math.max(0, geometry.left!.top - 40), width: 1440, height: geometry.left!.height + 80 } });
+});

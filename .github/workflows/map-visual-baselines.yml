@@ -1,0 +1,38 @@
+name: Map visual baselines
+
+# Makes the reference pictures for e2e/map-visual.spec.ts on CI's own machine
+# (Linux, software WebGL) and uploads them as an artefact: unzip it into
+# frontend/e2e/map-visual.spec.ts-snapshots and commit the files. Run it
+# after a deliberate change to how the map looks (map maturity option 47,
+# 2026-12-28). Pushing a branch named visual-baselines/* runs it too, for a
+# branch whose workflow is not on main yet.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["visual-baselines/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test e2e/map-visual.spec.ts --project=chromium-desktop --update-snapshots=all --retries=0
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: map-visual-baselines
+          path: frontend/e2e/map-visual.spec.ts-snapshots/*-linux.png
+          if-no-files-found: error

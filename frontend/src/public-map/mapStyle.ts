@@ -1,8 +1,8 @@
 import { LngLat } from "maplibre-gl";
 import type { LayerSpecification, Map as MapLibreMap, StyleSpecification } from "maplibre-gl";
-import { DEFAULT_VIEW, globeSky, groundParts, TILT_SKY, type MapGround, type MapView } from "../lib/mapLook";
-import { GLYPHS_URL, RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_MAXZOOM, VECTOR_TILEJSON_URL as TILES_URL } from "../lib/mapTileSources";
-import { SEAFLOOR_TERRAIN_TILES } from "../lib/seafloorProtocol";
+import { DEFAULT_VIEW, type MapGround, type MapView } from "../lib/mapLook";
+import { groundsStyle, groundLayer, setGround, skyFor, terrainSourceFor } from "../lib/mapCore";
+import { waterFillLayer } from "./waterMask";
 
 /**
  * The style of the public map: Satellit or Meeresboden, flat or as a globe
@@ -10,9 +10,11 @@ import { SEAFLOOR_TERRAIN_TILES } from "../lib/seafloorProtocol";
  * map). Before: Gelände, Karte or Satellit, light or dark (2026-12-25 to
  * 12-27); "Papier" and "Schiefer und Sand" (2026-11-28 to 12-25).
  *
- * ONE style since stage 2 (2026-12-05): the ground, then the weather layers
- * (custom layers, inserted before `NAMES_FROM`), then relief, coastline and
- * names, then the spots. A hidden WATER MASK map stays for the wave colour.
+ * ONE style since stage 2 (2026-12-05), both grounds in it since 2026-12-28
+ * (lib/mapCore.ts, shared with Spot-Info): the grounds, then the weather
+ * layers (custom layers, inserted before `NAMES_FROM`) and the coastline,
+ * then the names, then the spots. The water mask for the wave colour is a
+ * pass of this map since 2026-12-28 (waterMask.ts), no second map.
  */
 export type { MapGround };
 export type GroundView = MapView;
@@ -31,24 +33,12 @@ export const DETAIL_FROM = 10.5;
  * seafloor depth — the tilt stops before the sky. 80° that morning, 60 before.
  */
 export const MAX_PITCH = 65;
-/** The water mask's land relief, when it stands on terrain under Meeresboden. */
+/** The land's relief when tilted (Spot-Info's Satellit stands on it too). */
 export const TERRAIN_EXAGGERATION = 1.5;
 /** Meeresboden stands on the seafloor, twice as high (2026-12-26, owner's pick). */
 export const SEAFLOOR_EXAGGERATION = 2;
-/** The tilted view's own copy of the relief, so hillshade and terrain do not share one source. */
-export const TERRAIN_SOURCE = "terrain";
-
 export function terrainExaggeration(ground: MapGround): number {
   return ground === "seafloor" ? SEAFLOOR_EXAGGERATION : TERRAIN_EXAGGERATION;
-}
-
-/** The heights a tilted view stands on: only Meeresboden tilts. `surface`:
- *  the water mask stays on the sea surface (0 m), on the land's relief. */
-function withTerrainSource(style: StyleSpecification, view: GroundView, surface = false): StyleSpecification {
-  if (!groundTilts(view)) return style;
-  const seafloor = view.ground === "seafloor" && !surface;
-  const tiles = seafloor ? [SEAFLOOR_TERRAIN_TILES] : [RELIEF_URL];
-  return { ...style, sources: { ...style.sources, [TERRAIN_SOURCE]: { type: "raster-dem", tiles, tileSize: 512, encoding: "terrarium", maxzoom: seafloor ? SEAFLOOR_MAXZOOM : RELIEF_MAXZOOM } } };
 }
 
 /** The deepest seafloor in Europe's data (m), with room to spare. */
@@ -137,7 +127,7 @@ export function isLightTier(map: MapLibreMap): boolean {
 /** Terrain on while tilted, off when flat. Without a GPU the view still
  *  tilts, but flat: the terrain mesh made every frame about ten times slower
  *  there (measured 2026-12-23, SwiftShader). */
-export function syncTerrain(map: MapLibreMap, tilted = map.getPitch() > 0.5, software = isSoftwareRendered(map), exaggeration = TERRAIN_EXAGGERATION, source = TERRAIN_SOURCE) {
+export function syncTerrain(map: MapLibreMap, tilted = map.getPitch() > 0.5, software = isSoftwareRendered(map), exaggeration = TERRAIN_EXAGGERATION, source = terrainSourceFor("satellite")) {
   const want = tilted && map.getProjection()?.type !== "globe" && Boolean(map.getSource(source)) && !software;
   const has = map.getTerrain();
   // A style still loading cannot take a terrain: MapLibre throws, and its
@@ -178,31 +168,23 @@ export function setGroundCamera(map: MapLibreMap, free: boolean) {
   }
 }
 
-function projection(style: StyleSpecification, view: GroundView): StyleSpecification {
-  if (!view.globe) return style;
-  return { ...style, projection: { type: "globe" } };
-}
-
-/** Water white on black: the mask that cuts the wave colour at the real coast. */
-export function waterMaskStyle(view: GroundView = DEFAULT_VIEW): StyleSpecification {
-  // Tilted, the mask stands on the same terrain as the ground, or the cut misses the coast.
-  return projection(withTerrainSource({
-    version: 8,
-    sources: { base: { type: "vector", url: TILES_URL } },
-    layers: [
-      { id: "land", type: "background", paint: { "background-color": "#000000" } },
-      { id: "water", type: "fill", source: "base", "source-layer": "water", paint: { "fill-color": "#ffffff", "fill-antialias": true } },
-    ],
-  }, view, true), view);
-}
-
 export function groundStyle(view: GroundView = DEFAULT_VIEW): StyleSpecification {
-  const parts = groundParts(view.ground, view.depths);
-  const sources = { ...parts.sources };
-  const style: StyleSpecification = { version: 8, glyphs: GLYPHS_URL, sources, layers: [...parts.layers, ...overField(view), ...parts.names] };
-  style.sky = view.globe ? globeSky(view.ground) : TILT_SKY;
-  return projection(withTerrainSource(style, view), view);
+  return groundsStyle(view, { between: overField(view) });
 }
+
+/**
+ * Switches the ground in place (2026-12-28, the shared core): the chosen
+ * ground's layers visible, the coastline in its colour, the globe's sky.
+ * No new style, so the weather and spot layers stay where they are.
+ */
+export function showGround(map: MapLibreMap, view: GroundView) {
+  setGround(map, view.ground, view.depths);
+  if (map.getLayer("coastline")) map.setPaintProperty("coastline", "line-color", COAST[view.ground]);
+  map.setSky(skyFor(view));
+}
+
+/** The building layer the 3D houses take their colour from, and the one they go under. */
+export const housesAnchors = (ground: MapGround) => ({ flat: groundLayer(ground, "building"), before: groundLayer(ground, "boundary") });
 
 /** The first layer above the weather: the custom layers go in before it. */
 export const NAMES_FROM = "relief-over";
@@ -219,6 +201,8 @@ function overField(view: GroundView): LayerSpecification[] {
     // Marks where the names begin (`NAMES_FROM`); draws nothing. Until
     // 2026-12-28 Gelände drew its relief again here, over the colour field.
     { id: NAMES_FROM, type: "background", layout: { visibility: "none" }, paint: { "background-color": "rgba(0,0,0,0)" } },
+    // Clear: its triangles are the wave colour's water mask (waterMask.ts).
+    waterFillLayer(),
     // The coastline ABOVE the colour field, so the land stays readable
     // under a full wind field (2026-11-20).
     { id: "coastline", type: "line", source: "base", "source-layer": "water", paint: { "line-color": COAST[view.ground], "line-width": ["interpolate", ["linear"], ["zoom"], 3, 0.4, 10, 0.8] }, layout: { visibility: "none" } },

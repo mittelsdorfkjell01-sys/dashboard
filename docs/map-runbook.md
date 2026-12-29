@@ -11,7 +11,7 @@ Bis auf die 3D-Häuser lässt sich jede Ebene ohne Codeänderung abschalten. Wo 
 | Simuliertes Windfeld | `WEATHER_FIELD_SIMULATED` | ohne Neon: kein Windfeld | `true` | nur Redeploy |
 | Wellenfeld | `WAVE_FIELD_PUBLIC_ENABLED=false` | Modus „Wellen“ ohne Feld | `true` | nur Redeploy |
 | Geländekorrektur (Server) | `TERRAIN_FLOW_ENABLED=false` | `/api/terrain-flow` antwortet 404, die Animation läuft ohne Korrektur | `true` | nur Redeploy |
-| Geländekorrektur (Karte) | `VITE_TERRAIN_FLOW_URL` leer; seit Option 16 steht der Wert im `buildCommand` in `vercel.json` | Karte fragt keine Geländekacheln mehr ab | Wert wieder eintragen | ja |
+| Geländekorrektur (Karte) | `VITE_TERRAIN_FLOW_URL=/terrain-flow/tf2` im `buildCommand` in `vercel.json` (R2, seit 2026-12-28) entfernen; zurück auf Vercel-Rechnen: `/api/terrain-flow/tf2` | ohne Wert fragt die Karte keine Geländekacheln mehr ab | Wert wieder eintragen | ja |
 | Meeresboden und Tiefen | `VITE_DEPTH_TILES_URL` auf eine leere Version, z. B. `/map-depth/none` | „Karte“ zeigt Wasser ohne Tiefenstufen | Variable löschen (Standard `/map-depth/v2`) | ja |
 | Forecast-Dateien (R2) | `VITE_FORECAST_FILES_ORIGIN` / `FORECAST_R2_*` | Spot-Forecast kommt wieder aus der API | Werte zurück | ja |
 | 3D-Häuser | keiner; Notfall: in `lib/buildings/houses3d.ts` `attachHouses` früh beenden | keine Häuser, kein Umfließen | Revert | ja (Code) |

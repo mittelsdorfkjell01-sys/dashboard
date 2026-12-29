@@ -2,7 +2,8 @@ import type { CustomLayerInterface, Map as MapLibreMap } from "maplibre-gl";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { bearingOf, sampleTiles, waveReading, windReading, type WaveComponent } from "./fieldSample";
-import { linkProgram, overlayState, QuadIndex, screenOf, WEATHER_LAYER, type WaterMaskTexture } from "./overlayGl";
+import { linkProgram, overlayState, QuadIndex, screenOf, WEATHER_LAYER } from "./overlayGl";
+import type { WaterMask } from "./waterMask";
 import { fromBearing, turnAndScale, type TerrainFlowSource } from "../weather-map/terrainFlow";
 import { t } from "i18next";
 
@@ -159,7 +160,7 @@ export class ArrowLayer implements CustomLayerInterface {
   private masked = false;
   private readonly arrows = new Map<string, ArrowState>();
 
-  constructor(private readonly map: MapLibreMap, private readonly mask: WaterMaskTexture) {}
+  constructor(private readonly map: MapLibreMap, private readonly mask: WaterMask) {}
 
   setVisible(visible: boolean) {
     if (this.visible === visible) return;
