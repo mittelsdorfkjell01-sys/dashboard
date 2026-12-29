@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, type Dispatch, type MutableRefObject, type RefObject, type SetStateAction } from "react";
 import type { Map as MapLibreMap } from "maplibre-gl";
-import { attachHouses, type Houses3D } from "../lib/buildings/houses3d";
+import type { Houses3D } from "../lib/buildings/houses3d";
+import { attachHousesLazy } from "../lib/buildings/lazyHouses";
 import { swapGround } from "../lib/groundSwap";
 import { followImageryZoom, type ImageryZoom } from "../lib/imageryZoom";
 import { terrainSourceFor } from "../lib/mapCore";
@@ -36,7 +37,7 @@ export function useGround(options: {
   useEffect(() => {
     // No houses without a GPU (light tier, option 7).
     if (!map || embeddedRef.current || isLightTier(map)) return;
-    const houses = attachHouses(map, {
+    const houses = attachHousesLazy(map, {
       wanted: () => groundTilts(viewRef.current),
       flatLayer: () => housesAnchors(viewRef.current.ground).flat,
       beforeLayer: () => housesAnchors(viewRef.current.ground).before,

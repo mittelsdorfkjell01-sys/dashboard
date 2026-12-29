@@ -29,7 +29,8 @@ import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
 import { groundPrefix, setGround, skyFor, groundsStyle, terrainSourceFor, type MapGround, type MapView } from "../lib/mapCore";
-import { attachHouses } from "../lib/buildings/houses3d";
+import type { Houses3D } from "../lib/buildings/houses3d";
+import { attachHousesLazy } from "../lib/buildings/lazyHouses";
 import { isLightTier, isSoftwareRendered, MAX_PITCH, syncTerrain, terrainExaggeration } from "../public-map/mapStyle";
 import { installMouseCamera } from "../public-map/mouseCamera";
 import { hasSeafloor } from "../lib/mapTileSources";
@@ -127,7 +128,7 @@ export default function LocatorMap({
   const [view, setView] = useState<MapView>({ ground: "satellite", globe: false, depths: false });
   const viewRef = useRef<MapView>(view);
   const terrainRef = useRef<(() => void) | null>(null);
-  const housesRef = useRef<ReturnType<typeof attachHouses> | null>(null);
+  const housesRef = useRef<Houses3D | null>(null);
   /** The depth layers have data at this spot (Europe only, 2026-12-26). */
   const seafloorHere = hasSeafloor(lng, lat);
   const [layersOpen, setLayersOpen] = useState(false);
@@ -340,7 +341,7 @@ export default function LocatorMap({
     imageryZoomRef.current = imageryZoom;
     // 3D houses on Meeresboden from zoom 15 (2026-12-27, docs/buildings-3d.md;
     // Gelände, the other ground with them, is gone since 2026-12-28).
-    const houses = attachHouses(map, {
+    const houses = attachHousesLazy(map, {
       // Not without a GPU (light tier, option 7).
       wanted: () => !isLightTier(map) && !viewRef.current.globe && viewRef.current.ground === "seafloor",
       flatLayer: () => `${groundPrefix(viewRef.current.ground)}:building`,

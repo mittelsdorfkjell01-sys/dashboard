@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FramePacer, MAX_DIVISOR } from "./framePacer";
+import { DENSITY_AT_LEVEL, FramePacer, LoadGovernor, MAX_DIVISOR } from "./framePacer";
 
 const VSYNC = 1000 / 60;
 
@@ -76,5 +76,41 @@ describe("FramePacer", () => {
     pacer.noteFrameGap(400);
     pacer.noteFrameGap(2);
     expect(pacer.vsync).toBeCloseTo(16.7, 0);
+  });
+});
+
+describe("idle (option 11)", () => {
+  it("halves the rate after idling and comes straight back on input", () => {
+    const pacer = new FramePacer();
+    device(pacer, 0, 2000, 5);
+    expect(pacer.wait).toBe(0);
+    pacer.setIdle(true);
+    expect(pacer.wait).toBe(1);
+    device(pacer, 2000, 5000, 5);
+    expect(pacer.wait).toBe(1);
+    pacer.setIdle(false);
+    expect(pacer.wait).toBe(0);
+  });
+});
+
+describe("LoadGovernor (option 10)", () => {
+  it("steps down density after two strained seconds, then the field, and back after quiet", () => {
+    const governor = new LoadGovernor();
+    let now = 0;
+    const run = (ms: number, strained: boolean) => { for (const end = now + ms; now < end; now += 33) governor.update(now, strained); };
+    run(1900, true);
+    expect(governor.level).toBe(0);
+    run(200, true);
+    expect(governor.level).toBe(1);
+    run(10_000, true);
+    expect(governor.level).toBe(DENSITY_AT_LEVEL.length - 1);
+    run(9_000, false);
+    expect(governor.level).toBe(DENSITY_AT_LEVEL.length - 1);
+    run(1_100, false);
+    expect(governor.level).toBe(DENSITY_AT_LEVEL.length - 2);
+  });
+
+  it("never thins below half the streaks", () => {
+    expect(Math.min(...DENSITY_AT_LEVEL)).toBe(0.5);
   });
 });

@@ -6,11 +6,12 @@ import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
 import { GlObjects, overlayState, screenOf, WEATHER_LAYER } from "./overlayGl";
-import { FramePacer } from "./framePacer";
+import { DENSITY_AT_LEVEL, FramePacer, LoadGovernor } from "./framePacer";
 import { windRgb, type RGB } from "./fieldColors";
 import { MS_TO_KN } from "./fieldSample";
 import { t } from "i18next";
 import { TUNING } from "./mapTuning";
+import { markOnce, START_MARK } from "./startMarks";
 
 /* ------------------------------------------------------------------------
  * Wind particles (2026-11-20, after the reference image): thin white streaks
@@ -263,6 +264,11 @@ export class ParticleLayer implements CustomLayerInterface {
   // Screen trails belong to the old camera; ground trails stay where they are.
   private readonly onMove = () => { if (!this.world) this.reseed(); };
   private readonly pacer = new FramePacer();
+  private readonly governor = new LoadGovernor();
+  private onLoad: ((level: number) => void) | null = null;
+  /** Running asked for, and the canvas on screen (option 11). */
+  private wanted = false;
+  private onScreen = true;
   private frameStart = 0;
   private drew = false;
   private raf = 0;
@@ -273,11 +279,13 @@ export class ParticleLayer implements CustomLayerInterface {
   private readonly onRendered = () => {
     if (!this.drew) return;
     this.drew = false;
+    markOnce(START_MARK.weather);
     const now = performance.now();
     if (this.lastDrawn) this.pacer.noteFrameGap((now - this.lastDrawn) / (this.pacer.wait + 1));
     this.lastDrawn = now;
     this.pacer.drawn(now, this.frameStart ? now - this.frameStart : 0);
     this.frameStart = 0;
+    if (this.governor.update(now, this.pacer.divisor > this.pacer.base)) this.onLoad?.(this.governor.level);
     if (!this.running || this.raf) return;
     let wait = this.pacer.wait;
     if (!wait) { this.map.triggerRepaint(); return; }
@@ -316,6 +324,27 @@ export class ParticleLayer implements CustomLayerInterface {
   }
 
   setRunning(running: boolean) {
+    this.wanted = running;
+    this.apply();
+  }
+
+  /** The canvas is out of sight (option 11): no streak frames at all. */
+  setOnScreen(onScreen: boolean) {
+    this.onScreen = onScreen;
+    this.apply();
+  }
+
+  /** No input for a minute (option 11): the streaks run at half the rate. */
+  setIdle(idle: boolean) { this.pacer.setIdle(idle); }
+
+  /** Told when the load governor changes level (option 10). */
+  setLoadListener(listener: ((level: number) => void) | null) { this.onLoad = listener; }
+
+  /** The governor's level now: 0 full … 3 (framePacer.ts). */
+  get loadLevel() { return this.governor.level; }
+
+  private apply() {
+    const running = this.wanted && this.onScreen;
     if (running === this.running) return;
     this.running = running;
     this.last = 0;
@@ -522,7 +551,7 @@ export class ParticleLayer implements CustomLayerInterface {
     this.lift = liftAt(zoom);
 
     const coloured = this.coloured;
-    const density = coloured ? COLOURED.density : 1;
+    const density = (coloured ? COLOURED.density : 1) * DENSITY_AT_LEVEL[this.governor.level];
     const target = Math.min(RING_CAPACITY, Math.max(MIN_PARTICLES, Math.min(MAX_PARTICLES * density, Math.floor((width * height * density) / AREA_PER_PARTICLE))));
     while (this.particles.length < target) {
       const particle: Particle = { hx: 0, hy: 0, hz: 0, px: 0, py: 0, pz: 0, points: 1, fresh: true, born: 0, age: 0, dying: false, phase: 0, zoom, rank: 0, turn: Number.NaN, speed: 1 };

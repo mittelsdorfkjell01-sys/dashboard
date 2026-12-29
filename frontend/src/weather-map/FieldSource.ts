@@ -2,7 +2,8 @@ import { fetchTile } from "../lib/tileFetch";
 import type { LngLatBounds } from "maplibre-gl";
 import type { FieldManifest } from "./contracts";
 import { resolveFieldAssetUrl } from "./api";
-import { decodeFieldSeries, decodeFieldTile, type DecodedFieldTile } from "./fieldTile";
+import { decodeFieldSeries, type DecodedFieldTile } from "./fieldTile";
+import { decodeFieldTileOffThread } from "./fieldDecode";
 import { t } from "i18next";
 
 const MAX_CACHE_TILES = 320;
@@ -163,7 +164,7 @@ export class FieldSource {
         if (!response) throw new Error(t("map.tileUnavailable", { status: 404 }));
         return response.arrayBuffer();
       })
-      .then((payload) => decodeFieldTile(key, payload))
+      .then((payload) => decodeFieldTileOffThread(key, payload))
       .then((tile) => {
         this.rememberDecoded(key, tile);
         return tile;
@@ -320,7 +321,7 @@ export class FieldSource {
     const samples: Array<{ validAt: string; values: Record<string, number | undefined> }> = [];
     for (const entry of entries) {
       if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
-      const tile = await decodeFieldTile(`${entry.validTime}/${z}/${x}/${y}`, entry.payload);
+      const tile = await decodeFieldTileOffThread(`${entry.validTime}/${z}/${x}/${y}`, entry.payload);
       const values = this.sampleValues(tile, longitude, latitude);
       if (values) samples.push({ validAt: tile.header.valid_time, values });
     }

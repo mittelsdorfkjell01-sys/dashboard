@@ -13,6 +13,7 @@ import { TerrainFlowSource, terrainFlowBaseUrl } from "../weather-map/terrainFlo
 import { ArrowLayer } from "./ArrowLayer";
 import { FieldLayer } from "./FieldLayer";
 import { ParticleLayer } from "./ParticleLayer";
+import { COARSE_FIELD_LEVEL } from "./framePacer";
 import { WaterMaskLayer } from "./waterMask";
 import { groundStyle, groundTilts, isLightTier, isSoftwareRendered, keepWeatherOnSurface, MAX_PITCH, NAMES_FROM, setGroundCamera, showCoastline, syncTerrain, terrainExaggeration, type GroundView } from "./mapStyle";
 import { installMouseCamera } from "./mouseCamera";
@@ -21,6 +22,7 @@ import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_
 import { warmCoarserTiles } from "./tileWarmup";
 import { MAX_ZOOM, toCanvasZoom, visibleBounds, type Layers } from "./mapHelpers";
 import { TUNING } from "./mapTuning";
+import { markOnce, markSpotsDrawn, START_MARK } from "./startMarks";
 
 /** The weather layers inside the map (stage 2, 2026-12-05), for the hooks that feed them. */
 export interface WeatherLayers { field?: FieldLayer; particles?: ParticleLayer; arrows?: ArrowLayer; waterMask?: WaterMaskLayer }
@@ -136,6 +138,7 @@ export function useMapInstance(options: MapInstanceOptions) {
         try {
           addStaticSpotImages(ground);
           installSpotLayers(ground, spotStateRef.current);
+          markSpotsDrawn(ground, spotStateRef.current.spots.length);
         } catch {
           return;
         }
@@ -165,6 +168,8 @@ export function useMapInstance(options: MapInstanceOptions) {
       setCamera((current) => (current.tilted === next.tilted && current.bearing === next.bearing && current.europe === next.europe ? current : next));
     };
     ground.on("moveend", noteCamera);
+    // The ground's first tiles are on screen (option 12).
+    ground.once("load", () => markOnce(START_MARK.ground));
     // Start once the STYLE is ready, not on "load": "load" also waits for
     // every first tile, and a height tile that never answers (blocked
     // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
@@ -177,6 +182,12 @@ export function useMapInstance(options: MapInstanceOptions) {
         layersRef.current.field = field;
         layersRef.current.particles = particles;
         layersRef.current.arrows = arrows;
+        // The load governor (option 10): fewer streaks first, then coarser
+        // sheltered field tiles; the level shows on the map for tests.
+        particles.setLoadListener((level) => {
+          field.setCoarse(level >= COARSE_FIELD_LEVEL);
+          ground.getContainer().dataset.load = String(level);
+        });
         // Terrain response (docs/terrain-flow.md): the animation only.
         const base = terrainFlowBaseUrl();
         if (base) {

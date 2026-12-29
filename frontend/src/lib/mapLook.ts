@@ -1,7 +1,7 @@
 import type { ExpressionSpecification, LayerSpecification, SkySpecification, SourceSpecification } from "maplibre-gl";
 import { floorSeaLayer, floorSources } from "./mapFloor";
 import { DEPTH_LINES_MAXZOOM, IMAGERY_URL, SEAFLOOR_COLOUR_MAXZOOM, SEAFLOOR_MAXZOOM, VECTOR_TILEJSON_URL } from "./mapTileSources";
-import { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_FADE_TILES, SEAFLOOR_TILES, seafloorDataEdge } from "./seafloorProtocol";
+import { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_FADE_TILES, SEAFLOOR_TILES, seafloorDataEdge } from "./seafloorTiles";
 
 /**
  * The look of every public map. Two grounds since 2026-12-28 (owner's

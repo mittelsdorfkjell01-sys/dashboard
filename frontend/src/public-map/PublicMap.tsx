@@ -37,6 +37,7 @@ import { useOnline } from "../lib/useOnline";
 import { HELP_ANCHOR } from "../lib/infoSections";
 import { inkFor, OVERVIEW_MAX_ZOOM, overviewPadding, reducedMotion, toCanvasZoom, type Layers } from "./mapHelpers";
 import { useMapInstance, type WeatherLayers } from "./useMapInstance";
+import { useMapActivity } from "./useMapActivity";
 import { useFieldClock } from "./useFieldClock";
 import { useFieldTiles } from "./useFieldTiles";
 import { useGround } from "./useGround";
@@ -44,6 +45,7 @@ import { useSpotSelection } from "./useSpotSelection";
 import { useMapTap } from "./useMapTap";
 import { useDockMorph } from "./useDockMorph";
 import MapLayersPanel from "./MapLayersPanel";
+import { preloadSeafloor } from "../lib/seafloorTiles";
 import { useTileForecast } from "./useTileForecast";
 import { usePageFrame } from "./usePageFrame";
 
@@ -139,6 +141,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const { map, camera } = useMapInstance({
     groundRef, start: initialUrl.current, viewRef, modeRef, embeddedRef, coastRef, layersRef, spotNamesRef, spotStateRef, setMapError, setLayers, setViewport,
   });
+  useMapActivity(map, rootRef, groundRef, layersRef);
 
   // --- data, clock and field tiles ---------------------------------------------------
   const { data: spotsData, error: spotsError, reload: reloadSpots } = useSpots({ limit: 500 });
@@ -355,7 +358,7 @@ export default function PublicMap({ embedded, onSpotSelect }: {
             label: t("map.layers"),
             groupLabel: t("map.layers"),
             open: layersOpen,
-            onOpenChange: setLayersOpen,
+            onOpenChange: (open) => { if (open) preloadSeafloor(); setLayersOpen(open); },
             content: (
               <MapLayersPanel
                 mode={mode} view={view} applyView={applyView} europe={camera.europe}

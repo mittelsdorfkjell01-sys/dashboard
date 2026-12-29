@@ -112,7 +112,19 @@ export class FieldLayer implements CustomLayerInterface {
   private terrainVersion = 0;
   private versionTimer = 0;
 
+  /** Side of a sheltered tile's picture: halved under load (option 10). */
+  private exposedSize = EXPOSED_SIZE;
+
   constructor(private readonly map: MapLibreMap, private readonly mask: WaterMask) {}
+
+  /** Under load (option 10) the sheltered tiles are built at half the
+   *  resolution; the values themselves stay. */
+  setCoarse(coarse: boolean) {
+    const size = coarse ? EXPOSED_SIZE / 2 : EXPOSED_SIZE;
+    if (size === this.exposedSize) return;
+    this.exposedSize = size;
+    this.map.triggerRepaint();
+  }
 
   /** Terrain response for sheltered water, or null for the plain field. */
   setTerrain(terrain: TerrainFlowSource | null) { this.terrain = terrain; }
@@ -273,13 +285,14 @@ export class FieldLayer implements CustomLayerInterface {
   private buildExposed(x: number, y: number, from: number | undefined): Uint8Array {
     const terrain = this.terrain!;
     const n = 2 ** TERRAIN_ZOOM;
-    const pixels = new Uint8Array(EXPOSED_SIZE * EXPOSED_SIZE * 4);
+    const size = this.exposedSize;
+    const pixels = new Uint8Array(size * size * 4);
     const grownTiles = this.tiles.map((tile) => ({ tile, values: this.grown(tile, "waves", true) }));
     let last = grownTiles[0];
-    for (let j = 0; j < EXPOSED_SIZE; j += 1) {
-      const latitude = latitudeAt(y + (j + 0.5) / EXPOSED_SIZE, TERRAIN_ZOOM);
-      for (let i = 0; i < EXPOSED_SIZE; i += 1) {
-        const longitude = ((x + (i + 0.5) / EXPOSED_SIZE) / n) * 360 - 180;
+    for (let j = 0; j < size; j += 1) {
+      const latitude = latitudeAt(y + (j + 0.5) / size, TERRAIN_ZOOM);
+      for (let i = 0; i < size; i += 1) {
+        const longitude = ((x + (i + 0.5) / size) / n) * 360 - 180;
         let value = last ? sampleGrown(last.tile, last.values, longitude, latitude) : undefined;
         if (value === undefined) {
           for (const entry of grownTiles) {
@@ -291,7 +304,7 @@ export class FieldLayer implements CustomLayerInterface {
         const height = from === undefined ? value : value * terrain.waves(longitude, latitude, from);
         const color = waveRgb(height);
         const alpha = Math.round(waveAlpha(height, this.dark));
-        const scale = alpha / 255, target = (j * EXPOSED_SIZE + i) * 4;
+        const scale = alpha / 255, target = (j * size + i) * 4;
         pixels[target] = Math.round(color[0] * scale);
         pixels[target + 1] = Math.round(color[1] * scale);
         pixels[target + 2] = Math.round(color[2] * scale);
@@ -310,12 +323,12 @@ export class FieldLayer implements CustomLayerInterface {
     for (const { x, y } of list) {
       const cell = `${x}/${y}`;
       const from = this.seaFrom(x, y);
-      const key = `${fieldKey}|${this.component}|${this.dark ? "d" : "l"}|${from === undefined ? "-" : Math.round(from)}|v${this.terrainVersion}`;
+      const key = `${fieldKey}|${this.component}|${this.dark ? "d" : "l"}|${from === undefined ? "-" : Math.round(from)}|v${this.terrainVersion}|${this.exposedSize}`;
       let entry = this.exposed.get(cell);
       if (!entry || entry.key !== key) {
         if (performance.now() - started < EXPOSED_BUDGET_MS) {
           const texture = entry?.texture ?? this.objects.texture();
-          upload(gl, texture, EXPOSED_SIZE, EXPOSED_SIZE, this.buildExposed(x, y, from));
+          upload(gl, texture, this.exposedSize, this.exposedSize, this.buildExposed(x, y, from));
           entry = { key, texture };
           this.exposed.set(cell, entry);
         } else {
