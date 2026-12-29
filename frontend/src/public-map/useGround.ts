@@ -5,6 +5,7 @@ import { attachHousesLazy } from "../lib/buildings/lazyHouses";
 import { swapGround } from "../lib/groundSwap";
 import { followImageryZoom, type ImageryZoom } from "../lib/imageryZoom";
 import { terrainSourceFor } from "../lib/mapCore";
+import { updateFieldUrl } from "../weather-map/fieldUrlState";
 import { inkFor, MAX_ZOOM } from "./mapHelpers";
 import { groundTilts, housesAnchors, isLightTier, isSoftwareRendered, setGroundCamera, showCoastline, showGround, syncTerrain, terrainExaggeration, type GroundView } from "./mapStyle";
 import { updateSpotLayers, type SpotLayerState } from "./spotLayers";
@@ -20,6 +21,7 @@ export function useGround(options: {
   /** The chosen ground, owned by the page: the map starts on it. */
   viewRef: MutableRefObject<GroundView>;
   setView: Dispatch<SetStateAction<GroundView>>;
+  writesUrl: () => boolean;
   embeddedRef: MutableRefObject<boolean>;
   rootRef: RefObject<HTMLElement | null>;
   groundRef: RefObject<HTMLDivElement | null>;
@@ -29,7 +31,9 @@ export function useGround(options: {
   /** A colour field is drawn, so the coastline goes over it. */
   coastWanted: boolean;
 }) {
-  const { map, viewRef, setView, embeddedRef, rootRef, groundRef, layersRef, spotStateRef, coastRef, coastWanted } = options;
+  const { map, viewRef, setView, writesUrl, embeddedRef, rootRef, groundRef, layersRef, spotStateRef, coastRef, coastWanted } = options;
+  const writesUrlRef = useRef(writesUrl);
+  writesUrlRef.current = writesUrl;
 
   // 3D houses on Meeresboden from zoom 15 (Gelände is gone since 2026-12-28), and the streaks
   // flowing round them (2026-12-27, docs/buildings-3d.md). Not inside a page.
@@ -111,6 +115,8 @@ export function useGround(options: {
     const previous = viewRef.current;
     setView(next);
     viewRef.current = next;
+    // The look goes into the link (option 36).
+    if (writesUrlRef.current()) updateFieldUrl({ ground: next.ground, globe: next.globe, depths: next.depths });
     if (!map) return;
     // The depths alone are a flip of layers, nothing to bridge.
     if (next.ground === previous.ground && next.globe === previous.globe) {

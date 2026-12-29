@@ -154,7 +154,7 @@ export function useFieldTiles(options: {
     const onMoveEnd = () => {
       const center = map.getCenter();
       setViewport({ center: [center.lng, center.lat], bounds: visibleBounds(map) });
-      if (writesUrl()) updateFieldUrl({ mode, center: [center.lng, center.lat], zoom: toSharedZoom(map.getZoom()), validAt: undefined, model: undefined });
+      if (writesUrl()) updateFieldUrl({ mode, center: [center.lng, center.lat], zoom: toSharedZoom(map.getZoom()), pitch: map.getPitch(), bearing: map.getBearing(), validAt: undefined, model: undefined });
       loadRef.current();
     };
     // Mid-gesture (2026-12-02): when the tiles for the view under the finger

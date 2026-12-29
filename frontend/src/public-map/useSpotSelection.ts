@@ -3,7 +3,7 @@ import type { Map as MapLibreMap } from "maplibre-gl";
 import type { Spot } from "../lib/types";
 import { padInPlace, straightZoomDuration, zoomStraight } from "../lib/straightZoom";
 import { SPOT_FOCUS_ZOOM } from "../weather-map/camera";
-import type { ExplorerMode } from "../weather-map/fieldUrlState";
+import { updateFieldUrl, type ExplorerMode } from "../weather-map/fieldUrlState";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { ClusterBloom } from "./clusterBloom";
 import { clusterFocus } from "./clusterFocus";
@@ -24,7 +24,9 @@ export function useSpotSelection(options: {
   mode: ExplorerMode;
   minimal: boolean;
   originsMixed: boolean;
-  initialSpotId?: string;
+  /** The choice the link carries (option 36). */
+  initial: Selection | null;
+  writesUrl: () => boolean;
   bloomRef: RefObject<HTMLDivElement | null>;
   spotStateRef: MutableRefObject<SpotLayerState>;
   spotNamesRef: MutableRefObject<Map<string, string>>;
@@ -32,8 +34,17 @@ export function useSpotSelection(options: {
   updateTonesRef: MutableRefObject<(tiles: DecodedFieldTile[]) => void>;
   onSpotSelect?: (spot: Spot | null) => void;
 }) {
-  const { map, spots, mode, minimal, originsMixed, initialSpotId, bloomRef, spotStateRef, spotNamesRef, tilesRef, updateTonesRef, onSpotSelect } = options;
-  const [selection, setSelection] = useState<Selection | null>(() => (initialSpotId ? { kind: "spot", id: initialSpotId } : null));
+  const { map, spots, mode, minimal, originsMixed, initial, writesUrl, bloomRef, spotStateRef, spotNamesRef, tilesRef, updateTonesRef, onSpotSelect } = options;
+  const [selection, setSelection] = useState<Selection | null>(initial);
+  // The choice goes into the link (option 36): back and reload bring it back.
+  const writesUrlRef = useRef(writesUrl);
+  writesUrlRef.current = writesUrl;
+  const firstSelection = useRef(true);
+  useEffect(() => {
+    if (firstSelection.current) { firstSelection.current = false; return; }
+    if (!writesUrlRef.current()) return;
+    updateFieldUrl({ spot: selection?.kind === "spot" ? selection.id : undefined, point: selection?.kind === "point" ? [selection.lng, selection.lat] : undefined });
+  }, [selection]);
   // "Orte" (2026-12-26): the spot page's places around the spots in view.
   const [placesOn, setPlacesOn] = useState(false);
   const places = useMapPlaces(map, spots, placesOn && !minimal, () => setSelection(null));
