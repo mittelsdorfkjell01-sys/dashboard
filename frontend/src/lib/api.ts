@@ -442,6 +442,9 @@ export interface ForecastHour {
   weather_condition?: WeatherCondition;
   is_day?: boolean | null;
   wind_spread?: SpreadBand | null;
+  /** Wind per weather model in knots, keyed by Open-Meteo model id — the
+   *  members behind `wind_spread` (null with fewer than two models). */
+  wind_models?: Record<string, number> | null;
   observation_type?: "forecast";
   coastal_normal_deg?: number | null;
   coastal_profile_reviewed_at?: string | null;
