@@ -23,13 +23,14 @@ import { POI_LOAD_ZOOM } from "./locator/poiMeta";
 import { poiElement } from "./locator/poiElement";
 import { layoutPois, type Box } from "./locator/poiLayout";
 import { createPoiFocus } from "./locator/poiFocus";
-import { zoomStraight } from "../lib/straightZoom";
+import { cameraEase, straightZoomDuration, zoomStraight } from "../lib/straightZoom";
 import { swapGround } from "../lib/groundSwap";
 import { useDesktopViewport } from "../lib/useAutoHideHeader";
 import { LocationSheet, PickSheet, PoiCarousel, RouteRows, SpotSheet, type LocateStatus } from "./locator/LocatorSheets";
 import { getMapRoute, type MapRouteResponse } from "../lib/api";
 import { groundPrefix, setGround, skyFor, groundsStyle, terrainSourceFor, type MapGround, type MapView } from "../lib/mapCore";
-import { attachHouses } from "../lib/buildings/houses3d";
+import type { Houses3D } from "../lib/buildings/houses3d";
+import { attachHousesLazy } from "../lib/buildings/lazyHouses";
 import { isLightTier, isSoftwareRendered, MAX_PITCH, syncTerrain, terrainExaggeration } from "../public-map/mapStyle";
 import { installMouseCamera } from "../public-map/mouseCamera";
 import { hasSeafloor } from "../lib/mapTileSources";
@@ -127,7 +128,7 @@ export default function LocatorMap({
   const [view, setView] = useState<MapView>({ ground: "satellite", globe: false, depths: false });
   const viewRef = useRef<MapView>(view);
   const terrainRef = useRef<(() => void) | null>(null);
-  const housesRef = useRef<ReturnType<typeof attachHouses> | null>(null);
+  const housesRef = useRef<Houses3D | null>(null);
   /** The depth layers have data at this spot (Europe only, 2026-12-26). */
   const seafloorHere = hasSeafloor(lng, lat);
   const [layersOpen, setLayersOpen] = useState(false);
@@ -340,7 +341,7 @@ export default function LocatorMap({
     imageryZoomRef.current = imageryZoom;
     // 3D houses on Meeresboden from zoom 15 (2026-12-27, docs/buildings-3d.md;
     // Gelände, the other ground with them, is gone since 2026-12-28).
-    const houses = attachHouses(map, {
+    const houses = attachHousesLazy(map, {
       // Not without a GPU (light tier, option 7).
       wanted: () => !isLightTier(map) && !viewRef.current.globe && viewRef.current.ground === "seafloor",
       flatLayer: () => `${groundPrefix(viewRef.current.ground)}:building`,
@@ -573,9 +574,12 @@ export default function LocatorMap({
     const map = mapRef.current;
     if (!map) return;
     const bounds = new maplibregl.LngLatBounds([lng, lat], [lng, lat]).extend([point[1], point[0]]);
-    requestAnimationFrame(() => map.fitBounds(bounds, {
-      padding: sheetPadding(), maxZoom: 15, duration: reducedMotion() ? 0 : 600,
-    }));
+    // The same calm ease and duration formula as every other flight (option 35).
+    requestAnimationFrame(() => {
+      const padding = sheetPadding();
+      const zoom = map.cameraForBounds(bounds, { padding, maxZoom: 15 })?.zoom ?? map.getZoom();
+      map.fitBounds(bounds, { padding, maxZoom: 15, duration: reducedMotion() ? 0 : straightZoomDuration(map.getZoom(), zoom), easing: cameraEase });
+    });
   }, [lat, lng, sheetPadding]);
 
   // Since 2026-12-20 the card opens full-screen on every screen (Morph, user
@@ -761,15 +765,14 @@ export default function LocatorMap({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      if (layersOpen) setLayersOpen(false);
-      else if (picking) setPicking(false);
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (picking) setPicking(false);
       else if (sheet) closeSheet();
       else if (fullscreen) closeFullscreen();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [closeFullscreen, closeSheet, fullscreen, layersOpen, picking, sheet]);
+  }, [closeFullscreen, closeSheet, fullscreen, picking, sheet]);
 
   useEffect(() => {
     if (!fullscreen) return;

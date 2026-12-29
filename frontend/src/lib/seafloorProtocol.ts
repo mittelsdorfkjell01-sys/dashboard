@@ -1,6 +1,7 @@
 import { fetchTile } from "./tileFetch";
 import { VectorTile } from "@mapbox/vector-tile";
-import { addProtocol } from "maplibre-gl";
+import type { AddProtocolAction } from "maplibre-gl";
+import { seafloorDataEdge } from "./seafloorTiles";
 import { PbfReader } from "pbf";
 import { PMTiles } from "pmtiles";
 import { RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_BASE_URL, SEAFLOOR_BOUNDS, SEAFLOOR_COLOUR_MAXZOOM, SEAFLOOR_STORED_MAXZOOM, SEAFLOOR_STORED_MINZOOM, VECTOR_MAXZOOM, vectorTileTemplate } from "./mapTileSources";
@@ -41,12 +42,10 @@ import { RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_BASE_URL, SEAFLOOR_BOUNDS, SEAFLOO
  * Import once, before a map with these tiles is created.
  */
 
-export const SEAFLOOR_TILES = "seafloor://{z}/{x}/{y}";
-export const DEPTH_LINES_TILES = "depthlines://{z}/{x}/{y}";
-export const DEPTH_LINES_LAYER = "depth";
-export const SEAFLOOR_FADE_TILES = "seafloorfade://{z}/{x}/{y}";
-/** The tilted Karte's ground: the seafloor's heights shaped for the eye (`shapeTerrain`); colours and shading keep SEAFLOOR_TILES. */
-export const SEAFLOOR_TERRAIN_TILES = "seafloorterrain://{z}/{x}/{y}";
+// The tile addresses, the data's edge and the lazy registration live in
+// seafloorTiles.ts (option 13, 2026-12-29): this module, with PMTiles and
+// the vector-tile decoder, loads on the first seafloor tile only.
+export { DEPTH_LINES_LAYER, DEPTH_LINES_TILES, SEAFLOOR_FADE_TILES, SEAFLOOR_TERRAIN_TILES, SEAFLOOR_TILES, seafloorDataEdge } from "./seafloorTiles";
 
 const SIZE = 512;
 const SEA = -0.5;
@@ -587,8 +586,6 @@ const parse = (url: string) => {
   return [Number(match[1]), Number(match[2]), Number(match[3])] as const;
 };
 
-addProtocol("seafloor", (params) => heightsTile(params.url, fitted));
-addProtocol("seafloorterrain", (params) => heightsTile(params.url, shapedTerrain));
 
 async function heightsTile(url: string, heightsOf: (z: number, x: number, y: number) => Promise<Float32Array>) {
   const [z, x, y] = parse(url);
@@ -604,23 +601,6 @@ async function heightsTile(url: string, heightsOf: (z: number, x: number, y: num
 
 const tileLon = (x: number, z: number) => (x / 2 ** z) * 360 - 180;
 const tileLat = (y: number, z: number) => (Math.atan(Math.sinh(Math.PI * (1 - (2 * y) / 2 ** z))) * 180) / Math.PI;
-const tileX = (lon: number, z: number) => Math.floor(((lon + 180) / 360) * 2 ** z);
-const tileY = (lat: number, z: number) => {
-  const rad = (lat * Math.PI) / 180;
-  return Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * 2 ** z);
-};
-
-/** EMODnet itself stops here: east of it the build has no depths. */
-const EMODNET_EAST = 43;
-/**
- * Where the depths really end: the build covers whole zoom-7 tiles around
- * SEAFLOOR_BOUNDS (so a little beyond them), EMODnet ends at 43° E.
- */
-export function seafloorDataEdge(): [number, number, number, number] {
-  const [w, s, e, n] = SEAFLOOR_BOUNDS;
-  const z = 7;
-  return [tileLon(tileX(w, z), z), tileLat(tileY(s, z) + 1, z), Math.min(EMODNET_EAST, tileLon(tileX(e, z) + 1, z)), tileLat(tileY(n, z), z)];
-}
 
 export const FADE_DEGREES = 2;
 /** Just past the edge the drop from the floor to 0 m draws a cliff (relief shading, lines): covered too. */
@@ -638,7 +618,7 @@ export function edgeFade(lon: number, lat: number, edge: readonly [number, numbe
 
 let clear: Promise<ImageBitmap> | null = null;
 const fades = new Kept<ImageBitmap | null>(32);
-addProtocol("seafloorfade", async (params) => {
+const seafloorFade: AddProtocolAction = async (params) => {
   const [z, x, y] = parse(params.url);
   const colour = /[?&]c=([0-9a-f]{6})/i.exec(params.url)?.[1] ?? "9dd0f5";
   const edge = seafloorDataEdge();
@@ -671,9 +651,17 @@ addProtocol("seafloorfade", async (params) => {
   clear ??= createImageBitmap(new ImageData(new Uint8ClampedArray(4), 1, 1));
   // A fresh copy: MapLibre may close what it is handed.
   return { data: await createImageBitmap(await clear) };
-});
+};
 
-addProtocol("depthlines", async (params, abort) => {
+const depthLines: AddProtocolAction = async (params, abort) => {
   const [z, x, y] = parse(params.url);
   return { data: (await tileOf(archive().lines, z, x, y, abort.signal)) ?? new ArrayBuffer(0) };
-});
+};
+
+/** The four tile protocols, registered (lazily) by seafloorTiles.ts. */
+export const protocols: Record<"seafloor" | "seafloorterrain" | "seafloorfade" | "depthlines", AddProtocolAction> = {
+  seafloor: (params) => heightsTile(params.url, fitted),
+  seafloorterrain: (params) => heightsTile(params.url, shapedTerrain),
+  seafloorfade: seafloorFade,
+  depthlines: depthLines,
+};

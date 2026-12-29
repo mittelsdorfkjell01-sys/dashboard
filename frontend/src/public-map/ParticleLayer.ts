@@ -5,11 +5,13 @@ import { aroundHouses, emptyHouseFlow, type BuildingField } from "../lib/buildin
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { advectionPxPerSecond, mercatorStretch, metresPerPixel } from "../weather-map/WindAnimationLayer";
-import { linkProgram, overlayState, screenOf, WEATHER_LAYER } from "./overlayGl";
-import { FramePacer } from "./framePacer";
+import { GlObjects, overlayState, screenOf, WEATHER_LAYER } from "./overlayGl";
+import { DENSITY_AT_LEVEL, FramePacer, LoadGovernor } from "./framePacer";
 import { windRgb, type RGB } from "./fieldColors";
 import { MS_TO_KN } from "./fieldSample";
 import { t } from "i18next";
+import { TUNING } from "./mapTuning";
+import { markOnce, START_MARK } from "./startMarks";
 
 /* ------------------------------------------------------------------------
  * Wind particles (2026-11-20, after the reference image): thin white streaks
@@ -80,14 +82,14 @@ import { t } from "i18next";
  * before. Frame pacing: framePacer.ts (steady 60, else steady 30).
  * ---------------------------------------------------------------------- */
 
-const AREA_PER_PARTICLE = 520;
-const MAX_PARTICLES = 1800;
+const AREA_PER_PARTICLE = TUNING.particleAreaPx.value;
+const MAX_PARTICLES = TUNING.maxParticles.value;
 /** Coloured streaks: denser, thinner, fainter (the user's draft values, 2026-12-28). */
-const COLOURED = { density: 1.2, widthPx: 0.8, opacity: 0.52 };
-const MIN_PARTICLES = 250;
+const COLOURED = TUNING.colouredStreaks.value;
+const MIN_PARTICLES = TUNING.minParticles.value;
 const MAX_AGE_S = 5;
 /** Positions kept per particle = tail length in frames. */
-const TRAIL_POINTS = 22;
+const TRAIL_POINTS = TUNING.trailPoints.value;
 /** Tail opacity steps, head first (one stroke call per step). */
 const TAIL_ALPHA = [0.85, 0.6, 0.4, 0.24, 0.12];
 
@@ -106,9 +108,7 @@ const SINK_EASE_S = 0.5;
 /** Zooming out by this much (levels) before streaks started closer in begin to thin out. */
 const THIN_FROM = 0.1;
 /** In a full lee: how far the streak wavers (degrees), how much its speed varies, how much shorter it lives. */
-const LEE_WAVER_DEG = 38;
-const LEE_SPEED_VARIATION = 0.35;
-const LEE_SHORTER_LIFE = 0.45;
+const { waverDeg: LEE_WAVER_DEG, speedVariation: LEE_SPEED_VARIATION, shorterLife: LEE_SHORTER_LIFE } = TUNING.lee.value;
 /** Vortex street over the sea: sway (degrees), wavelength along the wind and across (metres), drift speed (m/s). */
 const STREET_SWAY_DEG = 34;
 const STREET_WAVELENGTH_M = 1400;
@@ -228,6 +228,8 @@ export class ParticleLayer implements CustomLayerInterface {
   /** "3d": MapLibre keeps its depth (terrain, houses) for us; render() tests against it only when tilted. */
   readonly renderingMode = "3d" as const;
   private gl?: WebGL2RenderingContext;
+  /** Every GL object of this layer (option 46). */
+  readonly objects = new GlObjects();
   private program?: WebGLProgram;
   private vao?: WebGLVertexArrayObject;
   private posTexture?: WebGLTexture;
@@ -262,6 +264,11 @@ export class ParticleLayer implements CustomLayerInterface {
   // Screen trails belong to the old camera; ground trails stay where they are.
   private readonly onMove = () => { if (!this.world) this.reseed(); };
   private readonly pacer = new FramePacer();
+  private readonly governor = new LoadGovernor();
+  private onLoad: ((level: number) => void) | null = null;
+  /** Running asked for, and the canvas on screen (option 11). */
+  private wanted = false;
+  private onScreen = true;
   private frameStart = 0;
   private drew = false;
   private raf = 0;
@@ -272,11 +279,13 @@ export class ParticleLayer implements CustomLayerInterface {
   private readonly onRendered = () => {
     if (!this.drew) return;
     this.drew = false;
+    markOnce(START_MARK.weather);
     const now = performance.now();
     if (this.lastDrawn) this.pacer.noteFrameGap((now - this.lastDrawn) / (this.pacer.wait + 1));
     this.lastDrawn = now;
     this.pacer.drawn(now, this.frameStart ? now - this.frameStart : 0);
     this.frameStart = 0;
+    if (this.governor.update(now, this.pacer.divisor > this.pacer.base)) this.onLoad?.(this.governor.level);
     if (!this.running || this.raf) return;
     let wait = this.pacer.wait;
     if (!wait) { this.map.triggerRepaint(); return; }
@@ -315,6 +324,27 @@ export class ParticleLayer implements CustomLayerInterface {
   }
 
   setRunning(running: boolean) {
+    this.wanted = running;
+    this.apply();
+  }
+
+  /** The canvas is out of sight (option 11): no streak frames at all. */
+  setOnScreen(onScreen: boolean) {
+    this.onScreen = onScreen;
+    this.apply();
+  }
+
+  /** No input for a minute (option 11): the streaks run at half the rate. */
+  setIdle(idle: boolean) { this.pacer.setIdle(idle); }
+
+  /** Told when the load governor changes level (option 10). */
+  setLoadListener(listener: ((level: number) => void) | null) { this.onLoad = listener; }
+
+  /** The governor's level now: 0 full … 3 (framePacer.ts). */
+  get loadLevel() { return this.governor.level; }
+
+  private apply() {
+    const running = this.wanted && this.onScreen;
     if (running === this.running) return;
     this.running = running;
     this.last = 0;
@@ -326,12 +356,12 @@ export class ParticleLayer implements CustomLayerInterface {
   onAdd(_map: MapLibreMap, gl: WebGL2RenderingContext) {
     if (this.gl === gl && this.program) return;
     this.gl = gl;
-    this.program = linkProgram(gl, VERTEX_SHADER, FRAGMENT_SHADER);
+    this.objects.attach(gl);
+    this.program = this.objects.program(VERTEX_SHADER, FRAGMENT_SHADER);
     this.uniforms.clear();
-    const vao = gl.createVertexArray();
+    const vao = this.objects.vertexArray();
     const texture = (internal: number, format: number, height: number) => {
-      const made = gl.createTexture();
-      if (!made) throw new Error(t("map.noAnimation"));
+      const made = this.objects.texture();
       gl.bindTexture(gl.TEXTURE_2D, made);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
@@ -521,7 +551,7 @@ export class ParticleLayer implements CustomLayerInterface {
     this.lift = liftAt(zoom);
 
     const coloured = this.coloured;
-    const density = coloured ? COLOURED.density : 1;
+    const density = (coloured ? COLOURED.density : 1) * DENSITY_AT_LEVEL[this.governor.level];
     const target = Math.min(RING_CAPACITY, Math.max(MIN_PARTICLES, Math.min(MAX_PARTICLES * density, Math.floor((width * height * density) / AREA_PER_PARTICLE))));
     while (this.particles.length < target) {
       const particle: Particle = { hx: 0, hy: 0, hz: 0, px: 0, py: 0, pz: 0, points: 1, fresh: true, born: 0, age: 0, dying: false, phase: 0, zoom, rank: 0, turn: Number.NaN, speed: 1 };
@@ -618,12 +648,7 @@ export class ParticleLayer implements CustomLayerInterface {
   }
 
   private release(free: boolean) {
-    const gl = this.gl;
-    if (gl && free) {
-      if (this.vao) gl.deleteVertexArray(this.vao);
-      for (const texture of [this.posTexture, this.zTexture, this.partTexture]) if (texture) gl.deleteTexture(texture);
-      if (this.program) gl.deleteProgram(this.program);
-    }
+    this.objects.release(free);
     this.gl = undefined;
     this.program = undefined;
     this.vao = undefined;

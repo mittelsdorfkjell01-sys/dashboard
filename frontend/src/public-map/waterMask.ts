@@ -1,5 +1,5 @@
 import type { CustomLayerInterface, CustomRenderMethodInput, LayerSpecification, Map as MapLibreMap } from "maplibre-gl";
-import { linkProgram } from "./overlayGl";
+import { GlObjects } from "./overlayGl";
 
 /**
  * The water mask in the map's own WebGL context (option 2 of the map
@@ -50,6 +50,8 @@ export class WaterMaskLayer implements CustomLayerInterface, WaterMask {
   readonly type = "custom" as const;
   readonly renderingMode = "2d" as const;
   private gl: WebGL2RenderingContext | null = null;
+  /** Every GL object of this pass (option 46). */
+  readonly objects = new GlObjects();
   private framebuffer: WebGLFramebuffer | null = null;
   private texture: WebGLTexture | null = null;
   private vao: WebGLVertexArrayObject | null = null;
@@ -63,7 +65,8 @@ export class WaterMaskLayer implements CustomLayerInterface, WaterMask {
   onAdd(_map: MapLibreMap, gl: WebGL2RenderingContext) {
     if (this.gl === gl && this.vao) return;
     this.gl = gl;
-    this.vao = gl.createVertexArray();
+    this.objects.attach(gl);
+    this.vao = this.objects.vertexArray();
   }
 
   /** The mask draws nothing on screen. */
@@ -91,8 +94,8 @@ export class WaterMaskLayer implements CustomLayerInterface, WaterMask {
     const width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
     if (!width || !height) return false;
     if (!this.texture || !this.framebuffer) {
-      this.texture = gl.createTexture();
-      this.framebuffer = gl.createFramebuffer();
+      this.texture = this.objects.texture();
+      this.framebuffer = this.objects.framebuffer();
       this.size = [0, 0];
     }
     if (this.size[0] !== width || this.size[1] !== height) {
@@ -109,12 +112,12 @@ export class WaterMaskLayer implements CustomLayerInterface, WaterMask {
     return true;
   }
 
-  private program(gl: WebGL2RenderingContext, shader: CustomRenderMethodInput["shaderData"]): WebGLProgram {
+  private program(shader: CustomRenderMethodInput["shaderData"]): WebGLProgram {
     const known = this.programs.get(shader.variantName);
     if (known) return known;
     // The texture is read top row first, like the canvas it replaces: y flipped.
     const vertex = `#version 300 es\n${shader.vertexShaderPrelude}\n${shader.define}\nin vec2 a_pos;\nvoid main() { vec4 p = projectTile(a_pos); gl_Position = vec4(p.x, -p.y, p.z, p.w); }`;
-    const program = linkProgram(gl, vertex, FRAGMENT);
+    const program = this.objects.program(vertex, FRAGMENT);
     this.programs.set(shader.variantName, program);
     return program;
   }
@@ -124,7 +127,7 @@ export class WaterMaskLayer implements CustomLayerInterface, WaterMask {
     const tiles = style?.tileManagers?.[SOURCE] ?? style?.sourceCaches?.[SOURCE];
     const layer = style?.getLayer(WATER_FILL);
     if (!tiles || !layer || !this.vao || !this.target(gl)) return false;
-    const program = this.program(gl, options.shaderData);
+    const program = this.program(options.shaderData);
     gl.bindFramebuffer(gl.FRAMEBUFFER, this.framebuffer);
     gl.viewport(0, 0, this.size[0], this.size[1]);
     gl.disable(gl.DEPTH_TEST);
@@ -173,6 +176,7 @@ export class WaterMaskLayer implements CustomLayerInterface, WaterMask {
 
   /** The WebGL context was lost (option 1): its objects died with it. */
   contextLost() {
+    this.objects.release(false);
     this.gl = null;
     this.vao = null;
     this.texture = null;
@@ -184,13 +188,7 @@ export class WaterMaskLayer implements CustomLayerInterface, WaterMask {
 
   /** Frees the GPU objects; the map frees its context on remove. */
   destroy() {
-    const gl = this.gl;
-    if (gl && !gl.isContextLost()) {
-      if (this.texture) gl.deleteTexture(this.texture);
-      if (this.framebuffer) gl.deleteFramebuffer(this.framebuffer);
-      if (this.vao) gl.deleteVertexArray(this.vao);
-      for (const program of this.programs.values()) gl.deleteProgram(program);
-    }
+    this.objects.release(true);
     this.contextLost();
   }
 }

@@ -2,10 +2,12 @@ import type { CustomLayerInterface, Map as MapLibreMap } from "maplibre-gl";
 import type { DecodedFieldTile } from "../weather-map/fieldTile";
 import { isHidden } from "./mapStyle";
 import { bearingOf, sampleTiles, waveReading, windReading, type WaveComponent } from "./fieldSample";
-import { linkProgram, overlayState, QuadIndex, screenOf, WEATHER_LAYER } from "./overlayGl";
+import { GlObjects, overlayState, QuadIndex, screenOf, WEATHER_LAYER } from "./overlayGl";
 import type { WaterMask } from "./waterMask";
 import { fromBearing, turnAndScale, type TerrainFlowSource } from "../weather-map/terrainFlow";
 import { t } from "i18next";
+import { TUNING } from "./mapTuning";
+import { markOnce, START_MARK } from "./startMarks";
 
 /* ------------------------------------------------------------------------
  * Field arrows for wind AND waves (2026-11-19 spec, density reworked
@@ -37,18 +39,18 @@ import { t } from "i18next";
  * texture whether an arrow sits on the sea — no read-back to the CPU.
  * ---------------------------------------------------------------------- */
 
-export const ARROW_MIN_PX = 14;
-export const ARROW_MAX_PX = 24;
+export const ARROW_MIN_PX = TUNING.arrowPx.value.min;
+export const ARROW_MAX_PX = TUNING.arrowPx.value.max;
 export const ARROW_SCALE_TOP_KN = 40;
 export const WAVE_SCALE_TOP_M = 4;
 export const CALM_KN = 2;
 export const FLAT_SEA_M = 0.1;
 /** Screen spacing of the coarse level right at its own zoom (2026-11-21:
  *  64 → 84, the lattice covered too much of the map; spacing now ~42–84 px). */
-export const LATTICE_PX = 84;
+export const LATTICE_PX = TUNING.latticePx.value.wind;
 /** Waves get a denser lattice (2026-11-21, "beim Rauszoomen mehr Pfeile"):
  *  32–64 px, so a zoomed-out ocean carries as many arrows as a zoomed-in bay. */
-export const WAVE_LATTICE_PX = 64;
+export const WAVE_LATTICE_PX = TUNING.latticePx.value.waves;
 const STROKE_PX = 1.5;
 const FADE_IN_MS = 140;
 const KEY_LEVEL = 22;
@@ -148,7 +150,9 @@ export class ArrowLayer implements CustomLayerInterface {
   private gl?: WebGL2RenderingContext;
   private program?: WebGLProgram;
   private buffer?: WebGLBuffer;
-  private readonly index = new QuadIndex();
+  /** Every GL object of this layer (option 46). */
+  readonly objects = new GlObjects();
+  private readonly index = new QuadIndex(this.objects);
   private vertices = new Float32Array(0);
   private tiles: DecodedFieldTile[] = [];
   private kind: ArrowKind = "wind";
@@ -214,8 +218,9 @@ export class ArrowLayer implements CustomLayerInterface {
   onAdd(_map: MapLibreMap, gl: WebGL2RenderingContext) {
     if (this.gl === gl && this.program) return;
     this.gl = gl;
-    this.program = linkProgram(gl, VERTEX, FRAGMENT);
-    const buffer = gl.createBuffer();
+    this.objects.attach(gl);
+    this.program = this.objects.program(VERTEX, FRAGMENT);
+    const buffer = this.objects.buffer();
     if (!buffer) throw new Error(t("map.noArrows"));
     this.buffer = buffer;
   }
@@ -339,6 +344,7 @@ export class ArrowLayer implements CustomLayerInterface {
     gl.vertexAttribPointer(shape, 4, gl.FLOAT, false, STRIDE * 4, 16);
     this.index.bind(gl, quads);
     gl.drawElements(gl.TRIANGLES, quads * 6, gl.UNSIGNED_INT, 0);
+    markOnce(START_MARK.weather);
     for (const location of [center, corner, shape]) gl.disableVertexAttribArray(location);
   }
 
@@ -359,12 +365,8 @@ export class ArrowLayer implements CustomLayerInterface {
   }
 
   private release(free: boolean) {
-    const gl = this.gl;
-    if (gl && free) {
-      this.index.destroy(gl);
-      if (this.buffer) gl.deleteBuffer(this.buffer);
-      if (this.program) gl.deleteProgram(this.program);
-    } else this.index.forget();
+    this.objects.release(free);
+    this.index.forget();
     this.gl = undefined;
     this.program = undefined;
     this.buffer = undefined;

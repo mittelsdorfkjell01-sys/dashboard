@@ -1,10 +1,11 @@
 import type { Map as MapLibreMap } from "maplibre-gl";
 import type { HeldMark } from "./spotLayers";
 import { markCanvas } from "./spotImages";
+import { TUNING } from "./mapTuning";
 
 const HOUSE_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
 /** Each mark's own travel; the stagger fits all of them into ~650 ms. */
-const TRAVEL_MS = 420;
+const TRAVEL_MS = TUNING.bloomTravelMs.value;
 const SPREAD_MS = 230;
 
 /**

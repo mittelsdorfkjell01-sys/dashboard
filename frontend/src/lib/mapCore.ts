@@ -1,7 +1,7 @@
 import type { LayerSpecification, SkySpecification, StyleSpecification } from "maplibre-gl";
 import { DEFAULT_VIEW, depthsRole, globeSky, TILT_SKY, groundParts, plainMapParts, type MapGround, type MapView } from "./mapLook";
 import { GLYPHS_URL, RELIEF_MAXZOOM, RELIEF_URL, SEAFLOOR_MAXZOOM } from "./mapTileSources";
-import { SEAFLOOR_TERRAIN_TILES } from "./seafloorProtocol";
+import { SEAFLOOR_TERRAIN_TILES } from "./seafloorTiles";
 
 /**
  * The shared map core (option 44 of the map maturity plan, 2026-12-28; the

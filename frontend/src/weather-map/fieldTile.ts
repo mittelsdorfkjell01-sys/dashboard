@@ -1,4 +1,3 @@
-import { t } from "i18next";
 export interface FieldTileHeader {
   schema: "swd-field-tile-v2";
   width: number;
@@ -22,9 +21,14 @@ export interface FieldSeriesEntry {
   payload: ArrayBuffer;
 }
 
+/** The error message when the browser cannot unpack gzip (an i18n key). */
+export const NO_DECOMPRESS = "map.noDecompress";
+
 async function ungzip(payload: ArrayBuffer): Promise<ArrayBuffer> {
   if (!("DecompressionStream" in globalThis)) {
-    throw new Error(t("map.noDecompress"));
+    // A key, not a sentence: this also runs in the decode worker, which has no
+    // translations; fieldDecode.ts turns it into the user's language.
+    throw new Error(NO_DECOMPRESS);
   }
   const stream = new Blob([payload]).stream().pipeThrough(new DecompressionStream("gzip"));
   return new Response(stream).arrayBuffer();
