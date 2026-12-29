@@ -87,7 +87,7 @@ export interface GroundParts { sources: Record<string, SourceSpecification>; lay
 /**
  * One ground: its sources, the layers under the weather (`layers`) and the
  * names over it (`names`). The depth layers are always there, shown when
- * `depths` is on (`setDepths` flips them).
+ * `depths` is on (`setGround` in lib/mapCore.ts flips them).
  */
 export function groundParts(ground: MapGround, depths = false): GroundParts {
   const parts = ground === "satellite" ? satelliteParts() : seafloorParts();
@@ -206,18 +206,6 @@ function withDepthVisibility(layer: LayerSpecification, depths: boolean): LayerS
   const role = depthsRole(layer);
   if (role === undefined) return layer;
   return { ...layer, layout: { ...(layer.layout ?? {}), visibility: role === depths ? "visible" : "none" } } as LayerSpecification;
-}
-
-/** Shows or hides the depth layers of a loaded style, without a new style. `owns` limits it to some layers. */
-export function setDepths(
-  target: { getStyle(): { layers?: { id: string; metadata?: unknown }[] } | undefined; setLayoutProperty(id: string, name: string, value: unknown): unknown },
-  depths: boolean, owns: (id: string) => boolean = () => true,
-) {
-  for (const layer of target.getStyle()?.layers ?? []) {
-    const role = depthsRole(layer);
-    if (role === undefined || !owns(layer.id)) continue;
-    target.setLayoutProperty(layer.id, "visibility", role === depths ? "visible" : "none");
-  }
 }
 
 /** Where depth labels may sit: the data's area, 1° in from its edge. */

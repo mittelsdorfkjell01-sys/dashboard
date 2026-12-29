@@ -75,10 +75,6 @@
    layer, not the fixed root, for the Safari tint (see above). */
 .swd-pm.is-globe .swd-pm-ground { background-color: #E8EDF2; }
 .swd-pm.is-globe.is-ground-satellite .swd-pm-ground { background-color: #0B0F14; }
-/* The water mask renders off-screen-ish: laid out (MapLibre needs a size)
-   but never seen or hit. Colour field, particles and arrows are no canvases
-   of their own since stage 2 (2026-12-05): custom layers in the ground map. */
-.swd-pm .swd-pm-mask { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
 
 /* --- spot marks -------------------------------------------------------- */
 /* Since 2026-12-03 MapLibre draws the spots (spotLayers.ts / spotImages.ts,
