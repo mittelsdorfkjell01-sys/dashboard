@@ -12,6 +12,7 @@ import io
 import math
 import os
 import threading
+import time
 from pathlib import Path
 from typing import Callable
 
@@ -46,6 +47,10 @@ def metres_per_pixel(z: int, y: int) -> float:
     return 40075016.686 * math.cos(middle) / (TILE_SIZE * 2 ** z)
 
 
+#: Pauses before each retry of a failed height tile (s).
+FETCH_RETRY_PAUSES_S: tuple[float, ...] = (1.0, 3.0, 9.0)
+
+
 class TerrariumDem:
     """Fetches and caches Terrarium tiles; `fetch` is injectable for tests."""
 
@@ -59,11 +64,26 @@ class TerrariumDem:
         with self._lock:
             if self._client is None:
                 self._client = httpx.Client(timeout=20.0, headers={"User-Agent": "terrain-flow/1"})
-        response = self._client.get(TERRARIUM_URL.format(z=z, x=x, y=y))
-        if response.status_code in (403, 404):
-            return None
-        response.raise_for_status()
-        return response.content
+        # A dropped connection or a busy server is tried again a few times; a
+        # Europe build makes ~100 000 requests and one TLS reset ended a whole
+        # slice (2026-12-28).
+        url = TERRARIUM_URL.format(z=z, x=x, y=y)
+        for attempt, pause in enumerate(FETCH_RETRY_PAUSES_S + (None,)):
+            try:
+                response = self._client.get(url)
+            except httpx.TransportError:
+                if pause is None:
+                    raise
+                time.sleep(pause)
+                continue
+            if response.status_code in (403, 404):
+                return None
+            if (response.status_code == 429 or response.status_code >= 500) and pause is not None:
+                time.sleep(pause)
+                continue
+            response.raise_for_status()
+            return response.content
+        raise RuntimeError(f"unreachable after {attempt + 1} attempts: {url}")
 
     def tile(self, z: int, x: int, y: int) -> np.ndarray:
         n = 2 ** z
