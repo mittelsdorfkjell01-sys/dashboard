@@ -4,7 +4,8 @@ import { bearingOf, MS_TO_KN, sampleTiles, waveReading, type WaveComponent } fro
 import { TERRAIN_ZOOM, tileXY, type TerrainFlowSource } from "../weather-map/terrainFlow";
 import { waveAlpha, waveRgb, windAlpha, windRgb } from "./fieldColors";
 import { isHidden } from "./mapStyle";
-import { linkProgram, overlayState, WEATHER_LAYER, type WaterMaskTexture } from "./overlayGl";
+import { linkProgram, overlayState, WEATHER_LAYER } from "./overlayGl";
+import type { WaterMask } from "./waterMask";
 import { t } from "i18next";
 
 /**
@@ -110,7 +111,7 @@ export class FieldLayer implements CustomLayerInterface {
   private terrainVersion = 0;
   private versionTimer = 0;
 
-  constructor(private readonly map: MapLibreMap, private readonly mask: WaterMaskTexture) {}
+  constructor(private readonly map: MapLibreMap, private readonly mask: WaterMask) {}
 
   /** Terrain response for sheltered water, or null for the plain field. */
   setTerrain(terrain: TerrainFlowSource | null) { this.terrain = terrain; }

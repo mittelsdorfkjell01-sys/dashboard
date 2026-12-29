@@ -1,4 +1,4 @@
-import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap, PointLike } from "maplibre-gl";
+import type { GeoJSONSource, LayerSpecification, Map as MapLibreMap, PointLike, ExpressionSpecification } from "maplibre-gl";
 import type { Spot } from "../lib/types";
 import { clusterSize } from "./spotImages";
 import { NO_TONE } from "./spotTones";
@@ -88,8 +88,10 @@ const notSelected = (state: SpotLayerState) => ["!=", ["get", "spotId"], state.s
 const free = ["==", ["get", "held"], 0];
 const singleFilter = (state: SpotLayerState) => ["all", ["!", ["has", "point_count"]], notSelected(state), free];
 
+const nameImageOf = (state: SpotLayerState): ExpressionSpecification => ["concat", `swd-name:${state.ink}:`, ["get", "spotId"]];
+
 function layers(state: SpotLayerState): LayerSpecification[] {
-  const nameImage = ["concat", `swd-name:${state.ink}:`, ["get", "spotId"]];
+  const nameImage = nameImageOf(state);
   // Marks always show (allow-overlap) but take up room (no ignore-placement),
   // so the names, placed after them, keep off them (2026-12-04). No extra
   // padding (the default is 2 px): the image's halo margin is room enough.
@@ -145,7 +147,7 @@ export function installSpotLayers(map: MapLibreMap, state: SpotLayerState) {
 }
 
 /** Pushes a changed state into installed layers. */
-export function updateSpotLayers(map: MapLibreMap, state: SpotLayerState, changed: { spots?: boolean; selected?: boolean; mode?: boolean; held?: boolean }) {
+export function updateSpotLayers(map: MapLibreMap, state: SpotLayerState, changed: { spots?: boolean; selected?: boolean; mode?: boolean; held?: boolean; ink?: boolean }) {
   const source = map.getSource(SOURCE) as GeoJSONSource | undefined;
   if (!source) return;
   if (changed.spots || changed.held) source.setData(collection(state));
@@ -157,6 +159,11 @@ export function updateSpotLayers(map: MapLibreMap, state: SpotLayerState, change
   if (changed.mode) {
     map.setLayoutProperty(SPOT_LAYER.name, "visibility", state.spotsMode ? "visible" : "none");
     map.setLayoutProperty(SPOT_LAYER.selectedName, "visibility", state.callout ? "none" : "visible");
+  }
+  // A ground switch keeps the style (2026-12-28): the names take the new ink here.
+  if (changed.ink) {
+    map.setLayoutProperty(SPOT_LAYER.name, "icon-image", nameImageOf(state));
+    map.setLayoutProperty(SPOT_LAYER.selectedName, "icon-image", nameImageOf(state));
   }
 }
 

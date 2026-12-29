@@ -114,7 +114,8 @@ umlenkt, beschleunigt und abschattet und wie geschlossene Buchten Wellen dämpfe
   - Gelände (Mapterhorn, Überhöhung 1,5) nur im gekippten Zustand.
   - Ohne GPU (SwiftShader) kippt die Ansicht, aber ohne Geländenetz (gemessen
     2026-12-23: 10× langsamer).
-  - Die Wassermaske steht gekippt auf demselben Gelände.
+  - Die Wassermaske (seit 2026-12-28 ein Pass der Hauptkarte, `public-map/waterMask.ts`)
+    liegt auf Meereshöhe; an der Küste (~0 m) trifft sie das gekippte Gelände.
 
 ## Auswirkungen und Grenzen
 

@@ -385,22 +385,49 @@ test("only=spots offers no mode switch; toggle=0 offers Wind and Wellen", async 
   await expect(modes.getByRole("button")).toHaveText([/Wind/, /Wellen/]);
 });
 
-// 2026-12-06: the hidden water mask (a second MapLibre map, its own WebGL
-// context) is built on the first visit to the wave map only — Spots, Wind
-// and every page-embedded map never carry it.
-test("the water mask map exists only once the wave map has been opened", async ({ page }) => {
-  await open(page, "mode=spots&lat=54&lon=10&z=7", true, true);
-  const mask = page.locator(".swd-pm-mask canvas");
+/** Colours of the page at map coordinates, read from a screenshot (decoded in the page). */
+async function coloursAt(page: Page, points: [number, number][]) {
+  const at = await page.evaluate((lngLats) => {
+    const map = (window as unknown as { __swdMap: { project(at: [number, number]): { x: number; y: number }; getContainer(): HTMLElement } }).__swdMap;
+    const box = map.getContainer().getBoundingClientRect();
+    return lngLats.map((lngLat) => { const p = map.project(lngLat); return [box.left + p.x, box.top + p.y]; });
+  }, points);
+  const png = (await page.screenshot()).toString("base64");
+  return page.evaluate(async ({ png, at }) => {
+    const image = new Image();
+    image.src = `data:image/png;base64,${png}`;
+    await image.decode();
+    const canvas = document.createElement("canvas");
+    canvas.width = image.width; canvas.height = image.height;
+    const context = canvas.getContext("2d")!;
+    context.drawImage(image, 0, 0);
+    const scale = image.width / window.innerWidth;
+    return at.map(([x, y]) => Array.from(context.getImageData(Math.round(x * scale), Math.round(y * scale), 1, 1).data.slice(0, 3)));
+  }, { png, at });
+}
+
+const colourDistance = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+// Option 2 (2026-12-28): the water mask is a pass of the map itself, not a
+// second map with its own WebGL context (2026-12-06 to 12-28). The wave
+// colour still stops at the real coast: land looks as it does without it.
+test("the wave colour stops at the coast with one WebGL context only (option 2)", async ({ page }) => {
+  await replayTiles(page);
+  await page.addInitScript(() => { (window as unknown as { __swdMapTest: boolean }).__swdMapTest = true; });
+  await open(page, "mode=spots&lat=54&lon=10&z=9", true, true);
   await expect(page.locator(".swd-pm canvas")).toHaveCount(1);
-  await page.getByRole("button", { name: "Wind", exact: true }).click();
-  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", "particles");
-  await expect(mask).toHaveCount(0);
+  // Inland Holstein, and the open Baltic north-east of Kiel.
+  const land: [number, number] = [9.75, 53.85], sea: [number, number] = [10.75, 54.55];
+  await page.waitForTimeout(1500);
+  const [landBefore, seaBefore] = await coloursAt(page, [land, sea]);
   await page.getByRole("button", { name: "Wellen", exact: true }).click();
-  await expect(mask).toHaveCount(1);
-  // Back on Spots it stays for the next visit, it is not built twice.
-  await page.getByRole("button", { name: "Spots", exact: true }).click();
-  await page.getByRole("button", { name: "Wellen", exact: true }).click();
-  await expect(mask).toHaveCount(1);
+  await expect(page.locator(".swd-pm-ground")).toHaveAttribute("data-layers", /field/);
+  await page.waitForTimeout(2500);
+  await expect(page.locator(".swd-pm canvas")).toHaveCount(1);
+  const [landAfter, seaAfter] = await coloursAt(page, [land, sea]);
+  // The sea takes the wave colour, the land keeps its picture.
+  expect(colourDistance(seaBefore, seaAfter)).toBeGreaterThan(25);
+  expect(colourDistance(landBefore, landAfter)).toBeLessThan(12);
 });
 
 // 2026-12-25: a pick flies in seen straight from above (tilting is only ever
