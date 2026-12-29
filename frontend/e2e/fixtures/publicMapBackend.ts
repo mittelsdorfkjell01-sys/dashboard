@@ -37,7 +37,7 @@ const TRANSPARENT_PNG = Buffer.from(
   "base64",
 );
 
-const spots = [
+export const spots = [
   { id: "00000000-0000-4000-8000-000000000001", slug: "spot-a", name: "Spot A", region_id: null, region_name: "Region A", region_country: "DE", location: { lat: 54, lon: 10 }, sports: ["kitesurf"], image: null, facing: null, water_type: [], bottom_type: [], level: [], water_character: [], style: [], facilities: null, best_months: null, typical_wind_kt: 18, typical_wave_height_m: null },
   { id: "00000000-0000-4000-8000-000000000002", slug: "spot-b", name: "Spot B", region_id: null, region_name: "Region B", region_country: "FR", location: { lat: 43, lon: 6 }, sports: ["surf"], image: null, facing: null, water_type: [], bottom_type: [], level: [], water_character: [], style: [], facilities: null, best_months: null, typical_wind_kt: 12, typical_wave_height_m: null },
 ];
@@ -48,7 +48,7 @@ export async function mockBackend(
   withWindField = false,
   windOptions: { freshness?: "fresh" | "delayed" | "stale" | "expired"; endpointStatus?: number; invalidManifest?: boolean; emptyForecast?: boolean; withWaves?: boolean; validTimes?: string[]; longRangeTo?: string; onFieldRequest?: (url: URL) => void } = {},
 ) {
-  await page.route(/elevation-tiles-prod\/terrarium\/|tiles\.mapterhorn\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
+  await page.route(/tiles\.mapterhorn\.com\//, (route) => route.fulfill({ contentType: "image/png", body: flatHeightPng() }));
   await page.route(/^http:\/\/(?:localhost|127\.0\.0\.1):8000\//, (route) => {
     const url = new URL(route.request().url());
     if (url.pathname === "/spots") return route.fulfill({ json: spots });

@@ -6,6 +6,8 @@ import {
   ADVECTION_REF_PX_PER_MS,
   ARROW_SCALE_MAX_KT,
   TRAIL_SECONDS,
+  ADVECTION_BRAKE_FROM_MPP,
+  ADVECTION_REAL_TIMES,
   advectionPxPerSecond,
   alignedGridStart,
   arrowSpacingPx,
@@ -89,6 +91,25 @@ describe("zoom-aware advection", () => {
     expect(far).toBeGreaterThan(ADVECTION_MIN_PX_PER_MS);
     expect(close).toBeLessThan(ADVECTION_MAX_PX_PER_MS);
     expect(close / far).toBeCloseTo(2 ** (10 * 0.2), 4); // ten zoom levels
+  });
+
+  it("runs at most 5× the real wind close to the spot, and as tuned further out (2026-12-28)", () => {
+    // z16 and closer at 43°N: 5 m/s of wind covers 25 m a second on screen.
+    for (const zoom of [16, 17]) {
+      const mpp = metresPerPixel(zoom, 43);
+      expect(advectionPxPerSecond(mpp) * mpp).toBeLessThanOrEqual(ADVECTION_REAL_TIMES + 1e-6);
+      expect(advectionPxPerSecond(mpp) * mpp).toBeGreaterThan(ADVECTION_REAL_TIMES * 0.8);
+    }
+    // From 4 m a pixel out nothing changes.
+    const from = ADVECTION_BRAKE_FROM_MPP;
+    expect(advectionPxPerSecond(from)).toBeCloseTo(ADVECTION_REF_PX_PER_MS * (ADVECTION_REF_MPP / from) ** 0.2, 6);
+    // Between, it slows smoothly: never faster as one zooms in past the brake's start, no jump.
+    let last = Infinity;
+    for (let zoom = 15; zoom <= 16.01; zoom += 0.1) {
+      const v = advectionPxPerSecond(metresPerPixel(zoom, 43));
+      expect(Math.abs(v - last) < 1 || last === Infinity).toBe(true);
+      last = v;
+    }
   });
 
   it("clamps the extremes and survives a missing scale", () => {

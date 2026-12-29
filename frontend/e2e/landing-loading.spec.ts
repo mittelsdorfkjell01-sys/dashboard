@@ -64,7 +64,7 @@ test("the spot list pages through numbered pages one bounded request per page", 
   // From page 2 on the landing is the list alone (2026-12-27): no hero, no
   // recommendation rows, the header docked, the list heading at the top, so
   // scrolling up stops at the list instead of reaching the hero again.
-  const heading = page.getByRole("heading", { name: "Alle Spots entdecken", exact: true });
+  const heading = page.getByRole("heading", { name: "Alle Spots", exact: true });
   await expect(heading).toBeInViewport();
   await expect(page.locator(".landing-hero")).toHaveCount(0);
   await expect(page.locator("#landing-search")).toHaveCount(0);
@@ -346,7 +346,7 @@ test("map pill sits over the first spot row, then drops to the bottom without a 
     expect(filter.x + filter.width).toBeGreaterThan(viewport.width - 24);
   } else {
     // Desktop: the full pill, centred in the heading line.
-    const row = await pill.locator("xpath=ancestor::div[contains(@class,'mb-6')][1]").boundingBox();
+    const row = await page.locator("[data-landing-controls]").boundingBox();
     expect(row).not.toBeNull();
     expect(Math.abs(restBox!.x + restBox!.width / 2 - (row!.x + row!.width / 2))).toBeLessThan(2);
     await expect(pill).toContainText("Karte");

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { fieldUrlSearch, parseFieldUrlState, updateFieldUrl, windMapHref } from "./fieldUrlState";
+import { fieldUrlSearch, parseFieldUrlState, updateFieldUrl, windMapHref, type FieldUrlState } from "./fieldUrlState";
 
 describe("weather field URL state", () => {
   it("keeps the shared camera while switching into wind mode", () => {
@@ -56,5 +56,37 @@ describe("weather field URL state", () => {
     } finally {
       vi.unstubAllGlobals();
     }
+  });
+});
+
+describe("the view and the choice in the link (option 36)", () => {
+  const states = [
+    { ground: "seafloor", pitch: 55, bearing: -30 },
+    { ground: "satellite", globe: true },
+    { ground: "seafloor", depths: true, spot: "spot-a" },
+    { mode: "wind", point: [10.25, 54.5] },
+    { mode: "waves", spot: "spot-b", globe: true },
+    { ground: "seafloor", pitch: 20, bearing: 170, depths: true },
+    { mode: "wind", ground: "seafloor", pitch: 64.5, point: [-3.5, 43.4] },
+    { bearing: -179 },
+    { mode: "spots", spot: "spot-c", ground: "seafloor" },
+    { mode: "waves", depths: true, point: [5, 60] },
+  ] as const;
+
+  it.each(states.map((state, index) => [index, state] as const))("state %i comes back unchanged", (_index, state) => {
+    const search = fieldUrlSearch("?mode=spots&lat=54&lon=10&z=9", state as Partial<FieldUrlState>);
+    const back = parseFieldUrlState(search);
+    for (const [key, value] of Object.entries(state)) expect(back[key as keyof FieldUrlState]).toEqual(value);
+  });
+
+  it("keeps the start view out of the link", () => {
+    const search = fieldUrlSearch("?mode=spots", { ground: "satellite", globe: false, depths: false, pitch: 0, bearing: 0 });
+    expect(search).not.toMatch(/ground=|globe=|depths=|pitch=|bearing=|spot=|pt=/);
+  });
+
+  it("holds one choice: a spot replaces a point", () => {
+    const search = fieldUrlSearch("?mode=wind&pt=54.5,10.25", { spot: "spot-a" });
+    expect(parseFieldUrlState(search).point).toBeUndefined();
+    expect(parseFieldUrlState(search).spot).toBe("spot-a");
   });
 });

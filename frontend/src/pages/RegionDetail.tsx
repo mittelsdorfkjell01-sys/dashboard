@@ -5,6 +5,7 @@ import "../map.css";
 import { framingFor, REGION_FOCUS_ZOOM } from "../weather-map/camera";
 import LandingHeader from "../components/LandingHeader";
 import { PinnedPageBack } from "../components/ScrollBackButton";
+import { ChevronLeftIcon } from "../lib/icons";
 import SpotCard from "../components/SpotCard";
 import RecommendationRow from "../components/RecommendationRow";
 import SimilarRegions from "../components/SimilarRegions";
@@ -119,7 +120,10 @@ export default function RegionDetail() {
         <div className="grid min-h-screen place-items-center px-6 text-center">
           <div>
             <h1 className="text-title font-semibold text-ink">{t("region.notFound")}</h1>
-            <Link to="/" className="mt-4 inline-block text-body text-ink underline">
+            {/* Arrow and word like the filter's step back, in regular weight
+                (2026-12-28; before an underlined text link). */}
+            <Link to="/" className="mt-4 inline-flex min-h-[3.375rem] items-center gap-2.5 pr-2 text-body text-ink transition-opacity hover:opacity-70">
+              <ChevronLeftIcon aria-hidden className="h-3.5 w-3.5" />
               {t("region.backOverview")}
             </Link>
           </div>

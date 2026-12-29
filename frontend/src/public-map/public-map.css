@@ -11,9 +11,9 @@
   /* the ring around a dot and the mark inside it: the ground's opposite */
   --pm-ring: #FFFFFF;
   --pm-name-halo: #FFFFFF;
-  /* The map's land before its tiles (lib/mapLook.ts): Gelände light by
-     default; Karte, Satellit and the dark map below (2026-12-25). */
-  --pm-ground: #EEF0E6;
+  /* The map's land before its tiles (lib/mapLook.ts): Meeresboden's light
+     land; Satellit below (2026-12-28). */
+  --pm-ground: #EEEFE7;
   /* Marks belong to the map, not the chrome: they stay the same in both themes. */
   --pm-mark-surface: #FFFFFF;
   --pm-mark-ink: #241C17;
@@ -64,24 +64,17 @@
   /* A map inside a page keeps its island close to its own bottom edge. */
   --pm-gap: calc(12px + env(safe-area-inset-bottom, 0px));
 }
-.swd-pm.is-ground-map { --pm-ground: #F6F4F1; }
-.swd-pm.is-map-dark { --pm-ground: #4B544E; --pm-name-ink: #FFFFFF; }
-.swd-pm.is-map-dark.is-ground-map { --pm-ground: #4A525D; }
 .swd-pm.is-ground-satellite { --pm-ground: #1E2A33; --pm-name-ink: #FFFFFF; }
 
 /* `.swd-pm` in front: maplibre-gl.css (6.19) sets `.maplibregl-map
    { position: relative }` and can load after this file; at equal weight it
    won, the surfaces collapsed to no height and no spot was drawn. */
 .swd-pm .swd-pm-ground { position: absolute; inset: 0; background-color: var(--pm-ground); }
-/* Behind the globe: pale space around the light map, night around the dark
-   map and the imagery (as `globeSky` in lib/mapLook.ts). On the ground
+/* Behind the globe: pale space around Meeresboden's light land, night
+   around the imagery (as `globeSky` in lib/mapLook.ts). On the ground
    layer, not the fixed root, for the Safari tint (see above). */
 .swd-pm.is-globe .swd-pm-ground { background-color: #E8EDF2; }
-.swd-pm.is-globe.is-map-dark .swd-pm-ground, .swd-pm.is-globe.is-ground-satellite .swd-pm-ground { background-color: #0B0F14; }
-/* The water mask renders off-screen-ish: laid out (MapLibre needs a size)
-   but never seen or hit. Colour field, particles and arrows are no canvases
-   of their own since stage 2 (2026-12-05): custom layers in the ground map. */
-.swd-pm .swd-pm-mask { position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; }
+.swd-pm.is-globe.is-ground-satellite .swd-pm-ground { background-color: #0B0F14; }
 
 /* --- spot marks -------------------------------------------------------- */
 /* Since 2026-12-03 MapLibre draws the spots (spotLayers.ts / spotImages.ts,
@@ -148,17 +141,11 @@
 .swd-pm {
   --pm-top: 36px;
   --pm-edge: 16px;
-  /* Folded, the search is a slim bar as tall as the back disc (2026-12-26:
-     "deutlich kleiner und schmaler" than the landing bar); the panel it
-     opens into is the landing page's, unchanged. */
-  --pm-search-h: 44px;
-  --pm-search-w: 220px;
 }
 @media (min-width: 640px) {
   .swd-pm {
     --pm-top: 48px;
     --pm-edge: max(32px, (100% - 1570px) / 2 + 32px);
-    --pm-search-w: 320px;
   }
 }
 .swd-pm-back {
@@ -171,12 +158,13 @@
    glyphs a little bolder (2 instead of 1.5), on phones and computers alike.
    The dark theme keeps its dark disc: ink there is light. */
 .swd-pm:not(.is-dark) .swd-pm-back::before,
-.swd-pm:not(.is-dark) .swd-pm-search-chrome { background: #FFFFFF; }
+.swd-pm:not(.is-dark) .swd-pm-search-disc::before { background: #FFFFFF; }
 .swd-pm-back > svg,
-.swd-pm-search-lupe > svg { stroke-width: 2; }
-/* The search (MapSearch, 2026-12-26): a row across the top between the two
-   edges; folded, its disc sits at the right end and mirrors the back disc.
-   The open field is centred in the row, clear of both discs. */
+.swd-pm-search-disc > svg { stroke-width: 2; }
+/* The search (MapSearch): a row across the top between the two edges; its
+   lupe sits at the right end and mirrors the back arrow, with the same
+   capsule (`.back-glyph`, 2026-12-28). A tap opens the search panel straight
+   out of it; there is no folded field any more. */
 .swd-pm-search {
   position: absolute;
   z-index: 8;
@@ -190,48 +178,10 @@
   position: absolute;
   top: 0;
   right: 0;
-  width: 44px;
-  height: var(--pm-search-h);
-  padding: 0;
-  border: 0;
-  border-radius: 22px;
   pointer-events: auto;
-  background: none;
-  color: var(--sw-ink);
   cursor: pointer;
-  isolation: isolate;
-}
-/* The disc / field itself: 36px inside the target like `.back-glyph::before`,
-   growing to the whole 44px row when open (MapSearch animates it). */
-.swd-pm-search-chrome {
-  position: absolute;
-  inset: 4px;
-  z-index: -1;
-  border-radius: 18px;
-  background: var(--sw-disc);
 }
 .swd-pm-search-disc:focus-visible { outline: 2px solid var(--sw-ink); outline-offset: 2px; }
-.swd-pm-search-label {
-  position: absolute;
-  left: 16px;
-  top: 0;
-  line-height: var(--pm-search-h);
-  font-size: 0.875rem;
-  color: var(--sw-muted);
-  white-space: nowrap;
-  opacity: 0;
-}
-.swd-pm-search-lupe {
-  position: absolute;
-  right: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 100%;
-}
-.swd-pm-search-lupe > svg { width: 1.25rem; height: 1.25rem; transition: opacity var(--sw-dur-fast) var(--sw-ease); }
-.swd-pm-search-disc:hover .swd-pm-search-lupe > svg { opacity: 0.7; }
 
 /* The controls are the map island (components/map/MapIsland, 2026-12-20):
    it heads the bottom dock. Either/or choices in its layer field
@@ -261,25 +211,27 @@
 .swd-pm-segment { margin: 4px 0; }
 .swd-pm-segment > button { flex: 1; }
 /* The sources behind a small "!" at the foot of the layers (2026-12-26). */
-.swd-pm-credit { display: flex; align-items: flex-start; gap: 4px; margin: 2px -12px -6px; }
-.swd-pm-credit-toggle {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  flex: none;
-  place-items: center;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  color: rgb(255 255 255 / 60%);
-  cursor: pointer;
-  transition: color var(--sw-dur-fast) var(--sw-ease);
+.swd-pm-credit {
+  position: absolute;
+  z-index: 8;
+  left: max(8px, env(safe-area-inset-left, 0px));
+  bottom: max(4px, env(safe-area-inset-bottom, 0px));
+  max-width: calc(100% - 16px);
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 62%);
+  color: #3A3D41;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.swd-pm-credit-toggle:hover,
-.swd-pm-credit-toggle[aria-expanded="true"] { color: #FFFFFF; }
-.swd-pm-credit-toggle:focus-visible { outline: 2px solid #FFFFFF; outline-offset: -6px; }
-.swd-pm-credit p { flex: 1; min-width: 0; padding: 10px 12px 8px 0; color: rgb(255 255 255 / 75%); }
+.swd-pm-credit:hover { color: #000000; background: rgb(255 255 255 / 85%); }
+/* A phone leaves only 12px under the time strip: the line sits on top of it there. */
+@media (max-width: 639px) {
+  .swd-pm.has-tile .swd-pm-credit { bottom: calc(var(--pm-gap) + var(--pm-dock-h, 96px) + 4px); }
+}
+.swd-pm-credit:focus-visible { outline: 2px solid #3A3D41; outline-offset: 1px; }
 /* A place's cards take the foot of the map; the controls step aside. */
 .swd-pm.has-place .swd-pm-dock { visibility: hidden; }
 .swd-pm .swd-poi-row { z-index: 11; --poi-row-edge: var(--pm-edge); }
@@ -444,42 +396,49 @@
   color: var(--sw-ink);
   color-scheme: inherit;
 }
-.swd-pm .swd-island-bar { border-radius: calc(var(--pm-island-h) / 2); transition: border-radius 560ms cubic-bezier(0.65, 0, 0.35, 1); }
+/* 2026-12-28 ("Ein Zug"): pill and docked island are one surface in every
+   frame. One registered number, --pm-dock (0 = pill, 1 = docked), runs with
+   the strip's clip and the island's slide (same 560 ms curve, dockMorph.ts);
+   the bar's rounding and the shoulders are drawn from it. The shoulders hang
+   from the bar's top edge and reach in past its rounding, so no notch shows
+   where they meet; they stand on the strip's rising top edge. Before, they
+   scaled out of the still-round top corners and the map showed through. */
+@property --pm-dock { syntax: "<number>"; inherits: true; initial-value: 0; }
+.swd-pm .swd-island { --pm-dock: 0; transition: --pm-dock 560ms cubic-bezier(0.65, 0, 0.35, 1); }
+.swd-pm .swd-island.is-docked { --pm-dock: 1; }
+.swd-pm .swd-island-bar {
+  --pm-bar-r: calc(var(--pm-island-h) / 2 * (1 - var(--pm-dock)) * (1 - var(--pm-dock)));
+  border-radius: var(--pm-bar-r);
+}
 .swd-pm .swd-island-bar::before,
 .swd-pm .swd-island-bar::after {
   content: "";
   position: absolute;
   top: 0;
-  /* 1px into the pill, so no hairline shows where they meet. */
-  width: calc(var(--pm-shoulder) + 1px);
-  height: 100%;
+  width: calc(var(--pm-shoulder) * min(1, var(--pm-dock) * 2.5) + var(--pm-bar-r) + 1px);
+  height: calc(var(--pm-island-h) * var(--pm-dock));
   background: var(--island-ground);
   pointer-events: none;
-  transform: scale(0);
-  transition: transform 560ms cubic-bezier(0.65, 0, 0.35, 1);
-  -webkit-mask: var(--pm-shoulder-mask) center / 100% 100% no-repeat;
-  mask: var(--pm-shoulder-mask) center / 100% 100% no-repeat;
 }
 .swd-pm .swd-island-bar::before {
-  right: calc(100% - 1px);
-  transform-origin: 100% 0;
+  right: calc(100% - var(--pm-bar-r) - 1px);
   --pm-shoulder-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42' preserveAspectRatio='none'%3E%3Cpath d='M0 42C32 42 32 0 64 0V42Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--pm-shoulder-mask) left top / calc(100% - var(--pm-bar-r) - 1px) 100% no-repeat, linear-gradient(#000 0 0) right top / calc(var(--pm-bar-r) + 1px) 100% no-repeat;
+  mask: var(--pm-shoulder-mask) left top / calc(100% - var(--pm-bar-r) - 1px) 100% no-repeat, linear-gradient(#000 0 0) right top / calc(var(--pm-bar-r) + 1px) 100% no-repeat;
 }
 .swd-pm .swd-island-bar::after {
-  left: calc(100% - 1px);
-  transform-origin: 0 0;
+  left: calc(100% - var(--pm-bar-r) - 1px);
   --pm-shoulder-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42' preserveAspectRatio='none'%3E%3Cpath d='M64 42C32 42 32 0 0 0V42Z'/%3E%3C/svg%3E");
+  -webkit-mask: var(--pm-shoulder-mask) right top / calc(100% - var(--pm-bar-r) - 1px) 100% no-repeat, linear-gradient(#000 0 0) left top / calc(var(--pm-bar-r) + 1px) 100% no-repeat;
+  mask: var(--pm-shoulder-mask) right top / calc(100% - var(--pm-bar-r) - 1px) 100% no-repeat, linear-gradient(#000 0 0) left top / calc(var(--pm-bar-r) + 1px) 100% no-repeat;
 }
 .swd-pm .swd-island.is-docked .swd-island-bar {
-  border-radius: 0;
   box-shadow: none;
   /* One soft shadow round crest and shoulders, cut at the strip's top edge
      so no seam shows where the two meet. */
   filter: drop-shadow(0 -2px 8px rgb(36 28 23 / 10%));
   clip-path: inset(-400px -120px 0 -120px);
 }
-.swd-pm .swd-island.is-docked .swd-island-bar::before,
-.swd-pm .swd-island.is-docked .swd-island-bar::after { transform: none; }
 .swd-pm .swd-island.is-docked .swd-island-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--sw-ink) 8%, transparent); }
 .swd-pm .swd-island.is-docked .swd-island-btn:focus-visible,
 .swd-pm .swd-island.is-docked .swd-island-seg:focus-visible,

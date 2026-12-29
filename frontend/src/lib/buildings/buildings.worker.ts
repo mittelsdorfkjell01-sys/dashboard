@@ -1,4 +1,5 @@
 /// <reference lib="webworker" />
+import { fetchTile } from "../tileFetch";
 import { buildField, type BuildingField } from "./buildingFlow";
 import { decodeBuildingTile, EARTH_CIRCUMFERENCE_M, heightsFor, toLngLat, type BuildingTile, type TileKey } from "./buildingTiles";
 
@@ -31,8 +32,8 @@ function load(url: string, zoom: number, key: TileKey): Promise<BuildingTile | n
   const id = `${key.x}/${key.y}`;
   const known = tiles.get(id);
   if (known) { tiles.delete(id); tiles.set(id, known); return known; }
-  const pending = fetch(url.replace("{z}", String(zoom)).replace("{x}", String(key.x)).replace("{y}", String(key.y)))
-    .then(async (response) => (response.ok ? decodeBuildingTile(new Uint8Array(await response.arrayBuffer()), key.x, key.y, zoom) : null))
+  const pending = fetchTile(url.replace("{z}", String(zoom)).replace("{x}", String(key.x)).replace("{y}", String(key.y)))
+    .then(async (response) => (response ? decodeBuildingTile(new Uint8Array(await response.arrayBuffer()), key.x, key.y, zoom) : null))
     .catch(() => null);
   tiles.set(id, pending);
   // A failed tile is asked for again next time.
@@ -68,7 +69,7 @@ self.onmessage = async (event: MessageEvent<BuildingsRequest>) => {
       // The obstacle: metres → mercator at the house's latitude.
       const latitude = Math.atan(Math.sinh(Math.PI * (1 - 2 * house.my)));
       const metresPerMercator = EARTH_CIRCUMFERENCE_M * Math.cos(latitude);
-      obstacles.push(house.mx, house.my, Math.sqrt(house.area / Math.PI) / metresPerMercator, (h - house.base) / metresPerMercator);
+      obstacles.push(house.mx, house.my, (h - house.base) / metresPerMercator, house.halfLength / metresPerMercator, house.halfWidth / metresPerMercator, Math.cos(house.angle), Math.sin(house.angle));
     });
   });
   const midLatitude = counted.length ? Math.atan(Math.sinh(Math.PI * (1 - (2 * (counted[0].y + 0.5)) / 2 ** request.zoom))) : 0;

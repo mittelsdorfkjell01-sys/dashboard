@@ -75,6 +75,26 @@ describe("TerrainFlowSource", () => {
     expect(load).not.toHaveBeenCalled();
   });
 
+  it("asks again for a tile whose load failed, instead of keeping it neutral for good (option 3)", async () => {
+    let now = 1_000;
+    const clock = vi.spyOn(performance, "now").mockImplementation(() => now);
+    let fail = true;
+    const load = vi.fn(async () => { if (fail) throw new Error("network"); return solid(102, 102, 102); });
+    const source = new TerrainFlowSource("/tf", undefined, load);
+    source.setMapZoom(12);
+    source.waves(-5.6, 36, 270);
+    await flush();
+    const calls = load.mock.calls.length;
+    expect(source.waves(-5.6, 36, 270)).toBe(1); // neutral while it rests
+    expect(load.mock.calls.length).toBe(calls);
+    fail = false;
+    now += 11_000;
+    source.waves(-5.6, 36, 270);
+    await flush();
+    expect(source.waves(-5.6, 36, 270)).toBeCloseTo(0.4);
+    clock.mockRestore();
+  });
+
   it("damps waves by the tile's exposure, and a neutral 1×1 tile changes nothing", async () => {
     const load = vi.fn(async (url: string) => (url.includes("/waves/") && url.includes("/248/") ? solid(102, 102, 102) : solid(255, 255, 255, 1)));
     const source = new TerrainFlowSource("/tf", undefined, load);

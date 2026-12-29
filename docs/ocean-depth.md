@@ -12,14 +12,16 @@ Die Karten zeigten bisher nur eine grobe Meerestönung (Mapzen, 1–2 km).
 
 | Frage | Entscheidung |
 |---|---|
-| Ebenen | zwei: **Wassertiefen** (Schalter, jede Kartenart) und **Meeresboden** (vierte Kartenart). Meeresboden schaltet Wassertiefen mit ein; dort lässt es sich abschalten. |
+| Kartenarten | seit 2026-12-28 nur noch **Satellit** (Standard) und **Karte** (intern `seafloor`, bis 2026-12-28 „Meeresboden“ genannt: Meeresboden im Meer, Relief an Land); das alte Gelände, die alte Karte und die dunkle Karte sind entfernt. |
+| Ebenen | **Wassertiefen** (Schalter, beide Kartenarten), schaltet sich mit Meeresboden NICHT mehr mit ein (2026-12-28). |
 | Gebiet | nur Europa (EMODnet). Außerhalb normales Wasser, Einträge ausgegraut. |
 | Wassertiefen | Linien mit Beschriftung + Stufen; keine weiße Wasserlinie an der Küste |
-| Meeresboden | Wasser zu 10 % sichtbar, Farbwelt „Tiefsee“, Stufen in den Farben des Meeresbodens; ohne Wassertiefen weicher Verlauf |
-| Kippen | Rechtsklick + Ziehen oder gedrücktes Mausrad + Ziehen, Handy zwei Finger (/map); nie Drehen. Meeresboden 2× überhöht, Gelände 1,5× (aus docs/terrain-flow.md) |
+| Meeresboden | Wasser zu 14 % sichtbar, Farbwelt „Tiefsee ruhig“ (seit 2026-12-28, Artefakt „Kartenfarben Meeresboden“: Graublau #82B5C1 im Flachen bis #0B2547 in der Tiefe, Reliefschatten voll; Land wie zuvor, 12 % matter), Stufen in den Farben des Meeresbodens; ohne Wassertiefen weicher Verlauf |
+| Kippen | Rechtsklick + Ziehen oder gedrücktes Mausrad + Ziehen, Handy zwei Finger (/map); nie Drehen. Meeresboden 2× überhöht. Nur Meeresboden kippt; Satellit und Globus bleiben flach, die Neigung kommt beim Zurückwechseln wieder. Maus (2026-12-28, Nutzer-Einstellung aus dem Artefakt „Kamera-Gefühl“, `public-map/mouseCamera.ts`): Drehen 0,3°/px überall gleich, Kippen 0,4°/px, geglättet 120 ms, weicher Anlauf 6°, Abbremsen 20° vor oben (Stärke 0,5), Nachlauf 60 ms, Achsensperre 32°, bis 65° Neigung (Nutzerwahl 2026-12-28; MapLibre zeigt ab 68,75° Himmel; zwischendurch 80° und 66,5°); heller Himmel mit Dunst am Horizont |
 | Wind | verhält sich, als wäre das Wasser da: Partikel, Farbfeld und Pfeile liegen über dem Meer auf 0 m, nicht auf dem Boden |
 | Werte | küstennah interpoliert und geglättet; beim Antippen „x m tief · Modell, geglättet“ |
-| Karten | /map und Spot-Info. Spot-Info: Meeresboden als Schalter unter Ebenen, weil vier Segmente auf dem Handy die Knöpfe aus dem Bild schoben |
+| Karten | /map und Spot-Info, beide mit Satellit \| Meeresboden in der Insel (Meeresboden außerhalb Europas ausgegraut) |
+| Küste | jede Meeresboden-Kachel wird auf die OSM-Meeresfläche (`water`, class ocean) zugeschnitten: Land und Seen bekommen keine Tiefenfarben, Meer nahe echter Tiefen mind. −1,5 m (Laboe-Fix 2026-12-28, `seafloorProtocol.ts`) |
 
 ## Lösung
 
@@ -88,3 +90,25 @@ Die Karten zeigten bisher nur eine grobe Meerestönung (Mapzen, 1–2 km).
   der Blende, Tiefen-Beschriftungen nur ≥ 1° innerhalb des Gebiets.
 - **Alte Versionen löschen:** Workflow „Depth tiles delete“ (`scripts/depth_tiles_delete.py`)
   löscht `depth/<version>/`, verweigert die Version, die `mapTileSources.ts` liest.
+
+## Flussmündungen weich (2026-12-28)
+
+Anlass: Wo ein Fluss, eine Mündung oder eine Lagune ans Meer stößt, endete die Meeresboden-Farbe hart an der Grenze des OSM-Meerespolygons (Bild des Nutzers).
+Lösung: `oceanOf` kennt jetzt Meer und anderes Wasser. Anderes Wasser bis 250 m vom Meer mit Boden bekommt einen Boden von −1,5 m (volle Farbe) bis −0,5 m (Trockenkante). Die Farbrampe zeichnet das als Übergang ins normale Wasser (`fadeIntoRivers`). Das Meer der Nachbarkacheln zählt mit, damit der Übergang an keiner Kachelkante endet.
+Auswirkung: Gilt nur im Datengebiet; mit eingeschalteten Wassertiefen (Stufen) bleibt die Kante bewusst hart.
+
+## 2026-12-28: Gelände der gekippten Karte geformt (G4 + K3)
+
+- **Anlass:** Bei ×2 wirkte das Land zackig, und die Küste fiel als Wand ins Meer (Artefakt „Gelände runden und Küstenübergänge“).
+- **Lösung:** Die neue Quelle `seafloorterrain://` dient nur als 3D-Gelände und formt die Höhen (`shapeTerrain`):
+  - Land ×1,3 statt ×2 (Höhe × 0,65). Über die ersten 6 m Tiefe gleitet der Faktor auf ×2.
+  - Das Gelände wird leicht gerundet (Gauß, σ ≈ 15 m).
+  - Die Tiefe steigt auf den ersten 200 m vor dem Ufer weich an.
+  - Das Land läuft auf den letzten 60 m rund ins Wasser. Steilküsten über 25 m behalten die halbe Kante.
+  - Die Nachbarkacheln liefern einen Rand mit, deshalb gibt es keine Naht.
+  - Der weiche Übergang in Flüsse kommt weiter von `fadeIntoRivers`.
+- **Auswirkung:**
+  - Farben, Schummerung und Tiefenanzeige bleiben bei `seafloor://` mit echten Höhen.
+  - Häuser und Striche stehen über `queryTerrainElevation` automatisch auf dem geformten Gelände.
+  - Spot-Info (Locator) nutzt dieselbe Gelände-Quelle.
+

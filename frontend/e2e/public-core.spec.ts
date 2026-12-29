@@ -56,7 +56,7 @@ test("landing remains usable with an empty catalogue", async ({ page }) => {
   await mockPublicApi(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /surfwind data/ })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Alle Spots entdecken" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Alle Spots" })).toBeVisible();
   await expectAccessibleWithoutOverflow(page);
 });
 
@@ -100,4 +100,37 @@ test("region page: country beside the name, back arrow stays where it stood", as
   const scrolled = (await back.boundingBox())!;
   expect(Math.round(scrolled.x)).toBe(Math.round(top.x));
   expect(Math.round(scrolled.y)).toBe(Math.round(top.y));
+});
+
+// 2026-12-28 ("Hohe Kapsel"): with a mouse the back control is the bare
+// arrow; its upright capsule grows in as the pointer comes near and is whole
+// on hover. On touch it always stands.
+test("back capsule: hidden at rest, grows in on approach, whole on hover", async ({ page }) => {
+  await mockPublicApi(page);
+  await page.goto("/kontakt");
+  const back = page.locator("[data-page-back]");
+  await expect(back).toBeVisible();
+  const capsule = () => back.evaluate((element) => {
+    const style = getComputedStyle(element, "::before");
+    return { opacity: Number(style.opacity), width: style.width, height: style.height };
+  });
+  const fine = await page.evaluate(() => matchMedia("(hover: hover) and (pointer: fine)").matches);
+  const box = (await back.boundingBox())!;
+  const cx = box.x + box.width / 2;
+  const cy = box.y + box.height / 2;
+  expect((await capsule()).height).toBe("52px");
+  expect((await capsule()).width).toBe("34px");
+  if (!fine) {
+    expect((await capsule()).opacity).toBe(1);
+    return;
+  }
+  await page.mouse.move(cx + 300, cy + 300);
+  await expect.poll(async () => (await capsule()).opacity).toBe(0);
+  await page.mouse.move(cx + 47, cy);
+  await expect.poll(async () => (await capsule()).opacity).toBeGreaterThan(0.3);
+  expect((await capsule()).opacity).toBeLessThan(0.7);
+  await page.mouse.move(cx, cy);
+  await expect.poll(async () => (await capsule()).opacity).toBe(1);
+  await page.mouse.move(cx + 300, cy + 300);
+  await expect.poll(async () => (await capsule()).opacity).toBe(0);
 });

@@ -230,6 +230,12 @@ const SECTIONS: Section[] = [
         q: "help.map.how.q",
         blocks: [p("help.map.how.p1"), p("help.map.how.p2"), p("help.map.how.p3")],
       },
+      {
+        // The map's full sources (2026-12-28): the map itself keeps a short line bottom left.
+        q: "help.map.sources.q",
+        anchor: ANCHOR.mapSources,
+        blocks: [p("help.map.sources.p1"), p("help.map.sources.p2")],
+      },
     ],
   },
   {
