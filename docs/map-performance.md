@@ -90,6 +90,18 @@ Option 12 (2026-12-29). Die Karte setzt drei Zeitmarken (`public-map/startMarks.
 - Der e2e-Test hält großzügige Grenzen für CI (Software-WebGL) und fängt Sprünge, nicht die Ziele. Die Live-Messung folgt nach dem Deploy mit denselben Marken.
 - CI (GitHub, Software-WebGL) maß am 2026-12-29 auf dem Desktop: Grundkarte 5,4–6,7 s, Spots ≤ 1,2 s, Wetter ≤ 4,2 s, Handy Grundkarte ≤ 14,3 s. Die Desktop-Grenze für die Grundkarte liegt deshalb bei 10 s.
 
+**Live gemessen** 2026-12-31 auf surfwinddata.com (Stand mit #235, Headless-Chromium; Handy = 390×844, 4× CPU, ~1,6 Mbit/s, 150 ms Latenz):
+
+| | Desktop kalt | Desktop warm | Handy kalt | Handy warm |
+|---|---|---|---|---|
+| Spots | 0,74 s ✓ | 0,65 s (Ziel 0,6) | 5,95 s ✗ (Ziel 1,5) | 1,31 s (Ziel 1,0) |
+| Wetter | 1,63 s (Ziel 1,5) | 1,19 s (Ziel 1,0) | 8,55 s ✗ (Ziel 2,5) | 3,22 s ✗ (Ziel 1,5) |
+| Grundkarte | 1,47 s ✓ | 1,33 s ✓ | 10,0 s ✗ (Ziel 4,0) | 2,19 s ✓ |
+
+- Desktop liegt an oder knapp über den Zielen.
+- Eine erste Messung zeigte Wetter kalt 6,7 s: Das war ein einmaliger Server-Kaltstart, weil das simulierte Windfeld eine neue Stunde auf Abruf rechnet (Kacheln 0,3 s Wartezeit, danach 25 ms).
+- Handy kalt verfehlt die Ziele deutlich. Allein die Startskripte (~0,8 MB gzip) brauchen bei 1,6 Mbit/s rund 4 s. Die Ziele erreicht nur ein kleinerer Startteil (MapLibre und App getrennt, Karte vor dem Rest) – das ist ein eigener, größerer Umbau.
+
 ## Last und Ruhe
 
 - **Lastregler** (Option 10, `LoadGovernor` in `framePacer.ts`): Muss der Taktgeber die Striche zwei Sekunden lang verlangsamen, sinkt zuerst die Strichdichte (75 %, 50 %), dann die Auflösung der geschützten Feldkacheln (128 → 64 px). Daten werden nie weggelassen: jede Stunde, Kachel und jeder Wert bleibt. Zehn ruhige Sekunden heben eine Stufe zurück. Stufe sichtbar als `data-load` an der Karte.

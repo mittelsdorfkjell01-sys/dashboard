@@ -36,7 +36,14 @@ export function announcementFor({ mode, fieldAt, hours, spotName, windUnit, wave
   if (mode === "spots") return t("map.spotMap");
   const map = mode === "waves" ? t("map.waveMap") : t("map.windMap");
   if (fieldAt === undefined) return map;
-  const time = new Intl.DateTimeFormat(intlLocale(), { weekday: fieldAt - Date.now() > 20 * 3_600_000 ? "long" : undefined, hour: "numeric" }).format(fieldAt);
+  // German says "14 Uhr" from the hour alone; English (en-GB) would say a bare
+  // "20", so it gets the minutes too: "20:00" / "8:00 PM".
+  const locale = intlLocale();
+  const time = new Intl.DateTimeFormat(locale, {
+    weekday: fieldAt - Date.now() > 20 * 3_600_000 ? "long" : undefined,
+    hour: "numeric",
+    minute: locale.startsWith("de") ? undefined : "2-digit",
+  }).format(fieldAt);
   const hour = hours?.get(fieldAt);
   const place = spotName ? t("map.announceAtSpot", { name: spotName }) : t("map.announceAtPoint");
   if (mode === "wind" && hour?.wind != null) return t("map.announce", { map, time, value: `${windValue(hour.wind, windUnit)} ${t(`map.unitSpoken.${windUnit}`)}`, place });
