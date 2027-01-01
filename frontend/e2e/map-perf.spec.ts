@@ -161,6 +161,10 @@ test("panning the wind keeps script work per frame under 50 ms (option 14)", asy
     } catch { /* not supported */ }
   });
   await open(page, "mode=wind&lat=54&lon=10&z=7");
+  // Panning, not booting: wait for the complete first view (and the boot
+  // picture's handover), else the first tiles' work lands in the pan frames.
+  await page.waitForFunction(() => (window as unknown as { __swdStart?: Record<string, number> }).__swdStart?.["swd:map-ground"], null, { timeout: 60_000 });
+  await expect(page.locator("#swd-map-poster")).toHaveCount(0, { timeout: 10_000 });
   await page.waitForTimeout(1500);
   await page.evaluate(() => { (window as unknown as { __swdLoaf: number[] }).__swdLoaf = []; });
   for (const [dx, dy] of [[260, 0], [0, 180], [-260, 0], [0, -180], [200, 120]]) {
