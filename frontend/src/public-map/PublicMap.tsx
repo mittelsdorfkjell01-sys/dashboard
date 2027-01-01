@@ -24,6 +24,7 @@ import SpotKeyList from "./SpotKeyList";
 import type { SpotLayerState } from "./spotLayers";
 import { zoomStraight } from "../lib/straightZoom";
 import { overviewBounds } from "./overviewBounds";
+import { overviewCamera } from "./mapStart";
 import MapSearch from "./MapSearch";
 import { PoiCarousel } from "../components/locator/LocatorSheets";
 import { placeUrl } from "../lib/mapLinks";
@@ -32,7 +33,7 @@ import MapPins from "./MapPins";
 import "./public-map.css";
 import { t } from "i18next";
 import { useOnline } from "../lib/useOnline";
-import { inkFor, OVERVIEW_MAX_ZOOM, overviewPadding, reducedMotion, toCanvasZoom, selectionFromUrl, type Layers } from "./mapHelpers";
+import { inkFor, OVERVIEW_MAX_ZOOM, overviewPadding, reducedMotion, toCanvasZoom, toSharedZoom, selectionFromUrl, type Layers } from "./mapHelpers";
 import { useMapInstance, type WeatherLayers } from "./useMapInstance";
 import { useMapActivity } from "./useMapActivity";
 import { useFieldClock } from "./useFieldClock";
@@ -96,7 +97,14 @@ export default function PublicMap({ embedded, onSpotSelect }: {
       const base = parseFieldUrlState("");
       return { ...base, mode: "spots" as ExplorerMode, center: embedded.center ?? base.center, zoom: embedded.zoom ?? base.zoom };
     })()
-    : parseFieldUrlState(window.location.search));
+    : (() => {
+      const parsed = parseFieldUrlState(window.location.search);
+      if (new URLSearchParams(window.location.search).has("lat")) return parsed;
+      // No shared camera: the fixed overview the boot picture shows too
+      // (mapStart.ts, 2026-12-31), not a fit once the spots arrive.
+      const overview = overviewCamera(window.innerWidth, window.innerHeight);
+      return { ...parsed, center: overview.center, zoom: toSharedZoom(overview.zoom) };
+    })());
   // Which tabs the map offers: from a spot's Daten tab Wind and Wellen only
   // (`toggle=0`). A map docked in a page (landing, results, region) is a spot
   // overview with no tabs (2026-12-04, user decision; 2026-12-02 to 12-03 it
@@ -107,7 +115,9 @@ export default function PublicMap({ embedded, onSpotSelect }: {
   const minimal = Boolean(embedded?.minimal);
   const spotsOnly = Boolean(embedded) || urlQuery.get("only") === "spots";
   if (spotsOnly) initialUrl.current.mode = "spots";
-  const hasUrlCamera = useRef(embedded ? Boolean(embedded.center) : urlQuery.has("lat"));
+  // A docked map without a centre frames its own spots; the full-screen map
+  // opens on the fixed overview above.
+  const hasUrlCamera = useRef(embedded ? Boolean(embedded.center) : true);
   const initialSelection = useRef(selectionFromUrl(initialUrl.current));
 
   const [mode, setModeState] = useState<ExplorerMode>(initialUrl.current.mode);

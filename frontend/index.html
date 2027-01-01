@@ -7,7 +7,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>surfwind data</title>
     <link rel="preconnect" href="https://a.basemaps.cartocdn.com" crossorigin />
-    <link rel="preconnect" href="https://services.arcgisonline.com" crossorigin />
+    <link rel="preconnect" href="https://server.arcgisonline.com" crossorigin />
+    <!-- The boot picture of /map (2026-12-31, "Handy kalt unter 1 Sekunde"):
+         the satellite tiles of the start view, painted from the HTML before
+         the app has loaded; the map takes over beneath it unseen
+         (public-map/mapPoster.ts). The start camera is the one of
+         public-map/mapStart.ts, held equal by mapStart.test.ts. Allowed by
+         its SHA-256 in the CSP like the spot request below. -->
+    <script>
+      (() => {
+        const FRAME = { west: -17.5, south: 27.5, east: 28.5, north: 59 };
+        const mx = (lon) => (lon + 180) / 360;
+        const my = (lat) => (1 - Math.asinh(Math.tan((lat * Math.PI) / 180)) / Math.PI) / 2;
+        const round = (value) => Math.round(value * 1e5) / 1e5;
+        // The camera /map opens with: canvas zoom, centre [lon, lat].
+        const start = (width, height, search) => {
+          const q = new URLSearchParams(search);
+          if (q.has("lat")) {
+            const lat = Number(q.get("lat")), lon = Number(q.get("lon")), z = Number(q.get("z"));
+            const ok = Number.isFinite(lat) && lat >= -85 && lat <= 85 && Number.isFinite(lon) && lon >= -180 && lon <= 180;
+            return { center: ok ? [lon, lat] : [9.3, 48.5], zoom: (Number.isFinite(z) && z >= 1 && z <= 18 ? z : 3.5) - 1 };
+          }
+          const side = Math.min(48, width * 0.1), top = Math.min(96, height * 0.15), bottom = Math.min(120, height * 0.18);
+          const x0 = mx(FRAME.west), x1 = mx(FRAME.east), y0 = my(FRAME.north), y1 = my(FRAME.south);
+          const fit = Math.min((width - 2 * side) / ((x1 - x0) * 512), (height - top - bottom) / ((y1 - y0) * 512));
+          const zoom = Math.max(1.5, Math.min(5, Math.log2(fit)));
+          const world = 512 * 2 ** zoom;
+          const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2 - (top - bottom) / 2 / world;
+          return { center: [round(cx * 360 - 180), round((Math.atan(Math.sinh(Math.PI * (1 - 2 * cy))) * 180) / Math.PI)], zoom: round(zoom) };
+        };
+        window.__swdMapStart = start;
+        if (!/^\/map\/?$/.test(location.pathname)) return;
+        const q = new URLSearchParams(location.search);
+        if (q.get("ground") === "seafloor" || q.get("globe") === "1" || Number(q.get("pitch")) || Number(q.get("bearing"))) return;
+        const width = innerWidth, height = innerHeight;
+        const camera = start(width, height, location.search);
+        // MapLibre draws a 256 px raster at round(zoom + 1) (lib/imageryZoom.ts).
+        const z = Math.round(camera.zoom + 1);
+        if (z < 1 || z > 12) return;
+        const k = 2 ** (camera.zoom + 1 - z), n = 2 ** z, size = 256 * k;
+        const cx = mx(camera.center[0]) * n * 256, cy = my(camera.center[1]) * n * 256;
+        const el = document.createElement("div");
+        el.id = "swd-map-poster";
+        el.setAttribute("aria-hidden", "true");
+        // The satellite layer's paint (lib/mapLook.ts), the way MapLibre's
+        // raster shader applies it: saturation about the channel average,
+        // then contrast, then the brightness floor, in sRGB.
+        const TONE = { saturation: 0.1, contrast: 0.08, brightnessMin: 0.04 };
+        const sf = TONE.saturation > 0 ? 1 - 1 / (1.001 - TONE.saturation) : -TONE.saturation;
+        const cf = TONE.contrast > 0 ? 1 / (1 - TONE.contrast) : 1 + TONE.contrast;
+        const d = 1 - sf + sf / 3, o = sf / 3, range = 1 - TONE.brightnessMin;
+        const fn = (c) => `<feFunc${c} type="linear" slope="${cf * range}" intercept="${(0.5 - 0.5 * cf) * range + TONE.brightnessMin}"/>`;
+        el.innerHTML = `<svg width="0" height="0" style="position:absolute"><filter id="swd-map-poster-tone" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="${d} ${o} ${o} 0 0 ${o} ${d} ${o} 0 0 ${o} ${o} ${d} 0 0 0 0 0 1 0"/><feComponentTransfer>${fn("R")}${fn("G")}${fn("B")}</feComponentTransfer></filter></svg>`;
+        el.style.cssText = "position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#1E2A33";
+        const tiles = document.createElement("div");
+        tiles.style.cssText = "position:absolute;inset:0;filter:url(#swd-map-poster-tone)";
+        el.appendChild(tiles);
+        const images = [];
+        for (let j = Math.floor((cy - height / 2 / k) / 256); j <= Math.floor((cy + height / 2 / k) / 256); j += 1) {
+          if (j < 0 || j >= n) continue;
+          for (let i = Math.floor((cx - width / 2 / k) / 256); i <= Math.floor((cx + width / 2 / k) / 256); i += 1) {
+            const img = new Image();
+            img.crossOrigin = "anonymous";
+            img.decoding = "async";
+            img.fetchPriority = "high";
+            img.alt = "";
+            img.style.cssText = `position:absolute;left:${(i * 256 - cx) * k + width / 2}px;top:${(j * 256 - cy) * k + height / 2}px;width:${size}px;height:${size}px`;
+            img.src = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${j}/${((i % n) + n) % n}?blankTile=false`;
+            images.push(img);
+            tiles.appendChild(img);
+          }
+        }
+        // Run from <head>, before the stylesheet: the tiles are on their way
+        // while the CSS still loads. The picture goes in front of <body>.
+        document.documentElement.appendChild(el);
+        document.documentElement.classList.add("swd-map-boot");
+        window.__SWD_MAP_POSTER__ = { el, camera, width, height };
+        Promise.all(images.map((img) => img.decode().catch(() => undefined))).then(() => requestAnimationFrame(() => {
+          performance.mark("swd:map-poster");
+          const marks = window.__swdStart || (window.__swdStart = {});
+          marks["swd:map-poster"] = performance.now();
+        }));
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

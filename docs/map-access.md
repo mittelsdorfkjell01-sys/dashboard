@@ -27,5 +27,7 @@ Gemessen live auf surfwinddata.com am 2026-12-29, 1280×800, Zoom 13 bzw. 12, 10
 | Insel, Wind/Wellen (hell) | 16,8 : 1, ungewählte Segmente 6,0 : 1 | — |
 
 - WCAG 1.4.11 verlangt 3 : 1 für das, was ein Bedienelement erkennbar macht: Das ist hier die Glyphe auf ihrer eigenen, deckenden Scheibe. Diese Werte liegen überall bei mindestens 6,0 : 1, damit ist das Kriterium erfüllt.
-- Der Scheibenrand selbst verschwindet stellenweise: weiß über hellem Sand, Brandung und Wolken, dunkel über tiefem Wasser. Ein feiner Rand würde das beheben, ist aber eine Designänderung und deshalb nicht gebaut (offene Entscheidung).
+- Der Scheibenrand selbst verschwindet stellenweise: weiß über hellem Sand, Brandung und Wolken, dunkel über tiefem Wasser.
+- **Entscheidung 2026-12-31: Haarlinie in Gegenfarbe.** 1 px innen, 22 %: dunkel auf den weißen Scheiben und dem Quellen-Link, hell auf der dunklen Insel; kein Schatten (`public-map.css`, `map-island.css`).
+- Nachgemessen (gleiche 10 Küsten, lokal, schlechtester Punkt von Linie oder Fläche gegen das Luftbild): Zurück 1,53 : 1, Lupe 1,27 : 1, Quellen-Link 1,31 : 1, Insel 1,0 → 1,44 : 1. Die 22-%-Linie hebt die Kante also kaum. 3 : 1 überall bräuchte etwa 80 % Deckkraft auf den weißen Scheiben und etwa 74 % Weiß auf der Insel (offene Entscheidung, gebaut ist 22 %).
 - Messskript: einmalig, nicht im Repo (Bedienelemente ausblenden, Ring 3 px um jedes Element abtasten).

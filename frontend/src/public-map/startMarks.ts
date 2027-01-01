@@ -6,7 +6,8 @@ import type { Map as MapLibreMap } from "maplibre-gl";
  * (streaks or arrows). docs/map-performance.md#startbudget holds the targets
  * and what was measured; e2e/map-startup.spec.ts reads them.
  */
-export const START_MARK = { ground: "swd:map-ground", spots: "swd:map-spots", weather: "swd:map-weather" } as const;
+/** `poster` is set by the boot picture in index.html, before the app (mapPoster.ts). */
+export const START_MARK = { poster: "swd:map-poster", ground: "swd:map-ground", spots: "swd:map-spots", weather: "swd:map-weather" } as const;
 
 const done = new Set<string>();
 /** Called every frame by the layers: after the first time it costs a set lookup. */
