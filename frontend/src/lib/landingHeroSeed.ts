@@ -31,6 +31,22 @@ export function hasCachedHeroReel(): boolean {
 /** How many reel spots the build embeds; one is chosen per visit. */
 export const HERO_SEED_COUNT = 3;
 
+/** The start photos (product decision 2027-01-01): the first hero of every
+ * visit is one of these, first-time and returning visitors alike, while the
+ * spot is still curated for the reel. The rest of the reel rotates after it.
+ * A spot missing from the reel is skipped; with none left, any reel photo
+ * leads, as before. */
+export const HERO_START_SLUGS: readonly string[] = [
+  "cantabria-somo",
+  "fuerteventura-majanicho",
+  "gran-canaria-las-palmas-la-barra",
+];
+
+/** Whether a spot is one of the fixed start photos. */
+export function isHeroStartSpot(slug?: string | null): boolean {
+  return Boolean(slug && HERO_START_SLUGS.includes(slug));
+}
+
 /** `sizes` of the full-bleed hero. Shared with HeroImage so the preload and
  * the rendered <img> select the same candidate (otherwise it loads twice). */
 export const HERO_SIZES = "(max-width: 639px) 98vw, 100vw";
@@ -46,6 +62,7 @@ export const LANDING_HERO_SIZES = "(max-width: 639px) 256px, 100vw";
 /** The parts of a `/spots/landing` record this module reads. */
 export interface HeroSeedSpot {
   id: string;
+  slug?: string | null;
   image?: {
     url?: string | null;
     width?: number | null;
@@ -93,7 +110,10 @@ export function heroSeedSrcSet(spot: HeroSeedSpot, origin?: string): string | un
   return hostedSrcSet(url, spot.image?.width);
 }
 
-/** Build-time choice: curated reel spots with a responsive photo of our own
+/** Build-time choice. The fixed start photos (HERO_START_SLUGS) that are
+ * curated and responsive, in their listed order; a hotlinked one is embedded
+ * with its provider URL (the build never copies it, see copySeedPhotos).
+ * Without any of them: curated reel spots with a responsive photo of our own
  * (hosted: the build copies it to the site's origin; hotlinked Unsplash photos
  * must stay on Unsplash's CDN under its API terms), shuffled, at most
  * HERO_SEED_COUNT. `random` is injectable for tests. */
@@ -101,6 +121,15 @@ export function selectHeroSeedSpots<T extends HeroSeedSpot>(
   spots: readonly T[],
   random: () => number = Math.random,
 ): T[] {
+  const start = HERO_START_SLUGS.flatMap((slug) =>
+    spots.filter(
+      (spot) =>
+        spot.slug === slug &&
+        Boolean(spot.image?.hero_reel) &&
+        Boolean(heroSeedSrcSet(spot)),
+    ),
+  );
+  if (start.length > 0) return start.slice(0, HERO_SEED_COUNT);
   const eligible = spots.filter(
     (spot) =>
       Boolean(spot.image?.hero_reel) &&

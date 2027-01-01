@@ -117,6 +117,44 @@ describe("orderLandingHeroSlides with a seeded lead", () => {
   });
 });
 
+describe("orderLandingHeroSlides with the fixed start photos", () => {
+  const responsive = (id: string, slug?: string) =>
+    spot(id, {
+      slug,
+      hero: `https://images.unsplash.com/photo-${id}`,
+      heroDelivery: "hotlinked",
+      heroCredit: { provider: "unsplash" },
+    });
+  const live = [
+    responsive("a"),
+    responsive("somo", "cantabria-somo"),
+    responsive("b"),
+    responsive("barra", "gran-canaria-las-palmas-la-barra"),
+    responsive("c"),
+    spot("majanicho", { slug: "fuerteventura-majanicho", hero: "/legacy.jpg" }),
+  ];
+
+  it("opens every visit with a responsive start photo and keeps the whole reel", () => {
+    const firsts = new Set<string>();
+    for (let seed = 0; seed < 32; seed += 1) {
+      const ordered = orderLandingHeroSlides(live, seed);
+      firsts.add(ordered[0].id);
+      expect(ordered.map((item) => item.id).sort()).toEqual(live.map((item) => item.id).sort());
+    }
+    expect(firsts).toEqual(new Set(["somo", "barra"]));
+  });
+
+  it("still keeps the seeded photo on screen first", () => {
+    expect(orderLandingHeroSlides(live, 3, "b")[0].id).toBe("b");
+  });
+
+  it("uses any responsive photo when no start photo is in the reel", () => {
+    const plain = ["a", "b"].map((id) => responsive(id));
+    const firsts = new Set(Array.from({ length: 32 }, (_, seed) => orderLandingHeroSlides(plain, seed)[0].id));
+    expect(firsts).toEqual(new Set(["a", "b"]));
+  });
+});
+
 describe("LandingHero before the catalogue arrives", () => {
   const selected = spot("selected", {
     name: "Gewählt",
