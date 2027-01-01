@@ -22,6 +22,7 @@ import { addStaticSpotImages, drawSpotImagesOnDemand, ensureSelectedImage, NAME_
 import { warmCoarserTiles } from "./tileWarmup";
 import { MAX_ZOOM, toCanvasZoom, visibleBounds, type Layers } from "./mapHelpers";
 import { TUNING } from "./mapTuning";
+import { adoptPoster } from "./mapPoster";
 import { markOnce, markSpotsDrawn, START_MARK } from "./startMarks";
 
 /** The weather layers inside the map (stage 2, 2026-12-05), for the hooks that feed them. */
@@ -171,6 +172,9 @@ export function useMapInstance(options: MapInstanceOptions) {
     ground.on("moveend", noteCamera);
     // The ground's first tiles are on screen (option 12).
     ground.once("load", () => markOnce(START_MARK.ground));
+    // The boot picture from app.html stays under the see-through map until
+    // the map's own first view is complete (mapPoster.ts).
+    const endPoster = adoptPoster(ground);
     // Start once the STYLE is ready, not on "load": "load" also waits for
     // every first tile, and a height tile that never answers (blocked
     // network, MapLibre 6.19) kept the whole map from starting (2026-11-28).
@@ -225,6 +229,7 @@ export function useMapInstance(options: MapInstanceOptions) {
       { id: "imagery", levels: 3 },
     ], allowsPrefetch);
     return () => {
+      endPoster();
       stopWarming();
       stopSpotImages();
       ground.off("style.load", installSpots);

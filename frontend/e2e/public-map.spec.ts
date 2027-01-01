@@ -209,6 +209,8 @@ test("opens on Satellit with no dark map to choose", async ({ page }) => {
   await expect(main).not.toHaveClass(/is-dark/);
   await expect(main).toHaveClass(/is-ground-satellite/);
   await expect(main).not.toHaveClass(/is-map-/);
+  // The boot picture (mapPoster.ts) keeps the ground clear until the map drew its first view.
+  await expect(page.locator("#swd-map-poster")).toHaveCount(0, { timeout: 30_000 });
   expect(await main.locator(".swd-pm-ground").evaluate((element) => getComputedStyle(element).backgroundColor)).toBe("rgb(30, 42, 51)");
   await page.getByRole("button", { name: "Ebenen" }).click();
   await expect(page.getByRole("checkbox", { name: "Karte dunkel" })).toHaveCount(0);

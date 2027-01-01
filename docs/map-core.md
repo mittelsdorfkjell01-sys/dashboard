@@ -44,6 +44,8 @@ Zoom-Grenzen, Neigung, Geländeüberhöhung und Namens-Überblendung stehen seit
 - Geländeüberhöhung 1,5 (2026-12-23), Meeresboden 2 (2026-12-26, s. `docs/ocean-depth.md`).
 - Namen blenden in 180 ms über (2026-12-02); vorher 0 ms, die Namen blinkten bei jedem Zoomschritt.
 
+- Start ohne Kamera im Link: fester Europa-Rahmen (`public-map/mapStart.ts`, 2026-12-31) statt Einpassen auf die Spots; so kann das Startbild in `index.html` dieselbe Ansicht vorab malen (s. `docs/map-performance.md#startbild-handy-kalt-unter-1-s`). Eingebettete Karten ohne Mitte passen sich weiter auf ihre Spots ein.
+
 ## Aufteilung von PublicMap (Option 43)
 
 `PublicMap.tsx` (vorher 1339 Zeilen) ist seit 2026-12-29 auf Hooks verteilt, ohne Verhaltensänderung:

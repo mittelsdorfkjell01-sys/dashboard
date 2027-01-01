@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, type Dispatch, type MutableRefObject, type RefObject, type SetStateAction } from "react";
+import { endPosterBoot } from "./mapPoster";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import type { Houses3D } from "../lib/buildings/houses3d";
 import { attachHousesLazy } from "../lib/buildings/lazyHouses";
@@ -113,6 +114,8 @@ export function useGround(options: {
   }, [map, embeddedRef, spotStateRef]);
   const applyView = useCallback((next: GroundView) => {
     const previous = viewRef.current;
+    // The boot picture is Satellit, flat (mapPoster.ts).
+    if (next.ground !== previous.ground || next.globe !== previous.globe) endPosterBoot();
     setView(next);
     viewRef.current = next;
     // The look goes into the link (option 36).

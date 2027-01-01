@@ -331,6 +331,9 @@ function roads(p: Palette): LayerSpecification[] {
   ];
 }
 
+/** The satellite tone. The boot picture in index.html applies the same (mapStart.test.ts). */
+export const SATELLITE_IMAGERY_PAINT = { "raster-brightness-min": 0.04, "raster-contrast": 0.08, "raster-saturation": 0.1 } as const;
+
 function satelliteParts(): GroundParts {
   const s = SATELLITE;
   const halo = { "text-halo-color": s.halo, "text-halo-width": 1.4 };
@@ -343,7 +346,7 @@ function satelliteParts(): GroundParts {
     },
     layers: [
       { id: "land", type: "background", paint: { "background-color": s.ground } },
-      { id: "imagery", type: "raster", source: "imagery", paint: { "raster-brightness-min": 0.04, "raster-contrast": 0.08, "raster-saturation": 0.1 } },
+      { id: "imagery", type: "raster", source: "imagery", paint: { ...SATELLITE_IMAGERY_PAINT } },
       { id: "road", type: "line", source: BASE, "source-layer": "transportation", minzoom: 10, filter: classIn("trunk", "primary", "secondary"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": s.road, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 9, 0.5, 17, 5] } },
       { id: "road-minor", type: "line", source: BASE, "source-layer": "transportation", minzoom: 12, filter: classIn("tertiary", "minor"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": s.road, "line-width": ["interpolate", ["exponential", 1.6], ["zoom"], 12, 0.5, 17, 4] } },
       { id: "road-motorway", type: "line", source: BASE, "source-layer": "transportation", minzoom: 7, filter: classIn("motorway"), layout: { "line-cap": "round", "line-join": "round" }, paint: { "line-color": s.motorway, "line-width": width(0.8, 7) } },

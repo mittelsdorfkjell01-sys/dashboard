@@ -259,7 +259,10 @@ export default defineConfig(({ command, mode }) => {
         // to app.html for all other paths. Sources keep their names, so the
         // dev server is unchanged.
         name: "landing-at-root",
-        apply: "build",
+        // Not `apply: "build"`: that also kept the preview hook below from
+        // running, so `vite preview` (and every e2e run) served /map, /spot/…
+        // from the landing document instead of app.html (found 2026-12-31).
+        // generateBundle only runs in a build anyway.
         enforce: "post",
         generateBundle(_options, bundle) {
           const shell = bundle["index.html"];

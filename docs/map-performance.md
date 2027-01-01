@@ -102,6 +102,21 @@ Option 12 (2026-12-29). Die Karte setzt drei Zeitmarken (`public-map/startMarks.
 - Eine erste Messung zeigte Wetter kalt 6,7 s: Das war ein einmaliger Server-Kaltstart, weil das simulierte Windfeld eine neue Stunde auf Abruf rechnet (Kacheln 0,3 s Wartezeit, danach 25 ms).
 - Handy kalt verfehlt die Ziele deutlich. Allein die Startskripte (~0,8 MB gzip) brauchen bei 1,6 Mbit/s rund 4 s. Die Ziele erreicht nur ein kleinerer Startteil (MapLibre und App getrennt, Karte vor dem Rest) – das ist ein eigener, größerer Umbau.
 
+## Startbild (Handy kalt unter 1 s)
+
+2026-12-31, Entscheidung „Startbild wie Startseite“. Anlass: Handy kalt (4× CPU, 150 ms Latenz) stand die Grundkarte erst nach 3,3 s, vorher war die Fläche leer; die Startseite löst dasselbe mit ihrem Foto.
+
+- `frontend/index.html` malt im `<head>`, vor dem Stylesheet, die Esri-Luftbildkacheln der Startansicht als `#swd-map-poster`, mit exakt dem Rasterton der Karte (SVG-Filter = MapLibre-Shader für Sättigung, Kontrast, Helligkeit; Werte aus `SATELLITE_IMAGERY_PAINT`, Test prüft Gleichheit).
+- Die Startkamera ist fest: ein Europa-Rahmen (`public-map/mapStart.ts`) statt des früheren Einpassens auf die Spots. Dieselbe Rechnung steht im Inline-Skript; `mapStart.test.ts` führt das Skript aus und vergleicht beide für 7 Fenstergrößen und geteilte Links. Damit springt die Karte nicht mehr, wenn die Spots kommen.
+- `public-map/mapPoster.ts`: Die Karte startet mit durchsichtigem Boden unter dem Bild. Nach ihrem ersten vollständigen Bild (`load`) plus 400 ms Raster-Einblendung geht das Startbild weg; ebenso bei einer Geste, einem Kartenart-/Globus-Wechsel oder nach 20 s. Die 300-ms-Standardüberblendung von MapLibre ist für den Boden abgeschaltet, sonst blitzt es dunkel.
+- Kein Startbild bei `ground=seafloor`, `globe=1`, Neigung/Drehung oder Kachelzoom außerhalb 1–12. Auch nicht beim Wechsel von der Startseite per Klick (kein neues Dokument), nur beim direkten Laden von /map.
+- Marke `swd:map-poster` (Startbild gemalt), zusätzlich zu den drei Marken oben.
+- CSP: das neue Inline-Skript steht mit seinem Hash in `vercel.json` und `Caddyfile`.
+
+**Gemessen** lokal (`vite preview`, echte Esri-Kacheln, 4× CPU, 150 ms): Startbild 0,55–0,58 s, FCP ~0,53 s, Grundkarte ~3,6 s, danach gleichbleibende Helligkeit im Filmstreifen (kein Blitz). e2e (`e2e/map-boot.spec.ts`, aufgezeichnete Kacheln): Desktop 0,57 s, Handy 0,58 s.
+
+- Vorbehalt: Die Latenz-Emulation verzögert jede Anfrage, aber nicht den TCP/TLS-Aufbau. Live kommen die Handshakes zu Vercel und Esri dazu; die Live-Messung steht in der Tabelle unten.
+
 ## Last und Ruhe
 
 - **Lastregler** (Option 10, `LoadGovernor` in `framePacer.ts`): Muss der Taktgeber die Striche zwei Sekunden lang verlangsamen, sinkt zuerst die Strichdichte (75 %, 50 %), dann die Auflösung der geschützten Feldkacheln (128 → 64 px). Daten werden nie weggelassen: jede Stunde, Kachel und jeder Wert bleibt. Zehn ruhige Sekunden heben eine Stufe zurück. Stufe sichtbar als `data-load` an der Karte.
