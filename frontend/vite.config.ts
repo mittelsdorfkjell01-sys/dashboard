@@ -54,7 +54,8 @@ async function copySeedPhotos(seed: HeroSeedSpot[]): Promise<Map<string, Uint8Ar
   const files = new Map<string, Uint8Array>();
   for (const spot of seed) {
     const srcset = heroSeedSrcSet(spot);
-    if (!srcset || !spot.image) continue;
+    // A hotlinked (Unsplash) photo must stay on the provider's CDN.
+    if (!srcset || !spot.image || spot.image.delivery === "hotlinked") continue;
     const urls = srcset.split(", ").map((candidate) => candidate.split(" ")[0]);
     try {
       const copies = await Promise.all(

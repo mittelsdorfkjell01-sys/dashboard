@@ -10,6 +10,7 @@ import { adaptSpot } from "../lib/adapt";
 import {
   chosenHeroSeed,
   heroSeedUrl,
+  isHeroStartSpot,
   LANDING_HERO_SIZES,
   REEL_CACHE_KEY,
   removeBootHero,
@@ -69,9 +70,10 @@ function sameFileName(a?: string | null, b?: string | null): boolean {
   return Boolean(a && b) && name(a) === name(b);
 }
 
-/** Pick the first responsive image from this visit's shuffled reel. A
- * `leadId` (the photo already on screen from the build-time seed) stays first
- * while it is still part of the reel, so the live list never swaps it. */
+/** Pick the first responsive image from this visit's shuffled reel,
+ * preferring one of the fixed start photos (HERO_START_SLUGS). A `leadId`
+ * (the photo already on screen from the build-time seed) stays first while it
+ * is still part of the reel, so the live list never swaps it. */
 export function orderLandingHeroSlides(
   slides: readonly Spot[],
   seed: number,
@@ -86,7 +88,8 @@ export function orderLandingHeroSlides(
   const first =
     lead && responsiveIds.has(lead.id)
       ? lead
-      : shuffled.find((spot) => responsiveIds.has(spot.id));
+      : shuffled.find((spot) => responsiveIds.has(spot.id) && isHeroStartSpot(spot.slug)) ??
+        shuffled.find((spot) => responsiveIds.has(spot.id));
   return first
     ? [first, ...shuffled.filter((spot) => spot.id !== first.id)]
     : shuffled;

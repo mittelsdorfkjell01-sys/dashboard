@@ -3,6 +3,7 @@ import { hostedSrcSet, hotlinkSrcSet } from "../heroSource";
 import {
   HERO_SEED_COUNT,
   HERO_SEED_ELEMENT_ID,
+  HERO_START_SLUGS,
   heroSeedSrcSet,
   heroSeedUrl,
   readHeroSeed,
@@ -56,6 +57,30 @@ describe("selectHeroSeedSpots", () => {
 
   it("returns nothing when no photo is curated", () => {
     expect(selectHeroSeedSpots([hosted("a", false)])).toEqual([]);
+  });
+
+  it("embeds exactly the fixed start photos, in their order, hotlinked included", () => {
+    const withSlug = (spot: HeroSeedSpot, slug: string) => ({ ...spot, slug });
+    const spots = [
+      hosted("x"),
+      withSlug(hosted("barra"), "gran-canaria-las-palmas-la-barra"),
+      withSlug(unsplash("majanicho"), "fuerteventura-majanicho"),
+      hosted("y"),
+      withSlug(hosted("somo"), "cantabria-somo"),
+    ];
+
+    expect(selectHeroSeedSpots(spots).map((spot) => spot.id)).toEqual(["somo", "majanicho", "barra"]);
+    expect(HERO_START_SLUGS).toHaveLength(HERO_SEED_COUNT);
+  });
+
+  it("skips a start photo that left the reel and keeps the others", () => {
+    const spots = [
+      { ...hosted("somo", false), slug: "cantabria-somo" },
+      { ...hosted("barra"), slug: "gran-canaria-las-palmas-la-barra" },
+      hosted("x"),
+    ];
+
+    expect(selectHeroSeedSpots(spots).map((spot) => spot.id)).toEqual(["barra"]);
   });
 });
 
