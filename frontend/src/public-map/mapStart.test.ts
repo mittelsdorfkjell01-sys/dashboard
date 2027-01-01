@@ -9,9 +9,12 @@ type Start = (width: number, height: number, search: string) => { center: [numbe
 
 /** Runs the boot-picture script of app.html off /map and returns its camera function. */
 function inlineStart(): Start {
-  const scripts = [...shell.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((match) => match[1]);
-  const poster = scripts.find((body) => body.includes("__swdMapStart"));
-  if (!poster) throw new Error("no boot-picture script in index.html");
+  // The script that defines __swdMapStart: from its opening tag to its closing one.
+  const at = shell.indexOf("__swdMapStart");
+  const open = shell.lastIndexOf("<script>", at);
+  const close = shell.indexOf("</script>", at);
+  if (at < 0 || open < 0 || close < 0) throw new Error("no boot-picture script in index.html");
+  const poster = shell.slice(open + "<script>".length, close);
   const window = {} as { __swdMapStart?: Start };
   new Function("window", "location", "innerWidth", "innerHeight", poster)(window, { pathname: "/elsewhere", search: "" }, 0, 0);
   return window.__swdMapStart!;
