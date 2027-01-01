@@ -115,7 +115,17 @@ Option 12 (2026-12-29). Die Karte setzt drei Zeitmarken (`public-map/startMarks.
 
 **Gemessen** lokal (`vite preview`, echte Esri-Kacheln, 4× CPU, 150 ms): Startbild 0,55–0,58 s, FCP ~0,53 s, Grundkarte ~3,6 s, danach gleichbleibende Helligkeit im Filmstreifen (kein Blitz). e2e (`e2e/map-boot.spec.ts`, aufgezeichnete Kacheln): Desktop 0,57 s, Handy 0,58 s.
 
-- Vorbehalt: Die Latenz-Emulation verzögert jede Anfrage, aber nicht den TCP/TLS-Aufbau. Live kommen die Handshakes zu Vercel und Esri dazu; die Live-Messung steht in der Tabelle unten.
+- Vorbehalt: Die Latenz-Emulation verzögert jede Anfrage, aber nicht den TCP/TLS-Aufbau. Live kommen die Handshakes zu Vercel und Esri dazu.
+
+**Live gemessen** 2027-01-01 auf surfwinddata.com (#240, 390×844, 4× CPU, 150 ms, je 3 Läufe kalt):
+
+| Profil | Startbild | FCP | Spots | Grundkarte |
+|---|---|---|---|---|
+| wie Startseite (ohne Bandbreitengrenze) | **0,72–0,73 s ✓** | 0,51–0,63 s | 1,9–2,3 s | 3,4–3,7 s |
+| zusätzlich 1,6 Mbit/s | 1,91–1,94 s ✗ | 1,83–1,85 s | 6,5 s | 9,5 s |
+
+- Ziel < 1 s auf dem Startseiten-Profil erreicht; kein Sprung, Startbild nach der Übergabe weg, keine CSP- oder Skriptfehler.
+- Mit 1,6 Mbit/s kommt schon der erste Pixel (FCP) erst nach 1,8 s: HTML (10 KB) und CSS (22 KB gzip) teilen sich die Leitung mit den ~33 Startskripten (~0,8 MB). Die DevTools-Drosselung kennt keine Prioritäten, ein echtes Netz bevorzugt CSS und Bilder; echte Geräte prüft die Abhakseite.
 
 ## Last und Ruhe
 
